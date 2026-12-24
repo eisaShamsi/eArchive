@@ -1,0 +1,54 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>سجل القراءة</title>
+  <style>
+    body {
+      max-width: 760px;
+      margin: 30px auto;
+      color: #143b34;
+      font: 16px sans-serif;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    td,
+    th {
+      height: 48px;
+      border: 1px solid #aaa;
+    }
+    button {
+      float: left;
+      padding: 10px;
+    }
+    @media print {
+      button {
+        display: none;
+      }
+    }
+  </style>
+  <button onclick="print()">طباعة أو حفظ PDF</button
+  >أرشيف عيسى
+  <h1>سجل القراءة</h1>
+  <p>
+    الاسم ........................................... الشهر
+    ........................
+  </p>
+  <table>
+    <tr>
+      <th>الكتاب</th>
+      <th>المؤلف</th>
+      <th>تاريخ البدء</th>
+      <th>تاريخ الانتهاء</th>
+      <th>التقييم</th>
+    </tr>
+  </table>
+  <script>
+    for (let i = 0; i < 15; i++)
+      document.querySelector("table").insertRow().innerHTML =
+        "<td></td>".repeat(5);
+  </script>
+</html>
