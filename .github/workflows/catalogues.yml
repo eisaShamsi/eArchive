@@ -1,0 +1,48 @@
+name: Refresh archival catalogues
+on:
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: British Library pages to add (1-500)
+        default: '250'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: archival-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load last published index
+        run: |
+          git fetch --depth=1 origin catalogues
+          git worktree add --detach ../data FETCH_HEAD
+      - name: Update Bombay publications and digital copies
+        id: india
+        continue-on-error: true
+        run: python3 update_catalogues.py ../data --source bombay
+      - name: Advance the British Library catalogue
+        id: library
+        continue-on-error: true
+        env:
+          PAGES: ${{ inputs.pages || '250' }}
+        run: python3 update_catalogues.py ../data --source british --pages "$PAGES"
+      - name: Publish successful updates only
+        working-directory: ../data
+        run: |
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogues.json
+          if [ "${{ steps.india.outcome }}" = success ]; then git add bombay.bin; fi
+          if [ "${{ steps.library.outcome }}" = success ]; then git add bl-*; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update archival discovery metadata"
+            git push origin HEAD:catalogues
+          fi
+          test "${{ steps.india.outcome }}" = success && test "${{ steps.library.outcome }}" = success
