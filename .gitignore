@@ -1,3 +1,4 @@
 node_modules/
 dist/
 prices.json
+used.json
