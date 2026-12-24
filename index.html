@@ -8,8 +8,8 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <link rel="icon" href="./icon-192.png" />
     <title>أرشيف عيسى | eArchive</title>
-    <script type="module" crossorigin src="./assets/index-BNckIDcp.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DXCTXLl1.css">
+    <script type="module" crossorigin src="./assets/index-DXM9bV5x.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dd_zGgV1.css">
   </head>
   <body>
     <header>
@@ -38,9 +38,14 @@
           <span>أرشيف عيسى<small>eArchive</small></span>
         </button>
         <nav></nav>
-        <button id="saved"><i data-lucide="bookmark"></i>المحفوظات</button>
+        <div class="tools">
+          <button id="settings" aria-label="التضبيطات" title="التضبيطات">
+            <i data-lucide="settings"></i></button
+          ><button id="saved"><i data-lucide="bookmark"></i>المحفوظات</button>
+        </div>
       </div>
     </header>
+    <section id="preferences" class="wrap" hidden></section>
     <section id="hero">
       <div class="wrap hero">
         <div class="intro">
@@ -67,6 +72,7 @@
         <h2></h2>
         <div id="controls"></div>
       </div>
+      <div id="online" role="status"></div>
       <div id="grid"></div>
     </main>
     <footer>أرشيف عيسى &nbsp; · &nbsp; eArchive</footer>
