@@ -1,0 +1,191 @@
+import { archives } from "./archives.js";
+
+import stats from "./index-stats.json" with { type: "json" };
+import { partners } from "./catalogues.js";
+import { supports } from "./research.js";
+
+const regions = new Intl.DisplayNames(["ar"], { type: "region" });
+const english = new Intl.DisplayNames(["en"], { type: "region" });
+const grouped = {
+  agda: ["agda", "gulfText"],
+  blIndex: ["blIndex", "british"],
+  bombay: ["bombay", "guides"],
+};
+const targets = new Map();
+for (const [name, url, , , , kind, code] of archives) {
+  if (!kind) continue;
+  const key =
+    kind === "international"
+      ? url.split("/").pop()
+      : kind === "partners"
+        ? Object.keys(partners).find((id) => partners[id] === name)
+        : kind;
+  if (!key) continue;
+  targets.set(key, { name, code, kinds: grouped[kind] || [kind] });
+}
+for (const [id, [code, name]] of Object.entries(stats.institutions)) {
+  targets.set(id, { name, code, kinds: ["holdings"] });
+}
+const countries = new Map(
+  [...targets.values()]
+    .filter((t) => t.code)
+    .map((t) => [t.code, regions.of(t.code)]),
+);
+export function targetNames(f = {}) {
+  return [
+    ...(f.countries || []).map((k) => countries.get(k) || k),
+    ...(f.archives || []).map((k) => targets.get(k)?.name || k),
+  ].join("، ");
+}
+export function planFor(f = {}) {
+  if (!f.archives?.length && !f.countries?.length) return null;
+  const plan = new Map();
+  for (const [id, t] of targets) {
+    if (f.countries?.length && !f.countries.includes(t.code)) continue;
+    if (f.archives?.length && !f.archives.includes(id)) continue;
+    for (const k of t.kinds) {
+      if (!plan.has(k)) plan.set(k, new Set());
+      plan.get(k).add(id);
+    }
+  }
+  return plan;
+}
+const fold = (s) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\p{M}ـ]/gu, "")
+    .toLowerCase()
+    .trim();
+export function setupTargets(enabled) {
+  const root = document.querySelector("#targetFilters");
+  const selected = { countries: new Set(), archives: new Set() };
+  const draw = [];
+  const scope = () => document.querySelector("#scope").value;
+  const read = () =>
+    Object.fromEntries(
+      Object.entries(selected)
+        .filter(([, s]) => s.size)
+        .map(([k, s]) => [k, [...s].sort()]),
+    );
+  function render() {
+    for (const fn of draw) fn();
+    const data = read(),
+      plan = planFor(data);
+    const note = root.querySelector("#targetSummary");
+    const missing = (data.archives || []).some(
+      (id) =>
+        !targets.has(id) ||
+        (data.countries && !selected.countries.has(targets.get(id).code)),
+    );
+    const eligible = (k) => enabled(k) && supports(k, scope(), "");
+    const error = missing
+      ? "بعض الأرشيفات المختارة خارج الدول المحددة. احذفها أو عدّل الدول."
+      : data.archives?.some((id) => !targets.get(id).kinds.some(eligible))
+        ? "أحد الأرشيفات غير مفعّل أو لا يدعم نوع المادة. اختر جميع المواد أو عدّل الأرشيفات والتضبيطات."
+        : plan && ![...plan.keys()].some(eligible)
+          ? "لا توجد مصادر مفعّلة لهذا الاختيار. جرّب جميع المواد أو غيّر الدول."
+          : "";
+    note.textContent =
+      error ||
+      "تحدّد الدولة مقرّ الأرشيف أو الجهة المدرجة. يشمل البحث جميع المصادر المدمجة المفعّلة المطابقة عند ترك الأرشيفات فارغة.";
+    return error;
+  }
+  for (const key of ["countries", "archives"]) {
+    const box = root.querySelector("#" + key + "Box"),
+      q = box.querySelector("input"),
+      list = box.querySelector(".choices"),
+      chips = box.querySelector(".chips"),
+      set = selected[key];
+    const all =
+      key === "countries"
+        ? [...countries].map(([id, name]) => ({
+            id,
+            name,
+            search: english.of(id),
+          }))
+        : [...targets].map(([id, t]) => ({
+            id,
+            name: t.name,
+            code: t.code,
+            search: countries.get(t.code) || "",
+          }));
+    all.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    const title = (id) =>
+      key === "countries" ? countries.get(id) : targets.get(id)?.name;
+    draw.push(() => {
+      const filter = fold(q.value),
+        nodes = [];
+      for (const { id, name, code, search } of all) {
+        if (
+          key === "archives" &&
+          selected.countries.size &&
+          !selected.countries.has(code)
+        )
+          continue;
+        if (!fold(name + " " + search + " " + id).includes(filter)) continue;
+        const label = document.createElement("label"),
+          input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = id;
+        input.checked = set.has(id);
+        label.append(
+          input,
+          document.createTextNode(
+            name + (key === "archives" && search ? " · " + search : ""),
+          ),
+        );
+        nodes.push(label);
+      }
+      const top = list.scrollTop;
+      list.replaceChildren(
+        ...(nodes.length ? nodes : ["لا توجد خيارات مطابقة"]),
+      );
+      list.scrollTop = top;
+      chips.replaceChildren(
+        ...[...set].map((id) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = (title(id) || id) + " ×";
+          b.onclick = () => {
+            set.delete(id);
+            render();
+          };
+          return b;
+        }),
+      );
+      box.querySelector("output").textContent = set.size + " / " + nodes.length;
+    });
+    q.oninput = () => {
+      list.scrollTop = 0;
+      render();
+    };
+    list.onchange = (e) => {
+      const { value, checked } = e.target;
+      checked ? set.add(value) : set.delete(value);
+      render();
+      list
+        .querySelector('input[value="' + value + '"]')
+        ?.focus({ preventScroll: true });
+    };
+    box.querySelector(".resetTargets").onclick = () => {
+      q.value = "";
+      set.clear();
+      render();
+    };
+  }
+  document.querySelector("#scope").addEventListener("change", render);
+  render();
+  return {
+    read,
+    validate: render,
+    restore(f = {}) {
+      for (const [key, set] of Object.entries(selected)) {
+        set.clear();
+        for (const id of f[key] || []) set.add(id);
+      }
+      for (const input of root.querySelectorAll('input[type="search"]'))
+        input.value = "";
+      render();
+    },
+  };
+}

@@ -279,13 +279,17 @@ export async function expanded(
       more: page * 20 < data.resultCount,
     };
   }
+  const selected = Object.keys(partners).filter(
+    (k) => !filters.allowed || filters.allowed.has(k),
+  );
+  if (!selected.length) return { rows: [] };
   const phrase = query.replace(/["\\\x00-\x1f]/g, " ");
   const { response } = await fetchPage(
     "https://archive.org/advancedsearch.php",
     {
       q:
         "mediatype:texts AND collection:(" +
-        Object.keys(partners).join(" OR ") +
+        selected.join(" OR ") +
         ') AND (title:"' +
         phrase +
         '" OR creator:"' +
@@ -302,11 +306,15 @@ export async function expanded(
   const str = (x) => (Array.isArray(x) ? x.join("، ") : String(x || ""));
   return {
     rows: response.docs
-      .filter((x) => x.identifier && x.title)
+      .filter(
+        (x) =>
+          x.identifier &&
+          x.title &&
+          (!filters.allowed ||
+            [x.collection].flat().some((c) => selected.includes(c))),
+      )
       .map((x) => {
-        const id = [x.collection]
-          .flat()
-          .find((c) => Object.hasOwn(partners, c));
+        const id = [x.collection].flat().find((c) => selected.includes(c));
         return {
           title: str(x.title),
           author: str(x.creator),

@@ -1,3 +1,4 @@
+import { targetNames } from "./targets.js";
 import { describe } from "./advanced.js";
 import { createStore, set, del, values } from "idb-keyval";
 import { scopes } from "./research.js";
@@ -63,7 +64,7 @@ export function historyPanel(stamp) {
          .map(
            (r, i) => `<div class="historyEntry">
  <button class="openSearch" data-open-search="${i}"><bdi>${esc(r.q)}</bdi>
- <small>${esc([r.usedOnly ? "مستعمل" : scopes[r.scope] || "الكل", r.language, describe(r.advanced), r.gradeFilter, r.sellerFilter, r.results.length + " نتيجة", stamp(r.time)].filter(Boolean).join(" · "))}</small></button>
+ <small>${esc([r.usedOnly ? "مستعمل" : scopes[r.scope] || "الكل", r.language, describe(r.advanced), targetNames(r.advanced), r.gradeFilter, r.sellerFilter, r.results.length + " نتيجة", stamp(r.time)].filter(Boolean).join(" · "))}</small></button>
  <div><button data-update-search="${i}">تحديث النتائج</button><button data-delete-search="${i}">حذف</button></div></div>`,
          )
          .join("")

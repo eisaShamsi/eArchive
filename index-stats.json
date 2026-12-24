@@ -2,7 +2,457 @@
   "agda": 7002,
   "british": 7801,
   "holdings": 29823,
-  "international": 23719,
+  "institutions": {
+    "Q100380678": [
+      "IE",
+      "Oral evidence on the suffragette and suffragist movements: the Brian Harrison interviews"
+    ],
+    "Q104477705": [
+      "GB",
+      "University of Edinburgh Archive and Manuscript Collections"
+    ],
+    "Q1048694": [
+      "RU",
+      "Russian State Library"
+    ],
+    "Q106058221": [
+      "NL",
+      "LIMA"
+    ],
+    "Q106389280": [
+      "KW",
+      "Alsharekh Archive"
+    ],
+    "Q106477161": [
+      "US",
+      "Library of Congress Manuscript Division"
+    ],
+    "Q106719155": [
+      "RU",
+      "State Archive of Volvograd oblast"
+    ],
+    "Q108653830": [
+      "US",
+      "Hesburgh Libraries Rare Books & Special Collections"
+    ],
+    "Q108742272": [
+      "US",
+      "Onondaga Historical Association"
+    ],
+    "Q111068820": [
+      "US",
+      "Manuscripts, Archives and Rare Books Division"
+    ],
+    "Q1133733": [
+      "LV",
+      "National Library of Latvia"
+    ],
+    "Q113678597": [
+      "DE",
+      "Museum für Naturkunde Berlin, Archive"
+    ],
+    "Q1140429": [
+      "RU",
+      "State Historical Museum"
+    ],
+    "Q117812074": [
+      "CN",
+      "Hong Kong Baptist University Library Special Collections & Archives"
+    ],
+    "Q1206047": [
+      "DE",
+      "Deutsches Textarchiv"
+    ],
+    "Q120743753": [
+      "DE",
+      "Main Archive of v. Bodelschwinghschen Stiftungen Bethel"
+    ],
+    "Q123416488": [
+      "IT",
+      "Fondazione Cassa di Risparmio di Firenze"
+    ],
+    "Q12406834": [
+      "US",
+      "United States National Agricultural Library"
+    ],
+    "Q124856045": [
+      "LB",
+      "AUB University Libraries Archives & Special Collections"
+    ],
+    "Q131454": [
+      "US",
+      "Library of Congress"
+    ],
+    "Q1334270": [
+      "NO",
+      "Norwegian Maritime Museum"
+    ],
+    "Q1382579": [
+      "US",
+      "The Film-Makers' Cooperative"
+    ],
+    "Q1404526": [
+      "DE",
+      "Federal Archives-Military Archives"
+    ],
+    "Q141617289": [
+      "US",
+      "University of California, Riverside Library Special Collections & University Archives"
+    ],
+    "Q142084647": [
+      "IT",
+      "Del Frate - Ferrini Historical Archive"
+    ],
+    "Q1492436": [
+      "FR",
+      "Gallica"
+    ],
+    "Q1526131": [
+      "NL",
+      "Royal Library of the Netherlands"
+    ],
+    "Q1589622": [
+      "DE",
+      "Hauptstaatsarchiv Stuttgart"
+    ],
+    "Q1609326": [
+      "US",
+      "Smithsonian Libraries and Archives"
+    ],
+    "Q1610731": [
+      "DE",
+      "Landesarchiv Berlin"
+    ],
+    "Q1667757": [
+      "NL",
+      "International Institute of Social History"
+    ],
+    "Q1670994": [
+      "GB",
+      "National Library of Scotland"
+    ],
+    "Q1699233": [
+      "BE",
+      "Museum Mayer van den Bergh"
+    ],
+    "Q17082115": [
+      "AW",
+      "National Archives of Aruba"
+    ],
+    "Q172266": [
+      "US",
+      "Biodiversity Heritage Library"
+    ],
+    "Q18148823": [
+      "US",
+      "Carl Albert Center"
+    ],
+    "Q182542": [
+      "FR",
+      "Archives nationales"
+    ],
+    "Q1857081": [
+      "NL",
+      "Nationaal Archief"
+    ],
+    "Q188915": [
+      "IL",
+      "National Library of Israel"
+    ],
+    "Q189928": [
+      "DE",
+      "Berlin Central and Regional Library"
+    ],
+    "Q191228": [
+      "DE",
+      "ZKM Center for Art and Media Karlsruhe"
+    ],
+    "Q193563": [
+      "FR",
+      "Bibliothèque nationale de France"
+    ],
+    "Q19362414": [
+      "CH",
+      "Zofingen City Library"
+    ],
+    "Q1967876": [
+      "CZ",
+      "National Library of the Czech Republic"
+    ],
+    "Q2095464": [
+      "US",
+      "Vizcaya Museum and Gardens"
+    ],
+    "Q213678": [
+      "VA",
+      "Vatican Library"
+    ],
+    "Q2200595": [
+      "NL",
+      "North Holland Archives"
+    ],
+    "Q2256147": [
+      "FR",
+      "Bibliothèque de l'Arsenal"
+    ],
+    "Q2324720": [
+      "DE",
+      "Saxony State Archives Leipzig"
+    ],
+    "Q23308": [
+      "GB",
+      "British Library"
+    ],
+    "Q2418618": [
+      "IT",
+      "Casa Buonarroti"
+    ],
+    "Q24568958": [
+      "GB",
+      "University of Leeds Libraries"
+    ],
+    "Q245966": [
+      "PT",
+      "National Library of Portugal"
+    ],
+    "Q25509446": [
+      "EE",
+      "DIGAR"
+    ],
+    "Q2603503": [
+      "GB",
+      "Welsh Journals"
+    ],
+    "Q267566": [
+      "RU",
+      "National Library of Russia"
+    ],
+    "Q2720582": [
+      "ES",
+      "Royal Academy of History"
+    ],
+    "Q27302": [
+      "DE",
+      "German National Library"
+    ],
+    "Q2860546": [
+      "BR",
+      "Brazilian National Archives"
+    ],
+    "Q2901252": [
+      "IT",
+      "Biblioteca Palatina di Parma"
+    ],
+    "Q2901539": [
+      "IT",
+      "Library of the University of Bologna"
+    ],
+    "Q29577261": [
+      "BG",
+      "Central State Archives of Bulgaria"
+    ],
+    "Q304037": [
+      "AT",
+      "Austrian National Library"
+    ],
+    "Q338489": [
+      "IT",
+      "Accademia della Crusca"
+    ],
+    "Q338523": [
+      "IT",
+      "Accademia di San Luca"
+    ],
+    "Q3757738": [
+      "IT",
+      "Gallery of Costume"
+    ],
+    "Q383931": [
+      "BE",
+      "Royal Library of Belgium"
+    ],
+    "Q38945047": [
+      "US",
+      "National Archives at College Park"
+    ],
+    "Q460907": [
+      "IT",
+      "National Central Library of Florence"
+    ],
+    "Q461": [
+      "US",
+      "Internet Archive"
+    ],
+    "Q477675": [
+      "JP",
+      "National Diet Library"
+    ],
+    "Q4787285": [
+      "NZ",
+      "Archives New Zealand"
+    ],
+    "Q50325255": [
+      "US",
+      "New York Public Library Digital Collections"
+    ],
+    "Q518155": [
+      "US",
+      "National Archives and Records Administration"
+    ],
+    "Q51955019": [
+      "IT",
+      "BEIC Digital Library"
+    ],
+    "Q52556635": [
+      "GB",
+      "Sherardian Library of Plant Taxonomy"
+    ],
+    "Q533156": [
+      "IT",
+      "Villa Carlotta"
+    ],
+    "Q536580": [
+      "VA",
+      "Vatican Apostolic Archives"
+    ],
+    "Q539405": [
+      "CH",
+      "Cantonal library of Appenzell Ausserrhoden"
+    ],
+    "Q611833": [
+      "US",
+      "United States National Library of Medicine"
+    ],
+    "Q61604271": [
+      "NZ",
+      "Alexander Turnbull Library"
+    ],
+    "Q623578": [
+      "AU",
+      "National Library of Australia"
+    ],
+    "Q62578152": [
+      "US",
+      "Jerome Robbins Dance Division"
+    ],
+    "Q630461": [
+      "FR",
+      "Bibliothèque nationale et universitaire de Strasbourg"
+    ],
+    "Q631641": [
+      "BG",
+      "SS. Cyril and Methodius National Library"
+    ],
+    "Q63440986": [
+      "US",
+      "Cushing Memorial Library & Archives"
+    ],
+    "Q655507": [
+      "DE",
+      "Deutsche Fotothek"
+    ],
+    "Q666063": [
+      "GB",
+      "National Library of Wales"
+    ],
+    "Q66735651": [
+      "DE",
+      "Federal Archives (Koblenz)"
+    ],
+    "Q66735830": [
+      "DE",
+      "German Federal Archives (Berlin-Lichterfelde)"
+    ],
+    "Q669509": [
+      "CH",
+      "Burgerbibliothek of Berne"
+    ],
+    "Q6801297": [
+      "CA",
+      "McGill University Archives"
+    ],
+    "Q685753": [
+      "DE",
+      "German Federal Archives"
+    ],
+    "Q6941088": [
+      "GB",
+      "History of Science Museum"
+    ],
+    "Q7169704": [
+      "US",
+      "Perry-Castañeda Library Map Collection"
+    ],
+    "Q732353": [
+      "CN",
+      "National Library of China"
+    ],
+    "Q750403": [
+      "ES",
+      "Biblioteca Nacional de España"
+    ],
+    "Q7514812": [
+      "PL",
+      "Silesian Digital Library"
+    ],
+    "Q7789602": [
+      "CA",
+      "Thomas Fisher Rare Book Library"
+    ],
+    "Q7981192": [
+      "GB",
+      "Wellcome Library"
+    ],
+    "Q81165020": [
+      "GB",
+      "Cambridge University Library: Department of Manuscripts and University Archives"
+    ],
+    "Q814779": [
+      "US",
+      "Beinecke Rare Book & Manuscript Library"
+    ],
+    "Q815611": [
+      "IT",
+      "Biblioteca Ambrosiana"
+    ],
+    "Q8203644": [
+      "ES",
+      "Arxiu Històric de la Ciutat de Barcelona"
+    ],
+    "Q83565060": [
+      "US",
+      "UC San Diego Library Special Collections & Archives"
+    ],
+    "Q856423": [
+      "PL",
+      "National Library of Poland"
+    ],
+    "Q89059627": [
+      "US",
+      "Detroit Institute of Arts Research Library & Archives"
+    ],
+    "Q945496": [
+      "RS",
+      "National Library of Serbia"
+    ],
+    "Q948882": [
+      "BR",
+      "National Library of Brazil"
+    ],
+    "Q953058": [
+      "SE",
+      "National Library of Sweden"
+    ],
+    "Q95749609": [
+      "US",
+      "Manuscripts and Archives Division"
+    ],
+    "Q96156694": [
+      "US",
+      "University of Nevada, Las Vegas. Libraries. Special Collections and Archives"
+    ]
+  },
+  "international": 42222,
   "repositories": {
     "Q100380678": 1,
     "Q104477705": 1,

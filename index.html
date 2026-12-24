@@ -111,6 +111,35 @@
         الفترة التي تغطيها الوثيقة. تُستبعد السجلات التي تفتقر إلى البيانات
         المطلوبة.
       </p>
+      <div id="targetFilters">
+        <div class="targetColumns">
+          <fieldset id="countriesBox">
+            <legend>الدول <output></output></legend>
+            <div class="targetTools">
+              <input
+                type="search"
+                aria-label="تصفية الدول"
+                placeholder="الإمارات، الهند…"
+              /><button type="button" class="resetTargets">مسح</button>
+            </div>
+            <div class="chips"></div>
+            <div class="choices"></div>
+          </fieldset>
+          <fieldset id="archivesBox">
+            <legend>الأرشيفات <output></output></legend>
+            <div class="targetTools">
+              <input
+                type="search"
+                aria-label="تصفية الأرشيفات"
+                placeholder="بومباي، AGDA…"
+              /><button type="button" class="resetTargets">مسح</button>
+            </div>
+            <div class="chips"></div>
+            <div class="choices"></div>
+          </fieldset>
+        </div>
+        <p id="targetSummary" role="status"></p>
+      </div>
       <div class="advancedFields">
         <label
           >من سنة<input

@@ -78,7 +78,7 @@ async function readIndex(kind) {
     try {
       const r = await fetch(
         "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/" +
-          kind +
+          (kind === "international" ? "international-v2" : kind) +
           ".bin",
         {
           credentials: "omit",
@@ -136,7 +136,7 @@ function record(kind, row, lang) {
       year,
       language,
       category: subject || "نص رقمي",
-      source: collections[id][0],
+      source: collections[id]?.[0] || id,
       url: "https://archive.org/details/" + encodeURIComponent(key),
     };
   }
@@ -191,12 +191,19 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     cursor ||
     index.filter(
       ({ row, words }) =>
+        (!options.allowed ||
+          !["holdings", "international"].includes(kind) ||
+          options.allowed.has(row[0])) &&
         (tokens.every((t) => words.includes(t)) ||
           (alternate && words.includes(alternate))) &&
         (scope !== "manuscript" ||
           (kind === "international"
-            ? ["nplmedievalmanuscripts", "bplscarwm"].includes(row[0]) ||
-              manuscript.test(row[2] + " " + row[6])
+            ? [
+                "nplmedievalmanuscripts",
+                "bplscarwm",
+                "dharmarthtrustjkcollectionbyegangotri",
+                "bplmanuscriptcatalog",
+              ].includes(row[0]) || manuscript.test(row[2] + " " + row[6])
             : manuscript.test(row[1] + " " + row[2]))) &&
         (!(
           options.from ||
@@ -216,6 +223,22 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
             options,
           )),
     );
+  // Give each selected collection a place on the first page before repeating it.
+  if (
+    !cursor &&
+    options.allowed?.size > 1 &&
+    ["international", "holdings"].includes(kind)
+  ) {
+    const counts = new Map();
+    const rank = new Map();
+    for (const item of hits) {
+      const key = item.row[0],
+        n = counts.get(key) || 0;
+      rank.set(item, n);
+      counts.set(key, n + 1);
+    }
+    hits.sort((a, b) => rank.get(a) - rank.get(b));
+  }
   const offset = (page - 1) * 40;
   return {
     rows: hits

@@ -36,7 +36,7 @@ def combine(out):
     for key in json.loads(Path("collections.json").read_text()):
         with gzip.open(out/(key+'.bin')) as file:
             rows.extend([[key,*r] for r in json.load(file)])
-    pack(out.parent/'international.bin',rows)
+    pack(out.parent/'international-v2.bin',rows)
     print(len(rows),'records')
 
 

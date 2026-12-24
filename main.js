@@ -1,3 +1,4 @@
+import { setupTargets, planFor, targetNames } from "./targets.js";
 import {
   fields,
   readFilters,
@@ -290,6 +291,10 @@ const scopeMenu = $("#scope"),
 scopeMenu.innerHTML = Object.entries(scopes)
   .map(([k, v]) => `<option value="${k}">${v}</option>`)
   .join("");
+const targets = setupTargets((kind) =>
+  prefs.engines.some((e) => e.enabled && e.kind === kind),
+);
+let plan = null;
 function expand(open) {
   $("#advanced").hidden = !open;
   $("#toggleAdvanced").setAttribute("aria-expanded", String(open));
@@ -304,6 +309,7 @@ $("#clearAdvanced").onclick = () => {
   $("#filterError").textContent = "";
   languageMenu.value = "";
   scopeMenu.value = "all";
+  targets.restore();
   if (q && page === "نتائج البحث") $("#searchForm").requestSubmit();
 };
 function showLanguage(code) {
@@ -369,7 +375,10 @@ async function online(previous, append = false) {
     : prefs.engines
         .filter(
           (e) =>
-            e.enabled && e.kind !== "link" && supports(e.kind, scope, work),
+            e.enabled &&
+            e.kind !== "link" &&
+            (!plan || plan.has(e.kind)) &&
+            supports(e.kind, scope, work),
         )
         .flatMap((e) =>
           (e.kind === "apple" ? storefronts.slice(0, batchSize) : [""]).map(
@@ -386,7 +395,9 @@ async function online(previous, append = false) {
     return;
   }
   if (!engines.length) {
-    message = "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
+    message = plan
+      ? "لا توجد مصادر مفعّلة مطابقة للدول والأرشيفات ونوع المادة."
+      : "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
     return;
   }
   const digits = norm(q).replace(/\s/g, "");
@@ -423,6 +434,7 @@ async function online(previous, append = false) {
           work,
           language,
           ...advanced,
+          allowed: plan?.get(engine.kind),
           page: engine.page,
           country: engine.country,
         },
@@ -514,6 +526,8 @@ function go(
   language = config.language || "";
   scopeMenu.value = scope;
   advanced = readFilters(config.advanced || {});
+  plan = planFor(advanced);
+  targets.restore(advanced);
   for (const key of fields) $("#" + key).value = advanced[key] || "";
   $("#filterError").textContent = "";
   expand(Object.keys(advanced).length > 0);
@@ -526,7 +540,7 @@ function go(
   historyMessage = "";
   updating = false;
   rememberWhenDone = false;
-  usedOnly = used;
+  usedOnly = !plan && used;
   limit = 30;
   gradeFilter = sellerFilter = "";
   if (["#archives", "#settings", "#indexing"].includes(location.hash))
@@ -548,7 +562,7 @@ function go(
     else here.searchParams.delete("scope");
     if (query) here.searchParams.set("q", query);
     else here.searchParams.delete("q");
-    for (const k of [...fields, "language"]) {
+    for (const k of [...fields, "language", "countries", "archives"]) {
       const v = k === "language" ? language : advanced[k];
       if (query && v) here.searchParams.set(k, v);
       else here.searchParams.delete(k);
@@ -588,7 +602,7 @@ function render() {
       (page === "المحفوظات" && saved.includes(b.id))
     );
   });
-  if (page === "نتائج البحث" && !snapshot) {
+  if (page === "نتائج البحث" && !snapshot && !plan) {
     const words = norm(q).trim().split(/\s+/);
     const matches = inventory.filter((b) => {
       const fields = norm(
@@ -637,7 +651,8 @@ function render() {
       };
     }
   }
-  if (page === "نتائج البحث" && scope !== "all") {
+  if (page === "نتائج البحث" && plan) list = web.slice();
+  else if (page === "نتائج البحث" && scope !== "all") {
     if (scope === "journal")
       list = [...list.filter((b) => b.type === "المجلات"), ...web];
     else if (scope === "book")
@@ -664,7 +679,7 @@ function render() {
         ? '<div class="row"><span>' +
           esc(message) +
           `</span></div><div class="searchActions"><button id="remember">${savedQuery() ? "حفظ التغييرات" : "حفظ البحث"}</button><button class="retry" ${updating ? "disabled" : ""}>تحديث النتائج</button>${!updating && !snapshot && nextPages.length ? '<button id="loadPages">جلب المزيد من المصادر</button>' : ""}<button data-page="المحفوظات">السجل المحفوظ</button><span>${esc(historyMessage)}</span></div><div class="links">` +
-          anchors(links(q)) +
+          (plan ? "" : anchors(links(q))) +
           "</div>"
         : "";
   if (page === "نتائج البحث") {
@@ -680,16 +695,16 @@ function render() {
       : "";
 
     onlineBox.innerHTML =
-      `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))}</b>${scope === "all" || scope === "book" ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))} ${esc(targetNames(advanced))}</b>${!plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
       (scope === "translations"
         ? "<p>تعرض المكتبة المفتوحة الأعمال وطبعاتها حسب بيانات الفهرس. قد تشمل الطبعات اللغة الأصلية. اختر العمل ثم افتح طبعاته للتحقق من الترجمة.</p>"
         : "") +
       onlineBox.innerHTML +
       (q
         ? '<a class="directoryLink" href="#archives">استكشف دليل الأرشيفات والمكتبات ↗</a>' +
-          marketplace(q, usedOnly)
+          (plan ? "" : marketplace(q, usedOnly))
         : "") +
-      (inventoryError
+      (inventoryError && !plan
         ? "<p>تعذّر تحديث فهرس المستعمل. تظهر البيانات المحفوظة إن توفرت.</p>"
         : "");
   }
@@ -1073,8 +1088,8 @@ $("#hero form").onsubmit = (e) => {
   const raw = Object.fromEntries(
     fields.map((k) => [k, $("#" + k).value.trim()]),
   );
-  const selected = readFilters(raw);
-  let error = "";
+  const selected = readFilters({ ...raw, ...targets.read() });
+  let error = targets.validate();
   if ((raw.from && !selected.from) || (raw.to && !selected.to))
     error = "أدخل السنة بالأرقام من ١ إلى ٩٩٩٩.";
   else if (selected.from && selected.to && +selected.from > +selected.to)

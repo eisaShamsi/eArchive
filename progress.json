@@ -2,7 +2,7 @@
   "catalogues": {
     "bombay": {
       "official": 10,
-      "related": 2149,
+      "related": 2214,
       "updated": "2026-12-24"
     },
     "british": {
@@ -41,14 +41,63 @@
           "count": 50000,
           "shards": 128,
           "updated": "2026-12-24"
+        },
+        {
+          "start": 611,
+          "end": 640,
+          "count": 3000,
+          "shards": 16,
+          "updated": "2026-12-24"
         }
       ],
       "total": 2431178,
-      "next": 611,
+      "next": 641,
       "updated": "2026-12-24"
     }
   },
   "guides": {
+    "india.history.resource.89819": {
+      "title": "الفهرس الأبجدي لسجلات أمانة بومباي 1630–1780",
+      "pages": 188,
+      "mtime": "1784824951",
+      "updated": "2026-12-24"
+    },
+    "india.history.resource.70440": {
+      "title": "سجلات حكومة بومباي · عُمان ومسقط والبحرين والخليج",
+      "pages": 730,
+      "mtime": "1784575358",
+      "updated": "2026-12-24"
+    },
+    "india.history.resource.107787": {
+      "title": "فهرس رسائل أمانة بومباي والبرقيات وأوراق الدولة",
+      "pages": 134,
+      "mtime": "1784958051",
+      "updated": "2026-12-24"
+    },
+    "india.history.resource.88781": {
+      "title": "تقويم وثائق مراكز التجارة الإنجليزية في الهند 1630–1633",
+      "pages": 400,
+      "mtime": "1784813401",
+      "updated": "2026-12-24"
+    },
+    "india.history.resource.106549": {
+      "title": "سجلات حكومة بومباي · حضرموت والمستوطنات العربية في الأرخبيل الهندي",
+      "pages": 75,
+      "mtime": "1784936220",
+      "updated": "2026-12-24"
+    },
+    "india.history.resource.107503": {
+      "title": "سجلات حكومة بومباي · تاريخ اليمن وعدن",
+      "pages": 217,
+      "mtime": "1784953454",
+      "updated": "2026-12-24"
+    },
+    "india.history.resource.89045": {
+      "title": "مختارات من الرحلات واليوميات المحفوظة بأمانة بومباي",
+      "pages": 375,
+      "mtime": "1784817928",
+      "updated": "2026-12-24"
+    },
     "india.history.resource.107895": {
       "title": "قوائم وثائق مكتب سجلات بومباي 1720–1740",
       "pages": 200,
@@ -292,6 +341,116 @@
     "canadahongkonglibrary": {
       "count": 1112,
       "total": 1112,
+      "updated": "2026-12-24"
+    },
+    "bibliothequesaintegenevieve": {
+      "count": 4408,
+      "total": 4408,
+      "updated": "2026-12-24"
+    },
+    "lshtmlibrary": {
+      "count": 2294,
+      "total": 2294,
+      "updated": "2026-12-24"
+    },
+    "edinburghcitylibraries": {
+      "count": 8,
+      "total": 8,
+      "updated": "2026-12-24"
+    },
+    "kksu-ramtek-lib": {
+      "count": 3145,
+      "total": 3145,
+      "updated": "2026-12-24"
+    },
+    "dharmarthtrustjkcollectionbyegangotri": {
+      "count": 532,
+      "total": 532,
+      "updated": "2026-12-24"
+    },
+    "indian-muslim-library": {
+      "count": 58,
+      "total": 58,
+      "updated": "2026-12-24"
+    },
+    "bplmanuscriptcatalog": {
+      "count": 123,
+      "total": 123,
+      "updated": "2026-12-24"
+    },
+    "bplscerex": {
+      "count": 23,
+      "total": 23,
+      "updated": "2026-12-24"
+    },
+    "bplarchindex": {
+      "count": 105,
+      "total": 105,
+      "updated": "2026-12-24"
+    },
+    "nlmpublications": {
+      "count": 480,
+      "total": 480,
+      "updated": "2026-12-24"
+    },
+    "jcbargentina": {
+      "count": 1591,
+      "total": 1591,
+      "updated": "2026-12-24"
+    },
+    "jcbperu": {
+      "count": 1156,
+      "total": 1156,
+      "updated": "2026-12-24"
+    },
+    "jcbhaiti": {
+      "count": 1100,
+      "total": 1100,
+      "updated": "2026-12-24"
+    },
+    "jcbchile": {
+      "count": 399,
+      "total": 399,
+      "updated": "2026-12-24"
+    },
+    "jcbcolombia": {
+      "count": 90,
+      "total": 90,
+      "updated": "2026-12-24"
+    },
+    "jcburuguay": {
+      "count": 36,
+      "total": 36,
+      "updated": "2026-12-24"
+    },
+    "jcbvenezuela": {
+      "count": 20,
+      "total": 20,
+      "updated": "2026-12-24"
+    },
+    "jcbecuador": {
+      "count": 13,
+      "total": 13,
+      "updated": "2026-12-24"
+    },
+    "jcbpuertorico": {
+      "count": 17,
+      "total": 17,
+      "updated": "2026-12-24"
+    },
+    "jcbparaguay": {
+      "count": 1,
+      "total": 1,
+      "updated": "2026-12-24"
+    },
+    "jcbfrench": {
+      "count": 2155,
+      "total": 2155,
+      "updated": "2026-12-24"
+    },
+    "jcbindigenous": {
+      "count": 749,
+      "total": 749,
       "updated": "2026-12-24"
     }
   }

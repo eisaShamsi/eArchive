@@ -43,6 +43,15 @@ export function readFilters(input) {
     if (v && (!["from", "to"].includes(k) || (/^\d{1,4}$/.test(v) && +v > 0)))
       state[k] = v;
   }
+  for (const key of ["countries", "archives"]) {
+    const values = Array.isArray(input[key])
+      ? input[key]
+      : String(input[key] || "").split(",");
+    const ids = [
+      ...new Set(values.map((x) => String(x).trim()).filter(Boolean)),
+    ].sort();
+    if (ids.length) state[key] = ids;
+  }
   return state;
 }
 export function matches(b, { language, from, to, author, publisher, title }) {

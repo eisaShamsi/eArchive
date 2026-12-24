@@ -171,6 +171,7 @@ if args.only:
         metadata['repositories']=stats['repositories']
     (out/(args.only+'.json')).write_text(json.dumps(metadata,indent=2)+'\n')
 else:
+    stats["institutions"]={k:[world[k][0],world[k][2]] for k in stats['repositories']}
     with gzip.open(out/'international.bin') as f:
         stats['international']=len(json.load(f))
     Path('index-stats.json').write_text(json.dumps(stats,sort_keys=True,indent=2)+'\n')
