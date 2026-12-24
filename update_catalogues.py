@@ -20,13 +20,13 @@ QUERY = ('mediatype:texts AND (creator:("Bombay (Presidency)" OR "Bombay Governm
          'title:("Bombay Government" OR "Bombay Presidency" OR "Bombay Secretariat" OR "Bombay Archives"))')
 
 
-def fetch(url, **params):
+def fetch(url, binary=False, **params):
     if params:
         url += '?' + urlencode(params)
     raw = subprocess.check_output(['curl', '-fsSL', '--compressed', '--retry', '2',
-                                   '--max-time', '75', '--max-filesize', '10000000',
+                                   '--max-time', '75', '--max-filesize', '90000000',
                                    '-A', 'eArchive/1.0 (https://github.com/eisaShamsi/eArchive)', url])
-    return json.loads(raw) if params else raw.decode()
+    return raw if binary else json.loads(raw) if params else raw.decode()
 
 
 def clean(value):
@@ -118,7 +118,7 @@ def catalogue(out, state, pages, cache=None):
     buckets = [defaultdict(list) for _ in range(16)]
     rows = list(records.values())
     for i, row in enumerate(rows):
-        for word in words(' '.join(row)):
+        for word in sorted(words(' '.join(row))):
             buckets[sum(map(ord,word))%16][word].append(i)
     for i, bucket in enumerate(buckets):
         pack(group/f'words-{i}.bin', bucket)

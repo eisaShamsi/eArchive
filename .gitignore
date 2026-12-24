@@ -2,3 +2,4 @@ node_modules/
 dist/
 prices.json
 used.json
+__pycache__/
