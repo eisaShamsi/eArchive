@@ -1,7 +1,11 @@
+import { choices, rateDate } from "./currency.js";
+import { archive } from "./sources.js";
+import { storage as localStorage } from "./storage.js";
 import { groups, directory } from "./markets.js";
 import { defaults, esc, safe } from "./sources.js";
 import { setupCloud } from "./cloud.js";
 const kinds = {
+  archive: archive.name,
   library: "المكتبة المفتوحة",
   apple: "Apple Books • أمريكا",
   google: "Google Books",
@@ -12,8 +16,10 @@ const themes = { classic: "أخضر الأرشيف", night: "ليلي", blue: "�
 const fonts = { default: "وزير", amiri: "أميري", system: "خط الجهاز" };
 export const prefs = {
   theme: "classic",
+  currency: "AED",
+  revision: 2,
   font: "default",
-  engines: structuredClone(defaults),
+  engines: defaults.map((e) => ({ ...e })),
 };
 const key = "ear-settings";
 export function valid(config) {
@@ -26,6 +32,8 @@ export function valid(config) {
     throw Error();
   return {
     theme: config.theme,
+    currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
+    revision: 2,
     font: config.font,
     engines: config.engines.map(({ name, enabled, kind, url }) => {
       if (
@@ -53,7 +61,15 @@ export function valid(config) {
   };
 }
 try {
-  Object.assign(prefs, valid(JSON.parse(localStorage.getItem(key))));
+  const existing = JSON.parse(localStorage.getItem(key));
+  const previous = valid(existing);
+  if (
+    !existing.revision &&
+    previous.engines.some((e) => e.enabled && e.kind === "library") &&
+    previous.engines.length < 120
+  )
+    previous.engines.push({ ...archive });
+  Object.assign(prefs, previous);
 } catch {}
 export function apply() {
   document.documentElement.dataset.theme = prefs.theme;
@@ -71,6 +87,8 @@ export function setup() {
   const panel = document.querySelector("#preferences");
   panel.innerHTML = `<div class="row"><h2>التضبيطات</h2><button id="back">العودة للأرشيف ←</button></div>
  <section><h3>المظهر</h3><div class="fields"><label>الثيم<select id="theme">${options(themes)}</select></label><label>الخط<select id="font">${options(fonts)}</select></label></div></section>
+ <section><h3>الأسعار والعملة</h3><label>عملة العرض والمقارنة<select id="currency">${options(choices)}</select></label>
+ <p>التحويل تقريبي. يظهر السعر الأصلي في تفاصيل الكتاب، وتبقى العملات غير المدعومة كما هي.</p><p>أسعار الصرف من Frankfurter · <span id="rateDate">${rateDate()}</span></p></section>
  <section><h3>محركات البحث والمتاجر</h3>
  <p>يُرسل نص البحث إلى مصادر البيانات المفعّلة. تفتح روابط المتاجر عند الضغط عليها فقط. يبقى فهرس الأرشيف متاحًا دائمًا.</p>
  <label>تثبيت رابط بحث من دليل المتاجر<select id="preset"><option value="">اختر متجرًا أو فرعًا لإضافته</option>${Object.entries(
@@ -107,7 +125,7 @@ export function setup() {
   window.addEventListener("hashchange", route);
   route();
   $("#back").onclick = () => (location.hash = "");
-  for (const k of ["theme", "font"]) {
+  for (const k of ["theme", "font", "currency"]) {
     const select = $("#" + k);
     select.value = prefs[k];
     select.onchange = () => {
@@ -164,7 +182,7 @@ export function setup() {
   $("#cancel").onclick = () => (form.hidden = true);
   $("#reset").onclick = () => {
     if (confirm("استبدال القائمة الحالية بالمصادر الأصلية؟")) {
-      prefs.engines = structuredClone(defaults);
+      prefs.engines = defaults.map((e) => ({ ...e }));
       apply();
       draw();
     }

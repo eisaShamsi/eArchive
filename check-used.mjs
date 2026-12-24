@@ -52,7 +52,7 @@ try {
   await page.click("#used");
   await page.waitForSelector(".usedTag");
   await page.selectOption("#sellerFilter", "World of Books");
-  assert.match(await page.locator("article").first().innerText(), /GBP/);
+  assert.match(await page.locator("article").first().innerText(), /AED/);
   await page.selectOption("#sellerFilter", "");
   await page.fill("#hero input", query);
   await page.press("#hero input", "Enter");

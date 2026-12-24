@@ -1,4 +1,10 @@
+export const archive = {
+  name: "أرشيف الإنترنت",
+  kind: "archive",
+  enabled: true,
+};
 export const defaults = [
+  archive,
   { name: "المكتبة المفتوحة", kind: "library", enabled: true },
   { name: "Apple Books", kind: "apple", enabled: true },
   { name: "Google Books", kind: "google", enabled: true },
@@ -97,7 +103,14 @@ export function normalize(x) {
 }
 export async function search(engine, query, signal, key) {
   const q = encodeURIComponent(query);
+  const text = query.replace(/[\"\u0000-\u001f]/g, " ").trim();
+  const term = /^\d{10,13}$/.test(text)
+    ? 'isbn:"' + text + '"'
+    : '(title:"' + text + '" OR creator:"' + text + '")';
   const urls = {
+    archive:
+      "https://archive.org/advancedsearch.php?output=json&rows=16&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=publisher&q=" +
+      encodeURIComponent("mediatype:texts AND " + term),
     library:
       "https://openlibrary.org/search.json?limit=16&fields=key,title,author_name,cover_i,first_publish_year&q=" +
       q,
@@ -117,10 +130,21 @@ export async function search(engine, query, signal, key) {
     referrerPolicy: key ? "origin" : "no-referrer",
     cache: "no-store",
   });
-  if (!r.ok) throw Error();
+  if (!r.ok) throw Error(String(r.status));
   const data = await r.json();
   let rows;
-  if (engine.kind === "library")
+  if (engine.kind === "archive") {
+    const value = (x) => (Array.isArray(x) ? x.join("، ") : x);
+    rows = data.response.docs.map((d) => ({
+      title: value(d.title)?.replaceAll("_", " "),
+      author: value(d.creator),
+      year: d.year,
+      publisher: value(d.publisher),
+      url: "https://archive.org/details/" + encodeURIComponent(d.identifier),
+      cover:
+        "https://archive.org/services/img/" + encodeURIComponent(d.identifier),
+    }));
+  } else if (engine.kind === "library")
     rows = data.docs.map((d) => ({
       title: d.title,
       author: d.author_name?.join("، "),

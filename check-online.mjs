@@ -72,6 +72,8 @@ try {
   });
   await page.goto(process.env.APP_URL || "http://localhost:3000");
   await page.click("#settings");
+  assert.equal(await page.inputValue("#currency"), "AED");
+  await page.selectOption("#currency", "USD");
   await page.selectOption("#font", "system");
   await page.selectOption("#theme", "night");
   await page.click("#add");
@@ -79,13 +81,14 @@ try {
   await page.selectOption("[name=kind]", "json");
   await page.fill("[name=url]", "https://example.org/search?q={q}");
   await page.click("#editor button:first-child");
-  await page.click('[data-edit="6"]');
+  await page.click('[data-edit="7"]');
   await page.fill("[name=label]", "Bookstore");
   await page.click("#editor button:first-child");
   await page.reload();
+  assert.equal(await page.inputValue("#currency"), "USD");
   assert.equal(await page.inputValue("#theme"), "night");
   assert.equal(await page.inputValue("#font"), "system");
-  assert.equal(await page.locator(".engine").count(), 7);
+  assert.equal(await page.locator(".engine").count(), 8);
   await page.click("#back");
   await page.fill("#hero input", "Example");
   await page.press("#hero input", "Enter");
@@ -94,7 +97,7 @@ try {
   assert.equal(await page.locator("article strong").textContent(), title);
   await page.click(".item");
   assert.deepEqual(await page.locator("dialog a b").allTextContents(), [
-    "4 AED",
+    "1.09 USD",
     "6 USD",
     "8 USD",
   ]);
@@ -105,8 +108,8 @@ try {
   assert.equal(await page.locator("article strong").textContent(), title);
   await page.click("#settings");
   page.on("dialog", (d) => d.accept());
-  await page.click('[data-del="6"]');
-  assert.equal(await page.locator(".engine").count(), 6);
+  await page.click('[data-del="7"]');
+  assert.equal(await page.locator(".engine").count(), 7);
   const [file] = await Promise.all([
     page.waitForEvent("download"),
     page.click("#download"),
@@ -115,7 +118,7 @@ try {
   await page.waitForFunction(
     () =>
       document.querySelectorAll(".engine input:checked").length === 0 &&
-      document.querySelectorAll(".engine").length === 6,
+      document.querySelectorAll(".engine").length === 7,
   );
   assert.deepEqual(errors, []);
 } finally {

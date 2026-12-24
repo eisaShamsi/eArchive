@@ -1,3 +1,4 @@
+import {storage as localStorage} from "./storage.js";
 const load = (src) =>
   new Promise((resolve, reject) => {
     const s = document.createElement("script");

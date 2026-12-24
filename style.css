@@ -957,3 +957,18 @@ dialog time {
 #preferences select {
   max-width: 100%;
 }
+.quote {
+  margin-inline-start: auto;
+  text-align: end;
+  direction: ltr;
+}
+.quote b {
+  white-space: nowrap;
+}
+html[data-temporary] footer:before {
+  content: "التخزين المحلي غير متاح. التغييرات مؤقتة.";
+  display: block;
+}
+#currency {
+  max-width: 100%;
+}

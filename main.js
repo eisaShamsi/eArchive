@@ -1,3 +1,6 @@
+import { convert, display, refreshRates, rateDate } from "./currency.js";
+import saidia from "./saidia.json";
+import { storage as localStorage } from "./storage.js";
 import { marketplace } from "./markets.js";
 import "@fontsource-variable/vazirmatn";
 import "@fontsource/amiri/700.css";
@@ -61,16 +64,68 @@ const norm = (t) =>
     .replace(/ة/g, "ه")
     .replace(/[٠-٩]/g, (n) => "٠١٢٣٤٥٦٧٨٩".indexOf(n))
     .toLowerCase();
-const price = (p, c = "SAR") =>
-  p == null
-    ? "السعر غير متاح"
-    : p === 0
-      ? "مجاني"
-      : p + " " + (c === "SAR" ? "ر.س" : esc(c));
+const library = Object.entries(saidia).map(
+  ([id, [title, category, path, details]]) =>
+    normalize({
+      title,
+      category,
+      ...details,
+      source: "المكتبة السعيدية",
+      language: "العربية",
+      url: "https://alsaidia.com/node/" + id,
+      cover: "https://alsaidia.com" + path,
+    }),
+);
+const terms = (t) =>
+  norm(t)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+function relevance(book, query) {
+  const title = terms(book.title),
+    author = terms(book.author);
+  if (title === query || book.code === query) return 0;
+  if (title.startsWith(query + " ")) return 1;
+  if (title.includes(query) || author.includes(query)) return 2;
+  return query.split(" ").every((w) => (title + " " + author).includes(w))
+    ? 3
+    : 4;
+}
+const value = ([, p, , c]) => convert(p, c, prefs.currency);
+const price = (p, c = "SAR") => {
+  if (p == null) return "السعر غير متاح";
+  if (p === 0) return "مجاني";
+  const converted = convert(p, c, prefs.currency);
+  return converted == null
+    ? esc(display(p, c))
+    : display(converted, prefs.currency);
+};
+const compare = (a, b, direction = 1) => {
+  const x = value(a),
+    y = value(b);
+  if (a[1] == null || b[1] == null)
+    return Number(a[1] == null) - Number(b[1] == null);
+  if (x == null || y == null)
+    return x == null && y == null
+      ? a[3].localeCompare(b[3]) || (a[1] - b[1]) * direction
+      : Number(x == null) - Number(y == null);
+  return (x - y) * direction;
+};
+function best(offer, all) {
+  const peers = all.filter(
+    (o) =>
+      !o[5] &&
+      o[6] === offer[6] &&
+      (o[3] === offer[3] || (value(o) != null && value(offer) != null)),
+  );
+  return (
+    offer[1] != null &&
+    !offer[5] &&
+    peers.some((o) => compare(o, offer) > 0) &&
+    !peers.some((o) => compare(o, offer) < 0)
+  );
+}
 const money = (b) =>
-  b.offers
-    .filter((o) => o[1] != null)
-    .sort((a, b) => a[3].localeCompare(b[3]) || a[1] - b[1]);
+  b.offers.filter((o) => o[1] != null).sort((a, b) => compare(a, b));
 const first = (b) => money(b)[0] || [];
 const stamp = (t) =>
   Number.isFinite(Date.parse(t))
@@ -147,6 +202,12 @@ try {
 } catch {}
 async function refresh() {
   loadInventory();
+  refreshRates().then((updated) => {
+    if (!updated) return;
+    $("#rateDate").textContent = rateDate();
+    render();
+    if (dialog.open && current) detail(current);
+  });
   if (!navigator.onLine) return;
   try {
     const r = await fetch(feed, {
@@ -198,8 +259,14 @@ async function loadInventory() {
 function online() {
   const engines = prefs.engines.filter((e) => e.enabled && e.kind !== "link");
   const digits = norm(q).replace(/\s/g, "");
-  const query = /^\d{10,13}$/.test(digits) ? digits : q;
-  if (!engines.length || !q) return;
+  const query = /^\d{10,13}$/.test(digits)
+    ? digits
+    : q.replace(/[\u0640\u064B-\u0652]/g, "");
+  if (!q) return;
+  if (!engines.length) {
+    message = "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
+    return;
+  }
   if (!navigator.onLine) {
     message = "أنت دون اتصال. تظهر نتائج الأرشيف المحفوظة.";
     return;
@@ -220,7 +287,12 @@ function online() {
       engine.kind === "google" ? localStorage.getItem("books-key") : "",
     )
       .then((results) => rows.push(...results))
-      .catch(() => failed.push(engine.name))
+      .catch((error) =>
+        failed.push(
+          engine.name +
+            (error?.message === "429" ? " (تجاوز حصة الطلبات)" : ""),
+        ),
+      )
       .finally(() => {
         clearTimeout(timeout);
         if (run.signal.aborted) return;
@@ -252,6 +324,12 @@ function go(p, query = "", used = false) {
   q = query;
   input.value = query;
   if (page === "نتائج البحث") online();
+  const here = new URL(location.href);
+  if (here.searchParams.has("q") && here.searchParams.get("q") !== query) {
+    if (query) here.searchParams.set("q", query);
+    else here.searchParams.delete("q");
+    history.replaceState(null, "", here);
+  }
   offset = 0;
   sort = "";
   render();
@@ -293,6 +371,17 @@ function render() {
       );
       return words.every((w) => fields.includes(w));
     });
+    if (!usedOnly && terms(q)) {
+      const keywords = terms(q).split(" ");
+      list.push(
+        ...library.filter((b) => {
+          const fields = terms(
+            [b.title, b.category, b.author, b.publisher].join(" "),
+          );
+          return keywords.every((w) => fields.includes(w));
+        }),
+      );
+    }
     const usedResults = merge([
       ...matches,
       ...web.filter((b) => b.condition === "used"),
@@ -380,12 +469,18 @@ function render() {
         }))
         .filter((b) => b.offers.length);
   }
+  if (!sort && page === "نتائج البحث" && q) {
+    const query = terms(q);
+    list = list
+      .map((book) => ({ book, score: relevance(book, query) }))
+      .sort((a, b) => a.score - b.score)
+      .map((hit) => hit.book);
+  }
   if (sort)
     list.sort((a, b) =>
       sort === "name"
         ? a.title.localeCompare(b.title, "ar")
-        : (first(a)[3] || "zzz").localeCompare(first(b)[3] || "zzz") ||
-          (first(a)[1] - first(b)[1]) * (sort === "low" ? 1 : -1),
+        : compare(first(a), first(b), sort === "low" ? 1 : -1),
     );
   $("main h2").innerHTML = home
     ? icon("sparkles") + "مختارات الأرشيف"
@@ -431,10 +526,10 @@ function detail(b) {
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "مصادر الكتاب"}</h3>
- ${offers.map(([name, p, url, c, time, failed, grade]) => `<a target="_blank" rel="noopener noreferrer" href="${esc(b.id === 720 ? "./reading.html" : safe(url))}"><span>${esc(name)}${grade ? " · " + esc(grade) : ""}${p !== 0 ? `<time>${stamp(time)}${failed ? " · تعذّر آخر تحديث" : ""}</time>` : ""}</span>${p != null && !failed && available.some((o) => !o[5] && o[6] === grade && o[3] === c && o[1] > p) && !available.some((o) => o[6] === grade && o[3] === c && o[1] < p) ? "<small>أفضل سعر</small>" : ""}<b>${p == null ? "نفد المخزون" : price(p, c)}</b>${icon("external-link")}</a>`).join("")}
+ ${offers.map(([name, p, url, c, time, failed, grade]) => `<a target="_blank" rel="noopener noreferrer" href="${esc(b.id === 720 ? "./reading.html" : safe(url))}"><span>${esc(name)}${grade ? " · " + esc(grade) : ""}${p !== 0 ? `<time>${stamp(time)}${failed ? " · تعذّر آخر تحديث" : ""}</time>` : ""}</span>${best([name, p, url, c, time, failed, grade], available) ? "<small>أفضل سعر</small>" : ""}<span class="quote"><b>${p == null ? "نفد المخزون" : price(p, c)}</b>${p && c !== prefs.currency && convert(p, c, prefs.currency) != null ? `<time>${esc(display(p, c))}</time>` : ""}</span>${icon("external-link")}</a>`).join("")}
  ${anchors(refs)}
  ${!offers.length ? "<p>لم يوفّر المصدر سعرًا لهذا العنوان.</p>" : ""}
- ${available.some((o) => o[1]) ? `<p>${b.condition === "used" ? "تُقارن العروض من درجة الحالة نفسها. تحقّق من حالة النسخة والشحن والتوفر لدى البائع." : b.refs ? "الأسعار وقت البحث. قد تختلف الطبعات حسب المتجر." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} تُقارن الأسعار داخل العملة نفسها. تحقّق من السعر عند الشراء.</p>` : ""}
+ ${available.some((o) => o[1]) ? `<p>${b.condition === "used" ? "تُقارن العروض من درجة الحالة نفسها. تحقّق من حالة النسخة والشحن والتوفر لدى البائع." : b.refs ? "الأسعار وقت البحث. قد تختلف الطبعات حسب المتجر." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} التحويل تقريبي حسب أسعار Frankfurter بتاريخ ${rateDate()}. تحقّق من السعر عند الشراء.</p>` : ""}
  ${b.refs ? '<button class="retry">بحث جديد عن العنوان</button>' : ""}
  ${stores.length ? '<h3>ابحث في المتاجر والمكتبات</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.type === "الكتب" ? marketplace(b.code || b.title, b.condition === "used") : ""}`;
@@ -512,15 +607,25 @@ document.onkeydown = (e) => {
   }
 };
 setup();
-render();
+const requested = new URLSearchParams(location.search)
+  .get("q")
+  ?.trim()
+  .slice(0, 240);
+if (requested && location.hash !== "#settings") {
+  go("نتائج البحث", requested);
+  $("main").scrollIntoView();
+} else render();
 refresh();
 window.addEventListener("hashchange", () => {
   if (location.hash === "#settings") controller?.abort();
   else if (page === "نتائج البحث") go(page, q, usedOnly);
+  else render();
 });
 setInterval(refresh, 3600000);
 window.addEventListener("online", refresh);
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(console.warn);
+  navigator.serviceWorker
+    .register("./sw.js", { updateViaCache: "none" })
+    .catch(console.warn);
 }

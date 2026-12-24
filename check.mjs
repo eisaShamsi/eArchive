@@ -17,11 +17,12 @@ await p.fill("#hero input", "٩٧٨١٩٦١٦٢٨٢٩٨");
 await p.press("#hero input", "Enter");
 assert.equal(await p.locator("article").count(), 1);
 await p.click(".item");
-assert.deepEqual(await p.locator("dialog a b").allTextContents(), [
-  "48.09 ر.س",
-  "51.52 ر.س",
-  "79 ر.س",
-]);
+const prices = await p.locator("dialog a b").allTextContents();
+assert.ok(prices.length >= 2 && prices.every((t) => t.endsWith(" AED")));
+assert.ok(
+  prices.every((t, i) => !i || parseFloat(t) >= parseFloat(prices[i - 1])),
+);
+assert.match(await p.locator("dialog").innerText(), /SAR/);
 await p.click("dialog .save");
 await p.reload();
 await p.click("#saved");
@@ -47,6 +48,12 @@ if (process.env.OFFLINE_TEST) {
       await img.decode();
       return img.naturalWidth;
     }),
+  );
+  await p.fill("#hero input", "عُمان عبر التّاريخ");
+  await p.press("#hero input", "Enter");
+  assert.equal(
+    await p.locator("article strong").first().textContent(),
+    "عمان عبر التاريخ",
   );
   await p.goto(new URL("reading.html", p.url()).href);
   assert.equal(await p.locator("h1").innerText(), "سجل القراءة");

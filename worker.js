@@ -11,7 +11,8 @@ self.addEventListener("install", (event) => {
         cache.addAll(
           [...assets].map((url) => new Request(url, { cache: "reload" })),
         ),
-      ),
+      )
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -34,6 +35,19 @@ self.addEventListener("fetch", (event) => {
   url.search = "";
   const key = url.href === root ? root + "index.html" : url.href;
   if (!assets.has(key)) return;
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      (async () => {
+        try {
+          const response = await fetch(event.request, { cache: "no-cache" });
+          if (response.ok) return response;
+        } catch {}
+        const cache = await caches.open(cacheName);
+        return (await cache.match(key)) || Response.error();
+      })(),
+    );
+    return;
+  }
   event.respondWith(
     caches
       .open(cacheName)
