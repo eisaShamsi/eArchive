@@ -38,7 +38,7 @@ if __name__=='__main__':
                 total+=1
             except Exception as exc:
                 print(book['id'],name,type(exc).__name__)
-                if url in previous: result[url]=previous[url]
+                if url in previous: result[url]={**previous[url], 'failed': True}
             time.sleep(1)
     print('Verified',total)
     if not total: raise SystemExit(1)
