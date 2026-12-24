@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar-AE" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,8 +8,8 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <link rel="icon" href="./icon-192.png" />
     <title>أرشيف عيسى | eArchive</title>
-    <script type="module" crossorigin src="./assets/index-DfA32vJa.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-LmEfU_8Z.css">
+    <script type="module" crossorigin src="./assets/index-Co_49uTH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D84wBb-e.css">
   </head>
   <body>
     <header>
@@ -50,12 +50,29 @@
       <div class="wrap hero">
         <div class="intro">
           <h1>اكتشف <em>كتابك القادم</em></h1>
-          <p>ابحث بين الكتب والمجلات والمطبوعات، وقارن الأسعار بين المتاجر.</p>
+          <p>ابحث في كتب العالم ومخطوطاته ودورياته وأبحاثه، وقارن الأسعار.</p>
+          <div class="scopeBar">
+            <select id="scope" aria-label="نوع المادة"></select
+            ><select id="language" hidden aria-label="لغة الطبعة">
+              <option value="">كل اللغات</option>
+              <option value="ara">العربية</option>
+              <option value="eng">الإنجليزية</option>
+              <option value="fre">الفرنسية</option>
+              <option value="ger">الألمانية</option>
+              <option value="spa">الإسبانية</option>
+              <option value="tur">التركية</option>
+              <option value="per">الفارسية</option>
+              <option value="urd">الأردية</option>
+              <option value="rus">الروسية</option>
+              <option value="chi">الصينية</option>
+              <option value="other">لغة أخرى…</option></select
+            ><span>كل البلدان</span>
+          </div>
           <form>
             <i data-lucide="search"></i
             ><input
               type="search"
-              placeholder="ابحث بعنوان الكتاب، اسم المؤلف، أو ISBN"
+              placeholder="عنوان، مؤلف، موضوع، مؤسسة أو ISBN"
               aria-label="البحث"
             /><button>بحث</button>
           </form>
@@ -77,7 +94,11 @@
       <button hidden id="more">عرض المزيد</button>
     </main>
     <footer>
-      أرشيف عيسى &nbsp; · &nbsp; eArchive<button id="about">حول التطبيق</button>
+      أرشيف عيسى &nbsp; · &nbsp; eArchive · الإمارات العربية المتحدة<button
+        id="about"
+      >
+        حول التطبيق
+      </button>
     </footer>
     <dialog></dialog>
   </body>
