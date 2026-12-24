@@ -107,7 +107,7 @@ export function setup() {
  <label>نوع المصدر<select name="kind">${options(kinds)}</select></label>
  <label id="urlBox">رابط HTTPS يتضمن {q} مكان عبارة البحث<input name="url" dir="ltr" placeholder="https://example.com/search?q={q}"></label>
  <small id="help"></small><div class="actions"><button>حفظ</button><button type="button" id="cancel">إلغاء</button></div></form>
- </section><section id="cloud"></section>`;
+ </section><section id="cloud"></section><button id="aboutPrefs">حول التطبيق</button>`;
   const $ = (s) => panel.querySelector(s);
   $("#booksKey").value = localStorage.getItem("books-key") || "";
   $("#setKey").onclick = () => {
@@ -124,7 +124,9 @@ export function setup() {
   };
   window.addEventListener("hashchange", route);
   route();
-  $("#back").onclick = () => (location.hash = "");
+  $("#back").onclick = () => {
+    location.hash = "";
+  };
   for (const k of ["theme", "font", "currency"]) {
     const select = $("#" + k);
     select.value = prefs[k];

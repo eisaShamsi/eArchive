@@ -1,3 +1,11 @@
+import {
+  records,
+  keyFor,
+  initializeHistory,
+  saveSearch,
+  forgetSearch,
+  historyPanel,
+} from "./search-history.js";
 import { convert, display, refreshRates, rateDate } from "./currency.js";
 import saidia from "./saidia.json";
 import { storage as localStorage } from "./storage.js";
@@ -201,7 +209,7 @@ try {
   updatePrices(JSON.parse(localStorage.quotes || "{}"));
 } catch {}
 async function refresh() {
-  loadInventory();
+  const inventoryTask = loadInventory();
   refreshRates().then((updated) => {
     if (!updated) return;
     $("#rateDate").textContent = rateDate();
@@ -222,7 +230,10 @@ async function refresh() {
     if (dialog.open && current)
       detail(visible.find((b) => b.id === current.id) || current);
     localStorage.quotes = JSON.stringify(data);
-  } catch {}
+  } catch {
+  } finally {
+    await inventoryTask;
+  }
 }
 let gradeFilter = "",
   sellerFilter = "",
@@ -256,63 +267,119 @@ async function loadInventory() {
   }
   if (page === "نتائج البحث") render();
 }
-function online() {
+let snapshot = null,
+  results = [],
+  updating = false,
+  historyMessage = "",
+  rememberWhenDone = false;
+const searchState = () => ({ q, sort, usedOnly, gradeFilter, sellerFilter });
+function savedQuery() {
+  const key = keyFor(searchState());
+  return records.find((r) => r.key === key);
+}
+async function remember() {
+  const state = searchState();
+  try {
+    await saveSearch(state, results);
+    if (keyFor(state) === keyFor(searchState()))
+      historyMessage = "تم الحفظ في المحفوظات";
+  } catch {
+    historyMessage =
+      "تعذّر الحفظ. تحقق من مساحة الجهاز وإذن التخزين في المتصفح.";
+  }
+  render();
+}
+function recall(record, update) {
+  go("نتائج البحث", record.q, record.usedOnly, record, update);
+  $("main").scrollIntoView({ behavior: "smooth" });
+}
+async function online(previous) {
   const engines = prefs.engines.filter((e) => e.enabled && e.kind !== "link");
-  const digits = norm(q).replace(/\s/g, "");
-  const query = /^\d{10,13}$/.test(digits)
-    ? digits
-    : q.replace(/[\u0640\u064B-\u0652]/g, "");
   if (!q) return;
+  if (!navigator.onLine) {
+    message = previous
+      ? "أنت دون اتصال. احتفظنا بالنتائج السابقة."
+      : "أنت دون اتصال. تظهر نتائج الأرشيف المحفوظة.";
+    return;
+  }
   if (!engines.length) {
     message = "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
     return;
   }
-  if (!navigator.onLine) {
-    message = "أنت دون اتصال. تظهر نتائج الأرشيف المحفوظة.";
-    return;
-  }
+  const digits = norm(q).replace(/\s/g, "");
+  const query = /^\d{10,13}$/.test(digits)
+    ? digits
+    : q.replace(/[\u0640\u064B-\u0652]/g, "");
   const run = (controller = new AbortController());
   const rows = [],
     failed = [];
-  let left = engines.length;
+  updating = true;
   message = "جارٍ البحث في المكتبات والمتاجر…";
-  for (const engine of engines) {
+  const requests = engines.map(async (engine) => {
     const request = new AbortController();
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
     const timeout = setTimeout(() => request.abort(), 12000);
-    search(
-      engine,
-      query,
-      request.signal,
-      engine.kind === "google" ? localStorage.getItem("books-key") : "",
-    )
-      .then((results) => rows.push(...results))
-      .catch((error) =>
-        failed.push(
-          engine.name +
-            (error?.message === "429" ? " (تجاوز حصة الطلبات)" : ""),
-        ),
-      )
-      .finally(() => {
-        clearTimeout(timeout);
-        if (run.signal.aborted) return;
-        left--;
-        web = merge(rows).sort(
-          (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
-        );
-
-        message = left
-          ? "جارٍ البحث في المكتبات والمتاجر…"
-          : "نتائج الإنترنت • " +
-            web.length +
-            (failed.length ? " · تعذّر الاتصال بـ " + failed.join("، ") : "");
-        render();
-      });
+    try {
+      const data = await search(
+        engine,
+        query,
+        request.signal,
+        engine.kind === "google" ? localStorage.getItem("books-key") : "",
+      );
+      if (run.signal.aborted) return;
+      rows.push(...data);
+      web = merge(rows).sort(
+        (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
+      );
+      if (!previous) render();
+    } catch (error) {
+      failed.push(
+        engine.name + (error?.message === "429" ? " (تجاوز حصة الطلبات)" : ""),
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
+  });
+  if (previous)
+    requests.push(
+      Promise.race([
+        refresh(),
+        new Promise((resolve) => setTimeout(resolve, 12000)),
+      ]),
+    );
+  await Promise.all(requests);
+  if (run.signal.aborted) return;
+  updating = false;
+  const keep = previous && failed.length === engines.length;
+  if (!keep) snapshot = null;
+  message = keep
+    ? "تعذّر التحديث. احتفظنا بالنتائج السابقة."
+    : "نتائج الإنترنت • " + web.length;
+  if (failed.length) message += " · تعذّر الاتصال بـ " + failed.join("، ");
+  render();
+  if (!keep && (previous || rememberWhenDone)) {
+    if (
+      previous &&
+      failed.length &&
+      !results.length &&
+      previous.results.length
+    ) {
+      snapshot = previous;
+      message =
+        "لم تصل نتائج جديدة من المصادر المتاحة. احتفظنا بالنتائج السابقة.";
+      render();
+    } else if (!previous || previous.key === keyFor(searchState()))
+      await remember();
   }
+  if (!run.signal.aborted) rememberWhenDone = false;
 }
 const save = (b) =>
   `<button class="save" aria-label="${saved.includes(b.id) ? "إزالة من المحفوظات" : "حفظ"} ${esc(b.title)}" aria-pressed="${saved.includes(b.id)}" data-save="${esc(b.id)}">${icon("bookmark")}</button>`;
-function go(p, query = "", used = false) {
+function go(p, query = "", used = false, record = null, update = false) {
+  snapshot = record;
+  historyMessage = "";
+  updating = false;
+  rememberWhenDone = false;
   usedOnly = used;
   limit = 30;
   gradeFilter = sellerFilter = "";
@@ -323,7 +390,11 @@ function go(p, query = "", used = false) {
   page = p;
   q = query;
   input.value = query;
-  if (page === "نتائج البحث") online();
+  sort = record?.sort || "";
+  gradeFilter = record?.gradeFilter || "";
+  sellerFilter = record?.sellerFilter || "";
+  if (record && !update) message = "نتائج محفوظة بتاريخ " + stamp(record.time);
+  else if (page === "نتائج البحث") online(record);
   const here = new URL(location.href);
   if (here.searchParams.has("q") && here.searchParams.get("q") !== query) {
     if (query) here.searchParams.set("q", query);
@@ -331,7 +402,6 @@ function go(p, query = "", used = false) {
     history.replaceState(null, "", here);
   }
   offset = 0;
-  sort = "";
   render();
 }
 function render() {
@@ -363,7 +433,7 @@ function render() {
       (page === "المحفوظات" && saved.includes(b.id))
     );
   });
-  if (page === "نتائج البحث") {
+  if (page === "نتائج البحث" && !snapshot) {
     const words = norm(q).trim().split(/\s+/);
     const matches = inventory.filter((b) => {
       const fields = norm(
@@ -412,6 +482,7 @@ function render() {
       };
     }
   }
+  if (snapshot) list = [...snapshot.results];
   if (page === "المحفوظات")
     list.push(
       ...stored
@@ -419,13 +490,15 @@ function render() {
         .map((b) => inventory.find((item) => item.id === b.id) || b),
     );
   $("#online").innerHTML =
-    page === "نتائج البحث" && q
-      ? '<div class="row"><span>' +
-        esc(message) +
-        '</span><button class="retry">تحديث البحث</button></div><div class="links">' +
-        anchors(links(q)) +
-        "</div>"
-      : "";
+    page === "المحفوظات"
+      ? historyPanel(stamp)
+      : page === "نتائج البحث" && q
+        ? '<div class="row"><span>' +
+          esc(message) +
+          `</span></div><div class="searchActions"><button id="remember">${savedQuery() ? "حفظ التغييرات" : "حفظ البحث"}</button><button class="retry" ${updating ? "disabled" : ""}>تحديث النتائج</button><button data-page="المحفوظات">السجل المحفوظ</button><span>${esc(historyMessage)}</span></div><div class="links">` +
+          anchors(links(q)) +
+          "</div>"
+        : "";
   if (page === "نتائج البحث") {
     const onlineBox = $("#online");
     const usedBooks = list.filter((b) => b.condition === "used");
@@ -452,6 +525,8 @@ function render() {
     grades.value = gradeFilter;
     sellers.value = sellerFilter;
     grades.onchange = sellers.onchange = () => {
+      historyMessage = "";
+      rememberWhenDone = false;
       gradeFilter = grades.value;
       sellerFilter = sellers.value;
       limit = 30;
@@ -482,6 +557,7 @@ function render() {
         ? a.title.localeCompare(b.title, "ar")
         : compare(first(a), first(b), sort === "low" ? 1 : -1),
     );
+  results = list;
   $("main h2").innerHTML = home
     ? icon("sparkles") + "مختارات الأرشيف"
     : (usedOnly ? "كتب مستعملة" : page) +
@@ -517,7 +593,25 @@ function render() {
     `<div class="empty">${message.startsWith("جار") ? "يرجى الانتظار…" : page === "المحفوظات" ? "لم تحفظ أي عنوان بعد." : "لم نجد نتائج مطابقة. جرّب عنوانًا آخر أو اسم المؤلف."}<button data-page="الرئيسية">العودة للرئيسية</button></div>`;
   icons();
 }
+function about() {
+  current = null;
+  dialog.setAttribute("aria-labelledby", "aboutTitle");
+  dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
+ <section class="about">
+ <img src="./icon-192.png" alt="" width="62" height="62"><h3 dir="ltr">eArchive</h3>
+ <svg class="uae" role="img" aria-label="علم دولة الإمارات العربية المتحدة" viewBox="0 0 12 6"><path fill="#009639" d="M0 0h12v2H0z"/><path fill="#fff" d="M0 2h12v2H0z"/><path fill="#000" d="M0 4h12v2H0z"/><path fill="#EF3340" d="M0 0h3v6H0z"/></svg>
+ <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b></p>
+ </section>`;
+  icons();
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+dialog.addEventListener("close", () => {
+  if (location.hash === "#about")
+    history.replaceState(null, "", location.pathname + location.search);
+});
 function detail(b) {
+  dialog.removeAttribute("aria-labelledby");
   current = b;
   const available = money(b),
     offers = [...available, ...b.offers.filter((o) => o[1] == null)];
@@ -550,7 +644,26 @@ document.onclick = (e) => {
     limit += 30;
     render();
   }
+  if (btn.id === "remember") {
+    rememberWhenDone = updating;
+    return remember();
+  }
+  if (btn.dataset.openSearch != null)
+    return recall(records[+btn.dataset.openSearch], false);
+  if (btn.dataset.updateSearch != null)
+    return recall(records[+btn.dataset.updateSearch], true);
+  if (btn.dataset.deleteSearch != null) {
+    const r = records[+btn.dataset.deleteSearch];
+    if (confirm("حذف البحث المحفوظ «" + r.q + "»؟"))
+      forgetSearch(r)
+        .then(render)
+        .catch(() => alert("تعذّر حذف البحث."));
+    return;
+  }
   if (btn.dataset.condition) {
+    if (snapshot) return go(page, q, btn.dataset.condition === "used");
+    historyMessage = "";
+    rememberWhenDone = false;
     gradeFilter = sellerFilter = "";
     usedOnly = btn.dataset.condition === "used";
     limit = 30;
@@ -564,8 +677,15 @@ document.onclick = (e) => {
     offset = (offset + Number(step) + catalog.length) % catalog.length;
     render();
   }
+  if (btn.id === "about" || btn.id === "aboutPrefs") return about();
   if (btn.id === "settings") location.hash = "settings";
   if (btn.classList.contains("retry")) {
+    if (!dialog.open) {
+      const r = savedQuery();
+      if (r) return recall(r, true);
+      refresh();
+      return go(page, q, usedOnly);
+    }
     const title = dialog.open ? current.title : q;
     const used = dialog.open ? current.condition === "used" : usedOnly;
     dialog.close();
@@ -607,6 +727,10 @@ document.onkeydown = (e) => {
   }
 };
 setup();
+initializeHistory().then(() => {
+  if (page === "المحفوظات" || q) render();
+});
+if (location.hash === "#about") about();
 const requested = new URLSearchParams(location.search)
   .get("q")
   ?.trim()
@@ -617,8 +741,10 @@ if (requested && location.hash !== "#settings") {
 } else render();
 refresh();
 window.addEventListener("hashchange", () => {
+  if (location.hash === "#about") return about();
+  if (dialog.open && !current) dialog.close();
   if (location.hash === "#settings") controller?.abort();
-  else if (page === "نتائج البحث") go(page, q, usedOnly);
+  else if (page === "نتائج البحث") go(page, q, usedOnly, snapshot);
   else render();
 });
 setInterval(refresh, 3600000);

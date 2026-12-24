@@ -33,6 +33,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   url.search = "";
+  url.hash = "";
   const key = url.href === root ? root + "index.html" : url.href;
   if (!assets.has(key)) return;
   if (event.request.mode === "navigate") {

@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node check.mjs && node check-online.mjs && node check-used.mjs",
+    "test": "node check.mjs && node check-online.mjs && node check-used.mjs && node check-history.mjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build && node build-worker.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort"
@@ -17,6 +17,7 @@
     "@azure/msal-browser": "^4.30.0",
     "@fontsource-variable/vazirmatn": "^5.3.1",
     "@fontsource/amiri": "^5.3.1",
+    "idb-keyval": "^6.3.0",
     "lucide": "^1.96.0"
   },
   "devDependencies": {

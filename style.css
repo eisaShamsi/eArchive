@@ -972,3 +972,109 @@ html[data-temporary] footer:before {
 #currency {
   max-width: 100%;
 }
+.about {
+  text-align: center;
+  padding: 18px 0;
+}
+.about img {
+  border-radius: 14px;
+}
+.about h3 {
+  display: block;
+  font:
+    bold 2rem Georgia,
+    serif;
+  margin: 5px 0 24px;
+}
+.about .uae {
+  display: block;
+  margin: auto;
+  width: 108px;
+  height: 54px;
+  box-shadow: 0 1px 6px #0002;
+}
+.about p {
+  color: inherit;
+  font-size: 1rem;
+  margin-top: 18px;
+}
+.about b {
+  display: block;
+  margin-top: 6px;
+}
+footer button {
+  margin: 12px auto;
+  color: var(--muted, #143b34);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#aboutPrefs {
+  margin-top: 12px;
+  width: 100%;
+}
+.searchActions,
+.historyEntry,
+.historyEntry > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.searchActions {
+  margin-top: 12px;
+}
+.history {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--panel, white);
+  border-radius: 16px;
+}
+.history h3 {
+  margin: 0 0 12px;
+}
+.historyEntry {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  justify-content: space-between;
+}
+.searchActions button,
+.historyEntry > div button {
+  font-size: 14px;
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  border-radius: 9px;
+}
+.historyEntry button:hover,
+.searchActions button:hover {
+  color: #ad7b2f;
+}
+#remember {
+  background: var(--green);
+  color: white;
+}
+.searchActions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.historyEntry .openSearch {
+  display: grid;
+  text-align: start;
+  justify-items: start;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.openSearch bdi {
+  font-size: 18px;
+  font-weight: bold;
+}
+.openSearch small {
+  font-size: 14px;
+}
+.history h3,
+.openSearch bdi {
+  color: var(--muted, #143b34);
+}
+#online .searchActions button {
+  flex: 0 1 auto;
+}

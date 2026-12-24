@@ -30,6 +30,19 @@ assert.equal(await p.locator("article").count(), 1);
 await p.click("#cats");
 await p.click('[data-page="روايات"]');
 assert.equal(await p.locator("article").count(), 3);
+await p.click("#about");
+assert.equal(await p.locator("dialog .about h3").textContent(), "eArchive");
+assert.equal(await p.locator("dialog .uae").count(), 1);
+await p.keyboard.press("Escape");
+await p.click("#settings");
+await p.click("#aboutPrefs");
+assert.match(
+  await p.locator("dialog").innerText(),
+  /عيسى بن راشد الحصان الشامسي/,
+);
+await p.click("#close");
+await p.click("#back");
+await p.waitForSelector("main");
 if (process.env.OFFLINE_TEST) {
   await p.waitForFunction(
     () => navigator.serviceWorker.controller !== null,
