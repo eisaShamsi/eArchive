@@ -13,8 +13,8 @@ for (const width of [1440, 390, 320]) {
   await p.evaluate(() => document.fonts.ready);
   assert.equal(await p.evaluate(() => document.body.scrollWidth), width);
 }
-await p.fill("input", "٩٧٨١٩٦١٦٢٨٢٩٨");
-await p.press("input", "Enter");
+await p.fill("#hero input", "٩٧٨١٩٦١٦٢٨٢٩٨");
+await p.press("#hero input", "Enter");
 assert.equal(await p.locator("article").count(), 1);
 await p.click(".item");
 assert.deepEqual(await p.locator("dialog a b").allTextContents(), [
@@ -39,8 +39,8 @@ if (process.env.OFFLINE_TEST) {
   await p.reload();
   await p.click("#saved");
   assert.equal(await p.locator("article").count(), 1);
-  await p.fill("input", "حنان لاشين");
-  await p.press("input", "Enter");
+  await p.fill("#hero input", "حنان لاشين");
+  await p.press("#hero input", "Enter");
   await p.waitForSelector("article img");
   assert.ok(
     await p.locator("article img").evaluate(async (img) => {

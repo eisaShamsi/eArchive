@@ -37,9 +37,14 @@
           <span>أرشيف عيسى<small>eArchive</small></span>
         </button>
         <nav></nav>
-        <button id="saved"><i data-lucide="bookmark"></i>المحفوظات</button>
+        <div class="tools">
+          <button id="settings" aria-label="التضبيطات" title="التضبيطات">
+            <i data-lucide="settings"></i></button
+          ><button id="saved"><i data-lucide="bookmark"></i>المحفوظات</button>
+        </div>
       </div>
     </header>
+    <section id="preferences" class="wrap" hidden></section>
     <section id="hero">
       <div class="wrap hero">
         <div class="intro">
@@ -66,6 +71,7 @@
         <h2></h2>
         <div id="controls"></div>
       </div>
+      <div id="online" role="status"></div>
       <div id="grid"></div>
     </main>
     <footer>أرشيف عيسى &nbsp; · &nbsp; eArchive</footer>

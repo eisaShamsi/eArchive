@@ -11,7 +11,10 @@ import {
   ExternalLink,
   Scale,
   Sparkles,
+  Settings,
 } from "lucide";
+import { prefs, setup } from "./settings.js";
+import { esc, safe, link, merge, normalize, search } from "./sources.js";
 import catalog from "./catalog.json";
 catalog.forEach((book) => book.offers.sort((a, b) => a[1] - b[1]));
 const icons = () =>
@@ -26,13 +29,14 @@ const icons = () =>
       ExternalLink,
       Scale,
       Sparkles,
+      Settings,
     },
   });
 const $ = (s) => document.querySelector(s);
 const icon = (name) => `<i data-lucide="${name}"></i>`;
 const nav = $("nav"),
   grid = $("#grid"),
-  input = $("input"),
+  input = $("#hero input"),
   dialog = $("dialog");
 const types = ["الرئيسية", "الكتب", "المجلات", "المطبوعات"];
 const categories = [...new Set(catalog.map((b) => b.category))];
@@ -56,17 +60,161 @@ const norm = (t) =>
     .replace(/ة/g, "ه")
     .replace(/[٠-٩]/g, (n) => "٠١٢٣٤٥٦٧٨٩".indexOf(n))
     .toLowerCase();
-const price = (p) => (p ? p + " ر.س" : "مجاني");
+const price = (p, c = "SAR") =>
+  p == null
+    ? "السعر غير متاح"
+    : p === 0
+      ? "مجاني"
+      : p + " " + (c === "SAR" ? "ر.س" : esc(c));
+const money = (b) =>
+  b.offers
+    .filter((o) => o[1] != null)
+    .sort((a, b) => a[3].localeCompare(b[3]) || a[1] - b[1]);
+const first = (b) => money(b)[0] || [];
+const stamp = (t) =>
+  Number.isFinite(Date.parse(t))
+    ? new Date(t).toLocaleString("ar-EG", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      })
+    : "سعر أرشيفي";
+const links = (query) =>
+  prefs.engines
+    .filter((e) => e.enabled && e.kind === "link")
+    .map((e) => [e.name, link(e, query)]);
+const anchors = (items) =>
+  items
+    .map(
+      ([name, url]) =>
+        `<a target="_blank" rel="noopener noreferrer" href="${esc(safe(url))}">${esc(name)} ${icon("external-link")}</a>`,
+    )
+    .join("");
 const cover = (b) =>
   b.id === 720
     ? '<div class="paper">سجل القراءة<br>✦</div>'
-    : `<img src="./${b.id}.${b.id === 719 ? "webp" : "jpg"}" alt="غلاف ${b.title}">`;
+    : typeof b.id === "string"
+      ? `<div class="fallback">${esc(b.title)}</div>${safe(b.cover) ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(safe(b.cover))}" alt="${esc(b.title)}">` : ""}`
+      : `<img src="./${esc(b.id)}.${b.id === 719 ? "webp" : "jpg"}" alt="غلاف ${esc(b.title)}">`;
+document.addEventListener(
+  "error",
+  (e) => {
+    if (e.target.matches?.(".fallback + img")) e.target.remove();
+  },
+  true,
+);
+let visible = [],
+  web = [],
+  stored = [],
+  message = "",
+  controller,
+  current;
+try {
+  for (const b of JSON.parse(localStorage.webSaved || "[]")) {
+    const clean = normalize({ ...b, url: b.refs[0][1], source: b.refs[0][0] });
+    if (clean && clean.id === b.id) {
+      clean.refs = b.refs.filter((r) => safe(r[1]));
+      clean.offers = b.offers.filter(
+        (o) =>
+          safe(o[2]) &&
+          Number.isFinite(o[1]) &&
+          o[1] >= 0 &&
+          typeof o[3] === "string" &&
+          /^[A-Z]{3}$/.test(o[3]),
+      );
+      stored.push(clean);
+    }
+  }
+} catch {}
+const feed =
+  "https://raw.githubusercontent.com/eisaShamsi/eArchive/prices/prices.json";
+function updatePrices(data) {
+  for (const b of catalog) {
+    b.offers = b.offers.map(([name, p, url, c = "SAR", time, failed]) => {
+      const o = data[url];
+      return o &&
+        Number.isFinite(o.price) &&
+        o.price > 0 &&
+        Date.parse(o.checked) >= (Date.parse(time) || 0)
+        ? [name, o.available ? o.price : null, url, c, o.checked, o.failed]
+        : [name, p, url, c, time, failed];
+    });
+  }
+}
+updatePrices({});
+try {
+  updatePrices(JSON.parse(localStorage.quotes || "{}"));
+} catch {}
+async function refresh() {
+  if (!navigator.onLine) return;
+  try {
+    const r = await fetch(feed, {
+      cache: "no-store",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    });
+    if (!r.ok) return;
+    const data = await r.json();
+    updatePrices(data);
+    render();
+    if (dialog.open && current)
+      detail(visible.find((b) => b.id === current.id) || current);
+    localStorage.quotes = JSON.stringify(data);
+  } catch {}
+}
+function online() {
+  const engines = prefs.engines.filter((e) => e.enabled && e.kind !== "link");
+  const digits = norm(q).replace(/\s/g, "");
+  const query = /^\d{10,13}$/.test(digits) ? digits : q;
+  if (!engines.length || !q) return;
+  if (!navigator.onLine) {
+    message = "أنت دون اتصال. تظهر نتائج الأرشيف المحفوظة.";
+    return;
+  }
+  const run = (controller = new AbortController());
+  const rows = [],
+    failed = [];
+  let left = engines.length;
+  message = "جارٍ البحث في المكتبات والمتاجر…";
+  for (const engine of engines) {
+    const request = new AbortController();
+    run.signal.addEventListener("abort", () => request.abort(), { once: true });
+    const timeout = setTimeout(() => request.abort(), 12000);
+    search(
+      engine,
+      query,
+      request.signal,
+      engine.kind === "google" ? localStorage.getItem("books-key") : "",
+    )
+      .then((results) => rows.push(...results))
+      .catch(() => failed.push(engine.name))
+      .finally(() => {
+        clearTimeout(timeout);
+        if (run.signal.aborted) return;
+        left--;
+        web = merge(rows).sort(
+          (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
+        );
+
+        message = left
+          ? "جارٍ البحث في المكتبات والمتاجر…"
+          : "نتائج الإنترنت • " +
+            web.length +
+            (failed.length ? " · تعذّر الاتصال بـ " + failed.join("، ") : "");
+        render();
+      });
+  }
+}
 const save = (b) =>
-  `<button class="save" aria-label="${saved.includes(b.id) ? "إزالة من المحفوظات" : "حفظ"} ${b.title}" aria-pressed="${saved.includes(b.id)}" data-save="${b.id}">${icon("bookmark")}</button>`;
+  `<button class="save" aria-label="${saved.includes(b.id) ? "إزالة من المحفوظات" : "حفظ"} ${esc(b.title)}" aria-pressed="${saved.includes(b.id)}" data-save="${esc(b.id)}">${icon("bookmark")}</button>`;
 function go(p, query = "") {
+  if (location.hash === "#settings") location.hash = "";
+  controller?.abort();
+  web = [];
+  message = "";
   page = p;
   q = query;
   input.value = query;
+  if (page === "نتائج البحث") online();
   offset = 0;
   sort = "";
   render();
@@ -100,13 +248,47 @@ function render() {
       (page === "المحفوظات" && saved.includes(b.id))
     );
   });
+  if (page === "نتائج البحث") {
+    for (const entry of web) {
+      const i =
+        entry.format === "book" && entry.code
+          ? list.findIndex((b) => b.code === entry.code)
+          : -1;
+      if (i < 0) {
+        list.push(entry);
+        continue;
+      }
+      const local = list[i];
+      list[i] = {
+        ...local,
+        refs: entry.refs,
+        offers: [
+          ...local.offers,
+          ...entry.offers.filter(
+            (o) => !local.offers.some((other) => other[2] === o[2]),
+          ),
+        ],
+      };
+    }
+  }
+  if (page === "المحفوظات")
+    list.push(...stored.filter((b) => saved.includes(b.id)));
+  $("#online").innerHTML =
+    page === "نتائج البحث" && q
+      ? '<div class="row"><span>' +
+        esc(message) +
+        '</span><button class="retry">تحديث البحث</button></div><div class="links">' +
+        anchors(links(q)) +
+        "</div>"
+      : "";
   if (sort)
     list.sort((a, b) =>
       sort === "name"
         ? a.title.localeCompare(b.title, "ar")
-        : (a.offers[0][1] - b.offers[0][1]) * (sort === "low" ? 1 : -1),
+        : (first(a)[3] || "zzz").localeCompare(first(b)[3] || "zzz") ||
+          (first(a)[1] - first(b)[1]) * (sort === "low" ? 1 : -1),
     );
-  $("h2").innerHTML = home
+  $("main h2").innerHTML = home
     ? icon("sparkles") + "مختارات الأرشيف"
     : page + " <small>(" + list.length + ")</small>";
   $("#controls").innerHTML = home
@@ -115,32 +297,42 @@ function render() {
   if (home)
     list = [...list.slice(offset), ...list.slice(0, offset)].slice(0, 5);
   else {
-    $("select").value = sort;
-    $("select").onchange = (e) => {
+    $("#controls select").value = sort;
+    $("#controls select").onchange = (e) => {
       sort = e.target.value;
       render();
     };
   }
+  visible = list;
   grid.innerHTML =
     list
       .map(
         (b) => `<article>
- <button class="item" data-id="${b.id}">
+ <button class="item" data-id="${esc(b.id)}">
  <span class="shelf"><span class="book">${cover(b)}</span></span>
- <strong>${b.title}</strong><span class="author">${b.author}</span>
- <span class="cost"><b>${price(b.offers[0][1])}</b><span>${b.offers.length > 1 ? "قارن الأسعار" : "التفاصيل"} ${icon("arrow-left")}</span></span>
+ <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc(b.refs.map((r) => r[0]).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
+ <span class="cost"><b>${price(first(b)[1], first(b)[3])}</b><span>${money(b).length > 1 ? "قارن الأسعار" : "التفاصيل"} ${icon("arrow-left")}</span></span>
  </button>${save(b)}</article>`,
       )
       .join("") ||
-    `<div class="empty">${page === "المحفوظات" ? "لم تحفظ أي عنوان بعد." : "لم نجد نتائج مطابقة. جرّب عنوانًا آخر أو اسم المؤلف."}<button data-page="الرئيسية">العودة للرئيسية</button></div>`;
+    `<div class="empty">${message.startsWith("جار") ? "يرجى الانتظار…" : page === "المحفوظات" ? "لم تحفظ أي عنوان بعد." : "لم نجد نتائج مطابقة. جرّب عنوانًا آخر أو اسم المؤلف."}<button data-page="الرئيسية">العودة للرئيسية</button></div>`;
   icons();
 }
 function detail(b) {
+  current = b;
+  const available = money(b),
+    offers = [...available, ...b.offers.filter((o) => o[1] == null)];
+  const refs = (b.refs || []).filter((r) => !offers.some((o) => o[2] === r[1]));
+  const stores = b.type === "الكتب" ? links(b.code || b.title) : [];
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
- <div class="info"><div class="book">${cover(b)}</div><div><small>${b.type} / ${b.category}</small><h2>${b.title}</h2>${b.author}<p>الناشر — ${b.publisher}<br>اللغة — العربية<br><bdi>${b.code ? (b.code.startsWith("978") ? "ISBN " : "GTIN ") + b.code : ""}</bdi></p></div></div>
- <h3>${icon("scale")}${b.offers.length > 1 ? "مقارنة الأسعار" : b.offers[0][1] ? "مكان الشراء" : "النسخة الرقمية"}</h3>
- ${b.offers.map(([name, p, url], i) => `<a href="${url}" target="_blank" rel="noopener">${name} ${!i && b.offers.length > 1 ? "<small>أفضل سعر</small>" : ""}<b>${price(p)}</b>${icon("external-link")}</a>`).join("")}
- ${b.offers[0][1] ? "<p>الأسعار محفوظة من صفحات المتاجر ولا تشمل الشحن. تحقّق من السعر والتوفر قبل الشراء.</p>" : ""}`;
+ <div class="info"><div class="book">${cover(b)}</div><div><small>${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "مصادر الكتاب"}</h3>
+ ${offers.map(([name, p, url, c, time, failed]) => `<a target="_blank" rel="noopener noreferrer" href="${esc(b.id === 720 ? "./reading.html" : safe(url))}"><span>${esc(name)}${p !== 0 ? `<time>${stamp(time)}${failed ? " · تعذّر آخر تحديث" : ""}</time>` : ""}</span>${p != null && !failed && available.some((o) => !o[5] && o[3] === c && o[1] > p) && !available.some((o) => o[3] === c && o[1] < p) ? "<small>أفضل سعر</small>" : ""}<b>${p == null ? "نفد المخزون" : price(p, c)}</b>${icon("external-link")}</a>`).join("")}
+ ${anchors(refs)}
+ ${!offers.length ? "<p>لم يوفّر المصدر سعرًا لهذا العنوان.</p>" : ""}
+ ${available.some((o) => o[1]) ? `<p>${b.refs ? "الأسعار وقت البحث. قد تختلف الطبعات حسب المتجر." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} تُقارن الأسعار داخل العملة نفسها. تحقّق من السعر عند الشراء.</p>` : ""}
+ ${b.refs ? '<button class="retry">بحث جديد عن العنوان</button>' : ""}
+ ${stores.length ? '<h3>ابحث في المتاجر والمكتبات</h3><div class="links">' + anchors(stores) + "</div>" : ""}`;
   icons();
   if (!dialog.open) dialog.showModal();
 }
@@ -159,17 +351,34 @@ document.onclick = (e) => {
     offset = (offset + Number(step) + catalog.length) % catalog.length;
     render();
   }
-  if (id) detail(catalog.find((b) => b.id === +id));
-  if (s) {
-    saved = saved.includes(+s) ? saved.filter((x) => x !== +s) : [...saved, +s];
+  if (btn.id === "settings") location.hash = "settings";
+  if (btn.classList.contains("retry")) {
+    const title = dialog.open ? current.title : q;
+    dialog.close();
+    go("نتائج البحث", title);
+  }
+  const book = dialog.open
+    ? current
+    : visible.find((b) => String(b.id) === (s || id));
+  if (id && book) detail(book);
+  if (s && book) {
+    saved = saved.includes(book.id)
+      ? saved.filter((x) => x !== book.id)
+      : [...saved, book.id];
+    stored = stored.filter((x) => x.id !== book.id);
+    if (typeof book.id === "string" && saved.includes(book.id))
+      stored.push(book);
     try {
-      localStorage.setItem("saved", JSON.stringify(saved));
-    } catch {}
+      localStorage.webSaved = JSON.stringify(stored);
+      localStorage.saved = JSON.stringify(saved);
+    } catch {
+      alert("تعذّر حفظ القائمة على هذا الجهاز.");
+    }
     render();
-    if (dialog.open) detail(catalog.find((b) => b.id === +s));
+    if (dialog.open) detail(book);
   }
 };
-$("form").onsubmit = (e) => {
+$("#hero form").onsubmit = (e) => {
   e.preventDefault();
   go("نتائج البحث", input.value.trim());
   $("main").scrollIntoView({ behavior: "smooth" });
@@ -183,7 +392,15 @@ document.onkeydown = (e) => {
     $("#cats").setAttribute("aria-expanded", false);
   }
 };
+setup();
 render();
+refresh();
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#settings") controller?.abort();
+  else if (page === "نتائج البحث") go(page, q);
+});
+setInterval(refresh, 3600000);
+window.addEventListener("online", refresh);
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(console.warn);

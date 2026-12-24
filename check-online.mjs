@@ -1,0 +1,123 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({
+  executablePath: "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+try {
+  const page = await browser.newPage({
+    serviceWorkers: "block",
+    viewport: { width: 360, height: 820 },
+  });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const title = "Example <b>Book</b>";
+  const google = {
+    items: [
+      {
+        volumeInfo: {
+          title,
+          authors: ["Writer"],
+          infoLink: "https://books.google.com/example",
+          industryIdentifiers: [
+            { type: "ISBN_13", identifier: "9780000000001" },
+          ],
+        },
+        saleInfo: {
+          isEbook: true,
+          retailPrice: { amount: 6, currencyCode: "USD" },
+        },
+      },
+    ],
+  };
+  const apple = {
+    results: [
+      {
+        trackName: title,
+        artistName: "Writer",
+        trackViewUrl: "https://books.apple.com/example",
+        price: 8,
+        currency: "USD",
+      },
+    ],
+  };
+  const custom = {
+    results: [
+      {
+        title,
+        author: "Writer",
+        format: "ebook",
+        url: "https://example.org/book",
+        price: 4,
+        currency: "AED",
+      },
+    ],
+  };
+  await page.route(/^https:/, (route) => {
+    const host = new URL(route.request().url()).hostname;
+    const json = {
+      "www.googleapis.com": google,
+      "itunes.apple.com": apple,
+      "example.org": custom,
+      "raw.githubusercontent.com": {},
+    }[host];
+    return json
+      ? route.fulfill({
+          body: JSON.stringify(json),
+          contentType: "application/json",
+          headers: { "Access-Control-Allow-Origin": "*" },
+        })
+      : route.abort();
+  });
+  await page.goto(process.env.APP_URL || "http://localhost:3000");
+  await page.click("#settings");
+  await page.selectOption("#font", "system");
+  await page.selectOption("#theme", "night");
+  await page.click("#add");
+  await page.fill("[name=label]", "Test");
+  await page.selectOption("[name=kind]", "json");
+  await page.fill("[name=url]", "https://example.org/search?q={q}");
+  await page.click("#editor button:first-child");
+  await page.click('[data-edit="6"]');
+  await page.fill("[name=label]", "Bookstore");
+  await page.click("#editor button:first-child");
+  await page.reload();
+  assert.equal(await page.inputValue("#theme"), "night");
+  assert.equal(await page.inputValue("#font"), "system");
+  assert.equal(await page.locator(".engine").count(), 7);
+  await page.click("#back");
+  await page.fill("#hero input", "Example");
+  await page.press("#hero input", "Enter");
+  await page.getByText(/نتائج الإنترنت/).waitFor();
+  assert.equal(await page.locator("article").count(), 1);
+  assert.equal(await page.locator("article strong").textContent(), title);
+  await page.click(".item");
+  assert.deepEqual(await page.locator("dialog a b").allTextContents(), [
+    "4 AED",
+    "6 USD",
+    "8 USD",
+  ]);
+  assert.equal(await page.locator("dialog a small").count(), 1);
+  await page.click("dialog .save");
+  await page.reload();
+  await page.click("#saved");
+  assert.equal(await page.locator("article strong").textContent(), title);
+  await page.click("#settings");
+  page.on("dialog", (d) => d.accept());
+  await page.click('[data-del="6"]');
+  assert.equal(await page.locator(".engine").count(), 6);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.click("#download"),
+  ]);
+  await page.setInputFiles("#file", await file.path());
+  await page.waitForFunction(
+    () =>
+      document.querySelectorAll(".engine input:checked").length === 0 &&
+      document.querySelectorAll(".engine").length === 6,
+  );
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}

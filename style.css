@@ -601,3 +601,277 @@ a small {
     gap: 2px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.tools,
+.actions,
+.links,
+.fields,
+.engine,
+.engine label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#settings {
+  padding: 8px;
+  color: var(--gold);
+}
+#preferences {
+  max-width: 830px;
+  padding: 36px 0;
+}
+#preferences section {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel, #fff);
+  padding: 24px;
+  margin: 20px 0;
+}
+#preferences h3 {
+  margin: 0 0 12px;
+}
+#preferences p,
+#online,
+.engine small,
+time,
+#grid article small {
+  font-size: 14px;
+  color: var(--muted, #526c65);
+}
+#preferences button,
+.retry,
+.links a {
+  border: 1px solid var(--line);
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#preferences button:hover,
+.links a:hover,
+.retry:hover {
+  background: var(--line);
+}
+.engine {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.engine label {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.engine small,
+time,
+#grid article small {
+  display: block;
+}
+#preferences input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #0b6856;
+}
+#preferences input:not([type="checkbox"]),
+#preferences select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+}
+.fields label {
+  flex: 1;
+}
+#preferences form {
+  display: block;
+  background: transparent;
+  box-shadow: none;
+  padding: 16px 0;
+  color: inherit;
+}
+#preferences form:focus-within {
+  outline: none;
+}
+#preferences input:focus {
+  outline: 2px solid #be9856;
+}
+#preferences form label,
+details label {
+  display: block;
+  margin: 14px 0;
+}
+.actions,
+.links {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+#preferences .actions button:first-child {
+  background: var(--green);
+  color: white;
+}
+summary {
+  cursor: pointer;
+  margin-top: 20px;
+}
+#online:not(:empty) {
+  margin-bottom: 24px;
+}
+#online button,
+.engine button {
+  flex: none;
+}
+.links a {
+  font-size: 14px;
+  color: inherit;
+}
+.links svg {
+  width: 15px;
+}
+.fallback {
+  position: absolute;
+  inset: 0;
+  background: #14433d;
+  color: #fdd692;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 10px;
+  overflow: hidden;
+  font: 700 19px Amiri;
+}
+.fallback + img {
+  position: absolute;
+  inset: 0;
+}
+.item strong,
+.author,
+#grid article small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.author:empty:before {
+  content: "—";
+}
+.info > div:last-child,
+dialog a {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+dialog a b,
+dialog a small {
+  flex: none;
+}
+dialog a {
+  flex-wrap: wrap;
+}
+dialog time {
+  font-size: 12px;
+}
+[data-font="amiri"] body {
+  font-family: Amiri, serif;
+}
+[data-font="system"] body,
+[data-font="system"] h1 {
+  font-family: system-ui, sans-serif;
+}
+[data-theme="blue"] {
+  --green: #153755;
+  --gold: #ffcc89;
+}
+[data-theme="blue"] #hero {
+  background: linear-gradient(100deg, #255677, var(--green));
+}
+[data-theme="blue"] body {
+  color: #163957;
+  background: #f2f7fb;
+}
+[data-theme="night"] {
+  color-scheme: dark;
+  --panel: #1a2827;
+  --green: #112a26;
+  --line: #374944;
+  --muted: #b5cac2;
+}
+[data-theme="night"] body {
+  background: #0e1918;
+  color: #f6f2df;
+}
+[data-theme="night"] :is(dialog, .menu div, #controls button, #close, select) {
+  background: var(--panel);
+  color: #f6f2df;
+}
+[data-theme="night"] .author,
+[data-theme="night"] dialog p {
+  color: var(--muted);
+}
+[data-theme="night"] .shelf {
+  background: #243734;
+}
+[data-theme="night"] :is(.save, a small, .paper) {
+  color: #123b32;
+}
+[data-theme="night"] #hero form {
+  color-scheme: light;
+}
+[data-theme="night"] #hero input {
+  color: #123b32;
+}
+[data-theme="night"] #hero form button {
+  color: #123b32;
+}
+@media (max-width: 970px) {
+  nav {
+    gap: 12px;
+  }
+  .tools {
+    gap: 4px;
+  }
+}
+@media (max-width: 650px) {
+  #preferences section {
+    padding: 14px;
+  }
+  #preferences button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .engine,
+  .engine label {
+    gap: 6px;
+  }
+  .engine small {
+    font-size: 12px;
+  }
+  .tools {
+    gap: 0;
+  }
+  #settings {
+    padding: 6px;
+  }
+  #saved {
+    padding: 7px;
+  }
+  .item .cost {
+    flex-wrap: wrap;
+  }
+  #preferences h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 380px) {
+  #brand {
+    font-size: 18px;
+  }
+  #saved {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #brand svg {
+    width: 35px;
+  }
+}
