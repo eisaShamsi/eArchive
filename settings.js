@@ -1,3 +1,4 @@
+import { shops } from "./shops.js";
 import { choices, rateDate } from "./currency.js";
 import { archive } from "./sources.js";
 import { storage as localStorage } from "./storage.js";
@@ -5,6 +6,7 @@ import { groups, directory } from "./markets.js";
 import { defaults, esc, safe } from "./sources.js";
 import { setupCloud } from "./cloud.js";
 const kinds = {
+  ...Object.fromEntries(Object.entries(shops).map(([k, [name]]) => [k, name])),
   archive: archive.name,
   library: "المكتبة المفتوحة",
   apple: "Apple Books",
@@ -20,7 +22,7 @@ const fonts = { default: "وزير", amiri: "أميري", system: "خط الجه
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 3,
+  revision: 4,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -44,14 +46,20 @@ export function valid(config) {
       (e) => e.kind !== "link" || !legacy.includes(e.url),
     );
     const enabled = engines.some((e) => e.enabled && e.kind !== "link");
-    for (const e of defaults.slice(4))
+    for (const e of defaults.slice(4, 7))
+      if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
+        engines.push({ ...e, enabled });
+  }
+  if (!(config.revision >= 4)) {
+    const enabled = engines.some((e) => e.enabled && e.kind !== "link");
+    for (const e of defaults.filter((e) => Object.hasOwn(shops, e.kind)))
       if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
         engines.push({ ...e, enabled });
   }
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 3,
+    revision: 4,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (
@@ -108,7 +116,7 @@ export function setup() {
  <section><h3>الأسعار والعملة</h3><label>عملة العرض والمقارنة<select id="currency">${options(choices)}</select></label>
  <p>التحويل تقريبي. يظهر السعر الأصلي في تفاصيل الكتاب، وتبقى العملات غير المدعومة كما هي.</p><p>أسعار الصرف من Frankfurter · <span id="rateDate">${rateDate()}</span></p></section>
  <section><h3>محركات البحث والمتاجر</h3>
- <p>يُرسل نص البحث إلى مصادر البيانات المفعّلة. تفتح روابط المتاجر عند الضغط عليها فقط. يبقى فهرس الأرشيف متاحًا دائمًا.</p>
+ <p>يُرسل نص البحث إلى مصادر البيانات المفعّلة. تبحث المتاجر المدمجة مباشرة عن الأسعار. تفتح روابط البحث الخارجي عند الضغط عليها فقط. يبقى فهرس الأرشيف متاحًا دائمًا.</p>
  <label>تثبيت رابط بحث من دليل المتاجر<select id="preset"><option value="">اختر متجرًا أو فرعًا لإضافته</option>${Object.entries(
    groups,
  )

@@ -1,3 +1,4 @@
+import { shops, shopSearch } from "./shops.js";
 import { endpoint, researchRows, scopes } from "./research.js";
 export const archive = {
   name: "أرشيف الإنترنت",
@@ -12,6 +13,11 @@ export const defaults = [
   { name: "Crossref", kind: "crossref", enabled: true },
   { name: "DataCite", kind: "datacite", enabled: true },
   { name: "ROR", kind: "ror", enabled: true },
+  ...Object.entries(shops).map(([kind, [name]]) => ({
+    name,
+    kind,
+    enabled: true,
+  })),
 ];
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -103,6 +109,22 @@ export function normalize(x) {
 }
 export async function search(engine, query, signal, key, options) {
   const { page, scope, work, country } = options;
+  if (Object.hasOwn(shops, engine.kind)) {
+    const { rows, next } = await shopSearch(
+      engine.kind,
+      query,
+      signal,
+      engine.cursor,
+      options.code,
+    );
+    return {
+      items: rows
+        .map((row) => normalize({ ...row, source: engine.name }))
+        .filter(Boolean),
+      more: !!next,
+      cursor: next,
+    };
+  }
   const text = query.replace(/[\"\u0000-\u001f]/g, " ").trim();
   const term = /^\d{10,13}$/.test(text)
     ? 'isbn:"' + text + '"'

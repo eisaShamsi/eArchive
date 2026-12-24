@@ -1,3 +1,5 @@
+import { shops } from "./shops.js";
+import { groupOffers, lookupTitle, sameBook } from "./comparison.js";
 import { scopes, supports } from "./research.js";
 import {
   records,
@@ -386,7 +388,12 @@ async function online(previous, append = false) {
         { scope, work, language, page: engine.page, country: engine.country },
       );
       if (run.signal.aborted) return;
-      if (data.more) nextPages.push({ ...engine, page: engine.page + 1 });
+      if (data.more)
+        nextPages.push({
+          ...engine,
+          cursor: data.cursor,
+          page: engine.page + 1,
+        });
       rows.push(...data.items);
       web = merge(rows).sort(
         (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
@@ -414,6 +421,7 @@ async function online(previous, append = false) {
   await Promise.all(requests);
   if (run.signal.aborted) return;
   updating = false;
+  if (dialog.open && current) detail(current);
   const keep = previous && failed.length === engines.length;
   if (!keep) snapshot = null;
   message = keep
@@ -534,8 +542,8 @@ function render() {
       );
     }
     const usedResults = merge([
-      ...matches,
       ...web.filter((b) => b.condition === "used"),
+      ...matches,
     ]);
     if (usedOnly) list = [];
     list.push(...usedResults);
@@ -677,6 +685,15 @@ function render() {
     list.length > limit ? "عرض المزيد" : "جلب نتائج إضافية من المصادر";
   list = list.slice(0, limit);
   visible = list;
+  const priced =
+    list.length && page === "نتائج البحث"
+      ? results.filter((b) => b.offers.length)
+      : [];
+  const action = (b) =>
+    b.type === "الكتب" &&
+    (money(b).length > 1 || priced.some((x) => x.id !== b.id && sameBook(b, x)))
+      ? "قارن الأسعار"
+      : "التفاصيل";
   grid.innerHTML =
     list
       .map(
@@ -684,7 +701,7 @@ function render() {
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
  <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.type, ...new Set(b.refs.map((r) => r[0])), b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
- <span class="cost"><b>${price(first(b)[1], first(b)[3])}</b><span>${money(b).length > 1 ? "قارن الأسعار" : "التفاصيل"} ${icon("arrow-left")}</span></span>
+ <span class="cost"><b>${price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
  </button>${save(b)}</article>`,
       )
       .join("") ||
@@ -708,21 +725,110 @@ dialog.addEventListener("close", () => {
   if (location.hash === "#about")
     history.replaceState(null, "", location.pathname + location.search);
 });
+let comparisonRun,
+  extra = [],
+  comparisonStatus = "";
+function stopComparison() {
+  comparisonRun?.abort();
+  comparisonRun = null;
+  extra = [];
+  comparisonStatus = "";
+}
+dialog.addEventListener("close", stopComparison);
+async function compareTitle(book) {
+  stopComparison();
+  const run = (comparisonRun = new AbortController());
+  const engines = prefs.engines
+    .filter(
+      (e) =>
+        e.enabled &&
+        (Object.hasOwn(shops, e.kind) ||
+          ["google", "apple", "json"].includes(e.kind)),
+    )
+    .flatMap((e) =>
+      e.kind === "apple"
+        ? storefronts.slice(0, batchSize).map((country) => ({ ...e, country }))
+        : [e],
+    );
+  if (!navigator.onLine || !engines.length) {
+    comparisonStatus = "تحقق من الاتصال وتفعيل المتاجر في التضبيطات.";
+    comparisonRun = null;
+    detail(book);
+    return;
+  }
+  comparisonStatus = "جارٍ التحقق من أسعار النسخ الورقية والإلكترونية…";
+  detail(book);
+  const timeout = setTimeout(() => run.abort(), 15000);
+  const responses = await Promise.allSettled(
+    engines.map((e) =>
+      search(
+        e,
+        lookupTitle(book),
+        run.signal,
+        e.kind === "google" ? localStorage.getItem("books-key") : "",
+        { scope: "all", page: 1, country: e.country, code: book.code },
+      ),
+    ),
+  );
+  clearTimeout(timeout);
+  if (run !== comparisonRun || !dialog.open) return;
+  comparisonRun = null;
+  extra = responses
+    .flatMap((r) => r.value?.items || [])
+    .filter((x) => sameBook(book, x) && x.offers.length);
+  const failed = responses.flatMap((r, i) =>
+    r.status === "rejected" ? [engines[i].name] : [],
+  );
+  comparisonStatus =
+    (extra.length ? "اكتمل البحث عن العروض." : "لم تصل أسعار مطابقة جديدة.") +
+    (failed.length ? " تعذّر التحقق من " + [...new Set(failed)].join("، ") : "");
+  detail(book);
+}
+const labels = { new: "ورقي جديد", used: "ورقي مستعمل", ebook: "إلكتروني" };
 function detail(b) {
   dialog.removeAttribute("aria-labelledby");
   current = b;
-  const available = money(b),
-    offers = [...available, ...b.offers.filter((o) => o[1] == null)];
+  const isBook = b.type === "الكتب";
+  const groups = groupOffers(
+    b,
+    isBook ? [...extra, ...web, ...inventory, ...catalog, ...results] : [],
+  );
+  const sections = Object.entries(groups);
+  for (const [, items] of sections)
+    items.sort((a, b) => compare(a.offer, b.offer));
+  const offers = sections.flatMap(([, items]) => items.map((x) => x.offer)),
+    available = offers.filter((o) => o[1] != null);
+  const linkFor = (
+    { offer: [name, p, url, c, time, failed, grade], item },
+    peers,
+  ) =>
+    `<a target="_blank" rel="noopener noreferrer" href="${esc(b.id === 720 ? "./reading.html" : safe(url))}"><span>${esc(name)}${item.code ? `<time>${esc(item.code)}</time>` : ""}${grade ? " · " + esc(grade) : ""}${p !== 0 ? `<time>${stamp(time)}${failed ? " · تعذّر آخر تحديث" : ""}</time>` : ""}</span>${best([name, p, url, c, time, failed, grade], peers) ? "<small>أفضل سعر</small>" : ""}<span class="quote"><b>${p == null ? "نفد المخزون" : price(p, c)}</b>${p && c !== prefs.currency && convert(p, c, prefs.currency) != null ? `<time>${esc(display(p, c))}</time>` : ""}</span>${icon("external-link")}</a>`;
+  const blocks = sections
+    .map(([type, items]) => {
+      const peers = items.map((x) => x.offer).filter((o) => o[1] != null);
+      return (
+        (isBook
+          ? `<h4 class="offerType">${labels[type]} · ${peers.length}</h4>`
+          : "") +
+        (items.length
+          ? items.map((x) => linkFor(x, peers)).join("")
+          : isBook
+            ? '<p class="unquoted">لم يصل عرض مطابق حتى الآن.</p>'
+            : "")
+      );
+    })
+    .join("");
   const refs = (b.refs || []).filter((r) => !offers.some((o) => o[2] === r[1]));
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "روابط المصادر"}</h3>
- ${offers.map(([name, p, url, c, time, failed, grade]) => `<a target="_blank" rel="noopener noreferrer" href="${esc(b.id === 720 ? "./reading.html" : safe(url))}"><span>${esc(name)}${grade ? " · " + esc(grade) : ""}${p !== 0 ? `<time>${stamp(time)}${failed ? " · تعذّر آخر تحديث" : ""}</time>` : ""}</span>${best([name, p, url, c, time, failed, grade], available) ? "<small>أفضل سعر</small>" : ""}<span class="quote"><b>${p == null ? "نفد المخزون" : price(p, c)}</b>${p && c !== prefs.currency && convert(p, c, prefs.currency) != null ? `<time>${esc(display(p, c))}</time>` : ""}</span>${icon("external-link")}</a>`).join("")}
+ ${isBook ? `<button id="compareTitle" ${comparisonRun ? "disabled" : ""}>بحث عن جميع النسخ والأسعار</button><p role="status">${esc(comparisonStatus || (updating ? "جارٍ البحث في المصادر…" : ""))}</p>` : ""}
+ ${blocks}
  ${anchors(refs)}
- ${b.id !== 720 && (offers.length || refs.length) ? '<button id="copyLink">نسخ رابط المصدر</button>' : ""}
- ${!offers.length ? "<p>يفتح الرابط سجلّ المصدر مباشرة. لم يرد سعر لهذا العنوان.</p>" : ""}
- ${available.some((o) => o[1]) ? `<p>${b.condition === "used" ? "تُقارن العروض من درجة الحالة نفسها. تحقّق من حالة النسخة والشحن والتوفر لدى البائع." : b.refs ? "الأسعار وقت البحث. قد تختلف الطبعات والإتاحة حسب البلد والمتجر." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} التحويل تقريبي حسب أسعار Frankfurter بتاريخ ${rateDate()}. تحقّق من السعر عند الشراء.</p>` : ""}
+ ${b.id !== 720 && (b.offers.length || refs.length) ? '<button id="copyLink">نسخ رابط المصدر</button>' : ""}
+ ${!isBook && !offers.length ? "<p>يفتح الرابط سجلّ المصدر مباشرة. لم يرد سعر لهذا العنوان.</p>" : ""}
+ ${available.some((o) => o[1]) ? `<p>${b.condition === "used" ? "تُقارن الأسعار داخل كل نوع ودرجة حالة. تحقّق من حالة النسخة والشحن والتوفر لدى البائع." : b.refs ? "قد تختلف الطبعات والإتاحة حسب البلد والمتجر. تُقارن الأسعار داخل كل نوع وحالة، ولا تشمل الشحن." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} التحويل تقريبي حسب أسعار Frankfurter بتاريخ ${rateDate()}. تحقّق من السعر عند الشراء.</p>` : ""}
  ${b.refs ? '<button class="retry">بحث جديد عن العنوان</button>' : ""}
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.work ? '<button id="editions">عرض الطبعات بكل اللغات</button>' : b.type === "الكتب" ? '<button id="translations">البحث عن ترجمات</button>' : ""}
@@ -751,6 +857,7 @@ document.onclick = (e) => {
     limit += 30;
     render();
   }
+  if (btn.id === "compareTitle") return compareTitle(current);
   if (btn.id === "copyLink") {
     const url = safe(
       money(current)[0]?.[2] ||
@@ -824,7 +931,16 @@ document.onclick = (e) => {
   const book = dialog.open
     ? current
     : visible.find((b) => String(b.id) === (s || id));
-  if (id && book) detail(book);
+  if (id && book) {
+    detail(book);
+    if (
+      book.type === "الكتب" &&
+      !snapshot &&
+      navigator.onLine &&
+      (scope !== "all" || terms(lookupTitle(book)) !== terms(q))
+    )
+      compareTitle(book);
+  }
   if (s && book) {
     saved = saved.includes(book.id)
       ? saved.filter((x) => x !== book.id)

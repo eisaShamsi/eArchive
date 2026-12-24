@@ -1,3 +1,4 @@
+import { defaults } from "./sources.js";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
@@ -81,14 +82,14 @@ try {
   await page.selectOption("[name=kind]", "json");
   await page.fill("[name=url]", "https://example.org/search?q={q}");
   await page.click("#editor button:first-child");
-  await page.click('[data-edit="7"]');
+  await page.click(`[data-edit="${defaults.length}"]`);
   await page.fill("[name=label]", "Bookstore");
   await page.click("#editor button:first-child");
   await page.reload();
   assert.equal(await page.inputValue("#currency"), "USD");
   assert.equal(await page.inputValue("#theme"), "night");
   assert.equal(await page.inputValue("#font"), "system");
-  assert.equal(await page.locator(".engine").count(), 8);
+  assert.equal(await page.locator(".engine").count(), defaults.length + 1);
   await page.click("#back");
   await page.fill("#hero input", "Example");
   await page.press("#hero input", "Enter");
@@ -108,17 +109,18 @@ try {
   assert.equal(await page.locator("article strong").textContent(), title);
   await page.click("#settings");
   page.on("dialog", (d) => d.accept());
-  await page.click('[data-del="7"]');
-  assert.equal(await page.locator(".engine").count(), 7);
+  await page.click(`[data-del="${defaults.length}"]`);
+  assert.equal(await page.locator(".engine").count(), defaults.length);
   const [file] = await Promise.all([
     page.waitForEvent("download"),
     page.click("#download"),
   ]);
   await page.setInputFiles("#file", await file.path());
   await page.waitForFunction(
-    () =>
+    (size) =>
       document.querySelectorAll(".engine input:checked").length === 0 &&
-      document.querySelectorAll(".engine").length === 7,
+      document.querySelectorAll(".engine").length === size,
+    defaults.length,
   );
   assert.deepEqual(errors, []);
 } finally {

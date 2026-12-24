@@ -1112,3 +1112,16 @@ dialog,
 #online .searchActions {
   flex-wrap: wrap;
 }
+.offerType {
+  margin: 16px 0 0;
+  border-radius: 8px;
+  background: #7d9a8921;
+  padding: 8px 12px;
+}
+dialog .unquoted {
+  font-size: 14px;
+  margin: 8px 12px;
+}
+#compareTitle {
+  margin: 0 0 6px;
+}
