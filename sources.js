@@ -125,7 +125,7 @@ export function normalize(x) {
 export async function search(engine, query, signal, key, options) {
   const { page, scope, work, country } = options;
   if (Object.hasOwn(federation, engine.kind)) {
-    const { rows, cursor, more } = await federatedSearch(
+    const { rows, cursor, more, note } = await federatedSearch(
       engine,
       query,
       signal,
@@ -134,6 +134,7 @@ export async function search(engine, query, signal, key, options) {
     return {
       cursor,
       more,
+      note,
       items: rows
         .map((x) =>
           normalize({

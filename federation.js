@@ -1,5 +1,7 @@
 import stats from "./index-stats.json" with { type: "json" };
+import { expanded, extra } from "./catalogues.js";
 export const federation = {
+  ...extra,
   agda: "AGDA · الأرشيف الرقمي للخليج العربي",
   gulfText: "AGDA · البحث الحي في محتوى الوثائق",
   british: "المكتبة البريطانية · مختارات الخليج والهند",
@@ -46,6 +48,11 @@ const aliases = new Map(
     "الخليج العربي": "Persian Gulf",
     بومباي: "Bombay",
     مومباي: "Bombay",
+    "حكومة بومباي": "Government of Bombay",
+    "أرشيف بومباي": "Bombay Archives",
+    "خرائط بومباي": "Bombay Maps",
+    لكناو: "Lucknow",
+    الهند: "India",
     الامارات: "United Arab Emirates",
   }).map(([ar, en]) => [fold(ar), fold(en)]),
 );
@@ -63,14 +70,44 @@ const gulfURL = (id, lang) =>
 const cache = new Map();
 const identifiers = new Map();
 async function readIndex(kind) {
-  const response = await fetch("./indices/" + kind + ".bin", {
-    credentials: "omit",
-  });
-  if (!response.ok) throw Error("index");
-  const data = await new Response(
-    response.body.pipeThrough(new DecompressionStream("gzip")),
-  ).json();
-  if (!Array.isArray(data) || data.length !== stats[kind]) throw Error("index");
+  let data;
+  if (navigator.onLine) {
+    try {
+      const r = await fetch(
+        "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/" +
+          kind +
+          ".bin",
+        {
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          signal: AbortSignal.timeout(3000),
+        },
+      );
+      if (!r.ok) throw Error("snapshot");
+      const remote = await new Response(
+        r.body.pipeThrough(new DecompressionStream("gzip")),
+      ).json();
+      if (
+        Array.isArray(remote) &&
+        remote.length >= stats[kind] * 0.95 &&
+        remote.every(Array.isArray)
+      )
+        data = remote;
+    } catch {
+      /* Keep the packaged index available during a feed outage. */
+    }
+  }
+  if (!data) {
+    const response = await fetch("./indices/" + kind + ".bin", {
+      credentials: "omit",
+    });
+    if (!response.ok) throw Error("index");
+    data = await new Response(
+      response.body.pipeThrough(new DecompressionStream("gzip")),
+    ).json();
+    if (!Array.isArray(data) || data.length !== stats[kind])
+      throw Error("index");
+  }
   if (kind === "holdings") {
     const { default: world } = await import("./world.json", {
       with: { type: "json" },
@@ -164,6 +201,16 @@ async function request(kind, path, params, signal) {
 }
 export async function federatedSearch(engine, text, signal, { scope, page }) {
   const { kind } = engine;
+  if (Object.hasOwn(extra, kind))
+    return expanded(
+      engine,
+      text,
+      signal,
+      { scope, page },
+      fold,
+      aliases,
+      manuscript,
+    );
   const lang = /\p{Script=Arabic}/u.test(text) ? "ar" : "en";
   if (localKinds.includes(kind))
     return lookup(kind, text, page, scope, lang, signal, engine.cursor);

@@ -1,3 +1,4 @@
+import { extra } from "./catalogues.js";
 import { federation } from "./federation.js";
 import { shops } from "./shops.js";
 import { choices, rateDate } from "./currency.js";
@@ -25,7 +26,7 @@ const fonts = { default: "وزير", amiri: "أميري", system: "خط الجه
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 6,
+  revision: 7,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -77,10 +78,16 @@ export function valid(config) {
       if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
         engines.push({ ...e, enabled });
   }
+  if (config.revision >= 6 && !(config.revision >= 7)) {
+    const enabled = engines.some((e) => e.enabled && e.kind !== "link");
+    for (const e of defaults.filter((e) => Object.hasOwn(extra, e.kind)))
+      if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
+        engines.push({ ...e, enabled });
+  }
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 6,
+    revision: 7,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (

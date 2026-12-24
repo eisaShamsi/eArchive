@@ -1,3 +1,4 @@
+import { partners } from "./catalogues.js";
 // Name, URL, geographic focus, description, optional search, engine, country codes, catalogue.
 export const archives = [
   [
@@ -95,9 +96,9 @@ export const archives = [
     "أرشيف بومباي · Maharashtra State Archives",
     "https://mahaarchives.org/en/online-services/access-to-records/",
     "الهند · مومباي",
-    "يوميات شركة الهند الشرقية وسجلات حكومة بومباي وتقاريرها. يشرح الدليل إجراءات الاطلاع على الأصول.",
+    "قائمة الإصدارات الرسمية ومواد من أرشيف الإنترنت عن حكومة بومباي. لا يشمل البحث كل ملفات المديرية.",
     null,
-    null,
+    "bombay",
     "IN",
   ],
   [
@@ -113,9 +114,9 @@ export const archives = [
     "المكتبة البريطانية · British Library",
     "https://searcharchives.bl.uk/",
     "بريطانيا",
-    "فهرس الأرشيف والمخطوطات وأوراق مكتب الهند. ابحث باسم المكان أو بالرمز IOR.",
+    "فهرسة تدريجية للأرشيف والمخطوطات، مع مختارات من أوراق مكتب الهند. ابحث باسم المكان أو بالرمز IOR.",
     "https://searcharchives.bl.uk/?q={q}",
-    "british",
+    "blIndex",
     "GB",
   ],
   [
@@ -158,9 +159,9 @@ export const archives = [
     "مكتبة الكونغرس · Library of Congress",
     "https://www.loc.gov/collections/",
     "الولايات المتحدة",
-    "مخطوطات وكتب وصحف وخرائط وصور وتسجيلات تاريخية.",
+    "البحث المدمج يشمل نسخًا من مجموعة المكتبة في أرشيف الإنترنت.",
     "https://www.loc.gov/search/?q={q}",
-    null,
+    "partners",
     "US",
   ],
   [
@@ -205,7 +206,7 @@ export const archives = [
     "الولايات المتحدة",
     "ملفات حكومية وتقارير عسكرية ودبلوماسية وصور تاريخية.",
     "https://catalog.archives.gov/search?q={q}",
-    null,
+    "nara",
     "US",
   ],
   [
@@ -406,4 +407,37 @@ export const archives = [
     null,
     "WS",
   ],
+
+  [
+    "بوابة فنلندا الثقافية · Finna",
+    "https://www.finna.fi/",
+    "فنلندا",
+    "بحث في سجلات المكتبات والأرشيفات والمتاحف الفنلندية.",
+    "https://www.finna.fi/Search/Results?lookfor={q}",
+    "finna",
+    "FI",
+  ],
+  ...Object.entries(partners)
+    .filter(([id]) => id !== "library_of_congress")
+    .map(([id, name]) => [
+      name,
+      "https://archive.org/details/" + id,
+      "أرشيف الإنترنت",
+      "بحث جزئي في النصوص والنسخ الرقمية المتاحة ضمن هذه المجموعة.",
+      null,
+      "partners",
+      {
+        digitallibraryindia: "IN",
+        toronto: "CA",
+        wellcomelibrary: "GB",
+        otheritemsfromnls: "GB",
+        nl_sweden: "SE",
+        "national-library-china-rare-books": "CN",
+        smithsonian: "US",
+        bostonpubliclibrary: "US",
+        cornell: "US",
+        newyorkpubliclibrary: "US",
+        fedlink: "US",
+      }[id] || "",
+    ]),
 ];

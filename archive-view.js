@@ -77,8 +77,8 @@ function card(
         : "فهرس محلي ثنائي اللغة"
       : live
         ? "بحث حي"
-        : integrated && engine === "british"
-          ? "فهرس محلي جزئي"
+        : integrated && ["blIndex", "bombay", "partners"].includes(engine)
+          ? "بحث مدمج جزئي"
           : integrated && engine === "holdings"
             ? "مقتنيات مفهرسة جزئيًا"
             : engine

@@ -1,0 +1,37 @@
+name: Refresh supporting archive indexes
+on:
+  schedule:
+    - cron: '41 2 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archival-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh each source independently
+        run: |
+          git fetch --depth=1 origin catalogues
+          git worktree add --detach ../data FETCH_HEAD
+          git -C ../data config user.name github-actions
+          git -C ../data config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          failed=0
+          for source in agda holdings british; do
+            if python3 build-records.py "$RUNNER_TEMP/records" --refresh --only "$source"; then
+              cp "public/indices/$source.bin" ../data/
+              git -C ../data add "$source.bin"
+              if ! git -C ../data diff --cached --quiet; then
+                git -C ../data commit -m "Refresh $source metadata"
+                git -C ../data push origin HEAD:catalogues
+              fi
+            else
+              echo "::error::Could not refresh $source. Retained previous version."
+              failed=1
+            fi
+          done
+          exit "$failed"

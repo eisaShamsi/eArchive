@@ -47,8 +47,19 @@ export function supports(kind, scope, work) {
   if (scope === "all" || kind === "json") return true;
   if (kind === "openalex")
     return ["thesis", "report", "journal", "book"].includes(scope);
-  if (["agda", "gulfText"].includes(kind)) return scope === "records";
-  if (["holdings", "british", "oxford", "cambridge"].includes(kind))
+  if (
+    [
+      "agda",
+      "gulfText",
+      "bombay",
+      "guides",
+      "nara",
+      "finna",
+      "partners",
+    ].includes(kind)
+  )
+    return scope === "records";
+  if (["holdings", "british", "blIndex", "oxford", "cambridge"].includes(kind))
     return scope === "records" || scope === "manuscript";
   if (kind === "qdl") return scope === "records" || scope === "manuscript";
   if (kind === "archive") return !!filters[scope] || scope === "records";

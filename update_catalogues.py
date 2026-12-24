@@ -86,11 +86,22 @@ def catalogue(out, state, pages, cache=None):
     if previous:
         pages = previous['end'] - start + 1
     records = {}
+    keywords = {}
+    deadline = time.monotonic() + 4800
     for page in range(start, start+pages):
         if not cache:
             time.sleep(2)
-        doc = (json.loads((cache/'pages'/f'{page}.json').read_text()) if cache else
-               fetch(BL, format='json', per_page=100, page=page))
+        try:
+            doc = (json.loads((cache/'pages'/f'{page}.json').read_text()) if cache else
+                   fetch(BL, format='json', per_page=100, page=page))
+        except (subprocess.CalledProcessError, json.JSONDecodeError):
+            # Preserve completed pages on the initial pass. Never replace a previous
+            # range with only part of that range during a later refresh.
+            if previous or page == start:
+                raise
+            page -= 1
+            print('::warning::Source unavailable, resuming from the next page tomorrow')
+            break
         meta = doc['meta']['pages']
         if page == start:
             total = meta['total_count']
@@ -101,6 +112,7 @@ def catalogue(out, state, pages, cache=None):
             a = r['attributes']
             def field(k):
                 return clean(a.get(k, {}).get('attributes', {}).get('value'))
+            keywords[r['id']] = field('scope_and_content_tsi')+' '+field('language_tsim')
             ref = clean(a.get('title'))
             title = field('title_tsi') or ref or field('scope_and_content_tsi')[:140]
             if not re.fullmatch(r'[A-Za-z0-9_-]+', r['id']):
@@ -109,24 +121,25 @@ def catalogue(out, state, pages, cache=None):
                                 field('collection_area_tsi')]
         if page % 25 == 0:
             print('British Library page', page, flush=True)
-        if meta['last_page?']:
+        if meta['last_page?'] or (not previous and time.monotonic() > deadline):
             break
     if len(records) < .95 * min(100*(page-start+1),total-(start-1)*100):
         raise ValueError('Repeated pages')
     group = out / f'bl-{start}'
     group.mkdir(exist_ok=True)
-    buckets = [defaultdict(list) for _ in range(16)]
+    shards = 128 if len(records) >= 10000 else 16
+    buckets = [defaultdict(list) for _ in range(shards)]
     rows = list(records.values())
     for i, row in enumerate(rows):
-        for word in sorted(words(' '.join(row))):
-            buckets[sum(map(ord,word))%16][word].append(i)
+        for word in sorted(words(' '.join(row)+' '+keywords[row[0]])):
+            buckets[sum(map(ord,word))%shards][word].append(i)
     for i, bucket in enumerate(buckets):
         pack(group/f'words-{i}.bin', bucket)
     for i in range(0,len(rows),5000):
         pack(group/f'rows-{i//5000}.bin', rows[i:i+5000])
     # Keep the last cycle searchable while each range is refreshed.
     parts = [p for p in state.get('parts',[]) if p['start'] != start and p['start'] <= meta['total_pages']]
-    parts.append(dict(start=start, end=page, count=len(rows), updated=today()))
+    parts.append(dict(start=start, end=page, count=len(rows), shards=shards, updated=today()))
     return dict(parts=sorted(parts,key=lambda p:p['start']), total=meta['total_count'],
                 next=meta['next_page'] or 1, updated=today())
 

@@ -387,7 +387,7 @@ async function online(previous, append = false) {
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
     const timeout = setTimeout(
       () => request.abort(),
-      engine.kind === "gulfText" ? 35000 : 12000,
+      ["gulfText", "blIndex"].includes(engine.kind) ? 35000 : 12000,
     );
     try {
       const data = await search(
@@ -406,9 +406,9 @@ async function online(previous, append = false) {
         });
       archiveStatus.set(
         engine.name,
-        data.items.length
+        (data.items.length
           ? data.items.length + " نتيجة"
-          : "لا نتائج في هذه الصفحة",
+          : "لا نتائج في هذه الصفحة") + (data.note ? " · " + data.note : ""),
       );
       rows.push(...data.items);
       web = merge(rows).sort(

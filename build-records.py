@@ -13,6 +13,7 @@ from urllib.parse import urlencode, urlsplit
 parser = argparse.ArgumentParser()
 parser.add_argument("cache", type=Path)
 parser.add_argument("--refresh", action="store_true", help="Collect missing pages in a fresh cache")
+parser.add_argument("--only",choices=["agda","british","holdings"])
 args = parser.parse_args()
 cache = args.cache
 cache.mkdir(exist_ok=True)
@@ -148,12 +149,20 @@ def linked():
     stats["repositories"]=dict(Counter(x[0] for x in items.values()))
     return list(items.values())
 
-ar,en=agda('ar'),agda('en')
-if ar.keys()!=en.keys() or len(ar)<7000:
-    raise ValueError("Incomplete bilingual AGDA snapshot")
-save("agda",[[k,a[1],a[2],en[k][2],a[3],a[4]+a[5]+en[k][4]+en[k][5],a[6]]
-             for k,a in ar.items()])
-save("british",british())
-save("holdings",linked())
-Path('index-stats.json').write_text(json.dumps(stats,sort_keys=True,indent=2)+'\n')
+if not args.only or args.only == "agda":
+    ar,en=agda('ar'),agda('en')
+    if ar.keys()!=en.keys() or len(ar)<7000:
+        raise ValueError("Incomplete bilingual AGDA snapshot")
+    save("agda",[[k,a[1],a[2],en[k][2],a[3],a[4]+a[5]+en[k][4]+en[k][5],a[6]]
+                 for k,a in ar.items()])
+if not args.only or args.only == "british":
+    save("british",british())
+if not args.only or args.only == "holdings":
+    save("holdings",linked())
+if args.only:
+    baseline=json.loads(Path("index-stats.json").read_text())
+    if stats[args.only] < baseline[args.only]*.95:
+        raise ValueError("Unexpected decline in record count")
+else:
+    Path('index-stats.json').write_text(json.dumps(stats,sort_keys=True,indent=2)+'\n')
 print({k:len(v) if type(v)==dict else v for k,v in stats.items()})
