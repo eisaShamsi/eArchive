@@ -1,3 +1,4 @@
+import { archives } from "./archives.js";
 import { esc, link } from "./sources.js";
 const countries = {
   com: "الولايات المتحدة",
@@ -99,8 +100,10 @@ export const groups = {
     ["Project Gutenberg", "https://www.gutenberg.org/ebooks/search/?query={q}"],
     ["Library of Congress", "https://www.loc.gov/books/?q={q}"],
   ].map(([name, url]) => ({ name, url })),
+  "الأرشيفات والمكتبات العالمية": archives
+    .filter((a) => a[4])
+    .map(([name, , , , url]) => ({ name, url })),
   "المخطوطات والدوريات والرسائل العلمية": [
-    ["مكتبة قطر الرقمية", "https://www.qdl.qa/ar/search/site/{q}"],
     ["مخطوطات مكتبة الكونغرس", "https://www.loc.gov/manuscripts/?q={q}"],
     [
       "Gallica",

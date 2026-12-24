@@ -44,6 +44,7 @@
         </div>
       </div>
     </header>
+    <section class="wrap" id="archives" hidden></section>
     <section id="preferences" class="wrap" hidden></section>
     <section id="hero">
       <div class="wrap hero">
@@ -65,7 +66,7 @@
               <option value="rus">الروسية</option>
               <option value="chi">الصينية</option>
               <option value="other">لغة أخرى…</option></select
-            ><span>كل البلدان</span>
+            ><a class="directoryLink" href="#archives">دليل الأرشيفات ↗</a>
           </div>
           <form>
             <i data-lucide="search"></i
@@ -93,11 +94,9 @@
       <button hidden id="more">عرض المزيد</button>
     </main>
     <footer>
-      أرشيف عيسى &nbsp; · &nbsp; eArchive · الإمارات العربية المتحدة<button
-        id="about"
-      >
-        حول التطبيق
-      </button>
+      أرشيف عيسى &nbsp; · &nbsp; eArchive · الإمارات العربية المتحدة
+      <a class="directoryLink" href="#archives">دليل الأرشيفات</a
+      ><button id="about">حول التطبيق</button>
     </footer>
     <dialog></dialog>
     <script type="module" src="./main.js"></script>

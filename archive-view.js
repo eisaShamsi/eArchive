@@ -1,0 +1,207 @@
+import { archives } from "./archives.js";
+import { esc, link, safe } from "./sources.js";
+import { prefs } from "./settings.js";
+
+const fold = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\p{M}ـ]/gu, "")
+    .replace(/ى/g, "ي");
+const external = (url, label) =>
+  `<a target="_blank" rel="noopener noreferrer" href="${esc(safe(url))}">${esc(label)} ↗</a>`;
+const kinds = {
+  Q2122214: "أرشيف وطني",
+  Q22806: "مكتبة وطنية",
+  Q166118: "أرشيف",
+  Q212805: "مكتبة رقمية",
+  Q635985: "بوابة أرشيفات",
+  Q1224984: "أرشيف رقمي",
+  Q1934883: "أرشيف عسكري",
+  Q3621673: "أرشيف تاريخي",
+  Q27030941: "أرشيف تخصصي",
+  Q27031009: "أرشيف عام",
+  Q27032392: "أرشيف إقليمي",
+  Q27032435: "أرشيف جامعي",
+  Q52341833: "أرشيف حكومي",
+  Q81540907: "مكتبة خرائط",
+  Q119712417: "أرشيف حكومي",
+};
+const ar = new Intl.DisplayNames(["ar"], { type: "region" });
+const en = new Intl.DisplayNames(["en"], { type: "region" });
+const gulf = ["AE", "OM", "BH", "KW", "QA", "SA"];
+function entry(
+  [name, url, place, desc, pattern, engine, countries = "", catalogue],
+  category,
+  id,
+) {
+  const codes = countries.split(" ").filter((c) => c.length === 2);
+  const words = fold(
+    [
+      name,
+      url,
+      place,
+      desc,
+      ...codes.flatMap((c) => [ar.of(c), en.of(c), c]),
+    ].join(" "),
+  );
+  return {
+    name,
+    url,
+    place,
+    desc,
+    pattern,
+    engine,
+    codes,
+    catalogue,
+    category,
+    id,
+    words,
+  };
+}
+const featured = archives.map((a) => entry(a, "featured"));
+function card(
+  { name, url, place, desc, pattern, engine, catalogue, id, category },
+  value,
+) {
+  const integrated =
+    engine && prefs.engines.some((e) => e.kind === engine && e.enabled);
+  const tag = engine
+    ? integrated
+      ? "بحث مدمج"
+      : "الدمج غير مفعّل"
+    : id
+      ? "ويكي بيانات"
+      : pattern
+        ? "فهرس خارجي"
+        : "رابط خارجي";
+  const target = pattern || url;
+  const pin =
+    target && category !== "custom"
+      ? `<button class="pinArchive" data-source="${esc(target)}" data-label="${esc(name)}">${prefs.engines.some((e) => e.url === target) ? "تعديل الرابط" : "تثبيت الرابط"}</button>`
+      : "";
+  return `<section class="archiveCard"><small>${esc(place)} · ${tag}</small>
+ <h3 dir="auto">${esc(name)}</h3><p>${esc(desc)}${id && url ? ` · <bdi>${esc(new URL(url).hostname)}</bdi>` : ""}</p>
+ <div>${url ? external(url, "فتح الموقع") : ""}${catalogue ? external(catalogue, "تصفّح الوثائق") : ""}${pattern && value ? external(link({ url: pattern }, value), "بحث في الفهرس") : ""}${id ? external("https://www.wikidata.org/wiki/" + id, "بطاقة المؤسسة") : ""}${pin}</div></section>`;
+}
+export function setupArchives() {
+  const panel = document.querySelector("#archives");
+  panel.innerHTML = `<div class="row"><h2>دليل الأرشيفات والمكتبات</h2><button data-page="الرئيسية">الرئيسية</button></div>
+ <p>اختر البلد أو ابحث عن مؤسسة. أدخل موضوعًا لإظهار روابط البحث المباشر. لتثبيت رابط ضمن مصادر البحث، اختر «تثبيت الرابط» ثم احفظه في التضبيطات. قد تتطلب الوثائق تسجيلًا أو طلب نسخة.</p>
+ <div class="directoryTools">
+ <label>تصفية الدليل<input type="search" id="archiveFilter" placeholder="بومباي، مخطوطات، أرشيف عسكري"></label>
+ <label>الدولة أو الإقليم<select id="archiveCountry"><option value="">كل البلدان</option><option value="gulf">دول مجلس التعاون الخليجي</option></select></label>
+ <label>نوع المصدر<select id="archiveMode"><option value="all">كل المصادر</option><option value="featured">مصادر مختارة</option><option value="integrated">بحث مدمج</option><option value="query">رابط بحث مباشر</option><option value="national">أرشيفات ومكتبات وطنية</option><option value="direct">مواقع المؤسسات</option><option value="custom">روابطي</option></select></label>
+ <label>عبارة البحث في الفهارس<input id="archiveTerm" type="search" maxlength="240" placeholder="مسقط أو Muscat"></label>
+ </div><p id="worldStatus"></p>
+ <div class="row"><strong role="status" id="archiveCount"></strong><button id="newArchive">＋ إضافة رابط</button></div>
+ <div id="archiveList"></div><button id="archiveMore">عرض المزيد</button>`;
+  const $ = (id) => panel.querySelector("#" + id);
+  const filter = $("archiveFilter"),
+    term = $("archiveTerm"),
+    mode = $("archiveMode"),
+    country = $("archiveCountry");
+  let world = [],
+    limit = 36,
+    loading = false;
+  function draw() {
+    const mine = prefs.engines
+      .filter((e) => e.kind === "link" && e.enabled)
+      .map((e) => {
+        const search = e.url.includes("{q}");
+        return entry(
+          [
+            e.name,
+            search ? new URL(e.url).origin : e.url,
+            "روابطي",
+            "رابط مخصص من التضبيطات",
+            search ? e.url : null,
+          ],
+          "custom",
+        );
+      });
+    const words = fold(filter.value.trim()).split(/\s+/);
+    const matches = [...mine, ...featured, ...world].filter((r) => {
+      if (
+        country.value &&
+        !r.codes.some((c) =>
+          country.value === "gulf" ? gulf.includes(c) : c === country.value,
+        )
+      )
+        return false;
+      if (!words.every((w) => r.words.includes(w))) return false;
+      switch (mode.value) {
+        case "all":
+          return true;
+        case "direct":
+          return !!r.url;
+        case "query":
+          return !!r.pattern;
+        case "integrated":
+          return !!r.engine;
+        default:
+          return mode.value === r.category;
+      }
+    });
+    $("archiveCount").textContent =
+      `عرض ${Math.min(limit, matches.length)} من ${matches.length} نتيجة`;
+    $("archiveList").innerHTML =
+      matches
+        .slice(0, limit)
+        .map((r) => card(r, term.value.trim()))
+        .join("") ||
+      "<p>لا توجد مصادر مطابقة. جرّب اسم البلد أو موضوعًا آخر.</p>";
+    $("archiveMore").hidden = limit >= matches.length;
+  }
+  $("archiveMore").onclick = () => {
+    limit += 36;
+    draw();
+  };
+  panel.oninput = (e) => {
+    if (e.target !== term) limit = 36;
+    draw();
+  };
+  async function load() {
+    if (world.length || loading) return;
+    loading = true;
+    $("worldStatus").textContent = "جارٍ تحميل الدليل العالمي…";
+    try {
+      const { default: rows } = await import("./world.json");
+      world = rows.map(([code, kind, name, url, id]) =>
+        entry(
+          [name, url, ar.of(code), kinds[kind] || "أرشيف", null, null, code],
+          ["Q2122214", "Q22806"].includes(kind) ? "national" : "global",
+          id,
+        ),
+      );
+      const codes = [
+        ...new Set([...featured, ...world].flatMap((r) => r.codes)),
+      ].sort((a, b) => ar.of(a).localeCompare(ar.of(b), "ar"));
+      codes.forEach((c) => country.add(new Option(ar.of(c), c)));
+      $("worldStatus").textContent =
+        `يغطي الدليل ${codes.length} دولة وإقليمًا. تضم نتائج ويكي بيانات سجلات تعريفية قد لا يتوفر لها موقع مستقل. قد تتغير الروابط أو تتكرر المؤسسة بمجموعات مختلفة.`;
+      draw();
+    } catch {
+      $("worldStatus").textContent =
+        "تعذّر تحميل الدليل العالمي. تظهر المصادر المختارة فقط.";
+    } finally {
+      loading = false;
+    }
+  }
+  function show() {
+    if (location.hash !== "#archives") return;
+    term.value =
+      document.querySelector("#hero input").value ||
+      new URLSearchParams(location.search).get("q") ||
+      "";
+    filter.value = "";
+    mode.value = "all";
+    country.value = "";
+    limit = 36;
+    draw();
+    load();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+}

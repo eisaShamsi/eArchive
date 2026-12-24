@@ -14,7 +14,8 @@ const kinds = {
   crossref: "Crossref",
   datacite: "DataCite",
   ror: "ROR",
-  link: "رابط متجر خارجي",
+  qdl: "مكتبة قطر الرقمية",
+  link: "رابط أرشيف أو متجر خارجي",
   json: "واجهة بيانات JSON",
 };
 const themes = { classic: "أخضر الأرشيف", night: "ليلي", blue: "أزرق بحري" };
@@ -22,7 +23,7 @@ const fonts = { default: "وزير", amiri: "أميري", system: "خط الجه
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 4,
+  revision: 5,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -56,10 +57,22 @@ export function valid(config) {
       if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
         engines.push({ ...e, enabled });
   }
+  if (!(config.revision >= 5)) {
+    engines = engines.map((e) =>
+      e.url === "https://www.qdl.qa/ar/search/site/{q}"
+        ? { ...e, url: "https://www.qdl.qa/en/search/site/{q}" }
+        : e,
+    );
+    if (engines.length < 120 && !engines.some((e) => e.kind === "qdl"))
+      engines.push({
+        ...defaults.find((e) => e.kind === "qdl"),
+        enabled: engines.some((e) => e.enabled && e.kind !== "link"),
+      });
+  }
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 4,
+    revision: 5,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (
@@ -71,10 +84,11 @@ export function valid(config) {
       if (
         ["link", "json"].includes(kind) &&
         (!safe(url) ||
-          !url.includes("{q}") ||
-          !url.startsWith("https://") ||
-          url.indexOf("{q}") < url.indexOf("/", 8) ||
-          url.indexOf("/", 8) < 0)
+          (kind === "json" && !url.includes("{q}")) ||
+          (url.includes("{q}") &&
+            (!url.startsWith("https://") ||
+              url.indexOf("{q}") < url.indexOf("/", 8) ||
+              url.indexOf("/", 8) < 0)))
       )
         throw Error();
       return {
@@ -115,9 +129,9 @@ export function setup() {
  <section><h3>المظهر</h3><div class="fields"><label>الثيم<select id="theme">${options(themes)}</select></label><label>الخط<select id="font">${options(fonts)}</select></label></div></section>
  <section><h3>الأسعار والعملة</h3><label>عملة العرض والمقارنة<select id="currency">${options(choices)}</select></label>
  <p>التحويل تقريبي. يظهر السعر الأصلي في تفاصيل الكتاب، وتبقى العملات غير المدعومة كما هي.</p><p>أسعار الصرف من Frankfurter · <span id="rateDate">${rateDate()}</span></p></section>
- <section><h3>محركات البحث والمتاجر</h3>
+ <section><h3>محركات البحث والأرشيفات والمتاجر</h3><a class="directoryLink" href="#archives">دليل الأرشيفات والمكتبات ↗</a>
  <p>يُرسل نص البحث إلى مصادر البيانات المفعّلة. تبحث المتاجر المدمجة مباشرة عن الأسعار. تفتح روابط البحث الخارجي عند الضغط عليها فقط. يبقى فهرس الأرشيف متاحًا دائمًا.</p>
- <label>تثبيت رابط بحث من دليل المتاجر<select id="preset"><option value="">اختر متجرًا أو فرعًا لإضافته</option>${Object.entries(
+ <label>تثبيت رابط بحث من دليل الأرشيفات والمتاجر<select id="preset"><option value="">اختر أرشيفًا أو متجرًا لإضافته</option>${Object.entries(
    groups,
  )
    .map(
@@ -131,7 +145,7 @@ export function setup() {
  <form id="editor" hidden>
  <label>اسم المصدر<input required maxlength="60" name="label"></label>
  <label>نوع المصدر<select name="kind">${options(kinds)}</select></label>
- <label id="urlBox">رابط HTTPS يتضمن {q} مكان عبارة البحث<input name="url" dir="ltr" placeholder="https://example.com/search?q={q}"></label>
+ <label id="urlBox">رابط HTTPS لموقع أو للبحث باستخدام {q}<input name="url" dir="ltr" placeholder="https://example.com/search?q={q}"></label>
  <small id="help"></small><div class="actions"><button>حفظ</button><button type="button" id="cancel">إلغاء</button></div></form>
  </section><section id="cloud"></section><button id="aboutPrefs">حول التطبيق</button>`;
   const $ = (s) => panel.querySelector(s);
@@ -144,8 +158,10 @@ export function setup() {
   const route = () => {
     const on = location.hash === "#settings";
     panel.hidden = !on;
-    document.querySelector("#hero").hidden = on;
-    document.querySelector("main").hidden = on;
+    const browsing = location.hash === "#archives";
+    document.querySelector("#archives").hidden = !browsing;
+    document.querySelector("#hero").hidden = on || browsing;
+    document.querySelector("main").hidden = on || browsing;
     if (on) window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", route);
@@ -182,7 +198,7 @@ export function setup() {
       kind.value === "json"
         ? "يجب أن يدعم المصدر CORS ويعيد results وفق الصيغة في دليل المشروع. لا تُدخل مفاتيح سرية."
         : needs
-          ? "يفتح الرابط في نافذة مستقلة."
+          ? "يمكنك إدخال رابط ثابت أو وضع {q} مكان عبارة البحث."
           : "تظهر النتائج داخل الأرشيف.";
   };
   function edit(i) {
@@ -207,6 +223,23 @@ export function setup() {
     form.scrollIntoView({ block: "center" });
   };
   $("#add").onclick = () => edit(-1);
+  document.querySelector("#archives").onclick = (event) => {
+    const button = event.target.closest("#newArchive,.pinArchive");
+    if (!button) return;
+    const source = button.dataset.source;
+
+    location.hash = "settings";
+    requestAnimationFrame(() => {
+      edit(source ? prefs.engines.findIndex((e) => e.url === source) : -1);
+      if (source) {
+        label.value = button.dataset.label.slice(0, 60);
+        url.value = source;
+        kind.value = "link";
+        kind.onchange();
+      }
+      form.scrollIntoView({ block: "center" });
+    });
+  };
   $("#cancel").onclick = () => (form.hidden = true);
   $("#reset").onclick = () => {
     if (confirm("استبدال القائمة الحالية بالمصادر الأصلية؟")) {

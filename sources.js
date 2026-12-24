@@ -1,3 +1,4 @@
+import { qdlSearch } from "./qdl.js";
 import { shops, shopSearch } from "./shops.js";
 import { endpoint, researchRows, scopes } from "./research.js";
 export const archive = {
@@ -18,6 +19,7 @@ export const defaults = [
     kind,
     enabled: true,
   })),
+  { name: "مكتبة قطر الرقمية", kind: "qdl", enabled: true },
 ];
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -109,6 +111,15 @@ export function normalize(x) {
 }
 export async function search(engine, query, signal, key, options) {
   const { page, scope, work, country } = options;
+  if (engine.kind === "qdl") {
+    const { rows, more } = await qdlSearch(query, page, scope, signal);
+    return {
+      more,
+      items: rows
+        .map((row) => normalize({ ...row, source: engine.name }))
+        .filter(Boolean),
+    };
+  }
   if (Object.hasOwn(shops, engine.kind)) {
     const { rows, next } = await shopSearch(
       engine.kind,

@@ -2,6 +2,7 @@ export const scopes = {
   all: "جميع المواد",
   book: "الكتب والطبعات",
   ebook: "الكتب الإلكترونية",
+  records: "الوثائق الأرشيفية",
   manuscript: "المخطوطات",
   journal: "الدوريات والمقالات",
   reference: "المراجع التخصصية",
@@ -13,6 +14,8 @@ export const scopes = {
   translations: "الترجمات والطبعات",
 };
 const filters = {
+  records:
+    "(collection:archives OR subject:archives OR subject:records OR subject:وثائق)",
   manuscript:
     "(subject:manuscripts OR collection:manuscripts OR subject:مخطوطات)",
   journal: "(collection:periodicals OR subject:periodicals OR subject:دوريات)",
@@ -42,7 +45,8 @@ const cite = {
 export function supports(kind, scope, work) {
   if (work || scope === "translations") return kind === "library";
   if (scope === "all" || kind === "json") return true;
-  if (kind === "archive") return !!filters[scope];
+  if (kind === "qdl") return scope === "records" || scope === "manuscript";
+  if (kind === "archive") return !!filters[scope] || scope === "records";
   if (kind === "crossref") return !!cross[scope];
   if (kind === "datacite") return !!cite[scope];
   if (kind === "ror") return scope === "center";

@@ -1,3 +1,4 @@
+import { setupArchives } from "./archive-view.js";
 import { shops } from "./shops.js";
 import { groupOffers, lookupTitle, sameBook } from "./comparison.js";
 import { scopes, supports } from "./research.js";
@@ -472,7 +473,7 @@ function go(
   usedOnly = used;
   limit = 30;
   gradeFilter = sellerFilter = "";
-  if (location.hash === "#settings") location.hash = "";
+  if (["#archives", "#settings"].includes(location.hash)) location.hash = "";
   controller?.abort();
   web = [];
   message = "";
@@ -617,7 +618,10 @@ function render() {
         ? "<p>تعرض المكتبة المفتوحة الأعمال وطبعاتها حسب بيانات الفهرس. قد تشمل الطبعات اللغة الأصلية. اختر العمل ثم افتح طبعاته للتحقق من الترجمة.</p>"
         : "") +
       onlineBox.innerHTML +
-      (q ? marketplace(q, usedOnly) : "") +
+      (q
+        ? '<a class="directoryLink" href="#archives">استكشف دليل الأرشيفات والمكتبات ↗</a>' +
+          marketplace(q, usedOnly)
+        : "") +
       (inventoryError
         ? "<p>تعذّر تحديث فهرس المستعمل. تظهر البيانات المحفوظة إن توفرت.</p>"
         : "");
@@ -982,6 +986,7 @@ document.onkeydown = (e) => {
     $("#cats").setAttribute("aria-expanded", false);
   }
 };
+setupArchives();
 setup();
 initializeHistory().then(() => {
   if (page === "المحفوظات" || q) render();
@@ -991,7 +996,7 @@ const requested = new URLSearchParams(location.search)
   .get("q")
   ?.trim()
   .slice(0, 240);
-if (requested && location.hash !== "#settings") {
+if (requested && !["#settings", "#archives"].includes(location.hash)) {
   go("نتائج البحث", requested);
   $("main").scrollIntoView();
 } else render();
@@ -999,7 +1004,7 @@ refresh();
 window.addEventListener("hashchange", () => {
   if (location.hash === "#about") return about();
   if (dialog.open && !current) dialog.close();
-  if (location.hash === "#settings") controller?.abort();
+  if (["#settings", "#archives"].includes(location.hash)) controller?.abort();
   else if (page === "نتائج البحث")
     go(page, q, usedOnly, snapshot, false, searchState());
   else render();
