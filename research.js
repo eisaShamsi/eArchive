@@ -45,6 +45,11 @@ const cite = {
 export function supports(kind, scope, work) {
   if (work || scope === "translations") return kind === "library";
   if (scope === "all" || kind === "json") return true;
+  if (kind === "openalex")
+    return ["thesis", "report", "journal", "book"].includes(scope);
+  if (["agda", "gulfText"].includes(kind)) return scope === "records";
+  if (["holdings", "british", "oxford", "cambridge"].includes(kind))
+    return scope === "records" || scope === "manuscript";
   if (kind === "qdl") return scope === "records" || scope === "manuscript";
   if (kind === "archive") return !!filters[scope] || scope === "records";
   if (kind === "crossref") return !!cross[scope];

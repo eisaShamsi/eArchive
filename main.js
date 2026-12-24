@@ -1,3 +1,4 @@
+import { coverage, localKinds } from "./federation.js";
 import { setupArchives } from "./archive-view.js";
 import { shops } from "./shops.js";
 import { groupOffers, lookupTitle, sameBook } from "./comparison.js";
@@ -296,6 +297,8 @@ languageMenu.onchange = () => {
     showLanguage(/^[a-z]{3}$/.test(code) ? code : "");
   }
 };
+let sourceFilter = "",
+  archiveStatus = new Map();
 let snapshot = null,
   results = [],
   updating = false,
@@ -338,7 +341,7 @@ const storefronts =
   );
 const batchSize = 5;
 async function online(previous, append = false) {
-  const engines = append
+  let engines = append
     ? nextPages
     : prefs.engines
         .filter(
@@ -351,7 +354,9 @@ async function online(previous, append = false) {
           ),
         );
   if (!q) return;
-  if (!navigator.onLine) {
+  if (!navigator.onLine && !previous)
+    engines = engines.filter((e) => localKinds.includes(e.kind));
+  if (!navigator.onLine && (previous || !engines.length)) {
     message = previous
       ? "أنت دون اتصال. احتفظنا بالنتائج السابقة."
       : "أنت دون اتصال. تظهر نتائج الأرشيف المحفوظة.";
@@ -377,9 +382,13 @@ async function online(previous, append = false) {
       if (storefronts[index])
         nextPages.push({ ...engine, index, country: storefronts[index] });
     }
+    archiveStatus.set(engine.name, "جارٍ البحث");
     const request = new AbortController();
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
-    const timeout = setTimeout(() => request.abort(), 12000);
+    const timeout = setTimeout(
+      () => request.abort(),
+      engine.kind === "gulfText" ? 35000 : 12000,
+    );
     try {
       const data = await search(
         engine,
@@ -395,12 +404,20 @@ async function online(previous, append = false) {
           cursor: data.cursor,
           page: engine.page + 1,
         });
+      archiveStatus.set(
+        engine.name,
+        data.items.length
+          ? data.items.length + " نتيجة"
+          : "لا نتائج في هذه الصفحة",
+      );
       rows.push(...data.items);
       web = merge(rows).sort(
         (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
       );
       if (!previous) render();
     } catch (error) {
+      if (run.signal.aborted) return;
+      archiveStatus.set(engine.name, "تعذّر البحث");
       if (append && !run.signal.aborted && engine.kind !== "apple")
         nextPages.push(engine);
       failed.push(
@@ -427,7 +444,9 @@ async function online(previous, append = false) {
   if (!keep) snapshot = null;
   message = keep
     ? "تعذّر التحديث. احتفظنا بالنتائج السابقة."
-    : "نتائج الإنترنت • " + web.length;
+    : (navigator.onLine
+        ? "نتائج الإنترنت والفهارس • "
+        : "نتائج الفهارس دون اتصال • ") + web.length;
   if (nextPages.length) message += " · تتوفر صفحات أو أسواق أخرى";
   if (failed.length) message += " · تعذّر الاتصال بـ " + failed.join("، ");
   render();
@@ -464,6 +483,8 @@ function go(
   scopeMenu.value = scope;
   scopeMenu.onchange();
   showLanguage(language);
+  sourceFilter = "";
+  archiveStatus = new Map();
   loaded = [];
   nextPages = [];
   snapshot = record;
@@ -486,7 +507,9 @@ function go(
   if (record && !update) message = "نتائج محفوظة بتاريخ " + stamp(record.time);
   else if (page === "نتائج البحث") online(record);
   const here = new URL(location.href);
-  if (here.searchParams.has("q") && here.searchParams.get("q") !== query) {
+  if (here.searchParams.has("q")) {
+    if (query && scope !== "all") here.searchParams.set("scope", scope);
+    else here.searchParams.delete("scope");
     if (query) here.searchParams.set("q", query);
     else here.searchParams.delete("q");
     history.replaceState(null, "", here);
@@ -495,6 +518,7 @@ function go(
   render();
 }
 function render() {
+  const expanded = $(".federationBar details")?.open;
   const home = page === types[0];
   document
     .querySelectorAll("nav button,#saved")
@@ -651,6 +675,31 @@ function render() {
         }))
         .filter((b) => b.offers.length);
   }
+  if (page === "نتائج البحث" && q && !usedOnly) {
+    const sources = new Map();
+    for (const b of list)
+      for (const name of new Set((b.refs || []).map((r) => r[0])))
+        sources.set(name, (sources.get(name) || 0) + 1);
+    const names = [...sources].sort(([a], [b]) => a.localeCompare(b, "ar"));
+    const integrated = Object.keys(coverage.repositories).length;
+    const statusRows = [...archiveStatus]
+      .map(([n, status]) => `<li>${esc(n)} · ${esc(status)}</li>`)
+      .join("");
+    $("#online").insertAdjacentHTML(
+      "afterbegin",
+      `<div class="federationBar">${names.length ? `<label>المصدر <select id="sourceFilter"><option value="">كل النتائج</option>${names.map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join("")}</select></label>` : ""}<details><summary>نطاق البحث وحالة المصادر</summary><p>يشمل الفهرس المحلي ${coverage.agda} سجلًا من AGDA و${coverage.british} سجلًا مختارًا من المكتبة البريطانية و${coverage.holdings} رابطًا لمقتنيات من ${integrated} مؤسسة في الدليل. قد تتداخل المجموعات. يبحث التطبيق في الفهارس المفعّلة، ولا يبحث داخل كل موقع خارجي أو كل صفحة ممسوحة.</p>${statusRows ? `<h4>آخر دفعة من الطلبات</h4><ul>${statusRows}</ul>` : ""}</details></div>`,
+    );
+    if (expanded) $(".federationBar details").open = true;
+    const selector = $("#sourceFilter");
+    if (selector) {
+      selector.value = sourceFilter;
+      selector.onchange = () => {
+        sourceFilter = selector.value;
+        limit = 30;
+        render();
+      };
+    }
+  }
   if (!sort && page === "نتائج البحث" && q) {
     const query = terms(q);
     list = list
@@ -665,6 +714,8 @@ function render() {
         : compare(first(a), first(b), sort === "low" ? 1 : -1),
     );
   results = list;
+  if (sourceFilter && !usedOnly)
+    list = list.filter((b) => b.refs?.some((r) => r[0] === sourceFilter));
   $("main h2").innerHTML = home
     ? icon("sparkles") + "مختارات الأرشيف"
     : (usedOnly ? "كتب مستعملة" : page) +
@@ -685,6 +736,7 @@ function render() {
   }
   $("#more").hidden =
     list.length <= limit && (!nextPages.length || updating || !!snapshot);
+  $("#more").dataset.fetch = String(list.length <= limit);
   $("#more").textContent =
     list.length > limit ? "عرض المزيد" : "جلب نتائج إضافية من المصادر";
   list = list.slice(0, limit);
@@ -705,8 +757,8 @@ function render() {
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
  <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.type, ...new Set(b.refs.map((r) => r[0])), b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
- <span class="cost"><b>${price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
- </button>${save(b)}</article>`,
+ <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
+ </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
       .join("") ||
     `<div class="empty">${message.startsWith("جار") ? "يرجى الانتظار…" : page === "المحفوظات" ? "لم تحفظ أي عنوان بعد." : "لم نجد نتائج مطابقة. جرّب عنوانًا آخر أو اسم المؤلف."}<button data-page="الرئيسية">العودة للرئيسية</button></div>`;
@@ -826,12 +878,15 @@ function detail(b) {
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
+ ${b.summary ? `<p dir="auto">${esc(b.summary)}</p>` : ""}
+ ${b.matchedPage ? `<p>أول صفحة مطابقة بحسب الفهرس · ${b.matchedPage}</p>` : ""}
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "روابط المصادر"}</h3>
  ${isBook ? `<button id="compareTitle" ${comparisonRun ? "disabled" : ""}>بحث عن جميع النسخ والأسعار</button><p role="status">${esc(comparisonStatus || (updating ? "جارٍ البحث في المصادر…" : ""))}</p>` : ""}
  ${blocks}
  ${anchors(refs)}
  ${b.id !== 720 && (b.offers.length || refs.length) ? '<button id="copyLink">نسخ رابط المصدر</button>' : ""}
- ${!isBook && !offers.length ? "<p>يفتح الرابط سجلّ المصدر مباشرة. لم يرد سعر لهذا العنوان.</p>" : ""}
+ ${!isBook && !offers.length ? "<p>يفتح الرابط سجلّ المصدر مباشرة. قد يتطلب الاطلاع على الأصل تصريحًا.</p>" : ""}
  ${available.some((o) => o[1]) ? `<p>${b.condition === "used" ? "تُقارن الأسعار داخل كل نوع ودرجة حالة. تحقّق من حالة النسخة والشحن والتوفر لدى البائع." : b.refs ? "قد تختلف الطبعات والإتاحة حسب البلد والمتجر. تُقارن الأسعار داخل كل نوع وحالة، ولا تشمل الشحن." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} التحويل تقريبي حسب أسعار Frankfurter بتاريخ ${rateDate()}. تحقّق من السعر عند الشراء.</p>` : ""}
  ${b.refs ? '<button class="retry">بحث جديد عن العنوان</button>' : ""}
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
@@ -856,7 +911,7 @@ document.onclick = (e) => {
     return;
   }
   if (btn.id === "more") {
-    if (results.length <= limit && !updating && nextPages.length)
+    if (btn.dataset.fetch === "true" && !updating && nextPages.length)
       online(null, true);
     limit += 30;
     render();
@@ -997,7 +1052,10 @@ const requested = new URLSearchParams(location.search)
   ?.trim()
   .slice(0, 240);
 if (requested && !["#settings", "#archives"].includes(location.hash)) {
-  go("نتائج البحث", requested);
+  const target = new URLSearchParams(location.search).get("scope");
+  go("نتائج البحث", requested, false, null, false, {
+    scope: Object.hasOwn(scopes, target) ? target : "all",
+  });
   $("main").scrollIntoView();
 } else render();
 refresh();

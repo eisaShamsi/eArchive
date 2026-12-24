@@ -1,3 +1,4 @@
+import { coverage } from "./federation.js";
 import { archives } from "./archives.js";
 import { esc, link, safe } from "./sources.js";
 import { prefs } from "./settings.js";
@@ -66,15 +67,29 @@ function card(
 ) {
   const integrated =
     engine && prefs.engines.some((e) => e.kind === engine && e.enabled);
-  const tag = engine
-    ? integrated
-      ? "بحث مدمج"
-      : "الدمج غير مفعّل"
-    : id
-      ? "ويكي بيانات"
-      : pattern
-        ? "فهرس خارجي"
-        : "رابط خارجي";
+  const live =
+    engine === "agda" &&
+    prefs.engines.some((e) => e.kind === "gulfText" && e.enabled);
+  const tag =
+    integrated && engine === "agda"
+      ? live
+        ? "بحث حي وفهرس ثنائي اللغة"
+        : "فهرس محلي ثنائي اللغة"
+      : live
+        ? "بحث حي"
+        : integrated && engine === "british"
+          ? "فهرس محلي جزئي"
+          : integrated && engine === "holdings"
+            ? "مقتنيات مفهرسة جزئيًا"
+            : engine
+              ? integrated
+                ? "بحث مدمج"
+                : "الدمج غير مفعّل"
+              : id
+                ? "ويكي بيانات"
+                : pattern
+                  ? "فهرس خارجي"
+                  : "رابط خارجي";
   const target = pattern || url;
   const pin =
     target && category !== "custom"
@@ -87,12 +102,12 @@ function card(
 export function setupArchives() {
   const panel = document.querySelector("#archives");
   panel.innerHTML = `<div class="row"><h2>دليل الأرشيفات والمكتبات</h2><button data-page="الرئيسية">الرئيسية</button></div>
- <p>اختر البلد أو ابحث عن مؤسسة. أدخل موضوعًا لإظهار روابط البحث المباشر. لتثبيت رابط ضمن مصادر البحث، اختر «تثبيت الرابط» ثم احفظه في التضبيطات. قد تتطلب الوثائق تسجيلًا أو طلب نسخة.</p>
+ <p>اختر البلد أو ابحث عن مؤسسة. أدخل موضوعًا لعرض نتائج الأرشيفات المدمجة معًا. يبدأ البحث الموحّد في جميع المصادر الأرشيفية المفعّلة بغض النظر عن تصفية الدليل. لتثبيت رابط ضمن مصادر البحث، اختر «تثبيت الرابط» ثم احفظه في التضبيطات. قد تتطلب الوثائق تسجيلًا أو طلب نسخة.</p>
  <div class="directoryTools">
  <label>تصفية الدليل<input type="search" id="archiveFilter" placeholder="بومباي، مخطوطات، أرشيف عسكري"></label>
  <label>الدولة أو الإقليم<select id="archiveCountry"><option value="">كل البلدان</option><option value="gulf">دول مجلس التعاون الخليجي</option></select></label>
  <label>نوع المصدر<select id="archiveMode"><option value="all">كل المصادر</option><option value="featured">مصادر مختارة</option><option value="integrated">بحث مدمج</option><option value="query">رابط بحث مباشر</option><option value="national">أرشيفات ومكتبات وطنية</option><option value="direct">مواقع المؤسسات</option><option value="custom">روابطي</option></select></label>
- <label>عبارة البحث في الفهارس<input id="archiveTerm" type="search" maxlength="240" placeholder="مسقط أو Muscat"></label>
+ <form action="./search.html" method="get"><input type="hidden" name="scope" value="records"><label>عبارة البحث في الفهارس<input name="q" required id="archiveTerm" type="search" maxlength="240" placeholder="مسقط أو Muscat"></label><button type="submit">بحث موحّد في الأرشيفات المدمجة</button></form>
  </div><p id="worldStatus"></p>
  <div class="row"><strong role="status" id="archiveCount"></strong><button id="newArchive">＋ إضافة رابط</button></div>
  <div id="archiveList"></div><button id="archiveMore">عرض المزيد</button>`;
@@ -169,7 +184,15 @@ export function setupArchives() {
       const { default: rows } = await import("./world.json");
       world = rows.map(([code, kind, name, url, id]) =>
         entry(
-          [name, url, ar.of(code), kinds[kind] || "أرشيف", null, null, code],
+          [
+            name,
+            url,
+            ar.of(code),
+            kinds[kind] || "أرشيف",
+            null,
+            coverage.repositories[id] ? "holdings" : null,
+            code,
+          ],
           ["Q2122214", "Q22806"].includes(kind) ? "national" : "global",
           id,
         ),
@@ -179,7 +202,7 @@ export function setupArchives() {
       ].sort((a, b) => ar.of(a).localeCompare(ar.of(b), "ar"));
       codes.forEach((c) => country.add(new Option(ar.of(c), c)));
       $("worldStatus").textContent =
-        `يغطي الدليل ${codes.length} دولة وإقليمًا. تضم نتائج ويكي بيانات سجلات تعريفية قد لا يتوفر لها موقع مستقل. قد تتغير الروابط أو تتكرر المؤسسة بمجموعات مختلفة.`;
+        `يغطي الدليل ${codes.length} دولة وإقليمًا. توجد روابط مقتنيات مفهرسة لـ ${Object.keys(coverage.repositories).length} مؤسسة من ويكي بيانات. تضم نتائج ويكي بيانات سجلات تعريفية قد لا يتوفر لها موقع مستقل. قد تتغير الروابط أو تتكرر المؤسسة بمجموعات مختلفة.`;
       draw();
     } catch {
       $("worldStatus").textContent =

@@ -1252,3 +1252,51 @@ dialog .unquoted {
   background: var(--green);
   color: #fff;
 }
+.federationBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 22px;
+  margin-bottom: 14px;
+}
+.federationBar :is(label, details) {
+  max-width: 100%;
+  min-width: 0;
+}
+.federationBar select {
+  max-width: 100%;
+  font-size: 14px;
+}
+.federationBar summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.federationBar ul {
+  font-size: 14px;
+  columns: 2 260px;
+}
+.federationBar li {
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+.recordLink {
+  font-size: 14px;
+  border-top: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 5px 0;
+}
+.directoryTools form {
+  display: grid;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  padding: 0;
+  gap: 8px;
+  min-width: 0;
+}
+.directoryTools form button {
+  padding: 9px 10px;
+  font-size: 14px;
+}

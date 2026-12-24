@@ -1,3 +1,4 @@
+import { federation } from "./federation.js";
 import { shops } from "./shops.js";
 import { choices, rateDate } from "./currency.js";
 import { archive } from "./sources.js";
@@ -6,6 +7,7 @@ import { groups, directory } from "./markets.js";
 import { defaults, esc, safe } from "./sources.js";
 import { setupCloud } from "./cloud.js";
 const kinds = {
+  ...federation,
   ...Object.fromEntries(Object.entries(shops).map(([k, [name]]) => [k, name])),
   archive: archive.name,
   library: "المكتبة المفتوحة",
@@ -23,7 +25,7 @@ const fonts = { default: "وزير", amiri: "أميري", system: "خط الجه
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 5,
+  revision: 6,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -69,10 +71,16 @@ export function valid(config) {
         enabled: engines.some((e) => e.enabled && e.kind !== "link"),
       });
   }
+  if (!(config.revision >= 6)) {
+    const enabled = engines.some((e) => e.enabled && e.kind !== "link");
+    for (const e of defaults.filter((e) => Object.hasOwn(federation, e.kind)))
+      if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
+        engines.push({ ...e, enabled });
+  }
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 5,
+    revision: 6,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (

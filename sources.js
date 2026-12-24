@@ -1,3 +1,4 @@
+import { federation, federatedSearch } from "./federation.js";
 import { qdlSearch } from "./qdl.js";
 import { shops, shopSearch } from "./shops.js";
 import { endpoint, researchRows, scopes } from "./research.js";
@@ -20,6 +21,11 @@ export const defaults = [
     enabled: true,
   })),
   { name: "مكتبة قطر الرقمية", kind: "qdl", enabled: true },
+  ...Object.entries(federation).map(([kind, name]) => ({
+    kind,
+    name,
+    enabled: true,
+  })),
 ];
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -102,6 +108,13 @@ export function normalize(x) {
           : scopes[format],
     work: /^\/works\/OL\d+W$/.test(x.work) ? x.work : "",
     publisher: clean(x.publisher),
+    summary: clean(x.summary),
+    alternate: clean(x.alternate),
+    repository: clean(x.repository),
+    matchedPage:
+      Number.isSafeInteger(x.matchedPage) && x.matchedPage > 0
+        ? x.matchedPage
+        : 0,
     language: clean(x.language),
     year: clean(String(x.year || "")).slice(0, 4),
     cover: safe(x.cover),
@@ -111,6 +124,29 @@ export function normalize(x) {
 }
 export async function search(engine, query, signal, key, options) {
   const { page, scope, work, country } = options;
+  if (Object.hasOwn(federation, engine.kind)) {
+    const { rows, cursor, more } = await federatedSearch(
+      engine,
+      query,
+      signal,
+      options,
+    );
+    return {
+      cursor,
+      more,
+      items: rows
+        .map((x) =>
+          normalize({
+            ...x,
+            format:
+              x.format || (scope === "manuscript" ? "manuscript" : "records"),
+            source:
+              engine.kind === "gulfText" ? x.source : x.source || engine.name,
+          }),
+        )
+        .filter(Boolean),
+    };
+  }
   if (engine.kind === "qdl") {
     const { rows, more } = await qdlSearch(query, page, scope, signal);
     return {
@@ -142,6 +178,10 @@ export async function search(engine, query, signal, key, options) {
     : '(title:"' +
       text +
       '" OR creator:"' +
+      text +
+      '" OR description:"' +
+      text +
+      '" OR identifier:"' +
       text +
       '" OR subject:"' +
       text +
@@ -288,6 +328,10 @@ export function merge(rows) {
       continue;
     }
     if (row.work) match.work = row.work;
+    if (row.alternate) match.alternate = row.alternate;
+    if (row.matchedPage) match.matchedPage = row.matchedPage;
+    if (row.summary && (row.matchedPage || !match.summary))
+      match.summary = row.summary;
     for (const key of ["refs", "offers"])
       for (const entry of row[key])
         if (

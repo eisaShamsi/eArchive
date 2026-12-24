@@ -47,7 +47,10 @@ try {
   );
   await p.locator(".pinArchive").first().click();
   await p.waitForSelector("#editor");
-  assert.equal(await p.inputValue("[name=url]"), "https://agda.ae/");
+  assert.equal(
+    await p.inputValue("[name=url]"),
+    "https://agda.ae/ar/archives?search={q}",
+  );
   await p.click("#cancel");
   await p.click("#preferences .directoryLink");
   await p.selectOption("#archiveCountry", "OM");

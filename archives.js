@@ -5,8 +5,8 @@ export const archives = [
     "https://agda.ae/",
     "الإمارات والخليج",
     "وثائق ومراسلات وخرائط عن الإمارات والخليج. يتيح الفهرس العربي التصفية بالأماكن والشخصيات والموضوعات.",
-    null,
-    null,
+    "https://agda.ae/ar/archives?search={q}",
+    "agda",
     "AE",
     "https://agda.ae/ar/archives",
   ],
@@ -115,7 +115,7 @@ export const archives = [
     "بريطانيا",
     "فهرس الأرشيف والمخطوطات وأوراق مكتب الهند. ابحث باسم المكان أو بالرمز IOR.",
     "https://searcharchives.bl.uk/?q={q}",
-    null,
+    "british",
     "GB",
   ],
   [
@@ -250,7 +250,7 @@ export const archives = [
     "بريطانيا",
     "مخطوطات جامعة أكسفورد وخرائطها وكتبها النادرة.",
     "https://digital.bodleian.ox.ac.uk/search/?q={q}",
-    null,
+    "oxford",
     "GB",
   ],
   [
@@ -259,7 +259,7 @@ export const archives = [
     "بريطانيا",
     "مخطوطات إسلامية ووثائق علمية وأوراق علماء.",
     null,
-    null,
+    "cambridge",
     "GB",
   ],
   [

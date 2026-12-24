@@ -1,0 +1,309 @@
+import stats from "./index-stats.json" with { type: "json" };
+export const federation = {
+  agda: "AGDA · الأرشيف الرقمي للخليج العربي",
+  gulfText: "AGDA · البحث الحي في محتوى الوثائق",
+  british: "المكتبة البريطانية · مختارات الخليج والهند",
+  holdings: "المقتنيات المرتبطة بدليل الأرشيفات",
+  oxford: "أكسفورد · Digital Bodleian",
+  cambridge: "مكتبة كامبريدج الرقمية",
+  openalex: "OpenAlex · المستودعات العلمية",
+};
+export const localKinds = ["agda", "british", "holdings"];
+export const coverage = stats;
+const origins = {
+  oxford: "https://digital.bodleian.ox.ac.uk",
+  cambridge: "https://cudl.lib.cam.ac.uk",
+  gulfText: "https://agda.ae",
+  openalex: "https://api.openalex.org",
+};
+const clean = (s) =>
+  String(s ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const fold = (s) =>
+  s
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[\p{M}ـ]/gu, "")
+    .replace(/ى/g, "ي")
+    .replace(/[٠-٩]/g, (n) => "٠١٢٣٤٥٦٧٨٩".indexOf(n))
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+const aliases = new Map(
+  Object.entries({
+    مسقط: "Muscat",
+    عمان: "Oman",
+    "سلطنة عمان": "Oman",
+    دبي: "Dubai",
+    "ابو ظبي": "Abu Dhabi",
+    ابوظبي: "Abu Dhabi",
+    الشارقة: "Sharjah",
+    "راس الخيمة": "Ras al Khaimah",
+    البحرين: "Bahrain",
+    الكويت: "Kuwait",
+    قطر: "Qatar",
+    "الخليج العربي": "Persian Gulf",
+    بومباي: "Bombay",
+    مومباي: "Bombay",
+    الامارات: "United Arab Emirates",
+  }).map(([ar, en]) => [fold(ar), fold(en)]),
+);
+const gulfTypes = {
+  file: "وثيقة",
+  photograph: "صورة",
+  audio: "تسجيل صوتي",
+  video: "فيديو",
+};
+const gulfURL = (id, lang) =>
+  "https://agda.ae/" +
+  lang +
+  "/archives/" +
+  id.split("-").map(encodeURIComponent).join("/");
+const cache = new Map();
+const identifiers = new Map();
+async function readIndex(kind) {
+  const response = await fetch("./indices/" + kind + ".bin", {
+    credentials: "omit",
+  });
+  if (!response.ok) throw Error("index");
+  const data = await new Response(
+    response.body.pipeThrough(new DecompressionStream("gzip")),
+  ).json();
+  if (!Array.isArray(data) || data.length !== stats[kind]) throw Error("index");
+  if (kind === "holdings") {
+    const { default: world } = await import("./world.json", {
+      with: { type: "json" },
+    });
+    for (const [, , name, , id] of world) identifiers.set(id, name);
+  }
+  return data.map((row) => {
+    const text =
+      kind === "holdings"
+        ? row[1] + " " + identifiers.get(row[0])
+        : row.flat().join(" ");
+    return { row, words: fold(text) };
+  });
+}
+function record(kind, row, lang) {
+  if (kind === "agda") {
+    const [id, reference, ar, en, date, tags, type] = row;
+    return {
+      title: lang === "ar" ? ar : en,
+      alternate: lang === "ar" ? en : ar,
+      author: reference,
+      url: gulfURL(id, lang),
+      category: gulfTypes[type] || "وثيقة",
+      publisher: date,
+      summary: tags.join(" · "),
+    };
+  }
+  if (kind === "british") {
+    const [id, reference, title, date, collection] = row;
+    return {
+      title,
+      author: reference,
+      publisher: date,
+      category: collection || "سجل أرشيفي",
+      url: "https://searcharchives.bl.uk/catalog/" + id,
+    };
+  }
+  const [id, title, url] = row;
+  return {
+    title,
+    url,
+    source: identifiers.get(id),
+    category: "سجل مقتنيات · ويكي بيانات",
+    repository: id,
+  };
+}
+const manuscript =
+  /(?:\b(?:mss?|manuscripts?|handschrift|codex|manuscrits?|manuscrito|manoscritto)\b|مخطوط|قسم المخطوطات|département des manuscrits)/i;
+async function lookup(kind, text, page, scope, lang, signal, cursor) {
+  if (!cache.has(kind))
+    cache.set(
+      kind,
+      readIndex(kind).catch((e) => {
+        cache.delete(kind);
+        throw e;
+      }),
+    );
+  const index = await cache.get(kind);
+  signal.throwIfAborted();
+  const tokens = fold(text).split(" ").filter(Boolean);
+  if (!tokens.length) return { rows: [] };
+  const alternate = aliases.get(fold(text));
+  const hits =
+    cursor ||
+    index.filter(
+      ({ row, words }) =>
+        (tokens.every((t) => words.includes(t)) ||
+          (alternate && words.includes(alternate))) &&
+        (scope !== "manuscript" || manuscript.test(row[1] + " " + row[2])),
+    );
+  const offset = (page - 1) * 40;
+  return {
+    rows: hits
+      .slice(offset, offset + 40)
+      .map(({ row }) => record(kind, row, lang)),
+    cursor: hits,
+    more: hits.length > offset + 40,
+  };
+}
+async function request(kind, path, params, signal) {
+  const u = new URL(path, origins[kind]);
+  u.search = new URLSearchParams(params);
+  const r = await fetch(u, {
+    signal,
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    headers: { Accept: "application/json" },
+  });
+  if (!r.ok) throw Error(String(r.status));
+  return r.json();
+}
+export async function federatedSearch(engine, text, signal, { scope, page }) {
+  const { kind } = engine;
+  const lang = /\p{Script=Arabic}/u.test(text) ? "ar" : "en";
+  if (localKinds.includes(kind))
+    return lookup(kind, text, page, scope, lang, signal, engine.cursor);
+  if (kind === "gulfText") {
+    const result = await request(
+      kind,
+      "/api/catalogue-archive",
+      {
+        search: text,
+        lang,
+        sort: "rank:asc",
+        page,
+        pageSize: 16,
+        status: "published",
+      },
+      signal,
+    );
+    const rows = result.data
+      .filter(
+        (x) => x.isPublished && /^[a-z0-9]+(?:-[a-z0-9]+){3}$/i.test(x.pieceId),
+      )
+      .map((x) => ({
+        title: clean(x.displayTitle),
+        author: x.catalogueReference,
+        category: gulfTypes[x.documentType] || "وثيقة",
+        publisher: x.displayDate,
+        url: gulfURL(x.pieceId, lang),
+        source: federation.agda,
+        summary: clean(x.description).slice(0, 300),
+        matchedPage: x.foundPages?.firstPageNumber,
+      }));
+    return { rows, more: page * 16 < result.pagination.total };
+  }
+  if (kind === "oxford") {
+    const data = await request(kind, "/search/", { q: text, page }, signal);
+    const rows = (data.totalItems === 0 ? [] : data.member)
+      .map((x) => {
+        const f = x.displayFields || {};
+        return {
+          title: f.title?.join(" · ") || x.shelfmark,
+          author: f.people?.join("، ") || x.shelfmark,
+          language: f.languages?.join("، "),
+          category: x.shelfmark,
+          publisher: f.dateStatement?.join("، "),
+          url: x.id,
+          cover: x.thumbnail?.[0]?.id,
+          summary: clean(f.snippet?.[0]),
+        };
+      })
+      .filter(
+        (x) =>
+          x.url?.startsWith(origins.oxford + "/objects/") &&
+          (scope !== "manuscript" ||
+            manuscript.test(x.category + " " + x.title)),
+      );
+    return { rows, more: page < data.view?.totalPages };
+  }
+  if (kind === "cambridge") {
+    const data = await request(
+      kind,
+      "/search/JSON",
+      { keyword: text, start: (page - 1) * 20, end: page * 20 },
+      signal,
+    );
+    if (data.info.error) throw Error("search");
+    const rows = data.items
+      .filter(
+        (x) =>
+          x.itemType === "bookormanuscript" && !x.item.unreleased && x.item.id,
+      )
+      .map(({ item: x, startPage, pageThumbnailURL, snippets }) => ({
+        title: x.title || x.shelfLocator,
+        author: x.shelfLocator,
+        category: "مجموعات كامبريدج",
+        summary: clean(snippets?.[0] || x.abstractShort),
+        cover: pageThumbnailURL,
+        url:
+          origins.cambridge +
+          "/view/" +
+          encodeURIComponent(x.id) +
+          "/" +
+          (Number(startPage) || 1),
+      }))
+      .filter(
+        (x) =>
+          scope !== "manuscript" || manuscript.test(x.author + " " + x.title),
+      );
+    return { rows, more: page * 20 < data.info.hits };
+  }
+  const types = {
+    book: "book|book-chapter",
+    thesis: "dissertation",
+    report: "report",
+    journal: "article",
+  };
+  const data = await request(
+    kind,
+    "/works",
+    {
+      search: text,
+      filter:
+        "type:" +
+        (types[scope] || "book|book-chapter|report|dissertation|other"),
+      per_page: 20,
+      page,
+      select: "title,type,publication_year,language,authorships,locations,doi",
+    },
+    signal,
+  );
+  const rows = data.results.flatMap((x) => {
+    const location =
+      x.locations.find(
+        (l) =>
+          l.landing_page_url?.startsWith("https://") &&
+          l.source?.type === "repository",
+      ) || x.locations.find((l) => l.landing_page_url?.startsWith("https://"));
+    const url = location?.landing_page_url || x.doi;
+    if (!url) return [];
+    return [
+      {
+        title: x.title,
+        author: x.authorships
+          ?.slice(0, 6)
+          .map((a) => a.author.display_name)
+          .join("، "),
+        publisher: location?.source?.display_name,
+        year: x.publication_year,
+        language: x.language,
+        url,
+        category: x.type,
+        format:
+          {
+            book: "book",
+            "book-chapter": "book",
+            report: "report",
+            dissertation: "thesis",
+            article: "journal",
+          }[x.type] || "research",
+      },
+    ];
+  });
+  return { rows, more: page * 20 < Math.min(data.meta.count, 10000) };
+}
