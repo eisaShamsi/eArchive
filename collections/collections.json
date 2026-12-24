@@ -78,5 +78,115 @@
     "count": 1112,
     "total": 1112,
     "updated": "2026-12-24"
+  },
+  "bibliothequesaintegenevieve": {
+    "count": 4408,
+    "total": 4408,
+    "updated": "2026-12-24"
+  },
+  "lshtmlibrary": {
+    "count": 2294,
+    "total": 2294,
+    "updated": "2026-12-24"
+  },
+  "edinburghcitylibraries": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-24"
+  },
+  "kksu-ramtek-lib": {
+    "count": 3145,
+    "total": 3145,
+    "updated": "2026-12-24"
+  },
+  "dharmarthtrustjkcollectionbyegangotri": {
+    "count": 532,
+    "total": 532,
+    "updated": "2026-12-24"
+  },
+  "indian-muslim-library": {
+    "count": 58,
+    "total": 58,
+    "updated": "2026-12-24"
+  },
+  "bplmanuscriptcatalog": {
+    "count": 123,
+    "total": 123,
+    "updated": "2026-12-24"
+  },
+  "bplscerex": {
+    "count": 23,
+    "total": 23,
+    "updated": "2026-12-24"
+  },
+  "bplarchindex": {
+    "count": 105,
+    "total": 105,
+    "updated": "2026-12-24"
+  },
+  "nlmpublications": {
+    "count": 480,
+    "total": 480,
+    "updated": "2026-12-24"
+  },
+  "jcbargentina": {
+    "count": 1591,
+    "total": 1591,
+    "updated": "2026-12-24"
+  },
+  "jcbperu": {
+    "count": 1156,
+    "total": 1156,
+    "updated": "2026-12-24"
+  },
+  "jcbhaiti": {
+    "count": 1100,
+    "total": 1100,
+    "updated": "2026-12-24"
+  },
+  "jcbchile": {
+    "count": 399,
+    "total": 399,
+    "updated": "2026-12-24"
+  },
+  "jcbcolombia": {
+    "count": 90,
+    "total": 90,
+    "updated": "2026-12-24"
+  },
+  "jcburuguay": {
+    "count": 36,
+    "total": 36,
+    "updated": "2026-12-24"
+  },
+  "jcbvenezuela": {
+    "count": 20,
+    "total": 20,
+    "updated": "2026-12-24"
+  },
+  "jcbecuador": {
+    "count": 13,
+    "total": 13,
+    "updated": "2026-12-24"
+  },
+  "jcbpuertorico": {
+    "count": 17,
+    "total": 17,
+    "updated": "2026-12-24"
+  },
+  "jcbparaguay": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-24"
+  },
+  "jcbfrench": {
+    "count": 2155,
+    "total": 2155,
+    "updated": "2026-12-24"
+  },
+  "jcbindigenous": {
+    "count": 749,
+    "total": 749,
+    "updated": "2026-12-24"
   }
 }
