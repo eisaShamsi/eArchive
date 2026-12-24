@@ -13,7 +13,7 @@ try {
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  const title = "Example <b>Book</b>";
+  const title = "ExampleZq98 <b>Book</b>";
   const google = {
     items: [
       {
@@ -91,7 +91,7 @@ try {
   assert.equal(await page.inputValue("#font"), "system");
   assert.equal(await page.locator(".engine").count(), defaults.length + 1);
   await page.click("#back");
-  await page.fill("#hero input", "Example");
+  await page.fill("#hero input", "ExampleZq98");
   await page.press("#hero input", "Enter");
   await page.getByText(/نتائج الإنترنت/).waitFor();
   assert.equal(await page.locator("article").count(), 1);

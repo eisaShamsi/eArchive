@@ -1,3 +1,4 @@
+import { matches } from "./advanced.js";
 const base =
   "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/";
 export const extra = {
@@ -51,7 +52,7 @@ async function mapLimit(items, fn) {
   return out;
 }
 
-async function british(cursor, query, signal, manuscripts) {
+async function british(cursor, query, signal, manuscripts, filters) {
   if (!cursor) {
     const { british: meta } = await get(base + "catalogues.json", signal);
     const terms = [...new Set(query.split(" ").filter(Boolean))].sort(
@@ -93,14 +94,17 @@ async function british(cursor, query, signal, manuscripts) {
       if (files.size >= 4) break;
       files.set(file, await load(file, signal));
     }
-    const [key, author, title, publisher, category] =
+    const [key, author, title, publisher, category, language] =
       files.get(file)[id % 5000];
     offset++;
     if (manuscripts && !manuscripts.test([title, author, category].join(" ")))
       continue;
+    if (!matches({ title, author, dateRange: publisher, language }, filters))
+      continue;
     rows.push({
       title,
       author,
+      language: language === "Not applicable" ? "" : language,
       publisher,
       category: category || "سجل أرشيفي",
       url: "https://searcharchives.bl.uk/catalog/" + encodeURIComponent(key),
@@ -214,11 +218,12 @@ export async function expanded(
   engine,
   text,
   signal,
-  { page, scope },
+  filters,
   fold,
   aliases,
   manuscript,
 ) {
+  const { page, scope } = filters;
   const { kind, cursor } = engine;
   const alt = aliases.get(fold(text));
   const query = alt || text;
@@ -229,6 +234,7 @@ export async function expanded(
       fold(query),
       signal,
       scope === "manuscript" ? manuscript : null,
+      filters,
     );
   if (kind === "bombay") return bombay(cursor, fold(query), page, signal, fold);
   const fetchPage = (url, params) =>
@@ -287,7 +293,7 @@ export async function expanded(
         '" OR subject:"' +
         phrase +
         '")',
-      fl: "identifier,title,year,creator,collection",
+      fl: "identifier,title,year,creator,collection,language",
       rows: 20,
       page,
       output: "json",
@@ -305,6 +311,7 @@ export async function expanded(
           title: str(x.title),
           author: str(x.creator),
           year: x.year,
+          language: str(x.language),
           source: id ? partners[id] + " · أرشيف الإنترنت" : extra.partners,
           category: "نسخة رقمية",
           url:

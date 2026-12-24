@@ -101,7 +101,7 @@ function card(
 }
 export function setupArchives() {
   const panel = document.querySelector("#archives");
-  panel.innerHTML = `<div class="row"><h2>دليل الأرشيفات والمكتبات</h2><button data-page="الرئيسية">الرئيسية</button></div>
+  panel.innerHTML = `<div class="row"><h2>دليل الأرشيفات والمكتبات</h2><a class="directoryLink" href="#indexing">حالة الفهرسة</a><button data-page="الرئيسية">الرئيسية</button></div>
  <p>اختر البلد أو ابحث عن مؤسسة. أدخل موضوعًا لعرض نتائج الأرشيفات المدمجة معًا. يبدأ البحث الموحّد في جميع المصادر الأرشيفية المفعّلة بغض النظر عن تصفية الدليل. لتثبيت رابط ضمن مصادر البحث، اختر «تثبيت الرابط» ثم احفظه في التضبيطات. قد تتطلب الوثائق تسجيلًا أو طلب نسخة.</p>
  <div class="directoryTools">
  <label>تصفية الدليل<input type="search" id="archiveFilter" placeholder="بومباي، مخطوطات، أرشيف عسكري"></label>

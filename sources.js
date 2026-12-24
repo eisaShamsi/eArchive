@@ -108,6 +108,7 @@ export function normalize(x) {
           : scopes[format],
     work: /^\/works\/OL\d+W$/.test(x.work) ? x.work : "",
     publisher: clean(x.publisher),
+    dateRange: clean(x.dateRange),
     summary: clean(x.summary),
     alternate: clean(x.alternate),
     repository: clean(x.repository),
@@ -139,6 +140,15 @@ export async function search(engine, query, signal, key, options) {
         .map((x) =>
           normalize({
             ...x,
+            dateRange: [
+              "agda",
+              "gulfText",
+              "british",
+              "blIndex",
+              "oxford",
+            ].includes(engine.kind)
+              ? x.publisher
+              : x.dateRange,
             format:
               x.format || (scope === "manuscript" ? "manuscript" : "records"),
             source:
@@ -241,7 +251,10 @@ export async function search(engine, query, signal, key, options) {
         work: d.key,
         language: (edition?.language || d.language)?.join(", "),
         author: d.author_name?.join("، "),
-        year: edition ? "" : d.first_publish_year,
+        year: edition
+          ? (edition.publish_year ??
+            (scope !== "translations" ? d.first_publish_year : ""))
+          : d.first_publish_year,
         url: "https://openlibrary.org" + (edition?.key || d.key),
         cover:
           edition?.cover_i || d.cover_i

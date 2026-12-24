@@ -24,7 +24,8 @@ jobs:
           for source in agda holdings british; do
             if python3 build-records.py "$RUNNER_TEMP/records" --refresh --only "$source"; then
               cp "public/indices/$source.bin" ../data/
-              git -C ../data add "$source.bin"
+              cp "public/indices/$source.json" ../data/
+              git -C ../data add "$source.bin" "$source.json"
               if ! git -C ../data diff --cached --quiet; then
                 git -C ../data commit -m "Refresh $source metadata"
                 git -C ../data push origin HEAD:catalogues

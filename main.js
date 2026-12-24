@@ -1,3 +1,10 @@
+import {
+  fields,
+  readFilters,
+  describe,
+  matches as matchesFilters,
+} from "./advanced.js";
+import { setupIndexing } from "./indexing.js";
 import { coverage, localKinds } from "./federation.js";
 import { setupArchives } from "./archive-view.js";
 import { shops } from "./shops.js";
@@ -272,7 +279,8 @@ async function loadInventory() {
   }
   if (page === "نتائج البحث") render();
 }
-let scope = "all",
+let advanced = {},
+  scope = "all",
   language = "",
   work = "",
   nextPages = [],
@@ -282,8 +290,22 @@ const scopeMenu = $("#scope"),
 scopeMenu.innerHTML = Object.entries(scopes)
   .map(([k, v]) => `<option value="${k}">${v}</option>`)
   .join("");
-scopeMenu.onchange = () =>
-  (languageMenu.hidden = scopeMenu.value !== "translations");
+function expand(open) {
+  $("#advanced").hidden = !open;
+  $("#toggleAdvanced").setAttribute("aria-expanded", String(open));
+}
+$("#toggleAdvanced").onclick = () => {
+  expand($("#advanced").hidden);
+  if (!$("#advanced").hidden)
+    $("#advanced").scrollIntoView({ block: "nearest" });
+};
+$("#clearAdvanced").onclick = () => {
+  for (const key of fields) $("#" + key).value = "";
+  $("#filterError").textContent = "";
+  languageMenu.value = "";
+  scopeMenu.value = "all";
+  if (q && page === "نتائج البحث") $("#searchForm").requestSubmit();
+};
 function showLanguage(code) {
   if (code && !Array.from(languageMenu.options).some((o) => o.value === code))
     languageMenu.add(new Option(code, code));
@@ -311,6 +333,7 @@ const searchState = () => ({
   gradeFilter,
   sellerFilter,
   scope,
+  advanced,
   language,
   work,
 });
@@ -395,7 +418,14 @@ async function online(previous, append = false) {
         query,
         request.signal,
         engine.kind === "google" ? localStorage.getItem("books-key") : "",
-        { scope, work, language, page: engine.page, country: engine.country },
+        {
+          scope,
+          work,
+          language,
+          ...advanced,
+          page: engine.page,
+          country: engine.country,
+        },
       );
       if (run.signal.aborted) return;
       if (data.more)
@@ -447,6 +477,8 @@ async function online(previous, append = false) {
     : (navigator.onLine
         ? "نتائج الإنترنت والفهارس • "
         : "نتائج الفهارس دون اتصال • ") + web.length;
+  if (!keep && (language || Object.keys(advanced).length))
+    message += " قبل التصفية النهائية";
   if (nextPages.length) message += " · تتوفر صفحات أو أسواق أخرى";
   if (failed.length) message += " · تعذّر الاتصال بـ " + failed.join("، ");
   render();
@@ -481,7 +513,10 @@ function go(
   work = config.work || "";
   language = config.language || "";
   scopeMenu.value = scope;
-  scopeMenu.onchange();
+  advanced = readFilters(config.advanced || {});
+  for (const key of fields) $("#" + key).value = advanced[key] || "";
+  $("#filterError").textContent = "";
+  expand(Object.keys(advanced).length > 0);
   showLanguage(language);
   sourceFilter = "";
   archiveStatus = new Map();
@@ -494,7 +529,8 @@ function go(
   usedOnly = used;
   limit = 30;
   gradeFilter = sellerFilter = "";
-  if (["#archives", "#settings"].includes(location.hash)) location.hash = "";
+  if (["#archives", "#settings", "#indexing"].includes(location.hash))
+    location.hash = "";
   controller?.abort();
   web = [];
   message = "";
@@ -512,6 +548,11 @@ function go(
     else here.searchParams.delete("scope");
     if (query) here.searchParams.set("q", query);
     else here.searchParams.delete("q");
+    for (const k of [...fields, "language"]) {
+      const v = k === "language" ? language : advanced[k];
+      if (query && v) here.searchParams.set(k, v);
+      else here.searchParams.delete(k);
+    }
     history.replaceState(null, "", here);
   }
   offset = 0;
@@ -606,6 +647,8 @@ function render() {
     else list = web.slice();
   }
   if (snapshot) list = [...snapshot.results];
+  if (page === "نتائج البحث" && (language || Object.keys(advanced).length))
+    list = list.filter((b) => matchesFilters(b, { ...advanced, language }));
   if (page === "المحفوظات")
     list.push(
       ...stored
@@ -637,7 +680,7 @@ function render() {
       : "";
 
     onlineBox.innerHTML =
-      `<div class="conditions"><b>${scopes[scope]} ${esc(language)}</b>${scope === "all" || scope === "book" ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))}</b>${scope === "all" || scope === "book" ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
       (scope === "translations"
         ? "<p>تعرض المكتبة المفتوحة الأعمال وطبعاتها حسب بيانات الفهرس. قد تشمل الطبعات اللغة الأصلية. اختر العمل ثم افتح طبعاته للتحقق من الترجمة.</p>"
         : "") +
@@ -756,7 +799,7 @@ function render() {
         (b) => `<article>
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
- <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.type, ...new Set(b.refs.map((r) => r[0])), b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
+ <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
  <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
  </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
@@ -957,7 +1000,15 @@ document.onclick = (e) => {
     return;
   }
   if (btn.dataset.condition) {
-    if (snapshot) return go(page, q, btn.dataset.condition === "used");
+    if (snapshot)
+      return go(
+        page,
+        q,
+        btn.dataset.condition === "used",
+        null,
+        false,
+        searchState(),
+      );
     historyMessage = "";
     rememberWhenDone = false;
     gradeFilter = sellerFilter = "";
@@ -1019,21 +1070,50 @@ document.onclick = (e) => {
 };
 $("#hero form").onsubmit = (e) => {
   e.preventDefault();
+  const raw = Object.fromEntries(
+    fields.map((k) => [k, $("#" + k).value.trim()]),
+  );
+  const selected = readFilters(raw);
+  let error = "";
+  if ((raw.from && !selected.from) || (raw.to && !selected.to))
+    error = "أدخل السنة بالأرقام من ١ إلى ٩٩٩٩.";
+  else if (selected.from && selected.to && +selected.from > +selected.to)
+    error = "سنة البداية يجب أن تسبق سنة النهاية أو تساويها.";
+  const phrase =
+    input.value.trim() ||
+    selected.title ||
+    selected.author ||
+    selected.publisher;
+  if (!phrase && !error) error = "أدخل عبارة بحث أو عنوانًا أو مؤلفًا أو ناشرًا.";
+  if (error) {
+    expand(true);
+    $("#filterError").textContent = error;
+    $("#advanced").scrollIntoView({ block: "nearest" });
+    return;
+  }
   go(
     "نتائج البحث",
-    input.value.trim(),
+    phrase,
     usedOnly && ["book", "all"].includes(scopeMenu.value),
     null,
     false,
     {
       scope: scopeMenu.value,
-      language: languageMenu.hidden ? "" : languageMenu.value,
+      language: languageMenu.value,
+      advanced: selected,
     },
   );
   $("main").scrollIntoView({ behavior: "smooth" });
 };
 input.oninput = () => {
-  if (!input.value && page === "نتائج البحث") go(types[0]);
+  if (
+    !input.value &&
+    page === "نتائج البحث" &&
+    !language &&
+    !Object.keys(advanced).length &&
+    scope === "all"
+  )
+    go(types[0]);
 };
 document.onkeydown = (e) => {
   if (e.key === "Escape") {
@@ -1042,6 +1122,7 @@ document.onkeydown = (e) => {
   }
 };
 setupArchives();
+setupIndexing();
 setup();
 initializeHistory().then(() => {
   if (page === "المحفوظات" || q) render();
@@ -1051,10 +1132,18 @@ const requested = new URLSearchParams(location.search)
   .get("q")
   ?.trim()
   .slice(0, 240);
-if (requested && !["#settings", "#archives"].includes(location.hash)) {
-  const target = new URLSearchParams(location.search).get("scope");
+if (
+  requested &&
+  !["#settings", "#archives", "#indexing"].includes(location.hash)
+) {
+  const params = new URLSearchParams(location.search);
+  const target = params.get("scope");
   go("نتائج البحث", requested, false, null, false, {
     scope: Object.hasOwn(scopes, target) ? target : "all",
+    language: /^[a-z]{3}$/.test(params.get("language") || "")
+      ? params.get("language")
+      : "",
+    advanced: readFilters(Object.fromEntries(params)),
   });
   $("main").scrollIntoView();
 } else render();
@@ -1062,7 +1151,8 @@ refresh();
 window.addEventListener("hashchange", () => {
   if (location.hash === "#about") return about();
   if (dialog.open && !current) dialog.close();
-  if (["#settings", "#archives"].includes(location.hash)) controller?.abort();
+  if (["#settings", "#archives", "#indexing"].includes(location.hash))
+    controller?.abort();
   else if (page === "نتائج البحث")
     go(page, q, usedOnly, snapshot, false, searchState());
   else render();

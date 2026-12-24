@@ -1,3 +1,4 @@
+import collections from "./collections.json" with { type: "json" };
 import { partners } from "./catalogues.js";
 // Name, URL, geographic focus, description, optional search, engine, country codes, catalogue.
 export const archives = [
@@ -417,6 +418,15 @@ export const archives = [
     "finna",
     "FI",
   ],
+  ...Object.entries(collections).map(([id, [name, country]]) => [
+    name,
+    "https://archive.org/details/" + id,
+    "مجموعة رقمية",
+    "فهرس النصوص المنشورة ضمن المجموعة في أرشيف الإنترنت.",
+    null,
+    "international",
+    country,
+  ]),
   ...Object.entries(partners)
     .filter(([id]) => id !== "library_of_congress")
     .map(([id, name]) => [

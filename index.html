@@ -44,6 +44,7 @@
         </div>
       </div>
     </header>
+    <section class="wrap" id="indexing" hidden></section>
     <section class="wrap" id="archives" hidden></section>
     <section id="preferences" class="wrap" hidden></section>
     <section id="hero">
@@ -53,7 +54,7 @@
           <p>ابحث في كتب العالم ومخطوطاته ودورياته وأبحاثه، وقارن الأسعار.</p>
           <div class="scopeBar">
             <select id="scope" aria-label="نوع المادة"></select
-            ><select id="language" hidden aria-label="لغة الطبعة">
+            ><select id="language" aria-label="لغة المادة">
               <option value="">كل اللغات</option>
               <option value="ara">العربية</option>
               <option value="eng">الإنجليزية</option>
@@ -65,10 +66,26 @@
               <option value="urd">الأردية</option>
               <option value="rus">الروسية</option>
               <option value="chi">الصينية</option>
+              <option value="por">البرتغالية</option>
+              <option value="jpn">اليابانية</option>
+              <option value="ita">الإيطالية</option>
+              <option value="lat">اللاتينية</option>
+              <option value="ota">التركية العثمانية</option>
+              <option value="hin">الهندية</option>
+              <option value="fin">الفنلندية</option>
+              <option value="dut">الهولندية</option>
               <option value="other">لغة أخرى…</option></select
-            ><a class="directoryLink" href="#archives">دليل الأرشيفات ↗</a>
+            ><button
+              id="toggleAdvanced"
+              aria-controls="advanced"
+              aria-expanded="false"
+            >
+              بحث متقدم
+            </button>
+            <a class="directoryLink" href="#archives">دليل الأرشيفات ↗</a
+            ><a class="directoryLink" href="#indexing">حالة الفهرسة</a>
           </div>
-          <form>
+          <form id="searchForm">
             <i data-lucide="search"></i
             ><input
               type="search"
@@ -84,6 +101,51 @@
         <img src="./hero.webp" alt="" />
       </div>
     </section>
+    <section class="wrap" id="advanced" hidden>
+      <div class="row">
+        <h2>البحث المتقدم</h2>
+        <button id="clearAdvanced">مسح التصفية</button>
+      </div>
+      <p>
+        اختر نوع المادة واللغة أعلى شريط البحث. تحدّد السنوات تاريخ النشر أو
+        الفترة التي تغطيها الوثيقة. تُستبعد السجلات التي تفتقر إلى البيانات
+        المطلوبة.
+      </p>
+      <div class="advancedFields">
+        <label
+          >من سنة<input
+            id="from"
+            form="searchForm"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="مثلاً ١٧٢٠"
+        /></label>
+        <label
+          >إلى سنة<input
+            id="to"
+            form="searchForm"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="مثلاً ١٩٧١"
+        /></label>
+        <label
+          >كلمات في العنوان<input id="title" form="searchForm" maxlength="120"
+        /></label>
+        <label
+          >المؤلف أو رقم المرجع<input
+            id="author"
+            form="searchForm"
+            maxlength="120"
+        /></label>
+        <label
+          >الناشر<input id="publisher" form="searchForm" maxlength="120"
+        /></label>
+      </div>
+      <div class="row">
+        <span role="alert" id="filterError"></span
+        ><button class="primaryAction" form="searchForm">تطبيق وبحث</button>
+      </div>
+    </section>
     <main class="wrap">
       <div class="bar">
         <h2></h2>
@@ -96,6 +158,7 @@
     <footer>
       أرشيف عيسى &nbsp; · &nbsp; eArchive · الإمارات العربية المتحدة
       <a class="directoryLink" href="#archives">دليل الأرشيفات</a
+      ><a class="directoryLink" href="#indexing">حالة الفهرسة</a
       ><button id="about">حول التطبيق</button>
     </footer>
     <dialog></dialog>

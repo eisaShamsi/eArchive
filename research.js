@@ -1,3 +1,4 @@
+import { language2 } from "./advanced.js";
 export const scopes = {
   all: "جميع المواد",
   book: "الكتب والطبعات",
@@ -59,7 +60,16 @@ export function supports(kind, scope, work) {
     ].includes(kind)
   )
     return scope === "records";
-  if (["holdings", "british", "blIndex", "oxford", "cambridge"].includes(kind))
+  if (
+    [
+      "international",
+      "holdings",
+      "british",
+      "blIndex",
+      "oxford",
+      "cambridge",
+    ].includes(kind)
+  )
     return scope === "records" || scope === "manuscript";
   if (kind === "qdl") return scope === "records" || scope === "manuscript";
   if (kind === "archive") return !!filters[scope] || scope === "records";
@@ -73,7 +83,7 @@ export function endpoint(
   kind,
   text,
   term,
-  { scope, page, work, language, country },
+  { scope, page, work, language, country, from, to },
   key,
 ) {
   const offset = (page - 1) * 20;
@@ -88,7 +98,11 @@ export function endpoint(
         q:
           "mediatype:texts AND " +
           term +
-          (filters[scope] ? " AND " + filters[scope] : ""),
+          (filters[scope] ? " AND " + filters[scope] : "") +
+          (from || to
+            ? " AND year:[" + (from || "*") + " TO " + (to || "*") + "]"
+            : "") +
+          (language ? " AND language:" + language : ""),
       });
     case "library":
       if (work && /^\/works\/OL\d+W$/.test(work))
@@ -106,11 +120,19 @@ export function endpoint(
             : ""),
         q:
           text +
-          (scope === "translations" && language ? " language:" + language : ""),
+          (language ? " language:" + language : "") +
+          (from || to
+            ? " first_publish_year:[" +
+              (from || "*") +
+              " TO " +
+              (to || "*") +
+              "]"
+            : ""),
       });
     case "google":
       return build("https://www.googleapis.com/books/v1/volumes", {
         maxResults: 20,
+        ...(language2(language) ? { langRestrict: language2(language) } : {}),
         startIndex: offset,
         q: text,
         ...(scope === "ebook" ? { filter: "ebooks" } : {}),
@@ -133,7 +155,17 @@ export function endpoint(
         "query.bibliographic": text,
         rows: 20,
         offset,
-        ...(cross[scope] ? { filter: "type:" + cross[scope] } : {}),
+        ...(cross[scope] || from || to
+          ? {
+              filter: [
+                cross[scope] && "type:" + cross[scope],
+                from && "from-pub-date:" + from.padStart(4, "0"),
+                to && "until-pub-date:" + to.padStart(4, "0"),
+              ]
+                .filter(Boolean)
+                .join(","),
+            }
+          : {}),
       });
     case "datacite":
       return build("https://api.datacite.org/dois", {

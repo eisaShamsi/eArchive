@@ -163,6 +163,15 @@ if args.only:
     baseline=json.loads(Path("index-stats.json").read_text())
     if stats[args.only] < baseline[args.only]*.95:
         raise ValueError("Unexpected decline in record count")
+    from datetime import datetime, timezone
+    metadata={'count':stats[args.only], 'updated':datetime.now(timezone.utc).date().isoformat()}
+    if args.only=='agda':
+        metadata['total']=get("https://agda.ae/api/catalogue-archive?lang=ar&sort=rank%3Aasc&page=1&pageSize=1&status=published")['pagination']['total']
+    if args.only=='holdings':
+        metadata['repositories']=stats['repositories']
+    (out/(args.only+'.json')).write_text(json.dumps(metadata,indent=2)+'\n')
 else:
+    with gzip.open(out/'international.bin') as f:
+        stats['international']=len(json.load(f))
     Path('index-stats.json').write_text(json.dumps(stats,sort_keys=True,indent=2)+'\n')
 print({k:len(v) if type(v)==dict else v for k,v in stats.items()})

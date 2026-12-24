@@ -112,13 +112,13 @@ def catalogue(out, state, pages, cache=None):
             a = r['attributes']
             def field(k):
                 return clean(a.get(k, {}).get('attributes', {}).get('value'))
-            keywords[r['id']] = field('scope_and_content_tsi')+' '+field('language_tsim')
+            keywords[r['id']] = field('scope_and_content_tsi')
             ref = clean(a.get('title'))
             title = field('title_tsi') or ref or field('scope_and_content_tsi')[:140]
             if not re.fullmatch(r'[A-Za-z0-9_-]+', r['id']):
                 raise ValueError('Invalid id')
             records[r['id']] = [r['id'], ref, title or r['id'], field('date_range_tsi'),
-                                field('collection_area_tsi')]
+                                field('collection_area_tsi'), field('language_tsim')]
         if page % 25 == 0:
             print('British Library page', page, flush=True)
         if meta['last_page?'] or (not previous and time.monotonic() > deadline):

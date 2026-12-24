@@ -1,7 +1,10 @@
+import collections from "./collections.json" with { type: "json" };
+import { matches } from "./advanced.js";
 import stats from "./index-stats.json" with { type: "json" };
 import { expanded, extra } from "./catalogues.js";
 export const federation = {
   ...extra,
+  international: "مجموعات الأرشيفات العالمية",
   agda: "AGDA · الأرشيف الرقمي للخليج العربي",
   gulfText: "AGDA · البحث الحي في محتوى الوثائق",
   british: "المكتبة البريطانية · مختارات الخليج والهند",
@@ -10,7 +13,7 @@ export const federation = {
   cambridge: "مكتبة كامبريدج الرقمية",
   openalex: "OpenAlex · المستودعات العلمية",
 };
-export const localKinds = ["agda", "british", "holdings"];
+export const localKinds = ["agda", "british", "holdings", "international"];
 export const coverage = stats;
 const origins = {
   oxford: "https://digital.bodleian.ox.ac.uk",
@@ -116,13 +119,27 @@ async function readIndex(kind) {
   }
   return data.map((row) => {
     const text =
-      kind === "holdings"
-        ? row[1] + " " + identifiers.get(row[0])
-        : row.flat().join(" ");
+      kind === "international"
+        ? row.slice(1).join(" ") + " " + collections[row[0]]?.[0]
+        : kind === "holdings"
+          ? row[1] + " " + identifiers.get(row[0])
+          : row.flat().join(" ");
     return { row, words: fold(text) };
   });
 }
 function record(kind, row, lang) {
+  if (kind === "international") {
+    const [id, key, title, author, year, language, subject] = row;
+    return {
+      title,
+      author,
+      year,
+      language,
+      category: subject || "نص رقمي",
+      source: collections[id][0],
+      url: "https://archive.org/details/" + encodeURIComponent(key),
+    };
+  }
   if (kind === "agda") {
     const [id, reference, ar, en, date, tags, type] = row;
     return {
@@ -156,7 +173,7 @@ function record(kind, row, lang) {
 }
 const manuscript =
   /(?:\b(?:mss?|manuscripts?|handschrift|codex|manuscrits?|manuscrito|manoscritto)\b|مخطوط|قسم المخطوطات|département des manuscrits)/i;
-async function lookup(kind, text, page, scope, lang, signal, cursor) {
+async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
   if (!cache.has(kind))
     cache.set(
       kind,
@@ -176,7 +193,28 @@ async function lookup(kind, text, page, scope, lang, signal, cursor) {
       ({ row, words }) =>
         (tokens.every((t) => words.includes(t)) ||
           (alternate && words.includes(alternate))) &&
-        (scope !== "manuscript" || manuscript.test(row[1] + " " + row[2])),
+        (scope !== "manuscript" ||
+          (kind === "international"
+            ? ["nplmedievalmanuscripts", "bplscarwm"].includes(row[0]) ||
+              manuscript.test(row[2] + " " + row[6])
+            : manuscript.test(row[1] + " " + row[2]))) &&
+        (!(
+          options.from ||
+          options.to ||
+          options.language ||
+          options.author ||
+          options.title ||
+          options.publisher
+        ) ||
+          matches(
+            {
+              ...record(kind, row, lang),
+              dateRange: ["agda", "british"].includes(kind)
+                ? row[kind === "british" ? 3 : 4]
+                : "",
+            },
+            options,
+          )),
     );
   const offset = (page - 1) * 40;
   return {
@@ -199,21 +237,23 @@ async function request(kind, path, params, signal) {
   if (!r.ok) throw Error(String(r.status));
   return r.json();
 }
-export async function federatedSearch(engine, text, signal, { scope, page }) {
+export async function federatedSearch(engine, text, signal, options) {
+  const { scope, page } = options;
   const { kind } = engine;
   if (Object.hasOwn(extra, kind))
-    return expanded(
-      engine,
-      text,
-      signal,
-      { scope, page },
-      fold,
-      aliases,
-      manuscript,
-    );
+    return expanded(engine, text, signal, options, fold, aliases, manuscript);
   const lang = /\p{Script=Arabic}/u.test(text) ? "ar" : "en";
   if (localKinds.includes(kind))
-    return lookup(kind, text, page, scope, lang, signal, engine.cursor);
+    return lookup(
+      kind,
+      text,
+      page,
+      scope,
+      lang,
+      signal,
+      engine.cursor,
+      options,
+    );
   if (kind === "gulfText") {
     const result = await request(
       kind,

@@ -1,0 +1,31 @@
+name: Refresh international text collections
+on:
+  schedule:
+    - cron: '37 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archival-index
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh and publish verified collections
+        run: |
+          git fetch --depth=1 origin catalogues
+          git worktree add --detach ../data FETCH_HEAD
+          failed=0
+          python3 update_collections.py ../data/collections || failed=1
+          cd ../data
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collections international.bin
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh international text indexes and source counts"
+            git push origin HEAD:catalogues
+          fi
+          exit "$failed"

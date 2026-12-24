@@ -26,7 +26,7 @@ const fonts = { default: "وزير", amiri: "أميري", system: "خط الجه
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 7,
+  revision: 8,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -84,10 +84,19 @@ export function valid(config) {
       if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
         engines.push({ ...e, enabled });
   }
+  if (
+    !(config.revision >= 8) &&
+    engines.length < 120 &&
+    !engines.some((e) => e.kind === "international")
+  )
+    engines.push({
+      ...defaults.find((e) => e.kind === "international"),
+      enabled: engines.some((e) => e.enabled && e.kind !== "link"),
+    });
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 7,
+    revision: 8,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (
@@ -175,8 +184,17 @@ export function setup() {
     panel.hidden = !on;
     const browsing = location.hash === "#archives";
     document.querySelector("#archives").hidden = !browsing;
-    document.querySelector("#hero").hidden = on || browsing;
-    document.querySelector("main").hidden = on || browsing;
+    const tracking = location.hash === "#indexing";
+    document.querySelector("#indexing").hidden = !tracking;
+    document.querySelector("#advanced").hidden =
+      on ||
+      browsing ||
+      tracking ||
+      document
+        .querySelector("#toggleAdvanced")
+        .getAttribute("aria-expanded") !== "true";
+    document.querySelector("#hero").hidden = on || browsing || tracking;
+    document.querySelector("main").hidden = on || browsing || tracking;
     if (on) window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", route);

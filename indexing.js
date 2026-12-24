@@ -1,0 +1,235 @@
+import { archives } from "./archives.js";
+import { esc, safe } from "./sources.js";
+import fallback from "./progress.json" with { type: "json" };
+const base =
+  "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/";
+const fmt = (n) => (Number.isFinite(n) ? n.toLocaleString("en-US") : "—");
+const labels = {
+  partial: "قيد الفهرسة",
+  done: "مكتمل ضمن النطاق",
+  subset: "فهرسة جزئية",
+  live: "بحث مباشر",
+  link: "رابط خارجي",
+};
+const normalize = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\p{M}ـ]/gu, "")
+    .replace(/ى/g, "ي");
+const regions = new Intl.DisplayNames(["ar"], { type: "region" });
+function rows(data, world) {
+  const bl = data.catalogues.british,
+    b = data.catalogues.bombay;
+  const list = [];
+  function add(name, url, info, meta = {}, kind = "link") {
+    const { count, total, updated } = meta;
+    if (count != null)
+      kind = !total
+        ? "subset"
+        : count === total
+          ? "done"
+          : count < total
+            ? "partial"
+            : "subset";
+    list.push({ name, info, url, count, total, updated, kind });
+  }
+  for (const [name, url, place, , pattern, engine, country] of archives) {
+    const id = url?.split("/").pop();
+    if (engine === "international")
+      add(
+        name,
+        url,
+        "النصوص في المجموعة الرقمية · " +
+          (country ? regions.of(country) : place),
+        data.collections[id],
+      );
+    else if (engine === "blIndex") {
+      add(name, url, "فهرس الأرشيف والمخطوطات · بريطانيا", {
+        total: bl.total,
+        count: bl.parts.reduce((sum, p) => sum + p.count, 0),
+        updated: bl.updated,
+      });
+      add(
+        "المكتبة البريطانية · مختارات الخليج والهند",
+        url,
+        "مختارات قد تتداخل مع الفهرس المتدرّج",
+        data.british,
+      );
+    } else if (engine === "bombay") {
+      add(
+        name,
+        "https://mahaarchives.org/en/online-services/publications/",
+        "إصدارات المديرية المدرجة في القائمة المنشورة",
+        { count: b.official, updated: b.updated },
+      );
+      add(
+        "بومباي · مواد مرتبطة",
+        "https://archive.org/",
+        "مواد عن حكومة بومباي في أرشيف الإنترنت",
+        { count: b.related, updated: b.updated },
+      );
+      for (const [key, g] of Object.entries(data.guides))
+        add(
+          g.title,
+          "https://archive.org/details/" + key,
+          "بومباي · وحدة العدّ صفحات الدليل",
+          { count: g.pages, total: g.pages, updated: g.updated },
+        );
+    } else if (engine === "agda")
+      add(name, url, "الفهرس العام المنشور · بحث حي أيضًا", data.agda);
+    else
+      add(
+        name,
+        url,
+        place + (engine === "partners" ? " · عبر أرشيف الإنترنت" : ""),
+        {},
+        engine ? "live" : "link",
+      );
+  }
+  for (const [code, , name, url, id] of world) {
+    const count = data.holdings.repositories[id];
+    add(
+      name,
+      safe(url) || "https://www.wikidata.org/wiki/" + id,
+      regions.of(code) +
+        (count ? " · روابط مقتنيات من ويكي بيانات" : " · دليل المؤسسات"),
+      count ? { count, updated: data.holdings.updated } : {},
+    );
+  }
+  const order = ["partial", "done", "subset", "live", "link"];
+  return list.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+}
+function line(r) {
+  const percent =
+    r.total > 0 && r.count <= r.total ? (100 * r.count) / r.total : null;
+  const href = safe(r.url);
+  return `<tr><th scope="row">${href ? '<a rel="noopener noreferrer" target="_blank" href="' + esc(href) + '"><bdi>' + esc(r.name) + "</bdi></a>" : esc(r.name)}<small>${esc(r.info)}</small></th>
+ <td data-key="الحالة"><span class="state ${r.kind}">${labels[r.kind]}</span></td>
+ <td data-key="الإجمالي">${fmt(r.total)}</td><td data-key="المفهرس">${fmt(r.count)}</td>
+ <td data-key="الإنجاز">${percent === null ? "—" : '<span dir="ltr">' + Number(percent.toFixed(2)) + '%</span><progress aria-label="نسبة الإنجاز" max="100" value="' + percent + '"></progress>'}</td>
+ <td data-key="آخر تحديث"><bdi>${esc(r.updated || "—")}</bdi></td></tr>`;
+}
+export function setupIndexing() {
+  const panel = document.querySelector("#indexing");
+  panel.innerHTML = `<div class="row"><h2>حالة الفهرسة</h2><button data-page="الرئيسية">العودة للرئيسية</button></div>
+ <p>تقيس النسبة السجلات المفهرسة من النطاق المبيّن لكل مصدر. تشير الشرطة (—) إلى بيانات غير متاحة أو مقياس لا ينطبق على البحث المباشر. التاريخ يخص آخر تحديث للفهرس. قد تظهر المؤسسة ضمن أكثر من مجموعة.</p>
+ <div id="metrics"></div>
+ <div class="indexTools"><label>اسم المصدر أو البلد<input type="search" id="indexQuery" placeholder="المكتبة البريطانية، بومباي، الهند…"></label>
+ <label>حالة المصدر<select id="indexMode"><option value="">كل الحالات</option>${Object.entries(
+   labels,
+ )
+   .map(([k, v]) => '<option value="' + k + '">' + v + "</option>")
+   .join("")}</select></label>
+ <button id="reloadIndex" class="primaryAction">تحديث الحالة</button></div>
+ <div class="row"><span id="freshness" role="status"></span><a href="https://github.com/eisaShamsi/eArchive/actions" rel="noopener noreferrer" target="_blank">سجل التحديثات ↗</a></div>
+ <table><caption id="indexCount"></caption><thead><tr><th>الأرشيف والنطاق</th><th>الحالة</th><th>إجمالي السجلات</th><th>المفهرس</th><th>الإنجاز</th><th>آخر تحديث</th></tr></thead><tbody></tbody></table><button id="indexMore">عرض المزيد</button>`;
+  const $ = (s) => panel.querySelector(s);
+  let list = [],
+    limit = 40,
+    world = [],
+    timer;
+  function draw() {
+    const q = normalize($("#indexQuery").value.trim()),
+      mode = $("#indexMode").value;
+    const filtered = list.filter(
+      (r) =>
+        (!mode || mode === r.kind) &&
+        normalize(r.name + " " + r.info).includes(q),
+    );
+    $("tbody").innerHTML = filtered.slice(0, limit).map(line).join("");
+    $("#indexCount").textContent = filtered.length
+      ? "عرض " +
+        fmt(Math.min(limit, filtered.length)) +
+        " من " +
+        fmt(filtered.length) +
+        " مصدرًا ومجموعة"
+      : "لا توجد مصادر مطابقة";
+    $("#indexMore").hidden = filtered.length <= limit;
+  }
+  function display(data) {
+    list = rows(data, world);
+    const cards = [
+      ["المصادر والمجموعات", list.length],
+      ["لها سجلات مفهرسة", list.filter((r) => r.count != null).length],
+      ["بحث مباشر فقط", list.filter((r) => r.kind === "live").length],
+      ["روابط خارجية", list.filter((r) => r.kind === "link").length],
+    ];
+    $("#metrics").innerHTML = cards
+      .map(([title, n]) => "<div><b>" + fmt(n) + "</b>" + title + "</div>")
+      .join("");
+    draw();
+  }
+  async function refresh() {
+    if ($("#reloadIndex").disabled) return;
+    $("#reloadIndex").disabled = true;
+    $("#freshness").textContent = "جارٍ التحقق من آخر تحديث…";
+    let failed = 0;
+    try {
+      if (!world.length)
+        try {
+          world = (await import("./world.json", { with: { type: "json" } }))
+            .default;
+        } catch {
+          failed++;
+        }
+      display(fallback);
+      const data = { ...fallback };
+      await Promise.all(
+        Object.keys(data).map(async (key) => {
+          try {
+            const r = await fetch(
+              base +
+                (key === "collections" ? "collections/" : "") +
+                key +
+                ".json",
+              {
+                cache: "no-store",
+                credentials: "omit",
+                signal: AbortSignal.timeout(10000),
+              },
+            );
+            if (!r.ok) throw Error();
+            const updated = await r.json();
+            if (
+              !Object.keys(fallback[key]).every((k) =>
+                Object.hasOwn(updated, k),
+              )
+            )
+              throw Error();
+            data[key] = updated;
+          } catch {
+            failed++;
+          }
+        }),
+      );
+      display(data);
+      $("#freshness").textContent = failed
+        ? "تعذّر تحديث بعض البيانات. تظهر آخر نسخة مرفقة عند توفرها."
+        : "آخر تحقق " +
+          new Date().toLocaleTimeString("ar-AE") +
+          " · تتحدّث الحالة كل خمس دقائق";
+    } finally {
+      $("#reloadIndex").disabled = false;
+    }
+  }
+  $("#indexMore").onclick = () => {
+    limit += 40;
+    draw();
+  };
+  $("#indexQuery").oninput = $("#indexMode").onchange = () => {
+    limit = 40;
+    draw();
+  };
+  $("#reloadIndex").onclick = refresh;
+  function route() {
+    clearInterval(timer);
+    if (location.hash === "#indexing") {
+      window.scrollTo(0, 0);
+      refresh();
+      timer = setInterval(refresh, 300000);
+    }
+  }
+  window.addEventListener("hashchange", route);
+  route();
+}

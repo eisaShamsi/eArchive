@@ -1300,3 +1300,207 @@ dialog .unquoted {
   padding: 9px 10px;
   font-size: 14px;
 }
+#toggleAdvanced {
+  color: var(--gold);
+  border-bottom: 1px solid currentColor;
+}
+#advanced,
+#indexing {
+  padding-block: 32px;
+  min-height: 0;
+}
+#advanced h2,
+#indexing h2 {
+  margin: 0;
+}
+#advanced .row,
+#indexing .row {
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+#advanced p,
+#indexing p,
+#indexing small,
+#freshness {
+  color: var(--muted, #536864);
+}
+#advanced p,
+#indexing p {
+  line-height: 1.85;
+  max-width: 82ch;
+}
+.advancedFields,
+.indexTools,
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  align-items: end;
+  gap: 14px;
+  margin: 20px 0;
+}
+.indexTools {
+  grid-template-columns: 2fr 1fr auto;
+}
+#advanced input,
+#indexing input,
+#indexing select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: var(--panel, white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+  margin-top: 5px;
+  height: 46px;
+  padding: 8px 12px;
+}
+#advanced input:focus,
+#indexing input:focus {
+  outline: 2px solid var(--gold);
+}
+.primaryAction,
+#indexMore {
+  background: var(--green);
+  color: white;
+  padding: 10px 20px;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+#clearAdvanced,
+#indexing .row button,
+#indexing a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#metrics {
+  grid-template-columns: repeat(4, 1fr);
+}
+#metrics div {
+  height: 100%;
+  background: var(--panel, white);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+}
+#metrics div:first-child {
+  background: var(--green);
+  color: white;
+}
+#metrics b {
+  display: block;
+  font-size: 30px;
+  line-height: 1.35;
+}
+#indexing table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel, white);
+  font-variant-numeric: tabular-nums;
+}
+#indexing th,
+#indexing td,
+#indexing caption {
+  text-align: right;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+#indexing thead {
+  background: var(--green);
+  color: white;
+}
+#indexing th:first-child {
+  width: 35%;
+  overflow-wrap: anywhere;
+}
+#indexing th small {
+  display: block;
+  font-weight: 400;
+  margin-top: 5px;
+}
+#indexing td {
+  white-space: nowrap;
+}
+#indexing progress {
+  display: block;
+  height: 8px;
+  width: 95px;
+  accent-color: #218366;
+}
+#indexMore {
+  display: block;
+  margin: 20px auto;
+}
+.state {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #8882;
+  font-size: 14px;
+}
+.state.done,
+.state.live {
+  background: #239f7924;
+}
+.state.partial,
+.state.subset {
+  background: #e8bd7544;
+}
+@media (max-width: 860px) {
+  #metrics,
+  .indexTools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .indexTools label:first-child {
+    grid-column: 1/-1;
+  }
+  #metrics div {
+    padding: 13px;
+    font-size: 14px;
+  }
+  #indexing thead {
+    display: none;
+  }
+  #indexing table,
+  #indexing tbody,
+  #indexing tr,
+  #indexing caption {
+    display: block;
+    background: none;
+  }
+  #indexing tr {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel, white);
+  }
+  #indexing th:first-child {
+    display: block;
+    width: 100%;
+  }
+  #indexing td {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border: none;
+  }
+  #indexing td::before {
+    content: attr(data-key);
+    margin-inline-end: auto;
+    color: var(--muted, #536864);
+  }
+  #indexing td:last-child {
+    padding-bottom: 14px;
+  }
+}
+#indexing a {
+  display: inline;
+  border: 0;
+  padding: 0;
+}
+#indexing th small {
+  margin-top: 8px;
+}
