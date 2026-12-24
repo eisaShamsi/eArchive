@@ -6,7 +6,7 @@ const browser = await chromium.launch({
 });
 const p = await browser.newPage();
 p.on("pageerror", console.error);
-await p.goto("http://localhost:3000");
+await p.goto(process.env.APP_URL ?? "http://localhost:3000");
 await p.waitForSelector("article", { timeout: 5000 });
 for (const width of [1440, 390, 320]) {
   await p.setViewportSize({ width, height: 960 });
@@ -29,4 +29,26 @@ assert.equal(await p.locator("article").count(), 1);
 await p.click("#cats");
 await p.click('[data-page="روايات"]');
 assert.equal(await p.locator("article").count(), 3);
+if (process.env.OFFLINE_TEST) {
+  await p.waitForFunction(
+    () => navigator.serviceWorker.controller !== null,
+    null,
+    { timeout: 10000 },
+  );
+  await p.context().setOffline(true);
+  await p.reload();
+  await p.click("#saved");
+  assert.equal(await p.locator("article").count(), 1);
+  await p.fill("input", "حنان لاشين");
+  await p.press("input", "Enter");
+  await p.waitForSelector("article img");
+  assert.ok(
+    await p.locator("article img").evaluate(async (img) => {
+      await img.decode();
+      return img.naturalWidth;
+    }),
+  );
+  await p.goto(new URL("reading.html", p.url()).href);
+  assert.equal(await p.locator("h1").innerText(), "سجل القراءة");
+}
 await browser.close();

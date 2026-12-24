@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node check.mjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
-    "build": "vite build"
+    "build": "vite build && node build-worker.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort"
   },
   "keywords": [],
   "author": "",
