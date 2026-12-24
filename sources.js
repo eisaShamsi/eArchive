@@ -53,8 +53,9 @@ export function normalize(x) {
   const url = safe(x.url);
   if (!title || !url) return null;
   const format = x.format === "ebook" ? "ebook" : "book";
+  const used = x.condition === "used" && format === "book";
   const id =
-    "web-" +
+    (used ? "web-used-" : "web-") +
     encodeURIComponent(
       format +
         "-" +
@@ -70,7 +71,11 @@ export function normalize(x) {
       x.price,
       url,
       x.currency,
-      new Date().toISOString(),
+      Number.isFinite(Date.parse(x.checked))
+        ? new Date(x.checked).toISOString()
+        : new Date().toISOString(),
+      Boolean(x.failed),
+      used ? clean(x.grade) : "",
     ]);
   return {
     id,
@@ -78,6 +83,7 @@ export function normalize(x) {
     author,
     code,
     format,
+    condition: used ? "used" : "",
     category:
       clean(x.category) || (format === "ebook" ? "كتاب إلكتروني" : "كتاب"),
     type: "الكتب",
@@ -182,7 +188,12 @@ export function merge(rows) {
     }
     for (const key of ["refs", "offers"])
       for (const entry of row[key])
-        if (!match[key].some((x) => x[0] === entry[0])) match[key].push(entry);
+        if (
+          !match[key].some((x) =>
+            key === "refs" ? x[0] === entry[0] : x[2] === entry[2],
+          )
+        )
+          match[key].push(entry);
   }
   return books;
 }

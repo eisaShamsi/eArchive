@@ -1,3 +1,4 @@
+import { marketplace } from "./markets.js";
 import "@fontsource-variable/vazirmatn";
 import "@fontsource/amiri/700.css";
 import {
@@ -145,6 +146,7 @@ try {
   updatePrices(JSON.parse(localStorage.quotes || "{}"));
 } catch {}
 async function refresh() {
+  loadInventory();
   if (!navigator.onLine) return;
   try {
     const r = await fetch(feed, {
@@ -160,6 +162,38 @@ async function refresh() {
       detail(visible.find((b) => b.id === current.id) || current);
     localStorage.quotes = JSON.stringify(data);
   } catch {}
+}
+let gradeFilter = "",
+  sellerFilter = "",
+  inventory = [],
+  usedOnly = false,
+  limit = 30,
+  inventoryError = false;
+function setInventory(rows) {
+  inventory = merge(rows.map(normalize).filter((b) => b?.condition === "used"));
+}
+try {
+  setInventory(JSON.parse(localStorage.inventory || "[]"));
+} catch {}
+async function loadInventory() {
+  if (!navigator.onLine) return;
+  try {
+    const response = await fetch(feed.replace("prices.json", "used.json"), {
+      cache: "no-store",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    setInventory(data);
+    inventoryError = false;
+    try {
+      localStorage.inventory = JSON.stringify(data);
+    } catch {}
+  } catch {
+    inventoryError = true;
+  }
+  if (page === "نتائج البحث") render();
 }
 function online() {
   const engines = prefs.engines.filter((e) => e.enabled && e.kind !== "link");
@@ -206,7 +240,10 @@ function online() {
 }
 const save = (b) =>
   `<button class="save" aria-label="${saved.includes(b.id) ? "إزالة من المحفوظات" : "حفظ"} ${esc(b.title)}" aria-pressed="${saved.includes(b.id)}" data-save="${esc(b.id)}">${icon("bookmark")}</button>`;
-function go(p, query = "") {
+function go(p, query = "", used = false) {
+  usedOnly = used;
+  limit = 30;
+  gradeFilter = sellerFilter = "";
   if (location.hash === "#settings") location.hash = "";
   controller?.abort();
   web = [];
@@ -249,10 +286,25 @@ function render() {
     );
   });
   if (page === "نتائج البحث") {
-    for (const entry of web) {
+    const words = norm(q).trim().split(/\s+/);
+    const matches = inventory.filter((b) => {
+      const fields = norm(
+        [b.title, b.author, b.code, ...b.refs.map((r) => r[0])].join(" "),
+      );
+      return words.every((w) => fields.includes(w));
+    });
+    const usedResults = merge([
+      ...matches,
+      ...web.filter((b) => b.condition === "used"),
+    ]);
+    if (usedOnly) list = [];
+    list.push(...usedResults);
+    for (const entry of web.filter(
+      (b) => !usedOnly && b.condition !== "used",
+    )) {
       const i =
         entry.format === "book" && entry.code
-          ? list.findIndex((b) => b.code === entry.code)
+          ? list.findIndex((b) => !b.condition && b.code === entry.code)
           : -1;
       if (i < 0) {
         list.push(entry);
@@ -272,7 +324,11 @@ function render() {
     }
   }
   if (page === "المحفوظات")
-    list.push(...stored.filter((b) => saved.includes(b.id)));
+    list.push(
+      ...stored
+        .filter((b) => saved.includes(b.id))
+        .map((b) => inventory.find((item) => item.id === b.id) || b),
+    );
   $("#online").innerHTML =
     page === "نتائج البحث" && q
       ? '<div class="row"><span>' +
@@ -281,6 +337,49 @@ function render() {
         anchors(links(q)) +
         "</div>"
       : "";
+  if (page === "نتائج البحث") {
+    const onlineBox = $("#online");
+    const usedBooks = list.filter((b) => b.condition === "used");
+    const count = usedBooks.length;
+    const offers = usedBooks.flatMap((b) => b.offers);
+    const selector = (id, name, i) =>
+      `<select id="${id}" aria-label="${name}"><option value="">${name}</option>${[...new Set(offers.map((o) => o[i]).filter(Boolean))].map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select>`;
+    const filters = usedOnly
+      ? selector("gradeFilter", "كل الحالات", 6) +
+        selector("sellerFilter", "كل المتاجر", 0)
+      : "";
+
+    onlineBox.innerHTML =
+      `<div class="conditions"><button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}</div>` +
+      onlineBox.innerHTML +
+      (q ? marketplace(q, usedOnly) : "") +
+      (inventoryError
+        ? "<p>تعذّر تحديث فهرس المستعمل. تظهر البيانات المحفوظة إن توفرت.</p>"
+        : "");
+  }
+  if (usedOnly) {
+    const grades = $("#gradeFilter"),
+      sellers = $("#sellerFilter");
+    grades.value = gradeFilter;
+    sellers.value = sellerFilter;
+    grades.onchange = sellers.onchange = () => {
+      gradeFilter = grades.value;
+      sellerFilter = sellers.value;
+      limit = 30;
+      render();
+    };
+    if (gradeFilter || sellerFilter)
+      list = list
+        .map((b) => ({
+          ...b,
+          offers: b.offers.filter(
+            (o) =>
+              (!gradeFilter || o[6] === gradeFilter) &&
+              (!sellerFilter || o[0] === sellerFilter),
+          ),
+        }))
+        .filter((b) => b.offers.length);
+  }
   if (sort)
     list.sort((a, b) =>
       sort === "name"
@@ -290,7 +389,10 @@ function render() {
     );
   $("main h2").innerHTML = home
     ? icon("sparkles") + "مختارات الأرشيف"
-    : page + " <small>(" + list.length + ")</small>";
+    : (usedOnly ? "كتب مستعملة" : page) +
+      " <small>(" +
+      list.length +
+      ")</small>";
   $("#controls").innerHTML = home
     ? `<button data-step="-1" aria-label="السابق">${icon("arrow-right")}</button><button data-step="1" aria-label="التالي">${icon("arrow-left")}</button>`
     : `<select aria-label="ترتيب النتائج"><option value="">الترتيب الافتراضي</option><option value="low">الأقل سعرًا</option><option value="high">الأعلى سعرًا</option><option value="name">العنوان</option></select>`;
@@ -303,13 +405,15 @@ function render() {
       render();
     };
   }
+  $("#more").hidden = list.length <= limit;
+  list = list.slice(0, limit);
   visible = list;
   grid.innerHTML =
     list
       .map(
         (b) => `<article>
  <button class="item" data-id="${esc(b.id)}">
- <span class="shelf"><span class="book">${cover(b)}</span></span>
+ <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
  <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc(b.refs.map((r) => r[0]).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
  <span class="cost"><b>${price(first(b)[1], first(b)[3])}</b><span>${money(b).length > 1 ? "قارن الأسعار" : "التفاصيل"} ${icon("arrow-left")}</span></span>
  </button>${save(b)}</article>`,
@@ -325,14 +429,15 @@ function detail(b) {
   const refs = (b.refs || []).filter((r) => !offers.some((o) => o[2] === r[1]));
   const stores = b.type === "الكتب" ? links(b.code || b.title) : [];
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
- <div class="info"><div class="book">${cover(b)}</div><div><small>${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "مصادر الكتاب"}</h3>
- ${offers.map(([name, p, url, c, time, failed]) => `<a target="_blank" rel="noopener noreferrer" href="${esc(b.id === 720 ? "./reading.html" : safe(url))}"><span>${esc(name)}${p !== 0 ? `<time>${stamp(time)}${failed ? " · تعذّر آخر تحديث" : ""}</time>` : ""}</span>${p != null && !failed && available.some((o) => !o[5] && o[3] === c && o[1] > p) && !available.some((o) => o[3] === c && o[1] < p) ? "<small>أفضل سعر</small>" : ""}<b>${p == null ? "نفد المخزون" : price(p, c)}</b>${icon("external-link")}</a>`).join("")}
+ ${offers.map(([name, p, url, c, time, failed, grade]) => `<a target="_blank" rel="noopener noreferrer" href="${esc(b.id === 720 ? "./reading.html" : safe(url))}"><span>${esc(name)}${grade ? " · " + esc(grade) : ""}${p !== 0 ? `<time>${stamp(time)}${failed ? " · تعذّر آخر تحديث" : ""}</time>` : ""}</span>${p != null && !failed && available.some((o) => !o[5] && o[6] === grade && o[3] === c && o[1] > p) && !available.some((o) => o[6] === grade && o[3] === c && o[1] < p) ? "<small>أفضل سعر</small>" : ""}<b>${p == null ? "نفد المخزون" : price(p, c)}</b>${icon("external-link")}</a>`).join("")}
  ${anchors(refs)}
  ${!offers.length ? "<p>لم يوفّر المصدر سعرًا لهذا العنوان.</p>" : ""}
- ${available.some((o) => o[1]) ? `<p>${b.refs ? "الأسعار وقت البحث. قد تختلف الطبعات حسب المتجر." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} تُقارن الأسعار داخل العملة نفسها. تحقّق من السعر عند الشراء.</p>` : ""}
+ ${available.some((o) => o[1]) ? `<p>${b.condition === "used" ? "تُقارن العروض من درجة الحالة نفسها. تحقّق من حالة النسخة والشحن والتوفر لدى البائع." : b.refs ? "الأسعار وقت البحث. قد تختلف الطبعات حسب المتجر." : "تُراجع الأسعار يوميًا عند توفر بيانات المتجر، ولا تشمل الشحن."} تُقارن الأسعار داخل العملة نفسها. تحقّق من السعر عند الشراء.</p>` : ""}
  ${b.refs ? '<button class="retry">بحث جديد عن العنوان</button>' : ""}
- ${stores.length ? '<h3>ابحث في المتاجر والمكتبات</h3><div class="links">' + anchors(stores) + "</div>" : ""}`;
+ ${stores.length ? '<h3>ابحث في المتاجر والمكتبات</h3><div class="links">' + anchors(stores) + "</div>" : ""}
+ ${b.type === "الكتب" ? marketplace(b.code || b.title, b.condition === "used") : ""}`;
   icons();
   if (!dialog.open) dialog.showModal();
 }
@@ -346,7 +451,20 @@ document.onclick = (e) => {
   const { page: p, step, id, save: s } = btn.dataset;
   if (p || btn.id === "brand" || btn.id === "saved")
     go(p || (btn.id === "saved" ? "المحفوظات" : types[0]));
-  if (btn.closest("#popular")) go(btn.textContent);
+  if (btn.id === "more") {
+    limit += 30;
+    render();
+  }
+  if (btn.dataset.condition) {
+    gradeFilter = sellerFilter = "";
+    usedOnly = btn.dataset.condition === "used";
+    limit = 30;
+    render();
+  }
+  if (btn.id === "used") {
+    go("نتائج البحث", "", true);
+    $("main").scrollIntoView({ behavior: "smooth" });
+  } else if (btn.closest("#popular")) go(btn.textContent);
   if (step) {
     offset = (offset + Number(step) + catalog.length) % catalog.length;
     render();
@@ -354,8 +472,9 @@ document.onclick = (e) => {
   if (btn.id === "settings") location.hash = "settings";
   if (btn.classList.contains("retry")) {
     const title = dialog.open ? current.title : q;
+    const used = dialog.open ? current.condition === "used" : usedOnly;
     dialog.close();
-    go("نتائج البحث", title);
+    go("نتائج البحث", title, used);
   }
   const book = dialog.open
     ? current
@@ -367,7 +486,7 @@ document.onclick = (e) => {
       : [...saved, book.id];
     stored = stored.filter((x) => x.id !== book.id);
     if (typeof book.id === "string" && saved.includes(book.id))
-      stored.push(book);
+      stored.push(inventory.find((b) => b.id === book.id) || book);
     try {
       localStorage.webSaved = JSON.stringify(stored);
       localStorage.saved = JSON.stringify(saved);
@@ -380,7 +499,7 @@ document.onclick = (e) => {
 };
 $("#hero form").onsubmit = (e) => {
   e.preventDefault();
-  go("نتائج البحث", input.value.trim());
+  go("نتائج البحث", input.value.trim(), usedOnly);
   $("main").scrollIntoView({ behavior: "smooth" });
 };
 input.oninput = () => {
@@ -397,7 +516,7 @@ render();
 refresh();
 window.addEventListener("hashchange", () => {
   if (location.hash === "#settings") controller?.abort();
-  else if (page === "نتائج البحث") go(page, q);
+  else if (page === "نتائج البحث") go(page, q, usedOnly);
 });
 setInterval(refresh, 3600000);
 window.addEventListener("online", refresh);

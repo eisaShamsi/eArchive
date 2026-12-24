@@ -875,3 +875,85 @@ dialog time {
     width: 35px;
   }
 }
+.markets {
+  display: flex;
+  align-items: start;
+  gap: 8px 15px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.markets p {
+  width: 100%;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.markets summary {
+  margin: 0;
+  font-weight: 600;
+}
+.markets details[open] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.markets .links {
+  gap: 7px;
+}
+.conditions {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.conditions button,
+#more {
+  padding: 7px 17px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+}
+.conditions [aria-pressed="true"],
+#more,
+.usedTag {
+  background: var(--green);
+  color: white;
+}
+.usedTag {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  z-index: 1;
+  font-size: 12px;
+}
+#more {
+  margin: 25px auto;
+}
+#preset {
+  margin-bottom: 18px;
+}
+#used {
+  color: var(--gold);
+  border-color: #e8bd75a6;
+}
+#grid article .save {
+  z-index: 2;
+}
+@media (max-width: 480px) {
+  .bar {
+    flex-wrap: wrap;
+  }
+  .markets details[open] {
+    padding: 9px;
+  }
+}
+.conditions {
+  flex-wrap: wrap;
+}
+.conditions select {
+  max-width: 100%;
+}
+#preferences select {
+  max-width: 100%;
+}

@@ -1,3 +1,4 @@
+import { groups, directory } from "./markets.js";
 import { defaults, esc, safe } from "./sources.js";
 import { setupCloud } from "./cloud.js";
 const kinds = {
@@ -20,7 +21,7 @@ export function valid(config) {
     !Object.hasOwn(themes, config.theme) ||
     !Object.hasOwn(fonts, config.font) ||
     !Array.isArray(config.engines) ||
-    config.engines.length > 30
+    config.engines.length > 120
   )
     throw Error();
   return {
@@ -72,6 +73,14 @@ export function setup() {
  <section><h3>المظهر</h3><div class="fields"><label>الثيم<select id="theme">${options(themes)}</select></label><label>الخط<select id="font">${options(fonts)}</select></label></div></section>
  <section><h3>محركات البحث والمتاجر</h3>
  <p>يُرسل نص البحث إلى مصادر البيانات المفعّلة. تفتح روابط المتاجر عند الضغط عليها فقط. يبقى فهرس الأرشيف متاحًا دائمًا.</p>
+ <label>تثبيت رابط بحث من دليل المتاجر<select id="preset"><option value="">اختر متجرًا أو فرعًا لإضافته</option>${Object.entries(
+   groups,
+ )
+   .map(
+     ([title, stores]) =>
+       `<optgroup label="${title}">${stores.map((store) => `<option value="${directory.indexOf(store)}">${store.name}</option>`).join("")}</optgroup>`,
+   )
+   .join("")}</select></label>
  <div id="engines"></div>
  <details><summary>حصة Google Books</summary><label>مفتاح متصفح اختياري<input dir="ltr" id="booksKey" autocomplete="off" type="password"></label><p>استخدم مفتاحًا عامًا مقيّدًا بهذا الموقع وواجهة Books API فقط عند تجاوز الحصة. يُحفظ على هذا الجهاز ولا يدخل في النسخ الاحتياطية.</p><button id="setKey">حفظ المفتاح</button><span role="status" id="keyState"></span></details>
  <div class="actions"><button id="add">＋ إضافة محرك</button><button id="reset">استعادة المصادر الأصلية</button></div>
@@ -140,6 +149,17 @@ export function setup() {
     form.hidden = false;
     label.focus();
   }
+  $("#preset").onchange = (e) => {
+    if (e.target.value === "") return;
+    const preset = directory[+e.target.value];
+    e.target.value = "";
+    edit(prefs.engines.findIndex((engine) => engine.url === preset.url));
+    label.value = preset.name;
+    url.value = preset.url;
+    kind.value = "link";
+    kind.onchange();
+    form.scrollIntoView({ block: "center" });
+  };
   $("#add").onclick = () => edit(-1);
   $("#cancel").onclick = () => (form.hidden = true);
   $("#reset").onclick = () => {
@@ -177,7 +197,7 @@ export function setup() {
       draw();
     } catch {
       $("#help").textContent =
-        "راجع الاسم والرابط وموضع {q}. الحد الأقصى 30 مصدرًا.";
+        "راجع الاسم والرابط وموضع {q}. الحد الأقصى 120 مصدرًا.";
     }
   };
   setupCloud(
