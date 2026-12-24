@@ -7,8 +7,11 @@ import { setupCloud } from "./cloud.js";
 const kinds = {
   archive: archive.name,
   library: "المكتبة المفتوحة",
-  apple: "Apple Books • أمريكا",
+  apple: "Apple Books",
   google: "Google Books",
+  crossref: "Crossref",
+  datacite: "DataCite",
+  ror: "ROR",
   link: "رابط متجر خارجي",
   json: "واجهة بيانات JSON",
 };
@@ -17,7 +20,7 @@ const fonts = { default: "وزير", amiri: "أميري", system: "خط الجه
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 2,
+  revision: 3,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -30,12 +33,27 @@ export function valid(config) {
     config.engines.length > 120
   )
     throw Error();
+  let engines = config.engines.slice();
+  if (!(config.revision >= 3)) {
+    const legacy = [
+      "https://www.jarir.com/catalogsearch/result/?q={q}",
+      "https://www.amazon.sa/s?k={q}",
+      "https://search.worldcat.org/search?q={q}",
+    ];
+    engines = engines.filter(
+      (e) => e.kind !== "link" || !legacy.includes(e.url),
+    );
+    const enabled = engines.some((e) => e.enabled && e.kind !== "link");
+    for (const e of defaults.slice(4))
+      if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
+        engines.push({ ...e, enabled });
+  }
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 2,
+    revision: 3,
     font: config.font,
-    engines: config.engines.map(({ name, enabled, kind, url }) => {
+    engines: engines.map(({ name, enabled, kind, url }) => {
       if (
         typeof name !== "string" ||
         !name.trim() ||

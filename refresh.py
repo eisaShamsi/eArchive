@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-def quote(url, code):
+def quote(url, code, currency):
     assert urlsplit(url).hostname in {'www.jarir.com','roouckan.com','saqfbooks.com','daralsun.com'}
     html = subprocess.check_output(['curl','-fsSL','--proto','=https','--max-time','18',url]).decode(errors='replace')
     for script in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',html,re.S|re.I):
@@ -17,7 +17,7 @@ def quote(url, code):
             if code and code not in ids: continue
             if not code and not any(i and i in url for i in ids): continue
             offer=item.get('offers',{})
-            if not isinstance(offer,dict) or offer.get('priceCurrency')!='SAR': continue
+            if not isinstance(offer,dict) or offer.get('priceCurrency')!=currency: continue
             state=offer.get('availability','').split('/')[-1]
             if state not in ('InStock','OutOfStock','SoldOut'): continue
             price=float(offer['price'])
@@ -31,10 +31,10 @@ if __name__=='__main__':
     result={}
     total=0
     for book in json.loads(Path('catalog.json').read_text()):
-        for name,price,url in book['offers']:
+        for name,price,url,currency in book['offers']:
             if not price: continue
             try:
-                result[url]=quote(url,book['code'])
+                result[url]=quote(url,book['code'],currency)
                 total+=1
             except Exception as exc:
                 print(book['id'],name,type(exc).__name__)

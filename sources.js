@@ -1,3 +1,4 @@
+import { endpoint, researchRows, scopes } from "./research.js";
 export const archive = {
   name: "أرشيف الإنترنت",
   kind: "archive",
@@ -8,24 +9,9 @@ export const defaults = [
   { name: "المكتبة المفتوحة", kind: "library", enabled: true },
   { name: "Apple Books", kind: "apple", enabled: true },
   { name: "Google Books", kind: "google", enabled: true },
-  {
-    name: "مكتبة جرير",
-    kind: "link",
-    url: "https://www.jarir.com/catalogsearch/result/?q={q}",
-    enabled: true,
-  },
-  {
-    name: "أمازون السعودية",
-    kind: "link",
-    url: "https://www.amazon.sa/s?k={q}",
-    enabled: true,
-  },
-  {
-    name: "WorldCat",
-    kind: "link",
-    url: "https://search.worldcat.org/search?q={q}",
-    enabled: true,
-  },
+  { name: "Crossref", kind: "crossref", enabled: true },
+  { name: "DataCite", kind: "datacite", enabled: true },
+  { name: "ROR", kind: "ror", enabled: true },
 ];
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -58,14 +44,17 @@ export function normalize(x) {
     code = clean(x.code).replace(/[^0-9X]/g, "");
   const url = safe(x.url);
   if (!title || !url) return null;
-  const format = x.format === "ebook" ? "ebook" : "book";
+  const format =
+    Object.hasOwn(scopes, x.format) || x.format === "research"
+      ? x.format
+      : "book";
   const used = x.condition === "used" && format === "book";
   const id =
     (used ? "web-used-" : "web-") +
     encodeURIComponent(
       format +
         "-" +
-        (code ||
+        ((format === "translations" ? url : code) ||
           (format === "ebook" && slug(author) && slug(title)
             ? slug(title) + "-" + slug(author)
             : url)),
@@ -91,8 +80,19 @@ export function normalize(x) {
     format,
     condition: used ? "used" : "",
     category:
-      clean(x.category) || (format === "ebook" ? "كتاب إلكتروني" : "كتاب"),
-    type: "الكتب",
+      clean(x.category) ||
+      (format === "ebook"
+        ? "كتاب إلكتروني"
+        : format === "book"
+          ? "كتاب"
+          : "سجل أرشيفي"),
+    type:
+      format === "research"
+        ? "أبحاث ومواد علمية"
+        : format === "book" || format === "ebook"
+          ? "الكتب"
+          : scopes[format],
+    work: /^\/works\/OL\d+W$/.test(x.work) ? x.work : "",
     publisher: clean(x.publisher),
     language: clean(x.language),
     year: clean(String(x.year || "")).slice(0, 4),
@@ -101,28 +101,22 @@ export function normalize(x) {
     refs: [[clean(x.source), url]],
   };
 }
-export async function search(engine, query, signal, key) {
-  const q = encodeURIComponent(query);
+export async function search(engine, query, signal, key, options) {
+  const { page, scope, work, country } = options;
   const text = query.replace(/[\"\u0000-\u001f]/g, " ").trim();
   const term = /^\d{10,13}$/.test(text)
     ? 'isbn:"' + text + '"'
-    : '(title:"' + text + '" OR creator:"' + text + '")';
-  const urls = {
-    archive:
-      "https://archive.org/advancedsearch.php?output=json&rows=16&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=publisher&q=" +
-      encodeURIComponent("mediatype:texts AND " + term),
-    library:
-      "https://openlibrary.org/search.json?limit=16&fields=key,title,author_name,cover_i,first_publish_year&q=" +
-      q,
-    google:
-      "https://www.googleapis.com/books/v1/volumes?maxResults=16&q=" +
-      q +
-      (key ? "&key=" + encodeURIComponent(key) : ""),
-    apple:
-      "https://itunes.apple.com/search?entity=ebook&country=us&limit=16&term=" +
-      q,
-  };
-  const url = engine.kind === "json" ? link(engine, query) : urls[engine.kind];
+    : '(title:"' +
+      text +
+      '" OR creator:"' +
+      text +
+      '" OR subject:"' +
+      text +
+      '")';
+  const url =
+    engine.kind === "json"
+      ? link(engine, query)
+      : endpoint(engine.kind, text, term, options, key);
   if (!url) throw Error();
   const r = await fetch(url, {
     signal,
@@ -138,22 +132,51 @@ export async function search(engine, query, signal, key) {
     rows = data.response.docs.map((d) => ({
       title: value(d.title)?.replaceAll("_", " "),
       author: value(d.creator),
+      language: value(d.language),
+      format: scope === "all" ? "research" : scope,
+      category: value(d.subject) || "نص رقمي",
       year: d.year,
       publisher: value(d.publisher),
       url: "https://archive.org/details/" + encodeURIComponent(d.identifier),
       cover:
         "https://archive.org/services/img/" + encodeURIComponent(d.identifier),
     }));
-  } else if (engine.kind === "library")
-    rows = data.docs.map((d) => ({
+  } else if (engine.kind === "library" && work)
+    rows = data.entries.map((d) => ({
       title: d.title,
-      author: d.author_name?.join("، "),
-      year: d.first_publish_year,
+      format: "translations",
+      category: "طبعة",
+      publisher: d.publishers?.join("، "),
+      year: d.publish_date?.match(/\d{4}/)?.[0],
+      language: d.languages?.map((l) => l.key.split("/").pop()).join(", "),
+      code: d.isbn_13?.[0],
       url: "https://openlibrary.org" + d.key,
-      cover: d.cover_i
-        ? "https://covers.openlibrary.org/b/id/" + d.cover_i + "-M.jpg"
-        : "",
+      cover:
+        d.covers?.[0] > 0
+          ? "https://covers.openlibrary.org/b/id/" + d.covers[0] + "-M.jpg"
+          : "",
     }));
+  else if (engine.kind === "library")
+    rows = data.docs.map((d) => {
+      const edition =
+        options.language &&
+        d.editions?.docs?.find((e) => e.language?.includes(options.language));
+      return {
+        title: edition?.title || d.title,
+        category: edition ? d.title : "كتاب",
+        work: d.key,
+        language: (edition?.language || d.language)?.join(", "),
+        author: d.author_name?.join("، "),
+        year: edition ? "" : d.first_publish_year,
+        url: "https://openlibrary.org" + (edition?.key || d.key),
+        cover:
+          edition?.cover_i || d.cover_i
+            ? "https://covers.openlibrary.org/b/id/" +
+              (edition?.cover_i || d.cover_i) +
+              "-M.jpg"
+            : "",
+      };
+    });
   else if (engine.kind === "apple")
     rows = data.results.map((d) => ({
       title: d.trackName,
@@ -184,11 +207,32 @@ export async function search(engine, query, signal, key) {
         format: s?.isEbook ? "ebook" : "book",
       };
     });
-  else rows = data.results;
-  return rows
-    .slice(0, 20)
-    .map((x) => normalize({ ...x, source: engine.name }))
-    .filter(Boolean);
+  else rows = researchRows(engine.kind, data) ?? data.results;
+  const total =
+    data.response?.numFound ??
+    data.numFound ??
+    data.size ??
+    data.totalItems ??
+    data.message?.["total-results"] ??
+    data.meta?.total ??
+    data.number_of_results;
+  const more =
+    rows.length > 0 &&
+    page * 20 < total &&
+    !["apple", "json"].includes(engine.kind);
+  const source =
+    engine.kind === "apple"
+      ? engine.name + " · " + country.toUpperCase()
+      : engine.name;
+  return {
+    more,
+    items: rows
+      .map((x) => normalize({ ...x, source }))
+      .filter(Boolean)
+      .filter(
+        (x) => engine.kind !== "json" || scope === "all" || scope === x.format,
+      ),
+  };
 }
 export function merge(rows) {
   const books = [];
@@ -210,11 +254,14 @@ export function merge(rows) {
       books.push({ ...row, refs: [...row.refs], offers: [...row.offers] });
       continue;
     }
+    if (row.work) match.work = row.work;
     for (const key of ["refs", "offers"])
       for (const entry of row[key])
         if (
           !match[key].some((x) =>
-            key === "refs" ? x[0] === entry[0] : x[2] === entry[2],
+            key === "refs"
+              ? x[1] === entry[1] && x[0] === entry[0]
+              : x[2] === entry[2],
           )
         )
           match[key].push(entry);

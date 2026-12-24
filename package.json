@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node check.mjs && node check-online.mjs && node check-used.mjs && node check-history.mjs",
+    "test": "node check.mjs && node check-online.mjs && node check-used.mjs && node check-history.mjs && node check-research.mjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build && node build-worker.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort"

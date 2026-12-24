@@ -33,12 +33,10 @@ const countries = {
   tw: "تايوان",
 };
 function branches(name, domains, path) {
-  return domains
-    .split(" ")
-    .map((s) => ({
-      name: name + " " + countries[s],
-      url: "https://www." + name + "." + s + path,
-    }));
+  return domains.split(" ").map((s) => ({
+    name: name + " " + countries[s],
+    url: "https://www." + name + "." + s + path,
+  }));
 }
 export const groups = {
   "مكتبات الكتب المستعملة والنادرة": [
@@ -101,6 +99,34 @@ export const groups = {
     ["Project Gutenberg", "https://www.gutenberg.org/ebooks/search/?query={q}"],
     ["Library of Congress", "https://www.loc.gov/books/?q={q}"],
   ].map(([name, url]) => ({ name, url })),
+  "المخطوطات والدوريات والرسائل العلمية": [
+    ["مكتبة قطر الرقمية", "https://www.qdl.qa/ar/search/site/{q}"],
+    ["مخطوطات مكتبة الكونغرس", "https://www.loc.gov/manuscripts/?q={q}"],
+    [
+      "Gallica",
+      "https://gallica.bnf.fr/Search?ArianeWireIndex=index&p=1&lang=EN&q={q}",
+    ],
+    ["DOAJ", "https://doaj.org/search/articles/{q}"],
+    ["BASE", "https://www.base-search.net/Search/Results?lookfor={q}"],
+    ["Google Scholar", "https://scholar.google.com/scholar?q={q}"],
+    ["CORE", "https://core.ac.uk/search?q={q}"],
+  ].map(([name, url]) => ({ name, url })),
+  "المراجع التخصصية والأدلة": [
+    [
+      "أرشيف تقارير الدفاع DTIC",
+      "https://archive.org/search?query=collection%3Adticarchive%20AND%20{q}",
+    ],
+    [
+      "أدلة المستخدم",
+      "https://archive.org/search?query=collection%3Amanuals%20AND%20{q}",
+    ],
+    ["PubMed", "https://pubmed.ncbi.nlm.nih.gov/?term={q}"],
+    ["NASA", "https://ntrs.nasa.gov/search?q={q}"],
+    [
+      "IEEE Xplore",
+      "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText={q}",
+    ],
+  ].map(([name, url]) => ({ name, url })),
 };
 export const directory = Object.values(groups).flat();
 export function marketplace(query, used) {
@@ -114,5 +140,5 @@ export function marketplace(query, used) {
           : "";
     return `<details><summary>${name} · ${stores.length}</summary><div class="links">${stores.map((s) => `<a target="_blank" rel="noopener noreferrer" href="${esc(link(s, query) + extra)}">${s.name}</a>`).join("")}</div></details>`;
   });
-  return `<div class="markets"><p>بحث خارجي • تحقّق من حالة النسخة والشحن في المتجر. قد تختلف فلاتر المستعمل حسب البلد.</p>${parts.join("")}</div>`;
+  return `<div class="markets"><p>بحث خارجي في مواقع أخرى • تفتح الروابط صفحة البحث ولا تؤكد التوفّر.</p>${parts.join("")}</div>`;
 }

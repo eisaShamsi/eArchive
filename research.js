@@ -1,0 +1,177 @@
+export const scopes = {
+  all: "جميع المواد",
+  book: "الكتب والطبعات",
+  ebook: "الكتب الإلكترونية",
+  manuscript: "المخطوطات",
+  journal: "الدوريات والمقالات",
+  reference: "المراجع التخصصية",
+  military: "المراجع العسكرية",
+  manual: "الأدلة وكتيبات المستخدم",
+  report: "التقارير",
+  thesis: "الرسائل العلمية",
+  center: "المراكز والمؤسسات البحثية",
+  translations: "الترجمات والطبعات",
+};
+const filters = {
+  manuscript:
+    "(subject:manuscripts OR collection:manuscripts OR subject:مخطوطات)",
+  journal: "(collection:periodicals OR subject:periodicals OR subject:دوريات)",
+  reference:
+    "(subject:reference OR subject:encyclopedias OR subject:dictionary OR subject:مراجع)",
+  military:
+    "(collection:military-manuals OR collection:dticarchive OR subject:military OR subject:عسكري)",
+  manual:
+    "(collection:manuals OR subject:manuals OR title:manual OR title:دليل)",
+  report: "(subject:reports OR title:report OR title:تقرير)",
+  thesis: "(subject:dissertations OR subject:thesis OR title:أطروحة)",
+  ebook: '(format:"EPUB" OR format:"Text PDF")',
+};
+const cross = {
+  book: "book",
+  journal: "journal-article",
+  reference: "reference-entry",
+  report: "report",
+  thesis: "dissertation",
+};
+const cite = {
+  book: "Book",
+  journal: "JournalArticle",
+  report: "Report",
+  thesis: "Dissertation",
+};
+export function supports(kind, scope, work) {
+  if (work || scope === "translations") return kind === "library";
+  if (scope === "all" || kind === "json") return true;
+  if (kind === "archive") return !!filters[scope];
+  if (kind === "crossref") return !!cross[scope];
+  if (kind === "datacite") return !!cite[scope];
+  if (kind === "ror") return scope === "center";
+  if (kind === "apple") return scope === "ebook";
+  return scope === "book" || (kind === "google" && scope === "ebook");
+}
+export function endpoint(
+  kind,
+  text,
+  term,
+  { scope, page, work, language, country },
+  key,
+) {
+  const offset = (page - 1) * 20;
+  const build = (base, params) => base + "?" + new URLSearchParams(params);
+  switch (kind) {
+    case "archive":
+      return build("https://archive.org/advancedsearch.php", {
+        output: "json",
+        rows: 20,
+        page,
+        fl: "identifier,title,creator,year,publisher,language,subject",
+        q:
+          "mediatype:texts AND " +
+          term +
+          (filters[scope] ? " AND " + filters[scope] : ""),
+      });
+    case "library":
+      if (work && /^\/works\/OL\d+W$/.test(work))
+        return build("https://openlibrary.org" + work + "/editions.json", {
+          limit: 20,
+          offset,
+        });
+      return build("https://openlibrary.org/search.json", {
+        limit: 20,
+        page,
+        fields:
+          "key,title,author_name,cover_i,first_publish_year,language" +
+          (language
+            ? ",editions,editions.key,editions.title,editions.language,editions.cover_i"
+            : ""),
+        q:
+          text +
+          (scope === "translations" && language ? " language:" + language : ""),
+      });
+    case "google":
+      return build("https://www.googleapis.com/books/v1/volumes", {
+        maxResults: 20,
+        startIndex: offset,
+        q: text,
+        ...(scope === "ebook" ? { filter: "ebooks" } : {}),
+        ...(key ? { key } : {}),
+      });
+    case "apple":
+      return build("https://itunes.apple.com/search", {
+        entity: "ebook",
+        country,
+        limit: 200,
+        term: text,
+      });
+    case "ror":
+      return build("https://api.ror.org/v2/organizations", {
+        query: text,
+        page,
+      });
+    case "crossref":
+      return build("https://api.crossref.org/works", {
+        "query.bibliographic": text,
+        rows: 20,
+        offset,
+        ...(cross[scope] ? { filter: "type:" + cross[scope] } : {}),
+      });
+    case "datacite":
+      return build("https://api.datacite.org/dois", {
+        query: text,
+        "page[size]": 20,
+        "page[number]": page,
+        ...(cite[scope]
+          ? {
+              "resource-type-id": cite[scope]
+                .replace("JournalArticle", "journal-article")
+                .toLowerCase(),
+            }
+          : {}),
+      });
+  }
+}
+export function researchRows(kind, data) {
+  if (kind === "ror")
+    return data.items.map((x) => ({
+      title:
+        x.names.find((n) => n.types.includes("ror_display"))?.value ||
+        x.names[0]?.value,
+      author: x.locations
+        .map((l) => l.geonames_details?.country_name)
+        .join("، "),
+      year: x.established,
+      url:
+        x.links?.find(
+          (l) => l.type === "website" && l.value.startsWith("https://"),
+        )?.value || x.id,
+      format: "center",
+      category: x.types.join("، "),
+    }));
+  if (kind === "crossref")
+    return data.message.items.map((x) => ({
+      title: x.title?.[0],
+      author: x.author
+        ?.map((a) => a.name || [a.given, a.family].filter(Boolean).join(" "))
+        .join("، "),
+      publisher: x.publisher,
+      year: x.issued?.["date-parts"]?.[0]?.[0],
+      language: x.language,
+      url: "https://doi.org/" + x.DOI,
+      format: Object.keys(cross).find((k) => cross[k] === x.type) || "research",
+      category: x["container-title"]?.[0] || x.type,
+    }));
+  if (kind === "datacite")
+    return data.data.map(({ attributes: x, id }) => ({
+      title: x.titles?.[0]?.title,
+      author: x.creators?.map((a) => a.name).join("، "),
+      publisher: x.publisher,
+      year: x.publicationYear,
+      language: x.language,
+      url: "https://doi.org/" + id,
+      format:
+        Object.keys(cite).find(
+          (k) => cite[k] === x.types?.resourceTypeGeneral,
+        ) || "research",
+      category: x.types?.resourceType || x.types?.resourceTypeGeneral,
+    }));
+}

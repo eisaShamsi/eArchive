@@ -1078,3 +1078,37 @@ footer button {
 #online .searchActions button {
   flex: 0 1 auto;
 }
+.scopeBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #e1e9e4;
+}
+.scopeBar select {
+  background: #ffffff0d;
+  color: white;
+  border: 1px solid #ffffff57;
+  padding: 6px 10px;
+  border-radius: 9px;
+  max-width: 100%;
+  font: inherit;
+}
+.scopeBar option {
+  background: white;
+  color: #113c34;
+}
+.scopeBar span {
+  margin-inline-start: auto;
+  color: var(--gold);
+}
+#grid article,
+dialog,
+.searchActions {
+  overflow-wrap: anywhere;
+}
+#online .searchActions {
+  flex-wrap: wrap;
+}

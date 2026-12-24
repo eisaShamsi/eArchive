@@ -1,13 +1,23 @@
 import { createStore, set, del, values } from "idb-keyval";
+import { scopes } from "./research.js";
 import { esc } from "./sources.js";
 let db;
 export const records = [];
-export function keyFor({ q, usedOnly, gradeFilter, sellerFilter }) {
+export function keyFor({
+  q,
+  usedOnly,
+  gradeFilter,
+  sellerFilter,
+  scope,
+  language,
+  work,
+}) {
   return JSON.stringify([
     q.trim().replace(/\s+/g, " ").toLowerCase(),
     usedOnly,
     gradeFilter,
     sellerFilter,
+    ...(scope && scope !== "all" ? [scope, language || "", work || ""] : []),
   ]);
 }
 export async function initializeHistory() {
@@ -48,7 +58,7 @@ export function historyPanel(stamp) {
          .map(
            (r, i) => `<div class="historyEntry">
  <button class="openSearch" data-open-search="${i}"><bdi>${esc(r.q)}</bdi>
- <small>${esc([r.usedOnly ? "مستعمل" : "الكل", r.gradeFilter, r.sellerFilter, r.results.length + " نتيجة", stamp(r.time)].filter(Boolean).join(" · "))}</small></button>
+ <small>${esc([r.usedOnly ? "مستعمل" : scopes[r.scope] || "الكل", r.language, r.gradeFilter, r.sellerFilter, r.results.length + " نتيجة", stamp(r.time)].filter(Boolean).join(" · "))}</small></button>
  <div><button data-update-search="${i}">تحديث النتائج</button><button data-delete-search="${i}">حذف</button></div></div>`,
          )
          .join("")
