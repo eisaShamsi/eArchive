@@ -1,7 +1,7 @@
 name: Refresh archival catalogues
 on:
   schedule:
-    - cron: '17 20 * * *'
+    - cron: '17 2,8,14,20 * * *'
   workflow_dispatch:
     inputs:
       pages:
@@ -31,13 +31,7 @@ jobs:
         id: guides
         continue-on-error: true
         run: python3 update_guides.py ../data
-      - name: Advance the British Library catalogue
-        id: library
-        continue-on-error: true
-        env:
-          PAGES: ${{ inputs.pages || '500' }}
-        run: python3 update_catalogues.py ../data --source british --pages "$PAGES"
-      - name: Publish successful updates only
+      - name: Publish Bombay indexes immediately
         working-directory: ../data
         run: |
           git config user.name github-actions
@@ -45,10 +39,25 @@ jobs:
           git add catalogues.json
           if [ "${{ steps.india.outcome }}" = success ]; then git add bombay.bin; fi
           if [ "${{ steps.guides.outcome }}" = success ]; then git add guides.json bombay-archives-handbook.bin in.ernet.*.bin india.history.*.bin; fi
-          if [ "${{ steps.library.outcome }}" = success ]; then git add bl-*; fi
           if ! git diff --cached --quiet; then
-            git commit -m "Update archival discovery metadata"
+            git commit -m "Update Bombay archival materials"
             git push origin HEAD:catalogues
+          fi
+      - name: Advance the British Library catalogue
+        id: library
+        continue-on-error: true
+        env:
+          PAGES: ${{ inputs.pages || '500' }}
+        run: python3 update_catalogues.py ../data --source british --pages "$PAGES"
+      - name: Publish British Library progress
+        working-directory: ../data
+        run: |
+          if [ "${{ steps.library.outcome }}" = success ]; then
+            git add catalogues.json bl-*
+            if ! git diff --cached --quiet; then
+              git commit -m "Advance British Library index"
+              git push origin HEAD:catalogues
+            fi
           fi
           test "${{ steps.india.outcome }}" = success
           test "${{ steps.guides.outcome }}" = success

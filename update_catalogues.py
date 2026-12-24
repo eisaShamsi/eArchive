@@ -17,7 +17,13 @@ BL = 'https://searcharchives.bl.uk/'
 IA = 'https://archive.org/advancedsearch.php'
 QUERY = ('mediatype:texts AND (creator:("Bombay (Presidency)" OR "Bombay Government" OR '
          '"Government of Bombay" OR "Bombay Archives" OR "Maharashtra State Archives") OR '
-         'title:("Bombay Government" OR "Bombay Presidency" OR "Bombay Secretariat" OR "Bombay Archives"))')
+         'title:("Bombay Government" OR "Bombay Presidency" OR "Bombay Secretariat" OR "Bombay Archives" OR '
+         '"Bombay Record Office" OR "Bombay Legislative Council" OR "Bombay Legislative Assembly" OR '
+         '"Gazetteer of the Bombay" OR "Maharashtra State Archives" OR "Bombay Civil List" OR '
+         '"Bombay Administration" OR "Bombay Public Works" OR "Bombay Political Department" OR '
+         '"Bombay Castle" OR "Bombay Gazetteer" OR "Bombay Education Department" OR '
+         '"Bombay General Orders" OR "Bombay Port Trust" OR "Bombay Municipal Corporation" OR '
+         '"Records of the Government of Bombay"))')
 
 
 def fetch(url, binary=False, **params):
@@ -88,9 +94,12 @@ def catalogue(out, state, pages, cache=None):
     records = {}
     keywords = {}
     deadline = time.monotonic() + 4800
+    next_request = time.monotonic()
     for page in range(start, start+pages):
+        # Avoid adding a second delay after a slow response. Never overlap requests.
         if not cache:
-            time.sleep(2)
+            time.sleep(max(0, next_request-time.monotonic()))
+            next_request = time.monotonic()+2
         try:
             doc = (json.loads((cache/'pages'/f'{page}.json').read_text()) if cache else
                    fetch(BL, format='json', per_page=100, page=page))
@@ -100,7 +109,7 @@ def catalogue(out, state, pages, cache=None):
             if previous or page == start:
                 raise
             page -= 1
-            print('::warning::Source unavailable, resuming from the next page tomorrow')
+            print('::warning::Source unavailable, resuming from the next page on the next run')
             break
         meta = doc['meta']['pages']
         if page == start:

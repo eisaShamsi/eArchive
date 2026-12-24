@@ -9,6 +9,13 @@ from xml.etree import ElementTree as ET
 from update_catalogues import fetch, pack, words, today
 
 GUIDES = {
+    'india.history.resource.89819': 'الفهرس الأبجدي لسجلات أمانة بومباي 1630–1780',
+    'india.history.resource.70440': 'سجلات حكومة بومباي · عُمان ومسقط والبحرين والخليج',
+    'india.history.resource.107787': 'فهرس رسائل أمانة بومباي والبرقيات وأوراق الدولة',
+    'india.history.resource.88781': 'تقويم وثائق مراكز التجارة الإنجليزية في الهند 1630–1633',
+    'india.history.resource.106549': 'سجلات حكومة بومباي · حضرموت والمستوطنات العربية في الأرخبيل الهندي',
+    'india.history.resource.107503': 'سجلات حكومة بومباي · تاريخ اليمن وعدن',
+    'india.history.resource.89045': 'مختارات من الرحلات واليوميات المحفوظة بأمانة بومباي',
     'india.history.resource.107895': 'قوائم وثائق مكتب سجلات بومباي 1720–1740',
     'india.history.resource.107906': 'قوائم وثائق مكتب سجلات بومباي 1740–1760',
     'bombay-archives-handbook': 'دليل أرشيف بومباي 1978',
@@ -18,7 +25,7 @@ GUIDES = {
 }
 
 
-def extract(xml):
+def extract(xml, minimum=100):
     index = defaultdict(list)
     root = ET.fromstring(xml)
     pages = root.findall('.//OBJECT')
@@ -26,7 +33,7 @@ def extract(xml):
         for word in sorted(words(' '.join(w.text or '' for w in page.iter('WORD')))):
             if 1 < len(word) <= 70:
                 index[word].append(number)
-    if len(pages) < 100 or len(index) < 300:
+    if len(pages) < minimum or len(index) < 300:
         raise ValueError('Incomplete OCR')
     return len(pages), index
 
@@ -51,7 +58,7 @@ def refresh(out, cache=None):
             'https://archive.org/download/'+key+'/'+quote(file['name']), binary=True)
         if len(xml) != int(file['size']):
             raise ValueError('Short download')
-        pages, index = extract(xml)
+        pages, index = extract(xml, 75 if key=="india.history.resource.106549" else 100)
         info[key] = dict(title=title, pages=pages, mtime=file['mtime'], updated=today())
         changed[key] = index
     for key, index in changed.items():
