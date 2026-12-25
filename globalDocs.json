@@ -1,7 +1,7 @@
 {
   "cc": {
     "count": 240,
-    "seconds": 0.824,
+    "seconds": 0.1968,
     "updated": "2026-12-25"
   },
   "ccAD": {
@@ -977,6 +977,16 @@
   "ccZW": {
     "count": 1,
     "total": 1,
+    "updated": "2026-12-25"
+  },
+  "fr": {
+    "count": 553,
+    "seconds": 0.4403,
+    "updated": "2026-12-25"
+  },
+  "frUS": {
+    "count": 553,
+    "total": 553,
     "updated": "2026-12-25"
   },
   "un": {
@@ -1959,979 +1969,2055 @@
     "total": 16,
     "updated": "2026-12-25"
   },
+  "wb": {
+    "count": 18401,
+    "seconds": 190.3354,
+    "total": 18401,
+    "updated": "2026-12-25"
+  },
   "wbAD": {
     "count": 8,
+    "seconds": 0.9574,
     "total": 8,
     "updated": "2026-12-25"
   },
   "wbAE": {
     "count": 73,
+    "seconds": 0.9099,
     "total": 73,
     "updated": "2026-12-25"
   },
   "wbAF": {
     "count": 100,
+    "seconds": 1.1901,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbAG": {
     "count": 90,
+    "seconds": 0.8507,
     "total": 90,
     "updated": "2026-12-25"
   },
   "wbAL": {
     "count": 100,
+    "seconds": 0.9513,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbAM": {
     "count": 100,
+    "seconds": 0.8819,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbAO": {
     "count": 100,
+    "seconds": 0.8069,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbAR": {
     "count": 100,
+    "seconds": 0.8443,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbAT": {
     "count": 100,
+    "seconds": 0.8293,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbAU": {
     "count": 100,
+    "seconds": 1.1411,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbAZ": {
     "count": 100,
+    "seconds": 1.1512,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBA": {
     "count": 100,
+    "seconds": 0.8504,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBB": {
     "count": 100,
+    "seconds": 1.0557,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBD": {
     "count": 100,
+    "seconds": 0.91,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBE": {
     "count": 88,
+    "seconds": 1.0795,
     "total": 88,
     "updated": "2026-12-25"
   },
   "wbBF": {
     "count": 100,
+    "seconds": 0.9121,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBG": {
     "count": 100,
+    "seconds": 0.8527,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBH": {
     "count": 59,
+    "seconds": 0.9029,
     "total": 59,
     "updated": "2026-12-25"
   },
   "wbBI": {
     "count": 100,
+    "seconds": 0.8304,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBJ": {
     "count": 100,
+    "seconds": 0.9977,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBN": {
     "count": 26,
+    "seconds": 1.1482,
     "total": 26,
     "updated": "2026-12-25"
   },
   "wbBO": {
     "count": 100,
+    "seconds": 0.8225,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBR": {
     "count": 100,
+    "seconds": 1.3617,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBS": {
     "count": 66,
+    "seconds": 0.9024,
     "total": 66,
     "updated": "2026-12-25"
   },
   "wbBT": {
     "count": 100,
+    "seconds": 0.8652,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBW": {
     "count": 100,
+    "seconds": 0.8618,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBY": {
     "count": 100,
+    "seconds": 0.8687,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbBZ": {
     "count": 100,
+    "seconds": 0.8792,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCA": {
     "count": 100,
+    "seconds": 1.1633,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCD": {
     "count": 100,
+    "seconds": 0.8757,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCF": {
     "count": 100,
+    "seconds": 0.8522,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCG": {
     "count": 100,
+    "seconds": 0.8757,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCH": {
     "count": 100,
+    "seconds": 1.1917,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCI": {
     "count": 100,
+    "seconds": 0.8255,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCL": {
     "count": 100,
+    "seconds": 0.8644,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCM": {
     "count": 100,
+    "seconds": 1.0226,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCN": {
     "count": 100,
+    "seconds": 0.9423,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCO": {
     "count": 100,
+    "seconds": 0.92,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCR": {
     "count": 100,
+    "seconds": 0.8793,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCU": {
     "count": 42,
+    "seconds": 0.8206,
     "total": 42,
     "updated": "2026-12-25"
   },
   "wbCV": {
     "count": 100,
+    "seconds": 0.8887,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCY": {
     "count": 100,
+    "seconds": 0.8925,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbCZ": {
     "count": 100,
+    "seconds": 0.9347,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbDE": {
     "count": 100,
+    "seconds": 0.9324,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbDJ": {
     "count": 100,
+    "seconds": 0.979,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbDK": {
     "count": 84,
+    "seconds": 0.8362,
     "total": 84,
     "updated": "2026-12-25"
   },
   "wbDM": {
     "count": 100,
+    "seconds": 0.8725,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbDO": {
     "count": 100,
+    "seconds": 0.8555,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbDZ": {
     "count": 100,
+    "seconds": 0.9736,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbEC": {
     "count": 100,
+    "seconds": 0.9065,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbEE": {
     "count": 100,
+    "seconds": 0.9014,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbEG": {
     "count": 100,
+    "seconds": 1.0489,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbER": {
     "count": 100,
+    "seconds": 0.9734,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbES": {
     "count": 100,
+    "seconds": 1.0176,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbET": {
     "count": 100,
+    "seconds": 0.9416,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbFI": {
     "count": 100,
+    "seconds": 0.8784,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbFJ": {
     "count": 100,
+    "seconds": 1.0013,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbFM": {
     "count": 100,
+    "seconds": 1.1625,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbFR": {
     "count": 100,
+    "seconds": 1.0852,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGA": {
     "count": 100,
+    "seconds": 0.9316,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGB": {
     "count": 100,
+    "seconds": 0.8723,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGD": {
     "count": 100,
+    "seconds": 0.9209,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGE": {
     "count": 100,
+    "seconds": 0.8706,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGH": {
     "count": 100,
+    "seconds": 0.8244,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGM": {
     "count": 100,
+    "seconds": 0.9452,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGN": {
     "count": 100,
+    "seconds": 0.8198,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGQ": {
     "count": 100,
+    "seconds": 0.9,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGR": {
     "count": 100,
+    "seconds": 0.8427,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGT": {
     "count": 100,
+    "seconds": 1.8627,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGW": {
     "count": 100,
+    "seconds": 0.9402,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbGY": {
     "count": 100,
+    "seconds": 1.3845,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbHN": {
     "count": 100,
+    "seconds": 0.9354,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbHR": {
     "count": 100,
+    "seconds": 0.9751,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbHT": {
     "count": 100,
+    "seconds": 0.9881,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbHU": {
     "count": 100,
+    "seconds": 0.9921,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbID": {
     "count": 100,
+    "seconds": 0.8649,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbIE": {
     "count": 71,
+    "seconds": 0.8673,
     "total": 71,
     "updated": "2026-12-25"
   },
   "wbIL": {
     "count": 100,
+    "seconds": 0.8588,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbIN": {
     "count": 100,
+    "seconds": 0.9201,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbIQ": {
     "count": 100,
+    "seconds": 0.8941,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbIR": {
     "count": 100,
+    "seconds": 0.9927,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbIS": {
     "count": 96,
+    "seconds": 0.8597,
     "total": 96,
     "updated": "2026-12-25"
   },
   "wbIT": {
     "count": 100,
+    "seconds": 0.8624,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbJM": {
     "count": 100,
+    "seconds": 0.8769,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbJO": {
     "count": 100,
+    "seconds": 0.8901,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbJP": {
     "count": 100,
+    "seconds": 1.5842,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbKE": {
     "count": 100,
+    "seconds": 0.9167,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbKG": {
     "count": 100,
+    "seconds": 0.8638,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbKH": {
     "count": 100,
+    "seconds": 0.8646,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbKI": {
     "count": 100,
+    "seconds": 0.9965,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbKM": {
     "count": 100,
+    "seconds": 0.9305,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbKN": {
     "count": 96,
+    "seconds": 0.878,
     "total": 96,
     "updated": "2026-12-25"
   },
   "wbKP": {
     "count": 31,
+    "seconds": 0.9672,
     "total": 31,
     "updated": "2026-12-25"
   },
   "wbKR": {
     "count": 100,
+    "seconds": 1.0253,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbKW": {
     "count": 94,
+    "seconds": 1.2192,
     "total": 94,
     "updated": "2026-12-25"
   },
   "wbKZ": {
     "count": 100,
+    "seconds": 1.4981,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLA": {
     "count": 100,
+    "seconds": 0.8466,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLB": {
     "count": 100,
+    "seconds": 1.1279,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLC": {
     "count": 100,
+    "seconds": 0.8422,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLI": {
     "count": 8,
+    "seconds": 0.7682,
     "total": 8,
     "updated": "2026-12-25"
   },
   "wbLK": {
     "count": 100,
+    "seconds": 0.8813,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLR": {
     "count": 100,
+    "seconds": 0.8295,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLS": {
     "count": 100,
+    "seconds": 0.9061,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLT": {
     "count": 100,
+    "seconds": 0.8442,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLU": {
     "count": 49,
+    "seconds": 0.831,
     "total": 49,
     "updated": "2026-12-25"
   },
   "wbLV": {
     "count": 100,
+    "seconds": 0.854,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbLY": {
     "count": 100,
+    "seconds": 0.9058,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMA": {
     "count": 100,
+    "seconds": 0.8665,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMC": {
     "count": 8,
+    "seconds": 0.8795,
     "total": 8,
     "updated": "2026-12-25"
   },
   "wbMD": {
     "count": 100,
+    "seconds": 0.9094,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbME": {
     "count": 100,
+    "seconds": 1.0833,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMG": {
     "count": 100,
+    "seconds": 0.8702,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMH": {
     "count": 100,
+    "seconds": 0.8558,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMK": {
     "count": 100,
+    "seconds": 0.9387,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbML": {
     "count": 100,
+    "seconds": 0.9043,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMM": {
     "count": 100,
+    "seconds": 0.8558,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMN": {
     "count": 100,
+    "seconds": 0.8295,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMR": {
     "count": 100,
+    "seconds": 0.8827,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMT": {
     "count": 49,
+    "seconds": 0.8643,
     "total": 49,
     "updated": "2026-12-25"
   },
   "wbMU": {
     "count": 100,
+    "seconds": 0.8186,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMV": {
     "count": 100,
+    "seconds": 1.0672,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMW": {
     "count": 100,
+    "seconds": 0.8369,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMX": {
     "count": 100,
+    "seconds": 0.9895,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMY": {
     "count": 100,
+    "seconds": 1.696,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbMZ": {
     "count": 100,
+    "seconds": 0.8482,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNA": {
     "count": 100,
+    "seconds": 0.9196,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNE": {
     "count": 100,
+    "seconds": 0.8277,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNG": {
     "count": 100,
+    "seconds": 1.7829,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNI": {
     "count": 100,
+    "seconds": 1.145,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNL": {
     "count": 100,
+    "seconds": 0.9167,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNO": {
     "count": 100,
+    "seconds": 1.0113,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNP": {
     "count": 100,
+    "seconds": 1.2538,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbNR": {
     "count": 8,
+    "seconds": 0.991,
     "total": 8,
     "updated": "2026-12-25"
   },
   "wbNZ": {
     "count": 100,
+    "seconds": 1.0867,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbOM": {
     "count": 100,
+    "seconds": 0.9018,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPA": {
     "count": 100,
+    "seconds": 0.8665,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPE": {
     "count": 100,
+    "seconds": 0.8271,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPG": {
     "count": 100,
+    "seconds": 0.8442,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPH": {
     "count": 100,
+    "seconds": 0.9378,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPK": {
     "count": 100,
+    "seconds": 0.8365,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPL": {
     "count": 100,
+    "seconds": 1.0232,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPS": {
     "count": 100,
+    "seconds": 1.1586,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPT": {
     "count": 100,
+    "seconds": 0.8681,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbPW": {
     "count": 82,
+    "seconds": 1.1817,
     "total": 82,
     "updated": "2026-12-25"
   },
   "wbPY": {
     "count": 100,
+    "seconds": 0.9651,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbQA": {
     "count": 55,
+    "seconds": 1.0894,
     "total": 55,
     "updated": "2026-12-25"
   },
   "wbRO": {
     "count": 100,
+    "seconds": 0.9681,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbRS": {
     "count": 100,
+    "seconds": 0.8592,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbRU": {
     "count": 100,
+    "seconds": 0.8261,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbRW": {
     "count": 100,
+    "seconds": 1.0285,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSA": {
     "count": 100,
+    "seconds": 1.1732,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSB": {
     "count": 100,
+    "seconds": 0.8962,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSC": {
     "count": 100,
+    "seconds": 0.95,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSD": {
     "count": 100,
+    "seconds": 1.3909,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSE": {
     "count": 100,
+    "seconds": 1.1485,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSG": {
     "count": 100,
+    "seconds": 0.9994,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSI": {
     "count": 100,
+    "seconds": 1.0938,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSK": {
     "count": 100,
+    "seconds": 1.0621,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSL": {
     "count": 100,
+    "seconds": 0.8904,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSM": {
     "count": 17,
+    "seconds": 0.8466,
     "total": 17,
     "updated": "2026-12-25"
   },
   "wbSN": {
     "count": 100,
+    "seconds": 0.9463,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSO": {
     "count": 100,
+    "seconds": 0.9557,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSR": {
     "count": 100,
+    "seconds": 0.8647,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSS": {
     "count": 100,
+    "seconds": 0.8519,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbST": {
     "count": 100,
+    "seconds": 0.8752,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSV": {
     "count": 100,
+    "seconds": 0.8444,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSY": {
     "count": 100,
+    "seconds": 0.8916,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbSZ": {
     "count": 100,
+    "seconds": 0.966,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTD": {
     "count": 100,
+    "seconds": 0.8745,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTG": {
     "count": 100,
+    "seconds": 0.8137,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTH": {
     "count": 100,
+    "seconds": 0.8432,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTJ": {
     "count": 100,
+    "seconds": 0.807,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTL": {
     "count": 100,
+    "seconds": 0.8853,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTM": {
     "count": 100,
+    "seconds": 0.8512,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTN": {
     "count": 100,
+    "seconds": 1.1259,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTO": {
     "count": 100,
+    "seconds": 1.1103,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTR": {
     "count": 100,
+    "seconds": 0.8178,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTT": {
     "count": 100,
+    "seconds": 1.1555,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTV": {
     "count": 100,
+    "seconds": 0.8439,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbTZ": {
     "count": 100,
+    "seconds": 1.3071,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbUA": {
     "count": 100,
+    "seconds": 1.1766,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbUG": {
     "count": 100,
+    "seconds": 0.9522,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbUS": {
     "count": 100,
+    "seconds": 1.0515,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbUY": {
     "count": 100,
+    "seconds": 1.1385,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbUZ": {
     "count": 100,
+    "seconds": 1.2619,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbVA": {
     "count": 1,
+    "seconds": 0.9422,
     "total": 1,
     "updated": "2026-12-25"
   },
   "wbVC": {
     "count": 100,
+    "seconds": 1.0644,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbVE": {
     "count": 100,
+    "seconds": 1.1993,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbVN": {
     "count": 100,
+    "seconds": 1.3497,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbVU": {
     "count": 100,
+    "seconds": 0.9879,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbWS": {
     "count": 100,
+    "seconds": 1.6853,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbYE": {
     "count": 100,
+    "seconds": 1.0855,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbZA": {
     "count": 100,
+    "seconds": 0.9241,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbZM": {
     "count": 100,
+    "seconds": 0.915,
     "total": 100,
     "updated": "2026-12-25"
   },
   "wbZW": {
     "count": 100,
+    "seconds": 1.2011,
     "total": 100,
+    "updated": "2026-12-25"
+  },
+  "wh": {
+    "count": 1273,
+    "seconds": 1.2121,
+    "updated": "2026-12-25"
+  },
+  "whAD": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whAE": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whAF": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whAG": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whAL": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whAM": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whAO": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whAR": {
+    "count": 12,
+    "total": 12,
+    "updated": "2026-12-25"
+  },
+  "whAT": {
+    "count": 12,
+    "total": 12,
+    "updated": "2026-12-25"
+  },
+  "whAU": {
+    "count": 21,
+    "total": 21,
+    "updated": "2026-12-25"
+  },
+  "whAZ": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whBA": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whBB": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whBD": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whBE": {
+    "count": 16,
+    "total": 16,
+    "updated": "2026-12-25"
+  },
+  "whBF": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whBG": {
+    "count": 10,
+    "total": 10,
+    "updated": "2026-12-25"
+  },
+  "whBH": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whBJ": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whBO": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whBR": {
+    "count": 26,
+    "total": 26,
+    "updated": "2026-12-25"
+  },
+  "whBW": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whBY": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whBZ": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whCA": {
+    "count": 22,
+    "total": 22,
+    "updated": "2026-12-25"
+  },
+  "whCD": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whCF": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whCG": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whCH": {
+    "count": 13,
+    "total": 13,
+    "updated": "2026-12-25"
+  },
+  "whCI": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whCL": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whCM": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whCN": {
+    "count": 61,
+    "total": 61,
+    "updated": "2026-12-25"
+  },
+  "whCO": {
+    "count": 9,
+    "total": 9,
+    "updated": "2026-12-25"
+  },
+  "whCR": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whCU": {
+    "count": 9,
+    "total": 9,
+    "updated": "2026-12-25"
+  },
+  "whCV": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whCY": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whCZ": {
+    "count": 17,
+    "total": 17,
+    "updated": "2026-12-25"
+  },
+  "whDE": {
+    "count": 55,
+    "total": 55,
+    "updated": "2026-12-25"
+  },
+  "whDK": {
+    "count": 13,
+    "total": 13,
+    "updated": "2026-12-25"
+  },
+  "whDM": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whDO": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whDZ": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whEC": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whEE": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whEG": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whER": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whES": {
+    "count": 50,
+    "total": 50,
+    "updated": "2026-12-25"
+  },
+  "whET": {
+    "count": 12,
+    "total": 12,
+    "updated": "2026-12-25"
+  },
+  "whFI": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whFJ": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whFM": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whFR": {
+    "count": 56,
+    "total": 56,
+    "updated": "2026-12-25"
+  },
+  "whGA": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whGB": {
+    "count": 35,
+    "total": 35,
+    "updated": "2026-12-25"
+  },
+  "whGE": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whGH": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whGM": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whGN": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whGR": {
+    "count": 21,
+    "total": 21,
+    "updated": "2026-12-25"
+  },
+  "whGT": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whGW": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whHN": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whHR": {
+    "count": 10,
+    "total": 10,
+    "updated": "2026-12-25"
+  },
+  "whHT": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whHU": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whID": {
+    "count": 10,
+    "total": 10,
+    "updated": "2026-12-25"
+  },
+  "whIE": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whIL": {
+    "count": 9,
+    "total": 9,
+    "updated": "2026-12-25"
+  },
+  "whIN": {
+    "count": 45,
+    "total": 45,
+    "updated": "2026-12-25"
+  },
+  "whIQ": {
+    "count": 6,
+    "total": 6,
+    "updated": "2026-12-25"
+  },
+  "whIR": {
+    "count": 30,
+    "total": 30,
+    "updated": "2026-12-25"
+  },
+  "whIS": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whIT": {
+    "count": 62,
+    "total": 62,
+    "updated": "2026-12-25"
+  },
+  "whJM": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whJO": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whJP": {
+    "count": 27,
+    "total": 27,
+    "updated": "2026-12-25"
+  },
+  "whKE": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whKG": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whKH": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whKI": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whKM": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whKN": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whKP": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whKR": {
+    "count": 17,
+    "total": 17,
+    "updated": "2026-12-25"
+  },
+  "whKZ": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whLA": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whLB": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whLC": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whLK": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whLS": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whLT": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whLU": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whLV": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whLY": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whMA": {
+    "count": 9,
+    "total": 9,
+    "updated": "2026-12-25"
+  },
+  "whMD": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whME": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whMG": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whMH": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whMK": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whML": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whMM": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whMN": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whMR": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whMT": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whMU": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whMW": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whMX": {
+    "count": 36,
+    "total": 36,
+    "updated": "2026-12-25"
+  },
+  "whMY": {
+    "count": 6,
+    "total": 6,
+    "updated": "2026-12-25"
+  },
+  "whMZ": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whNA": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whNE": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whNG": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whNI": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whNL": {
+    "count": 13,
+    "total": 13,
+    "updated": "2026-12-25"
+  },
+  "whNO": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whNP": {
+    "count": 4,
+    "total": 4,
+    "updated": "2026-12-25"
+  },
+  "whNZ": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whOM": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whPA": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whPE": {
+    "count": 13,
+    "total": 13,
+    "updated": "2026-12-25"
+  },
+  "whPG": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whPH": {
+    "count": 6,
+    "total": 6,
+    "updated": "2026-12-25"
+  },
+  "whPK": {
+    "count": 6,
+    "total": 6,
+    "updated": "2026-12-25"
+  },
+  "whPL": {
+    "count": 18,
+    "total": 18,
+    "updated": "2026-12-25"
+  },
+  "whPS": {
+    "count": 6,
+    "total": 6,
+    "updated": "2026-12-25"
+  },
+  "whPT": {
+    "count": 17,
+    "total": 17,
+    "updated": "2026-12-25"
+  },
+  "whPW": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whPY": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whQA": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whRO": {
+    "count": 11,
+    "total": 11,
+    "updated": "2026-12-25"
+  },
+  "whRS": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whRU": {
+    "count": 33,
+    "total": 33,
+    "updated": "2026-12-25"
+  },
+  "whRW": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whSA": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whSB": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whSC": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whSD": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whSE": {
+    "count": 15,
+    "total": 15,
+    "updated": "2026-12-25"
+  },
+  "whSG": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whSI": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whSK": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whSL": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whSM": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whSN": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whSR": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whSS": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whST": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whSV": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whSY": {
+    "count": 6,
+    "total": 6,
+    "updated": "2026-12-25"
+  },
+  "whTD": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whTG": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whTH": {
+    "count": 9,
+    "total": 9,
+    "updated": "2026-12-25"
+  },
+  "whTJ": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whTM": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whTN": {
+    "count": 10,
+    "total": 10,
+    "updated": "2026-12-25"
+  },
+  "whTR": {
+    "count": 22,
+    "total": 22,
+    "updated": "2026-12-25"
+  },
+  "whTZ": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25"
+  },
+  "whUA": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whUG": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whUS": {
+    "count": 27,
+    "total": 27,
+    "updated": "2026-12-25"
+  },
+  "whUY": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whUZ": {
+    "count": 8,
+    "total": 8,
+    "updated": "2026-12-25"
+  },
+  "whVA": {
+    "count": 2,
+    "total": 2,
+    "updated": "2026-12-25"
+  },
+  "whVE": {
+    "count": 3,
+    "total": 3,
+    "updated": "2026-12-25"
+  },
+  "whVN": {
+    "count": 9,
+    "total": 9,
+    "updated": "2026-12-25"
+  },
+  "whVU": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whYE": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whZA": {
+    "count": 12,
+    "total": 12,
+    "updated": "2026-12-25"
+  },
+  "whZM": {
+    "count": 1,
+    "total": 1,
+    "updated": "2026-12-25"
+  },
+  "whZW": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25"
+  },
+  "whZZ": {
+    "count": 1,
+    "total": 1,
     "updated": "2026-12-25"
   }
 }

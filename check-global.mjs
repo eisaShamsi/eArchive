@@ -22,11 +22,11 @@ for (const row of rows) {
   assert.ok(countrySources.has(row[0]));
   assert.match(
     globalRecord(row).url,
-    /^https:\/\/(gadebate\.un\.org|www\.constituteproject\.org|documents\.worldbank\.org)\//,
+    /^https:\/\/(gadebate\.un\.org|www\.constituteproject\.org|whc\.unesco\.org|history\.state\.gov|documents\.worldbank\.org)\//,
   );
 }
 const r = { incremental: true, count: 164000, total: 2431178, kind: "partial" };
-assert.match(pace(r, 1798147409).speed, /100,000/);
+assert.match(pace(r, 1798147409).speed, /164,000/);
 assert.match(pace(r, 1798147409).eta, /نحو/);
 assert.match(pace(r, 1798247409).eta, /قديم/);
 assert.equal(pace({ kind: "link" }).eta, "—");
@@ -69,6 +69,8 @@ try {
       "الأمم المتحدة",
       /gadebate.un.org\/en\/\d+\/(holy-see|palestine-state)$/,
     ],
+    ["whAE", "العين", /whc\.unesco\.org\/ar\/list\/\d+\//],
+    ["frUS", "FRUS", /history\.state\.gov\/historicaldocuments\/frus/],
     ["ccOM", "دستور", /constituteproject.org\/constitution\/Oman/],
     ["wbAE", "Prosperity", /documents.worldbank.org\/curated/],
   ]) {

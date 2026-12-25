@@ -89,6 +89,18 @@ try {
           .length > 0,
     ),
   );
+  for (const [code, sign] of Object.entries({
+    OMR: "\u20c4",
+    BHD: "د.ب.",
+    KWD: "د.ك.",
+    QAR: "ر.ق.",
+  })) {
+    assert.ok(
+      (
+        await page.locator("#currency option[value=" + code + "]").textContent()
+      ).includes(sign),
+    );
+  }
   await page.selectOption("#currency", "USD");
   await page.selectOption("#font", "system");
   await page.selectOption("#theme", "night");

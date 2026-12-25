@@ -6,7 +6,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
-from update_catalogues import fetch, pack, today
+from update_catalogues import clean, fetch, pack, today
 
 delegates = json.loads(Path('delegations.json').read_text())
 legal = json.loads(Path('constitutions.json').read_text())
@@ -33,6 +33,37 @@ def constitutions():
                    d['title_long'] or d['title'], 'draft' if d['is_draft'] else '']
 
 
+def heritage():
+    from xml.etree import ElementTree
+    def records(lang):
+        root = ElementTree.fromstring(fetch(f'https://whc.unesco.org/{lang}/list/xml/', binary=True))
+        if len(root) < 1200 or len(root) != int(root.attrib['rows']):
+            raise ValueError('incomplete UNESCO list')
+        return {row.findtext('id_number'): row for row in root}
+    en, ar = records('en'), records('ar')
+    if en.keys() != ar.keys():
+        raise ValueError('UNESCO language editions out of sync')
+    for key, row in en.items():
+        if not key.isdigit() or not row.findtext('site'):
+            raise ValueError('invalid site')
+        for code in sorted(set((row.findtext('iso_code') or 'ZZ').upper().split(','))):
+            if not re.fullmatch('[A-Z]{2}', code):
+                raise ValueError('invalid country')
+            yield ['wh'+code, key, row.findtext('date_inscribed'), clean(ar[key].findtext('site')) or clean(row.findtext('site')),
+                   clean(row.findtext('site')), clean(ar[key].findtext('short_description'))[:240]]
+
+
+def diplomatic_volumes():
+    html = fetch('https://history.state.gov/historicaldocuments/ebooks')
+    links = re.findall(r'class="usa-card__heading"><a href="/historicaldocuments/(frus[a-zA-Z0-9-]+)">(.*?)</a>', html, re.S)
+    if len(links) < 500 or len(dict(links)) != len(links):
+        raise ValueError('incomplete FRUS catalogue')
+    for key, title in links:
+        # The year refers to coverage of the volume, not the date of publication.
+        year = re.match(r'frus(\d{4})', key)
+        yield ['frUS', key, year[1] if year else '', clean(title)]
+
+
 def reports(code, cache):
     path = cache/(code+'.json') if cache else None
     if path and path.exists():
@@ -52,7 +83,7 @@ def reports(code, cache):
     return list(rows.values()), min(doc['total'],100)
 
 
-def run(out, cache=None):
+def run(out, cache=None, additions_only=False):
     path = out/'globalDocs.json'
     old = json.loads(path.read_text()) if path.exists() else {}
     groups = defaultdict(list)
@@ -71,25 +102,30 @@ def run(out, cache=None):
         if start is not None:
             stats[key]['seconds'] = round(time.monotonic()-start, 4)
 
-    for prefix, read in [('un', statements), ('cc', constitutions)]:
+    readers = [('wh', heritage, 160), ('fr', diplomatic_volumes, 1)]
+    if not additions_only:
+        readers += [('un', statements, 195), ('cc', constitutions, 190)]
+    for prefix, read, minimum in readers:
         try:
             start = time.monotonic()
             items = defaultdict(list)
             for row in read():
                 items[row[0]].append(row)
-            if len(items)<190 or (prefix=='un' and len(items)!=195):
+            if len(items)<minimum or (prefix=='un' and len(items)!=195):
                 raise ValueError('missing countries')
             previous = {k for k in old if len(k)==4 and k.startswith(prefix)}
             if not previous.issubset(items) or any(len(v)<.95*len(groups[k]) for k,v in items.items()):
                 raise ValueError('unexpected decline in country records')
             for key, rows in items.items():
                 update(key, rows, len(rows), None)
-            stats[prefix] = dict(count=sum(len(v) for v in items.values()), seconds=round(time.monotonic()-start,4), updated=today())
+            # A transboundary heritage file is counted once at the source level.
+            count = len({row[1] for rows in items.values() for row in rows}) if prefix == 'wh' else sum(map(len, items.values()))
+            stats[prefix] = dict(count=count, seconds=round(time.monotonic()-start,4), updated=today())
         except Exception as e:
             print(prefix,e,flush=True)
             failed.append(prefix)
     batch_start = time.monotonic()
-    for code in sorted(set(delegates.values())):
+    for code in ([] if additions_only else sorted(set(delegates.values()))):
         try:
             start = time.monotonic()
             rows, total = reports(code, cache)
@@ -98,7 +134,7 @@ def run(out, cache=None):
         except Exception as e:
             print(code,e,flush=True)
             failed.append(code)
-    if not cache and not any(len(key)==2 and key.isupper() for key in failed):
+    if not additions_only and not cache and not any(len(key)==2 and key.isupper() for key in failed):
         bank_sets = [v for k,v in stats.items() if len(k)==4 and k.startswith('wb')]
         stats['wb'] = dict(count=sum(v['count'] for v in bank_sets), total=sum(v['total'] for v in bank_sets),
                            seconds=round(time.monotonic()-batch_start,4),updated=today())
@@ -113,4 +149,7 @@ def run(out, cache=None):
 
 
 if __name__ == '__main__':
-    run(*map(Path,sys.argv[1:]))
+    if sys.argv[2:] == ['--additions-only']:
+        run(Path(sys.argv[1]), additions_only=True)
+    else:
+        run(*map(Path,sys.argv[1:]))

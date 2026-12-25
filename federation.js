@@ -9,7 +9,7 @@ import { expanded, extra } from "./catalogues.js";
 export const federation = {
   broadcast: "فهارس البث · البرامج والمحطات",
   ...extra,
-  globalDocs: "وثائق الدول · الأمم المتحدة والدساتير والبنك الدولي",
+  globalDocs: "وثائق الدول · الأمم المتحدة والدساتير والبنك الدولي واليونسكو والوثائق الدبلوماسية",
   international: "مجموعات الأرشيفات العالمية",
   agda: "AGDA · الأرشيف الرقمي للخليج العربي",
   gulfText: "AGDA · البحث الحي في محتوى الوثائق",

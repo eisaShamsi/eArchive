@@ -1,5 +1,11 @@
 // Published BL increments from the catalogues branch, before automatic sampling.
 const seed = [
+  [1798132798, 0], // Before the first public catalogue (baeaa29).
+  [1798132799, 2000],
+  [1798132848, 2500],
+  [1798133018, 10000],
+  [1798133106, 11000],
+  [1798135377, 61000],
   [1798139372, 64000],
   [1798141111, 114000],
   [1798147409, 164000],

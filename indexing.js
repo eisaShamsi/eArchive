@@ -155,10 +155,16 @@ function rows(data, world) {
     const [name, url, info] = providers[id.slice(0, 2)] || [];
     if (!name) continue;
     if (id.length === 2)
-      add(name, url, info + " · مجموع الدول", {
-        ...meta,
-        total: meta.total ?? meta.count,
-      });
+      add(
+        name,
+        url,
+        info +
+          (id === "wh" ? " · دون تكرار المواقع المشتركة" : " · مجموع الدول"),
+        {
+          ...meta,
+          total: meta.total ?? meta.count,
+        },
+      );
     else if (countrySources.has(id))
       add(
         countrySources.get(id).name,
