@@ -562,5 +562,65 @@
     "total": 2476,
     "seconds": 4.7345,
     "updated": "2026-12-25"
+  },
+  "landsbokasafn": {
+    "count": 2697,
+    "total": 2697,
+    "updated": "2026-12-25",
+    "seconds": 4.5048
+  },
+  "bulac": {
+    "count": 3151,
+    "total": 3151,
+    "updated": "2026-12-25",
+    "seconds": 4.873
+  },
+  "sciencespo": {
+    "count": 2501,
+    "total": 2501,
+    "updated": "2026-12-25",
+    "seconds": 3.9597
+  },
+  "biblioteca-da-amazonia": {
+    "count": 1921,
+    "total": 1921,
+    "updated": "2026-12-25",
+    "seconds": 2.6276
+  },
+  "biblioteca_militare": {
+    "count": 1434,
+    "total": 1434,
+    "updated": "2026-12-25",
+    "seconds": 2.2821
+  },
+  "giuseppe-grosso-library": {
+    "count": 1118,
+    "total": 1118,
+    "updated": "2026-12-25",
+    "seconds": 1.958
+  },
+  "biblio-fbk": {
+    "count": 1711,
+    "total": 1711,
+    "updated": "2026-12-25",
+    "seconds": 2.2113
+  },
+  "biblioteca-seminario-pordenone": {
+    "count": 1369,
+    "total": 1369,
+    "updated": "2026-12-25",
+    "seconds": 2.0131
+  },
+  "opallibriantichi": {
+    "count": 1157,
+    "total": 1157,
+    "updated": "2026-12-25",
+    "seconds": 1.8303
+  },
+  "biblioteca-pentru-toti": {
+    "count": 703,
+    "total": 703,
+    "updated": "2026-12-25",
+    "seconds": 2.4111
   }
 }
