@@ -1,10 +1,12 @@
+import collections from "./collections.json" with { type: "json" };
 import { matches } from "./advanced.js";
 const base =
   "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/";
 export const extra = {
   lawText: "النصوص الدستورية · Constitute",
   europePMC: "Europe PMC · نصوص الأبحاث المفتوحة",
-  fulltext: "النصوص الكاملة · مجلدات بومباي والوثائق الدبلوماسية",
+  fulltext:
+    "النصوص الكاملة · مجلدات بومباي والمكتبات العالمية والوثائق الدبلوماسية",
   blIndex: "المكتبة البريطانية · فهرس الأرشيف والمخطوطات",
   guides: "بومباي · البحث داخل صفحات الأدلة",
   bombay: "أرشيف بومباي · الإصدارات والنسخ الرقمية",
@@ -295,7 +297,10 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
         title: "صورة " + (pos + 1) + " · " + title,
         year,
         category: "صفحة من مجلد",
-        source: "بومباي · نصوص النسخ الرقمية",
+        source:
+          (collections[source]?.[0] ||
+            (source === "bombay" ? "بومباي" : "أرشيف الإنترنت")) +
+          " · نصوص النسخ الرقمية",
         summary:
           "تطابق في النص المستخرج آليًا من الصورة. قد يختلف ترقيم الصفحات المطبوع.",
         url:

@@ -82,6 +82,11 @@ try {
                 message: {
                   items: [
                     {
+                      title: ["قلعة الفرع الأثرية: دراسة وصفية تحليلية"],
+                      type: "journal-article",
+                      DOI: "10.46968/0326-045-001-002",
+                    },
+                    {
                       title: ["معركة قلعة الشقيف 1982 : روايتان"],
                       type: "journal-article",
                       DOI: "10.12816/0025236",
@@ -115,8 +120,16 @@ try {
   assert.equal(await card.locator(icon + " b").textContent(), "صورة");
   await p.waitForSelector(".retry:enabled");
   assert.equal(await p.locator('#grid a[href*="0025236"]').count(), 0);
+  const wrong = p.locator(
+    '#grid a[href*="0326-045-001-002"], #grid a[href*="0025236"]',
+  );
+  assert.equal(await wrong.count(), 0);
+  assert.equal(await p.locator('#grid a[href*="10.1234/bahla"]').count(), 0);
+  await p.click("#matchRelated");
+  assert.equal(await wrong.count(), 0);
   if (!process.env.LIVE)
     assert.equal(await p.locator('#grid a[href*="10.1234/bahla"]').count(), 1);
+  await p.click("#matchTitle");
   console.log(await card.locator("strong").innerText());
   await card.locator(".item").click();
   await p.locator("dialog " + icon).waitFor();
@@ -127,6 +140,11 @@ try {
   await card.locator(icon).waitFor();
   if (process.env.LIVE) {
     for (const [id, q, match] of [
+      [
+        "ocul_govinfocommunity",
+        "grant entitlements",
+        "1974propertytaxs00whit/page/n8/",
+      ],
       ["ccOM", "Muscat is its capital", "Oman_2011#s3"],
       ["frUS", "دبي", "frus1964-68v21/d51"],
       ["bombay", "basalt", "india.history.resource.100157/page/n10"],
@@ -136,6 +154,7 @@ try {
         base + "/search.html?archives=" + id + "&q=" + encodeURIComponent(q),
         { waitUntil: "domcontentloaded" },
       );
+      if (id === "europePMC") await p.click("#matchRelated");
       await p
         .locator('#grid a[href*="' + match + '"]')
         .first()

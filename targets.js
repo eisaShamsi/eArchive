@@ -28,7 +28,14 @@ for (const [name, url, , , , kind, code] of archives) {
         ? Object.keys(partners).find((id) => partners[id] === name)
         : kind;
   if (!key) continue;
-  targets.set(key, { name, code, kinds: grouped[kind] || [kind] });
+  targets.set(key, {
+    name,
+    code,
+    kinds:
+      kind === "international" && collections[key]?.length === 2
+        ? [kind, "fulltext"]
+        : grouped[kind] || [kind],
+  });
 }
 for (const [id, [code, name]] of Object.entries(stats.institutions)) {
   targets.set(id, { name, code, kinds: ["holdings"] });

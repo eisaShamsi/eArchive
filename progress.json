@@ -29,6 +29,22 @@
         [
           1798193298,
           352200
+        ],
+        [
+          1798194603,
+          387200
+        ],
+        [
+          1798195926,
+          422200
+        ],
+        [
+          1798197633,
+          457000
+        ],
+        [
+          1798198947,
+          492000
         ]
       ],
       "parts": [
@@ -122,10 +138,38 @@
           "count": 35000,
           "shards": 128,
           "updated": "2026-12-25"
+        },
+        {
+          "start": 3523,
+          "end": 3872,
+          "count": 35000,
+          "shards": 128,
+          "updated": "2026-12-25"
+        },
+        {
+          "start": 3873,
+          "end": 4222,
+          "count": 35000,
+          "shards": 128,
+          "updated": "2026-12-25"
+        },
+        {
+          "start": 4223,
+          "end": 4570,
+          "count": 34800,
+          "shards": 128,
+          "updated": "2026-12-25"
+        },
+        {
+          "start": 4571,
+          "end": 4920,
+          "count": 35000,
+          "shards": 128,
+          "updated": "2026-12-25"
         }
       ],
       "total": 2431178,
-      "next": 3523,
+      "next": 4921,
       "updated": "2026-12-25"
     }
   },
@@ -1023,6 +1067,60 @@
       "total": 703,
       "updated": "2026-12-25",
       "seconds": 2.4111
+    },
+    "californiastatearchives": {
+      "count": 115,
+      "total": 115,
+      "updated": "2026-12-25",
+      "seconds": 2.4719
+    },
+    "cabhc": {
+      "count": 6574,
+      "total": 6574,
+      "updated": "2026-12-25",
+      "seconds": 10.7127
+    },
+    "ocul_govinfocommunity": {
+      "count": 1899,
+      "total": 1899,
+      "updated": "2026-12-25",
+      "seconds": 3.5742
+    },
+    "YorkUniversity": {
+      "count": 3145,
+      "total": 3145,
+      "updated": "2026-12-25",
+      "seconds": 5.0277
+    },
+    "ncsulibraries": {
+      "count": 3101,
+      "total": 3101,
+      "updated": "2026-12-25",
+      "seconds": 7.303
+    },
+    "bibliotecafedericianafano": {
+      "count": 113,
+      "total": 113,
+      "updated": "2026-12-25",
+      "seconds": 1.8804
+    },
+    "dulhom": {
+      "count": 463,
+      "total": 463,
+      "updated": "2026-12-25",
+      "seconds": 2.0622
+    },
+    "carletonlibrary": {
+      "count": 592,
+      "total": 592,
+      "updated": "2026-12-25",
+      "seconds": 1.9312
+    },
+    "dulutl": {
+      "count": 592,
+      "total": 592,
+      "updated": "2026-12-25",
+      "seconds": 2.3379
     }
   },
   "text": {
@@ -2646,6 +2744,776 @@
             "",
             "1920",
             803
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-6",
+        "volumes": [
+          [
+            "bombay",
+            "bombayfloraorsho00dalzrich",
+            "",
+            "1861",
+            738
+          ],
+          [
+            "bombay",
+            "bombayhighcourt00judigoog",
+            "",
+            "1875",
+            354
+          ],
+          [
+            "bombay",
+            "bombayhighcourt01judigoog",
+            "",
+            "1867",
+            775
+          ],
+          [
+            "bombay",
+            "bombayhighcourt02judigoog",
+            "",
+            "1867",
+            519
+          ],
+          [
+            "bombay",
+            "bombayhighcourt03judigoog",
+            "",
+            "1867",
+            571
+          ],
+          [
+            "bombay",
+            "bombayplaguebein00cond",
+            "",
+            "1900",
+            504
+          ],
+          [
+            "bombay",
+            "bombaysecretar01forruoft",
+            "",
+            "1887",
+            530
+          ],
+          [
+            "bombay",
+            "bombaysecretar02forruoft",
+            "",
+            "1887",
+            474
+          ],
+          [
+            "bombay",
+            "bradshaws-bombay-1864",
+            "",
+            "1864",
+            633
+          ],
+          [
+            "bombay",
+            "briefviewofameri00unse",
+            "",
+            "1833",
+            46
+          ],
+          [
+            "bombay",
+            "bub_gb_ALYBAAAAYAAJ",
+            "",
+            "1885",
+            542
+          ],
+          [
+            "bombay",
+            "bub_gb_MnAgAQAAMAAJ",
+            "",
+            "1851",
+            475
+          ],
+          [
+            "bombay",
+            "cataloguenative00deptgoog",
+            "",
+            "1869",
+            130
+          ],
+          [
+            "bombay",
+            "cataloguenative00peilgoog",
+            "",
+            "1867",
+            290
+          ],
+          [
+            "bombay",
+            "cataloguenative01deptgoog",
+            "",
+            "1869",
+            137
+          ],
+          [
+            "bombay",
+            "cataloguenative01peilgoog",
+            "",
+            "1867",
+            286
+          ],
+          [
+            "bombay",
+            "catalogueofecono00bombrich",
+            "",
+            "1862",
+            386
+          ],
+          [
+            "bombay",
+            "catalogueofnativ00bomb",
+            "",
+            "1867",
+            292
+          ],
+          [
+            "bombay",
+            "catalogueofnativepublicationsinbombaypresidency1867_776_i",
+            "",
+            "",
+            292
+          ],
+          [
+            "bombay",
+            "circularordersi00sidegoog",
+            "",
+            "1903",
+            343
+          ],
+          [
+            "bombay",
+            "circularordersi00unkngoog",
+            "",
+            "1889",
+            451
+          ],
+          [
+            "bombay",
+            "collectionoftrea01beng",
+            "",
+            "1812",
+            656
+          ],
+          [
+            "bombay",
+            "conferenceonsta00presgoog",
+            "",
+            "1867",
+            109
+          ],
+          [
+            "bombay",
+            "cottonanaccount00cassgoog",
+            "",
+            "1862",
+            426
+          ],
+          [
+            "bombay",
+            "cottonanaccount00unkngoog",
+            "",
+            "1862",
+            428
+          ],
+          [
+            "bombay",
+            "cottonanaccount01cassgoog",
+            "",
+            "1862",
+            427
+          ],
+          [
+            "bombay",
+            "cu31924001765845",
+            "",
+            "1861",
+            460
+          ],
+          [
+            "bombay",
+            "cu31924070623198",
+            "",
+            "1883",
+            354
+          ],
+          [
+            "bombay",
+            "cu31924070623537",
+            "",
+            "1883",
+            496
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-7",
+        "volumes": [
+          [
+            "frUS",
+            "frus1920v03",
+            "",
+            "1920",
+            959
+          ],
+          [
+            "frUS",
+            "frus1921v01",
+            "",
+            "1921",
+            878
+          ],
+          [
+            "frUS",
+            "frus1921v02",
+            "",
+            "1921",
+            909
+          ],
+          [
+            "frUS",
+            "frus1922v01",
+            "",
+            "1922",
+            879
+          ],
+          [
+            "frUS",
+            "frus1922v02",
+            "",
+            "1922",
+            907
+          ],
+          [
+            "frUS",
+            "frus1923v01",
+            "",
+            "1923",
+            805
+          ],
+          [
+            "frUS",
+            "frus1923v02",
+            "",
+            "1923",
+            1025
+          ],
+          [
+            "frUS",
+            "frus1924v01",
+            "",
+            "1924",
+            691
+          ],
+          [
+            "frUS",
+            "frus1924v02",
+            "",
+            "1924",
+            653
+          ],
+          [
+            "frUS",
+            "frus1925v01",
+            "",
+            "1925",
+            778
+          ],
+          [
+            "frUS",
+            "frus1925v02",
+            "",
+            "1925",
+            610
+          ],
+          [
+            "frUS",
+            "frus1926v01",
+            "",
+            "1926",
+            858
+          ],
+          [
+            "frUS",
+            "frus1926v02",
+            "",
+            "1926",
+            671
+          ],
+          [
+            "frUS",
+            "frus1927v01",
+            "",
+            "1927",
+            415
+          ],
+          [
+            "frUS",
+            "frus1927v02",
+            "",
+            "1927",
+            768
+          ],
+          [
+            "frUS",
+            "frus1927v03",
+            "",
+            "1927",
+            780
+          ],
+          [
+            "frUS",
+            "frus1928v01",
+            "",
+            "1928",
+            843
+          ],
+          [
+            "frUS",
+            "frus1928v02",
+            "",
+            "1928",
+            956
+          ],
+          [
+            "frUS",
+            "frus1928v03",
+            "",
+            "1928",
+            824
+          ],
+          [
+            "frUS",
+            "frus1929v01",
+            "",
+            "1929",
+            858
+          ],
+          [
+            "frUS",
+            "frus1929v02",
+            "",
+            "1929",
+            1096
+          ],
+          [
+            "frUS",
+            "frus1929v03",
+            "",
+            "1929",
+            935
+          ],
+          [
+            "frUS",
+            "frus1930v01",
+            "",
+            "1930",
+            577
+          ],
+          [
+            "frUS",
+            "frus1930v02",
+            "",
+            "1930",
+            885
+          ],
+          [
+            "frUS",
+            "frus1930v03",
+            "",
+            "1930",
+            802
+          ],
+          [
+            "frUS",
+            "frus1931-41v01",
+            "",
+            "1931",
+            679
+          ],
+          [
+            "frUS",
+            "frus1931-41v02",
+            "",
+            "1931",
+            423
+          ],
+          [
+            "frUS",
+            "frus1931v01",
+            "",
+            "1931",
+            834
+          ],
+          [
+            "frUS",
+            "frus1931v02",
+            "",
+            "1931",
+            1110
+          ],
+          [
+            "frUS",
+            "frus1931v03",
+            "",
+            "1931",
+            1008
+          ],
+          [
+            "frUS",
+            "frus1932v01",
+            "",
+            "1932",
+            678
+          ],
+          [
+            "frUS",
+            "frus1932v02",
+            "",
+            "1932",
+            610
+          ],
+          [
+            "frUS",
+            "frus1932v03",
+            "",
+            "1932",
+            799
+          ],
+          [
+            "frUS",
+            "frus1932v04",
+            "",
+            "1932",
+            794
+          ],
+          [
+            "frUS",
+            "frus1932v05",
+            "",
+            "1932",
+            945
+          ],
+          [
+            "frUS",
+            "frus1933-39",
+            "",
+            "1933",
+            836
+          ],
+          [
+            "frUS",
+            "frus1933v01",
+            "",
+            "1933",
+            815
+          ],
+          [
+            "frUS",
+            "frus1933v02",
+            "",
+            "1933",
+            763
+          ],
+          [
+            "frUS",
+            "frus1933v03",
+            "",
+            "1933",
+            837
+          ],
+          [
+            "frUS",
+            "frus1933v04",
+            "",
+            "1933",
+            792
+          ],
+          [
+            "frUS",
+            "frus1933v05",
+            "",
+            "1933",
+            768
+          ],
+          [
+            "frUS",
+            "frus1934v01",
+            "",
+            "1934",
+            763
+          ],
+          [
+            "frUS",
+            "frus1934v02",
+            "",
+            "1934",
+            822
+          ],
+          [
+            "frUS",
+            "frus1934v03",
+            "",
+            "1934",
+            749
+          ],
+          [
+            "frUS",
+            "frus1934v04",
+            "",
+            "1934",
+            702
+          ],
+          [
+            "frUS",
+            "frus1934v05",
+            "",
+            "1934",
+            639
+          ],
+          [
+            "frUS",
+            "frus1935v01",
+            "",
+            "1935",
+            911
+          ],
+          [
+            "frUS",
+            "frus1935v02",
+            "",
+            "1935",
+            659
+          ],
+          [
+            "frUS",
+            "frus1935v03",
+            "",
+            "1935",
+            1073
+          ],
+          [
+            "frUS",
+            "frus1935v04",
+            "",
+            "1935",
+            934
+          ],
+          [
+            "frUS",
+            "frus1936v01",
+            "",
+            "1936",
+            691
+          ],
+          [
+            "frUS",
+            "frus1936v02",
+            "",
+            "1936",
+            887
+          ],
+          [
+            "frUS",
+            "frus1936v03",
+            "",
+            "1936",
+            586
+          ],
+          [
+            "frUS",
+            "frus1936v04",
+            "",
+            "1936",
+            939
+          ],
+          [
+            "frUS",
+            "frus1936v05",
+            "",
+            "1936",
+            857
+          ],
+          [
+            "frUS",
+            "frus1937v01",
+            "",
+            "1937",
+            983
+          ],
+          [
+            "frUS",
+            "frus1937v02",
+            "",
+            "1937",
+            752
+          ],
+          [
+            "frUS",
+            "frus1937v03",
+            "",
+            "1937",
+            1112
+          ],
+          [
+            "frUS",
+            "frus1937v04",
+            "",
+            "1937",
+            1025
+          ],
+          [
+            "frUS",
+            "frus1937v05",
+            "",
+            "1937",
+            777
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-8",
+        "volumes": [
+          [
+            "bombay",
+            "india.history.resource.112529",
+            "",
+            "1869",
+            414
+          ],
+          [
+            "bombay",
+            "india.history.resource.112532",
+            "",
+            "1875",
+            194
+          ],
+          [
+            "bombay",
+            "india.history.resource.112533",
+            "",
+            "1873",
+            398
+          ],
+          [
+            "bombay",
+            "india.history.resource.112534",
+            "",
+            "1870",
+            560
+          ],
+          [
+            "bombay",
+            "india.history.resource.112537",
+            "",
+            "1859",
+            170
+          ],
+          [
+            "bombay",
+            "india.history.resource.112538",
+            "",
+            "1872",
+            634
+          ],
+          [
+            "bombay",
+            "india.history.resource.112539",
+            "",
+            "1871",
+            294
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-9",
+        "volumes": [
+          [
+            "ocul_govinfocommunity",
+            "1974propertytaxs00whit",
+            "",
+            "1974",
+            90
+          ],
+          [
+            "ocul_govinfocommunity",
+            "1981censusdataby00onta",
+            "",
+            "1983",
+            140
+          ],
+          [
+            "ocul_govinfocommunity",
+            "1981censusdataby00onta_0",
+            "",
+            "1984",
+            266
+          ],
+          [
+            "ocul_govinfocommunity",
+            "1981censuslongra00onta",
+            "",
+            "1976",
+            108
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-10",
+        "volumes": [
+          [
+            "bombay",
+            "india.history.resource.112542",
+            "",
+            "1879",
+            473
+          ],
+          [
+            "bombay",
+            "india.history.resource.112543",
+            "",
+            "1889",
+            554
+          ],
+          [
+            "bombay",
+            "india.history.resource.112544",
+            "",
+            "1979",
+            680
+          ],
+          [
+            "bombay",
+            "india.history.resource.112545",
+            "",
+            "1878",
+            317
+          ],
+          [
+            "bombay",
+            "india.history.resource.112546",
+            "",
+            "1878",
+            664
           ]
         ],
         "updated": "2026-12-25",

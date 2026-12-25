@@ -1142,6 +1142,7 @@ footer button {
 .searchActions button:hover {
   color: #ad7b2f;
 }
+#online .searchActions button[aria-pressed="true"],
 #remember {
   background: var(--green);
   color: white;

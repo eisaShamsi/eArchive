@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
-import { intentRank, parseIntent, searchIntent } from "./search-intent.js";
+import {
+  intentRank,
+  parseIntent,
+  searchIntent,
+  titleMatches,
+} from "./search-intent.js";
 for (const query of [
   "مسلسل اشحفان",
   "سيناريو مسلسل إشحفان",
@@ -73,3 +78,12 @@ assert.equal(
   Infinity,
 );
 assert.equal(intentRank({ title: "نص", fullTextQuery: "قلعة بهلا" }, fort), 5);
+for (const query of ["قلعة بهلا", "قلعة بهلاء", "«قلعة بهلا»", "Bahla Fort"]) {
+  const intent = searchIntent(query);
+  assert.ok(intent.phrase);
+  assert.ok(titleMatches({ title: "تاريخ قلعة بهلا" }, intent));
+  assert.ok(titleMatches({ title: "Bahla_Fort.jpg" }, intent));
+  const other = { title: "قلعة الفرع الأثرية: دراسة وصفية تحليلية" };
+  assert.equal(intentRank(other, intent), Infinity);
+  assert.equal(titleMatches({ ...other, fullTextQuery: query }, intent), false);
+}

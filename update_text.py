@@ -6,6 +6,7 @@ import re
 import sys
 import time
 from collections import defaultdict
+from itertools import zip_longest, chain
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
@@ -63,25 +64,41 @@ def candidates(data):
             yield source,key,title,year
 
 
+def international():
+    # Interleave collections so one large library cannot stall the others.
+    groups = defaultdict(list)
+    config = json.loads(Path("collections.json").read_text())
+    for source,key,title,_,year,*_ in unpack(Path("public/indices/international.bin")):
+        if source in config and len(config[source]) == 2:
+            groups[source].append((source,key,title,year))
+    for row in zip_longest(*groups.values()):
+        yield from (item for item in row if item)
+
+
 def run(out, data, cache=None):
     path=out/'text.json'
     meta=json.loads(path.read_text()) if path.exists() else {'parts':[], 'checked':{}}
     known={v[1] for part in meta['parts'] for v in part['volumes']}
     now=int(time.time())
     queues=defaultdict(list)
-    for source,key,title,year in candidates(data):
+    for source,key,title,year in chain(candidates(data), international()):
         if not re.fullmatch(r'[\w.-]+',key) or key in known: continue
         if cache and not (cache/(key+'.xml')).exists(): continue
         if meta['checked'].get(key,0)>now-30*86400: continue
-        queues[source].append((key,title,year))
+        known.add(key)
+        group = source if source in ('frUS', 'bombay') else 'international'
+        queues[group].append((source,key,title,year))
     failed=[]
-    for source,queue in queues.items():
+    for group,queue in queues.items():
+        errors = 0
         deadline=time.monotonic()+900
         buckets=[defaultdict(list) for _ in range(SHARDS)]
         volumes=[]
         size=0
-        for key,title,year in queue[:60]:
-            if time.monotonic()>deadline or size>350000000: break
+        limit = 90 if group == 'bombay' else 60 if group == 'frUS' else 24
+        cap = 550000000 if group == 'bombay' else 350000000
+        for source,key,title,year in queue[:limit]:
+            if time.monotonic()>deadline or size>cap: break
             try:
                 if not cache: time.sleep(1)
                 xml=(cache/(key+'.xml')).read_bytes() if cache else download(key,source=='frUS')
@@ -107,7 +124,9 @@ def run(out, data, cache=None):
                 print('::warning::',key,str(e)[:160],flush=True)
                 meta['checked'][key]=now-29*86400  # Retry temporary failures after one day.
                 failed.append(key)
-                if len(failed)>=6: break
+                errors += 1
+                if errors>=6: break
+        print(group, len(volumes), 'volumes,', size, 'bytes,', errors, 'errors', flush=True)
         if volumes:
             name='part-'+str(len(meta['parts']))
             folder=out/name

@@ -1,7 +1,7 @@
 name: Index public full text
 on:
   schedule:
-    - cron: '8 * * * *'
+    - cron: '8,38 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,7 +11,7 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

@@ -183,7 +183,18 @@ function rows(data, world) {
       count ? { count, updated: data.holdings.updated } : {},
     );
   }
+  const textSources = new Set(
+    data.text.parts.flatMap((p) => p.volumes.map(([id]) => id)),
+  );
   for (const [key, label, url, unit] of [
+    ...[...textSources]
+      .filter((id) => Object.hasOwn(collections, id))
+      .map((id) => [
+        id,
+        collections[id][0] + " · نصوص المجلدات",
+        "https://archive.org/details/" + id,
+        "صفحة مصوّرة",
+      ]),
     [
       "bombay",
       "بومباي · نصوص المجلدات الإضافية",
@@ -197,8 +208,12 @@ function rows(data, world) {
       "وثيقة",
     ],
   ]) {
-    const parts = data.text.parts.filter((p) => p.volumes[0]?.[0] === key);
-    const volumes = parts.flatMap((p) => p.volumes);
+    const parts = data.text.parts.filter((p) =>
+      p.volumes.some(([id]) => id === key),
+    );
+    const volumes = parts
+      .flatMap((p) => p.volumes)
+      .filter(([id]) => id === key);
     if (volumes.length)
       add(
         label,

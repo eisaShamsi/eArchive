@@ -1,5 +1,5 @@
 import { classifyFile } from "./file-media.js";
-import { searchIntent, intentRank } from "./search-intent.js";
+import { searchIntent, intentRank, titleMatches } from "./search-intent.js";
 import { domainIcons, materialMark } from "./material-icons.js";
 import { broadcastRequests } from "./broadcast.js";
 import { suggestions } from "./specialties.js";
@@ -426,6 +426,7 @@ languageMenu.onchange = () => {
     showLanguage(/^[a-z]{3}$/.test(code) ? code : "");
   }
 };
+let includeRelated = false;
 let sourceFilter = "",
   archiveStatus = new Map();
 let snapshot = null,
@@ -632,6 +633,7 @@ function go(
   options = {},
 ) {
   const config = record || options;
+  includeRelated = false;
   scope = config.scope || "all";
   work = config.work || "";
   language = config.language || "";
@@ -779,6 +781,8 @@ function render() {
   }
   if (snapshot) list = snapshot.results.map(classifyFile);
   if (intent) list = list.filter((b) => Number.isFinite(intentRank(b, intent)));
+  if (intent?.phrase && !includeRelated)
+    list = list.filter((b) => titleMatches(b, intent));
   if (page === "نتائج البحث" && (language || Object.keys(advanced).length))
     list = list.filter((b) => matchesFilters(b, { ...advanced, language }));
   if (page === "المحفوظات")
@@ -813,6 +817,9 @@ function render() {
 
     onlineBox.innerHTML =
       `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))} ${esc(targetNames(advanced))}</b>${!plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      (intent?.phrase
+        ? `<div class="searchActions"><button id="matchTitle" aria-pressed="${!includeRelated}">الاسم المطابق في العنوان</button><button id="matchRelated" aria-pressed="${includeRelated}">تضمين الوصف والنصوص</button></div><p>${includeRelated ? "تشمل النتائج أيضًا المطابقات في بيانات السجل والنصوص المفهرسة." : "يظهر اسم المعلم في العنوان بالعربية أو بإحدى صيغه المعروفة."}</p>`
+        : "") +
       (intent?.kind
         ? `<p>البحث عن «<bdi>${esc(intent.subject)}</bdi>» ضمن ${esc(intent.label)} والمواد ذات الصلة</p>`
         : "") +
@@ -1155,6 +1162,13 @@ document.onclick = (e) => {
     usedOnly = btn.dataset.condition === "used";
     limit = 30;
     render();
+  }
+  if (btn.id === "matchTitle" || btn.id === "matchRelated") {
+    includeRelated = btn.id === "matchRelated";
+    sourceFilter = "";
+    limit = 30;
+    render();
+    return;
   }
   if (btn.dataset.domain) {
     scopeMenu.value = btn.dataset.domain;

@@ -22,6 +22,7 @@ const labels = {
 };
 function fold(text) {
   return text
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "")
     .normalize("NFKD")
     .toLowerCase()
     .replace(/[ـ\p{M}]/gu, "")
@@ -118,6 +119,10 @@ function contains(words, token) {
   return ["و", "ب", "ل", "ف", "ال", "وال", "بال"].some((prefix) =>
     words.has(prefix + token),
   );
+}
+export function titleMatches(record, intent) {
+  const title = fold(record.title || "");
+  return intent.names.some((name) => includesPhrase(title, name));
 }
 function includesPhrase(field, name) {
   return (

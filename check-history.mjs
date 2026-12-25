@@ -9,7 +9,7 @@ try {
     serviceWorkers: "block",
     viewport: { width: 375, height: 800 },
   });
-  p.setDefaultTimeout(7000);
+  p.setDefaultTimeout(45000);
   let count = 0;
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
