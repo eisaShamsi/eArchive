@@ -80,8 +80,8 @@ def international(coverage=None):
 
 
 def pending_downloads(rows, cache, group, deadline):
-    # Keep only one additional Bombay XML in flight. Parse and publish in queue order.
-    width = 2 if group == 'bombay' and not cache else 1
+    # Overlap network waits, keeping the same one-second spacing and bounded queue.
+    width = 3 if group == 'bombay' and not cache else 1
     with ThreadPoolExecutor(max_workers=width) as pool:
         pending = {}
         for i, row in enumerate(rows):
@@ -121,7 +121,7 @@ def run(out, data, cache=None):
         volumes=[]
         size=0
         limit = 125 if group == 'bombay' else 60 if group == 'frUS' else 24
-        cap = 800000000 if group == 'bombay' else 350000000
+        cap = 950000000 if group == 'bombay' else 350000000
         for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline):
             if time.monotonic()>deadline or size>cap: break
             try:

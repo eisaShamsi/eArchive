@@ -1,7 +1,7 @@
 name: Index public full text
 on:
   schedule:
-    - cron: '8,38 * * * *'
+    - cron: '8,28,48 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
