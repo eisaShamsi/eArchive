@@ -760,5 +760,29 @@
     "total": 12862,
     "updated": "2026-12-25",
     "seconds": 44.5427
+  },
+  "museumofcomparativezoology": {
+    "count": 11506,
+    "total": 11506,
+    "updated": "2026-12-25",
+    "seconds": 44.6326
+  },
+  "libraryofvirginia": {
+    "count": 7384,
+    "total": 7384,
+    "updated": "2026-12-25",
+    "seconds": 40.5573
+  },
+  "toronto_public_library": {
+    "count": 604,
+    "total": 604,
+    "updated": "2026-12-25",
+    "seconds": 2.1765
+  },
+  "bplill": {
+    "count": 2933,
+    "total": 2933,
+    "updated": "2026-12-25",
+    "seconds": 8.8745
   }
 }
