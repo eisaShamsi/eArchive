@@ -736,5 +736,29 @@
     "total": 791,
     "updated": "2026-12-25",
     "seconds": 2.0038
+  },
+  "usnavalwarcollege": {
+    "count": 261,
+    "total": 261,
+    "updated": "2026-12-25",
+    "seconds": 2.6827
+  },
+  "royalasiaticsociety": {
+    "count": 407,
+    "total": 408,
+    "updated": "2026-12-25",
+    "seconds": 1.7205
+  },
+  "americanmuseumnaturalhistory": {
+    "count": 7953,
+    "total": 7953,
+    "updated": "2026-12-25",
+    "seconds": 28.3884
+  },
+  "smithsonian": {
+    "count": 12862,
+    "total": 12862,
+    "updated": "2026-12-25",
+    "seconds": 44.5427
   }
 }
