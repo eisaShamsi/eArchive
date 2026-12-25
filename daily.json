@@ -1,7 +1,7 @@
 {
- "through": 1798226399,
+ "through": 1798226522,
  "heads": {
-  "catalogues": "e57a3007ae048c308c83b8e45392f5c68717236b",
+  "catalogues": "f4612f478265f27588f8b91c5f183cddf11e2299",
   "country-index": "1d706f8772b57b3a0a42b8036b3d745c71ffb6f3",
   "text-index": "e964f2a625c9f66edbdadad2de5f88ed99bd3f03"
  },
@@ -395,6 +395,12 @@
    {
     "PG": 78569,
     "IA": 8223
+   }
+  ],
+  [
+   1798226482,
+   {
+    "BL": 47287
    }
   ]
  ]
