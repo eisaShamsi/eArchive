@@ -22644,6 +22644,181 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-71",
+   "volumes": [
+    [
+     "bplmedmss",
+     "hieronymianuslib00giov",
+     "Iheronimianum",
+     "1348",
+     294
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0005",
+     "micro_IABDRC0001_0005",
+     "1663",
+     301
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_0320_d_0826",
+     "siva lila vilasamu",
+     "",
+     69
+    ],
+    [
+     "Bali",
+     "adigama-01",
+     "Adigama 01",
+     "",
+     74
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "auguste-preault-1809-1879-romantiek-in-brons-romanticism-in-bronze",
+     "Auguste Préault 1809-1879. Romantiek In Brons = Romanticism In Bronze",
+     "1997",
+     68
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-000901250-19363",
+     "Canadian heroines of pioneer days",
+     "1929",
+     78
+    ],
+    [
+     "kingscollegelondon",
+     "b21291779",
+     "A letter, addressed to the chairman of the Select Committee of the House of Commons, appointed to enquire into the state of mad-houses [electronic resource] : to which is subjoined remarks on the nature, causes, and cure of mental",
+     "1815",
+     216
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis05unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     262
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00004",
+     "Maîtres de conférences et fonctionnaires.1863 -1864",
+     "",
+     197
+    ],
+    [
+     "nationalarchivesboston",
+     "1392arthurssulli00usci",
+     "1392. Arthur S. Sullivan et al. -v- Louis P. Goulland, USCC-MA, Oct 1879 Equity",
+     "1879",
+     62
+    ],
+    [
+     "newjerseymaps",
+     "new-jersey-highways-1946",
+     "New Jersey Highways (1946 road map of New Jersey)",
+     "1946",
+     18
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1013869",
+     "Edison Patent 1013869",
+     "1908",
+     2
+    ],
+    [
+     "britishpatents",
+     "britishpatents1823unse",
+     "British Patents",
+     "1823",
+     16
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-05-15-01",
+     "Government Gazette British Columbia - Part II Regulations (May 15, 1958)",
+     "1958",
+     67
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1902onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1902",
+     "1903",
+     268
+    ],
+    [
+     "wwi-pamphlets",
+     "aftertwelvemonth00mast",
+     "After twelve months of war.By the Rt. Hon. C. F. G. Masterman ...",
+     "",
+     20
+    ],
+    [
+     "aruba-guera",
+     "ANA-DIG-PUB-ECURY-BRIEF-01",
+     "Laatste wilsbeschikking en brief Boy Ecury",
+     "1944",
+     8
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofamerica1835amer",
+     "[Journal of the America (Ship), out of New Bedford, Mass., mastered by Elihu Gifford and kept by Joseph Black on a whaling voyage, 1835 Oct 25-1838 Apr 19]",
+     "1835",
+     164
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "11470witharchite00glea",
+     "The 11470 : with architecturally correct designs",
+     "1927",
+     20
+    ],
+    [
+     "slmtradecatalogues",
+     "60514-images",
+     "Patent \"Glacier\" window decoration : pattern book no. 1 / McCaw, Stevenson & Orr. Ltd.",
+     "1886",
+     74
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti06stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1931",
+     "1931",
+     444
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agricultural00unit",
+     "Agricultural statistics",
+     "1961",
+     624
+    ],
+    [
+     "harwooddiaries",
+     "harwooddiaries1918hira",
+     "Harwood Diaries",
+     "",
+     728
+    ],
+    [
+     "Ila-thiell-letters",
+     "1951-08-22-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     5
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
