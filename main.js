@@ -890,7 +890,7 @@ function about() {
   dialog.setAttribute("aria-labelledby", "aboutTitle");
   dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
  <section class="about">
- <img src="./icon-192.png" alt="" width="62" height="62"><h3 dir="ltr">eArchive</h3>
+ <img src="./icon-192.png?v=quill03" alt="" width="62" height="62"><h3 dir="ltr">eArchive</h3>
  <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
  <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b></p>
  </section>`;
