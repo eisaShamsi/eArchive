@@ -53,7 +53,7 @@ try {
   await page.click("#used");
   await page.waitForSelector(".usedTag");
   await page.selectOption("#sellerFilter", "World of Books");
-  assert.match(await page.locator("article").first().innerText(), /AED/);
+  assert.match(await page.locator("article").first().innerText(), /\u20C3/);
   await page.selectOption("#sellerFilter", "");
   await page.fill("#hero input", query);
   await page.press("#hero input", "Enter");
@@ -64,7 +64,7 @@ try {
   );
   assert.equal(await page.evaluate(() => document.body.scrollWidth), 360);
   await page.locator(".item").first().click();
-  assert.match(await page.locator("dialog").innerText(), /AED/);
+  assert.match(await page.locator("dialog").innerText(), /\u20C3/);
   assert.equal(
     (await page.locator('dialog a[href*="amazon."]').count()) >=
       groups["أمازون"].length,

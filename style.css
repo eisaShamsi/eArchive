@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Archive Currency";
+  src: url("/fonts/currency.woff2") format("woff2");
+  unicode-range: U+20C1, U+20C3;
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
 }
@@ -11,7 +17,8 @@ body {
   background: #fbfaf6;
   color: #143b34;
   font:
-    16px Dubai,
+    16px "Archive Currency",
+    Dubai,
     "Vazirmatn Variable",
     sans-serif;
 }
@@ -816,7 +823,7 @@ dialog time {
   font-size: 12px;
 }
 [data-font="vazir"] body {
-  font-family: "Vazirmatn Variable", sans-serif;
+  font-family: "Archive Currency", "Vazirmatn Variable", sans-serif;
 }
 [data-font="default"]
   :is(
@@ -831,11 +838,11 @@ dialog time {
   font-family: Dubai, "Vazirmatn Variable", sans-serif;
 }
 [data-font="amiri"] body {
-  font-family: Amiri, serif;
+  font-family: "Archive Currency", Amiri, serif;
 }
 [data-font="system"] body,
 [data-font="system"] h1 {
-  font-family: system-ui, sans-serif;
+  font-family: "Archive Currency", system-ui, sans-serif;
 }
 [data-theme="blue"] {
   --green: #153755;
@@ -2115,4 +2122,11 @@ h1 {
   [data-font="default"] h1 {
     font-size: 7.35vw;
   }
+}
+
+.cost b,
+.quote b,
+.quote time {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

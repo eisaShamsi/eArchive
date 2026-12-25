@@ -74,6 +74,21 @@ try {
   await page.goto(process.env.APP_URL || "http://localhost:3000");
   await page.click("#settings");
   assert.equal(await page.inputValue("#currency"), "AED");
+  assert.match(
+    await page.locator("#currency option:checked").textContent(),
+    /\u20c3/,
+  );
+  assert.match(
+    await page.locator("#currency option[value=SAR]").textContent(),
+    /\u20c1/,
+  );
+  assert.ok(
+    await page.evaluate(
+      async () =>
+        (await document.fonts.load('16px "Archive Currency"', "\u20c3\u20c1"))
+          .length > 0,
+    ),
+  );
   await page.selectOption("#currency", "USD");
   await page.selectOption("#font", "system");
   await page.selectOption("#theme", "night");
@@ -98,9 +113,9 @@ try {
   assert.equal(await page.locator("article strong").textContent(), title);
   await page.click(".item");
   assert.deepEqual(await page.locator("dialog a b").allTextContents(), [
-    "1.09 USD",
-    "6 USD",
-    "8 USD",
+    "$ 1.09",
+    "$ 6",
+    "$ 8",
   ]);
   assert.equal(await page.locator("dialog a small").count(), 1);
   await page.click("dialog .save");

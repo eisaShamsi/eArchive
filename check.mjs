@@ -18,11 +18,14 @@ await p.press("#hero input", "Enter");
 assert.equal(await p.locator("article").count(), 1);
 await p.click(".item");
 const prices = await p.locator("dialog a b").allTextContents();
-assert.ok(prices.length >= 2 && prices.every((t) => t.endsWith(" AED")));
+assert.ok(prices.length >= 2 && prices.every((t) => t.startsWith("\u20C3 ")));
 assert.ok(
-  prices.every((t, i) => !i || parseFloat(t) >= parseFloat(prices[i - 1])),
+  prices.every(
+    (t, i) =>
+      !i || parseFloat(t.slice(2)) >= parseFloat(prices[i - 1].slice(2)),
+  ),
 );
-assert.match(await p.locator("dialog").innerText(), /SAR/);
+assert.match(await p.locator("dialog").innerText(), /\u20C1/);
 await p.click("dialog .save");
 await p.reload();
 await p.click("#saved");
@@ -31,7 +34,10 @@ await p.click("#cats");
 await p.click('[data-page="روايات"]');
 assert.equal(await p.locator("article").count(), 3);
 await p.click("#about");
-assert.match(await p.locator("dialog .about h3").textContent(), /أرشيف عيسى[\s\S]*eArchive/);
+assert.match(
+  await p.locator("dialog .about h3").textContent(),
+  /أرشيف عيسى[\s\S]*eArchive/,
+);
 assert.equal(await p.locator("dialog .uae").count(), 1);
 await p.keyboard.press("Escape");
 await p.click("#settings");

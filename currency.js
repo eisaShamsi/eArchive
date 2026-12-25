@@ -1,8 +1,54 @@
 import snapshot from "./rates.json";
 export const currencies = Object.keys(snapshot.rates);
 const labels = new Intl.DisplayNames(["ar"], { type: "currency" });
+// ISO codes remain the keys for rates, saved settings and provider data.
+const symbols = {
+  AED: "\u20C3",
+  SAR: "\u20C1",
+  OMR: "ر.ع.",
+  KWD: "د.ك.",
+  BHD: "د.ب.",
+  QAR: "ر.ق.",
+  USD: "$",
+  EUR: "€",
+  GBP: "£",
+  EGP: "ج.م.",
+  MAD: "د.م.",
+  JOD: "د.أ.",
+  INR: "₹",
+  CAD: "CA$",
+  AUD: "A$",
+  JPY: "¥",
+  TRY: "₺",
+  CHF: "CHF",
+  CNY: "CN¥",
+  SEK: "kr",
+  MXN: "MX$",
+  BRL: "R$",
+  SGD: "S$",
+  PLN: "zł",
+  ZAR: "R",
+  PKR: "Rs",
+  IQD: "د.ع.",
+  DZD: "د.ج.",
+  TND: "د.ت.",
+  LBP: "ل.ل.",
+  MYR: "RM",
+};
+function symbol(code) {
+  if (Object.hasOwn(symbols, code)) return symbols[code];
+  if (!/^[A-Z]{3}$/.test(code)) return code;
+  return (
+    new Intl.NumberFormat("en", { style: "currency", currency: code })
+      .formatToParts(1)
+      .find((p) => p.type === "currency")?.value || code
+  );
+}
 export const choices = Object.fromEntries(
-  currencies.map((c) => [c, labels.of(c) + " · " + c]),
+  currencies.map((c) => [
+    c,
+    labels.of(c) + " · " + "\u2068" + symbol(c) + "\u2069",
+  ]),
 );
 let fx = snapshot;
 try {
@@ -64,5 +110,9 @@ export function display(amount, code) {
     : code === "JPY"
       ? 0
       : 2;
-  return Number(amount.toFixed(digits)) + " " + code;
+  const mark = symbol(code);
+  const value = Number(amount.toFixed(digits));
+  return /[ء-ي]/.test(mark) || ["SEK", "PLN"].includes(code)
+    ? value + " " + mark
+    : mark + " " + value;
 }
