@@ -2617,6 +2617,741 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-14",
+   "volumes": [
+    [
+     "bombay",
+     "cu31924070623545",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     302
+    ],
+    [
+     "bombay",
+     "cu31924070623578",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     518
+    ],
+    [
+     "bombay",
+     "cu31924070623594",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     652
+    ],
+    [
+     "bombay",
+     "cu31924070623610",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     372
+    ],
+    [
+     "bombay",
+     "cu31924070623628",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     472
+    ],
+    [
+     "bombay",
+     "cu31924070623644",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     390
+    ],
+    [
+     "bombay",
+     "cu31924070623651",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     706
+    ],
+    [
+     "bombay",
+     "cu31924070623677",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     598
+    ],
+    [
+     "bombay",
+     "cu31924070623685",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     550
+    ],
+    [
+     "bombay",
+     "cu31924070623701",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     700
+    ],
+    [
+     "bombay",
+     "cu31924070623719",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     562
+    ],
+    [
+     "bombay",
+     "cu31924070623727",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     652
+    ],
+    [
+     "bombay",
+     "cu31924070623743",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     722
+    ],
+    [
+     "bombay",
+     "cu31924070623750",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     432
+    ],
+    [
+     "bombay",
+     "cu31924070623768",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     522
+    ],
+    [
+     "bombay",
+     "cu31924070623776",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     554
+    ],
+    [
+     "bombay",
+     "cu31924070623784",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     709
+    ],
+    [
+     "bombay",
+     "cu31924070623792",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     424
+    ],
+    [
+     "bombay",
+     "cu31924084672942",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     422
+    ],
+    [
+     "bombay",
+     "cu31924091209449",
+     "Report on past famines in the Bombay presidency",
+     "1868",
+     282
+    ],
+    [
+     "bombay",
+     "cultivationofora00paraiala",
+     "The cultivation of oranges and allied fruits in the Bombay Presidency",
+     "1920",
+     38
+    ],
+    [
+     "bombay",
+     "dbvk_lists-of-antiquarian-remains-in-the-bombay-presidency-archaeological-survey-of-i",
+     "Lists Of Antiquarian Remains In The Bombay Presidency Archaeological Survey Of India No 11 By J Burgess Archaeology 1886 London Bombay Trubner And Co Thacker And Co Limited",
+     "",
+     358
+    ],
+    [
+     "bombay",
+     "descriptivecatal01poonuoft",
+     "Descriptive catalogue of the government collections of manuscripts deposited at the Deccan College, Poona",
+     "1916",
+     482
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.12393",
+     "GAZETTEER OF THE BOMBAY PRESIDENCY VOL.1,PART.1",
+     "1896",
+     644
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.13807",
+     "REPORT ON THE ADMINISTRATION OF THE BOMBAY PRESIDENCY FOR THE YEAR 1885-86",
+     "1886",
+     816
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.14386",
+     "SELECTIONS FROM THE RECORDS OF THE BOMBAY GOVERNMENT NO.96",
+     "1866",
+     454
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.17971",
+     "ANNUAL REPORT OF THE ADMINISTRATION OF THE BOMBAY PRESIDENCY FOR THE YEAR 1860-1861",
+     "1861",
+     822
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.19763",
+     "SELECTIONS FROM THE RECORDS OF THE BOMBAY GOVERNMENT NO. 98",
+     "1866",
+     886
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-15",
+   "volumes": [
+    [
+     "frUS",
+     "frus1938v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1938, Volume I, General",
+     "1938",
+     955
+    ],
+    [
+     "frUS",
+     "frus1938v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1938, Volume II, The British Commonwealth, Europe, Near East, and Africa",
+     "1938",
+     905
+    ],
+    [
+     "frUS",
+     "frus1938v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1938, Volume III, The Far East",
+     "1938",
+     813
+    ],
+    [
+     "frUS",
+     "frus1938v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1938, Volume IV, The Far East",
+     "1938",
+     823
+    ],
+    [
+     "frUS",
+     "frus1938v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1938, Volume V, The American Republics",
+     "1938",
+     893
+    ],
+    [
+     "frUS",
+     "frus1939v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1939, Volume I, General",
+     "1939",
+     1157
+    ],
+    [
+     "frUS",
+     "frus1939v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1939, Volume II, General, The British Commonwealth and Europe",
+     "1939",
+     871
+    ],
+    [
+     "frUS",
+     "frus1939v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1939, Volume III, The Far East",
+     "1939",
+     872
+    ],
+    [
+     "frUS",
+     "frus1939v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1939, Volume IV, The Far East; The Near East and Africa",
+     "1939",
+     950
+    ],
+    [
+     "frUS",
+     "frus1939v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1939, Volume V, The American Republics",
+     "1939",
+     744
+    ],
+    [
+     "frUS",
+     "frus1940v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1940, Volume I, General",
+     "1940",
+     896
+    ],
+    [
+     "frUS",
+     "frus1940v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1940, Volume II, General and Europe",
+     "1940",
+     1013
+    ],
+    [
+     "frUS",
+     "frus1940v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1940, Volume III, The British Commonwealth, The Soviet Union, The Near East and Africa",
+     "1940",
+     928
+    ],
+    [
+     "frUS",
+     "frus1940v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1940, Volume IV, The Far East",
+     "1940",
+     1106
+    ],
+    [
+     "frUS",
+     "frus1940v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1940, Volume V, The American Republics",
+     "1940",
+     1267
+    ],
+    [
+     "frUS",
+     "frus1941-43",
+     "Foreign Relations of the United States , The Conferences at Washington, 1941–1942, and Casablanca, 1943",
+     "1941",
+     452
+    ],
+    [
+     "frUS",
+     "frus1941v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1941, Volume I, General, The Soviet Union",
+     "1941",
+     980
+    ],
+    [
+     "frUS",
+     "frus1941v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1941, Volume II, Europe",
+     "1941",
+     983
+    ],
+    [
+     "frUS",
+     "frus1941v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1941, Volume III, The British Commonwealth; the Near East and Africa",
+     "1941",
+     1043
+    ],
+    [
+     "frUS",
+     "frus1941v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1941, Volume IV, The Far East",
+     "1941",
+     859
+    ],
+    [
+     "frUS",
+     "frus1941v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1941, Volume V, The Far East",
+     "1941",
+     1010
+    ],
+    [
+     "frUS",
+     "frus1941v06",
+     "Foreign Relations of the United States, Diplomatic Papers , 1941, Volume VI, The American Republics",
+     "1941",
+     626
+    ],
+    [
+     "frUS",
+     "frus1941v07",
+     "Foreign Relations of the United States, Diplomatic Papers , 1941, Volume VII, The American Republics",
+     "1941",
+     523
+    ],
+    [
+     "frUS",
+     "frus1942China",
+     "Foreign Relations of the United States, Diplomatic Papers , 1942, China",
+     "1942",
+     654
+    ],
+    [
+     "frUS",
+     "frus1942v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1942, Volume I, General; the British Commonwealth; the Far East",
+     "1942",
+     832
+    ],
+    [
+     "frUS",
+     "frus1942v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1942, Volume II, Europe",
+     "1942",
+     830
+    ],
+    [
+     "frUS",
+     "frus1942v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1942, Volume III, Europe",
+     "1942",
+     727
+    ],
+    [
+     "frUS",
+     "frus1942v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1942, Volume IV, The Near East and Africa",
+     "1942",
+     953
+    ],
+    [
+     "frUS",
+     "frus1942v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1942, Volume V, The American Republics",
+     "1942",
+     793
+    ],
+    [
+     "frUS",
+     "frus1942v06",
+     "Foreign Relations of the United States, Diplomatic Papers , 1942, Volume VI, The American Republics",
+     "1942",
+     710
+    ],
+    [
+     "frUS",
+     "frus1943",
+     "Foreign Relations of the United States , Conferences at Washington and Quebec, 1943",
+     "1943",
+     651
+    ],
+    [
+     "frUS",
+     "frus1943CairoTehran",
+     "Foreign Relations of the United States, Diplomatic Papers , The Conferences at Cairo and Tehran, 1943",
+     "1943",
+     576
+    ],
+    [
+     "frUS",
+     "frus1943China",
+     "Foreign Relations of the United States, Diplomatic Papers , China, 1943",
+     "1943",
+     809
+    ],
+    [
+     "frUS",
+     "frus1943v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1943, Volume I, General",
+     "1943",
+     979
+    ],
+    [
+     "frUS",
+     "frus1943v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1943, Volume II, Europe",
+     "1943",
+     913
+    ],
+    [
+     "frUS",
+     "frus1943v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1943, Volume III, The British Commonwealth, Eastern Europe, the Far East",
+     "1943",
+     988
+    ],
+    [
+     "frUS",
+     "frus1943v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1943, Volume IV, The Near East and Africa",
+     "1943",
+     1233
+    ],
+    [
+     "frUS",
+     "frus1943v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1943, Volume V, The American Republics",
+     "1943",
+     876
+    ],
+    [
+     "frUS",
+     "frus1943v06",
+     "Foreign Relations of the United States, Diplomatic Papers , 1943, Volume VI, The American Republics",
+     "1943",
+     717
+    ],
+    [
+     "frUS",
+     "frus1944Quebec",
+     "Foreign Relations of the United States , Conference at Quebec, 1944",
+     "1944",
+     304
+    ],
+    [
+     "frUS",
+     "frus1944v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1944, Volume I, General",
+     "1944",
+     1028
+    ],
+    [
+     "frUS",
+     "frus1944v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1944, Volume II, General: Economic and Social Matters",
+     "1944",
+     914
+    ],
+    [
+     "frUS",
+     "frus1944v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1944, Volume III, The British Commonwealth and Europe",
+     "1944",
+     1321
+    ],
+    [
+     "frUS",
+     "frus1944v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1944, Volume IV, Europe",
+     "1944",
+     1339
+    ],
+    [
+     "frUS",
+     "frus1944v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1944, Volume V, The Near East, South Asia, and Africa, The Far East",
+     "1944",
+     1253
+    ],
+    [
+     "frUS",
+     "frus1944v06",
+     "Foreign Relations of the United States, Diplomatic Papers , 1944, Volume VI, China",
+     "1944",
+     890
+    ],
+    [
+     "frUS",
+     "frus1944v07",
+     "Foreign Relations of the United States, Diplomatic Papers , 1944, Volume VII, The American Republics",
+     "1944",
+     1556
+    ],
+    [
+     "frUS",
+     "frus1945-50Intel",
+     "Foreign Relations of the United States , Emergence of the Intelligence Establishment",
+     "1945",
+     435
+    ],
+    [
+     "frUS",
+     "frus1945Berlinv01",
+     "Foreign Relations of the United States, Diplomatic Papers , Volume I, The Conference of Berlin (The Potsdam Conference), 1945",
+     "1945",
+     709
+    ],
+    [
+     "frUS",
+     "frus1945Berlinv02",
+     "Foreign Relations of the United States, Diplomatic Papers , Volume II, The Conference of Berlin (The Potsdam Conference), 1945",
+     "1945",
+     941
+    ],
+    [
+     "frUS",
+     "frus1945Malta",
+     "Foreign Relations of the United States, Diplomatic Papers , Conferences at Malta and Yalta, 1945",
+     "1945",
+     512
+    ],
+    [
+     "frUS",
+     "frus1945v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume I, General: The United Nations",
+     "1945",
+     393
+    ],
+    [
+     "frUS",
+     "frus1945v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume II, General: Political and Economic Matters",
+     "1945",
+     797
+    ],
+    [
+     "frUS",
+     "frus1945v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume III, European Advisory Commission, Austria, Germany",
+     "1945",
+     1206
+    ],
+    [
+     "frUS",
+     "frus1945v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume IV, Europe",
+     "1945",
+     1214
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-16",
+   "volumes": [
+    [
+     "africanlibraries",
+     "23jahresturmunds00schi_0",
+     "23 Jahre Sturm und Sonnenschein in Südafrika",
+     "1902",
+     644
+    ],
+    [
+     "brasiliana",
+     "001068972-meus-baloes",
+     "Os Meus Balões",
+     "2016",
+     343
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-003615810-43868",
+     "al-Risālah al-Saʻdīyah",
+     "1410",
+     224
+    ],
+    [
+     "dulturk",
+     "adabimuaserethas0001sa",
+     "A?dab-i muas?eret hasb-i halleri /",
+     "1927",
+     242
+    ],
+    [
+     "osulotbc",
+     "1327seneyihicriy00unse",
+     "1327 sene-yi hicriyesi hacc-ı şerifine mahsus talımattır",
+     "1907",
+     42
+    ],
+    [
+     "libraryofcongress_southasia",
+     "addressgiventopr00dall",
+     "Address given to the Prarthona Somaj of Poona,",
+     "1876",
+     24
+    ],
+    [
+     "statelibraryofqueensland",
+     "1888QuarterlyListOfOfficersOfTheQueenslandDefenceForceIncludingVolunteersReservesAndRifleClubs.",
+     "1888 Quarterly List Of Officers Of The Queensland Defence Force Including Volunteers Reserves And Rifle Clubs.",
+     "1888",
+     26
+    ],
+    [
+     "bplscarwm",
+     "accountbookforsu00mill",
+     "Account book for supplies for troops [manuscript]",
+     "1775",
+     70
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno1002hash",
+     "Kitāb-i haftah, no. 101-104",
+     "1963",
+     644
+    ],
+    [
+     "jcbportugalbrazil",
+     "abecedariomilita00brit",
+     "Abecedario militar : do que o soldado deve fazer te chegar a ser capitaõ, & sargentomór: & pera cada hu[m] delles insolidum & todos juntos saberem a obrigaçaõ de seus cargos, & o modo que teraõ em formar companhias, batalhões, & e",
+     "1631",
+     474
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-17726",
+     "暴風に對する抵抗力強き甘蔗品種に就て",
+     "1914",
+     30
+    ],
+    [
+     "kashijangamwadimath",
+     "187_apurascharya-arnava-part-3-by-shri-pandit-murali-dhara-jha-jangamwadi-math-collection_",
+     "Purascharya Arnava Part 3 By Shri Pandit Murali Dhara Jha Jangamwadi Math Collection",
+     "",
+     630
+    ],
+    [
+     "canadahongkonglibrary",
+     "1987reviewoffurt00chin",
+     "The 1987 review of the further development of representative government",
+     "1990",
+     68
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "2006_01_107_1",
+     "Construction Labrouste, journaux et papiers divers. 1838-1850. 1- Correspondance 1838-1850",
+     "1838",
+     32
+    ],
+    [
+     "lshtmlibrary",
+     "b21351491",
+     "The cause and prevention of beri-beri / by W. Leonard Braddon",
+     "1907",
+     576
+    ],
+    [
+     "edinburghcitylibraries",
+     "graysannualdirec18341835john",
+     "Gray's annual directory. 1834-35, thirty-four being the second after leap year.",
+     "1834",
+     426
+    ],
+    [
+     "kksu-ramtek-lib",
+     "aabe_m-1263-gita-govindam-of-jaya-deva-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 1263 Gita Govindam Of Jaya Deva Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     8
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "18-commentary-bhagvata-gita-commissioned-by-maharaja-ranbir-singh-2nd-scan-chapt_20200616_1512",
+     "18 Commentary Bhagvata Gita Commissioned By Maharaja Ranbir Singh 2nd Scan Chapter 2 2712 Bhagavata Gita",
+     "",
+     873
+    ],
+    [
+     "bplscerex",
+     "lesprouessesetfaitz",
+     "Les prouesses et faitz merueilleux du noble Huon de bordeaulx per de France, duc de guyenne. Nouuellemet redige en bon francoys. Imprime par le congie et preuilege du Roy nostre sire come il appert a la fin de la table de ce prese",
+     "",
+     203
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -2642,6 +3377,11 @@
   "1853-city-of-belleville-assessment-roll-coleman-ward": 1798200373,
   "1853-city-of-belleville-assessment-roll-ketcheson-ward": 1798200373,
   "1853-city-of-belleville-assessment-roll-samson-ward": 1798200373,
-  "1854-city-of-belleville-assessment-roll-baldwin-ward": 1798200373
+  "1854-city-of-belleville-assessment-roll-baldwin-ward": 1798200373,
+  "bc1900191601": 1798202407,
+  "koten-00069a63-44d4-05b7-7478-08341e187b60": 1798202407,
+  "1.NewTestament": 1798202407,
+  "2015.507633.-the-navayats-text": 1798202407,
+  "48.-goudin-to-great-britain-war-office": 1798202407
  }
 }
