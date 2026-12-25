@@ -1,3 +1,4 @@
+import { mediaExamples } from "./media.js";
 import { setupTargets, planFor, targetNames } from "./targets.js";
 import {
   fields,
@@ -322,6 +323,7 @@ $("#showDomains").onclick = () => {
   $("#showDomains").setAttribute("aria-expanded", String(!extra.hidden));
 };
 const examples = {
+  ...mediaExamples,
   all: [
     "زايد بن سلطان",
     "أبوظبي",

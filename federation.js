@@ -172,6 +172,7 @@ function record(kind, row, lang) {
       alternate: lang === "ar" ? en : ar,
       author: reference,
       url: gulfURL(id, lang),
+      format: type === "file" ? "records" : type,
       category: gulfTypes[type] || "وثيقة",
       publisher: date,
       summary: tags.join(" · "),
@@ -216,6 +217,10 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     cursor ||
     index.filter(
       ({ row, words }) =>
+        (kind !== "agda" ||
+          scope === "all" ||
+          scope === "records" ||
+          row[6] === scope) &&
         (kind !== "globalDocs" ||
           scope !== "report" ||
           globalRecord(row).format === "report") &&

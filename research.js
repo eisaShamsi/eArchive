@@ -1,3 +1,10 @@
+import {
+  archiveType,
+  mediaScopes,
+  mediaFilters,
+  mediaSupports,
+  mediaEngines,
+} from "./media.js";
 import { language2 } from "./advanced.js";
 export const scopes = {
   all: "جميع المواد",
@@ -5,7 +12,8 @@ export const scopes = {
   ebook: "الكتب الإلكترونية",
   records: "الوثائق الأرشيفية",
   manuscript: "المخطوطات",
-  journal: "الدوريات والمقالات",
+  journal: "الدوريات والمجلات والمقالات",
+  ...mediaScopes,
   reference: "المراجع التخصصية",
   military: "المراجع العسكرية",
   manual: "الأدلة وكتيبات المستخدم",
@@ -15,11 +23,13 @@ export const scopes = {
   translations: "الترجمات والطبعات",
 };
 const filters = {
+  ...mediaFilters,
   records:
     "(collection:archives OR subject:archives OR subject:records OR subject:وثائق)",
   manuscript:
     "(subject:manuscripts OR collection:manuscripts OR subject:مخطوطات)",
-  journal: "(collection:periodicals OR subject:periodicals OR subject:دوريات)",
+  journal:
+    "(collection:periodicals OR collection:magazine_rack OR title:مجلة OR subject:magazines OR subject:periodicals OR subject:دوريات)",
   reference:
     "(subject:reference OR subject:encyclopedias OR subject:dictionary OR subject:مراجع)",
   military:
@@ -46,19 +56,14 @@ const cite = {
 export function supports(kind, scope, work) {
   if (work || scope === "translations") return kind === "library";
   if (scope === "all" || kind === "json") return true;
+  if (Object.hasOwn(mediaEngines, kind)) return mediaSupports(kind, scope);
+  if (kind === "agda")
+    return ["records", "photograph", "video", "audio"].includes(scope);
   if (kind === "globalDocs") return ["records", "report"].includes(scope);
   if (kind === "openalex")
     return ["thesis", "report", "journal", "book"].includes(scope);
   if (
-    [
-      "agda",
-      "gulfText",
-      "bombay",
-      "guides",
-      "nara",
-      "finna",
-      "partners",
-    ].includes(kind)
+    ["gulfText", "bombay", "guides", "nara", "finna", "partners"].includes(kind)
   )
     return scope === "records";
   if (
@@ -73,7 +78,7 @@ export function supports(kind, scope, work) {
   )
     return scope === "records" || scope === "manuscript";
   if (kind === "qdl") return scope === "records" || scope === "manuscript";
-  if (kind === "archive") return !!filters[scope] || scope === "records";
+  if (kind === "archive") return Object.hasOwn(filters, scope);
   if (kind === "crossref") return !!cross[scope];
   if (kind === "datacite") return !!cite[scope];
   if (kind === "ror") return scope === "center";
@@ -95,9 +100,10 @@ export function endpoint(
         output: "json",
         rows: 20,
         page,
-        fl: "identifier,title,creator,year,publisher,language,subject",
+        fl: "identifier,title,creator,year,publisher,language,subject,mediatype,collection",
         q:
-          "mediatype:texts AND " +
+          archiveType(scope) +
+          " AND " +
           term +
           (filters[scope] ? " AND " + filters[scope] : "") +
           (from || to

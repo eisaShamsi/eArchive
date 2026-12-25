@@ -1,3 +1,10 @@
+import {
+  mediaEngines,
+  mediaSearch,
+  mediaScopes,
+  archiveFormat,
+  translation,
+} from "./media.js";
 import { federation, federatedSearch } from "./federation.js";
 import { qdlSearch } from "./qdl.js";
 import { shops, shopSearch } from "./shops.js";
@@ -15,6 +22,11 @@ export const defaults = [
   { name: "Crossref", kind: "crossref", enabled: true },
   { name: "DataCite", kind: "datacite", enabled: true },
   { name: "ROR", kind: "ror", enabled: true },
+  ...Object.entries(mediaEngines).map(([kind, name]) => ({
+    kind,
+    name,
+    enabled: true,
+  })),
   ...Object.entries(shops).map(([kind, [name]]) => ({
     name,
     kind,
@@ -125,6 +137,20 @@ export function normalize(x) {
 }
 export async function search(engine, query, signal, key, options) {
   const { page, scope, work, country } = options;
+  if (Object.hasOwn(mediaEngines, engine.kind)) {
+    const { rows, more } = await mediaSearch(
+      engine.kind,
+      query,
+      signal,
+      options,
+    );
+    return {
+      more,
+      items: rows
+        .map((x) => normalize({ ...x, source: engine.name }))
+        .filter(Boolean),
+    };
+  }
   if (Object.hasOwn(federation, engine.kind)) {
     const { rows, cursor, more, note } = await federatedSearch(
       engine,
@@ -184,19 +210,27 @@ export async function search(engine, query, signal, key, options) {
     };
   }
   const text = query.replace(/[\"\u0000-\u001f]/g, " ").trim();
-  const term = /^\d{10,13}$/.test(text)
-    ? 'isbn:"' + text + '"'
-    : '(title:"' +
-      text +
-      '" OR creator:"' +
-      text +
-      '" OR description:"' +
-      text +
-      '" OR identifier:"' +
-      text +
-      '" OR subject:"' +
-      text +
-      '")';
+  const archiveTerm = (text) =>
+    /^\d{10,13}$/.test(text)
+      ? 'isbn:"' + text + '"'
+      : '(title:"' +
+        text +
+        '" OR creator:"' +
+        text +
+        '" OR description:"' +
+        text +
+        '" OR identifier:"' +
+        text +
+        '" OR subject:"' +
+        text +
+        '")';
+  const en =
+    engine.kind === "archive" &&
+    Object.hasOwn(mediaScopes, scope) &&
+    translation(text);
+  const term = en
+    ? "(" + archiveTerm(text) + " OR " + archiveTerm(en) + ")"
+    : archiveTerm(text);
   const url =
     engine.kind === "json"
       ? link(engine, query)
@@ -217,8 +251,11 @@ export async function search(engine, query, signal, key, options) {
       title: value(d.title)?.replaceAll("_", " "),
       author: value(d.creator),
       language: value(d.language),
-      format: scope === "all" ? "research" : scope,
-      category: value(d.subject) || "نص رقمي",
+      format: archiveFormat(d, scope),
+      category:
+        value(d.subject) ||
+        mediaScopes[scope] ||
+        (d.mediatype === "image" ? "صورة" : "مادة رقمية"),
       year: d.year,
       publisher: value(d.publisher),
       url: "https://archive.org/details/" + encodeURIComponent(d.identifier),

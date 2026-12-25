@@ -1,3 +1,4 @@
+import { mediaEngines } from "./media.js";
 import { extra } from "./catalogues.js";
 import { federation } from "./federation.js";
 import { shops } from "./shops.js";
@@ -8,6 +9,7 @@ import { groups, directory } from "./markets.js";
 import { defaults, esc, safe } from "./sources.js";
 import { setupCloud } from "./cloud.js";
 const kinds = {
+  ...mediaEngines,
   ...federation,
   ...Object.fromEntries(Object.entries(shops).map(([k, [name]]) => [k, name])),
   archive: archive.name,
@@ -31,7 +33,7 @@ const fonts = {
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 9,
+  revision: 10,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -107,10 +109,18 @@ export function valid(config) {
       ...defaults.find((e) => e.kind === "globalDocs"),
       enabled: engines.some((e) => e.enabled && e.kind !== "link"),
     });
+  if (!(config.revision >= 10)) {
+    for (const e of defaults.filter((e) => Object.hasOwn(mediaEngines, e.kind)))
+      if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
+        engines.push({
+          ...e,
+          enabled: engines.some((x) => x.kind === "archive" && x.enabled),
+        });
+  }
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 9,
+    revision: 10,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (
