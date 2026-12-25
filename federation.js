@@ -165,9 +165,12 @@ function record(kind, row, lang) {
       author,
       year,
       language,
-      format: specialties[collections[id]?.[2]]
-        ? collections[id][2]
-        : "records",
+      format:
+        collections[id]?.[2] === "ms"
+          ? "manuscript"
+          : specialties[collections[id]?.[2]]
+            ? collections[id][2]
+            : "records",
       category: subject || specialties[collections[id]?.[2]] || "نص رقمي",
       source: collections[id]?.[0] || id,
       url: "https://archive.org/details/" + encodeURIComponent(key),
@@ -348,6 +351,12 @@ export async function federatedSearch(engine, text, signal, options) {
       .map((x) => ({
         title: clean(x.displayTitle),
         author: x.catalogueReference,
+        format:
+          x.documentType === "photograph" ||
+          x.documentType === "audio" ||
+          x.documentType === "video"
+            ? x.documentType
+            : "records",
         category: gulfTypes[x.documentType] || "وثيقة",
         publisher: x.displayDate,
         url: gulfURL(x.pieceId, lang),

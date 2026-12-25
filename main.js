@@ -1,3 +1,4 @@
+import { domainIcons, materialMark } from "./material-icons.js";
 import { broadcastRequests } from "./broadcast.js";
 import { suggestions } from "./specialties.js";
 import { mediaExamples } from "./media.js";
@@ -31,36 +32,6 @@ import "@fontsource/amiri/700.css";
 import {
   createIcons,
   createElement,
-  LayoutGrid,
-  Tablet,
-  DraftingCompass,
-  Newspaper,
-  BookOpenText,
-  Camera,
-  Film,
-  AudioLines,
-  Radio,
-  Tv,
-  MapPinned,
-  Satellite,
-  Lightbulb,
-  Landmark,
-  Network,
-  Handshake,
-  Medal,
-  MicVocal,
-  Amphora,
-  Ship,
-  Factory,
-  Globe,
-  ChartColumn,
-  Box,
-  MailOpen,
-  Library,
-  Shield,
-  BookMarked,
-  University,
-  Languages,
   SlidersHorizontal,
   Bookmark,
   Search,
@@ -204,12 +175,21 @@ const anchors = (items) =>
         `<a target="_blank" rel="noopener noreferrer" href="${esc(safe(url))}">${esc(name)} ${icon("external-link")}</a>`,
     )
     .join("");
-const cover = (b) =>
-  b.id === 720
-    ? '<div class="paper">سجل القراءة<br>✦</div>'
-    : typeof b.id === "string"
-      ? `<div class="fallback">${esc(b.title)}</div>${safe(b.cover) ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(safe(b.cover))}" alt="${esc(b.title)}">` : ""}`
-      : `<img src="./${esc(b.id)}.${b.id === 719 ? "webp" : "jpg"}" alt="غلاف ${esc(b.title)}">`;
+function cover(b) {
+  if (b.id === 720) return '<div class="paper">سجل القراءة<br>✦</div>';
+  const local = typeof b.id === "number";
+  const src = local
+    ? "./" + b.id + (b.id === 719 ? ".webp" : ".jpg")
+    : safe(b.cover);
+  const fallback =
+    materialMark(b) || `<span class="fallback">${esc(b.title)}</span>`;
+  return (
+    fallback +
+    (src
+      ? `<img ${local ? "" : 'loading="lazy" referrerpolicy="no-referrer"'} src="${esc(src)}" alt="${esc(b.title)}">`
+      : "")
+  );
+}
 document.addEventListener(
   "error",
   (e) => {
@@ -346,38 +326,6 @@ $(".domains").innerHTML = domains
 const manuscriptCard = $('[data-domain="manuscript"]');
 manuscriptCard.title = "من جد وجد، ومن زرع حصد";
 manuscriptCard.setAttribute("aria-description", manuscriptCard.title);
-const domainIcons = {
-  all: LayoutGrid,
-  ebook: Tablet,
-  plans: DraftingCompass,
-  newspaper: Newspaper,
-  magazine: BookOpenText,
-  photograph: Camera,
-  video: Film,
-  audio: AudioLines,
-  radio: Radio,
-  television: Tv,
-  maps: MapPinned,
-  aerial: Satellite,
-  patents: Lightbulb,
-  government: Landmark,
-  genealogy: Network,
-  diplomacy: Handshake,
-  war: Medal,
-  oral: MicVocal,
-  museum: Amphora,
-  maritime: Ship,
-  industry: Factory,
-  webhistory: Globe,
-  datasets: ChartColumn,
-  models: Box,
-  personal: MailOpen,
-  reference: Library,
-  military: Shield,
-  manual: BookMarked,
-  center: University,
-  translations: Languages,
-};
 $("#extraDomains").innerHTML = Object.entries(scopes)
   .filter(([id]) => !domains.some(([k]) => id === k))
   .map(([id, name]) => `<button data-domain="${id}">${name}</button>`)

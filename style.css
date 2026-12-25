@@ -733,6 +733,58 @@ summary {
   overflow: hidden;
   font: 700 19px Amiri;
 }
+/* Keep the spine and paper shadow exclusive to covers. */
+.book:has(.materialMark):not(:has(img)) {
+  box-shadow: none;
+  overflow: visible;
+}
+.book:has(.materialMark):not(:has(img))::after {
+  content: none;
+}
+.materialMark {
+  background: none;
+  color: #143f37;
+  gap: 10px;
+  align-content: center;
+  padding: 0;
+  overflow: visible;
+  font: inherit;
+}
+.materialMark:has(+ img) {
+  visibility: hidden;
+}
+.materialMark > span {
+  display: grid;
+  place-items: center;
+  width: min(92%, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #f6cc83;
+  background: linear-gradient(145deg, #20584d, #0b3932 72%);
+  outline: 1px solid #e8bd7580;
+  outline-offset: -6px;
+  box-shadow: 0 5px 12px #153b3326;
+}
+.materialMark svg {
+  width: 55%;
+  height: auto;
+}
+.materialMark b {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.4;
+}
+[data-theme="night"] .materialMark {
+  color: #f8e6c5;
+}
+[data-theme="night"] .materialMark > span {
+  box-shadow: 0 0 0 1px #e8bd7566;
+}
+.info .materialMark b {
+  font-size: 14px;
+  width: max-content;
+  max-width: calc(100% + 12px);
+}
+
 .fallback + img {
   position: absolute;
   inset: 0;

@@ -97,7 +97,10 @@ export function archiveFormat(d, scope) {
   if (groups.has("tvarchive") || groups.has("television")) return "television";
   if (groups.has("radio") || groups.has("oldtimeradio")) return "radio";
   if (groups.has("newspapers")) return "newspaper";
-  if (groups.has("magazine_rack")) return "magazine";
+  if (groups.has("magazine_rack") || groups.has("magazines")) return "magazine";
+  if (groups.has("periodicals")) return "journal";
+  if (groups.has("manuscripts")) return "manuscript";
+  if (groups.has("photography")) return "photograph";
   return (
     { audio: "audio", movies: "video", image: "records" }[d.mediatype] ||
     "research"
