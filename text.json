@@ -1623,6 +1623,643 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-6",
+   "volumes": [
+    [
+     "bombay",
+     "bombayfloraorsho00dalzrich",
+     "The Bombay flora, or, Short descriptions of all the indigenous plants hitherto discovered in or near the Bombay presidency [microform] : together with a supplement of introduced and naturalised species",
+     "1861",
+     738
+    ],
+    [
+     "bombay",
+     "bombayhighcourt00judigoog",
+     "Bombay High Court Reports: Reports of Cases Decided in the High Court of Bombay",
+     "1875",
+     354
+    ],
+    [
+     "bombay",
+     "bombayhighcourt01judigoog",
+     "Bombay High Court Reports : Reports of cases decided in the High Court of Bombay. I-XII, 1862-1875",
+     "1867",
+     775
+    ],
+    [
+     "bombay",
+     "bombayhighcourt02judigoog",
+     "Bombay High Court Reports : Reports of cases decided in the High Court of Bombay. I-XII, 1862-1875",
+     "1867",
+     519
+    ],
+    [
+     "bombay",
+     "bombayhighcourt03judigoog",
+     "Bombay High Court Reports : Reports of cases decided in the High Court of Bombay. I-XII, 1862-1875",
+     "1867",
+     571
+    ],
+    [
+     "bombay",
+     "bombayplaguebein00cond",
+     "The Bombay plague : being a history of the progress of plague in the Bombay presidency from September 1896 to June 1899",
+     "1900",
+     504
+    ],
+    [
+     "bombay",
+     "bombaysecretar01forruoft",
+     "Selections from the letters, despatches, and other state papers preserved in Bombay Secretariat: home series",
+     "1887",
+     530
+    ],
+    [
+     "bombay",
+     "bombaysecretar02forruoft",
+     "Selections from the letters, despatches, and other state papers preserved in Bombay Secretariat: home series",
+     "1887",
+     474
+    ],
+    [
+     "bombay",
+     "bradshaws-bombay-1864",
+     "Bradshaw's Hand-Book to the Bombay Presidency, and North-Western Provinces of India [1864]",
+     "1864",
+     633
+    ],
+    [
+     "bombay",
+     "briefviewofameri00unse",
+     "A brief view of the American mission in the Bombay presidency for the year 1832",
+     "1833",
+     46
+    ],
+    [
+     "bombay",
+     "bub_gb_ALYBAAAAYAAJ",
+     "Gazetteer of the Bombay Presidency Poona",
+     "1885",
+     542
+    ],
+    [
+     "bombay",
+     "bub_gb_MnAgAQAAMAAJ",
+     "The cotton and commerce of India, considered in relation to the interests of Great Britain; with remarks on railway communication in the Bombay presidency",
+     "1851",
+     475
+    ],
+    [
+     "bombay",
+     "cataloguenative00deptgoog",
+     "Catalogue of Native Publications in the Bombay Presidency from 1st January ...",
+     "1869",
+     130
+    ],
+    [
+     "bombay",
+     "cataloguenative00peilgoog",
+     "Catalogue of native publications in the Bombay presidency up to 31st December 1864",
+     "1867",
+     290
+    ],
+    [
+     "bombay",
+     "cataloguenative01deptgoog",
+     "Catalogue of Native Publications in the Bombay Presidency from 1st January ...",
+     "1869",
+     137
+    ],
+    [
+     "bombay",
+     "cataloguenative01peilgoog",
+     "Catalogue of native publications in the Bombay presidency up to 31st December 1864",
+     "1867",
+     286
+    ],
+    [
+     "bombay",
+     "catalogueofecono00bombrich",
+     "Catalogue of the economic products of the Presidency of Bombay : being a catalogue of the Government Central Museum, Division 1., Raw produce (vegetable)",
+     "1862",
+     386
+    ],
+    [
+     "bombay",
+     "catalogueofnativ00bomb",
+     "Catalogue of native publications in the Bombay presidency up to 31st December 1864",
+     "1867",
+     292
+    ],
+    [
+     "bombay",
+     "catalogueofnativepublicationsinbombaypresidency1867_776_i",
+     "Catalogue Of Native Publications In Bombay Presidency 1867",
+     "",
+     292
+    ],
+    [
+     "bombay",
+     "circularordersi00sidegoog",
+     "Circular orders issued by H.M. High court of judicature, Bombay, Appellate ...",
+     "1903",
+     343
+    ],
+    [
+     "bombay",
+     "circularordersi00unkngoog",
+     "Circular Orders Issued by H.M. High Court of Judicature, Bombay, Appellate ...",
+     "1889",
+     451
+    ],
+    [
+     "bombay",
+     "collectionoftrea01beng",
+     "A collection of treaties and engagements with the native princes and states of Asia",
+     "1812",
+     656
+    ],
+    [
+     "bombay",
+     "conferenceonsta00presgoog",
+     "Conference on the state and progress of public works in the presidency of Bombay, September 1866",
+     "1867",
+     109
+    ],
+    [
+     "bombay",
+     "cottonanaccount00cassgoog",
+     "Cotton, an account of its culture in the Bombay presidency",
+     "1862",
+     426
+    ],
+    [
+     "bombay",
+     "cottonanaccount00unkngoog",
+     "Cotton: an account of its culture in the Bombay Presidency, prepared by W.R ...",
+     "1862",
+     428
+    ],
+    [
+     "bombay",
+     "cottonanaccount01cassgoog",
+     "Cotton: an account of its culture in the Bombay Presidency, prepared from government records and other authentic sources, in accordance with a resolution of the government of India",
+     "1862",
+     427
+    ],
+    [
+     "bombay",
+     "cu31924001765845",
+     "The Bombay flora : or, Short descriptions of all the indigenous plants hitherto discovered in or near the Bombay Presidency : together with a supplement of introduced and naturalised species",
+     "1861",
+     460
+    ],
+    [
+     "bombay",
+     "cu31924070623198",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     354
+    ],
+    [
+     "bombay",
+     "cu31924070623537",
+     "Gazetteer of the Bombay Presidency",
+     "1883",
+     496
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-7",
+   "volumes": [
+    [
+     "frUS",
+     "frus1920v03",
+     "Papers Relating to the Foreign Relations of the United States , 1920, Volume III",
+     "1920",
+     959
+    ],
+    [
+     "frUS",
+     "frus1921v01",
+     "Papers Relating to the Foreign Relations of the United States , 1921, Volume I",
+     "1921",
+     878
+    ],
+    [
+     "frUS",
+     "frus1921v02",
+     "Papers Relating to the Foreign Relations of the United States , 1921, Volume II",
+     "1921",
+     909
+    ],
+    [
+     "frUS",
+     "frus1922v01",
+     "Papers Relating to the Foreign Relations of the United States , 1922, Volume I",
+     "1922",
+     879
+    ],
+    [
+     "frUS",
+     "frus1922v02",
+     "Papers Relating to the Foreign Relations of the United States , 1922, Volume II",
+     "1922",
+     907
+    ],
+    [
+     "frUS",
+     "frus1923v01",
+     "Papers Relating to the Foreign Relations of the United States , 1923, Volume I",
+     "1923",
+     805
+    ],
+    [
+     "frUS",
+     "frus1923v02",
+     "Papers Relating to the Foreign Relations of the United States , 1923, Volume II",
+     "1923",
+     1025
+    ],
+    [
+     "frUS",
+     "frus1924v01",
+     "Papers Relating to the Foreign Relations of the United States , 1924, Volume I",
+     "1924",
+     691
+    ],
+    [
+     "frUS",
+     "frus1924v02",
+     "Papers Relating to the Foreign Relations of the United States , 1924, Volume II",
+     "1924",
+     653
+    ],
+    [
+     "frUS",
+     "frus1925v01",
+     "Papers Relating to the Foreign Relations of the United States , 1925, Volume I",
+     "1925",
+     778
+    ],
+    [
+     "frUS",
+     "frus1925v02",
+     "Papers Relating to the Foreign Relations of the United States , 1925, Volume II",
+     "1925",
+     610
+    ],
+    [
+     "frUS",
+     "frus1926v01",
+     "Papers Relating to the Foreign Relations of the United States , 1926, Volume I",
+     "1926",
+     858
+    ],
+    [
+     "frUS",
+     "frus1926v02",
+     "Papers Relating to the Foreign Relations of the United States , 1926, Volume II",
+     "1926",
+     671
+    ],
+    [
+     "frUS",
+     "frus1927v01",
+     "Papers Relating to the Foreign Relations of the United States , 1927, Volume I",
+     "1927",
+     415
+    ],
+    [
+     "frUS",
+     "frus1927v02",
+     "Papers Relating to the Foreign Relations of the United States , 1927, Volume II",
+     "1927",
+     768
+    ],
+    [
+     "frUS",
+     "frus1927v03",
+     "Papers Relating to the Foreign Relations of the United States , 1927, Volume III",
+     "1927",
+     780
+    ],
+    [
+     "frUS",
+     "frus1928v01",
+     "Papers Relating to the Foreign Relations of the United States , 1928, Volume I",
+     "1928",
+     843
+    ],
+    [
+     "frUS",
+     "frus1928v02",
+     "Papers Relating to the Foreign Relations of the United States , 1928, Volume II",
+     "1928",
+     956
+    ],
+    [
+     "frUS",
+     "frus1928v03",
+     "Papers Relating to the Foreign Relations of the United States , 1928, Volume III",
+     "1928",
+     824
+    ],
+    [
+     "frUS",
+     "frus1929v01",
+     "Papers Relating to the Foreign Relations of the United States , 1929, Volume I",
+     "1929",
+     858
+    ],
+    [
+     "frUS",
+     "frus1929v02",
+     "Papers Relating to the Foreign Relations of the United States , 1929, Volume II",
+     "1929",
+     1096
+    ],
+    [
+     "frUS",
+     "frus1929v03",
+     "Papers Relating to the Foreign Relations of the United States , 1929, Volume III",
+     "1929",
+     935
+    ],
+    [
+     "frUS",
+     "frus1930v01",
+     "Papers Relating to the Foreign Relations of the United States , 1930, Volume I",
+     "1930",
+     577
+    ],
+    [
+     "frUS",
+     "frus1930v02",
+     "Papers Relating to the Foreign Relations of the United States , 1930, Volume II",
+     "1930",
+     885
+    ],
+    [
+     "frUS",
+     "frus1930v03",
+     "Papers Relating to the Foreign Relations of the United States , 1930, Volume III",
+     "1930",
+     802
+    ],
+    [
+     "frUS",
+     "frus1931-41v01",
+     "Papers Relating to the Foreign Relations of the United States , Japan, 1931–1941, Volume I",
+     "1931",
+     679
+    ],
+    [
+     "frUS",
+     "frus1931-41v02",
+     "Papers Relating to the Foreign Relations of the United States , Japan, 1931–1941, Volume II",
+     "1931",
+     423
+    ],
+    [
+     "frUS",
+     "frus1931v01",
+     "Papers Relating to the Foreign Relations of the United States , 1931, Volume I",
+     "1931",
+     834
+    ],
+    [
+     "frUS",
+     "frus1931v02",
+     "Papers Relating to the Foreign Relations of the United States , 1931, Volume II",
+     "1931",
+     1110
+    ],
+    [
+     "frUS",
+     "frus1931v03",
+     "Papers Relating to the Foreign Relations of the United States , 1931, Volume III, The Far East",
+     "1931",
+     1008
+    ],
+    [
+     "frUS",
+     "frus1932v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1932, Volume I, General",
+     "1932",
+     678
+    ],
+    [
+     "frUS",
+     "frus1932v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1932, Volume II, The British Commonwealth, Europe, Near East and Africa",
+     "1932",
+     610
+    ],
+    [
+     "frUS",
+     "frus1932v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1932, Volume III, The Far East",
+     "1932",
+     799
+    ],
+    [
+     "frUS",
+     "frus1932v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1932, Volume IV, The Far East",
+     "1932",
+     794
+    ],
+    [
+     "frUS",
+     "frus1932v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1932, Volume V, The American Republics",
+     "1932",
+     945
+    ],
+    [
+     "frUS",
+     "frus1933-39",
+     "Foreign Relations of the United States , The Soviet Union, 1933–1939",
+     "1933",
+     836
+    ],
+    [
+     "frUS",
+     "frus1933v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1933, Volume I, General",
+     "1933",
+     815
+    ],
+    [
+     "frUS",
+     "frus1933v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1933, Volume II, The British Commonwealth, Europe, Near East and Africa",
+     "1933",
+     763
+    ],
+    [
+     "frUS",
+     "frus1933v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1933, Volume III, The Far East",
+     "1933",
+     837
+    ],
+    [
+     "frUS",
+     "frus1933v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1933, Volume IV, The American Republics",
+     "1933",
+     792
+    ],
+    [
+     "frUS",
+     "frus1933v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1933, Volume V, The American Republics",
+     "1933",
+     768
+    ],
+    [
+     "frUS",
+     "frus1934v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1934, Volume I, General, the British Commonwealth",
+     "1934",
+     763
+    ],
+    [
+     "frUS",
+     "frus1934v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1934, Volume II, Europe, Near East and Africa",
+     "1934",
+     822
+    ],
+    [
+     "frUS",
+     "frus1934v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1934, Volume III, The Far East",
+     "1934",
+     749
+    ],
+    [
+     "frUS",
+     "frus1934v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1934, Volume IV, The American Republics",
+     "1934",
+     702
+    ],
+    [
+     "frUS",
+     "frus1934v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1934, Volume V, The American Republics",
+     "1934",
+     639
+    ],
+    [
+     "frUS",
+     "frus1935v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1935, Volume I, General, the Near East and Africa",
+     "1935",
+     911
+    ],
+    [
+     "frUS",
+     "frus1935v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1935, Volume II, The British Commonwealth; Europe",
+     "1935",
+     659
+    ],
+    [
+     "frUS",
+     "frus1935v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1935, Volume III, The Far East",
+     "1935",
+     1073
+    ],
+    [
+     "frUS",
+     "frus1935v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1935, Volume IV, The American Republics",
+     "1935",
+     934
+    ],
+    [
+     "frUS",
+     "frus1936v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1936, Volume I, General, British Commonwealth",
+     "1936",
+     691
+    ],
+    [
+     "frUS",
+     "frus1936v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1936, Volume II, Europe",
+     "1936",
+     887
+    ],
+    [
+     "frUS",
+     "frus1936v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1936, Volume III, The Near East and Africa",
+     "1936",
+     586
+    ],
+    [
+     "frUS",
+     "frus1936v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1936, Volume IV, The Far East",
+     "1936",
+     939
+    ],
+    [
+     "frUS",
+     "frus1936v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1936, Volume V, The American Republics",
+     "1936",
+     857
+    ],
+    [
+     "frUS",
+     "frus1937v01",
+     "Foreign Relations of the United States, Diplomatic Papers , 1937, Volume I, General",
+     "1937",
+     983
+    ],
+    [
+     "frUS",
+     "frus1937v02",
+     "Foreign Relations of the United States, Diplomatic Papers , 1937, Volume II, The British Commonwealth, Europe, Near East and Africa",
+     "1937",
+     752
+    ],
+    [
+     "frUS",
+     "frus1937v03",
+     "Foreign Relations of the United States, Diplomatic Papers , 1937, Volume III, The Far East",
+     "1937",
+     1112
+    ],
+    [
+     "frUS",
+     "frus1937v04",
+     "Foreign Relations of the United States, Diplomatic Papers , 1937, Volume IV, The Far East",
+     "1937",
+     1025
+    ],
+    [
+     "frUS",
+     "frus1937v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1937, Volume V, The American Republics",
+     "1937",
+     777
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -1642,6 +2279,8 @@
   "bk1283": 1798193685,
   "bk595": 1798193685,
   "bk986": 1798193685,
-  "bk992": 1798193685
+  "bk992": 1798193685,
+  "BombayGovernmentGazettePartV": 1798197203,
+  "bombaypresidency0000hold": 1798197203
  }
 }
