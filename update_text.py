@@ -6,6 +6,7 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest, chain
 from pathlib import Path
 from urllib.parse import quote
@@ -78,6 +79,26 @@ def international(coverage=None):
         yield from (item for item in row if item)
 
 
+def pending_downloads(rows, cache, group, deadline):
+    # Keep only one additional Bombay XML in flight. Parse and publish in queue order.
+    width = 2 if group == 'bombay' and not cache else 1
+    with ThreadPoolExecutor(max_workers=width) as pool:
+        pending = {}
+        for i, row in enumerate(rows):
+            for j in range(i, min(i+width, len(rows))):
+                if j in pending:
+                    continue
+                if time.monotonic() >= deadline:
+                    return
+                key = rows[j][1]
+                if cache:
+                    pending[j] = pool.submit((cache/(key+'.xml')).read_bytes)
+                else:
+                    time.sleep(1)
+                    pending[j] = pool.submit(download, key, group == 'frUS')
+            yield row, pending.pop(i)
+
+
 def run(out, data, cache=None):
     path=out/'text.json'
     meta=json.loads(path.read_text()) if path.exists() else {'parts':[], 'checked':{}}
@@ -99,13 +120,12 @@ def run(out, data, cache=None):
         buckets=[defaultdict(list) for _ in range(SHARDS)]
         volumes=[]
         size=0
-        limit = 90 if group == 'bombay' else 60 if group == 'frUS' else 24
-        cap = 550000000 if group == 'bombay' else 350000000
-        for source,key,title,year in queue[:limit]:
+        limit = 125 if group == 'bombay' else 60 if group == 'frUS' else 24
+        cap = 800000000 if group == 'bombay' else 350000000
+        for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline):
             if time.monotonic()>deadline or size>cap: break
             try:
-                if not cache: time.sleep(1)
-                xml=(cache/(key+'.xml')).read_bytes() if cache else download(key,source=='frUS')
+                xml=job.result()
                 if not xml:
                     meta['checked'][key]=now
                     continue

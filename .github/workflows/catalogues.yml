@@ -8,7 +8,7 @@ on:
     inputs:
       pages:
         description: British Library pages to add (1-500)
-        default: '400'
+        default: '500'
         required: true
 permissions:
   contents: write
@@ -63,7 +63,7 @@ jobs:
         if: env.FULL == 'true' || steps.load.outputs.advance == 'true'
         continue-on-error: true
         env:
-          PAGES: ${{ inputs.pages || '400' }}
+          PAGES: ${{ inputs.pages || '500' }}
         run: python3 update_catalogues.py ../data --source british --pages "$PAGES"
       - name: Publish British Library progress
         working-directory: ../data
