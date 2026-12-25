@@ -2260,6 +2260,97 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-8",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.112529",
+     "Report of the Department of Public Instruction in the Bombay Presidency, for the year 1868-69",
+     "1869",
+     414
+    ],
+    [
+     "bombay",
+     "india.history.resource.112532",
+     "Report of the Department of Public Instruction in the Bombay Presidency, for the year 1873-74",
+     "1875",
+     194
+    ],
+    [
+     "bombay",
+     "india.history.resource.112533",
+     "Report of the Department of Public Instruction in the Bombay Presidency, for the year 1872-73",
+     "1873",
+     398
+    ],
+    [
+     "bombay",
+     "india.history.resource.112534",
+     "Report of the Department of Public Instruction in the Bombay Presidency, for the year 1869-70",
+     "1870",
+     560
+    ],
+    [
+     "bombay",
+     "india.history.resource.112537",
+     "Annual Report on the Administration of the Bombay Presidency for the year 1858-59",
+     "1859",
+     170
+    ],
+    [
+     "bombay",
+     "india.history.resource.112538",
+     "Report of the Department of Public Instruction in the Bombay Presidency, for the year 1871-72",
+     "1872",
+     634
+    ],
+    [
+     "bombay",
+     "india.history.resource.112539",
+     "Report of the Department of Public Instruction in the Bombay Presidency, for the year 1870-71",
+     "1871",
+     294
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-9",
+   "volumes": [
+    [
+     "ocul_govinfocommunity",
+     "1974propertytaxs00whit",
+     "1974 property tax stabilization program",
+     "1974",
+     90
+    ],
+    [
+     "ocul_govinfocommunity",
+     "1981censusdataby00onta",
+     "1981 Census data by provincial electoral districts",
+     "1983",
+     140
+    ],
+    [
+     "ocul_govinfocommunity",
+     "1981censusdataby00onta_0",
+     "1981 Census data by provincial electoral districts : part II",
+     "1984",
+     266
+    ],
+    [
+     "ocul_govinfocommunity",
+     "1981censuslongra00onta",
+     "The 1981 census long range planning : Ontario statement of proposed content",
+     "1976",
+     108
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -2281,6 +2372,10 @@
   "bk986": 1798193685,
   "bk992": 1798193685,
   "BombayGovernmentGazettePartV": 1798197203,
-  "bombaypresidency0000hold": 1798197203
+  "bombaypresidency0000hold": 1798197203,
+  "1853-city-of-belleville-assessment-roll-coleman-ward": 1798200373,
+  "1853-city-of-belleville-assessment-roll-ketcheson-ward": 1798200373,
+  "1853-city-of-belleville-assessment-roll-samson-ward": 1798200373,
+  "1854-city-of-belleville-assessment-roll-baldwin-ward": 1798200373
  }
 }
