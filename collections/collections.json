@@ -622,5 +622,59 @@
     "total": 703,
     "updated": "2026-12-25",
     "seconds": 2.4111
+  },
+  "californiastatearchives": {
+    "count": 115,
+    "total": 115,
+    "updated": "2026-12-25",
+    "seconds": 2.4719
+  },
+  "cabhc": {
+    "count": 6574,
+    "total": 6574,
+    "updated": "2026-12-25",
+    "seconds": 10.7127
+  },
+  "ocul_govinfocommunity": {
+    "count": 1899,
+    "total": 1899,
+    "updated": "2026-12-25",
+    "seconds": 3.5742
+  },
+  "YorkUniversity": {
+    "count": 3145,
+    "total": 3145,
+    "updated": "2026-12-25",
+    "seconds": 5.0277
+  },
+  "ncsulibraries": {
+    "count": 3101,
+    "total": 3101,
+    "updated": "2026-12-25",
+    "seconds": 7.303
+  },
+  "bibliotecafedericianafano": {
+    "count": 113,
+    "total": 113,
+    "updated": "2026-12-25",
+    "seconds": 1.8804
+  },
+  "dulhom": {
+    "count": 463,
+    "total": 463,
+    "updated": "2026-12-25",
+    "seconds": 2.0622
+  },
+  "carletonlibrary": {
+    "count": 592,
+    "total": 592,
+    "updated": "2026-12-25",
+    "seconds": 1.9312
+  },
+  "dulutl": {
+    "count": 592,
+    "total": 592,
+    "updated": "2026-12-25",
+    "seconds": 2.3379
   }
 }
