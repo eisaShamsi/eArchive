@@ -12060,6 +12060,447 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-48",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.109745",
+     "Report of the Commission on the Drainage and Water Supply of Bombay, with Appendices",
+     "1869",
+     173
+    ],
+    [
+     "bombay",
+     "india.history.resource.109746",
+     "Official Correspondence on the System of Revenue Survey and Assessment in the Bombay Presidency, Revised ed.",
+     "1859",
+     174
+    ],
+    [
+     "bombay",
+     "india.history.resource.109767",
+     "Paper relating to Revised Rates of Assessment for Thirteen Different Talookas of the Tanna Collectorate (Selections from the Records of the Bombay Government, No. XCVI.-New Series)",
+     "1866",
+     505
+    ],
+    [
+     "bombay",
+     "india.history.resource.109778",
+     "Precis of the Correspondence on the Subject of Lighting up the Entrance to the Harbour of Bombay (Selections from the Records of the Bombay Government, No. XCLX.-New Series)",
+     "1866",
+     58
+    ],
+    [
+     "bombay",
+     "india.history.resource.109790",
+     "Statistical Report of the Colaba Agency (Selections from the Records of the Bombay Government, No. VII.- New Series)",
+     "1854",
+     173
+    ],
+    [
+     "bombay",
+     "india.history.resource.109801",
+     "Report on Project for Reclaming Land between Bombay and Trombay (Selections from the Records of the Bombay Government, No. LXVIII.- New Series)",
+     "1863",
+     27
+    ],
+    [
+     "bombay",
+     "india.history.resource.109823",
+     "Report on the question of Irrigation in the Yerla valley; with a Map and Ten Plans, andc. (Selected from the Records of the Bombay Government, No. LXXXII.- New Series)",
+     "1864",
+     91
+    ],
+    [
+     "bombay",
+     "india.history.resource.109834",
+     "Report on the Cotton Gin Factory in the Dharwar Collectorate, for the half-year May 31, 1862; with Letters from the Revenue Commissioner and Surgeon Major Forbes (Selection from the Records of the Bombay Government, No. LXVII.- Ne",
+     "1862",
+     58
+    ],
+    [
+     "bombay",
+     "india.history.resource.109856",
+     "Correspondance relating to the Tenure of the Possessions in the Deccan held by his Highness Jyajee Rao Sindia under the Treaty of Surje Anjungaum (Selections from the Records of the Bombay Government, No. XXXVIII.- New Series)",
+     "1856",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.109912",
+     "Correspondence exhibiting the Results of the Scrutiny of the Lists of Deccan Surinjams, prepared in 1844 by the Agent for Sirdars Mr. Warden and revised under orders from Government in 1847 by his Successor, Mr. Brown; containing,",
+     "1856",
+     698
+    ],
+    [
+     "bombay",
+     "india.history.resource.110065",
+     "Report on the Administration of the Bombay Presidency, for the year 1877-78",
+     "1878",
+     901
+    ],
+    [
+     "bombay",
+     "india.history.resource.110066",
+     "Report on the Administration of the Bombay Presidency, for the year 1878-79",
+     "1879",
+     872
+    ],
+    [
+     "bombay",
+     "india.history.resource.110068",
+     "Report on the Administration of the Bombay Presidency, for the year 1881-82",
+     "1882",
+     686
+    ],
+    [
+     "bombay",
+     "india.history.resource.110069",
+     "Report on the Administration of the Bombay Presidency, for the year 1887-88",
+     "1888",
+     573
+    ],
+    [
+     "bombay",
+     "india.history.resource.110070",
+     "Annual Report of the Director of Agriculture, Bombay Presidency, for the year 1883-84 to 1893 (bounded together)",
+     "1884",
+     822
+    ],
+    [
+     "bombay",
+     "india.history.resource.110080",
+     "Irrigation Revenue Report of the Bombay Presidency, excluding Sind, for the year 1889-90 to 1894 (bounded together)",
+     "1889",
+     646
+    ],
+    [
+     "bombay",
+     "india.history.resource.110081",
+     "Statistics with Brief Notes of the Registration Department (Acts III. of 1877 and XVII of 1879) in the Bombay Presidency for the year 1902 to 1915 (except 1904, 1907, 1910 to 1913) (bounded together)",
+     "1903",
+     254
+    ],
+    [
+     "bombay",
+     "india.history.resource.110083",
+     "Forty-Fourth Annual Report of the Sanitary Commissioner for the Government of Bombay, 1907 with Appendices, including the Annual Report of the Sanitary Board, Bombay Presidency and the Annual Report of the Health Officer of the Po",
+     "1908",
+     624
+    ],
+    [
+     "bombay",
+     "india.history.resource.110085",
+     "Crop Experiments, Bombay Presidency, 1884-85 to 1893-94 (except 1887-88 to 1888-89) (bounded together)",
+     "1885",
+     518
+    ],
+    [
+     "bombay",
+     "india.history.resource.110086",
+     "Crop Experiments, Bombay Presidency, 1894-1895 to 1900-01",
+     "1894",
+     544
+    ],
+    [
+     "bombay",
+     "india.history.resource.110087",
+     "Season and Crop Report of the Bombay Presidency, for the year 1903-1904 to 1911-1912 (bounded together)",
+     "1904",
+     391
+    ],
+    [
+     "bombay",
+     "india.history.resource.110088",
+     "Season and Crop Report of the Bombay Presidency, for the year 1912-1913 to 1921-1922 (bounded together)",
+     "1913",
+     405
+    ],
+    [
+     "bombay",
+     "india.history.resource.110090",
+     "Season and Crop Report of the Bombay Presidency, for the year 1922-23 to 1929- 30 (bounded together)",
+     "1924",
+     808
+    ],
+    [
+     "bombay",
+     "india.history.resource.110091",
+     "Season and Crop Report of the Bombay Presidency, for the year 1930-1931 to 1937 (bounded together)",
+     "1933",
+     754
+    ],
+    [
+     "bombay",
+     "india.history.resource.110094",
+     "Report of the Stamp Department in the Bombay Presidency and Sind, for the year ending 31st March year 1923 to 1938 (bounded together)",
+     "1923",
+     278
+    ],
+    [
+     "bombay",
+     "india.history.resource.110097",
+     "Financial Statement of the Trade and Navigation of Bombay Presidency",
+     "1878",
+     586
+    ],
+    [
+     "bombay",
+     "india.history.resource.110098",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1901-1902",
+     "1902",
+     389
+    ],
+    [
+     "bombay",
+     "india.history.resource.110099",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1902-1903",
+     "1903",
+     394
+    ],
+    [
+     "bombay",
+     "india.history.resource.110101",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1903-1904 to 1904-1905 (bounded together)",
+     "1904",
+     730
+    ],
+    [
+     "bombay",
+     "india.history.resource.110102",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1905-06",
+     "1906",
+     374
+    ],
+    [
+     "bombay",
+     "india.history.resource.110103",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1907-08 (bounded together)",
+     "1908",
+     604
+    ],
+    [
+     "bombay",
+     "india.history.resource.110104",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1908-1909",
+     "1909",
+     614
+    ],
+    [
+     "bombay",
+     "india.history.resource.110105",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1909-1910",
+     "1910",
+     616
+    ],
+    [
+     "bombay",
+     "india.history.resource.110106",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1910-1911",
+     "1911",
+     632
+    ],
+    [
+     "bombay",
+     "india.history.resource.110107",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1911-1912",
+     "1912",
+     676
+    ],
+    [
+     "bombay",
+     "india.history.resource.110108",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1912-13",
+     "1913",
+     674
+    ],
+    [
+     "bombay",
+     "india.history.resource.110109",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1913-1914",
+     "1915",
+     678
+    ],
+    [
+     "bombay",
+     "india.history.resource.110110",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1914-15",
+     "1915",
+     696
+    ],
+    [
+     "bombay",
+     "india.history.resource.110112",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1915-1916",
+     "1917",
+     688
+    ],
+    [
+     "bombay",
+     "india.history.resource.110113",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1916-1917",
+     "1917",
+     706
+    ],
+    [
+     "bombay",
+     "india.history.resource.110114",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1917-1918",
+     "1919",
+     710
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-49",
+   "volumes": [
+    [
+     "thomasfisherarabic",
+     "adiyaharabiwatur00unse",
+     "Adiyah Arabi wa-Turki",
+     "",
+     112
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "alazldalilalhair00alsa",
+     "al-Ǧazūlī, Dalāʼil al-h̲airāt und andere Texte \"Anthologie\" : vollständige Faksimile-Ausgabe im Originalformat des Codex Vind. Mixt. 1876 aus dem Besitz der österreichischen Nationalbibliothek : Kommentar",
+     "1987",
+     650
+    ],
+    [
+     "mss-muslim-world",
+     "2006_24_2",
+     "Two bifolia with selections from Saʻdī's poetry",
+     "1800",
+     8
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_12993928_000",
+     "Kitāb Dīwān Miṣr",
+     "1793",
+     446
+    ],
+    [
+     "bplmedmss",
+     "dasleidenunsersh00bras",
+     "Das Leiden unsers Herren Jhesu Christi",
+     "1460",
+     224
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0002",
+     "micro_IABDRC0001_0002",
+     "",
+     162
+    ],
+    [
+     "indic-manuscripts",
+     "0002ahandbookofpaliliteratureoskarvonhinuber",
+     "0002 A Handbook Of Pali Literature Oskar Von Hinuber",
+     "",
+     271
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_0146_d_0404",
+     "amukta malyada (visnu cittiyam)",
+     "",
+     26
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_10323695_002",
+     "[Perush ha-Torah le-Shadal. : [Ṿa-yikra- Devarim]",
+     "1800",
+     44
+    ],
+    [
+     "Bali",
+     "adi-parwa",
+     "Adi Parwa",
+     "",
+     199
+    ],
+    [
+     "newjerseymaps",
+     "map-nj-turnpike-1959",
+     "The New Jersey Turnpike (1959 Map)",
+     "1959",
+     8
+    ],
+    [
+     "wcw_ap",
+     "WCWapAsc_41",
+     "Edmonton Obliques [1967]",
+     "1967",
+     5
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1002505",
+     "Edison Patent 1002505",
+     "1911",
+     2
+    ],
+    [
+     "britishpatents",
+     "britishpatents10001unse",
+     "British Patents",
+     "1899",
+     15
+    ],
+    [
+     "bcgazette",
+     "1946v86n23jun061572369856",
+     "Government gazette British Columbia",
+     "1946",
+     80
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1878onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1878",
+     "1880",
+     190
+    ],
+    [
+     "pub_foreign-relations-of-the-united-states",
+     "bwb_C0-BNW-463",
+     "Papers relating to the Foreign Relations of The United States, transmitted to congress, with the annual message of the president",
+     "1882",
+     1352
+    ],
+    [
+     "wwi-pamphlets",
+     "achievementofbri00inleyl",
+     "The achievement of the British navy in the World-War,by John Leyland ...",
+     "",
+     120
+    ],
+    [
+     "aruba-guera",
+     "ANA-DIG-ARCHIEF-ECURY-INV-000-Onderzoeksgids",
+     "ECURY-000: Guia di Investigacion Historico di Boy Ecury : Onderzoeksgids van de Geschiedenis van Boy Ecury",
+     "2018",
+     60
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti03stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1928",
+     "1928",
+     394
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -12161,6 +12602,10 @@
   "ms-109.25": 1798219764,
   "bdrc-W1FEMC011093": 1798219764,
   "populationsc18000002unit": 1798219764,
-  "log1005emilywilder": 1798219764
+  "log1005emilywilder": 1798219764,
+  "asakusaokurabkat02": 1798220982,
+  "micro_IA40242818_0007": 1798220982,
+  "AdamsEva_201807": 1798220982,
+  "bocfinancialsupp6469": 1798220982
  }
 }
