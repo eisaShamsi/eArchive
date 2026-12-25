@@ -3352,6 +3352,846 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-17",
+   "volumes": [
+    [
+     "bombay",
+     "dli.bengal.10689.19879",
+     "SELECTIONS FROM THE RECORDS OF THE BOMBAY GOVERNMENT, NO.41",
+     "1857",
+     277
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.20096",
+     "SELECTIONS FROM THE RECORDS OF THE BOMBAY GOVERNMENT, NO.45, NEW SERIES",
+     "1857",
+     119
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.20328",
+     "GAZETTEER OF THE BOMBAY PRESIDENCY, VOL.24",
+     "1886",
+     302
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.20329",
+     "GAZETTEER OF THE BOMBAY PRESIDENCY, VOL.25",
+     "1886",
+     426
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.20631",
+     "SELECTIONS FROM THE RECORDS OF BOMBAY GOVERNMENT, NO.31",
+     "1856",
+     702
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.20676",
+     "SELECTIONS FROM THE RECORDS OF THE BOMBAY GOVERNMENT, PART.2, NO.39",
+     "1856",
+     422
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.20746",
+     "SELECTIONS FROM THE RECORDS OF THE BOMBAY GOVERNMENT,NO.39(IN TWO PART)",
+     "1856",
+     346
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.21511",
+     "SELECTIONS FROM THE RECORDS OF THE BOMBAY GOVERNMENT, NO.37",
+     "1856",
+     572
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.2751",
+     "Annual Report Of The Administration Of The Bombay Presidency (1860-63)",
+     "1860",
+     830
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.3162",
+     "Records Of The Bombay Government - No.39; Pt. 1",
+     "1856",
+     346
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.8622",
+     "Records Of The Bombay Government - No.23; Pt.1",
+     "1866",
+     404
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.8624",
+     "Records Of The Bombay Government - No.23; Pt.2",
+     "1866",
+     467
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.8626",
+     "Records Of The Bombay Government, No.25",
+     "1856",
+     194
+    ],
+    [
+     "bombay",
+     "dli.bengal.10689.8628",
+     "Records Of The Bombay Government - No.45",
+     "1857",
+     121
+    ],
+    [
+     "bombay",
+     "dli.csl.1148",
+     "Evidence of eitnesses from the Bombay presidency taken before the Indian famine commission 1898",
+     "1998",
+     284
+    ],
+    [
+     "bombay",
+     "dli.csl.1777",
+     "Bombay Presidency Indian Irrigation Commission",
+     "1902",
+     414
+    ],
+    [
+     "bombay",
+     "dli.csl.3207",
+     "Gazetteer of the Bombay Presidency Volume I. Part II History of the Konkan Dakhan and Southern Maratha Countryunder Government Orders",
+     "1896",
+     820
+    ],
+    [
+     "bombay",
+     "dli.csl.3208",
+     "Gazetteer of the Bombay Presidency Volume XXVII",
+     "1904",
+     414
+    ],
+    [
+     "bombay",
+     "dli.csl.3218",
+     "Gazetteer of the Bombay Presidency Volume XXII Dharwar Under Government Orders",
+     "1884",
+     839
+    ],
+    [
+     "bombay",
+     "dli.csl.3268",
+     "Imperial Gazetteer of India Provincial Series Bombay Presidency Vol. II",
+     "1909",
+     693
+    ],
+    [
+     "bombay",
+     "dli.csl.3300",
+     "Gazetteer of the Bombay Presidency Volume XII Khandesh",
+     "1880",
+     631
+    ],
+    [
+     "bombay",
+     "dli.csl.3307",
+     "Gazetteer of the Bombay Presidency [Facsimile Reproduction] Thana Originally Printed in 1882, Volume XIII, Part I",
+     "1984",
+     409
+    ],
+    [
+     "bombay",
+     "dli.csl.3323",
+     "Gazetteer of the Bombay Presidency Volume XIV : Thana Places of Interest",
+     "2000",
+     450
+    ],
+    [
+     "bombay",
+     "dli.csl.3333",
+     "Gazetteer of the Bombay Presidency Volume XV Part II : Kanara",
+     "1883",
+     371
+    ],
+    [
+     "bombay",
+     "dli.csl.3335",
+     "Gazetteer of the Bombay Presidency Volume X Ratnagiri and Savantvadi",
+     "1880",
+     490
+    ],
+    [
+     "bombay",
+     "dli.csl.3336",
+     "Gazetteer of the Bombay Presidency Volume XVIII Part I Poona",
+     "1885",
+     582
+    ],
+    [
+     "bombay",
+     "dli.csl.3346",
+     "Gazetteer of the Bombay Presidency Volume XIII, Part II Thana Under Government Orders Bombay",
+     "1882",
+     353
+    ],
+    [
+     "bombay",
+     "dli.csl.3354",
+     "Gazetteer of the Bombay Presidency Volume IV Ahmedabad",
+     "1879",
+     368
+    ],
+    [
+     "bombay",
+     "dli.csl.3366",
+     "Gazetteer of the Bombay Presidency Sholapur District (Facsimile Reproduction) Volume II Oginigally Printed in 1884",
+     "1997",
+     542
+    ],
+    [
+     "bombay",
+     "dli.csl.3393",
+     "Gazetteer of the Bombay Presidency",
+     "1879",
+     368
+    ],
+    [
+     "bombay",
+     "dli.csl.4105",
+     "Jamabandi report for the Northern Division, 1883-84",
+     "1884",
+     473
+    ],
+    [
+     "bombay",
+     "dli.csl.4109",
+     "Correspondence relative to the revenue survey and assessment of the Karwar Taluka of the Kanara collectorate",
+     "1883",
+     94
+    ],
+    [
+     "bombay",
+     "dli.csl.4112",
+     "H.D. a summary settlemrnt of sliensted revenues Bombay residenchy S.C.L.",
+     "1859",
+     125
+    ],
+    [
+     "bombay",
+     "dli.csl.4120",
+     "Papers relative to the revision of the rates of assessment on the expiration of the first settlement in the old Ranebennur Taluka of the Harwar collectorate",
+     "1883",
+     74
+    ],
+    [
+     "bombay",
+     "dli.csl.4124",
+     "Selection from the record of the Bombay government papers fores land in Bombay",
+     "1854",
+     68
+    ],
+    [
+     "bombay",
+     "dli.csl.4142",
+     "Letters relating to assessment of Lohara and Wurrungaum Pergunnas and nine villages in Challisgaum Talooka: with two maps and one diagram",
+     "1866",
+     114
+    ],
+    [
+     "bombay",
+     "dli.csl.4149",
+     "Correspondence regabd1ng city surveys in Gujarat, under act IV, 1868 (Bombay)",
+     "1962",
+     171
+    ],
+    [
+     "bombay",
+     "dli.csl.4150",
+     "Report on the revision of land assessment in the Qomergaum peita of the Sunjaun talooka, Tanna collectorate",
+     "1865",
+     18
+    ],
+    [
+     "bombay",
+     "dli.csl.4161",
+     "A.D. dettlrment of Badin taluba",
+     "1886",
+     30
+    ],
+    [
+     "bombay",
+     "dli.csl.4171",
+     "Bombay settlemlent reports Indee and Hooblee talukas of the Kulladgee and Dharwar collt.",
+     "1875",
+     344
+    ],
+    [
+     "bombay",
+     "dli.csl.4185",
+     "Bombay settlement report vol I, 1863",
+     "1863",
+     1502
+    ],
+    [
+     "bombay",
+     "dli.csl.4224",
+     "Papers regarding the revenue settlement effected in the districts of Omerkote and Thurr, and on the condition and system of management of the Thurr and Parkur districts",
+     "1856",
+     126
+    ],
+    [
+     "bombay",
+     "dli.csl.4229",
+     "Irrigation settlement of the Katri Taluka of the Karachi district in the Province of Sind",
+     "1889",
+     25
+    ],
+    [
+     "bombay",
+     "dli.csl.4231",
+     "Papers relative to the introduction of revised rates of assessment into the Chikodee and Bedee Talookas, and part of the Padshapoor Talooka, all of the Belgaum collectorate: with an appendis bringing up the revenue history of thes",
+     "1871",
+     102
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-18",
+   "volumes": [
+    [
+     "frUS",
+     "frus1945v05",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume V, Europe",
+     "1945",
+     1088
+    ],
+    [
+     "frUS",
+     "frus1945v06",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume VI, The British Commonwealth, The Far East",
+     "1945",
+     1042
+    ],
+    [
+     "frUS",
+     "frus1945v07",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume VII, The Far East, China",
+     "1945",
+     1155
+    ],
+    [
+     "frUS",
+     "frus1945v08",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume VIII, The Near East and Africa",
+     "1945",
+     1294
+    ],
+    [
+     "frUS",
+     "frus1945v09",
+     "Foreign Relations of the United States, Diplomatic Papers , 1945, Volume IX, The American Republics",
+     "1945",
+     1216
+    ],
+    [
+     "frUS",
+     "frus1946v01",
+     "Foreign Relations of the United States , 1946, Volume I, General; the United Nations",
+     "1946",
+     796
+    ],
+    [
+     "frUS",
+     "frus1946v02",
+     "Foreign Relations of the United States , 1946, Volume II, Council of Foreign Ministers",
+     "1946",
+     420
+    ],
+    [
+     "frUS",
+     "frus1946v03",
+     "Foreign Relations of the United States , 1946, Volume III, Paris Peace Conference: Proceedings",
+     "1946",
+     334
+    ],
+    [
+     "frUS",
+     "frus1946v04",
+     "Foreign Relations of the United States , 1946, Volume IV, Paris Peace Conference: Documents",
+     "1946",
+     347
+    ],
+    [
+     "frUS",
+     "frus1946v05",
+     "Foreign Relations of the United States , 1946, Volume V, The British Commonwealth, Western and Central Europe",
+     "1946",
+     747
+    ],
+    [
+     "frUS",
+     "frus1946v06",
+     "Foreign Relations of the United States , 1946, Volume VI, Eastern Europe, The Soviet Union",
+     "1946",
+     692
+    ],
+    [
+     "frUS",
+     "frus1946v07",
+     "Foreign Relations of the United States , 1946, Volume VII, The Near East and Africa",
+     "1946",
+     731
+    ],
+    [
+     "frUS",
+     "frus1946v08",
+     "Foreign Relations of the United States , 1946, Volume VIII, The Far East",
+     "1946",
+     880
+    ],
+    [
+     "frUS",
+     "frus1946v09",
+     "Foreign Relations of the United States , 1946, Volume IX, The Far East: China",
+     "1946",
+     752
+    ],
+    [
+     "frUS",
+     "frus1946v10",
+     "Foreign Relations of the United States , 1946, Volume X, The Far East: China",
+     "1946",
+     1111
+    ],
+    [
+     "frUS",
+     "frus1946v11",
+     "Foreign Relations of the United States , 1946, Volume XI, The American Republics",
+     "1946",
+     1135
+    ],
+    [
+     "frUS",
+     "frus1947v01",
+     "Foreign Relations of the United States , 1947, Volume I, General; The United Nations",
+     "1947",
+     540
+    ],
+    [
+     "frUS",
+     "frus1947v02",
+     "Foreign Relations of the United States , 1947, Volume II, Council of Foreign Ministers; Germany and Austria",
+     "1947",
+     570
+    ],
+    [
+     "frUS",
+     "frus1947v03",
+     "Foreign Relations of the United States , 1947, Volume III, The British Commonwealth; Europe",
+     "1947",
+     745
+    ],
+    [
+     "frUS",
+     "frus1947v04",
+     "Foreign Relations of the United States , 1947, Volume IV, Eastern Europe; The Soviet Union",
+     "1947",
+     583
+    ],
+    [
+     "frUS",
+     "frus1947v05",
+     "Foreign Relations of the United States , 1947, Volume V, The Near East and Africa",
+     "1947",
+     936
+    ],
+    [
+     "frUS",
+     "frus1947v06",
+     "Foreign Relations of the United States , 1947, Volume VI, The Far East",
+     "1947",
+     909
+    ],
+    [
+     "frUS",
+     "frus1947v07",
+     "Foreign Relations of the United States , 1947, Volume VII, The Far East: China",
+     "1947",
+     1164
+    ],
+    [
+     "frUS",
+     "frus1947v08",
+     "Foreign Relations of the United States , 1947, Volume VIII, The American Republics",
+     "1947",
+     915
+    ],
+    [
+     "frUS",
+     "frus1948v01p1",
+     "Foreign Relations of the United States , 1948, Volume I, Part 1, General; the United Nations",
+     "1948",
+     273
+    ],
+    [
+     "frUS",
+     "frus1948v01p2",
+     "Foreign Relations of the United States , 1948, Volume I, Part 2, General; the United Nations",
+     "1948",
+     263
+    ],
+    [
+     "frUS",
+     "frus1948v02",
+     "Foreign Relations of the United States , 1948, Volume II, Germany and Austria",
+     "1948",
+     857
+    ],
+    [
+     "frUS",
+     "frus1948v03",
+     "Foreign Relations of the United States , 1948, Volume III, Western Europe",
+     "1948",
+     688
+    ],
+    [
+     "frUS",
+     "frus1948v04",
+     "Foreign Relations of the United States , 1948, Volume IV, Eastern Europe; The Soviet Union",
+     "1948",
+     733
+    ],
+    [
+     "frUS",
+     "frus1948v05p1",
+     "Foreign Relations of the United States , 1948, Volume V, Part 1, The Near East, South Asia, and Africa",
+     "1948",
+     414
+    ],
+    [
+     "frUS",
+     "frus1948v05p2",
+     "Foreign Relations of the United States , 1948, Volume V, Part 2, The Near East, South Asia, and Africa",
+     "1948",
+     861
+    ],
+    [
+     "frUS",
+     "frus1948v06",
+     "Foreign Relations of the United States , 1948, Volume VI, The Far East and Australasia",
+     "1948",
+     931
+    ],
+    [
+     "frUS",
+     "frus1948v07",
+     "Foreign Relations of the United States , 1948, Volume VII, The Far East: China",
+     "1948",
+     792
+    ],
+    [
+     "frUS",
+     "frus1948v08",
+     "Foreign Relations of the United States , 1948, Volume VIII, The Far East: China",
+     "1948",
+     894
+    ],
+    [
+     "frUS",
+     "frus1948v09",
+     "Foreign Relations of the United States , 1948, Volume IX, The Western Hemisphere",
+     "1948",
+     543
+    ],
+    [
+     "frUS",
+     "frus1949v01",
+     "Foreign Relations of the United States , 1949, Volume I, National Security Affairs, Foreign Economic Policy",
+     "1949",
+     322
+    ],
+    [
+     "frUS",
+     "frus1949v02",
+     "Foreign Relations of the United States , 1949, Volume II, The United Nations; The Western Hemisphere",
+     "1949",
+     490
+    ],
+    [
+     "frUS",
+     "frus1949v03",
+     "Foreign Relations of the United States , 1949, Volume III, Council of Foreign Ministers; Germany and Austria",
+     "1949",
+     661
+    ],
+    [
+     "frUS",
+     "frus1949v04",
+     "Foreign Relations of the United States , 1949, Volume IV, Western Europe",
+     "1949",
+     460
+    ],
+    [
+     "frUS",
+     "frus1949v05",
+     "Foreign Relations of the United States , 1949, Volume V, Eastern Europe; The Soviet Union",
+     "1949",
+     602
+    ],
+    [
+     "frUS",
+     "frus1949v06",
+     "Foreign Relations of the United States , 1949, Volume VI, The Near East, South Asia, and Africa",
+     "1949",
+     1242
+    ],
+    [
+     "frUS",
+     "frus1949v07p1",
+     "Foreign Relations of the United States , 1949, Volume VII, Part 1, The Far East and Australasia",
+     "1949",
+     423
+    ],
+    [
+     "frUS",
+     "frus1949v07p2",
+     "Foreign Relations of the United States , 1949, Volume VII, Part 2, The Far East and Australasia",
+     "1949",
+     387
+    ],
+    [
+     "frUS",
+     "frus1949v08",
+     "Foreign Relations of the United States , 1949, Volume VIII, The Far East: China",
+     "1949",
+     1698
+    ],
+    [
+     "frUS",
+     "frus1949v09",
+     "Foreign Relations of the United States , 1949, Volume IX, The Far East: China",
+     "1949",
+     1463
+    ],
+    [
+     "frUS",
+     "frus1950v01",
+     "Foreign Relations of the United States , 1950, Volume I, National Security Affairs; Foreign Economic Policy",
+     "1950",
+     336
+    ],
+    [
+     "frUS",
+     "frus1950v02",
+     "Foreign Relations of the United States , 1950, Volume II, The United Nations; The Western Hemisphere",
+     "1950",
+     531
+    ],
+    [
+     "frUS",
+     "frus1950v03",
+     "Foreign Relations of the United States , 1950, Volume III, Western Europe",
+     "1950",
+     745
+    ],
+    [
+     "frUS",
+     "frus1950v04",
+     "Foreign Relations of the United States , 1950, Volume IV, Central and Eastern Europe; The Soviet Union",
+     "1950",
+     873
+    ],
+    [
+     "frUS",
+     "frus1950v05",
+     "Foreign Relations of the United States , 1950, Volume V, The Near East, South Asia, and Africa",
+     "1950",
+     988
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-19",
+   "volumes": [
+    [
+     "bplarchindex",
+     "drawer-001-index",
+     "Drawer 001 Index",
+     "",
+     500
+    ],
+    [
+     "nlmpublications",
+     "00110700R.nlm.nih.gov",
+     "A guide to the preparation of exhibits",
+     "1957",
+     14
+    ],
+    [
+     "jcbargentina",
+     "acabamosderecibi00unkn",
+     "Acabamos de recibir del general en xefe del exército de la banda oriental la plausible noticia que refiere el parte siguiente, y para no retardala al público en el plausible dia de hoy, se omitem otras particularidades que se refe",
+     "1811",
+     16
+    ],
+    [
+     "jcbperu",
+     "aclamacionfestiv00torr",
+     "Aclamacion festiva de la muy noble imperial villa de Potosi, en la dignissima promocion del Excmo. señor maestro don fray Diego Morzillo, Rubio, y Auñon, : obispo de Nicaragua, y de la Paz, arçobispo de las Charcas, al govierno de",
+     "1716",
+     72
+    ],
+    [
+     "jcbhaiti",
+     "acteducorpslgi00fran",
+     "Acte du corps législatif, non sujet à la sanction du Roi, relatif aux sieurs Maudenoin, Behague, Clugny & Darot. : Donné a Paris, le 4 juillet 1792, l'an 4° de la liberté",
+     "1792",
+     8
+    ],
+    [
+     "jcbchile",
+     "3demayoconciudad00unos",
+     "3 de mayo. Conciudadanos",
+     "1829",
+     4
+    ],
+    [
+     "jcbcolombia",
+     "actadelajuntacal00colo",
+     "Acta de la Junta Calificadora de Elecciones",
+     "1828",
+     8
+    ],
+    [
+     "jcburuguay",
+     "bandoelgobiernoe00prov",
+     "Bando. El gobierno executivo de las Provincias del Rio de la Plata á nombre de S. M. el Sr. D. Fernando VII. : Todos los delitos, asi como las virtudes, tienen por desgracia sus 'epocas. .",
+     "1811",
+     12
+    ],
+    [
+     "jcbvenezuela",
+     "actadelainstalac00vene",
+     "Acta de la instalacion del segundo Congreso Nacional de Venezuela, :",
+     "1819",
+     8
+    ],
+    [
+     "jcbecuador",
+     "actasolemneconqu00quit",
+     "Acta solemne con que el Departamento de Quito se incorporó á la República de Colombia",
+     "1822",
+     12
+    ],
+    [
+     "jcbpuertorico",
+     "conelobjetodease00ramr",
+     "Con el objeto de asegurar la subministracion de carne para la tropa y guarnicion de esta plaza",
+     "1817",
+     4
+    ],
+    [
+     "jcbparaguay",
+     "instruccionpract00garr",
+     "Instruccion practica para ordenar santamente la vidà; que ofrece el P. Antonio Garriga de la Compania de Iesus. Como brebe memorial, y recuerdo à los que hazen los exercicios espirituales de S. Ignacio de Loyola fundador de la mis",
+     "1713",
+     134
+    ],
+    [
+     "jcbfrench",
+     "abregdelaspherea00moit",
+     "Abregé de la sphere. : Avec les tables de declinaison et d'ascension droite du soleil et des etoilles les plus notables en usage jusqu'en l'an 1720. Avec les tables des marées, des amplitudes, des refractions, des latitudes & long",
+     "1701",
+     63
+    ],
+    [
+     "jcbindigenous",
+     "accountofabipone04dobr",
+     "An account of the Abipones, an equestrian people of Paraguay.",
+     "1822",
+     464
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "a-closer-look-technical-and-art-historical-studies-on-works-by-van-gogh-and-gauguin",
+     "A closer look : technical and art-historical studies on works by Van Gogh and Gauguin",
+     "1991",
+     130
+    ],
+    [
+     "romarchives",
+     "sc62samuelwilmotfonds",
+     "SC 62, Samuel Wilmot Fonds: Letterbook, 1886-1889",
+     "",
+     945
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-000073752-19375",
+     "Trois quatuors pour deux violons, alto & violoncelle op. 20, no. II",
+     "1826",
+     21
+    ],
+    [
+     "kingscollegelondon",
+     "b21291743",
+     "The domestic guide in cases of insanity [electronic resource] : pointing out the causes, means of preventing, and proper treatment, of that disorder",
+     "1805",
+     274
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis01unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     250
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS018Ms0010",
+     "Paul Vidal de la Blache. Cours de géographie",
+     "",
+     342
+    ],
+    [
+     "nationalarchivesboston",
+     "10samuelsgreenvw00usci",
+     "10. Samuel S. Green -v- William Bishop, USCC-MA, Oct 1859",
+     "1839",
+     717
+    ],
+    [
+     "cardiffuniversitycollection",
+     "101-19-2-1-1-1a",
+     "Programme of the opening of the Drapers Library, 1909",
+     "1909",
+     16
+    ],
+    [
+     "kerala-archives",
+     "01-merged_202606",
+     "Malankara Sabhayude Samunnatha Saradhikal (Church History from AD 52-2012)",
+     "",
+     1072
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -3382,6 +4222,7 @@
   "koten-00069a63-44d4-05b7-7478-08341e187b60": 1798202407,
   "1.NewTestament": 1798202407,
   "2015.507633.-the-navayats-text": 1798202407,
-  "48.-goudin-to-great-britain-war-office": 1798202407
+  "48.-goudin-to-great-britain-war-office": 1798202407,
+  "matsunami-0585a340-5f5d-7697-099d-80c46b9a82ea": 1798204418
  }
 }
