@@ -5046,6 +5046,741 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-23",
+   "volumes": [
+    [
+     "bombay",
+     "dli.ministry.08149",
+     "Gazetteer of the Bombay Presidency Volume XIV : Thana Places of Interest",
+     "2000",
+     450
+    ],
+    [
+     "bombay",
+     "dli.ministry.08150",
+     "Gazetteer of the Bombay Presidency Volume XV Part II : Kanara",
+     "1883",
+     371
+    ],
+    [
+     "bombay",
+     "dli.ministry.08151",
+     "Gazetteer of the Bombay Presidency Volume XVIII Part I Poona",
+     "1885",
+     582
+    ],
+    [
+     "bombay",
+     "dli.ministry.08152",
+     "Gazetteer of the Bombay Presidency Volume XXII Dharwar Under Government Orders",
+     "1884",
+     839
+    ],
+    [
+     "bombay",
+     "dli.ministry.08153",
+     "Gazetteer of the Bombay Presidency Volume XXVII",
+     "1904",
+     414
+    ],
+    [
+     "bombay",
+     "dli.ministry.08154",
+     "Gazetteer of the Bombay Presidency",
+     "1879",
+     368
+    ],
+    [
+     "bombay",
+     "dli.ministry.08247",
+     "Imperial Gazetteer of India Provincial Series Bombay Presidency Vol. II",
+     "1909",
+     693
+    ],
+    [
+     "bombay",
+     "dli.ministry.10379",
+     "Bombay settlement report vol I, 1863",
+     "1863",
+     1502
+    ],
+    [
+     "bombay",
+     "dli.ministry.11964",
+     "A digest of the Hindu law of inheritance, partition and adoption; embodying the replies of the sâstris in the courts of the Bombay Presidency",
+     "1884",
+     1542
+    ],
+    [
+     "bombay",
+     "dli.ministry.13318",
+     "Gazetteer of the Bombay presidency",
+     "1885",
+     509
+    ],
+    [
+     "bombay",
+     "dli.ministry.13319",
+     "Gazetteer of the Bombay presidency",
+     "1879",
+     342
+    ],
+    [
+     "bombay",
+     "dli.ministry.13320",
+     "Gazetteer of the Bombay presidency",
+     "1883",
+     703
+    ],
+    [
+     "bombay",
+     "dli.ministry.13321",
+     "Gazetteer of the Bombay presidency",
+     "1884",
+     774
+    ],
+    [
+     "bombay",
+     "dli.ministry.13322",
+     "Gazetteer of the Bombay presidency",
+     "1885",
+     700
+    ],
+    [
+     "bombay",
+     "dli.ministry.13323",
+     "Gazetteer of the Bombay presidency",
+     "1884",
+     553
+    ],
+    [
+     "bombay",
+     "dli.ministry.13324",
+     "Gazetteer of the Bombay presidency",
+     "1884",
+     856
+    ],
+    [
+     "bombay",
+     "dli.ministry.13325",
+     "Gazetteer of the Bombay presidency",
+     "",
+     640
+    ],
+    [
+     "bombay",
+     "dli.ministry.13326",
+     "Gazetteer of the Bombay presidency",
+     "1877",
+     600
+    ],
+    [
+     "bombay",
+     "dli.ministry.13327",
+     "Gazetteer of the Bombay presidency",
+     "1880",
+     478
+    ],
+    [
+     "bombay",
+     "dli.ministry.13328",
+     "Gazetteer of the Bombay presidency",
+     "1880",
+     290
+    ],
+    [
+     "bombay",
+     "dli.ministry.13329",
+     "Gazetteer of the Bombay presidency",
+     "1883",
+     652
+    ],
+    [
+     "bombay",
+     "dli.ministry.13330",
+     "Gazetteer of the Bombay presidency",
+     "1901",
+     642
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-24",
+   "volumes": [
+    [
+     "frUS",
+     "frus1955-57v07",
+     "Foreign Relations of the United States , 1955–1957, Volume VII, American Republics: Central and South America",
+     "1955",
+     596
+    ],
+    [
+     "frUS",
+     "frus1955-57v08",
+     "Foreign Relations of the United States , 1955–1957, Volume VIII, South Asia",
+     "1955",
+     224
+    ],
+    [
+     "frUS",
+     "frus1955-57v09",
+     "Foreign Relations of the United States , 1955–1957, Volume IX, Foreign Economic Policy; Foreign Information Program",
+     "1955",
+     209
+    ],
+    [
+     "frUS",
+     "frus1955-57v10",
+     "Foreign Relations of the United States , 1955–1957, Volume X, Foreign Aid and Economic Defense Policy",
+     "1955",
+     282
+    ],
+    [
+     "frUS",
+     "frus1955-57v11",
+     "Foreign Relations of the United States , 1955–1957, Volume XI, United Nations and General International Matters",
+     "1955",
+     361
+    ],
+    [
+     "frUS",
+     "frus1955-57v12",
+     "Foreign Relations of the United States , 1955–1957, Volume XII, Near East Region; Iran; Iraq",
+     "1955",
+     464
+    ],
+    [
+     "frUS",
+     "frus1955-57v13",
+     "Foreign Relations of the United States , 1955–1957, Volume XIII, Near East: Jordan-Yemen",
+     "1955",
+     435
+    ],
+    [
+     "frUS",
+     "frus1955-57v14",
+     "Foreign Relations of the United States , 1955–1957, Volume XIV, Arab-Israeli Dispute, 1955",
+     "1955",
+     473
+    ],
+    [
+     "frUS",
+     "frus1955-57v15",
+     "Foreign Relations of the United States , 1955–1957, Volume XV, Arab-Israeli Dispute, January 1–July 26, 1956",
+     "1955",
+     511
+    ],
+    [
+     "frUS",
+     "frus1955-57v16",
+     "Foreign Relations of the United States , 1955–1957, Volume XVI, Suez Crisis, July 26–December 31, 1956",
+     "1955",
+     671
+    ],
+    [
+     "frUS",
+     "frus1955-57v17",
+     "Foreign Relations of the United States , 1955–1957, Volume XVII, Arab-Israeli Dispute, 1957",
+     "1955",
+     427
+    ],
+    [
+     "frUS",
+     "frus1955-57v18",
+     "Foreign Relations of the United States , 1955–1957, Volume XVIII, Africa",
+     "1955",
+     322
+    ],
+    [
+     "frUS",
+     "frus1955-57v19",
+     "Foreign Relations of the United States , 1955–1957, Volume XIX, National Security Policy",
+     "1955",
+     174
+    ],
+    [
+     "frUS",
+     "frus1955-57v20",
+     "Foreign Relations of the United States , 1955–1957, Volume XX, Regulation of Armaments; Atomic Energy",
+     "1955",
+     317
+    ],
+    [
+     "frUS",
+     "frus1955-57v21",
+     "Foreign Relations of the United States , 1955–1957, Volume XXI, East Asian Security; Cambodia; Laos",
+     "1955",
+     516
+    ],
+    [
+     "frUS",
+     "frus1955-57v22",
+     "Foreign Relations of the United States , 1955–1957, Volume XXII, Southeast Asia",
+     "1955",
+     532
+    ],
+    [
+     "frUS",
+     "frus1955-57v23p1",
+     "Foreign Relations of the United States , 1955–1957, Volume XXIII, Part 1, Japan",
+     "1955",
+     255
+    ],
+    [
+     "frUS",
+     "frus1955-57v23p2",
+     "Foreign Relations of the United States , 1955–1957, Volume XXIII, Part 2, Korea",
+     "1955",
+     265
+    ],
+    [
+     "frUS",
+     "frus1955-57v24",
+     "Foreign Relations of the United States , 1955–1957, Volume XXIV, Soviet Union, Eastern Mediterranean",
+     "1955",
+     374
+    ],
+    [
+     "frUS",
+     "frus1955-57v25",
+     "Foreign Relations of the United States , 1955–1957, Volume XXV, Eastern Europe",
+     "1955",
+     281
+    ],
+    [
+     "frUS",
+     "frus1955-57v26",
+     "Foreign Relations of the United States , 1955–1957, Volume XXVI, Central and Southeastern Europe",
+     "1955",
+     324
+    ],
+    [
+     "frUS",
+     "frus1955-57v27",
+     "Foreign Relations of the United States , 1955–1957, Volume XXVII, Western Europe and Canada",
+     "1955",
+     379
+    ],
+    [
+     "frUS",
+     "frus1958-60v01",
+     "Foreign Relations of the United States , 1958–1960, Volume I, Vietnam",
+     "1958",
+     274
+    ],
+    [
+     "frUS",
+     "frus1958-60v02",
+     "Foreign Relations of the United States , 1958–1960, Volume II, United Nations and General International Matters",
+     "1958",
+     479
+    ],
+    [
+     "frUS",
+     "frus1958-60v03",
+     "Foreign Relations of the United States , 1958–1960, Volume III, National Security Policy; Arms Control and Disarmament",
+     "1958",
+     265
+    ],
+    [
+     "frUS",
+     "frus1958-60v03mSupp",
+     "Foreign Relations of the United States , 1958–1960, Volume III, Microfiche Supplement, National Security Policy; Arms Control and Disarmament",
+     "1958",
+     608
+    ],
+    [
+     "frUS",
+     "frus1958-60v04",
+     "Foreign Relations of the United States , 1958–1960, Volume IV, Foreign Economic Policy",
+     "1958",
+     350
+    ],
+    [
+     "frUS",
+     "frus1958-60v05",
+     "Foreign Relations of the United States , 1958–1960, Volume V, American Republics",
+     "1958",
+     351
+    ],
+    [
+     "frUS",
+     "frus1958-60v05mSupp",
+     "Foreign Relations of the United States , 1958–1960, Volume V, Microfiche Supplement, American Republics",
+     "1958",
+     628
+    ],
+    [
+     "frUS",
+     "frus1958-60v06",
+     "Foreign Relations of the United States , 1958–1960, Volume VI, Cuba",
+     "1958",
+     629
+    ],
+    [
+     "frUS",
+     "frus1958-60v07p1",
+     "Foreign Relations of the United States , 1958–1960, Volume VII, Part 1, Western European Integration and Security, Canada",
+     "1958",
+     323
+    ],
+    [
+     "frUS",
+     "frus1958-60v07p2",
+     "Foreign Relations of the United States , 1958–1960, Volume VII, Part 2, Western Europe",
+     "1958",
+     392
+    ],
+    [
+     "frUS",
+     "frus1958-60v08",
+     "Foreign Relations of the United States , 1958–1960, Volume VIII, Berlin Crisis, 1958–1959",
+     "1958",
+     507
+    ],
+    [
+     "frUS",
+     "frus1958-60v09",
+     "Foreign Relations of the United States , 1958–1960, Volume IX, Berlin Crisis, 1959–1960; Germany; Austria",
+     "1958",
+     332
+    ],
+    [
+     "frUS",
+     "frus1958-60v10p1",
+     "Foreign Relations of the United States , 1958–1960, Volume X, Part 1, Eastern Europe Region; Soviet Union; Cyprus",
+     "1958",
+     363
+    ],
+    [
+     "frUS",
+     "frus1958-60v10p2",
+     "Foreign Relations of the United States , 1958–1960, Volume X, Part 2, Eastern Europe; Finland; Greece; Turkey",
+     "1958",
+     381
+    ],
+    [
+     "frUS",
+     "frus1958-60v11",
+     "Foreign Relations of the United States , 1958–1960, Volume XI, Lebanon and Jordan",
+     "1958",
+     415
+    ],
+    [
+     "frUS",
+     "frus1958-60v13",
+     "Foreign Relations of the United States , 1958–1960, Volume XIII, Arab-Israeli Dispute; United Arab Republic; North Africa",
+     "1958",
+     427
+    ],
+    [
+     "frUS",
+     "frus1958-60v14",
+     "Foreign Relations of the United States , 1958–1960, Volume XIV, Africa",
+     "1958",
+     355
+    ],
+    [
+     "frUS",
+     "frus1958-60v15",
+     "Foreign Relations of the United States , 1958–1960, Volume XV, South and Southeast Asia",
+     "1958",
+     577
+    ],
+    [
+     "frUS",
+     "frus1958-60v16",
+     "Foreign Relations of the United States , 1958–1960, Volume XVI, East Asia-Pacific Region; Cambodia; Laos",
+     "1958",
+     498
+    ],
+    [
+     "frUS",
+     "frus1958-60v17",
+     "Foreign Relations of the United States , 1958–1960, Volume XVII, Indonesia",
+     "1958",
+     296
+    ],
+    [
+     "frUS",
+     "frus1958-60v18",
+     "Foreign Relations of the United States , 1958–1960, Volume XVIII, Japan; Korea",
+     "1958",
+     336
+    ],
+    [
+     "frUS",
+     "frus1958-60v19",
+     "Foreign Relations of the United States , 1958–1960, Volume XIX, China",
+     "1958",
+     404
+    ],
+    [
+     "frUS",
+     "frus1961-63v01",
+     "Foreign Relations of the United States , 1961–1963, Volume I, Vietnam, 1961",
+     "1961",
+     343
+    ],
+    [
+     "frUS",
+     "frus1961-63v02",
+     "Foreign Relations of the United States , 1961–1963, Volume II, Vietnam, 1962",
+     "1961",
+     334
+    ],
+    [
+     "frUS",
+     "frus1961-63v03",
+     "Foreign Relations of the United States , 1961–1963, Volume III, Vietnam, January–August 1963",
+     "1961",
+     309
+    ],
+    [
+     "frUS",
+     "frus1961-63v04",
+     "Foreign Relations of the United States , 1961–1963, Volume IV, Vietnam, August–December 1963",
+     "1961",
+     383
+    ],
+    [
+     "frUS",
+     "frus1961-63v05",
+     "Foreign Relations of the United States , 1961–1963, Volume V, Soviet Union",
+     "1961",
+     390
+    ],
+    [
+     "frUS",
+     "frus1961-63v06",
+     "Foreign Relations of the United States , 1961–1963, Volume VI, Kennedy-Khrushchev Exchanges",
+     "1961",
+     120
+    ],
+    [
+     "frUS",
+     "frus1961-63v07",
+     "Foreign Relations of the United States , 1961–1963, Volume VII, Arms Control and Disarmament",
+     "1961",
+     375
+    ],
+    [
+     "frUS",
+     "frus1961-63v07-09mSupp",
+     "Foreign Relations of the United States , 1961–1963, Volumes VII, VIII, IX, Microfiche Supplement, Arms Control; National Security Policy; Foreign Economic Policy",
+     "1961",
+     484
+    ],
+    [
+     "frUS",
+     "frus1961-63v08",
+     "Foreign Relations of the United States , 1961–1963, Volume VIII, National Security Policy",
+     "1961",
+     154
+    ],
+    [
+     "frUS",
+     "frus1961-63v09",
+     "Foreign Relations of the United States , 1961–1963, Volume IX, Foreign Economic Policy",
+     "1961",
+     365
+    ],
+    [
+     "frUS",
+     "frus1961-63v10",
+     "Foreign Relations of the United States , 1961–1963, Volume X, Cuba, January 1961–September 1962",
+     "1961",
+     443
+    ],
+    [
+     "frUS",
+     "frus1961-63v10-12mSupp",
+     "Foreign Relations of the United States , 1961–1963, Volumes X/XI/XII, Microfiche Supplement, American Republics; Cuba 1961–1962; Cuban Missile Crisis and Aftermath",
+     "1961",
+     746
+    ],
+    [
+     "frUS",
+     "frus1961-63v11",
+     "Foreign Relations of the United States , 1961–1963, Volume XI, Cuban Missile Crisis and Aftermath",
+     "1961",
+     390
+    ],
+    [
+     "frUS",
+     "frus1961-63v12",
+     "Foreign Relations of the United States , 1961–1963, Volume XII, American Republics",
+     "1961",
+     434
+    ],
+    [
+     "frUS",
+     "frus1961-63v13",
+     "Foreign Relations of the United States , 1961–1963, Volume XIII, Western Europe and Canada",
+     "1961",
+     455
+    ],
+    [
+     "frUS",
+     "frus1961-63v14",
+     "Foreign Relations of the United States , 1961–1963, Volume XIV, Berlin Crisis, 1961–1962",
+     "1961",
+     317
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-25",
+   "volumes": [
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104386-277",
+     "Kitab-i tercüme-i Sihah il-Cevheri",
+     "1141",
+     680
+    ],
+    [
+     "dulturk",
+     "ahkmlevkaf0001me",
+     "Ahkâmü'l-evkaf",
+     "1889",
+     254
+    ],
+    [
+     "osulotbc",
+     "ahteriyikebir00ahte",
+     "Ahteri-yi kebir",
+     "1847",
+     720
+    ],
+    [
+     "libraryofcongress_southasia",
+     "aryavartaornorth00pand",
+     "The Aryavarta or northern India; a lecture delivered before the Madras native gentlemen in Pachchappas Hall, on the 25th May 1869. Redelivered before the Vizagapatam Educational Association on the 1st September 1869.",
+     "1870",
+     60
+    ],
+    [
+     "statelibraryofqueensland",
+     "1889QuarterlyListOfOfficersOfTheQueenslandDefenceForceIncludingVolunteersReservesAndRifleClubs",
+     "1889 Quarterly List Of Officers Of The Queensland Defence Force Including Volunteers Reserves And Rifle Clubs",
+     "1889",
+     24
+    ],
+    [
+     "bplscarwm",
+     "accountforgenera00cher",
+     "Account for General George Reid for taking Moses Bamford to the Exeter Goal [manuscript]",
+     "1794",
+     2
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno1301hash",
+     "Kitāb-i haftah, no. 13-16",
+     "1961",
+     766
+    ],
+    [
+     "jcbportugalbrazil",
+     "academiamariales00crav",
+     "Academia marial, e sermão",
+     "1677",
+     32
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-21018",
+     "日本の蚜蟲(一)",
+     "1921",
+     17
+    ],
+    [
+     "kashijangamwadimath",
+     "399_rprashna-upanishad-gita-press-jangamwadi-math-collection_",
+     "Prashna Upanishad Gita Press Jangamwadi Math Collection",
+     "",
+     137
+    ],
+    [
+     "canadahongkonglibrary",
+     "199798budgetcont00tsan",
+     "The 1997-98 Budget : Continuity in a Time of Change. ;",
+     "1997",
+     124
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "2006_01_107_2",
+     "Construction Labrouste, journaux et papiers divers. 1838-1850. 2- Presse 1842;1843",
+     "1842",
+     18
+    ],
+    [
+     "lshtmlibrary",
+     "b21351508",
+     "The prevention of malaria",
+     "1911",
+     806
+    ],
+    [
+     "edinburghcitylibraries",
+     "graysannualdirec18371838john",
+     "Gray's annual directory and Edinburgh almanac. 1837-38, eighteen thirty-seven being first after leap year.",
+     "1837",
+     512
+    ],
+    [
+     "kksu-ramtek-lib",
+     "aBRO_m-1866-sharangadhar-samhita-sutra-sthan-of-sharangadhar-ayurveda-kavikulguru-kal",
+     "M 1866 Sharangadhar Samhita Sutra Sthan Of Sharangadhar Ayurveda Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     33
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "18SharadaManuscriptsBeginningWithMaliniVijayottaraTantraSharadaRSktSJammuNo7",
+     "18 Sharada Manuscripts Beginning With Malini Vijayottara Tantra Sharada RSkt S Jammu No 7",
+     "",
+     550
+    ],
+    [
+     "indian-muslim-library",
+     "20220820_20220820_1012",
+     "The Broken Spell: Indian Storytelling and the Romance Genre in Persian and Urdu",
+     "2019",
+     325
+    ],
+    [
+     "bplarchindex",
+     "drawer-002-architect-ab-av_202206",
+     "Drawer 002 Architect AB AV",
+     "",
+     304
+    ],
+    [
+     "nlmpublications",
+     "0016410.nlm.nih.gov",
+     "Bibliography on sarcoidosis, 1878-1963",
+     "1964",
+     244
+    ],
+    [
+     "jcbargentina",
+     "actadelaincorpor00prov",
+     "Acta de la incorporacion del Territorio Oriental del Rio de la Plata al Estado de las Provincias-Unidas de Sud-America[.] : En la ciudad de Buenos-Ayres a ocho de diciembre de mil ochocientos diez y seis hallandose reunidos en la ",
+     "1816",
+     14
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -5087,6 +5822,17 @@
   "dli.ernet.735": 1798205986,
   "dli.ministry.08143": 1798205986,
   "00-a.-i.-kuprin-nuvele-1957": 1798205986,
-  "car_000289": 1798205986
+  "car_000289": 1798205986,
+  "dli.ministry.08910": 1798208035,
+  "dli.ministry.10378": 1798208035,
+  "dli.ministry.10381": 1798208035,
+  "dli.ministry.11538": 1798208035,
+  "dli.ministry.11540": 1798208035,
+  "dli.ministry.11653": 1795702435,
+  "dli.ministry.12652": 1798208035,
+  "koten-00e1f95d-5bd4-0b85-403e-b0eb6cd422d4": 1798208035,
+  "10.Psalter": 1798208035,
+  "ms-1.-a-to-adams-john": 1798208035,
+  "womans-era-1.1_202110": 1798208035
  }
 }
