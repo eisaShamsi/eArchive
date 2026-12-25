@@ -7573,6 +7573,671 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-32",
+   "volumes": [
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-03-PART-I",
+     "History of the Freedom Movement, Vol. 03, Part 1",
+     "1965",
+     734
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-03-PART-II",
+     "History of the Freedom Movement, Vol. 03, Part 2",
+     "1968",
+     535
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-03-PART-III",
+     "History of the Freedom Movement, Vol. 03, Part 3",
+     "1969",
+     785
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-03-PART-IV",
+     "History of the Freedom Movement, Vol. 03, Part 4",
+     "1973",
+     892
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-03-PART-V",
+     "History of the Freedom Movement, Vol. 03, Part 5",
+     "1975",
+     462
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-03-PART-VI",
+     "History of the Freedom Movement, Vol. 03, Part 6",
+     "1975",
+     865
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-03-PART-VII",
+     "History of the Freedom Movement, Vol. 03, Part 7",
+     "1975",
+     722
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-04",
+     "History of the Freedom Movement, Vol. 04",
+     "1977",
+     216
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-05",
+     "History of the Freedom Movement, Vol. 05",
+     "1977",
+     177
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-06",
+     "History of the Freedom Movement, Vol. 06",
+     "1978",
+     244
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-07",
+     "History of the Freedom Movement, Vol. 07",
+     "1978",
+     525
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-08-PART-I",
+     "History of the Freedom Movement, Vol. 08, Part 1",
+     "1978",
+     295
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-08-PART-II",
+     "History of the Freedom Movement, Vol. 08, Part 2",
+     "1978",
+     103
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-09",
+     "History of the Freedom Movement, Vol. 09",
+     "1980",
+     312
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-10",
+     "History of the Freedom Movement, Vol. 10",
+     "1982",
+     411
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-11",
+     "History of the Freedom Movement, Vol. 11",
+     "1991",
+     27
+    ],
+    [
+     "bombay",
+     "HindSwaraj.Source.VOL-12",
+     "History of the Freedom Movement, Vol. 12",
+     "1995",
+     143
+    ],
+    [
+     "bombay",
+     "HoveTours",
+     "Hove Tours",
+     "1855",
+     214
+    ],
+    [
+     "bombay",
+     "illustrative-modi-documents-bg-kunte-with-vt-gondil-and-hn-bakshi-mh-state-archives-1978",
+     "BG Kunte - Illustrative Modi Documents - With VT Gondil And HN Bakshi Maharashtra State Archives 1978",
+     "",
+     99
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.100701",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1891 - 92",
+     "1892",
+     98
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.101035",
+     "Police Reports Of The Bombay Presidency Including Province Of Sind For The Year 1882",
+     "1883",
+     331
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.101718",
+     "Bombay Legislative Council Debates",
+     "1925",
+     282
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.101883",
+     "Bombay Legislative Council Debates Vol Xi Tables Of Contents And Index",
+     "1924",
+     320
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.102479",
+     "The Bombay Government Gazettes July 6th To August 22 1922",
+     "1922",
+     424
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.102619",
+     "Selections From The Records Of The Bombay Government No. 14-29",
+     "1855",
+     720
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.103528",
+     "Bombay Legislative Council Debates Vol Xii Part I To Part Vi",
+     "1924",
+     216
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.105572",
+     "Gazetteer Of The Bombay Presidency Vol.xiii Pt.ii",
+     "1882",
+     368
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.105573",
+     "Gazetteer Of The Bombay Presidency Vol.xviii Pt.ii",
+     "1885",
+     539
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.105670",
+     "Census Of India 1921 Vol.8 Bombay Presidency Pt.3 (report And Tables-aden)",
+     "1923",
+     50
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.105674",
+     "Census Of India 1931 Vol.9 (cities Of The Bombay Presidency) Pt.1 Report, Pt.2 Statistical Tables",
+     "1933",
+     404
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.105805",
+     "Report Of The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1907",
+     "1907",
+     66
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106188",
+     "Gazetteer Of The Bombay Presidency Vol.i Pt.i",
+     "1896",
+     640
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106189",
+     "Gazetteer Of The Bombay Presidency Vol.ii",
+     "1877",
+     600
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106191",
+     "Gazetteer Of The Bombay Presidency Vol-v",
+     "1880",
+     478
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106198",
+     "Gazetteer Of The Bombay Presidency Vol.xv Pt.1",
+     "1883",
+     478
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106199",
+     "Gazetteer Of The Bombay Presidency Vol.xvi",
+     "1883",
+     703
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106200",
+     "Gazetteer Of The Bombay Presidency Vol-xix",
+     "1884",
+     774
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106201",
+     "Gazetteer Of The Bombay Presidency Vol.xviii Pt.iii",
+     "1885",
+     509
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106202",
+     "Gazetteer Of The Bombay Presidency Vol.xix",
+     "1885",
+     700
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106203",
+     "Gazetteer Of The Bombay Presidency Vol.xx",
+     "1884",
+     553
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.106206",
+     "Gazetteer Of The Bombay Presidency Vol.xii",
+     "1901",
+     856
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-33",
+   "volumes": [
+    [
+     "frUS",
+     "frus1977-80v13",
+     "Foreign Relations of the United States , 1977–1980, Volume XIII, China",
+     "1977",
+     328
+    ],
+    [
+     "frUS",
+     "frus1977-80v15",
+     "Foreign Relations of the United States , 1977–1980, Volume XV, Central America",
+     "1977",
+     496
+    ],
+    [
+     "frUS",
+     "frus1977-80v16",
+     "Foreign Relations of the United States , 1977–1980, Volume XVI, Southern Africa",
+     "1977",
+     375
+    ],
+    [
+     "frUS",
+     "frus1977-80v17p1",
+     "Foreign Relations of the United States , 1977–1980, Volume XVII, Part 1, Horn of Africa",
+     "1977",
+     110
+    ],
+    [
+     "frUS",
+     "frus1977-80v17p2",
+     "Foreign Relations of the United States , 1977–1980, Volume XVII, Part 2, Sub-Saharan Africa",
+     "1977",
+     181
+    ],
+    [
+     "frUS",
+     "frus1977-80v17p3",
+     "Foreign Relations of the United States , 1977–1980, Volume XVII, Part 3, North Africa",
+     "1977",
+     258
+    ],
+    [
+     "frUS",
+     "frus1977-80v19",
+     "Foreign Relations of the United States , 1977–1980, Volume XIX, South Asia",
+     "1977",
+     485
+    ],
+    [
+     "frUS",
+     "frus1977-80v20",
+     "Foreign Relations of the United States , 1977–1980, Volume XX, Eastern Europe",
+     "1977",
+     301
+    ],
+    [
+     "frUS",
+     "frus1977-80v21",
+     "Foreign Relations of the United States , 1977–1980, Volume XXI, Cyprus; Turkey; Greece",
+     "1977",
+     212
+    ],
+    [
+     "frUS",
+     "frus1977-80v22",
+     "Foreign Relations of the United States , 1977–1980, Volume XXII, Southeast Asia and the Pacific",
+     "1977",
+     335
+    ],
+    [
+     "frUS",
+     "frus1977-80v23",
+     "Foreign Relations of the United States , 1977–1980, Volume XXIII, Mexico, Cuba, and the Caribbean",
+     "1977",
+     379
+    ],
+    [
+     "frUS",
+     "frus1977-80v24",
+     "Foreign Relations of the United States , 1977–1980, Volume XXIV, South America; Latin America Region",
+     "1977",
+     372
+    ],
+    [
+     "frUS",
+     "frus1977-80v26",
+     "Foreign Relations of the United States , 1977–1980, Volume XXVI, Arms Control and Nonproliferation",
+     "1977",
+     501
+    ],
+    [
+     "frUS",
+     "frus1977-80v27",
+     "Foreign Relations of the United States , 1977–1980, Volume XXVII, Western Europe",
+     "1977",
+     100
+    ],
+    [
+     "frUS",
+     "frus1977-80v28",
+     "Foreign Relations of the United States , 1977–1980, Volume XXVIII, Organization and Management of Foreign Policy",
+     "1977",
+     249
+    ],
+    [
+     "frUS",
+     "frus1977-80v29",
+     "Foreign Relations of the United States , 1977–1980, Volume XXIX, Panama",
+     "1977",
+     277
+    ],
+    [
+     "frUS",
+     "frus1977-80v30",
+     "Foreign Relations of the United States , 1977–1980, Volume XXX, Public Diplomacy",
+     "1977",
+     215
+    ],
+    [
+     "frUS",
+     "frus1981-88v01",
+     "Foreign Relations of the United States , 1981–1988, Volume I, Foundations of Foreign Policy",
+     "1981",
+     338
+    ],
+    [
+     "frUS",
+     "frus1981-88v03",
+     "Foreign Relations of the United States , 1981–1988, Volume III, Soviet Union, January 1981–January 1983",
+     "1981",
+     260
+    ],
+    [
+     "frUS",
+     "frus1981-88v04",
+     "Foreign Relations of the United States , 1981–1988, Volume IV, Soviet Union, January 1983–March 1985",
+     "1981",
+     388
+    ],
+    [
+     "frUS",
+     "frus1981-88v05",
+     "Foreign Relations of the United States , 1981–1988, Volume V, Soviet Union, March 1985–October 1986",
+     "1981",
+     312
+    ],
+    [
+     "frUS",
+     "frus1981-88v06",
+     "Foreign Relations of the United States , 1981–1988, Volume VI, Soviet Union, October 1986–January 1989",
+     "1981",
+     183
+    ],
+    [
+     "frUS",
+     "frus1981-88v10",
+     "Foreign Relations of the United States , 1981–1988, Volume X, Eastern Europe",
+     "1981",
+     429
+    ],
+    [
+     "frUS",
+     "frus1981-88v11",
+     "Foreign Relations of the United States , 1981–1988, Volume XI, START I",
+     "1981",
+     337
+    ],
+    [
+     "frUS",
+     "frus1981-88v13",
+     "Foreign Relations of the United States , 1981–1988, Volume XIII, Conflict in the South Atlantic, 1981–1984",
+     "1981",
+     452
+    ],
+    [
+     "frUS",
+     "frus1981-88v16",
+     "Foreign Relations of the United States , 1981–1988, Volume XVI, South America",
+     "1981",
+     88
+    ],
+    [
+     "frUS",
+     "frus1981-88v24",
+     "Foreign Relations of the United States , 1981–1988, Volume XXIV, North Africa",
+     "1981",
+     459
+    ],
+    [
+     "frUS",
+     "frus1981-88v38",
+     "Foreign Relations of the United States , 1981–1988, Volume XXXVIII, International Economic Development; International Debt; Foreign Assistance",
+     "1981",
+     400
+    ],
+    [
+     "frUS",
+     "frus1981-88v41",
+     "Foreign Relations of the United States , 1981–1988, Volume XLI, Global Issues II",
+     "1981",
+     376
+    ],
+    [
+     "frUS",
+     "frus1981-88v44p1",
+     "Foreign Relations of the United States , 1981–1988, Volume XLIV, Part 1, National Security Policy, 1985–1988",
+     "1981",
+     295
+    ],
+    [
+     "frUS",
+     "frus1989-92v31",
+     "Foreign Relations of the United States , 1989–1992, Volume XXXI, START I, 1989–1991",
+     "1989",
+     247
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-34",
+   "volumes": [
+    [
+     "bplscarwm",
+     "accountofdamaged00hanc",
+     "Account of damage done to the estate of John Hancock by the British army during Siege of Boston, total £4,732 [manuscript]",
+     "1777",
+     2
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno1401hash",
+     "Kitāb-i haftah, no. 1-4",
+     "1961",
+     716
+    ],
+    [
+     "jcbportugalbrazil",
+     "accrescentamento00lisb",
+     "Accrescentamento ao éco das vozes dos europeos emigrados de Pernambuco. : A dissidencia de huma, ou outra provincia provocada por máos cidadãos em qualquer nação contra o systema politico abraçado pela mesma nação conhece-se por f",
+     "1822",
+     10
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-21911",
+     "落花生栽培法",
+     "1944",
+     23
+    ],
+    [
+     "kashijangamwadimath",
+     "573_yatharva-ved-samhita-by-vedic-press-1927-jangamwadi-math-collection_",
+     "Atharva Ved Samhita By Vedic Press 1927 Jangamwadi Math Collection",
+     "",
+     308
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761076833433",
+     "Shi you rong qing lu = Friends sixty, 2002 / Li Bing Zhao.",
+     "2002",
+     180
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4AEASUP21_1_RES_1808_50_p.441-498",
+     "Mémoire sur les antiquités galloises",
+     "1808",
+     58
+    ],
+    [
+     "lshtmlibrary",
+     "b2135151x",
+     "The sources and modes of infection [electronic resource]",
+     "1912",
+     506
+    ],
+    [
+     "edinburghcitylibraries",
+     "underimmediatepa18601861prin",
+     "Under the immediate patronage of Francis Abbott, esquire…Post Office Edinburgh and Leith directory 1860-61",
+     "1860",
+     570
+    ],
+    [
+     "kksu-ramtek-lib",
+     "aCIY_m-823-karna-kutuhal-of-bhaskar-jyotish-kavikulguru-kalidas-sanskrit-university-ramtek-collectio",
+     "M 823 Karna Kutuhal Of Bhaskar Jyotish Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     18
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "6134RagDevShakhTalDevanagariMusic",
+     "6134 Rag Dev Shakh Tal Devanagari Music",
+     "",
+     1727
+    ],
+    [
+     "bplmanuscriptcatalog",
+     "ms-10.-biagiotti-to-blydenburgh",
+     "010 Biagiotti-Blydenburgh",
+     "",
+     2294
+    ],
+    [
+     "bplarchindex",
+     "drawer-003-architect-ba-bi",
+     "Drawer 003 Architect BA BI",
+     "",
+     502
+    ],
+    [
+     "nlmpublications",
+     "0025212.nlm.nih.gov",
+     "Facilities and services of the National Library of Medicine",
+     "1960",
+     20
+    ],
+    [
+     "jcbargentina",
+     "actadelcabildoab00buen",
+     "Acta del Cabildo abierto de hoy. En la ciudad de la Santisima Trinidad Puerto de Santa Maria de Buenos Aires a 3 de octubre de 1820: : hallandose reunido el pueblo el la iglesia de San Ignacio con el excmo Cabildo para continuar l",
+     "1820",
+     14
+    ],
+    [
+     "jcbperu",
+     "actacapituliprov00domi",
+     "Acta capituli provincialis huius Peruntinae Provinciae Sancti Joannis Baptistae in hoc nostro Sancti Thomae Aquinatis Limensi Collegio celebrati die 24. Julij anni Dni 1780. Sub A.R.P.N. Fr. Emmanuele Sanchez in sacra theologia ma",
+     "1780",
+     68
+    ],
+    [
+     "jcbhaiti",
+     "actprovidingforr00unit",
+     "An act providing for the relief of such of the inhabitants of Saint Domingo, resident within the United States, as may be found in want of support",
+     "1794",
+     6
+    ],
+    [
+     "jcbchile",
+     "actadelsenadocon00chil",
+     "Acta del Senado conservador y legislador",
+     "1824",
+     4
+    ],
+    [
+     "jcbcolombia",
+     "alocuciondirijid00colo",
+     "Alocucion dirijida por la Gran Convencion a los habitantes de la republica",
+     "1828",
+     6
+    ],
+    [
+     "jcburuguay",
+     "decretodelexcmos00rode_0",
+     "Decreto del exc.mo s.r virrey de estas provincias. Desvelado siempre en proporcionar a los subditos del virreynato, que tengo la honra de mandar, todos los beneficios posibles fomentando al comerciante las ventajas, .",
+     "1811",
+     12
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -7640,6 +8305,13 @@
   "1852-colleccao-das-leis-do-provincia-do-amazonas-tomo-1-parte-1": 1798211569,
   "10.-guido-melis-due-modelli-di-amministrazione-tra-liberalismo-e-fascismo": 1798211569,
   "00-a.-s.-puschin-boris-godunov-1953": 1798211569,
-  "car_000290": 1798211569
+  "car_000290": 1798211569,
+  "history-of-gujarat-gazetteer-of-bombay-presidency-1896": 1798213185,
+  "historyofgujartg54652gut": 1798213185,
+  "frus-history": 1795707585,
+  "koten-01466091-970c-4f8a-2e36-bfb0e88733c8": 1798213185,
+  "11.Bible": 1798213185,
+  "20220820_20220820_1034": 1798213185,
+  "womans-era-1.2": 1798213185
  }
 }
