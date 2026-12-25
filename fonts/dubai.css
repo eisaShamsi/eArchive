@@ -1,0 +1,29 @@
+/* Copyright © 2017 Dubai Executive Council. All rights reserved. Web fonts from https://dubaifont.com/ */
+@font-face {
+  font-family: Dubai;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("./DubaiW23-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: Dubai;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./DubaiW23-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: Dubai;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./DubaiW23-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: Dubai;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./DubaiW23-Bold.woff2") format("woff2");
+}
