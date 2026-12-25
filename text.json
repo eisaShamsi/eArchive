@@ -13656,6 +13656,979 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-54",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.117750",
+     "Evidence of Witnesses, Bombay Presidency (Indian Famine Commission, 1901, Appendix, Vol. II)",
+     "1901",
+     734
+    ],
+    [
+     "bombay",
+     "india.history.resource.117763",
+     "Report on the Administration of the Bombay Presidency for the year 1889-90",
+     "1890",
+     513
+    ],
+    [
+     "bombay",
+     "india.history.resource.117783",
+     "Reports of Civil Causes adjudged by the Court of Sudur Udalut for the Presidency of Bombay, between the years A.D. 1800 and A.D. 1824; divided into Two Parts; the Cases in the first being selected from the decisions of the Court i",
+     "1825",
+     704
+    ],
+    [
+     "bombay",
+     "india.history.resource.117789",
+     "Police Reports of the Bombay Presidency including the Province of Sind, for the year 1881",
+     "1882",
+     422
+    ],
+    [
+     "bombay",
+     "india.history.resource.117797",
+     "List of Bungalows intented for the Use of Touring Officers and the Travelling Public in the Bombay Presidency Proper, with the Rules for their Occupation",
+     "1919",
+     108
+    ],
+    [
+     "bombay",
+     "india.history.resource.34451",
+     "Report on the Administration of the Bombay Presidency for the Year 1919-1920",
+     "1921",
+     188
+    ],
+    [
+     "bombay",
+     "india.history.resource.34452",
+     "Annual Administration Report on the Working of the Criminal Tribes Act in the Province of Bombay for the Year 31st March 1940",
+     "1940",
+     73
+    ],
+    [
+     "bombay",
+     "india.history.resource.34453",
+     "Report on the Administration of Excise Department (Abkari and Opium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1903-1904",
+     "1904",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.34454",
+     "Report on the Administration of Excise Department (Abkari and Opium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1904-1905",
+     "1905",
+     72
+    ],
+    [
+     "bombay",
+     "india.history.resource.34455",
+     "Report on the Administration of Excise Department (Abkari and Opium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1905-1906",
+     "1906",
+     78
+    ],
+    [
+     "bombay",
+     "india.history.resource.34456",
+     "Report on the Administration of Excise Department (Abkari and Opium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1906-1907",
+     "1907",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.34457",
+     "Report on the Administration of Excise Department (Abkari and Opium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1907-1908",
+     "1908",
+     66
+    ],
+    [
+     "bombay",
+     "india.history.resource.34458",
+     "Report on the Administration of Excise Department (Abkari and Opium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1908-1909",
+     "1909",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.34459",
+     "Report on the Administration of Excise Department (Abkari and Opium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1909-1910",
+     "1910",
+     89
+    ],
+    [
+     "bombay",
+     "india.history.resource.34460",
+     "Report on the Administration of the Excise Department (Abkari and Optium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1911-1912",
+     "1911",
+     97
+    ],
+    [
+     "bombay",
+     "india.history.resource.34461",
+     "Report on the Administration of the Excise Department (Abkari and Optium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1912-1913",
+     "1912",
+     117
+    ],
+    [
+     "bombay",
+     "india.history.resource.34462",
+     "Report on the Administration of the Bombay Presidency for the Year 1920-1921",
+     "1922",
+     216
+    ],
+    [
+     "bombay",
+     "india.history.resource.34463",
+     "Report on the Administration of the Excise Department (Abkari and Optium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1913-1914",
+     "1914",
+     133
+    ],
+    [
+     "bombay",
+     "india.history.resource.34464",
+     "Report on the Administration of the Excise Department (Abkari and Optium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1914-1915",
+     "1915",
+     103
+    ],
+    [
+     "bombay",
+     "india.history.resource.34465",
+     "Report on the Administration of the Excise Department (Abkari and Optium) in the Bombay Presidency, Sind, and Aden for the Financial Year 1915-1916",
+     "1916",
+     133
+    ],
+    [
+     "bombay",
+     "india.history.resource.34466",
+     "Report on the Administration of the Excise Department in the Bombay Presidency, Sind, and Aden for the Year 1916-1917",
+     "1918",
+     127
+    ],
+    [
+     "bombay",
+     "india.history.resource.34467",
+     "Report on the Administration of the Excise Department in the Bombay Presidency, Sind, and Aden for the Year 1917-1918",
+     "1919",
+     121
+    ],
+    [
+     "bombay",
+     "india.history.resource.34468",
+     "Report on the Administration of the Excise Department in the Bombay Presidency, Sind, and Aden for the Year 1918-1919",
+     "1920",
+     94
+    ],
+    [
+     "bombay",
+     "india.history.resource.34469",
+     "Report on the Administration of the Excise Department in the Bombay Presidency, Sind, and Aden for the Year 1919-1920",
+     "1921",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.34470",
+     "Report on the Administration of the Excise Department in the Bombay Presidency, Sind, and Aden for the Year 1920-1921",
+     "1921",
+     90
+    ],
+    [
+     "bombay",
+     "india.history.resource.34471",
+     "Report on the Administration of the Excise Department in the Bombay Presidency, Sind, and Aden for the Year 1921-1922",
+     "1922",
+     95
+    ],
+    [
+     "bombay",
+     "india.history.resource.34472",
+     "Administration report on the Bombay Jails for the Year 1889",
+     "1890",
+     100
+    ],
+    [
+     "bombay",
+     "india.history.resource.34473",
+     "Bombay 1925-1926 A Review of the Administration of the Bombay Presidency",
+     "1927",
+     310
+    ],
+    [
+     "bombay",
+     "india.history.resource.34474",
+     "Administration report on the Bombay Jails for the Year 1890",
+     "1891",
+     94
+    ],
+    [
+     "bombay",
+     "india.history.resource.34475",
+     "Administration report on the Bombay Jails for the Year 1891",
+     "1892",
+     96
+    ],
+    [
+     "bombay",
+     "india.history.resource.34476",
+     "Administration report on the Bombay Jails for the Year 1892",
+     "1893",
+     98
+    ],
+    [
+     "bombay",
+     "india.history.resource.34477",
+     "Administration report on the Bombay Jails for the Year 1893",
+     "1894",
+     94
+    ],
+    [
+     "bombay",
+     "india.history.resource.34478",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1929-1930",
+     "1931",
+     144
+    ],
+    [
+     "bombay",
+     "india.history.resource.34479",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1930-1931",
+     "1932",
+     158
+    ],
+    [
+     "bombay",
+     "india.history.resource.34480",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1931-1932",
+     "1933",
+     164
+    ],
+    [
+     "bombay",
+     "india.history.resource.34481",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1932-1933",
+     "1934",
+     154
+    ],
+    [
+     "bombay",
+     "india.history.resource.34482",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1933-1934",
+     "1935",
+     154
+    ],
+    [
+     "bombay",
+     "india.history.resource.34483",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1934-1935",
+     "1936",
+     156
+    ],
+    [
+     "bombay",
+     "india.history.resource.34484",
+     "Bombay 1926-1927 A Review of the Administration of the Bombay Presidency",
+     "1928",
+     293
+    ],
+    [
+     "bombay",
+     "india.history.resource.34485",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1935-1936",
+     "1937",
+     150
+    ],
+    [
+     "bombay",
+     "india.history.resource.34486",
+     "Report on the Administration of Excise Department in the Bombay Presidency,Sind and Aden for the Year 1936-1937",
+     "1937",
+     99
+    ],
+    [
+     "bombay",
+     "india.history.resource.34487",
+     "Report on the Administration of the Excise Department in the Province of Bombay for the Year 1937-38",
+     "1939",
+     106
+    ],
+    [
+     "bombay",
+     "india.history.resource.34488",
+     "Report on the Administration of the Excise Department in the Province of Bombay for the Year 1938-39",
+     "1940",
+     108
+    ],
+    [
+     "bombay",
+     "india.history.resource.34489",
+     "Report on the Administration of the Excise Department in the Province of Bombay for the Year 1939-40",
+     "1941",
+     133
+    ],
+    [
+     "bombay",
+     "india.history.resource.34490",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1892",
+     "1892",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.34491",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1893",
+     "1893",
+     66
+    ],
+    [
+     "bombay",
+     "india.history.resource.34492",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1894",
+     "1894",
+     86
+    ],
+    [
+     "bombay",
+     "india.history.resource.34493",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1895.(No Title Page)",
+     "1895",
+     95
+    ],
+    [
+     "bombay",
+     "india.history.resource.34494",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1896.(No Title Page)",
+     "1896",
+     80
+    ],
+    [
+     "bombay",
+     "india.history.resource.34495",
+     "Bombay 1927-1928 A Review of the Administration of the Bombay Presidency",
+     "1929",
+     327
+    ],
+    [
+     "bombay",
+     "india.history.resource.34496",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1897",
+     "1897",
+     89
+    ],
+    [
+     "bombay",
+     "india.history.resource.34497",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1898",
+     "1898",
+     94
+    ],
+    [
+     "bombay",
+     "india.history.resource.34498",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1899",
+     "1899",
+     102
+    ],
+    [
+     "bombay",
+     "india.history.resource.34499",
+     "Provincial Report on the Working of the Indian Factories Act in the Bombay Presidency for the Year 1900",
+     "1900",
+     21
+    ],
+    [
+     "bombay",
+     "india.history.resource.34500",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1901",
+     "1901",
+     21
+    ],
+    [
+     "bombay",
+     "india.history.resource.34501",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1902",
+     "1902",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.34502",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1903",
+     "1903",
+     24
+    ],
+    [
+     "bombay",
+     "india.history.resource.34503",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1904",
+     "1904",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.34504",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1905",
+     "1905",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.34505",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1906",
+     "1906",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.34506",
+     "Bombay 1928-1929 A Review of the Administration of the Bombay Presidency",
+     "1930",
+     331
+    ],
+    [
+     "bombay",
+     "india.history.resource.34507",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1907",
+     "1907",
+     24
+    ],
+    [
+     "bombay",
+     "india.history.resource.34508",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1908",
+     "1908",
+     24
+    ],
+    [
+     "bombay",
+     "india.history.resource.34509",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1909",
+     "1909",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.34510",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1910",
+     "1910",
+     24
+    ],
+    [
+     "bombay",
+     "india.history.resource.34511",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1911",
+     "1911",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.34512",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1912",
+     "1912",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.34513",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1913",
+     "1913",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.34514",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1914",
+     "1914",
+     34
+    ],
+    [
+     "bombay",
+     "india.history.resource.34515",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1915",
+     "1915",
+     34
+    ],
+    [
+     "bombay",
+     "india.history.resource.34516",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1916",
+     "1916",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.34517",
+     "Bombay 1929-1930 A Review of the Administration of the Bombay Presidency",
+     "1931",
+     329
+    ],
+    [
+     "bombay",
+     "india.history.resource.34519",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1918",
+     "1918",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.34520",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1919",
+     "1919",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.34521",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1920",
+     "1920",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.34522",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1921",
+     "1921",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.34523",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1922",
+     "1922",
+     36
+    ],
+    [
+     "bombay",
+     "india.history.resource.34524",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1923",
+     "1924",
+     70
+    ],
+    [
+     "bombay",
+     "india.history.resource.34525",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1924",
+     "1925",
+     74
+    ],
+    [
+     "bombay",
+     "india.history.resource.34526",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1925",
+     "1926",
+     72
+    ],
+    [
+     "bombay",
+     "india.history.resource.34527",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1926",
+     "1927",
+     68
+    ],
+    [
+     "bombay",
+     "india.history.resource.34528",
+     "Bombay 1930-1931 A Review of the Administration of the Bombay Presidency",
+     "1932",
+     236
+    ],
+    [
+     "bombay",
+     "india.history.resource.34529",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1927",
+     "1928",
+     80
+    ],
+    [
+     "bombay",
+     "india.history.resource.34530",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1928",
+     "1929",
+     82
+    ],
+    [
+     "bombay",
+     "india.history.resource.34531",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1929",
+     "1930",
+     80
+    ],
+    [
+     "bombay",
+     "india.history.resource.34532",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1930",
+     "1931",
+     56
+    ],
+    [
+     "bombay",
+     "india.history.resource.34533",
+     "Annual Factory Report of the Presidency of Bombay for the Years 1932",
+     "1933",
+     54
+    ],
+    [
+     "bombay",
+     "india.history.resource.34534",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1933",
+     "1934",
+     56
+    ],
+    [
+     "bombay",
+     "india.history.resource.34535",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1934",
+     "1935",
+     54
+    ],
+    [
+     "bombay",
+     "india.history.resource.34536",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1935",
+     "1936",
+     62
+    ],
+    [
+     "bombay",
+     "india.history.resource.34537",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1936",
+     "1937",
+     54
+    ],
+    [
+     "bombay",
+     "india.history.resource.34538",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1937",
+     "1938",
+     104
+    ],
+    [
+     "bombay",
+     "india.history.resource.34539",
+     "Bombay 1931-1932 A Review of the Administration of the Bombay Presidency",
+     "1933",
+     232
+    ],
+    [
+     "bombay",
+     "india.history.resource.34540",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1938",
+     "1939",
+     74
+    ],
+    [
+     "bombay",
+     "india.history.resource.34541",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1939",
+     "1940",
+     78
+    ],
+    [
+     "bombay",
+     "india.history.resource.34542",
+     "Annual Factory Report of the Presidency of Bombay and a Note on the Administration of Bombay Maternity Benefit Act for the Year 1940",
+     "1941",
+     74
+    ],
+    [
+     "bombay",
+     "india.history.resource.34543",
+     "Administration Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1883 - 84",
+     "1885",
+     150
+    ],
+    [
+     "bombay",
+     "india.history.resource.34544",
+     "Administration Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1884 - 85",
+     "1886",
+     242
+    ],
+    [
+     "bombay",
+     "india.history.resource.34545",
+     "Administration Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1885 - 86",
+     "1886",
+     260
+    ],
+    [
+     "bombay",
+     "india.history.resource.34546",
+     "Administration Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1886 - 87",
+     "1888",
+     244
+    ],
+    [
+     "bombay",
+     "india.history.resource.34547",
+     "Administration Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1887 - 88",
+     "1889",
+     259
+    ],
+    [
+     "bombay",
+     "india.history.resource.34548",
+     "Administration Report of Forest Department, Bombay Presidency Including Sind for the Year 1888-89",
+     "1890",
+     238
+    ],
+    [
+     "bombay",
+     "india.history.resource.34549",
+     "Administration Report of Forest Department, Bombay Presidency Including Sind for the Year 1889-90",
+     "1891",
+     210
+    ],
+    [
+     "bombay",
+     "india.history.resource.34550",
+     "Bombay 1932-1933 A Review of the Administration of the Bombay Presidency",
+     "1934",
+     205
+    ],
+    [
+     "bombay",
+     "india.history.resource.34551",
+     "Administration Report of Forest Department, Bombay Presidency Including Sind for the Year 1890-91",
+     "1892",
+     245
+    ],
+    [
+     "bombay",
+     "india.history.resource.34552",
+     "Administration Report of Forest Department, Bombay Presidency Including Sind for the Year 1891-92",
+     "1893",
+     275
+    ],
+    [
+     "bombay",
+     "india.history.resource.34553",
+     "Administration Report of the Forest Department in the Bombay Presidency and Sind 1992-93",
+     "1894",
+     318
+    ],
+    [
+     "bombay",
+     "india.history.resource.34554",
+     "Administration Report of the Forest Department in the Bombay Presidency and Sind 1993-94",
+     "1895",
+     376
+    ],
+    [
+     "bombay",
+     "india.history.resource.34555",
+     "Administration Report of the Forest Department in the Bombay Presidency and Sind 1994-95",
+     "1896",
+     331
+    ],
+    [
+     "bombay",
+     "india.history.resource.34556",
+     "Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1923-24",
+     "1925",
+     232
+    ],
+    [
+     "bombay",
+     "india.history.resource.34557",
+     "Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1924-25",
+     "1926",
+     232
+    ],
+    [
+     "bombay",
+     "india.history.resource.34558",
+     "Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1925-26",
+     "1927",
+     242
+    ],
+    [
+     "bombay",
+     "india.history.resource.34559",
+     "Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1926-27",
+     "1928",
+     106
+    ],
+    [
+     "bombay",
+     "india.history.resource.34560",
+     "Report of the Forest Administration in the Bombay Presidency Including Sind for the Year 1927-28",
+     "1929",
+     113
+    ],
+    [
+     "bombay",
+     "india.history.resource.34561",
+     "Report on the Administration of Public Affairs in the Bombay Presidency for the Year 1857 - 58 Appendices Only",
+     "1858",
+     123
+    ],
+    [
+     "bombay",
+     "india.history.resource.34562",
+     "Bombay 1933-1934 A Review of the Administration of the Bombay Presidency",
+     "1935",
+     210
+    ],
+    [
+     "bombay",
+     "india.history.resource.34563",
+     "Annual Forest Administration Report of the Bombay Presidency Including Sind, 1935- 36 (Pasrt II)",
+     "1937",
+     124
+    ],
+    [
+     "bombay",
+     "india.history.resource.34564",
+     "Annual Forest Administration Report of the Bombay Presidency Including Sind, 1936- 37 (Pasrt II)",
+     "1938",
+     103
+    ],
+    [
+     "bombay",
+     "india.history.resource.34565",
+     "Annual Forest Administrative Report of the Province of Bombay Presidency and Sind for the Year 1937-38 Pt. I",
+     "1939",
+     72
+    ],
+    [
+     "bombay",
+     "india.history.resource.34566",
+     "Annual Forest Administrative Report of the Province of Bombay Presidency and Sind for the Year 1938-39 Pt. I",
+     "1939",
+     98
+    ],
+    [
+     "bombay",
+     "india.history.resource.34567",
+     "Annual Forest Administrative Report of the Province of Bombay Presidency and Sind for the Year 1939-40 Pt. II",
+     "1940",
+     145
+    ],
+    [
+     "bombay",
+     "india.history.resource.34568",
+     "Report on the Forest Administration of the Bombay Presidency (Including Sind) for the Year 1919-20",
+     "1921",
+     136
+    ],
+    [
+     "bombay",
+     "india.history.resource.34569",
+     "Report on the Forest Administration of the Bombay Presidency (Including Sind) for the Year 1921-22",
+     "1923",
+     119
+    ],
+    [
+     "bombay",
+     "india.history.resource.34573",
+     "Bombay 1934-1935 A Review of the Administration of the Bombay Presidency",
+     "1936",
+     220
+    ],
+    [
+     "bombay",
+     "india.history.resource.34581",
+     "Report on the Administration of Criminal and Civil Justice in the Bombay Presidency (Including Sind) for the Year 1913",
+     "1913",
+     68
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-55",
+   "volumes": [
+    [
+     "bplill",
+     "18studiesinpedal02buck",
+     "18 studies in pedal phrasing for the organ",
+     "1868",
+     46
+    ],
+    [
+     "museumofcomparativezoology",
+     "abbildungundbesc00hepp",
+     "Abbildung und Beschreibung der Fische",
+     "178",
+     456
+    ],
+    [
+     "toronto_public_library",
+     "1898souvenirofmu00godfuoft",
+     "A Souvenir of musical Toronto",
+     "1898",
+     64
+    ],
+    [
+     "uconn_libraries",
+     "18881925historyo00hill",
+     "1888-1925. History of the Womans̓ Christian temperance union of Indian Territory, Oklahoma Territory, state of Oklahoma",
+     "1925",
+     118
+    ],
+    [
+     "duke_libraries",
+     "1872189701unse",
+     "1872-1897",
+     "1897",
+     212
+    ],
+    [
+     "lincolncollection",
+     "16thdecisivebat00long",
+     "The 16th decisive battle of the world -- Gettysburg",
+     "1911",
+     132
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0003",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 3, 5 January 1978",
+     "1978",
+     59
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1189",
+     "FBIS Daily Report: Near East & South Asia, Tables of Contents, Vol. V No. 104-125, June 1987",
+     "1987",
+     84
+    ],
+    [
+     "arabicislamicbookscollection",
+     "3booksFromVol182018",
+     "الخزائن الروحانية (من المجلد 18)",
+     "",
+     146
+    ],
+    [
+     "jcbmexicoincunables",
+     "aduertenciaspara01juan",
+     "Aduertencias. Para los confessores de los Naturales.",
+     "1600",
+     376
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "BSG_2006_01_001_F11_15",
+     "Règlement de la Réserve. 1907.",
+     "",
+     10
+    ],
+    [
+     "bplmanuscriptcatalog",
+     "ms-100.-sasol-to-sevitzky",
+     "100 Sasol-Sevitzky",
+     "",
+     2432
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -13773,6 +14746,18 @@
   "000harvardclassicstext_542_N": 1798223458,
   "ldpd_11536183_000": 1798223458,
   "WCWdb_1785": 1798223458,
-  "bwb_C0-BNW-487_13": 1798223458
+  "bwb_C0-BNW-487_13": 1798223458,
+  "koten-0178c1cb-097d-7ac2-2563-307ae3b80eef": 1798224554,
+  "12.Psalter": 1798224554,
+  "13SanskritManuscriptm": 1798224554,
+  "ms-193": 1798224554,
+  "bdrc-W1FEMC011361": 1798224554,
+  "matsunami-1450ac02-62c8-09df-7094-659562592168": 1798224554,
+  "populationsc18000004unit": 1798224554,
+  "log1036_jamesecook": 1798224554,
+  "car_000292": 1798224554,
+  "micro_IA40242818_0009": 1798224554,
+  "20220820_20220820_1039": 1798224554,
+  "womans-era-1.3": 1798224554
  }
 }
