@@ -85,6 +85,10 @@
         [
           1798216804,
           835000
+        ],
+        [
+          1798217914,
+          885000
         ]
       ],
       "parts": [
@@ -276,10 +280,17 @@
           "count": 50000,
           "shards": 128,
           "updated": "2026-12-25"
+        },
+        {
+          "start": 8351,
+          "end": 8850,
+          "count": 50000,
+          "shards": 128,
+          "updated": "2026-12-25"
         }
       ],
       "total": 2431178,
-      "next": 8351,
+      "next": 8851,
       "updated": "2026-12-25"
     }
   },
@@ -1393,6 +1404,54 @@
       "total": 27540,
       "updated": "2026-12-25",
       "seconds": 57.076
+    },
+    "thomasfisherarabic": {
+      "count": 499,
+      "total": 500,
+      "updated": "2026-12-25",
+      "seconds": 1.8241
+    },
+    "mcgilluniversityarabiccalligraphy": {
+      "count": 289,
+      "total": 289,
+      "updated": "2026-12-25",
+      "seconds": 2.132
+    },
+    "fbis-reports-middle-east-africa": {
+      "count": 2520,
+      "total": 2520,
+      "updated": "2026-12-25",
+      "seconds": 3.4965
+    },
+    "arabicislamicbookscollection": {
+      "count": 248,
+      "total": 248,
+      "updated": "2026-12-25",
+      "seconds": 2.3322
+    },
+    "fbis-reports-near-east-south-asia": {
+      "count": 2307,
+      "total": 2307,
+      "updated": "2026-12-25",
+      "seconds": 5.3378
+    },
+    "jcbmexicoincunables": {
+      "count": 102,
+      "total": 102,
+      "updated": "2026-12-25",
+      "seconds": 1.7094
+    },
+    "japaneserarebooks": {
+      "count": 148,
+      "total": 148,
+      "updated": "2026-12-25",
+      "seconds": 1.602
+    },
+    "india-registers": {
+      "count": 79,
+      "total": 79,
+      "updated": "2026-12-25",
+      "seconds": 1.6089
     }
   },
   "text": {
@@ -10380,6 +10439,559 @@
             "",
             "1930",
             213
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-40",
+        "volumes": [
+          [
+            "bombay",
+            "in.ernet.dli.2015.280807",
+            "",
+            "1933",
+            125
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.280808",
+            "",
+            "1933",
+            125
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281420",
+            "",
+            "1901",
+            634
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281421",
+            "",
+            "1899",
+            304
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281422",
+            "",
+            "1889",
+            741
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281423",
+            "",
+            "1880",
+            493
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281424",
+            "",
+            "1883",
+            505
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281425",
+            "",
+            "1880",
+            634
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281426",
+            "",
+            "1885",
+            684
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281427",
+            "",
+            "1884",
+            545
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.281429",
+            "",
+            "1904",
+            797
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.313498",
+            "",
+            "1881",
+            114
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.34493",
+            "",
+            "1902",
+            552
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.34719",
+            "",
+            "1896",
+            51
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.34884",
+            "",
+            "1927",
+            748
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.34896",
+            "",
+            "1928",
+            34
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35042",
+            "",
+            "1923",
+            20
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35090",
+            "",
+            "1899",
+            22
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35159",
+            "",
+            "1906",
+            116
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35162",
+            "",
+            "1909",
+            692
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35163",
+            "",
+            "1909",
+            616
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35170",
+            "",
+            "1884",
+            544
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35194",
+            "",
+            "",
+            74
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35216",
+            "",
+            "1882",
+            354
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35217",
+            "",
+            "1883",
+            348
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35219",
+            "",
+            "1886",
+            408
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35359",
+            "",
+            "1876",
+            585
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.35698",
+            "",
+            "1856",
+            410
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.37895",
+            "",
+            "1856",
+            346
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.39790",
+            "",
+            "1887",
+            454
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.407081",
+            "",
+            "1881",
+            116
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.44122",
+            "",
+            "1860",
+            830
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.48662",
+            "",
+            "1881",
+            696
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.48663",
+            "",
+            "1884",
+            465
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.48677",
+            "",
+            "1945",
+            584
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.48682",
+            "",
+            "1879",
+            76
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.500948",
+            "",
+            "1902",
+            415
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.501650",
+            "",
+            "1884",
+            852
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.503673",
+            "",
+            "1929",
+            772
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.503677",
+            "",
+            "1929",
+            574
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.511663",
+            "",
+            "1886",
+            302
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.511664",
+            "",
+            "1886",
+            426
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.51453",
+            "",
+            "1855",
+            506
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.529435",
+            "",
+            "1880",
+            629
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.531207",
+            "",
+            "1882",
+            368
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.531208",
+            "",
+            "1885",
+            539
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.53162",
+            "",
+            "1897",
+            461
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.53185",
+            "",
+            "1857",
+            119
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.536352",
+            "",
+            "1885",
+            366
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.537300",
+            "",
+            "1880",
+            478
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.537301",
+            "",
+            "1883",
+            652
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.537302",
+            "",
+            "1882",
+            468
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.537303",
+            "",
+            "1883",
+            478
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.537304",
+            "",
+            "1883",
+            703
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.537305",
+            "",
+            "1884",
+            774
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.537306",
+            "",
+            "1885",
+            700
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-41",
+        "volumes": [
+          [
+            "landsbokasafn",
+            "8diDecember1833000603519v0ogmuReyk",
+            "",
+            "1833",
+            4
+          ],
+          [
+            "bulac",
+            "ARC.BLO.11",
+            "",
+            "1872",
+            7
+          ],
+          [
+            "sciencespo",
+            "1NationalConventionOfTheSocialistParty1928PhotoKarlMarxEtSaFille",
+            "",
+            "1928",
+            2
+          ],
+          [
+            "biblio-fbk",
+            "BIBLIOFBK-ADIGE-1946-07-13",
+            "",
+            "1946",
+            2
+          ],
+          [
+            "biblioteca-seminario-pordenone",
+            "1016575",
+            "",
+            "1598",
+            149
+          ],
+          [
+            "opallibriantichi",
+            "AmarantaCasalioOpal",
+            "",
+            "1538",
+            45
+          ],
+          [
+            "YorkUniversity",
+            "1729essaiphiloso00lockuoft",
+            "",
+            "1729",
+            668
+          ],
+          [
+            "ncsulibraries",
+            "abhandlungenbe02schr",
+            "",
+            "1776",
+            492
+          ],
+          [
+            "bibliotecafedericianafano",
+            "21_C_VI_006_25",
+            "",
+            "1934",
+            42
+          ],
+          [
+            "dulhom",
+            "accountofstructu01gata",
+            "",
+            "1761",
+            100
+          ],
+          [
+            "carletonlibrary",
+            "alternateroutesc03alte",
+            "",
+            "1979",
+            140
+          ],
+          [
+            "dulutl",
+            "acrosszodiacstor00pall",
+            "",
+            "1896",
+            338
+          ],
+          [
+            "scottishchurchhistorysociety",
+            "rschsv010p1macinnes",
+            "",
+            "1950",
+            24
+          ],
+          [
+            "pacifica",
+            "aprifolio1990kpfkrich",
+            "",
+            "1960",
+            14
+          ],
+          [
+            "fieldmuseumlibrary-texts",
+            "abbildungenundbejoha_0",
+            "",
+            "1818",
+            344
+          ],
+          [
+            "johnmkellyrare",
+            "abregdelaviede00slsn",
+            "",
+            "1764",
+            110
+          ],
+          [
+            "fanfulla",
+            "bncr-to-00184052-1872-03-images",
+            "",
+            "1872",
+            124
+          ],
+          [
+            "nationalunionofwomenteachers",
+            "ucl_uwtd104_003",
+            "",
+            "",
+            4
+          ],
+          [
+            "ns-reports",
+            "ns-reports_fbis-afr-95-002",
+            "",
+            "1995",
+            20
+          ],
+          [
+            "lbiarchives",
+            "abschriftderurku1440unse",
+            "",
+            "",
+            66
+          ],
+          [
+            "irishhistory",
+            "achill00kilc",
+            "",
+            "1900",
+            48
           ]
         ],
         "updated": "2026-12-25",

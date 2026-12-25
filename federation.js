@@ -163,18 +163,26 @@ function record(kind, row, lang) {
   if (kind === "globalDocs") return globalRecord(row);
   if (kind === "international") {
     const [id, key, title, author, year, language, subject] = row;
+    const report = collections[id]?.[2] === "report";
     return {
-      title,
+      title:
+        title === key && collections[id]
+          ? collections[id][0] + " · " + key
+          : title,
       author,
       year,
       language,
-      format:
-        collections[id]?.[2] === "ms"
+      format: report
+        ? "report"
+        : collections[id]?.[2] === "ms"
           ? "manuscript"
           : specialties[collections[id]?.[2]]
             ? collections[id][2]
             : "records",
-      category: subject || specialties[collections[id]?.[2]] || "نص رقمي",
+      category:
+        subject ||
+        specialties[collections[id]?.[2]] ||
+        (report ? "تقرير رصد إعلامي" : "نص رقمي"),
       source: collections[id]?.[0] || id,
       url: "https://archive.org/details/" + encodeURIComponent(key),
     };
@@ -234,7 +242,7 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     index.filter(
       ({ row, words }) =>
         (kind !== "international" ||
-          !Object.hasOwn(specialties, scope) ||
+          (scope !== "report" && !Object.hasOwn(specialties, scope)) ||
           collections[row[0]]?.[2] === scope) &&
         (kind !== "agda" ||
           scope === "all" ||

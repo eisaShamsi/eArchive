@@ -55,3 +55,17 @@ for (const [source, word] of [
   assert.ok(result.rows.every((row) => row.url.includes("/page/n")));
   console.log(source, result.rows[0].url);
 }
+for (const [source, word, key] of [
+  ["thomasfisherarabic", "الله", "adabalmuridinfia00unse/page/n22/"],
+  ["fbis-reports-middle-east-africa", "egypt", "micro_IA1176908_0001/page/n6/"],
+]) {
+  const result = await expanded(
+    { kind: "fulltext" },
+    word,
+    new AbortController().signal,
+    { allowed: new Set([source]) },
+    (s) => s,
+    new Map(),
+  );
+  assert.ok(result.rows.some((row) => row.url.includes(key)));
+}

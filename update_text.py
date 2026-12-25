@@ -70,7 +70,7 @@ def international(coverage=None):
     groups = defaultdict(list)
     config = json.loads(Path("collections.json").read_text())
     for source,key,title,_,year,*_ in unpack(Path("public/indices/international.bin")):
-        if source in config and len(config[source]) == 2:
+        if source in config and (len(config[source]) < 4 or config[source][3] == "texts"):
             groups[source].append((source,key,title,year))
     # Give unrepresented collections a turn before the per-run cap is reached.
     coverage = coverage or Counter()

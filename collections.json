@@ -138,5 +138,13 @@
   "nationallibraryofscotland":["المكتبة الوطنية الإسكتلندية","GB"],
   "uconn_libraries":["مكتبة جامعة كونيتيكت","US"],
   "duke_libraries":["مكتبات جامعة ديوك","US"],
-  "lincolncollection":["مجموعة مؤسسة لينكولن المالية","US"]
+  "lincolncollection":["مجموعة مؤسسة لينكولن المالية","US"],
+  "thomasfisherarabic":["مجموعة توماس فيشر العربية · جامعة تورونتو","CA"],
+  "mcgilluniversityarabiccalligraphy":["مجموعة الخط العربي · جامعة مكغيل","CA","ms"],
+  "fbis-reports-middle-east-africa":["تقارير رصد الإذاعات الأجنبية · الشرق الأوسط وشمال إفريقيا FBIS","US","report"],
+  "fbis-reports-near-east-south-asia":["تقارير رصد الإذاعات الأجنبية · الشرق الأدنى وجنوب آسيا FBIS","US","report"],
+  "arabicislamicbookscollection":["كتب الجماعة الإسلامية الأحمدية بالعربية",""],
+  "jcbmexicoincunables":["المطبوعات المكسيكية المبكرة · مكتبة جون كارتر براون","US"],
+  "japaneserarebooks":["الكتب اليابانية النادرة · جامعة بريغهام يونغ","US"],
+  "india-registers":["سجلات الهند · India Registers","IN"]
 }

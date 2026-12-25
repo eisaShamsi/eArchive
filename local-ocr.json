@@ -216,6 +216,160 @@
    ],
    "updated": "2026-12-25",
    "shards": 32
+  },
+  {
+   "name": "part-local-3",
+   "volumes": [
+    [
+     "bombay",
+     "wbsl.5050",
+     "Proceedings Of The Public Service Commission Vol. 4 Proceedings Relating To The Bombay Presidency (Including Sind)",
+     "1887",
+     668
+    ],
+    [
+     "bombay",
+     "wbsl.6152",
+     "Vegetable Products Of Bombay Presidency",
+     "1865",
+     500
+    ],
+    [
+     "bombay",
+     "wbsl.6826",
+     "History Of Services Bombay Presidency Part 7",
+     "",
+     89
+    ],
+    [
+     "bombay",
+     "wbsl.7030",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1876-77",
+     "1877",
+     135
+    ],
+    [
+     "bombay",
+     "wbsl.7031",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1889-90",
+     "1890",
+     103
+    ],
+    [
+     "bombay",
+     "wbsl.7032",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1892-93",
+     "1893",
+     101
+    ],
+    [
+     "bombay",
+     "wbsl.7073",
+     "Report Of The Director Of Public Instruction In The The Bombay Presidency For The Year 1880-81",
+     "1881",
+     206
+    ],
+    [
+     "bombay",
+     "wbsl.7152",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1887-88",
+     "1888",
+     106
+    ],
+    [
+     "bombay",
+     "wbsl.7164",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1881-82",
+     "1882",
+     251
+    ],
+    [
+     "bombay",
+     "wbsl.7176",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1885-86",
+     "1886",
+     242
+    ],
+    [
+     "bombay",
+     "wbsl.7192",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1886-87",
+     "1887",
+     127
+    ],
+    [
+     "bombay",
+     "wbsl.7239",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1884-1885",
+     "1884",
+     330
+    ],
+    [
+     "bombay",
+     "wbsl.7269",
+     "Report Of The Department Of Public Instruction In The Bombay Presidency For The Year 1871-72",
+     "1872",
+     626
+    ],
+    [
+     "bombay",
+     "wbsl.7276",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1890-91",
+     "1891",
+     119
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 32
+  },
+  {
+   "name": "part-local-4",
+   "volumes": [
+    [
+     "thomasfisherarabic",
+     "adabalmuridinfia00unse",
+     "Adab al-muridin fi al-tasawwuf",
+     "",
+     474
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-131941-5233",
+     "[Leaf with miniature of a gathering of poets]",
+     "1550",
+     2
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0001",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 1, 3 January 1978",
+     "1978",
+     58
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176901_0249",
+     "FBIS Daily Report: Near East & South Asia, Tables of Contents, No. 212-231, November 1990",
+     "1990",
+     94
+    ],
+    [
+     "arabicislamicbookscollection",
+     "10Arguments",
+     "الأدلة العشرة على وجود البارئ تعالى",
+     "",
+     26
+    ],
+    [
+     "jcbmexicoincunables",
+     "actacapituliprov00domi_0",
+     "Acta capituli provincialis celebrati in Conuentu nostro Sancti Patris Nri Dominici de Mexico, Anno Dni 1620",
+     "1620",
+     46
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 32
   }
  ],
  "checked": {}
