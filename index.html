@@ -23,8 +23,8 @@
       crossorigin
     />
     <link rel="stylesheet" href="./fonts/dubai.css" />
-    <script type="module" crossorigin src="./assets/index-D_sujwZH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-em1Caho_.css">
+    <script type="module" crossorigin src="./assets/index-C927KB53.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-71ooHUJj.css">
   </head>
   <body>
     <header>
@@ -137,30 +137,37 @@
           </select></label
         >
         <label
+          >الموضوع الأساسي<input
+            id="subject"
+            dir="auto"
+            form="searchForm"
+            maxlength="240"
+            placeholder="يُستنتج من عبارة البحث"
+        /></label>
+        <label
           >تسميات بديلة<input
             id="synonyms"
             dir="auto"
             form="searchForm"
-            maxlength="120"
-            placeholder="خليج فارس | Persian Gulf"
+            maxlength="700"
+            placeholder="تُكتشف تلقائيًا بلغات مختلفة"
         /></label>
         <label
           >محور البحث<input
             id="focus"
             dir="auto"
             form="searchForm"
-            maxlength="120"
-            placeholder="عروبة | الهوية العربية"
+            maxlength="700"
+            placeholder="زاوية البحث عند وجودها"
         /></label>
       </div>
       <p>
-        اكتب الموضوع في شريط البحث. افصل البدائل بعلامة |. عند تحديد محور يجب أن
-        يظهر أيضًا في حقل المطابقة نفسه. تعتمد تغطية النصوص على إتاحة المصدر
-        وجودة المسح.
+        يبحث التطبيق عن تسميات الموضوع عبر ويكيبيديا وويكي بيانات. اترك الحقول
+        فارغة للتعرّف التلقائي، أو عدّلها وافصل البدائل بعلامة |. عند تحديد محور
+        يجب أن يظهر أيضًا في حقل المطابقة نفسه. تعتمد تغطية النصوص على إتاحة
+        المصدر وجودة المسح.
       </p>
-      <button type="button" id="gulfExample">
-        جرّب عروبة الخليج في الكتب والمراجع
-      </button>
+      <button type="button" id="resetMeaning">استعادة التعرّف التلقائي</button>
       <div id="targetFilters">
         <div class="targetColumns">
           <fieldset id="countriesBox">
@@ -244,6 +251,7 @@
         <h2></h2>
         <div id="controls"></div>
       </div>
+      <section hidden id="meaning" aria-label="تفسير عبارة البحث"></section>
       <div id="online" role="status"></div>
       <div id="grid"></div>
       <button hidden id="more">عرض المزيد</button>
