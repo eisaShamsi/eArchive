@@ -905,6 +905,42 @@
       "total": 99,
       "updated": "2026-12-25",
       "seconds": 1.454
+    },
+    "cardiffuniversitycollection": {
+      "count": 1886,
+      "total": 1886,
+      "seconds": 2.3811,
+      "updated": "2026-12-25"
+    },
+    "kerala-archives": {
+      "count": 2666,
+      "total": 2666,
+      "seconds": 4.808,
+      "updated": "2026-12-25"
+    },
+    "university_of_alberta_archives": {
+      "count": 2058,
+      "total": 2058,
+      "seconds": 3.7293,
+      "updated": "2026-12-25"
+    },
+    "californiastatelibrary": {
+      "count": 1889,
+      "total": 1889,
+      "seconds": 2.4253,
+      "updated": "2026-12-25"
+    },
+    "state_library_mass": {
+      "count": 1870,
+      "total": 1870,
+      "seconds": 3.8594,
+      "updated": "2026-12-25"
+    },
+    "statelibraryandarchivesofflorida": {
+      "count": 2476,
+      "total": 2476,
+      "seconds": 4.7345,
+      "updated": "2026-12-25"
     }
   }
 }

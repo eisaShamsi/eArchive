@@ -3,11 +3,12 @@ on:
   schedule:
     - cron: '17 2,8,14,20 * * *'
     - cron: '17 0,1,3-7,9-13,15-19,21-23 * * *'
+    - cron: '47 * * * *'
   workflow_dispatch:
     inputs:
       pages:
         description: British Library pages to add (1-500)
-        default: '500'
+        default: '350'
         required: true
 permissions:
   contents: write
@@ -54,6 +55,7 @@ jobs:
           if [ "${{ steps.guides.outcome }}" = success ]; then git add guides.json bombay-archives-handbook.bin in.ernet.*.bin india.history.*.bin; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Bombay archival materials"
+            git pull --rebase origin catalogues
             git push origin HEAD:catalogues
           fi
       - name: Advance the British Library catalogue
@@ -61,7 +63,7 @@ jobs:
         if: env.FULL == 'true' || steps.load.outputs.advance == 'true'
         continue-on-error: true
         env:
-          PAGES: ${{ inputs.pages || '500' }}
+          PAGES: ${{ inputs.pages || '350' }}
         run: python3 update_catalogues.py ../data --source british --pages "$PAGES"
       - name: Publish British Library progress
         working-directory: ../data
@@ -70,6 +72,7 @@ jobs:
             git add catalogues.json bl-*
             if ! git diff --cached --quiet; then
               git commit -m "Advance British Library index"
+              git pull --rebase origin catalogues
               git push origin HEAD:catalogues
             fi
           fi

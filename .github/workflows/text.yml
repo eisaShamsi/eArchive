@@ -1,0 +1,38 @@
+name: Index public full text
+on:
+  schedule:
+    - cron: '8 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-text
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: text-index
+          path: text-data
+      - name: Load current Bombay volume list
+        run: |
+          mkdir lists
+          for file in guides.json bombay.bin; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/$file" -o "lists/$file"
+          done
+      - name: Index available pages and diplomatic documents
+        run: python3 update_text.py text-data lists
+      - name: Publish token indexes and coverage
+        working-directory: text-data
+        run: |
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add text.json '*.bin'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Advance public full-text coverage'
+            git push origin HEAD:text-index
+          fi

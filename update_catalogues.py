@@ -1,5 +1,6 @@
 """Public catalogue metadata for GitHub Pages. Never downloads document images."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from datetime import datetime, timezone
 import gzip
@@ -98,45 +99,54 @@ def catalogue(out, state, pages, cache=None):
         pages = previous['end'] - start + 1
     records = {}
     keywords = {}
-    deadline = time.monotonic() + 4800
+    deadline = time.monotonic() + (4800 if previous else 1500)
+    # One look-ahead page hides network latency. Space request starts by two
+    # seconds even when responses are fast and always consume in page order.
+    last = start + pages - 1
+    pending = {}
     next_request = time.monotonic()
-    for page in range(start, start+pages):
-        # Avoid adding a second delay after a slow response. Never overlap requests.
-        if not cache:
-            time.sleep(max(0, next_request-time.monotonic()))
-            next_request = time.monotonic()+2
-        try:
-            doc = (json.loads((cache/'pages'/f'{page}.json').read_text()) if cache else
-                   fetch(BL, format='json', per_page=100, page=page))
-        except (subprocess.CalledProcessError, json.JSONDecodeError):
-            # Preserve completed pages on the initial pass. Never replace a previous
-            # range with only part of that range during a later refresh.
-            if previous or page == start:
-                raise
-            page -= 1
-            print('::warning::Source unavailable, resuming from the next page on the next run')
-            break
-        meta = doc['meta']['pages']
-        if page == start:
-            total = meta['total_count']
-        if (meta['current_page'] != page or meta['limit_value'] != 100 or total < 2000000
-                or len(doc['data']) != min(100, meta['total_count'] - (page-1)*100)):
-            raise ValueError(f'Invalid page {page}')
-        for r in doc['data']:
-            a = r['attributes']
-            def field(k):
-                return clean(a.get(k, {}).get('attributes', {}).get('value'))
-            keywords[r['id']] = field('scope_and_content_tsi')
-            ref = clean(a.get('title'))
-            title = field('title_tsi') or ref or field('scope_and_content_tsi')[:140]
-            if not re.fullmatch(r'[A-Za-z0-9_-]+', r['id']):
-                raise ValueError('Invalid id')
-            records[r['id']] = [r['id'], ref, title or r['id'], field('date_range_tsi'),
-                                field('collection_area_tsi'), field('language_tsim')]
-        if page % 25 == 0:
-            print('British Library page', page, flush=True)
-        if meta['last_page?'] or (not previous and time.monotonic() > deadline):
-            break
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for page in range(start, last+1):
+            try:
+                if cache:
+                    doc = json.loads((cache/'pages'/f'{page}.json').read_text())
+                else:
+                    for n in range(page, min(page+1,last)+1):
+                        if n not in pending:
+                            time.sleep(max(0,next_request-time.monotonic()))
+                            pending[n] = pool.submit(fetch,BL,format='json',per_page=100,page=n)
+                            next_request = time.monotonic()+2
+                    doc = pending.pop(page).result()
+            except (subprocess.CalledProcessError, json.JSONDecodeError):
+                # Preserve completed pages on the initial pass. Never replace a previous
+                # range with only part of that range during a later refresh.
+                if previous or page == start:
+                    raise
+                page -= 1
+                print('::warning::Source unavailable, resuming from the next page on the next run')
+                break
+            meta = doc['meta']['pages']
+            if page == start:
+                total = meta['total_count']
+                last = min(last,meta['total_pages'])
+            if (meta['current_page'] != page or meta['limit_value'] != 100 or total < 2000000
+                    or len(doc['data']) != min(100, meta['total_count'] - (page-1)*100)):
+                raise ValueError(f'Invalid page {page}')
+            for r in doc['data']:
+                a = r['attributes']
+                def field(k):
+                    return clean(a.get(k, {}).get('attributes', {}).get('value'))
+                keywords[r['id']] = field('scope_and_content_tsi')
+                ref = clean(a.get('title'))
+                title = field('title_tsi') or ref or field('scope_and_content_tsi')[:140]
+                if not re.fullmatch(r'[A-Za-z0-9_-]+', r['id']):
+                    raise ValueError('Invalid id')
+                records[r['id']] = [r['id'], ref, title or r['id'], field('date_range_tsi'),
+                                    field('collection_area_tsi'), field('language_tsim')]
+            if page % 25 == 0:
+                print('British Library page', page, flush=True)
+            if meta['last_page?'] or (not previous and time.monotonic() > deadline):
+                break
     if len(records) < .95 * min(100*(page-start+1),total-(start-1)*100):
         raise ValueError('Repeated pages')
     group = out / f'bl-{start}'
