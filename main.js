@@ -65,10 +65,10 @@ const nav = $("nav"),
   grid = $("#grid"),
   input = $("#hero input"),
   dialog = $("dialog");
-const types = ["الرئيسية", "الكتب", "المجلات", "المطبوعات"];
+const types = ["الرئيسة", "الكتب", "المجلات", "المطبوعات"];
 const categories = [...new Set(catalog.map((b) => b.category))];
 nav.innerHTML =
-  `<button data-page="الرئيسية">الرئيسية</button>
+  `<button data-page="الرئيسة">الرئيسة</button>
   <a href="#archives">دليل الأرشيفات</a>
   <a href="#indexing">حالة الفهرسة</a>` +
   `<div class="menu"><button id="cats" aria-expanded="false">التصنيفات ${icon("chevron-down")}</button><div hidden>${[...types.slice(1), ...categories].map((t) => `<button data-page="${t}">${t}</button>`).join("")}</div></div><button id="navAbout">حول</button>`;
@@ -882,7 +882,7 @@ function render() {
  </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
       .join("") ||
-    `<div class="empty">${message.startsWith("جار") ? "يرجى الانتظار…" : page === "المحفوظات" ? "لم تحفظ أي عنوان بعد." : "لم نجد نتائج مطابقة. جرّب عنوانًا آخر أو اسم المؤلف."}<button data-page="الرئيسية">العودة للرئيسية</button></div>`;
+    `<div class="empty">${message.startsWith("جار") ? "يرجى الانتظار…" : page === "المحفوظات" ? "لم تحفظ أي عنوان بعد." : "لم نجد نتائج مطابقة. جرّب عنوانًا آخر أو اسم المؤلف."}<button data-page="الرئيسة">العودة للرئيسة</button></div>`;
   icons();
 }
 function about() {

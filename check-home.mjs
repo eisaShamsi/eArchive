@@ -50,7 +50,7 @@ try {
   await p.waitForSelector("#archives");
   await p.click('nav a[href="#indexing"]');
   await p.waitForSelector("#indexing");
-  await p.click('nav [data-page="الرئيسية"]');
+  await p.click('nav [data-page="الرئيسة"]');
   await p.waitForSelector("#journeys");
   await p.click("#journeys a:first-child");
   await p.waitForSelector(".recordLink");
