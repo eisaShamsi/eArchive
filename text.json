@@ -4192,6 +4192,860 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-20",
+   "volumes": [
+    [
+     "bombay",
+     "dli.csl.4240",
+     "Papers ranging to the revision of the rates of assessment on the expiration of the first settlement in the old Dharwar Taluka Dharwar collectorate : selections from the records of the Bombay Government",
+     "1888",
+     106
+    ],
+    [
+     "bombay",
+     "dli.csl.4247",
+     "Papers relative to the revision of assesment of certain villages in the talukas of Chandore, Dindori, Niphar and Nasik in the Nasik collectorate",
+     "1875",
+     49
+    ],
+    [
+     "bombay",
+     "dli.csl.4272",
+     "H.D. settlement report of southern division, Bombay Presidency, 1877",
+     "1877",
+     225
+    ],
+    [
+     "bombay",
+     "dli.csl.4274",
+     "Papers relative to the introduction of revised rates of assessment in to the Mahim talooka of the Tanna collectorate",
+     "1865",
+     42
+    ],
+    [
+     "bombay",
+     "dli.csl.4295",
+     "Papers relative to the introduction of revised rates of assessment into the Hoongoond and part of the Uthnee talookas and the Yadwar Mahal of the Gokak talooka all of the Belgaum collectorate",
+     "1864",
+     131
+    ],
+    [
+     "bombay",
+     "dli.csl.4313",
+     "Report on revision of assessment of 37 Government and 1 alienated villages of the Dindori Taluka, Nasik Collectorate and proposals for survey rates, first time for one aliented village-Chandikapur",
+     "1881",
+     68
+    ],
+    [
+     "bombay",
+     "dli.csl.4321",
+     "Report on the revision settlement of the old Gokak taluka of the Belgaum collectorate, 1880-81",
+     "1881",
+     30
+    ],
+    [
+     "bombay",
+     "dli.csl.4325",
+     "Papers relative to the revision of the rates of assessment on the expiration of the first settlement in old Hangal Taluka and the old tades Mahal of the Hubli Taluka of the Dharwar collerctorate",
+     "1881",
+     252
+    ],
+    [
+     "bombay",
+     "dli.csl.5139",
+     "Digest of the Hindu law of inheritance, partition, and adoption: embodying the replies of the Sastris in the courts of the Bombay presidency. Vol.I and II",
+     "1884",
+     1532
+    ],
+    [
+     "bombay",
+     "dli.csl.5318",
+     "Notes on criminal tribes in or frequenting the Bombay presidency Berar and Central Provinces",
+     "1882",
+     143
+    ],
+    [
+     "bombay",
+     "dli.csl.5397",
+     "Selections from the lette rʼs dispatches and other state papers preserved in the Bombay Secretariat Maratha series vol.1",
+     "1885",
+     753
+    ],
+    [
+     "bombay",
+     "dli.csl.6090",
+     "Notes on criminal tribes: Residing in or frequenting the Bombay Presidency, Berar and the Central Provinces",
+     "1882",
+     117
+    ],
+    [
+     "bombay",
+     "dli.csl.6098",
+     "Dynasties of the Kanarese districts of the Bombay Presidency from the earliest historical times to the Muhammadan conquest of A.D. 1318",
+     "1882",
+     113
+    ],
+    [
+     "bombay",
+     "dli.csl.6199",
+     "Notes on criminal classes in the Bombay Presidency",
+     "1908",
+     366
+    ],
+    [
+     "bombay",
+     "dli.csl.6256",
+     "Useful plants of the Bombay Presidency",
+     "1883",
+     298
+    ],
+    [
+     "bombay",
+     "dli.csl.6376",
+     "The Cotton and commerce of India considered in relating to the interests of Great Britain; with remarks on railway communication in the Bombay Presidency",
+     "1851",
+     464
+    ],
+    [
+     "bombay",
+     "dli.csl.6636",
+     "List of photographic negatives of Ancient buildings and antiquities of the Bombay Presidency",
+     "1888",
+     42
+    ],
+    [
+     "bombay",
+     "dli.csl.6772",
+     "Chronological Tables Containing Corresponding Dates of the Different Eras used in the Bombay Presidency by Christians, Hindoos, Mahomadans and Parsees for the Century from A.D. 1752 to A.D. 1852",
+     "1850",
+     365
+    ],
+    [
+     "bombay",
+     "dli.csl.6997",
+     "Alphabetical catalogue of the contents of the Bombay Secretariat records (1630 - 1780)",
+     "1887",
+     177
+    ],
+    [
+     "bombay",
+     "dli.csl.7609",
+     "Pali Sanskrit and old Canarese inscriptions from the Bombay Presidency and parts of the Madras Presidency and Maisur",
+     "1878",
+     310
+    ],
+    [
+     "bombay",
+     "dli.csl.8009",
+     "Forest Flora of the Bombay Presidency and Sind, Vol. II",
+     "1911",
+     615
+    ],
+    [
+     "bombay",
+     "dli.csl.8016",
+     "Cotton : an Account of its Culture in the Bombay Presidency",
+     "1862",
+     385
+    ],
+    [
+     "bombay",
+     "dli.csl.8489",
+     "The Spotted Boll-Worms of Cotton (Earias Fabia Stoll. And Earias Insulana Boisd.) in South Gujarat, Bombay Presidency. (1923 to 1931)",
+     "1936",
+     240
+    ],
+    [
+     "bombay",
+     "dli.csl.8505",
+     "Handbook to the Birds of the Bombay Presidency",
+     "1885",
+     484
+    ],
+    [
+     "bombay",
+     "dli.ernet.106190",
+     "Gazetteer Of The Bombay Presidency Vol-iii",
+     "1879",
+     342
+    ],
+    [
+     "bombay",
+     "dli.ernet.106192",
+     "Gazetteer Of The Bombay Presidency Vol.vi",
+     "1880",
+     290
+    ],
+    [
+     "bombay",
+     "dli.ernet.106193",
+     "Gazetteer Of The Bombay Presidency Vol. Vii",
+     "1883",
+     652
+    ],
+    [
+     "bombay",
+     "dli.ernet.106195",
+     "Gazetteer Of The Bombay Presidency Vol.xii",
+     "1884",
+     642
+    ],
+    [
+     "bombay",
+     "dli.ernet.106196",
+     "Gazetteer Of The Bombay Presidency Vol.x",
+     "1880",
+     512
+    ],
+    [
+     "bombay",
+     "dli.ernet.106197",
+     "Gazetteer Of The Bombay Presidency Vol.xiv",
+     "1882",
+     468
+    ],
+    [
+     "bombay",
+     "dli.ernet.106966",
+     "Lists Of The Antiquarian Remains In The Bombay Presidency",
+     "1885",
+     366
+    ],
+    [
+     "bombay",
+     "dli.ernet.17284",
+     "Report On The Administration Of The Bombay Presidency For The Year 1912-13",
+     "1914",
+     158
+    ],
+    [
+     "bombay",
+     "dli.ernet.17286",
+     "Report On The Administration Of The Bombay Presidency For The Year 1907-08",
+     "1909",
+     130
+    ],
+    [
+     "bombay",
+     "dli.ernet.17302",
+     "Report On The Administration Of The Bombay Presidency For The Year 1914-15",
+     "1916",
+     148
+    ],
+    [
+     "bombay",
+     "dli.ernet.285569",
+     "Forest Flora Of The Bombay Presidency and Sind Vol Ii",
+     "1911",
+     622
+    ],
+    [
+     "bombay",
+     "dli.ministry.00938",
+     "The Bombay Presidency, the United Provinces, the Punab, etc : their history, people, commerce, and natural resources",
+     "1920",
+     932
+    ],
+    [
+     "bombay",
+     "dli.ministry.01152",
+     "Canarese sixth book for the use of government schools in the Bombay Presidency",
+     "1970",
+     461
+    ],
+    [
+     "bombay",
+     "dli.ministry.02476",
+     "Handbook of the Bombay presidency: with an account of Bombay city",
+     "1881",
+     421
+    ],
+    [
+     "bombay",
+     "dli.ministry.04267",
+     "Memoir on the Statistics of North Western provinces of the Bombay Presidency",
+     "1850",
+     136
+    ],
+    [
+     "bombay",
+     "dli.ministry.06275",
+     "Selections from the travels and journals preserved in the Bombay Secretariat",
+     "1906",
+     376
+    ],
+    [
+     "bombay",
+     "dli.ministry.06492",
+     "Statistics of criminal justice in the Bombay presidency",
+     "1874",
+     116
+    ],
+    [
+     "bombay",
+     "dli.ministry.08142",
+     "Gazetteer of the Bombay Presidency [Facsimile Reproduction] Thana Originally Printed in 1882, Volume XIII, Part I",
+     "1984",
+     409
+    ],
+    [
+     "bombay",
+     "dli.ministry.08144",
+     "Gazetteer of the Bombay Presidency Volume I. Part II History of the Konkan Dakhan and Southern Maratha Countryunder Government Orders",
+     "1896",
+     820
+    ],
+    [
+     "bombay",
+     "dli.ministry.08145",
+     "Gazetteer of the Bombay Presidency Volume IV Ahmedabad",
+     "1879",
+     368
+    ],
+    [
+     "bombay",
+     "dli.ministry.08146",
+     "Gazetteer of the Bombay Presidency Volume X Ratnagiri and Savantvadi",
+     "1880",
+     490
+    ],
+    [
+     "bombay",
+     "dli.ministry.08147",
+     "Gazetteer of the Bombay Presidency Volume XII Khandesh",
+     "1880",
+     631
+    ],
+    [
+     "bombay",
+     "dli.ministry.08148",
+     "Gazetteer of the Bombay Presidency Volume XIII, Part II Thana Under Government Orders Bombay",
+     "1882",
+     353
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-21",
+   "volumes": [
+    [
+     "frUS",
+     "frus1950v06",
+     "Foreign Relations of the United States , 1950, Volume VI, East Asia and the Pacific",
+     "1950",
+     859
+    ],
+    [
+     "frUS",
+     "frus1950v07",
+     "Foreign Relations of the United States , 1950, Volume VII, Korea",
+     "1950",
+     1103
+    ],
+    [
+     "frUS",
+     "frus1951-54Iran",
+     "Foreign Relations of the United States , 1952–1954, Iran, 1951–1954",
+     "1951",
+     375
+    ],
+    [
+     "frUS",
+     "frus1951-54IranEd2",
+     "Foreign Relations of the United States , 1952–1954, Iran, 1951–1954, Second Edition",
+     "1951",
+     375
+    ],
+    [
+     "frUS",
+     "frus1951v01",
+     "Foreign Relations of the United States , 1951, Volume I, National Security Affairs; Foreign Economic Policy",
+     "1951",
+     772
+    ],
+    [
+     "frUS",
+     "frus1951v02",
+     "Foreign Relations of the United States , 1951, Volume II, The United Nations; The Western Hemisphere",
+     "1951",
+     898
+    ],
+    [
+     "frUS",
+     "frus1951v03p1",
+     "Foreign Relations of the United States , 1951, Volume III, Part 1, European Security and the German Question",
+     "1951",
+     664
+    ],
+    [
+     "frUS",
+     "frus1951v03p2",
+     "Foreign Relations of the United States , 1951, Volume III, Part 2, European Security and the German Question",
+     "1951",
+     354
+    ],
+    [
+     "frUS",
+     "frus1951v04p1",
+     "Foreign Relations of the United States , 1951, Volume IV, Part 1, Europe: Political and Economic Developments",
+     "1951",
+     465
+    ],
+    [
+     "frUS",
+     "frus1951v04p2",
+     "Foreign Relations of the United States , 1951, Volume IV, Part 2, Europe: Political and Economic Developments",
+     "1951",
+     478
+    ],
+    [
+     "frUS",
+     "frus1951v05",
+     "Foreign Relations of the United States , 1951, Volume V, The Near East and Africa",
+     "1951",
+     802
+    ],
+    [
+     "frUS",
+     "frus1951v06p1",
+     "Foreign Relations of the United States , 1951, Volume VI, Part 1, Asia and the Pacific",
+     "1951",
+     811
+    ],
+    [
+     "frUS",
+     "frus1951v06p2",
+     "Foreign Relations of the United States , 1951, Volume VI, Part 2, Asia and the Pacific",
+     "1951",
+     503
+    ],
+    [
+     "frUS",
+     "frus1951v07p1",
+     "Foreign Relations of the United States , 1951, Volume VII, Part 1, Korea and China",
+     "1951",
+     919
+    ],
+    [
+     "frUS",
+     "frus1951v07p2",
+     "Foreign Relations of the United States , 1951, Volume VII, Part 2, Korea and China",
+     "1951",
+     334
+    ],
+    [
+     "frUS",
+     "frus1952-54Guat",
+     "Foreign Relations of the United States , 1952–1954, Guatemala",
+     "1952",
+     287
+    ],
+    [
+     "frUS",
+     "frus1952-54v01p1",
+     "Foreign Relations of the United States , 1952–1954, Volume I, Part 1, General: Economic and Political Matters",
+     "1952",
+     227
+    ],
+    [
+     "frUS",
+     "frus1952-54v01p2",
+     "Foreign Relations of the United States , 1952–1954, Volume I, Part 2, General: Economic and Political Matters",
+     "1952",
+     370
+    ],
+    [
+     "frUS",
+     "frus1952-54v02p1",
+     "Foreign Relations of the United States , 1952–1954, Volume II, Part 1, National Security Affairs",
+     "1952",
+     143
+    ],
+    [
+     "frUS",
+     "frus1952-54v02p2",
+     "Foreign Relations of the United States , 1952–1954, Volume II, Part 2, National Security Affairs",
+     "1952",
+     374
+    ],
+    [
+     "frUS",
+     "frus1952-54v03",
+     "Foreign Relations of the United States , 1952–1954, Volume III, United Nations Affairs",
+     "1952",
+     988
+    ],
+    [
+     "frUS",
+     "frus1952-54v04",
+     "Foreign Relations of the United States , 1952–1954, Volume IV, The American Republics",
+     "1952",
+     755
+    ],
+    [
+     "frUS",
+     "frus1952-54v05p1",
+     "Foreign Relations of the United States , 1952–1954, Volume V, Part 1, Western European Security",
+     "1952",
+     604
+    ],
+    [
+     "frUS",
+     "frus1952-54v05p2",
+     "Foreign Relations of the United States , 1952–1954, Volume V, Part 2, Western European Security",
+     "1952",
+     367
+    ],
+    [
+     "frUS",
+     "frus1952-54v06p1",
+     "Foreign Relations of the United States , 1952–1954, Volume VI, Part 1, Western Europe and Canada",
+     "1952",
+     491
+    ],
+    [
+     "frUS",
+     "frus1952-54v06p2",
+     "Foreign Relations of the United States , 1952–1954, Volume VI, Part 2, Western Europe and Canada",
+     "1952",
+     510
+    ],
+    [
+     "frUS",
+     "frus1952-54v07p1",
+     "Foreign Relations of the United States , 1952–1954, Volume VII, Part 1, Germany and Austria",
+     "1952",
+     531
+    ],
+    [
+     "frUS",
+     "frus1952-54v07p2",
+     "Foreign Relations of the United States , 1952–1954, Volume VII, Part 2, Germany and Austria",
+     "1952",
+     420
+    ],
+    [
+     "frUS",
+     "frus1952-54v08",
+     "Foreign Relations of the United States , 1952–1954, Volume VIII, Eastern Europe; Soviet Union; Eastern Mediterranean",
+     "1952",
+     720
+    ],
+    [
+     "frUS",
+     "frus1952-54v09p1",
+     "Foreign Relations of the United States , 1952–1954, Volume IX, Part 1, The Near and Middle East",
+     "1952",
+     946
+    ],
+    [
+     "frUS",
+     "frus1952-54v09p2",
+     "Foreign Relations of the United States , 1952–1954, Volume IX, Part 2, The Near and Middle East",
+     "1952",
+     627
+    ],
+    [
+     "frUS",
+     "frus1952-54v10",
+     "Foreign Relations of the United States , 1952–1954, Volume X, Iran, 1951–1954",
+     "1952",
+     508
+    ],
+    [
+     "frUS",
+     "frus1952-54v11p1",
+     "Foreign Relations of the United States , 1952–1954, Volume XI, Part 1, Africa and South Asia",
+     "1952",
+     616
+    ],
+    [
+     "frUS",
+     "frus1952-54v11p2",
+     "Foreign Relations of the United States , 1952–1954, Volume XI, Part 2, Africa and South Asia",
+     "1952",
+     550
+    ],
+    [
+     "frUS",
+     "frus1952-54v12p1",
+     "Foreign Relations of the United States , 1952–1954, Volume XII, Part 1, East Asia and the Pacific",
+     "1952",
+     433
+    ],
+    [
+     "frUS",
+     "frus1952-54v12p2",
+     "Foreign Relations of the United States , 1952–1954, Volume XII, Part 2, East Asia and the Pacific",
+     "1952",
+     439
+    ],
+    [
+     "frUS",
+     "frus1952-54v13p1",
+     "Foreign Relations of the United States , 1952–1954, Volume XIII, Part 1, Indochina",
+     "1952",
+     801
+    ],
+    [
+     "frUS",
+     "frus1952-54v13p2",
+     "Foreign Relations of the United States , 1952–1954, Volume XIII, Part 2, Indochina",
+     "1952",
+     620
+    ],
+    [
+     "frUS",
+     "frus1952-54v14p1",
+     "Foreign Relations of the United States , 1952–1954, Volume XIV, Part 1, China and Japan",
+     "1952",
+     461
+    ],
+    [
+     "frUS",
+     "frus1952-54v14p2",
+     "Foreign Relations of the United States , 1952–1954, Volume XIV, Part 2, China and Japan",
+     "1952",
+     386
+    ],
+    [
+     "frUS",
+     "frus1952-54v15p1",
+     "Foreign Relations of the United States , 1952–1954, Volume XV, Part 1, Korea",
+     "1952",
+     581
+    ],
+    [
+     "frUS",
+     "frus1952-54v15p2",
+     "Foreign Relations of the United States , 1952–1954, Volume XV, Part 2, Korea",
+     "1952",
+     399
+    ],
+    [
+     "frUS",
+     "frus1952-54v16",
+     "Foreign Relations of the United States , 1952–1954, Volume XVI, The Geneva Conference",
+     "1952",
+     1056
+    ],
+    [
+     "frUS",
+     "frus1955-57v01",
+     "Foreign Relations of the United States , 1955–1957, Volume I, Vietnam",
+     "1955",
+     411
+    ],
+    [
+     "frUS",
+     "frus1955-57v02",
+     "Foreign Relations of the United States , 1955–1957, Volume II, China",
+     "1955",
+     324
+    ],
+    [
+     "frUS",
+     "frus1955-57v03",
+     "Foreign Relations of the United States , 1955–1957, Volume III, China",
+     "1955",
+     305
+    ],
+    [
+     "frUS",
+     "frus1955-57v03mSupp",
+     "Foreign Relations of the United States , 1955–1957, Volume III, Microfiche Supplement, China",
+     "1955",
+     860
+    ],
+    [
+     "frUS",
+     "frus1955-57v04",
+     "Foreign Relations of the United States , 1955–1957, Volume IV, Western European Security and Integration",
+     "1955",
+     253
+    ],
+    [
+     "frUS",
+     "frus1955-57v05",
+     "Foreign Relations of the United States , 1955–1957, Volume V, Austrian State Treaty; Summit and Foreign Ministers Meetings, 1955",
+     "1955",
+     385
+    ],
+    [
+     "frUS",
+     "frus1955-57v06",
+     "Foreign Relations of the United States , 1955–1957, Volume VI, American Republics: Multilateral; Mexico; Caribbean",
+     "1955",
+     360
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-22",
+   "volumes": [
+    [
+     "university_of_alberta_archives",
+     "197879reportofgo00univ",
+     "1978-79 Report of the Governors The University of Alberta",
+     "1979",
+     54
+    ],
+    [
+     "californiastatelibrary",
+     "1915mode00pana",
+     "The 1915 mode as shown by Paris, Panama Pacific international exposition; a de luxe portfolio of Paris styles",
+     "1915",
+     118
+    ],
+    [
+     "state_library_mass",
+     "10thto16thannual00mass",
+     "10th to 16th Annual Reports of the State Forester of Massachusetts (1913-1919)",
+     "",
+     820
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "143239Fall2001",
+     "Florida History & The Arts, Fall 2001",
+     "2001",
+     32
+    ],
+    [
+     "landsbokasafn",
+     "23djiJanuar1834000603532v0ogmuReyk",
+     "23. janúar 1834",
+     "1834",
+     4
+    ],
+    [
+     "bulac",
+     "ARC.BLO.1",
+     "Catalogue de la Bibliothèque de l’École Royale des Jeunes de langues de Paris annexée au Collège Royal de Louis-le Grand. Primata. Pour l'École même.",
+     "1838",
+     67
+    ],
+    [
+     "sciencespo",
+     "11UneConferenceDeJeanLonguetAHyeres",
+     "Une conférence de Jean Longuet à Hyères",
+     "",
+     1
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "1852-1868-indice-leis-da-assembleia-legislativa-da-provincia",
+     "Indice da collecção das leis da Assembléa Legislativa Provincial do Amazonas de 1852 a 1868, tomo 1, parte 1.",
+     "1869",
+     17
+    ],
+    [
+     "biblioteca_militare",
+     "10-g.-scotoni-da-port-arthur-a-port-arthur",
+     "Da Port Arthur A Port Arthur",
+     "2022",
+     382
+    ],
+    [
+     "giuseppe-grosso-library",
+     "12-congres-internacional-des-architectes-budapest-1930",
+     "12 congrès internacional des architectes Budapest 1930",
+     "1931",
+     195
+    ],
+    [
+     "biblio-fbk",
+     "afp-1940-010-00-01-final_20251107",
+     "AFP 1940 010 00 01 Final",
+     "",
+     17
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1006832",
+     "Breve compendio di varie notizie della antica dinastia di Pordenone",
+     "1803",
+     50
+    ],
+    [
+     "opallibriantichi",
+     "AlessandroPiccolominiOpal",
+     "Alessandro (by Alessandro Piccolomini)",
+     "1500",
+     127
+    ],
+    [
+     "YorkUniversity",
+     "13somethoughtscon00lockuoft",
+     "Some thoughts concerning education",
+     "1764",
+     346
+    ],
+    [
+     "ncsulibraries",
+     "1907griffithturn00grif",
+     "1907 Griffith and Turner Co. farm and garden supplies",
+     "1907",
+     164
+    ],
+    [
+     "bibliotecafedericianafano",
+     "16-l-v-18-42",
+     "16 L V 18 42",
+     "1882",
+     26
+    ],
+    [
+     "dulhom",
+     "abrgdelartdesacc01lebo",
+     "Abrégé de l'art des accouchements, dans lequel on donne les preceptes necessaires pour le mettre h",
+     "1777",
+     286
+    ],
+    [
+     "carletonlibrary",
+     "alternateroutesc01alte",
+     "Alternate Routes: A Critical Review, Vol. 1, 1977",
+     "1977",
+     164
+    ],
+    [
+     "dulutl",
+     "1970visionofcomi00coll",
+     "1970 : a vision of the coming age",
+     "1870",
+     40
+    ],
+    [
+     "africanlibraries",
+     "29julie1929gemee00heyn",
+     "29 Julie 1929 - Gemeente Mafeking - 29 Julie 1979|Historiese oorsig en foto-album van die Gemeente Mafeking die afgelope 50 jaar",
+     "1979",
+     26
+    ],
+    [
+     "brasiliana",
+     "10resumo1940",
+     "Comércio Exterior do Brasil Resumo Mensal Janeiro a Outubro 1940-1942",
+     "1944",
+     37
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1900191601_201603",
+     "Bibliografía Cubana 1900-1916",
+     "1986",
+     249
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -4223,6 +5077,16 @@
   "1.NewTestament": 1798202407,
   "2015.507633.-the-navayats-text": 1798202407,
   "48.-goudin-to-great-britain-war-office": 1798202407,
-  "matsunami-0585a340-5f5d-7697-099d-80c46b9a82ea": 1798204418
+  "matsunami-0585a340-5f5d-7697-099d-80c46b9a82ea": 1798204418,
+  "dli.ernet.11430": 1798205986,
+  "dli.ernet.11517": 1798205986,
+  "dli.ernet.15017": 1798205986,
+  "dli.ernet.15104": 1798205986,
+  "dli.ernet.15105": 1798205986,
+  "dli.ernet.236316": 1798205986,
+  "dli.ernet.735": 1798205986,
+  "dli.ministry.08143": 1798205986,
+  "00-a.-i.-kuprin-nuvele-1957": 1798205986,
+  "car_000289": 1798205986
  }
 }
