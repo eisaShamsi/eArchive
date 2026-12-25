@@ -5781,6 +5781,972 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-26",
+   "volumes": [
+    [
+     "bombay",
+     "dli.ministry.13331",
+     "Gazetteer of the Bombay presidency",
+     "1882",
+     468
+    ],
+    [
+     "bombay",
+     "dli.ministry.13332",
+     "Gazetteer of the Bombay presidency",
+     "1883",
+     478
+    ],
+    [
+     "bombay",
+     "dli.ministry.13333",
+     "Gazetteer of the Bombay presidency",
+     "1880",
+     512
+    ],
+    [
+     "bombay",
+     "dli.ministry.13814",
+     "H.D. settlement report of southern division, Bombay Presidency, 1877",
+     "1877",
+     225
+    ],
+    [
+     "bombay",
+     "dli.ministry.13817",
+     "H.D. a summary settlemrnt of sliensted revenues Bombay residenchy S.C.L.",
+     "1859",
+     125
+    ],
+    [
+     "bombay",
+     "dli.ministry.14497",
+     "The Imperial Gazettrre of India Provincial Series Bombay Presidency",
+     "1909",
+     632
+    ],
+    [
+     "bombay",
+     "dli.ministry.14995",
+     "Irrigation settlement of the Katri Taluka of the Karachi district in the Province of Sind",
+     "1889",
+     25
+    ],
+    [
+     "bombay",
+     "dli.ministry.18379",
+     "Papers ranging to the revision of the rates of assessment on the expiration of the first settlement in the old Dharwar Taluka Dharwar collectorate : selections from the records of the Bombay Government",
+     "1888",
+     106
+    ],
+    [
+     "bombay",
+     "dli.ministry.18391",
+     "Papers relative to the introduction of revised rates of assessment into the Chikodee and Bedee Talookas, and part of the Padshapoor Talooka, all of the Belgaum collectorate: with an appendis bringing up the revenue history of thes",
+     "1871",
+     102
+    ],
+    [
+     "bombay",
+     "dli.ministry.18392",
+     "Papers relative to the introduction of revised rates of assessment into the Hoongoond and part of the Uthnee talookas and the Yadwar Mahal of the Gokak talooka all of the Belgaum collectorate",
+     "1864",
+     131
+    ],
+    [
+     "bombay",
+     "dli.ministry.18393",
+     "Papers relative to the introduction of revised rates of assessment in to the Mahim talooka of the Tanna collectorate",
+     "1865",
+     42
+    ],
+    [
+     "bombay",
+     "dli.ministry.18394",
+     "Papers relative to the revision of assesment of certain villages in the talukas of Chandore, Dindori, Niphar and Nasik in the Nasik collectorate",
+     "1875",
+     49
+    ],
+    [
+     "bombay",
+     "dli.ministry.21456",
+     "Report on the revision of land assessment in the Qomergaum peita of the Sunjaun talooka, Tanna collectorate",
+     "1865",
+     18
+    ],
+    [
+     "bombay",
+     "dli.ministry.22567",
+     "Selection from the record of the Bombay government papers fores land in Bombay",
+     "1854",
+     68
+    ],
+    [
+     "bombay",
+     "dli.pahar.1748",
+     "Selections From The Travels And Journals In The Bombay Secretariat",
+     "1906",
+     363
+    ],
+    [
+     "bombay",
+     "dynastieskanare00fleegoog",
+     "The dynasties of the Kanarese districts of the Bombay presidency from the earliest historical times to the Muhammadan conquest of A. D. 1318,",
+     "1882",
+     133
+    ],
+    [
+     "bombay",
+     "eleventharvaaup00deptgoog",
+     "Eleven Âtharvaṇa upanishads with dîpikâs",
+     "1916",
+     207
+    ],
+    [
+     "bombay",
+     "eleventharvaaup00nrgoog",
+     "Eleven AtharvanĐa Upanishads with dipikas",
+     "1891",
+     215
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.18144",
+     "Increase in Lease Rent by Bombay Port Trust (13-Sep-1991)",
+     "1991",
+     2
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.42087",
+     "Bombay Port Trust (13-Sep-1991)",
+     "1991",
+     1
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.42245",
+     "Revision of Pay Scales of Officers of Bombay Port Trust (13-Sep-1991)",
+     "1991",
+     1
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.47185",
+     "Voluntary Retirement Scheme for Employees of Bombay Port Trust (10-Apr-1992)",
+     "1992",
+     2
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.4728",
+     "Appropriation Accounts (Civil), 1967-68 and Audit Report (Civil), 1969 relating to the Ministry of Transport and Shipping and Audit Reports on the Accounts of Calcutta and Bombay Port Trust, 1963-64 to 1967-68 and Cochin Port Trus",
+     "1970",
+     154
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.57640",
+     "Third Report regarding request to the Speaker to permit Shri L. V. Valvi, Member, Lok Sabha, to appear as a Witness before the Committee of Privileges of the Bombay Legislative Assembly. (24-Apr-1958)",
+     "1958",
+     10
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.736873",
+     "Need to amend the Bombay Port Trust Act, 1879 in order to enable the Municipal Corporation of Greater Mumbai to levy property tax either on the basis of the capital value of the properties or their rateable value. (24-Nov-2010)",
+     "2010",
+     1
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.737040",
+     "Need to amend the Bombay Port Trust Act, 1879 in order to enable the Municipal Corporation of Greater Mumbai to levy property tax either on the basis of the capital value of the properties or their rateable value. (7-Dec-2010)",
+     "2010",
+     1
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.759500",
+     "Nineteenth Report on Bombay Port Trust; Action taken on 139th Report (Sixth Lok Sabha) pertaining to Ministry of Shipping and Transport (25-Aug-1981)",
+     "1981",
+     83
+    ],
+    [
+     "bombay",
+     "eparlib.nic.in.759501",
+     "Hundred and Thirty-Ninth Report on Bombay Port Trust; Audit Reports on Bombay Port Trust pertaining to Ministry of Shipping and Transport (30-Apr-1979)",
+     "1979",
+     130
+    ],
+    [
+     "bombay",
+     "evtj_the-karnatak-expeditions-of-madhavrao-i-selection-no.-37-edited-by-g.-s.-sardesa",
+     "The Karnatak Expeditions Of Madhavrao I Selection No. 37 Edited By G. S. Sardesai Marathi And English Maratha History 1934 Bombay Government Central Press",
+     "",
+     216
+    ],
+    [
+     "bombay",
+     "evtj_the-karnatak-expeditions-of-madhavrao-i-selection-no.-37-edited-by-g.-s.-sardesa_202510",
+     "The Karnatak Expeditions Of Madhavrao I Selection No. 37 Edited By G. S. Sardesai Marathi And English Maratha History 1934 Bombay Government Central Press",
+     "",
+     216
+    ],
+    [
+     "bombay",
+     "fieldgardenorcha0000gaga",
+     "Field,Garden And Orchard Crops Of The Bombay Presidency",
+     "1929",
+     168
+    ],
+    [
+     "bombay",
+     "gaavahoahistori00upengoog",
+     "The Gaüḍavaho, a historical poem in Prâkṛit",
+     "1887",
+     781
+    ],
+    [
+     "bombay",
+     "gazetteer00pregoog",
+     "Gazetteer",
+     "1886",
+     451
+    ],
+    [
+     "bombay",
+     "gazetteer01pregoog",
+     "Gazetteer",
+     "1877",
+     557
+    ],
+    [
+     "bombay",
+     "gazetteer02pregoog",
+     "Gazetteer",
+     "1877",
+     680
+    ],
+    [
+     "bombay",
+     "gazetteer03pregoog",
+     "Gazetteer",
+     "1880",
+     487
+    ],
+    [
+     "bombay",
+     "gazetteer04pregoog",
+     "Gazetteer",
+     "1877",
+     522
+    ],
+    [
+     "bombay",
+     "gazetteer05pregoog",
+     "Gazetteer",
+     "1877",
+     610
+    ],
+    [
+     "bombay",
+     "gazetteer06pregoog",
+     "Gazetteer",
+     "1877",
+     718
+    ],
+    [
+     "bombay",
+     "gazetteer07pregoog",
+     "Gazetteer",
+     "1877",
+     757
+    ],
+    [
+     "bombay",
+     "gazetteer08pregoog",
+     "Gazetteer",
+     "1882",
+     439
+    ],
+    [
+     "bombay",
+     "gazetteer09pregoog",
+     "Gazetteer",
+     "1883",
+     378
+    ],
+    [
+     "bombay",
+     "gazetteer10pregoog",
+     "Gazetteer",
+     "1880",
+     289
+    ],
+    [
+     "bombay",
+     "gazetteer11pregoog",
+     "Gazetteer",
+     "1877",
+     545
+    ],
+    [
+     "bombay",
+     "gazetteer12pregoog",
+     "Gazetteer",
+     "1883",
+     460
+    ],
+    [
+     "bombay",
+     "gazetteer13pregoog",
+     "Gazetteer",
+     "1877",
+     510
+    ],
+    [
+     "bombay",
+     "gazetteer14pregoog",
+     "Gazetteer",
+     "1877",
+     773
+    ],
+    [
+     "bombay",
+     "gazetteer15pregoog",
+     "Gazetteer",
+     "1882",
+     357
+    ],
+    [
+     "bombay",
+     "gazetteer16pregoog",
+     "Gazetteer",
+     "1877",
+     508
+    ],
+    [
+     "bombay",
+     "gazetteerbombay00enthgoog",
+     "Gazetteer of the Bombay Presidency",
+     "1877",
+     562
+    ],
+    [
+     "bombay",
+     "gazetteerbombay00statgoog",
+     "Gazetteer of the Bombay Presidency, Volume 24, Issue 28669",
+     "1886",
+     456
+    ],
+    [
+     "bombay",
+     "gazetteerbombay00unkngoog",
+     "Gazetteer of the Bombay Presidency",
+     "1877",
+     593
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-27",
+   "volumes": [
+    [
+     "frUS",
+     "frus1961-63v15",
+     "Foreign Relations of the United States , 1961–1963, Volume XV, Berlin Crisis, 1962–1963",
+     "1961",
+     256
+    ],
+    [
+     "frUS",
+     "frus1961-63v16",
+     "Foreign Relations of the United States , 1961–1963, Volume XVI, Eastern Europe; Cyprus; Greece; Turkey",
+     "1961",
+     397
+    ],
+    [
+     "frUS",
+     "frus1961-63v17",
+     "Foreign Relations of the United States , 1961–1963, Volume XVII, Near East, 1961–1962",
+     "1961",
+     314
+    ],
+    [
+     "frUS",
+     "frus1961-63v18",
+     "Foreign Relations of the United States , 1961–1963, Volume XVIII, Near East, 1962–1963",
+     "1961",
+     395
+    ],
+    [
+     "frUS",
+     "frus1961-63v19",
+     "Foreign Relations of the United States , 1961–1963, Volume XIX, South Asia",
+     "1961",
+     351
+    ],
+    [
+     "frUS",
+     "frus1961-63v20",
+     "Foreign Relations of the United States , 1961–1963, Volume XX, Congo Crisis",
+     "1961",
+     434
+    ],
+    [
+     "frUS",
+     "frus1961-63v21",
+     "Foreign Relations of the United States , 1961–1963, Volume XXI, Africa",
+     "1961",
+     426
+    ],
+    [
+     "frUS",
+     "frus1961-63v22",
+     "Foreign Relations of the United States , 1961–1963, Volume XXII, Northeast Asia",
+     "1961",
+     385
+    ],
+    [
+     "frUS",
+     "frus1961-63v23",
+     "Foreign Relations of the United States , 1961–1963, Volume XXIII, Southeast Asia",
+     "1961",
+     482
+    ],
+    [
+     "frUS",
+     "frus1961-63v24",
+     "Foreign Relations of the United States , 1961–1963, Volume XXIV, Laos Crisis",
+     "1961",
+     491
+    ],
+    [
+     "frUS",
+     "frus1961-63v25",
+     "Foreign Relations of the United States , 1961–1963, Volume XXV, Organization of Foreign Policy; Information Policy; United Nations; Scientific Matters",
+     "1961",
+     503
+    ],
+    [
+     "frUS",
+     "frus1964-68v01",
+     "Foreign Relations of the United States , 1964–1968, Volume I, Vietnam, 1964",
+     "1964",
+     479
+    ],
+    [
+     "frUS",
+     "frus1964-68v02",
+     "Foreign Relations of the United States , 1964–1968, Volume II, Vietnam, January–June 1965",
+     "1964",
+     351
+    ],
+    [
+     "frUS",
+     "frus1964-68v03",
+     "Foreign Relations of the United States , 1964–1968, Volume III, Vietnam, June–December 1965",
+     "1964",
+     278
+    ],
+    [
+     "frUS",
+     "frus1964-68v04",
+     "Foreign Relations of the United States , 1964–1968, Volume IV, Vietnam, 1966",
+     "1964",
+     356
+    ],
+    [
+     "frUS",
+     "frus1964-68v05",
+     "Foreign Relations of the United States , 1964–1968, Volume V, Vietnam, 1967",
+     "1964",
+     452
+    ],
+    [
+     "frUS",
+     "frus1964-68v06",
+     "Foreign Relations of the United States , 1964–1968, Volume VI, Vietnam, January–August 1968",
+     "1964",
+     345
+    ],
+    [
+     "frUS",
+     "frus1964-68v07",
+     "Foreign Relations of the United States , 1964–1968, Volume VII, Vietnam, September 1968–January 1969",
+     "1964",
+     287
+    ],
+    [
+     "frUS",
+     "frus1964-68v08",
+     "Foreign Relations of the United States , 1964–1968, Volume VIII, International Monetary and Trade Policy",
+     "1964",
+     377
+    ],
+    [
+     "frUS",
+     "frus1964-68v09",
+     "Foreign Relations of the United States , 1964–1968, Volume IX, International Development and Economic Defense Policy; Commodities",
+     "1964",
+     379
+    ],
+    [
+     "frUS",
+     "frus1964-68v10",
+     "Foreign Relations of the United States , 1964–1968, Volume X, National Security Policy",
+     "1964",
+     227
+    ],
+    [
+     "frUS",
+     "frus1964-68v11",
+     "Foreign Relations of the United States , 1964–1968, Volume XI, Arms Control and Disarmament",
+     "1964",
+     302
+    ],
+    [
+     "frUS",
+     "frus1964-68v12",
+     "Foreign Relations of the United States , 1964–1968, Volume XII, Western Europe",
+     "1964",
+     349
+    ],
+    [
+     "frUS",
+     "frus1964-68v13",
+     "Foreign Relations of the United States , 1964–1968, Volume XIII, Western Europe Region",
+     "1964",
+     339
+    ],
+    [
+     "frUS",
+     "frus1964-68v14",
+     "Foreign Relations of the United States , 1964–1968, Volume XIV, Soviet Union",
+     "1964",
+     335
+    ],
+    [
+     "frUS",
+     "frus1964-68v15",
+     "Foreign Relations of the United States , 1964–1968, Volume XV, Germany and Berlin",
+     "1964",
+     301
+    ],
+    [
+     "frUS",
+     "frus1964-68v16",
+     "Foreign Relations of the United States , 1964–1968, Volume XVI, Cyprus; Greece; Turkey",
+     "1964",
+     375
+    ],
+    [
+     "frUS",
+     "frus1964-68v17",
+     "Foreign Relations of the United States , 1964–1968, Volume XVII, Eastern Europe",
+     "1964",
+     211
+    ],
+    [
+     "frUS",
+     "frus1964-68v18",
+     "Foreign Relations of the United States , 1964–1968, Volume XVIII, Arab-Israeli Dispute, 1964–1967",
+     "1964",
+     418
+    ],
+    [
+     "frUS",
+     "frus1964-68v19",
+     "Foreign Relations of the United States , 1964–1968, Volume XIX, Arab-Israeli Crisis and War, 1967",
+     "1964",
+     542
+    ],
+    [
+     "frUS",
+     "frus1964-68v20",
+     "Foreign Relations of the United States , 1964–1968, Volume XX, Arab-Israeli Dispute, 1967–1968",
+     "1964",
+     376
+    ],
+    [
+     "frUS",
+     "frus1964-68v22",
+     "Foreign Relations of the United States , 1964–1968, Volume XXII, Iran",
+     "1964",
+     325
+    ],
+    [
+     "frUS",
+     "frus1964-68v23",
+     "Foreign Relations of the United States , 1964–1968, Volume XXIII, Congo, 1960–1968",
+     "1964",
+     582
+    ],
+    [
+     "frUS",
+     "frus1964-68v24",
+     "Foreign Relations of the United States , 1964–1968, Volume XXIV, Africa",
+     "1964",
+     659
+    ],
+    [
+     "frUS",
+     "frus1964-68v25",
+     "Foreign Relations of the United States , 1964–1968, Volume XXV, South Asia",
+     "1964",
+     548
+    ],
+    [
+     "frUS",
+     "frus1964-68v26",
+     "Foreign Relations of the United States , 1964–1968, Volume XXVI, Indonesia; Malaysia-Singapore; Philippines",
+     "1964",
+     374
+    ],
+    [
+     "frUS",
+     "frus1964-68v27",
+     "Foreign Relations of the United States , 1964–1968, Volume XXVII, Mainland Southeast Asia; Regional Affairs",
+     "1964",
+     407
+    ],
+    [
+     "frUS",
+     "frus1964-68v28",
+     "Foreign Relations of the United States , 1964–1968, Volume XXVIII, Laos",
+     "1964",
+     401
+    ],
+    [
+     "frUS",
+     "frus1964-68v29p1",
+     "Foreign Relations of the United States , 1964–1968, Volume XXIX, Part 1, Korea",
+     "1964",
+     369
+    ],
+    [
+     "frUS",
+     "frus1964-68v29p2",
+     "Foreign Relations of the United States , 1964–1968, Volume XXIX, Part 2, Japan",
+     "1964",
+     140
+    ],
+    [
+     "frUS",
+     "frus1964-68v30",
+     "Foreign Relations of the United States , 1964–1968, Volume XXX, China",
+     "1964",
+     347
+    ],
+    [
+     "frUS",
+     "frus1964-68v31",
+     "Foreign Relations of the United States , 1964–1968, Volume XXXI, South and Central America; Mexico",
+     "1964",
+     548
+    ],
+    [
+     "frUS",
+     "frus1964-68v32",
+     "Foreign Relations of the United States , 1964–1968, Volume XXXII, Dominican Republic; Cuba; Haiti; Guyana",
+     "1964",
+     441
+    ],
+    [
+     "frUS",
+     "frus1964-68v33",
+     "Foreign Relations of the United States , 1964–1968, Volume XXXIII, Organization and Management of Foreign Policy; United Nations",
+     "1964",
+     480
+    ],
+    [
+     "frUS",
+     "frus1964-68v34",
+     "Foreign Relations of the United States , 1964–1968, Volume XXXIV, Energy Diplomacy and Global Issues",
+     "1964",
+     335
+    ],
+    [
+     "frUS",
+     "frus1969-76v01",
+     "Foreign Relations of the United States , 1969–1976, Volume I, Foundations of Foreign Policy, 1969–1972",
+     "1969",
+     123
+    ],
+    [
+     "frUS",
+     "frus1969-76v02",
+     "Foreign Relations of the United States , 1969–1976, Volume II, Organization and Management of U.S. Foreign Policy, 1969–1972",
+     "1969",
+     394
+    ],
+    [
+     "frUS",
+     "frus1969-76v03",
+     "Foreign Relations of the United States , 1969–1976, Volume III, Foreign Economic Policy; International Monetary Policy, 1969–1972",
+     "1969",
+     244
+    ],
+    [
+     "frUS",
+     "frus1969-76v04",
+     "Foreign Relations of the United States , 1969–1976, Volume IV, Foreign Assistance, International Development, Trade Policies, 1969–1972",
+     "1969",
+     446
+    ],
+    [
+     "frUS",
+     "frus1969-76v05",
+     "Foreign Relations of the United States , 1969–1976, Volume V, United Nations, 1969–1972",
+     "1969",
+     455
+    ],
+    [
+     "frUS",
+     "frus1969-76v06",
+     "Foreign Relations of the United States , 1969–1976, Volume VI, Vietnam, January 1969–July 1970",
+     "1969",
+     348
+    ],
+    [
+     "frUS",
+     "frus1969-76v07",
+     "Foreign Relations of the United States , 1969–1976, Volume VII, Vietnam, July 1970–January 1972",
+     "1969",
+     295
+    ],
+    [
+     "frUS",
+     "frus1969-76v08",
+     "Foreign Relations of the United States , 1969–1976, Volume VIII, Vietnam, January–October 1972",
+     "1969",
+     284
+    ],
+    [
+     "frUS",
+     "frus1969-76v09",
+     "Foreign Relations of the United States , 1969–1976, Volume IX, Vietnam, October 1972–January 1973",
+     "1969",
+     341
+    ],
+    [
+     "frUS",
+     "frus1969-76v10",
+     "Foreign Relations of the United States , 1969–1976, Volume X, Vietnam, January 1973–July 1975",
+     "1969",
+     301
+    ],
+    [
+     "frUS",
+     "frus1969-76v11",
+     "Foreign Relations of the United States , 1969–1976, Volume XI, South Asia Crisis, 1971",
+     "1969",
+     335
+    ],
+    [
+     "frUS",
+     "frus1969-76v12",
+     "Foreign Relations of the United States , 1969–1976, Volume XII, Soviet Union, January 1969–October 1970",
+     "1969",
+     229
+    ],
+    [
+     "frUS",
+     "frus1969-76v13",
+     "Foreign Relations of the United States , 1969–1976, Volume XIII, Soviet Union, October 1970–October 1971",
+     "1969",
+     355
+    ],
+    [
+     "frUS",
+     "frus1969-76v14",
+     "Foreign Relations of the United States , 1969–1976, Volume XIV, Soviet Union, October 1971–May 1972",
+     "1969",
+     302
+    ],
+    [
+     "frUS",
+     "frus1969-76v15",
+     "Foreign Relations of the United States , 1969–1976, Volume XV, Soviet Union, June 1972–August 1974",
+     "1969",
+     208
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-28",
+   "volumes": [
+    [
+     "jcbperu",
+     "aclamacionobsequ00univ",
+     "Aclamacion obsequiosa con que la Real Universidad de San Marcos de la Ciudad de los Reyes del Peru confirio al Exc.mo señor conde de Castillejo : caballero profeso del Orden de Santiago, los grados de Br., Liz., y Dr. en ambos der",
+     "1788",
+     60
+    ],
+    [
+     "jcbhaiti",
+     "actforremissiono00unit",
+     "An act for the remission of the duties arising on the tonnage of sundry French vessels which have taken refuge in the ports of the United States",
+     "1794",
+     6
+    ],
+    [
+     "jcbchile",
+     "actacelebradapor00sant",
+     "Acta celebrada por los gefes y oficiales que subscriben",
+     "1827",
+     4
+    ],
+    [
+     "jcbcolombia",
+     "affectuosanovena00mess",
+     "Affectuosa novena de la santissima Virgen Maria, en su milagrosa advocacion de la Peña.",
+     "1739",
+     44
+    ],
+    [
+     "jcburuguay",
+     "decretodelexcmos00rode",
+     "Decreto del excmo. sr. virrey de estas provincias Toda embarcacion del trafico del rio, que navegue con patente de la Junta de Buenos-Ayres, para donde quiera que fuese, será buena presa, contandose desde el dia de la publicacion ",
+     "1811",
+     12
+    ],
+    [
+     "jcbvenezuela",
+     "collectionofdocu00none",
+     "[Collection of documents relating to Maracaibo, Venezuela]",
+     "1814",
+     140
+    ],
+    [
+     "jcbecuador",
+     "apendicealplande00pere",
+     "Apendice al Plan de estudios para la Real Universidad de Quito,",
+     "1791",
+     66
+    ],
+    [
+     "jcbpuertorico",
+     "confechade5dejul00spai",
+     "Con fecha de 5 de julio ùltimo me dice el Excmo. Sr. Secretario de Estado y del Despacho de Guerra lo que copio. : El Rey se ha servido dirigirme con fecha del 3 el real decreto siguiente",
+     "1820",
+     2
+    ],
+    [
+     "jcbfrench",
+     "abregdumondeoudi00duva",
+     "Abregé du monde ou Discours général de ses parties. : Où il est traitté [sic] de leurs noms, qualités & divisions: des gouvernements, forces & richesses des païs; de la religion & meurs [sic] des inhabitans.",
+     "1646",
+     264
+    ],
+    [
+     "jcbindigenous",
+     "accountofabipone05dobr",
+     "An account of the Abipones, an equestrian people of Paraguay.",
+     "1822",
+     466
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "a-great-artist-is-dead-letters-of-condolence-on-vincent-van-goghs-death",
+     "\"A great artist is dead\" : letters of condolence on Vincent van Gogh's death",
+     "1992",
+     164
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-000142910-19374",
+     "French songs of old Canada",
+     "1904",
+     85
+    ],
+    [
+     "kingscollegelondon",
+     "b21291755",
+     "Cases of apoplexy and lethargy [electronic resource] : with observations upon the comatose diseases",
+     "1812",
+     262
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis02unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     262
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00001",
+     "Registre d'inscription. 1813-1814",
+     "",
+     329
+    ],
+    [
+     "nationalarchivesboston",
+     "1133frederickdie00usci",
+     "1133. Frederick Dielman -v- R.H. White Co., USCC-MA, Oct 1900 Equity",
+     "1900",
+     192
+    ],
+    [
+     "cardiffuniversitycollection",
+     "101-19-2-1-1-1b",
+     "Reception invitation to the opening of the Drapers Library, 1909",
+     "1909",
+     9
+    ],
+    [
+     "kerala-archives",
+     "01ezhuthupusthakam1880vidwankuttyachen",
+     "വിദ്വാൻ കുട്ടിയച്ചന്റെ എഴുത്തു പുസ്തകങ്ങൾ - പുസ്തകം 1",
+     "1880",
+     124
+    ],
+    [
+     "university_of_alberta_archives",
+     "19891990reportof00univ",
+     "1989 - 1990 Report of the University of Alberta",
+     "1990",
+     42
+    ],
+    [
+     "californiastatelibrary",
+     "1941ten00cali",
+     "1941 ten-year building program, submitted by Culbert L. Olson ... to the California Legislature, fifty-fourth session",
+     "1941",
+     28
+    ],
+    [
+     "state_library_mass",
+     "12thto19thannual00mass",
+     "12th to 19th Annual Reports of the Trustees of the State Lunatic Hospital at Northampton (1867 to 1874)",
+     "",
+     546
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "19121914",
+     "Report of the Superintendent of Public Instruction (1912-1914)",
+     "1914",
+     820
+    ],
+    [
+     "landsbokasafn",
+     "8diDecember1831000603516v0ogmuReyk",
+     "8. desember 1831",
+     "1831",
+     4
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -5833,6 +6799,15 @@
   "koten-00e1f95d-5bd4-0b85-403e-b0eb6cd422d4": 1798208035,
   "10.Psalter": 1798208035,
   "ms-1.-a-to-adams-john": 1798208035,
-  "womans-era-1.1_202110": 1798208035
+  "womans-era-1.1_202110": 1798208035,
+  "dli.ministry.15048": 1798209580,
+  "dli.ministry.16227": 1798209580,
+  "dli.ministry.18380": 1798209580,
+  "dli.ministry.18395": 1798209580,
+  "dli.ministry.18397": 1798209580,
+  "dli.ministry.21451": 1798209580,
+  "dli.ministry.21467": 1798209580,
+  "evidencetakenint031903mbp": 1795703980,
+  "matsunami-08d8d249-a40a-6830-9929-541e6b3d5bae": 1798209580
  }
 }
