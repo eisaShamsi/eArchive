@@ -22252,6 +22252,69 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-68",
+   "volumes": [
+    [
+     "californiastatearchives",
+     "car_000294",
+     "CA State Oversized Photos 1",
+     "1930",
+     4
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "BSG_2006_01_001_F16_19",
+     "« Aménagement de la Réserve pour la constitution d'une salle Doucet et en prévision de l'augmentation des collections. »",
+     "1928",
+     8
+    ],
+    [
+     "unroralhistory",
+     "AnnNeversJoAnn",
+     "Continual Student and Ethnohistorian: An Interview with Joann Nevers",
+     "2017",
+     12
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "11resumo1940",
+     "Comércio Exterior do Brasil Resumo Mensal Janeiro a Novembro 1940-1942",
+     "1944",
+     37
+    ],
+    [
+     "persian-literature-gems",
+     "19bf6d77-f591-4662-9187-57801d50e488",
+     "فیزیک پزشکی",
+     "",
+     39
+    ],
+    [
+     "bplmanuscriptcatalog",
+     "ms-101.-sewell-to-shute",
+     "101 Sewall-Shute",
+     "",
+     2358
+    ],
+    [
+     "palmleafmanuscripts",
+     "rasburmese14",
+     "Paramatthajotikā I - Khuddakapāṭhaṭṭhakathā",
+     "1788",
+     434
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_11536623_000",
+     "Introduzione all esigesi del pantateuco : S.D.L",
+     "1829",
+     60
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -22417,6 +22480,22 @@
   "sourcematerialfo0000bomb": 1798231789,
   "sourcematerialfo3pt1bomb": 1798231789,
   "spottedbollworms0000unse": 1798231789,
-  "tdl.tdl_0ac866-bombay-presidency-_-poastal-lines": 1798231789
+  "tdl.tdl_0ac866-bombay-presidency-_-poastal-lines": 1798231789,
+  "koten-03c3f743-1f7d-063f-3750-415e02390840": 1798233106,
+  "13.Oxford": 1798233106,
+  "14SanskritManuscriptn": 1798233106,
+  "ms-196": 1798233106,
+  "bdrc-W1FEMC011511": 1798233106,
+  "matsunami-16be420b-82b3-90c7-50f8-799342e29cdc": 1798233106,
+  "populationsc18000005unit": 1798233106,
+  "log1082_charlesmorris": 1798233106,
+  "1854-city-of-belleville-assessment-roll-coleman-ward": 1798233106,
+  "micro_IA40242818_0010": 1798233106,
+  "caras-y-caretas-n-5-5-noviembre-1898": 1798233106,
+  "20220820_20220820_1044": 1798233106,
+  "womans-era-1.4": 1798233106,
+  "102.-leopoldo-cassese.-archivista-e-organizzatore-di-cultura.": 1798233106,
+  "asakusaokurabkat05": 1798233106,
+  "002harvardclassicstext_830_Z": 1798233106
  }
 }
