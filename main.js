@@ -350,10 +350,12 @@ function applyMeaning(info) {
       ...reading,
       names,
       focus: info.focus,
+      phrases: info.phrases,
       queries: [
         ...new Set([
           q,
-          [info.subject, info.focus[0]].filter(Boolean).join(" "),
+          info.phrases?.[0] ||
+            [info.subject, info.focus[0]].filter(Boolean).join(" "),
           ...info.pairs,
           ...(info.focus.length ? [] : info.aliases),
         ]),

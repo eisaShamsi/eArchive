@@ -250,13 +250,36 @@ export async function discover(q, language, signal) {
         ),
       ),
     };
+  // Keep the direction of a modifier: history of X differs from using X to teach history.
+  const phrases = [];
+  function related(code, name, aspect) {
+    const connectors = {
+      ar: [""],
+      en: [" of ", " of the "],
+      es: [" de ", " de la ", " del "],
+      fr: [" de ", " de l’", " du ", " des ", " de la "],
+      de: [" der ", " des ", " von "],
+    };
+    const forms = (connectors[code] || []).map(
+      (link) => aspect + (link || " ") + name,
+    );
+    if (code === "en") forms.push(name + " " + aspect);
+    if (!forms.length) forms.push(name + " " + aspect);
+    phrases.push(...forms);
+    return forms[0];
+  }
+  if (info.group) related(lang, info.subject, info.focus);
   for (const [code, label] of Object.entries(main.labels)) {
     if (code === lang) continue;
     names.push(label);
     const aspect = secondary.labels[code];
     if (aspect) focus.push(aspect);
     if (!info.focus || aspect)
-      pairs.push([label, aspect].filter(Boolean).join(" "));
+      pairs.push(
+        info.group
+          ? related(code, label, aspect)
+          : [label, aspect].filter(Boolean).join(" "),
+      );
   }
   const native = distinct([
     main.labels[lang],
@@ -277,8 +300,11 @@ export async function discover(q, language, signal) {
     subject: info.subject,
     aliases,
     focus: aspects,
+    phrases: distinct(phrases).filter((t) =>
+      [info.subject, ...aliases].some((a) => t.includes(a)),
+    ),
     pairs: distinct(pairs).filter((pair) =>
-      aliases.some((a) => pair.startsWith(a)),
+      aliases.some((a) => pair.includes(a)),
     ),
     entity: main.entity,
     ambiguous: main.ambiguous || secondary.ambiguous,

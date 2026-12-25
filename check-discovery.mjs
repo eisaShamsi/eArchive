@@ -47,6 +47,7 @@ try {
           items: [
             "History of artificial intelligence",
             "History of writing",
+            "تدريس تاريخ الزجاج باستخدام الذكاء الاصطناعي",
             "Artificial intelligence",
             "Machine thought history",
           ].map((t, i) => ({

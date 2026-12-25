@@ -184,6 +184,7 @@ function includes(s, value) {
 function evidence(value, p) {
   const line = fold(value);
   if (!line) return "";
+  if (p.phrases?.length) return p.phrases.find((t) => includes(line, t)) || "";
   const name = p.names.find((n) => includes(line, n));
   if (p.preset) {
     const arab = [...identity, ...naming].find(
@@ -233,7 +234,7 @@ export function qualify(b, p, kind) {
   if (!["summary", "body"].includes(p.mode))
     fields.push(["العنوان", b.title], ["العنوان البديل", b.alternate]);
   if (!["title", "summary"].includes(p.mode)) {
-    if (b.pageEvidence)
+    if (b.pageEvidence && (!p.phrases?.length || p.mode === "body"))
       return {
         ...b,
         proof:
@@ -247,7 +248,8 @@ export function qualify(b, p, kind) {
       fields.push(["صفحة مطابقة بحسب الأرشيف", b.fullTextQuery]);
     if (
       ["fulltext", "guides", "lawText", "europePMC"].includes(kind) &&
-      b.fullTextQuery
+      b.fullTextQuery &&
+      (!p.phrases?.length || kind === "europePMC" || p.mode === "body")
     )
       fields.push([
         kind === "europePMC" ? "متن البحث" : "كلمات في الصفحة أو الوثيقة نفسها",
