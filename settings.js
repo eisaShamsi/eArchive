@@ -26,7 +26,7 @@ const fonts = { default: "وزير", amiri: "أميري", system: "خط الجه
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 8,
+  revision: 9,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -93,10 +93,19 @@ export function valid(config) {
       ...defaults.find((e) => e.kind === "international"),
       enabled: engines.some((e) => e.enabled && e.kind !== "link"),
     });
+  if (
+    !(config.revision >= 9) &&
+    engines.length < 120 &&
+    !engines.some((e) => e.kind === "globalDocs")
+  )
+    engines.push({
+      ...defaults.find((e) => e.kind === "globalDocs"),
+      enabled: engines.some((e) => e.enabled && e.kind !== "link"),
+    });
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 8,
+    revision: 9,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (

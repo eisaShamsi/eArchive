@@ -1,3 +1,4 @@
+import { countrySources } from "./global.js";
 import { archives } from "./archives.js";
 
 import stats from "./index-stats.json" with { type: "json" };
@@ -11,7 +12,7 @@ const grouped = {
   blIndex: ["blIndex", "british"],
   bombay: ["bombay", "guides"],
 };
-const targets = new Map();
+const targets = new Map(countrySources);
 for (const [name, url, , , , kind, code] of archives) {
   if (!kind) continue;
   const key =
@@ -77,17 +78,29 @@ export function setupTargets(enabled) {
         !targets.has(id) ||
         (data.countries && !selected.countries.has(targets.get(id).code)),
     );
-    const eligible = (k) => enabled(k) && supports(k, scope(), "");
+    const eligible = (k) =>
+      enabled(k) &&
+      supports(k, scope(), "") &&
+      (k !== "globalDocs" ||
+        scope() !== "report" ||
+        !plan ||
+        [...(plan.get(k) || [])].some((id) => id.startsWith("wb")));
     const error = missing
       ? "بعض الأرشيفات المختارة خارج الدول المحددة. احذفها أو عدّل الدول."
-      : data.archives?.some((id) => !targets.get(id).kinds.some(eligible))
+      : data.archives?.some(
+            (id) =>
+              !targets.get(id).kinds.some(eligible) ||
+              (scope() === "report" &&
+                countrySources.has(id) &&
+                !id.startsWith("wb")),
+          )
         ? "أحد الأرشيفات غير مفعّل أو لا يدعم نوع المادة. اختر جميع المواد أو عدّل الأرشيفات والتضبيطات."
         : plan && ![...plan.keys()].some(eligible)
           ? "لا توجد مصادر مفعّلة لهذا الاختيار. جرّب جميع المواد أو غيّر الدول."
           : "";
     note.textContent =
       error ||
-      "تحدّد الدولة مقرّ الأرشيف أو الجهة المدرجة. يشمل البحث جميع المصادر المدمجة المفعّلة المطابقة عند ترك الأرشيفات فارغة.";
+      "تحدّد الدولة مقرّ الأرشيف، أو بلد الوفد أو الدستور أو موضوع الوثائق في المجموعات الدولية. يشمل البحث جميع المصادر المدمجة المفعّلة المطابقة عند ترك الأرشيفات فارغة.";
     return error;
   }
   for (const key of ["countries", "archives"]) {
@@ -109,7 +122,8 @@ export function setupTargets(enabled) {
             code: t.code,
             search: countries.get(t.code) || "",
           }));
-    all.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    const collator = new Intl.Collator("ar");
+    all.sort((a, b) => collator.compare(a.name, b.name));
     const title = (id) =>
       key === "countries" ? countries.get(id) : targets.get(id)?.name;
     draw.push(() => {
@@ -131,7 +145,10 @@ export function setupTargets(enabled) {
         label.append(
           input,
           document.createTextNode(
-            name + (key === "archives" && search ? " · " + search : ""),
+            name +
+              (key === "archives" && search && !name.includes(search)
+                ? " · " + search
+                : ""),
           ),
         );
         nodes.push(label);

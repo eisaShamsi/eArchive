@@ -1,3 +1,6 @@
+import { pace } from "./pace.js";
+import { providers, countrySources, browseCountry } from "./global.js";
+import globalDocs from "./globalDocs.json" with { type: "json" };
 import { archives } from "./archives.js";
 import { esc, safe } from "./sources.js";
 import fallback from "./progress.json" with { type: "json" };
@@ -32,7 +35,19 @@ function rows(data, world) {
           : count < total
             ? "partial"
             : "subset";
-    list.push({ name, info, url, count, total, updated, kind });
+    list.push({
+      seconds: meta.seconds,
+      pages: meta.pages,
+      samples: meta.samples,
+      incremental: meta.incremental,
+      name,
+      info,
+      url,
+      count,
+      total,
+      updated,
+      kind,
+    });
   }
   for (const [name, url, place, , pattern, engine, country] of archives) {
     const id = url?.split("/").pop();
@@ -42,11 +57,21 @@ function rows(data, world) {
         url,
         "النصوص في المجموعة الرقمية · " +
           (country ? regions.of(country) : place),
-        data.collections[id],
+        {
+          ...fallback.collections[id],
+          ...data.collections[id],
+          seconds:
+            data.collections[id]?.seconds ||
+            (data.collections[id]?.count === fallback.collections[id]?.count
+              ? fallback.collections[id]?.seconds
+              : null),
+        },
       );
     else if (engine === "blIndex") {
       add(name, url, "فهرس الأرشيف والمخطوطات · بريطانيا", {
         total: bl.total,
+        incremental: true,
+        samples: bl.samples,
         count: bl.parts.reduce((sum, p) => sum + p.count, 0),
         updated: bl.updated,
       });
@@ -61,20 +86,47 @@ function rows(data, world) {
         name,
         "https://mahaarchives.org/en/online-services/publications/",
         "إصدارات المديرية المدرجة في القائمة المنشورة",
-        { count: b.official, updated: b.updated },
+        {
+          count: b.official,
+          seconds:
+            b.officialSeconds ||
+            (b.official === fallback.catalogues.bombay.official
+              ? fallback.catalogues.bombay.officialSeconds
+              : null),
+          updated: b.updated,
+        },
       );
       add(
         "بومباي · مواد مرتبطة",
         "https://archive.org/",
         "مواد عن حكومة بومباي في أرشيف الإنترنت",
-        { count: b.related, updated: b.updated },
+        {
+          count: b.related,
+          seconds:
+            b.relatedSeconds ||
+            (b.related === fallback.catalogues.bombay.related
+              ? fallback.catalogues.bombay.relatedSeconds
+              : null),
+          total:
+            b.relatedTotal ||
+            (b.related === fallback.catalogues.bombay.related
+              ? fallback.catalogues.bombay.relatedTotal
+              : null),
+          updated: b.updated,
+        },
       );
       for (const [key, g] of Object.entries(data.guides))
         add(
           g.title,
           "https://archive.org/details/" + key,
           "بومباي · وحدة العدّ صفحات الدليل",
-          { count: g.pages, total: g.pages, updated: g.updated },
+          {
+            count: g.pages,
+            seconds: g.seconds,
+            pages: true,
+            total: g.pages,
+            updated: g.updated,
+          },
         );
     } else if (engine === "agda")
       add(name, url, "الفهرس العام المنشور · بحث حي أيضًا", data.agda);
@@ -85,6 +137,22 @@ function rows(data, world) {
         place + (engine === "partners" ? " · عبر أرشيف الإنترنت" : ""),
         {},
         engine ? "live" : "link",
+      );
+  }
+  for (const [id, meta] of Object.entries(data.globalDocs)) {
+    const [name, url, info] = providers[id.slice(0, 2)] || [];
+    if (!name) continue;
+    if (id.length === 2)
+      add(name, url, info + " · مجموع الدول", {
+        ...meta,
+        total: meta.total ?? meta.count,
+      });
+    else if (countrySources.has(id))
+      add(
+        countrySources.get(id).name,
+        new URL(browseCountry(id), location.href).href,
+        info,
+        meta,
       );
   }
   for (const [code, , name, url, id] of world) {
@@ -104,16 +172,20 @@ function line(r) {
   const percent =
     r.total > 0 && r.count <= r.total ? (100 * r.count) / r.total : null;
   const href = safe(r.url);
+  const { speed, eta } = pace(r);
   return `<tr><th scope="row">${href ? '<a rel="noopener noreferrer" target="_blank" href="' + esc(href) + '"><bdi>' + esc(r.name) + "</bdi></a>" : esc(r.name)}<small>${esc(r.info)}</small></th>
  <td data-key="الحالة"><span class="state ${r.kind}">${labels[r.kind]}</span></td>
  <td data-key="الإجمالي">${fmt(r.total)}</td><td data-key="المفهرس">${fmt(r.count)}</td>
  <td data-key="الإنجاز">${percent === null ? "—" : '<span dir="ltr">' + Number(percent.toFixed(2)) + '%</span><progress aria-label="نسبة الإنجاز" max="100" value="' + percent + '"></progress>'}</td>
+ <td data-key="سرعة الفهرسة"><bdi>${esc(speed)}</bdi></td>
+ <td data-key="الاكتمال المتوقع"><bdi>${esc(eta)}</bdi></td>
  <td data-key="آخر تحديث"><bdi>${esc(r.updated || "—")}</bdi></td></tr>`;
 }
 export function setupIndexing() {
   const panel = document.querySelector("#indexing");
   panel.innerHTML = `<div class="row"><h2>حالة الفهرسة</h2><button data-page="الرئيسية">العودة للرئيسية</button></div>
  <p>تقيس النسبة السجلات المفهرسة من النطاق المبيّن لكل مصدر. تشير الشرطة (—) إلى بيانات غير متاحة أو مقياس لا ينطبق على البحث المباشر. التاريخ يخص آخر تحديث للفهرس. قد تظهر المؤسسة ضمن أكثر من مجموعة.</p>
+ <details class="paceHelp"><summary>كيف تُحسب السرعة وموعد الاكتمال؟</summary><p>لفهرس المكتبة البريطانية نحسب صافي السجلات المضافة يوميًا بين آخر دفعات منشورة، مع احتساب التأخير وفاصل ست ساعات على الأقل لكل دفعة. التاريخ تقريبي بتوقيت الإمارات. يتوقف التقدير بعد يوم دون قياس جديد. لبقية الفهارس تظهر سرعة معالجة آخر دفعة مقاسة بالثانية أو الدقيقة. يشمل الاكتمال النطاق الموضّح فقط. لا نُقدّر موعدًا عند غياب الإجمالي أو عدم وجود فهرسة متدرّجة. قد تتكرر السجلات بين إجمالي المصدر ومجموعات الدول.</p></details>
  <div id="metrics"></div>
  <div class="indexTools"><label>اسم المصدر أو البلد<input type="search" id="indexQuery" placeholder="المكتبة البريطانية، بومباي، الهند…"></label>
  <label>حالة المصدر<select id="indexMode"><option value="">كل الحالات</option>${Object.entries(
@@ -123,7 +195,7 @@ export function setupIndexing() {
    .join("")}</select></label>
  <button id="reloadIndex" class="primaryAction">تحديث الحالة</button></div>
  <div class="row"><span id="freshness" role="status"></span><a href="https://github.com/eisaShamsi/eArchive/actions" rel="noopener noreferrer" target="_blank">سجل التحديثات ↗</a></div>
- <table><caption id="indexCount"></caption><thead><tr><th>الأرشيف والنطاق</th><th>الحالة</th><th>إجمالي السجلات</th><th>المفهرس</th><th>الإنجاز</th><th>آخر تحديث</th></tr></thead><tbody></tbody></table><button id="indexMore">عرض المزيد</button>`;
+ <table><caption id="indexCount"></caption><thead><tr><th>الأرشيف والنطاق</th><th>الحالة</th><th>إجمالي السجلات</th><th>المفهرس</th><th>الإنجاز</th><th>سرعة الفهرسة</th><th>الاكتمال المتوقع</th><th>آخر تحديث</th></tr></thead><tbody></tbody></table><button id="indexMore">عرض المزيد</button>`;
   const $ = (s) => panel.querySelector(s);
   let list = [],
     limit = 40,
@@ -173,13 +245,15 @@ export function setupIndexing() {
         } catch {
           failed++;
         }
-      display(fallback);
-      const data = { ...fallback };
+      display({ ...fallback, globalDocs });
+      const data = { ...fallback, globalDocs };
       await Promise.all(
         Object.keys(data).map(async (key) => {
           try {
             const r = await fetch(
-              base +
+              (key === "globalDocs"
+                ? base.replace("/catalogues/", "/country-index/")
+                : base) +
                 (key === "collections" ? "collections/" : "") +
                 key +
                 ".json",
@@ -192,11 +266,16 @@ export function setupIndexing() {
             if (!r.ok) throw Error();
             const updated = await r.json();
             if (
-              !Object.keys(fallback[key]).every((k) =>
+              !Object.keys(fallback[key] || globalDocs).every((k) =>
                 Object.hasOwn(updated, k),
               )
             )
               throw Error();
+            if (key === "collections") {
+              for (const [id, meta] of Object.entries(fallback.collections)) {
+                if (meta.updated > updated[id].updated) updated[id] = meta;
+              }
+            }
             data[key] = updated;
           } catch {
             failed++;

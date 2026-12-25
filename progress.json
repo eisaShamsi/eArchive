@@ -3,7 +3,10 @@
     "bombay": {
       "official": 10,
       "related": 2214,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "officialSeconds": 3.6527,
+      "relatedSeconds": 0.942,
+      "relatedTotal": 2214
     },
     "british": {
       "parts": [
@@ -48,10 +51,24 @@
           "count": 3000,
           "shards": 16,
           "updated": "2026-12-24"
+        },
+        {
+          "start": 641,
+          "end": 1140,
+          "count": 50000,
+          "shards": 128,
+          "updated": "2026-12-24"
+        },
+        {
+          "start": 1141,
+          "end": 1640,
+          "count": 50000,
+          "shards": 128,
+          "updated": "2026-12-24"
         }
       ],
       "total": 2431178,
-      "next": 641,
+      "next": 1641,
       "updated": "2026-12-24"
     }
   },
@@ -266,192 +283,230 @@
     "africanlibraries": {
       "count": 2050,
       "total": 2050,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 3.3549
     },
     "brasiliana": {
-      "count": 8399,
-      "total": 8399,
-      "updated": "2026-12-24"
+      "count": 8400,
+      "total": 8400,
+      "updated": "2026-12-25",
+      "seconds": 8.9872
     },
     "cubannationallibrarycollections": {
       "count": 44,
       "total": 44,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.385
     },
     "mcgilluniversityislamicstudies": {
       "count": 1770,
       "total": 1770,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.7848
     },
     "dulturk": {
       "count": 216,
       "total": 216,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3578
     },
     "osulotbc": {
       "count": 188,
       "total": 188,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.459
     },
     "libraryofcongress_southasia": {
       "count": 184,
       "total": 184,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.4078
     },
     "statelibraryofqueensland": {
       "count": 687,
       "total": 687,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.6995
     },
     "koten": {
       "count": 149,
       "total": 149,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.4004
     },
     "nplmedievalmanuscripts": {
       "count": 65,
       "total": 65,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3507
     },
     "bplscarwm": {
       "count": 1180,
       "total": 1180,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.9135
     },
     "deegarindependentdigitallibraryofiranianculture": {
       "count": 25,
       "total": 25,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.2758
     },
     "jcbportugalbrazil": {
       "count": 1807,
       "total": 1807,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.8488
     },
     "tari-library-japanese-colonial-era-books": {
       "count": 202,
       "total": 202,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.6031
     },
     "kashijangamwadimath": {
-      "count": 5641,
-      "total": 5641,
-      "updated": "2026-12-24"
+      "count": 5642,
+      "total": 5642,
+      "updated": "2026-12-25",
+      "seconds": 5.842
     },
     "canadahongkonglibrary": {
       "count": 1112,
       "total": 1112,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.5579
     },
     "bibliothequesaintegenevieve": {
       "count": 4408,
       "total": 4408,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 5.1159
     },
     "lshtmlibrary": {
       "count": 2294,
       "total": 2294,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 3.4613
     },
     "edinburghcitylibraries": {
       "count": 8,
       "total": 8,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3998
     },
     "kksu-ramtek-lib": {
       "count": 3145,
       "total": 3145,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 4.356
     },
     "dharmarthtrustjkcollectionbyegangotri": {
       "count": 532,
       "total": 532,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 2.0938
     },
     "indian-muslim-library": {
       "count": 58,
       "total": 58,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3581
     },
     "bplmanuscriptcatalog": {
       "count": 123,
       "total": 123,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.4154
     },
     "bplscerex": {
       "count": 23,
       "total": 23,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3304
     },
     "bplarchindex": {
       "count": 105,
       "total": 105,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3959
     },
     "nlmpublications": {
       "count": 480,
       "total": 480,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.7186
     },
     "jcbargentina": {
       "count": 1591,
       "total": 1591,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.9421
     },
     "jcbperu": {
       "count": 1156,
       "total": 1156,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.9658
     },
     "jcbhaiti": {
       "count": 1100,
       "total": 1100,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.9093
     },
     "jcbchile": {
       "count": 399,
       "total": 399,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.5308
     },
     "jcbcolombia": {
       "count": 90,
       "total": 90,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.4808
     },
     "jcburuguay": {
       "count": 36,
       "total": 36,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.6982
     },
     "jcbvenezuela": {
       "count": 20,
       "total": 20,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3183
     },
     "jcbecuador": {
       "count": 13,
       "total": 13,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.3249
     },
     "jcbpuertorico": {
       "count": 17,
       "total": 17,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.4414
     },
     "jcbparaguay": {
       "count": 1,
       "total": 1,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.2602
     },
     "jcbfrench": {
       "count": 2155,
       "total": 2155,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 3.913
     },
     "jcbindigenous": {
       "count": 749,
       "total": 749,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25",
+      "seconds": 1.8076
     }
   }
 }

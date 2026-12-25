@@ -1413,7 +1413,7 @@ dialog .unquoted {
   color: white;
 }
 #indexing th:first-child {
-  width: 35%;
+  width: 25%;
   overflow-wrap: anywhere;
 }
 #indexing th small {
@@ -1448,7 +1448,27 @@ dialog .unquoted {
 .state.subset {
   background: #e8bd7544;
 }
-@media (max-width: 860px) {
+#indexing .paceHelp {
+  margin: 12px 0 24px;
+  color: var(--muted, #536864);
+}
+#indexing .paceHelp summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+#indexing td bdi {
+  white-space: normal;
+  display: inline-block;
+  max-width: 145px;
+}
+@media (min-width: 1101px) {
+  #indexing td,
+  #indexing th {
+    padding: 14px 8px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 1100px) {
   #metrics,
   .indexTools {
     grid-template-columns: repeat(2, minmax(0, 1fr));

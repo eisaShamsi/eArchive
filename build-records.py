@@ -15,6 +15,7 @@ parser.add_argument("cache", type=Path)
 parser.add_argument("--refresh", action="store_true", help="Collect missing pages in a fresh cache")
 parser.add_argument("--only",choices=["agda","british","holdings"])
 args = parser.parse_args()
+started=time.monotonic()
 cache = args.cache
 cache.mkdir(exist_ok=True)
 world = {row[-1]:row for row in json.loads(Path("world.json").read_text())}
@@ -164,7 +165,7 @@ if args.only:
     if stats[args.only] < baseline[args.only]*.95:
         raise ValueError("Unexpected decline in record count")
     from datetime import datetime, timezone
-    metadata={'count':stats[args.only], 'updated':datetime.now(timezone.utc).date().isoformat()}
+    metadata={'seconds':round(time.monotonic()-started,4),'count':stats[args.only], 'updated':datetime.now(timezone.utc).date().isoformat()}
     if args.only=='agda':
         metadata['total']=get("https://agda.ae/api/catalogue-archive?lang=ar&sort=rank%3Aasc&page=1&pageSize=1&status=published")['pagination']['total']
     if args.only=='holdings':
@@ -172,6 +173,8 @@ if args.only:
     (out/(args.only+'.json')).write_text(json.dumps(metadata,indent=2)+'\n')
 else:
     stats["institutions"]={k:[world[k][0],world[k][2]] for k in stats['repositories']}
+    with gzip.open(out/"globalDocs.bin") as f:
+        stats["globalDocs"]=len(json.load(f))
     with gzip.open(out/'international.bin') as f:
         stats['international']=len(json.load(f))
     Path('index-stats.json').write_text(json.dumps(stats,sort_keys=True,indent=2)+'\n')

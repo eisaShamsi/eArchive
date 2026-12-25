@@ -1,9 +1,11 @@
+import { globalText, globalRecord } from "./global.js";
 import collections from "./collections.json" with { type: "json" };
 import { matches } from "./advanced.js";
 import stats from "./index-stats.json" with { type: "json" };
 import { expanded, extra } from "./catalogues.js";
 export const federation = {
   ...extra,
+  globalDocs: "وثائق الدول · الأمم المتحدة والدساتير والبنك الدولي",
   international: "مجموعات الأرشيفات العالمية",
   agda: "AGDA · الأرشيف الرقمي للخليج العربي",
   gulfText: "AGDA · البحث الحي في محتوى الوثائق",
@@ -13,7 +15,13 @@ export const federation = {
   cambridge: "مكتبة كامبريدج الرقمية",
   openalex: "OpenAlex · المستودعات العلمية",
 };
-export const localKinds = ["agda", "british", "holdings", "international"];
+export const localKinds = [
+  "agda",
+  "british",
+  "holdings",
+  "international",
+  "globalDocs",
+];
 export const coverage = stats;
 const origins = {
   oxford: "https://digital.bodleian.ox.ac.uk",
@@ -77,7 +85,8 @@ async function readIndex(kind) {
   if (navigator.onLine) {
     try {
       const r = await fetch(
-        "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/" +
+        "https://raw.githubusercontent.com/eisaShamsi/eArchive/" +
+          (kind === "globalDocs" ? "country-index/" : "catalogues/") +
           (kind === "international" ? "international-v2" : kind) +
           ".bin",
         {
@@ -93,6 +102,7 @@ async function readIndex(kind) {
       if (
         Array.isArray(remote) &&
         remote.length >= stats[kind] * 0.95 &&
+        (kind !== "international" || remote.length >= stats.international) &&
         remote.every(Array.isArray)
       )
         data = remote;
@@ -119,15 +129,18 @@ async function readIndex(kind) {
   }
   return data.map((row) => {
     const text =
-      kind === "international"
-        ? row.slice(1).join(" ") + " " + collections[row[0]]?.[0]
-        : kind === "holdings"
-          ? row[1] + " " + identifiers.get(row[0])
-          : row.flat().join(" ");
+      kind === "globalDocs"
+        ? globalText(row)
+        : kind === "international"
+          ? row.slice(1).join(" ") + " " + collections[row[0]]?.[0]
+          : kind === "holdings"
+            ? row[1] + " " + identifiers.get(row[0])
+            : row.flat().join(" ");
     return { row, words: fold(text) };
   });
 }
 function record(kind, row, lang) {
+  if (kind === "globalDocs") return globalRecord(row);
   if (kind === "international") {
     const [id, key, title, author, year, language, subject] = row;
     return {
@@ -191,8 +204,11 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     cursor ||
     index.filter(
       ({ row, words }) =>
+        (kind !== "globalDocs" ||
+          scope !== "report" ||
+          globalRecord(row).format === "report") &&
         (!options.allowed ||
-          !["holdings", "international"].includes(kind) ||
+          !["holdings", "international", "globalDocs"].includes(kind) ||
           options.allowed.has(row[0])) &&
         (tokens.every((t) => words.includes(t)) ||
           (alternate && words.includes(alternate))) &&
@@ -227,7 +243,7 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
   if (
     !cursor &&
     options.allowed?.size > 1 &&
-    ["international", "holdings"].includes(kind)
+    ["international", "holdings", "globalDocs"].includes(kind)
   ) {
     const counts = new Map();
     const rank = new Map();

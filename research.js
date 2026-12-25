@@ -46,6 +46,7 @@ const cite = {
 export function supports(kind, scope, work) {
   if (work || scope === "translations") return kind === "library";
   if (scope === "all" || kind === "json") return true;
+  if (kind === "globalDocs") return ["records", "report"].includes(scope);
   if (kind === "openalex")
     return ["thesis", "report", "journal", "book"].includes(scope);
   if (

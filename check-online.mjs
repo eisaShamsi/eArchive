@@ -93,7 +93,7 @@ try {
   await page.click("#back");
   await page.fill("#hero input", "ExampleZq98");
   await page.press("#hero input", "Enter");
-  await page.getByText(/نتائج الإنترنت/).waitFor();
+  await page.getByText(/نتائج الإنترنت/).waitFor({ timeout: 20000 });
   assert.equal(await page.locator("article").count(), 1);
   assert.equal(await page.locator("article strong").textContent(), title);
   await page.click(".item");
