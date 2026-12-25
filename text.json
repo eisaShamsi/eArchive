@@ -825,6 +825,804 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-4",
+   "volumes": [
+    [
+     "bombay",
+     "b29352617_0002",
+     "Materials towards a statistical account of the town and island of Bombay in three volumes",
+     "1893",
+     558
+    ],
+    [
+     "bombay",
+     "b29353397_0009",
+     "The Gazetteer of Bombay Presidency",
+     "1877",
+     316
+    ],
+    [
+     "bombay",
+     "b29353397_0011",
+     "The Gazetteer of Bombay Presidency",
+     "1877",
+     528
+    ],
+    [
+     "bombay",
+     "b29353397_0012",
+     "The Gazetteer of Bombay Presidency",
+     "1877",
+     652
+    ],
+    [
+     "bombay",
+     "b29353397_0016",
+     "The Gazetteer of Bombay Presidency",
+     "1877",
+     702
+    ],
+    [
+     "bombay",
+     "b30094082",
+     "Report on the search for Sanskrit manuscripts in the Bombay Presidency during the year 1882-83",
+     "1884",
+     242
+    ],
+    [
+     "bombay",
+     "b31847559",
+     "Annual report of the Board of Public Health Works, Bombay Presidency : 1933/34",
+     "1934",
+     244
+    ],
+    [
+     "bombay",
+     "b31847560",
+     "Annual report of the Board of Public Health Works, Bombay Presidency : 1934/35",
+     "1935",
+     254
+    ],
+    [
+     "bombay",
+     "b31847572",
+     "Annual report of the Board of Public Health Works, Bombay Presidency : 1936/37",
+     "1937",
+     236
+    ],
+    [
+     "bombay",
+     "b31847584",
+     "Annual report of the Board of Public Health Works, Bombay Presidency : 1937/38",
+     "1938",
+     228
+    ],
+    [
+     "bombay",
+     "b31847596",
+     "Annual report of the Board of Public Health Works, Bombay Presidency : 1938/39",
+     "1939",
+     272
+    ],
+    [
+     "bombay",
+     "b31897642",
+     "Contributions to the pathology of cholera, embracing its history, modifications, stages, and treatment, as the disease appeared in the Bombay Presidency, from 1818 to 1842",
+     "1849",
+     52
+    ],
+    [
+     "bombay",
+     "b32176892_0001",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     42
+    ],
+    [
+     "bombay",
+     "b32176892_0003",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     512
+    ],
+    [
+     "bombay",
+     "b32176892_0004",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     518
+    ],
+    [
+     "bombay",
+     "b32176892_0005",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     522
+    ],
+    [
+     "bombay",
+     "b32176892_0006",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     554
+    ],
+    [
+     "bombay",
+     "b32176892_0007",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     332
+    ],
+    [
+     "bombay",
+     "b32176892_0008",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     450
+    ],
+    [
+     "bombay",
+     "b32176892_0009",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     424
+    ],
+    [
+     "bombay",
+     "b32176892_0010",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     422
+    ],
+    [
+     "bombay",
+     "b32176892_0011",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     578
+    ],
+    [
+     "bombay",
+     "b32176892_0012",
+     "Descriptive catalogue of the government collections of manuscripts depositied at the Deccan college, Poona",
+     "1916",
+     312
+    ],
+    [
+     "bombay",
+     "bim_eighteenth-century_information-submitted-to_great-britain-parliamen_1792_0",
+     "Information submitted to the Honourable House of Commons, relative to their order, of 13th March 1792, requiring to be laid before the House. \"An abstract of the estimate of the probable resources and disbursements of the Bombay g",
+     "1792",
+     1
+    ],
+    [
+     "bombay",
+     "bim_eighteenth-century_information-submitted-to_great-britain-parliamen_1792_2",
+     "Information submitted to the Honourable House of Commons, relative to their order, of 13th March 1792, requiring to be laid before the House, \"An abstract account of the receipts and disbursements of the Bombay government, ...\" 17",
+     "1792",
+     1
+    ],
+    [
+     "bombay",
+     "biostor-102166",
+     "Hemiptera from the Bombay Presidency",
+     "1915",
+     10
+    ],
+    [
+     "bombay",
+     "biostor-102169",
+     "A contribution to the aculeate Hymenoptera of the Bombay Presidency",
+     "1908",
+     12
+    ],
+    [
+     "bombay",
+     "biostor-148310",
+     "The common butterflies of the Plains of India (including those met with in the Hill Stations of the Bombay Presidency), Pts. 37 and 38",
+     "1926",
+     32
+    ],
+    [
+     "bombay",
+     "biostor-150206",
+     "Notes on the Birds of the Londa Neighborhood, Bombay Presidency",
+     "1942",
+     23
+    ],
+    [
+     "bombay",
+     "biostor-150446",
+     "Game Fishes of Bombay, the Deccan and the Neighbouring Districts of the Bombay Presidency",
+     "1933",
+     38
+    ],
+    [
+     "bombay",
+     "biostor-150673",
+     "The Common Butterflies of the Plains of India (Including Those Met with in the Hill Stations of the Bombay Presidency). Pts. 35 & 36",
+     "1925",
+     16
+    ],
+    [
+     "bombay",
+     "biostor-150690",
+     "The Common Butterflies of the Plains of India (Including Those Met with in the Hill Stations of the Bombay Presidency)",
+     "1924",
+     26
+    ],
+    [
+     "bombay",
+     "biostor-150721",
+     "The Common Butterflies of the Plains of India (Including Those Met with in the Hill Stations of the Bombay Presidency)",
+     "1923",
+     27
+    ],
+    [
+     "bombay",
+     "biostor-239651",
+     "Revision of the Flora of Bombay Presidency. XIX. Orchidaceae. Habenaria",
+     "1932",
+     22
+    ],
+    [
+     "bombay",
+     "biostor-240103",
+     "Revision of the Flora of the Bombay Presidency. Part XV. Araceæ",
+     "1931",
+     26
+    ],
+    [
+     "bombay",
+     "biostor-240104",
+     "Revision of the Flora of the Bombay Presidency. Part XVI. Orchidaceæ",
+     "1931",
+     30
+    ],
+    [
+     "bombay",
+     "biostor-240105",
+     "Revision of the Flora of the Bombay Presidency. Part XVII. Orchidaceæ",
+     "1931",
+     15
+    ],
+    [
+     "bombay",
+     "biostor-240106",
+     "Revision of the Flora of the Bombay Presidency. Part XVIII. Orchidaceæ",
+     "1931",
+     19
+    ],
+    [
+     "bombay",
+     "biostor-240107",
+     "Revision of the Flora of the Bombay Presidency. Part XX. Balsaminacae",
+     "1932",
+     16
+    ],
+    [
+     "bombay",
+     "biostor-240108",
+     "Revision of the Flora of the Bombay Presidency. Part XXI. Asclepiadaceae",
+     "1932",
+     16
+    ],
+    [
+     "bombay",
+     "biostor-240109",
+     "Revision of the Flora of the Bombay Presidency. Part XXII. Rubiaceae",
+     "1932",
+     16
+    ],
+    [
+     "bombay",
+     "biostor-248534",
+     "An Experiment with Sorghum vulgare, The Great Millet or Juar, from the Bombay Presidency",
+     "1921",
+     4
+    ],
+    [
+     "bombay",
+     "biostor-281852",
+     "The poisonous snakes of the Bombay presidency",
+     "1887",
+     7
+    ],
+    [
+     "bombay",
+     "biostor-281860",
+     "A list of the venomous snakes of North Kanara; with remarks as to the imperfections of existing record of the distribtuion of snakes, and facts and statistics showing the influence of Echis carinata on the death-reate of the Bomba",
+     "1890",
+     8
+    ],
+    [
+     "bombay",
+     "biostor-50768",
+     "VIII. List of the Cetoniidæ collected by Messrs. H. E. Andrewes and J. R. D. Bell in the Bombay Presidency of India, with descriptions of the new species. Oliver E. Janson, F.E.S",
+     "1901",
+     8
+    ],
+    [
+     "bombay",
+     "biostor-66116",
+     "The fauna of certain small streams in the Bombay Presidency. v. Notes on freshwater fish mostly from the Satara and Poona districts",
+     "1919",
+     14
+    ],
+    [
+     "bombay",
+     "biostor-67235",
+     "On the parasitic Hymenoptera collected by Major C. G. Nurse in the Bombay Presidency",
+     "1907",
+     20
+    ],
+    [
+     "bombay",
+     "biostor-88772",
+     "XXII.—Description of a new earth-snake of the genus Silybura from the Bombay Presidency, with remarks on other little-known Uropeltidæ",
+     "1888",
+     3
+    ],
+    [
+     "bombay",
+     "biostor-97618",
+     "Some Frogs from Streams in the Bombay Presidency",
+     "1919",
+     5
+    ],
+    [
+     "bombay",
+     "biostor-97625",
+     "Preliminary description of a freshwater Medusa from the Bombay Presidency",
+     "1912",
+     4
+    ],
+    [
+     "bombay",
+     "blht_gujarati-vachanmala-book-2-1948-bombay-government-education-department",
+     "Gujarati Vachanmala Book 2 1948 Bombay Government Education Department",
+     "",
+     103
+    ],
+    [
+     "bombay",
+     "bombay-army-list-1861-july",
+     "The Bombay Army List, also Her Majesty's Indian Navy List, and the Bombay Civil List …corrected to 13th July 1861 (Quarterly publ. Bombay, India)",
+     "1861",
+     331
+    ],
+    [
+     "bombay",
+     "bombaycivillist00presgoog",
+     "Bombay civil list",
+     "1877",
+     478
+    ],
+    [
+     "bombay",
+     "bombayfloraorsh01gibsgoog",
+     "The Bombay flora : or, Short descriptions of all the indigenous plants hitherto discovered in or near the Bombay presidency : together with a supplement of introduced and naturalised species",
+     "1861",
+     739
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-5",
+   "volumes": [
+    [
+     "frUS",
+     "frus1901",
+     "Papers Relating to the Foreign Relations of the United States , 1901, With the Annual Message of the President Transmitted to Congress December 3, 1901",
+     "1901",
+     543
+    ],
+    [
+     "frUS",
+     "frus1901China",
+     "Foreign Relations of the United States , 1901, Appendix, Affairs in China, Report of William W. Rockhill, Late Commissioner to China, with Accompanying Documents",
+     "1901",
+     312
+    ],
+    [
+     "frUS",
+     "frus1902",
+     "Papers Relating to the Foreign Relations of the United States , 1902, With the Annual Message of the President Transmitted to Congress December 2, 1902",
+     "1902",
+     1028
+    ],
+    [
+     "frUS",
+     "frus1902app1",
+     "Foreign Relations of the United States , 1902, Appendix I, Whaling and Sealing Claims Against Russia, On Account of Arrest and Seizure of the American Vessels “Cape Horn Pigeon,” “James Hamilton Lewis,” “C. H. White,” and “Kate an",
+     "1902",
+     196
+    ],
+    [
+     "frUS",
+     "frus1902app2",
+     "Foreign Relations of the United States , 1902, Appendix II, United States vs. Mexico, In the matter of the case of the Pious Fund of the Californias",
+     "1902",
+     116
+    ],
+    [
+     "frUS",
+     "frus1903",
+     "Papers Relating to the Foreign Relations of the United States , 1903, With the Annual Message of the President Transmitted to Congress December 7, 1903",
+     "1903",
+     836
+    ],
+    [
+     "frUS",
+     "frus1904",
+     "Papers Relating to the Foreign Relations of the United States , 1904, With the Annual Message of the President Transmitted to Congress December 6, 1904",
+     "1904",
+     949
+    ],
+    [
+     "frUS",
+     "frus1905",
+     "Papers Relating to the Foreign Relations of the United States , 1905, With the Annual Message of the President Transmitted to Congress December 5, 1905",
+     "1905",
+     1136
+    ],
+    [
+     "frUS",
+     "frus1906p1",
+     "Papers Relating to the Foreign Relations of the United States , 1906, Part I, With the Annual Message of the President Transmitted to Congress December 3, 1906",
+     "1906",
+     738
+    ],
+    [
+     "frUS",
+     "frus1906p2",
+     "Papers Relating to the Foreign Relations of the United States , 1906, Part II, With the Annual Message of the President Transmitted to Congress December 3, 1906",
+     "1906",
+     612
+    ],
+    [
+     "frUS",
+     "frus1907p1",
+     "Papers Relating to the Foreign Relations of the United States , 1907, Part I, With the Annual Message of the President Transmitted to Congress December 3, 1907",
+     "1907",
+     469
+    ],
+    [
+     "frUS",
+     "frus1907p2",
+     "Papers Relating to the Foreign Relations of the United States , 1907, Part II, With the Annual Message of the President Transmitted to Congress December 3, 1907",
+     "1907",
+     524
+    ],
+    [
+     "frUS",
+     "frus1908",
+     "Papers Relating to the Foreign Relations of the United States , 1908, With the Annual Message of the President Transmitted to Congress December 8, 1908",
+     "1908",
+     757
+    ],
+    [
+     "frUS",
+     "frus1909",
+     "Papers Relating to the Foreign Relations of the United States , 1909, With the Annual Message of the President Transmitted to Congress December 7, 1909",
+     "1909",
+     619
+    ],
+    [
+     "frUS",
+     "frus1910",
+     "Papers Relating to the Foreign Relations of the United States , 1910, With the Annual Message of the President Transmitted to Congress December 6, 1910",
+     "1910",
+     960
+    ],
+    [
+     "frUS",
+     "frus1911",
+     "Papers Relating to the Foreign Relations of the United States , 1911, With the Annual Message of the President Transmitted to Congress December 7, 1911",
+     "1911",
+     1078
+    ],
+    [
+     "frUS",
+     "frus1912",
+     "Papers Relating to the Foreign Relations of the United States , 1912, With the Annual Message of the President Transmitted to Congress December 3, 1912",
+     "1912",
+     1860
+    ],
+    [
+     "frUS",
+     "frus1913",
+     "Papers Relating to the Foreign Relations of the United States , 1913, With the Address of the President to Congress December 2, 1913",
+     "1913",
+     1710
+    ],
+    [
+     "frUS",
+     "frus1914",
+     "Papers Relating to the Foreign Relations of the United States , 1914, With the Address of the President to Congress December 8, 1914",
+     "1914",
+     1865
+    ],
+    [
+     "frUS",
+     "frus1914-20v01",
+     "Papers Relating to the Foreign Relations of the United States , Volume I, The Lansing Papers, 1914–1920",
+     "1914",
+     706
+    ],
+    [
+     "frUS",
+     "frus1914-20v02",
+     "Papers Relating to the Foreign Relations of the United States , Volume II, The Lansing Papers, 1914–1920",
+     "1914",
+     414
+    ],
+    [
+     "frUS",
+     "frus1914Supp",
+     "Papers Relating to the Foreign Relations of the United States , 1914, Supplement, The World War",
+     "1914",
+     1346
+    ],
+    [
+     "frUS",
+     "frus1915",
+     "Papers Relating to the Foreign Relations of the United States , 1915, With the Address of the President to Congress December 7, 1915",
+     "1915",
+     1915
+    ],
+    [
+     "frUS",
+     "frus1915Supp",
+     "Papers Relating to the Foreign Relations of the United States , 1915, Supplement, The World War",
+     "1915",
+     1527
+    ],
+    [
+     "frUS",
+     "frus1916",
+     "Papers Relating to the Foreign Relations of the United States , 1916, With the Address of the President to Congress December 5, 1916",
+     "1916",
+     1326
+    ],
+    [
+     "frUS",
+     "frus1916Supp",
+     "Papers Relating to the Foreign Relations of the United States , 1916, Supplement, The World War",
+     "1916",
+     1316
+    ],
+    [
+     "frUS",
+     "frus1917",
+     "Papers Relating to the Foreign Relations of the United States , 1917, With the Address of the President to Congress December 4, 1917",
+     "1917",
+     1478
+    ],
+    [
+     "frUS",
+     "frus1917-72PubDipv06",
+     "Foreign Relations of the United States , 1917–1972, Volume VI, Public Diplomacy, 1961–1963",
+     "1917",
+     153
+    ],
+    [
+     "frUS",
+     "frus1917-72PubDipv07",
+     "Foreign Relations of the United States , 1917–1972, Volume VII, Public Diplomacy, 1964–1968",
+     "1917",
+     191
+    ],
+    [
+     "frUS",
+     "frus1917-72PubDipv08",
+     "Foreign Relations of the United States , 1917–1972, Volume VIII, Public Diplomacy, 1969–1972",
+     "1917",
+     184
+    ],
+    [
+     "frUS",
+     "frus1917Supp01v01",
+     "Papers Relating to the Foreign Relations of the United States , 1917, Supplement 1, The World War",
+     "1917",
+     964
+    ],
+    [
+     "frUS",
+     "frus1917Supp02v01",
+     "Papers Relating to the Foreign Relations of the United States , 1917, Volume I, Supplement 2, The World War",
+     "1917",
+     724
+    ],
+    [
+     "frUS",
+     "frus1917Supp02v02",
+     "Papers Relating to the Foreign Relations of the United States , 1917, Volume II, Supplement 2, The World War",
+     "1917",
+     459
+    ],
+    [
+     "frUS",
+     "frus1918",
+     "Papers Relating to the Foreign Relations of the United States , 1918",
+     "1918",
+     733
+    ],
+    [
+     "frUS",
+     "frus1918Russiav01",
+     "Papers Relating to the Foreign Relations of the United States , 1918, Volume I, Russia",
+     "1918",
+     702
+    ],
+    [
+     "frUS",
+     "frus1918Russiav02",
+     "Papers Relating to the Foreign Relations of the United States , 1918, Volume II, Russia",
+     "1918",
+     1029
+    ],
+    [
+     "frUS",
+     "frus1918Russiav03",
+     "Papers Relating to the Foreign Relations of the United States , 1918, Volume III, Russia",
+     "1918",
+     478
+    ],
+    [
+     "frUS",
+     "frus1918Supp01v01",
+     "Papers Relating to the Foreign Relations of the United States , 1918, Volume I, Supplement 1, The World War",
+     "1918",
+     926
+    ],
+    [
+     "frUS",
+     "frus1918Supp01v02",
+     "Papers Relating to the Foreign Relations of the United States , 1918, Volume II, Supplement 1, The World War",
+     "1918",
+     912
+    ],
+    [
+     "frUS",
+     "frus1918Supp02",
+     "Papers Relating to the Foreign Relations of the United States , 1918, Supplement 2, The World War",
+     "1918",
+     944
+    ],
+    [
+     "frUS",
+     "frus1919Parisv01",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume I, The Paris Peace Conference, 1919",
+     "1919",
+     426
+    ],
+    [
+     "frUS",
+     "frus1919Parisv02",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume II, The Paris Peace Conference, 1919",
+     "1919",
+     704
+    ],
+    [
+     "frUS",
+     "frus1919Parisv03",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume III, The Paris Peace Conference, 1919",
+     "1919",
+     69
+    ],
+    [
+     "frUS",
+     "frus1919Parisv04",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume IV, The Paris Peace Conference, 1919",
+     "1919",
+     58
+    ],
+    [
+     "frUS",
+     "frus1919Parisv05",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume V, The Paris Peace Conference, 1919",
+     "1919",
+     89
+    ],
+    [
+     "frUS",
+     "frus1919Parisv06",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume VI, The Paris Peace Conference, 1919",
+     "1919",
+     94
+    ],
+    [
+     "frUS",
+     "frus1919Parisv07",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume VII, The Paris Peace Conference, 1919",
+     "1919",
+     46
+    ],
+    [
+     "frUS",
+     "frus1919Parisv08",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume VIII, The Paris Peace Conference, 1919",
+     "1919",
+     43
+    ],
+    [
+     "frUS",
+     "frus1919Parisv09",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume IX, The Paris Peace Conference, 1919",
+     "1919",
+     53
+    ],
+    [
+     "frUS",
+     "frus1919Parisv10",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume X, The Paris Peace Conference, 1919",
+     "1919",
+     31
+    ],
+    [
+     "frUS",
+     "frus1919Parisv11",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume XI, The Paris Peace Conference, 1919",
+     "1919",
+     409
+    ],
+    [
+     "frUS",
+     "frus1919Parisv12",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume XII, The Paris Peace Conference, 1919",
+     "1919",
+     381
+    ],
+    [
+     "frUS",
+     "frus1919Parisv13",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume XIII, The Paris Peace Conference, 1919",
+     "1919",
+     2
+    ],
+    [
+     "frUS",
+     "frus1919Russia",
+     "Papers Relating to the Foreign Relations of the United States , Russia, 1919",
+     "1919",
+     918
+    ],
+    [
+     "frUS",
+     "frus1919v01",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume I",
+     "1919",
+     915
+    ],
+    [
+     "frUS",
+     "frus1919v02",
+     "Papers Relating to the Foreign Relations of the United States , 1919, Volume II",
+     "1919",
+     834
+    ],
+    [
+     "frUS",
+     "frus1920v01",
+     "Papers Relating to the Foreign Relations of the United States , 1920, Volume I",
+     "1920",
+     895
+    ],
+    [
+     "frUS",
+     "frus1920v02",
+     "Papers Relating to the Foreign Relations of the United States , 1920, Volume II",
+     "1920",
+     803
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -838,6 +1636,12 @@
   "1899GazetteerOfTheBombayPresidencyVol9Part2MusalmansParsis355D": 1798191905,
   "1899MuslimParsiOfGujaratGazetteerOfBombayPresidency108SelectPagesOnlyCleanD": 1798191905,
   "1901GazetteerOfTheBombayPresidencyVol9Part1Hindus358D": 1798191905,
-  "1904GazetteerOfBombayPresidencyVol27GeneralIndexFrom1873To1901359D": 1798191905
+  "1904GazetteerOfBombayPresidencyVol27GeneralIndexFrom1873To1901359D": 1798191905,
+  "bk1269": 1798193685,
+  "bk1282": 1798193685,
+  "bk1283": 1798193685,
+  "bk595": 1798193685,
+  "bk986": 1798193685,
+  "bk992": 1798193685
  }
 }
