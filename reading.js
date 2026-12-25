@@ -18,7 +18,7 @@ const alternatives = (s) =>
         .map((t) => t.trim())
         .filter((t) => fold(t)),
     ),
-  ].slice(0, 5);
+  ].slice(0, 12);
 const gulfNames = [
   "الخليج العربي",
   "خليج فارس",
@@ -51,10 +51,11 @@ export function readingPlan(q, f = {}) {
     );
   const mode = f.within || (gulf ? "literature" : "");
   if (!Object.hasOwn(ranges, mode)) return null;
-  const preset = gulf && !f.focus && !f.synonyms && mode !== "title";
+  const preset =
+    gulf && !f.subject && !f.focus && !f.synonyms && mode !== "title";
   const names = preset
     ? gulfNames
-    : [...new Set([q, ...alternatives(f.synonyms)])];
+    : [...new Set([f.subject || q, ...alternatives(f.synonyms)])];
   const focus = preset ? [...identity, ...naming] : alternatives(f.focus);
   return { mode, preset, names, focus, q };
 }
@@ -143,6 +144,7 @@ export function readingEngines(engines, p, scope, enabled, plan) {
     );
     if (p.focus.length > 1)
       queries.push(...p.focus.slice(1).map((term) => p.names[0] + " " + term));
+    if (p.queries?.length) queries = p.queries;
     if (p.preset)
       queries = [
         "عروبة الخليج",

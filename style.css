@@ -1452,12 +1452,6 @@ dialog .unquoted {
   height: 46px;
   padding: 8px 12px;
 }
-#gulfExample {
-  margin-bottom: 16px;
-  max-width: 100%;
-  white-space: normal;
-  height: auto;
-}
 .readingFields label {
   min-width: 0;
 }
@@ -1466,7 +1460,6 @@ dialog .unquoted {
 #indexing input:focus {
   outline: 2px solid var(--gold);
 }
-#gulfExample,
 .primaryAction,
 #indexMore {
   background: var(--green);
@@ -2142,4 +2135,45 @@ h1 {
 .quote time {
   direction: ltr;
   unicode-bidi: isolate;
+}
+#meaning {
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--gold);
+  background: var(--panel, white);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 8px 0 20px;
+  font-size: 16px;
+}
+#meaning div {
+  display: flex;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#meaning div + div {
+  margin-top: 8px;
+}
+#meaning bdi {
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#meaning small {
+  color: inherit;
+}
+#meaning button,
+#resetMeaning {
+  padding: 6px 12px;
+  color: inherit;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+#meaning button {
+  margin-inline-start: auto;
+}
+#resetMeaning {
+  margin-bottom: 16px;
 }

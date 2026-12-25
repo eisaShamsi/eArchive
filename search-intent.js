@@ -20,7 +20,7 @@ const labels = {
   plans: "مخططات هندسية|مخطط هندسي|مخطط|مخططات|blueprint",
   manual: "دليل المستخدم|كتيب المستخدم|manual",
 };
-function fold(text) {
+export function fold(text) {
   return text
     .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "")
     .normalize("NFKD")

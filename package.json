@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node check-intent.mjs && node check-reading.mjs && node check-offers.mjs && node check.mjs && node check-online.mjs && node check-used.mjs && node check-history.mjs && node check-specialties.mjs && node check-result-icons.mjs && node check-text.mjs && node check-broadcast.mjs && node check-media.mjs && node check-research.mjs && node check-archives.mjs && node check-federation.mjs && node check-catalogues.mjs && node check-advanced.mjs && node check-targets.mjs && node check-global.mjs && node check-home.mjs && node check-flag.mjs",
+    "test": "node check-intent.mjs && node check-discovery.mjs && node check-reading.mjs && node check-offers.mjs && node check.mjs && node check-online.mjs && node check-used.mjs && node check-history.mjs && node check-specialties.mjs && node check-result-icons.mjs && node check-text.mjs && node check-broadcast.mjs && node check-media.mjs && node check-research.mjs && node check-archives.mjs && node check-federation.mjs && node check-catalogues.mjs && node check-advanced.mjs && node check-targets.mjs && node check-global.mjs && node check-home.mjs && node check-flag.mjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build && node build-worker.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort"

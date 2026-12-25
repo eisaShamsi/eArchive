@@ -1,6 +1,12 @@
+import { discover } from "./discovery.js";
 import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
 import { classifyFile } from "./file-media.js";
-import { searchIntent, intentRank, titleMatches } from "./search-intent.js";
+import {
+  searchIntent,
+  intentRank,
+  titleMatches,
+  fold as foldIntent,
+} from "./search-intent.js";
 import { domainIcons, materialMark } from "./material-icons.js";
 import { broadcastRequests } from "./broadcast.js";
 import { suggestions } from "./specialties.js";
@@ -305,15 +311,90 @@ async function loadInventory() {
 }
 for (const [id, label] of Object.entries(ranges))
   $("#within").add(new Option(label, id));
-$("#gulfExample").onclick = () => {
-  input.value = "عروبة بحر الخليج";
-  $("#within").value = "literature";
-  $("#focus").value = $("#synonyms").value = "";
-  scopeMenu.value = "all";
-  syncDomains();
-  $("#searchForm").requestSubmit();
+let reading = null,
+  meaning = null,
+  detecting = false;
+const meaningFields = ["subject", "synonyms", "focus"];
+function clearMeaningFields() {
+  for (const k of meaningFields) $("#" + k).value = "";
+}
+$("#resetMeaning").onclick = () => {
+  clearMeaningFields();
+  if (input.value.trim()) $("#searchForm").requestSubmit();
 };
-let reading = null;
+function showMeaning() {
+  const panel = $("#meaning");
+  panel.hidden = page !== "نتائج البحث" || (!meaning && !detecting);
+  if (panel.hidden) return;
+  if (detecting) {
+    panel.innerHTML = "<p>جارٍ تحديد الموضوع وتسمياته…</p>";
+    return;
+  }
+  const line = (label, words) =>
+    words.length
+      ? `<div><b>${label}</b>${words.map((w) => `<bdi>${esc(w)}</bdi>`).join("")}</div>`
+      : "";
+  panel.innerHTML =
+    line("الموضوع", [meaning.subject]) +
+    line("المحور", meaning.focus) +
+    line("التسميات البديلة", meaning.aliases) +
+    `<div><small>${meaning.manual ? "اختياراتك" : meaning.ambiguous ? "الاسم ملتبس، فاحتفظنا بصيغته الأصلية" : meaning.failed ? "تعذّر جلب بعض التسميات. استُخدمت الصيغ المتاحة." : meaning.entity ? `<a href="https://www.wikidata.org/wiki/${esc(meaning.entity)}" target="_blank" rel="noopener">ويكي بيانات ↗</a>` : meaning.aliases.length ? "تسميات من الفهرس" : "لم نجد تسميات بديلة مؤكدة"}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>`;
+}
+function applyMeaning(info) {
+  meaning = info;
+  if (reading?.preset || info.manual) return;
+  const names = [info.subject, ...info.aliases];
+  if (reading || info.focus.length) {
+    reading = reading || readingPlan(q, { within: "topic" });
+    reading = {
+      ...reading,
+      names,
+      focus: info.focus,
+      queries: [
+        ...new Set([
+          q,
+          [info.subject, info.focus[0]].filter(Boolean).join(" "),
+          ...info.pairs,
+          ...(info.focus.length ? [] : info.aliases),
+        ]),
+      ],
+    };
+    intent = null;
+  } else if (info.aliases.length || info.subject !== q) {
+    const base = intent ||
+      searchIntent(info.subject) || {
+        subject: info.subject,
+        names: [],
+        phrase: false,
+      };
+    intent = {
+      ...base,
+      subject: info.subject,
+      names: [...new Set([...base.names, ...names.map(foldIntent)])],
+    };
+  }
+}
+async function prepare(record) {
+  const run = (controller = new AbortController());
+  detecting = true;
+  updating = true;
+  message = "جارٍ تحديد الموضوع…";
+  const timeout = setTimeout(() => run.abort("timeout"), 5000);
+  const info = await discover(q, language, run.signal).finally(() =>
+    clearTimeout(timeout),
+  );
+  if (
+    controller !== run ||
+    (run.signal.aborted && run.signal.reason !== "timeout")
+  )
+    return;
+  detecting = false;
+  updating = false;
+  applyMeaning(info);
+  online(record);
+  render();
+}
+
 let advanced = {},
   scope = "all",
   language = "",
@@ -449,6 +530,7 @@ let snapshot = null,
   rememberWhenDone = false;
 const searchState = () => ({
   q,
+  meaning,
   sort,
   usedOnly,
   gradeFilter,
@@ -512,6 +594,33 @@ async function online(previous, append = false) {
       (kind) => prefs.engines.some((e) => e.enabled && e.kind === kind),
       plan,
     );
+  if (!append && !reading && meaning?.aliases.length) {
+    const extra = [
+      "google",
+      "library",
+      "archive",
+      "openalex",
+      "crossref",
+      "fulltext",
+      "international",
+      "europePMC",
+      "datacite",
+    ];
+    engines = engines.flatMap((e) =>
+      extra.includes(e.kind) || plan?.has(e.kind)
+        ? [
+            e,
+            ...meaning.aliases
+              .slice(0, plan || e.kind === "fulltext" ? 2 : 3)
+              .map((lookup) => ({
+                ...e,
+                lookup,
+                requestLabel: e.name + " · " + lookup,
+              })),
+          ]
+        : [e],
+    );
+  }
   if (!navigator.onLine && !previous)
     engines = engines.filter(
       (e) =>
@@ -695,6 +804,9 @@ function go(
   if (["#archives", "#settings", "#indexing"].includes(location.hash))
     location.hash = "";
   controller?.abort();
+  controller = null;
+  detecting = false;
+  meaning = null;
   web = [];
   message = "";
   page = p;
@@ -705,8 +817,36 @@ function go(
   sort = record?.sort || "";
   gradeFilter = record?.gradeFilter || "";
   sellerFilter = record?.sellerFilter || "";
+  if (page === "نتائج البحث" && !work && q) {
+    if (reading?.preset)
+      meaning = {
+        subject: reading.names[0],
+        aliases: reading.names.slice(1),
+        focus: reading.focus,
+      };
+    else if (advanced.subject || advanced.focus || advanced.synonyms)
+      meaning = {
+        subject: reading.names[0],
+        aliases: reading.names.slice(1),
+        focus: reading.focus,
+        manual: true,
+      };
+    else if (record?.meaning && !update) applyMeaning(record.meaning);
+  }
   if (record && !update) message = "نتائج محفوظة بتاريخ " + stamp(record.time);
-  else if (page === "نتائج البحث") online(record);
+  else if (page === "نتائج البحث") {
+    if (
+      !meaning &&
+      !work &&
+      scope !== "translations" &&
+      q.length >= 2 &&
+      q.length <= 240 &&
+      /\p{L}/u.test(q) &&
+      !/^https?:|^10\.\d+\//i.test(q)
+    )
+      prepare(record);
+    else online(record);
+  }
   const here = new URL(location.href);
   if (here.searchParams.has("q")) {
     if (query && scope !== "all") here.searchParams.set("scope", scope);
@@ -724,6 +864,7 @@ function go(
   render();
 }
 function render() {
+  showMeaning();
   const lookup = intent?.subject || q;
   const expanded = $(".federationBar details")?.open;
   const home = page === types[0];
@@ -1150,6 +1291,15 @@ document.onclick = (e) => {
   const { page: p, step, id, save: s } = btn.dataset;
   if (p || btn.id === "brand" || btn.id === "saved")
     go(p || (btn.id === "saved" ? "المحفوظات" : types[0]));
+  if (btn.id === "editMeaning" && meaning) {
+    $("#subject").value = meaning.subject;
+    $("#synonyms").value = meaning.aliases.join(" | ");
+    $("#focus").value = meaning.focus.join(" | ");
+    expand(true);
+    $("#advanced").scrollIntoView({ block: "start" });
+    $("#subject").focus({ preventScroll: true });
+    return;
+  }
   if (btn.id === "loadPages" && !updating && nextPages.length) {
     online(null, true);
     render();
@@ -1236,6 +1386,7 @@ document.onclick = (e) => {
     go("نتائج البحث", "", true);
     $("main").scrollIntoView({ behavior: "smooth" });
   } else if (btn.dataset.query) {
+    clearMeaningFields();
     input.value = btn.dataset.query;
     $("#searchForm").requestSubmit();
   }
@@ -1301,6 +1452,7 @@ $("#hero form").onsubmit = (e) => {
     error = "سنة البداية يجب أن تسبق سنة النهاية أو تساويها.";
   const phrase =
     input.value.trim() ||
+    selected.subject ||
     selected.title ||
     selected.author ||
     selected.publisher;
@@ -1326,6 +1478,12 @@ $("#hero form").onsubmit = (e) => {
   $("main").scrollIntoView({ behavior: "smooth" });
 };
 input.oninput = () => {
+  if (
+    meaning &&
+    input.value.trim() !== q &&
+    $("#subject").value === meaning.subject
+  )
+    clearMeaningFields();
   if (
     !input.value &&
     page === "نتائج البحث" &&

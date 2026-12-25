@@ -49,18 +49,25 @@ export const fields = [
   "publisher",
   "title",
   "within",
+  "subject",
   "synonyms",
   "focus",
 ];
 export function readFilters(input) {
   const state = {};
   for (const k of fields) {
-    const v = digit(input[k]).trim().slice(0, 120);
+    const v = digit(input[k])
+      .trim()
+      .slice(
+        0,
+        ["synonyms", "focus"].includes(k) ? 700 : k === "subject" ? 240 : 120,
+      );
     if (k === "within" && !Object.hasOwn(ranges, v)) continue;
     if (v && (!["from", "to"].includes(k) || (/^\d{1,4}$/.test(v) && +v > 0)))
       state[k] = v;
   }
-  if (!state.within && (state.synonyms || state.focus)) state.within = "topic";
+  if (!state.within && (state.subject || state.synonyms || state.focus))
+    state.within = "topic";
   for (const key of ["countries", "archives"]) {
     const values = Array.isArray(input[key])
       ? input[key]
