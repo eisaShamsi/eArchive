@@ -22315,6 +22315,160 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-69",
+   "volumes": [
+    [
+     "biblioteca-da-amazonia",
+     "1886-annaes-da-assemblea-provincial-do-amazonas-1-sessao.",
+     "Annaes da Assembléa Provincial do Amazonas, 1 Sessão Ordinária da 18. Legislatura",
+     "1886",
+     145
+    ],
+    [
+     "biblioteca-pentru-toti",
+     "00001_20221231_0658",
+     "r 00 1953 Nuvele",
+     "1953",
+     179
+    ],
+    [
+     "fbis-reports-western-europe",
+     "micro_IA41152803_0512",
+     "Daily Report: Western Europe",
+     "1986",
+     51
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1921193602",
+     "Bibliografía Cubana 1921-1936 Tomo 2 (1925-1928)",
+     "1977",
+     192
+    ],
+    [
+     "kashijangamwadimath",
+     "678_Watharva-ved-samhita-by-satvalekar-jangamwadi-math-collection_",
+     "Atharva Ved Samhita By Satvalekar Jangamwadi Math Collection",
+     "",
+     562
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsumjd1961bank",
+     "Statistical Summary, July - December 1961",
+     "1961",
+     400
+    ],
+    [
+     "giuseppe-grosso-library",
+     "20260703_20260703_0822",
+     "De Dei locvtione Marci Antonii Nattae Astensis oratio",
+     "1558",
+     56
+    ],
+    [
+     "libraryofvirginia",
+     "1931ThePeanut",
+     "Peanut, The 1931",
+     "1931",
+     140
+    ],
+    [
+     "thomasfisherarabic",
+     "ahkamaltajwid00unse",
+     "Ahkam al-tajwid",
+     "",
+     112
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1644",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 023-041, February 1979",
+     "1979",
+     45
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.15",
+     "民報 1945.10.15",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue0104181ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     6
+    ],
+    [
+     "jpn-brochures",
+     "010976-2023042810024947118",
+     "日本四季島豪華列車之旅",
+     "2023",
+     45
+    ],
+    [
+     "africanlibraries",
+     "aanmerklykereysv00fitc",
+     "Aanmerklyke reys van Ralph Fitch, koopman te Londen, gedaan van anno 1583 tot 1591 : na Ormus, Goa, Cambaya, Bacola, Chonderi, Pegu, Jamahay in Siam, en weer na Pegu: van daar na Malacca, Ceylon, Cochin, en de geheele kust van Oos",
+     "1706",
+     40
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104391-345",
+     "Kitab-i tercüme-i Sihah il-Cevheri",
+     "1141",
+     778
+    ],
+    [
+     "dulturk",
+     "akifbeyoyunbesfa0001na",
+     "Akif Bey : oyun--bes fasl",
+     "1908",
+     180
+    ],
+    [
+     "osulotbc",
+     "akgaripsazbarmas008800",
+     "Aşık Garip : sazbar masal",
+     "1915",
+     126
+    ],
+    [
+     "libraryofcongress_southasia",
+     "athavaidyajivana00loli",
+     "Athavaidyajivana ...",
+     "1886",
+     188
+    ],
+    [
+     "statelibraryofqueensland",
+     "60YearsOfHousingInQueensland_201706",
+     "Sixty Years Of Housing In Queensland",
+     "1969",
+     16
+    ],
+    [
+     "bplscarwm",
+     "accountofexcise100flet",
+     "Account of excise 1764 to 1765 [manuscript]",
+     "1765",
+     28
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno2101hash",
+     "Kitāb-i haftah, no. 21-24",
+     "1962",
+     742
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -22496,6 +22650,9 @@
   "womans-era-1.4": 1798233106,
   "102.-leopoldo-cassese.-archivista-e-organizzatore-di-cultura.": 1798233106,
   "asakusaokurabkat05": 1798233106,
-  "002harvardclassicstext_830_Z": 1798233106
+  "002harvardclassicstext_830_Z": 1798233106,
+  "WCWdb_1788": 1798235391,
+  "bwb_P8-CZB-954_2": 1798235391,
+  "McGillLibrary-103414-267": 1798235391
  }
 }
