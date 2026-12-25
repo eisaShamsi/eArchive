@@ -47,11 +47,12 @@ def run(out):
     failed = []
     for key in json.loads(Path('collections.json').read_text()):
         try:
+            start = time.monotonic()
             rows, total = collect(key)
             if len(rows) < stats.get(key,{}).get('count',0) * .95:
                 raise ValueError('Unexpected drop in records')
             pack(out/(key+'.bin'), rows)
-            stats[key] = dict(count=len(rows), total=total, updated=today())
+            stats[key] = dict(count=len(rows), total=total, updated=today(), seconds=round(time.monotonic()-start,4))
             print(key, len(rows), total, flush=True)
         except Exception as exc:
             print('::warning::', key, str(exc)[:150],flush=True)

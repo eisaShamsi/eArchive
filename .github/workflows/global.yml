@@ -1,0 +1,31 @@
+name: Refresh country documents
+on:
+  schedule:
+    - cron: '35 4 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: country-index
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check national documents and publish validated sets
+        run: |
+          git fetch --depth=1 origin country-index
+          git worktree add --detach ../data FETCH_HEAD
+          failed=0
+          python3 update_global.py ../data || failed=1
+          cd ../data
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add globalDocs.bin globalDocs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update UN statements, constitutional texts and World Bank records"
+            git push origin HEAD:country-index
+          fi
+          exit "$failed"

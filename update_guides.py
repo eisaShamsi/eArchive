@@ -1,5 +1,6 @@
 """Refresh a word-to-page index for openly accessible Bombay finding aids."""
 from collections import defaultdict
+import time
 import json
 from pathlib import Path
 import re
@@ -54,12 +55,13 @@ def refresh(out, cache=None):
         if old.get(key,{}).get('mtime') == file['mtime'] and (out/(key+'.bin')).exists():
             info[key] = old[key]
             continue
+        start = time.monotonic()
         xml = (cache/file['name']).read_bytes() if cache else fetch(
             'https://archive.org/download/'+key+'/'+quote(file['name']), binary=True)
         if len(xml) != int(file['size']):
             raise ValueError('Short download')
         pages, index = extract(xml, 75 if key=="india.history.resource.106549" else 100)
-        info[key] = dict(title=title, pages=pages, mtime=file['mtime'], updated=today())
+        info[key] = dict(seconds=round(time.monotonic()-start,4),title=title, pages=pages, mtime=file['mtime'], updated=today())
         changed[key] = index
     for key, index in changed.items():
         pack(out/(key+'.bin'), index)

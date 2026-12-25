@@ -53,11 +53,14 @@ def pack(path, data):
 
 
 def india(out, cache):
+    started = time.monotonic()
     site = (cache/'publications').read_text() if cache else fetch(MAHA)
     official = [clean(x) for x in re.findall(r'<p>\d+\.\s*(.*?)</p>', site, re.S)]
     if len(official) < 10 or not any('Bombay Archives' in x for x in official):
         raise ValueError('Publication list missing')
     rows = [[x, '', '', ''] for x in official]
+    official_seconds = time.monotonic()-started
+    started = time.monotonic()
     seen = set()
     page = 1
     while True:
@@ -78,7 +81,9 @@ def india(out, cache):
     if len(seen) < 2000 or len(seen) < data['numFound']*.95:
         raise ValueError('Incomplete related records')
     pack(out/'bombay.bin', rows)
-    return dict(official=len(official), related=len(seen), updated=today())
+    return dict(official=len(official), related=len(seen), updated=today(),
+                officialSeconds=round(official_seconds,4), relatedSeconds=round(time.monotonic()-started,4),
+                relatedTotal=data['numFound'])
 
 
 def today():
@@ -149,7 +154,11 @@ def catalogue(out, state, pages, cache=None):
     # Keep the last cycle searchable while each range is refreshed.
     parts = [p for p in state.get('parts',[]) if p['start'] != start and p['start'] <= meta['total_pages']]
     parts.append(dict(start=start, end=page, count=len(rows), shards=shards, updated=today()))
-    return dict(parts=sorted(parts,key=lambda p:p['start']), total=meta['total_count'],
+    # Net increments between publications include delays between scheduled batches.
+    samples = state.get('samples', [])
+    now = int(time.time())
+    samples.append([now, sum(p['count'] for p in parts)])
+    return dict(samples=samples[-9:], parts=sorted(parts,key=lambda p:p['start']), total=meta['total_count'],
                 next=meta['next_page'] or 1, updated=today())
 
 
