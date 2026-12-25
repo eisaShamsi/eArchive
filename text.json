@@ -9540,6 +9540,650 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-42",
+   "volumes": [
+    [
+     "bombay",
+     "in.ernet.dli.2015.537308",
+     "Gazetteer Of The Bombay Presidency Vol.xii",
+     "1901",
+     856
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.546999",
+     "Gazetteer Of The Bombay Presidency Cutch Palanpur And Mahi Kantha Vol V",
+     "1880",
+     508
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.547119",
+     "Sketch Map And A Short Of History Of The Bombay Presidency",
+     "1887",
+     446
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.55878",
+     "Bombay Presidency Vol.1",
+     "1909",
+     632
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.55988",
+     "Cencus Of India 1921 Vol.8 Bombay Presidency Pt.1 (general Report)",
+     "1922",
+     512
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.55991",
+     "Census Of India 1921 Vol.9 Cities Of The Bombay Presidency Pt.1 (report)",
+     "1922",
+     160
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.55992",
+     "Census Of India 1921 Vol.9 Cities Of The Bombay Presidency Pt.2 (tables)",
+     "1922",
+     326
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.56028",
+     "Census Of India 1931 Vol.8 Pt.1 (bombay Presidency ) Genral Report",
+     "1933",
+     708
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.56029",
+     "Census Of India 1931 Vol.8 Pt.2 (bombay Presidency ) Statical Tables",
+     "1933",
+     498
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.56030",
+     "Census Of India 1931 Vol.8 Pt.3 (bombay Presidency ) Aden-report And Tables",
+     "1933",
+     44
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.56031",
+     "Census Of India 1931 Vol.8 Pt. 4 (bombay Presidency) Administrative Report",
+     "1933",
+     64
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.62007",
+     "Gazetteer Of The Bombay Presidency Vol.i Part I (1896)",
+     "1896",
+     644
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.62646",
+     "Bombay Jail Manual In The Bombay Presidency Part I",
+     "1911",
+     286
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.62763",
+     "Census Of India 1921 Bombay Presidency Vol Ix Part I",
+     "1922",
+     160
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.62801",
+     "Census Of India Bombay Presidency Vol Viiii Part Ii",
+     "1922",
+     464
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.62838",
+     "Guide The Bombay Presidency Excluding Sind",
+     "",
+     230
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.62963",
+     "Famine In The Bombay Presidency",
+     "1908",
+     254
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.63156",
+     "A Short History Of The Bombay Presidency",
+     "1887",
+     446
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.63317",
+     "Selections From The Letters Despatches And Other State Papers Preserved In The Bombay Secretariat Vol.ii",
+     "1887",
+     457
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.68310",
+     "Gazetteer Of The Bombay Presidency Vol. 5",
+     "1880",
+     488
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.69168",
+     "Gazetteer Of The Bombay Presidency Volume V-b",
+     "1905",
+     74
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.70022",
+     "Dynasties Of The Kanarese Districts Of The Bombay Presidency",
+     "1882",
+     127
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.71304",
+     "Gazetteer Of The Bombay Presidency Vol Ii",
+     "1905",
+     57
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.71766",
+     "Gazetter Of The Bombay Presidency Vol Xix",
+     "1904",
+     66
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.71789",
+     "Gazetteer Of The Bombay Presidency Nasik And Surgana Vol Xv",
+     "1913",
+     50
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.72261",
+     "Relating To The Bombay Presidency Vol Vii",
+     "1892",
+     471
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.72271",
+     "The Teaties Amp Relating To The Bombay Presidency Part Ii",
+     "1892",
+     480
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.72272",
+     "The Treaties Amp Relating To The Bombay Presidency Part I",
+     "1890",
+     557
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.72993",
+     "The Spotted Boll Worms Of Cotton In South Gujarat Bombay Presidency",
+     "1936",
+     265
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.73271",
+     "Gazetteer Of The Bombay Presidency Vol Iv",
+     "1879",
+     391
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.77261",
+     "Bombay Legislative Council Debates Vol Xix Part Ii 1927",
+     "1928",
+     642
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.92345",
+     "Selections From The Records Of The Bombay Government No. 85",
+     "1864",
+     640
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.93527",
+     "Selections From The Records Of The Bombay Government No. 96",
+     "1866",
+     454
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.94065",
+     "Annual Report Of The Administration Of The Bombay Presidency",
+     "1861",
+     820
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.94464",
+     "Papers",
+     "1865",
+     596
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.94581",
+     "Selections From The Records Of The Bombay Government No. 30",
+     "1856",
+     628
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.95691",
+     "Bombay Legislative Council Debates",
+     "1929",
+     492
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.97186",
+     "Selections From The Records Of The Bombay Government No. 98 Annual Report",
+     "1866",
+     886
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.97702",
+     "Municipal Taxation And Expenditure In The Bombay Presidency Including Sind For The Year 1879 - 80",
+     "1881",
+     76
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.97813",
+     "Report Of The Criminal Tribes Act Of Bombay Presidency Including Sind",
+     "1923",
+     148
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.99936",
+     "Bombay Legislative Council Debates",
+     "1929",
+     434
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.15004",
+     "Notes on criminal classes in the Bombay Presidency",
+     "1908",
+     394
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17315",
+     "Gazetteer of the Bombay Presidency vol.I pt.I",
+     "1896",
+     640
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17317",
+     "Gazetteer of the Bombay Presidency vol.II",
+     "1877",
+     600
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17319",
+     "Gazetteer of the Bombay Presidency vol-III",
+     "1879",
+     342
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17323",
+     "Gazetteer of the Bombay Presidency vol-V",
+     "1880",
+     478
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17325",
+     "Gazetteer of the Bombay Presidency vol.VI",
+     "1880",
+     290
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17327",
+     "Gazetteer of the Bombay Presidency vol. VII",
+     "1883",
+     652
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17329",
+     "Gazetteer of the Bombay Presidency vol.XII",
+     "1901",
+     642
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17331",
+     "Gazetteer of the Bombay Presidency vol.X",
+     "1880",
+     512
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17340",
+     "Gazetteer of the Bombay Presidency vol.XIV",
+     "1882",
+     468
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17341",
+     "Gazetteer of the Bombay Presidency vol.XV pt.1",
+     "1883",
+     478
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17344",
+     "Gazetteer of the Bombay Presidency vol.XVI",
+     "1883",
+     703
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17346",
+     "Gazetteer of the Bombay Presidency vol-XIX",
+     "1884",
+     774
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17350",
+     "Gazetteer of the Bombay Presidency vol.XVIII pt.III",
+     "1885",
+     509
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17352",
+     "Gazetteer of the Bombay Presidency vol.XIX",
+     "1885",
+     700
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17354",
+     "Gazetteer of the Bombay Presidency vol.XX",
+     "1884",
+     553
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17358",
+     "Gazetteer of the Bombay Presidency vol.XII",
+     "1884",
+     856
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.17471",
+     "Dynasties of the Kanarese districts of the Bombay Presidency",
+     "1882",
+     127
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.22091",
+     "Lists of the antiquarian remains in the Bombay Presidency",
+     "1885",
+     366
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.23075",
+     "List of art manufactures exclusive of textiles of the Bombay Presidency",
+     "1885",
+     26
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.30064",
+     "Bombay Presidency vol.1",
+     "1909",
+     632
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.30388",
+     "Gazetteer of the Bombay Presidency vol.XIII; pt.II",
+     "1882",
+     368
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.30402",
+     "Gazetteer of the Bombay Presidency vol.XVIII; pt.II",
+     "1885",
+     539
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31066",
+     "Cencus of India 1921 vol.8 Bombay Presidency; pt.1 (General Report)",
+     "1922",
+     512
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31067",
+     "Cencus of India 1921 vol.8 Bombay Presidency; pt.2 (Tables)",
+     "1922",
+     470
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-43",
+   "volumes": [
+    [
+     "canadianpamphlets",
+     "100glimpsesoftor00unse",
+     "100 glimpses of Toronto : Queen City of Canada",
+     "1904",
+     52
+    ],
+    [
+     "universityofglasgow",
+     "b21449211",
+     "Ein Hospital im Mittelalter : Beitrag zu der Geschichte der Wohlth‚Ä∞tigkeitsstiftungen / entworfen von Dr. Heinrich Wilhelm Bensen",
+     "1853",
+     430
+    ],
+    [
+     "ubclibrary",
+     "100jahretechnisc00stut",
+     "100 jahre Technische hochschule, Stuttgart. Zur jubiläumsfeier 15.-18. mai 1929",
+     "1929",
+     160
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1764_Shenstone_A927.1",
+     "Shenstone",
+     "1764",
+     378
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-011-411999008612-340",
+     "飲膳正要",
+     "1456",
+     55
+    ],
+    [
+     "nationallibraryofscotland",
+     "1stdukeofgordon00bull",
+     "The 1st Duke of Gordon",
+     "1908",
+     144
+    ],
+    [
+     "uconn_libraries",
+     "13novelle00gall",
+     "13 novelle",
+     "1904",
+     200
+    ],
+    [
+     "duke_libraries",
+     "16cylinderaircoo00madl",
+     "The 16 cylinder air-cooled diesel engine of the Simmering Graz Pauker A.G.",
+     "1946",
+     32
+    ],
+    [
+     "lincolncollection",
+     "100outstandinge00warr",
+     "100 outstanding events in Lincoln's life",
+     "1935",
+     4
+    ],
+    [
+     "canadianpamphlets",
+     "100glimpsesoftor00unse_0",
+     "100 glimpses of Toronto : Queen City of Canada.",
+     "1920",
+     52
+    ],
+    [
+     "universityofglasgow",
+     "b21449235",
+     "On some of the medico-legal relations of the habit of intemperance / by Robert Christison",
+     "1861",
+     470
+    ],
+    [
+     "ubclibrary",
+     "15predictedevent00baxt",
+     "15 predicted events from 1892 until the end of this age on April 11, 1901",
+     "1887",
+     48
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1764_Shenstone_A927.2",
+     "Shenstone",
+     "1764",
+     406
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-011-411999008612-341",
+     "飲膳正要",
+     "1456",
+     56
+    ],
+    [
+     "nationallibraryofscotland",
+     "2nddukeofgordonp00bull",
+     "The 2nd Duke of Gordon and the part he played at the battle of Sheriffmuir",
+     "1911",
+     32
+    ],
+    [
+     "uconn_libraries",
+     "150yearsofmeride00meri",
+     "150 years of Meriden; published in connection with the observance of the city's sesquicentennial, June 17-23, 1956",
+     "1956",
+     408
+    ],
+    [
+     "duke_libraries",
+     "180001furs",
+     "1800",
+     "1903",
+     514
+    ],
+    [
+     "lincolncollection",
+     "100outstandingev00warr",
+     "100 outstanding events in Lincoln's life",
+     "1940",
+     4
+    ],
+    [
+     "canadianpamphlets",
+     "1891propositionf00pach",
+     "1891 proposition for investment in mining stock with a prospectus of sixteen mining claims situated in British Columbia and Montana",
+     "1891",
+     52
+    ],
+    [
+     "universityofglasgow",
+     "b21449247",
+     "Report of the mission hospital and dispensary at Tientsin : in connection with the London Missionary Society for 1894",
+     "1895",
+     508
+    ],
+    [
+     "ubclibrary",
+     "18531854escheato00nagp",
+     "1853-1854, the escheat of the Nagpore State : the arrangements for the administration of the new province and the settlement of the affairs of the Bhonsla family",
+     "1920",
+     150
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1788_Vargas_A733",
+     "Vargas",
+     "1788",
+     529
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-011-411999008612-342",
+     "飲膳正要",
+     "1456",
+     63
+    ],
+    [
+     "nationallibraryofscotland",
+     "50floralscriptur00stir",
+     "50 floral Scripture leaflets, in Gaelic : for distribution in Sabbath schools, and general circulation",
+     "1800",
+     98
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -9622,6 +10266,9 @@
   "100.-i-centocinquantanni-dell-archivio-di-stato-di-siena": 1798216291,
   "1925ThePeanut": 1798217021,
   "20260702_20260702_1410": 1798217021,
-  "McGillLibrary-103412-265": 1798217021
+  "McGillLibrary-103412-265": 1798217021,
+  "in.ernet.dli.2015.55989": 1798218014,
+  "in.ernet.dli.2015.72112": 1795712414,
+  "in.ernet.dli.2015.98632": 1795712414
  }
 }
