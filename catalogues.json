@@ -2,7 +2,10 @@
   "bombay": {
     "official": 10,
     "related": 2214,
-    "updated": "2026-12-25"
+    "updated": "2026-12-25",
+    "officialSeconds": 3.6527,
+    "relatedSeconds": 0.942,
+    "relatedTotal": 2214
   },
   "british": {
     "parts": [
@@ -72,6 +75,12 @@
     ],
     "total": 2431178,
     "next": 2141,
-    "updated": "2026-12-25"
+    "updated": "2026-12-25",
+    "samples": [
+      [
+        1798167259,
+        214000
+      ]
+    ]
   }
 }
