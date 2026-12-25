@@ -12501,6 +12501,363 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-50",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.110115",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1918-19",
+     "1920",
+     724
+    ],
+    [
+     "bombay",
+     "india.history.resource.110116",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1919-20",
+     "1921",
+     806
+    ],
+    [
+     "bombay",
+     "india.history.resource.110117",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1920-21",
+     "1922",
+     876
+    ],
+    [
+     "bombay",
+     "india.history.resource.110118",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1921-22",
+     "1922",
+     950
+    ],
+    [
+     "bombay",
+     "india.history.resource.110119",
+     "Annual Statement of the Trade and Navigation of Presidency of Bombay (excluding Sind), for the year 1922-23",
+     "1923",
+     988
+    ],
+    [
+     "bombay",
+     "india.history.resource.110120",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1923-24",
+     "1925",
+     1002
+    ],
+    [
+     "bombay",
+     "india.history.resource.110121",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1924-25",
+     "1926",
+     1036
+    ],
+    [
+     "bombay",
+     "india.history.resource.110123",
+     "Finance and Revenue Accounts relating to the Bombay Presidency from 1st April 1865 to 31st March 1875",
+     "1877",
+     246
+    ],
+    [
+     "bombay",
+     "india.history.resource.110124",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1925-26",
+     "1927",
+     1030
+    ],
+    [
+     "bombay",
+     "india.history.resource.110125",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1926-27",
+     "1928",
+     770
+    ],
+    [
+     "bombay",
+     "india.history.resource.110126",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1927-28",
+     "1929",
+     828
+    ],
+    [
+     "bombay",
+     "india.history.resource.110127",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1929-30",
+     "1931",
+     840
+    ],
+    [
+     "bombay",
+     "india.history.resource.110128",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay (excluding Sind), for the year 1930-31",
+     "1932",
+     850
+    ],
+    [
+     "bombay",
+     "india.history.resource.110131",
+     "Introductory Remarks on the External Commerce of the Bombay Presidency, for the year 1858-59, ending the 30th April, 1859",
+     "1859",
+     750
+    ],
+    [
+     "bombay",
+     "india.history.resource.110133",
+     "Report on the External Land Trade and the Rail-Borne Trade of the Bombay Presidency, exclusive of Sind, for the official year 1884-85 to 1886-87 (bounded together)",
+     "1885",
+     332
+    ],
+    [
+     "bombay",
+     "india.history.resource.110135",
+     "Report on Vaccination throughout the Bombay Presidency and Sind, for the year 1872-72 to 1875-76 (bounded together)",
+     "1873",
+     637
+    ],
+    [
+     "bombay",
+     "india.history.resource.110136",
+     "Annual Administration Report of the Civil Veterinary Department in the Bombay Presidency and Beluchistan, for the Official Year 1892-93",
+     "1893",
+     492
+    ],
+    [
+     "bombay",
+     "india.history.resource.110137",
+     "Annual Administration Report of the Civil Veterinary Department in the Bombay Presidency and Beluchistan, for the Official Year 1900-1901 to 1907-1908 (bounded together)",
+     "1901",
+     463
+    ],
+    [
+     "bombay",
+     "india.history.resource.110138",
+     "Annual Administration Report of the Civil Veterinary Department, Bombay Presidency, including the Bombay Veterinary College, Bombay City and Harbour Veterinary Department and the Civil Veterinary Department and the Civil Veterinar",
+     "1935",
+     224
+    ],
+    [
+     "bombay",
+     "india.history.resource.110142",
+     "Administration Report of the, Forest Circles in the Bombay Presidency, including Sind,, for the year 1916-1917 to 1919 (bounded together)",
+     "1917",
+     508
+    ],
+    [
+     "bombay",
+     "india.history.resource.110147",
+     "Bombay Government Observatory, Part I. and II.; Magnetic and Meteorological Observations, 1863",
+     "1863",
+     560
+    ],
+    [
+     "bombay",
+     "india.history.resource.110148",
+     "Administration Report of the Railway Department, Bombay Presidency, for the year 1884 -1885 to 1898 (bounded together)",
+     "1885",
+     676
+    ],
+    [
+     "bombay",
+     "india.history.resource.110291",
+     "Report on the Rail-Borne Trade of the Bombay Presidency, exclusive of Sind, for the official year 1911-1912 and 1913-1914 (bounded together)",
+     "1912",
+     272
+    ],
+    [
+     "bombay",
+     "india.history.resource.110292",
+     "Report on the Sea-Borne Trade and Customs Administration of the Bombay Presidency, excluding Sind (including Administration of Land Customs, the Cotton Duties Act and the Marchandise Marks Act) for the official year 1923-24 to 193",
+     "1924",
+     1140
+    ],
+    [
+     "bombay",
+     "india.history.resource.110293",
+     "Annual Report on the Working of the Indian Trade Unions Act (Act XVI of 1926) for the Bombay Presidency for the year 1929-30, 1931-32, 1932-33 and 1934-35 to 1938-39 (bounded together)",
+     "1931",
+     170
+    ],
+    [
+     "bombay",
+     "india.history.resource.110294",
+     "Report on Vaccination in the Bombay Presidency, for the year 1889-90 to 1901-02 (bounded together)",
+     "1890",
+     284
+    ],
+    [
+     "bombay",
+     "india.history.resource.110295",
+     "Notes on Vaccination in the Bombay Presidency, for the year 1923-24, with Appendices to 1927-28 (bounded together)",
+     "1924",
+     391
+    ],
+    [
+     "bombay",
+     "india.history.resource.110296",
+     "Report on Vaccination throughout the Bombay Presidency and Sind, for the year 1854-55 and 1855 to 1864 (bounded together)",
+     "1856",
+     612
+    ],
+    [
+     "bombay",
+     "india.history.resource.110297",
+     "Report on Vaccination throughout the Bombay Presidency and Sind, for the year 1865 to 1871 (bounded together)",
+     "1866",
+     740
+    ],
+    [
+     "bombay",
+     "india.history.resource.111155",
+     "Memoirs on Shikarpoor; the Syuds if Roree and Bukkur; the Khyrpoor State; the States and Tribes oin the Frontier of Upper Sind; the Bay, Harbour, Town and Trade of Kurachee; the Province of Lus; the City of Tatta and its Environs;",
+     "1855",
+     512
+    ],
+    [
+     "bombay",
+     "india.history.resource.111906",
+     "Gazetteer of the Bombay Presidency, Vol. I, Part I.- History of Gujarat",
+     "1896",
+     643
+    ],
+    [
+     "bombay",
+     "india.history.resource.112063",
+     "Directory of Public Trusts; Belgaum Region, Bijapur District",
+     "1955",
+     200
+    ],
+    [
+     "bombay",
+     "india.history.resource.112285",
+     "Report on the Administration of the Bombay Presidency for the year 1893-94",
+     "1894",
+     652
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-51",
+   "volumes": [
+    [
+     "usda-agriculturalstatistics",
+     "agrculturalstat00unit",
+     "Agricultural statistics",
+     "1949",
+     776
+    ],
+    [
+     "harwooddiaries",
+     "harwooddiaries1318hira",
+     "Harwood Diaries",
+     "",
+     450
+    ],
+    [
+     "Ila-thiell-letters",
+     "1951-06-18-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     5
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-131949-5234",
+     "[Miniature of a guilty man who pleads before a king and is forgiven]",
+     "1550",
+     2
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0002",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 2, 4 January 1978",
+     "1978",
+     62
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176906_1525",
+     "FBIS Daily Report: Near East & South Asia, No. 130, 6 July 1990",
+     "1990",
+     64
+    ],
+    [
+     "arabicislamicbookscollection",
+     "20230714_20230714_2147",
+     "البشارة الاسلامية والرد على مجلة نور الاسلام الازهرية",
+     "",
+     62
+    ],
+    [
+     "jcbmexicoincunables",
+     "aduertenciaspara00juan",
+     "Aduertencias. Para los confessores de los Naturales.",
+     "1600",
+     1256
+    ],
+    [
+     "palmleafmanuscripts",
+     "rasburmese12",
+     "[Vinayapiṭaka]-Suttavibhaṅga]-Pārājika",
+     "1823",
+     254
+    ],
+    [
+     "japaneserarebooks",
+     "asakusaokurabkat03",
+     "Asakusa okura bōkatai gyōretsu zukan. 1859",
+     "1859",
+     2
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsum1962p1bank",
+     "Statistical Summary, January - June 1962",
+     "1962",
+     568
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriclturalstat00unit",
+     "Agricultural statistics",
+     "1947",
+     698
+    ],
+    [
+     "harwooddiaries",
+     "harwooddiaries1418hira",
+     "Harwood Diaries",
+     "",
+     546
+    ],
+    [
+     "Ila-thiell-letters",
+     "1951-07-09-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     5
+    ],
+    [
+     "thomasfisherarabic",
+     "adiyahfarjnafatk00unse",
+     "Adiyah, farj, nafat, khawf wa-hajat",
+     "",
+     262
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-131951-5236",
+     "[Leaf with miniature of two men in conversation]",
+     "1450",
+     2
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -12606,6 +12963,14 @@
   "asakusaokurabkat02": 1798220982,
   "micro_IA40242818_0007": 1798220982,
   "AdamsEva_201807": 1798220982,
-  "bocfinancialsupp6469": 1798220982
+  "bocfinancialsupp6469": 1798220982,
+  "12KashmirManuscriptl": 1798222589,
+  "ms-188-full": 1798222589,
+  "BSG_2006": 1798222589,
+  "bdrc-W1FEMC011238": 1798222589,
+  "populationsc18000003unit": 1798222589,
+  "log1029eagleston": 1798222589,
+  "micro_IA40242818_0008": 1798222589,
+  "AndersonFred": 1798222589
  }
 }
