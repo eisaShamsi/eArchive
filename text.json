@@ -8294,6 +8294,118 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-36",
+   "volumes": [
+    [
+     "bombay",
+     "wbsl.8913",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1875-76",
+     "1876",
+     156
+    ],
+    [
+     "bombay",
+     "wbsl.9070",
+     "Census Of The Bombay Presidency Taken On The 21st February 1872 Part 3 Detailed Census Returns Of The Bombay Presidency",
+     "1875",
+     494
+    ],
+    [
+     "bombay",
+     "wbsl.9157",
+     "Report Of The Department Of Public Instruction In The Bombay Presidency For The Year 1869-70",
+     "1870",
+     552
+    ],
+    [
+     "bombay",
+     "workingplanrepor00bombrich",
+     "Working plan report of Ankola high forest, blocks XXIX & XXV",
+     "1910",
+     130
+    ],
+    [
+     "bombay",
+     "yCKD_atharva-veda-samhita-with-the-commentary-of-shankaracharya-vol-2-edited-by-shank",
+     "Atharva Veda Samhita With The Commentary Of Shankaracharya Vol 2 Edited By Shankar Pandurang 1895 Bombay Government Central Book Depot",
+     "",
+     831
+    ],
+    [
+     "bombay",
+     "ziqm_nyaya-kosha-dictionary-of-nyaya-philosophy-terms-by-mahamahopadhyaya-bhimacharya",
+     "Nyaya Kosha Dictionary Of Nyaya Philosophy Terms By Mahamahopadhyaya Bhimacharya Jhalakikar Sanskrit 1893 Bombay Government Central Book Depot",
+     "",
+     1112
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-37",
+   "volumes": [
+    [
+     "bplill",
+     "17761876democrac00rile",
+     "1776. 1876. Democracy. The first century of the national life. Is political self-government a failure?",
+     "1876",
+     66
+    ],
+    [
+     "museumofcomparativezoology",
+     "5fishesachronolo00boul",
+     "5. Fishes. (A chronological account of the principal accessions to the collection of fishes.) [British Museum.]",
+     "",
+     26
+    ],
+    [
+     "toronto_public_library",
+     "1881prizelistofa00nortuoft",
+     "Prize list of the annual fall exhibition of the North York Agrciultural Society. --",
+     "1881",
+     24
+    ],
+    [
+     "bplill",
+     "18studiesinpedal01buck",
+     "18 studies in pedal phrasing for the organ",
+     "1868",
+     42
+    ],
+    [
+     "libraryofvirginia",
+     "1928ThePeanut",
+     "Peanut, The 1928",
+     "1928",
+     142
+    ],
+    [
+     "museumofcomparativezoology",
+     "AbbildungenneuetextSchl",
+     "Abbildungen neuer oder unvollständig bekannter Amphibien : nach der Natur oder dem Leben entworfen",
+     "1837",
+     164
+    ],
+    [
+     "toronto_public_library",
+     "1897souvenirofmu00godfuoft",
+     "A Souvenir of musical Toronto. --",
+     "1897",
+     48
+    ],
+    [
+     "libraryofvirginia",
+     "1929ThePeanut",
+     "Peanut, The 1929",
+     "1929",
+     148
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
