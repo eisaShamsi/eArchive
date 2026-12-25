@@ -10184,6 +10184,888 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-44",
+   "volumes": [
+    [
+     "bombay",
+     "in.gov.ignca.31068",
+     "Census of India 1921 vol.8 Bombay Presidency; pt.3 (Report and tables-aden)",
+     "1923",
+     50
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31069",
+     "Census of India 1921 vol.9 Cities of the Bombay Presidency; pt.1 (Report)",
+     "1922",
+     160
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31070",
+     "Census of India 1921 vol.9 Cities of the Bombay Presidency; pt.2 (Tables)",
+     "1922",
+     326
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31109",
+     "Census of India 1931 vol.8; pt.1 (Bombay Presidency ) genral Report",
+     "1933",
+     708
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31110",
+     "Census of India 1931 vol.8; pt.2 (Bombay Presidency ) statical tables",
+     "1933",
+     498
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31111",
+     "Census of India 1931 vol.8; pt.3 (Bombay Presidency ) Aden-Report and tables",
+     "1933",
+     44
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31112",
+     "Census of India 1931 vol.8; pt. 4 (Bombay Presidency) administrative Report",
+     "1933",
+     64
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.31113",
+     "Census of India 1931 vol.9 (Cities of the Bombay Presidency); pt.1 Report, pt.2 Statistical tables",
+     "1933",
+     404
+    ],
+    [
+     "bombay",
+     "in.gov.ignca.5108",
+     "Short history of the Bombay presidency",
+     "1887",
+     450
+    ],
+    [
+     "bombay",
+     "india.history.resource.100670",
+     "General Report and Tables of the Population, Houses andc. Enumerated in the Bombay Presidency on the 21st February 1872, Part II. (Census of Bombay Presidency taken on 21st February 1872)",
+     "1875",
+     907
+    ],
+    [
+     "bombay",
+     "india.history.resource.100671",
+     "Detailed Census Returns of the Bombay Presidency, Part III. (Census of Bombay Presidency taken on 21st February 1872)",
+     "1875",
+     756
+    ],
+    [
+     "bombay",
+     "india.history.resource.106407",
+     "A Pamplet on the Salt Trade of India",
+     "1846",
+     74
+    ],
+    [
+     "bombay",
+     "india.history.resource.106519",
+     "Bombay Presidency Branch of the Imperial Indian Relief Fund- Report and List of Subscribers, January 1, 1916 to December 31, 1916",
+     "1917",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.106561",
+     "Papers and Extracts bearing on the subject of Subsoil Water Classification in Gujarat (Selections from the Records of the Bombay Government, No. CCLXIII.- New Series)",
+     "1892",
+     130
+    ],
+    [
+     "bombay",
+     "india.history.resource.106566",
+     "Report on the Nira Canal Project, Poona District",
+     "1892",
+     60
+    ],
+    [
+     "bombay",
+     "india.history.resource.106581",
+     "List of Permanent Educational Endowment Funds, Bombay",
+     "1910",
+     82
+    ],
+    [
+     "bombay",
+     "india.history.resource.106582",
+     "Report of the Committee Appointed by the Government of Bombay to Consider and Report on the Question of the Introduction of free and compulsory primary education into the Bombay Presidency",
+     "1922",
+     88
+    ],
+    [
+     "bombay",
+     "india.history.resource.106583",
+     "Regulations passed by the Governor in Council Bombay, from the Year 1799 to 1816 inclusive. also Police Regulations, from their commencement in the Year 1812 to 1816 inclusive",
+     "1822",
+     640
+    ],
+    [
+     "bombay",
+     "india.history.resource.106584",
+     "First Twenty Six Bombay Regulations of 1827",
+     "1827",
+     910
+    ],
+    [
+     "bombay",
+     "india.history.resource.106585",
+     "Regulation I., II, III, IV, V, VI, VII, VIII, IX, X, XI, XII, XIII, XIV, XV, XVI, XVII, XVIII, XIX, XX, XXI, XXII, XXIII, XXIV, XXV, XXVI, XXVII, XXVIII, XXIX, XXX A.D. 1827",
+     "1857",
+     295
+    ],
+    [
+     "bombay",
+     "india.history.resource.106688",
+     "Memorandum on Municipal Conservancy in the Districts of the Bombay Presidency, Sind, and Sattara (Selections from the Records of the Bombay Government, No. XXVII.-New Series)",
+     "1956",
+     88
+    ],
+    [
+     "bombay",
+     "india.history.resource.106743",
+     "Report of the Committee appointed by the Government of Bombay to consider and Report on the Question of the Extension of the Principles of Local Self-Government in regard to Local Boards, Vol. I",
+     "1915",
+     114
+    ],
+    [
+     "bombay",
+     "india.history.resource.106745",
+     "Regulations passed by the Governor in Council of Bombay, from the Year 1799 to 1816 Inclusive",
+     "1822",
+     638
+    ],
+    [
+     "bombay",
+     "india.history.resource.106760",
+     "Report on the Oil- Pressing Industry of the Bombay Presidency",
+     "1914",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.106784",
+     "Award on the Rateable Value of Buildings and Lands in the City of Bombay vesting in Her Majesty and beneficially occupied, made in accordance with Section 144, Chapter VIII, of the Municipal Act of 1888",
+     "1900",
+     69
+    ],
+    [
+     "bombay",
+     "india.history.resource.106785",
+     "Selections , with Notes, from the Records of Government, regarding the Khoti Tenure (Selections from the Records of the Bombay Government, No. CXXXIV.-New Series)",
+     "1995",
+     81
+    ],
+    [
+     "bombay",
+     "india.history.resource.106788",
+     "Characters of Land Tenures and System of Survey and Settlement in the Bombay Presidency (Selections from the Records of the Bombay Government, No. CCLXXVIII. New Series)",
+     "1894",
+     43
+    ],
+    [
+     "bombay",
+     "india.history.resource.106789",
+     "Precis of Correspondence regarding the Bill to Amend the Bombay Port Trust Act, 1879",
+     "1893",
+     70
+    ],
+    [
+     "bombay",
+     "india.history.resource.106823",
+     "Sketches of the Native States under the Political Agency in the Rewa Kanta; the Rewa Kanta Tributaries and the Fortified Places in that Province; Report on the Hill-Fort of Powagur; Lists of Towns and Villages in the Rewa Kanta; t",
+     "1856",
+     892
+    ],
+    [
+     "bombay",
+     "india.history.resource.106825",
+     "A Short Review of Mr. Plowden’s Report on the Salt Excise of the Bombay Pesidency, presented to both House of Parliment by Command of Her Majesty, 1856 (Selections from the Records of the Bombay Government, No. XLVIII.-New Series)",
+     "1858",
+     31
+    ],
+    [
+     "bombay",
+     "india.history.resource.106826",
+     "Compilation of Papers Selected from the Records of the Government of Bombay; Revenue Department; Relating to Artificial Irrigation",
+     "1838",
+     168
+    ],
+    [
+     "bombay",
+     "india.history.resource.106828",
+     "Report and Proposal for the Beitkul, Sedashegur and Bellary Railway through the Cotton Districts.",
+     "1862",
+     120
+    ],
+    [
+     "bombay",
+     "india.history.resource.106830",
+     "Report on the Sanitary State and Sanitary Requirements of Bombay",
+     "1853",
+     151
+    ],
+    [
+     "bombay",
+     "india.history.resource.106843",
+     "Report of Selected Cases, decided by the Sudder Dewanee Adawlut, Bombay",
+     "1843",
+     253
+    ],
+    [
+     "bombay",
+     "india.history.resource.107663",
+     "Statistical Account of Junagadh; being the Junagadh Contribution to the Kathiawar Portion of the Bombay Gazetteer",
+     "1884",
+     177
+    ],
+    [
+     "bombay",
+     "india.history.resource.107778",
+     "Historical Sketches of the Native States under the Political Agency in the Rewa Kanta; the Rewa Kanta Tributaries and the fortified places in that Province; Geological and Statistical, Notes on Portions of the Rewa Kants Districts",
+     "1856",
+     897
+    ],
+    [
+     "bombay",
+     "india.history.resource.107788",
+     "Index to the Selections from the Letters, Despatches and other State Papers preserved in the Bombay Secretariat; Maratha Series, Part I, II and III and Home Series, Volumes I and II, in Two Parts, Part I.- Index to the Maratha Ser",
+     "1899",
+     134
+    ],
+    [
+     "bombay",
+     "india.history.resource.107795",
+     "A Collection of Treaties, Engagements and Sunnuds, relating to India and Neighbouring Countries, Vol. VI- containing the Treaties, andc. relating to the States within the Bombay Presidency",
+     "1864",
+     684
+    ],
+    [
+     "bombay",
+     "india.history.resource.107796",
+     "A Hand-Book to the Forests of the Bombay Presidency; No. I. A Descriptive List of the Forest Trees of India; being a Commentary on and Expansion of, the List of Timber Trees by Dr. Wight, of Madras Establishment, No. II.- Descript",
+     "1863",
+     158
+    ],
+    [
+     "bombay",
+     "india.history.resource.107802",
+     "The Bombay Civil Services Rules Manual- Financial Publications of the Government of Bombay, No. V",
+     "1929",
+     542
+    ],
+    [
+     "bombay",
+     "india.history.resource.107928",
+     "Selections from the Letters, Despatches and other State Papers preserved in the Bombay Secretariat, Home Series, Vol. I",
+     "1887",
+     520
+    ],
+    [
+     "bombay",
+     "india.history.resource.107939",
+     "Selections from the Letters, Despatches and other State Papers preserved in the Bombay Secretariat, Home Series, Vol. II",
+     "1887",
+     464
+    ],
+    [
+     "bombay",
+     "india.history.resource.107993",
+     "Annual Police Report for 1868, Province of Sind and 1869, 1870 (Selections from the Records of the Bombay Government, No. CXVI.- New Series) (bounded together)",
+     "1870",
+     558
+    ],
+    [
+     "bombay",
+     "india.history.resource.108317",
+     "Circular Orders issued for the guidance of Officers in Sind in the Judicial Department (Selections from the Records of the Bombay Government, No. LVI.- New Series)",
+     "1860",
+     168
+    ],
+    [
+     "bombay",
+     "india.history.resource.108361",
+     "Inam Commissioner’s Report on the Claim of Mahadajee oorf Nago Punt Sadasew Baput to the Village of Modugay, in the Padshapoor Talooka of the Belgaum Collectorate and the Instructions issued thereon by Government (Selections from ",
+     "1853",
+     68
+    ],
+    [
+     "bombay",
+     "india.history.resource.108372",
+     "Proceedings relative to the Resumption of Central Villages and Lands held by the late Anajee Nursew; and claimed as hereditairy inams by his son Konher Row Anjee (Selections from the Records of the Bombay Government, No. XV.-Old S",
+     "1855",
+     194
+    ],
+    [
+     "bombay",
+     "india.history.resource.108406",
+     "Report on the Experimental Revenue Settlement of certain villages in the broken and hilly country, forming the Kownaee Talooka of the Nassick Sub-Collectorate (Selections from the Records of the Bombay Government, No. VI.)",
+     "1853",
+     72
+    ],
+    [
+     "bombay",
+     "india.history.resource.108417",
+     "Reports on the Districts lately resumed from Meer Alli Moorad, in Sindh by Lieutenants Webster, Lester and Dickson (Selections from the Records of the Bombay Government, No. XIII)",
+     "1853",
+     120
+    ],
+    [
+     "bombay",
+     "india.history.resource.108428",
+     "Papers Connected with the Settlement, under Act No. VI. of 1851 of the Foras Lands in Bombay (Selections from the Records of the Bombay Government, No. III.- New Series)",
+     "1854",
+     79
+    ],
+    [
+     "bombay",
+     "india.history.resource.108439",
+     "Correspondence relating to the Introduction of the Revenue Survey Assessment in the Kaira Collectorate, of the Province of Guzerat, in Three Parts; together with the Revenue Survey Map of the Kaira Collectorate (Selections from th",
+     "1869",
+     789
+    ],
+    [
+     "bombay",
+     "india.history.resource.108461",
+     "Papers relative to the Introduction of Revised Rates of Assessment into the Chikodee and Bedee Talookas and Part of the Padshapoor Talooka; all of the Belgaum Collectorate, with an Appendix bringing up the Revenue History of these",
+     "1871",
+     105
+    ],
+    [
+     "bombay",
+     "india.history.resource.108472",
+     "Official Correspondence regarding the, ford Wah, in the Shikarpoor Collectorate, Sind, 1855-56 (Selections from the Records of the Bombay Government, No. XXXVI.- New Series)",
+     "1856",
+     37
+    ],
+    [
+     "bombay",
+     "india.history.resource.108541",
+     "Annual Report on the Working of the Indian Cotton Duties Act in the Bombay Presidency, 1895-96 to 1897-98 (bounded together)",
+     "1896",
+     90
+    ],
+    [
+     "bombay",
+     "india.history.resource.108727",
+     "Bombay Government Regulations, Vol. I, Regulations 1-16, 1827 (bounded together)",
+     "1827",
+     312
+    ],
+    [
+     "bombay",
+     "india.history.resource.108739",
+     "Bombay Government Regulations, Vol. III, 1830 - 34 and Indexes to Regulations 1827 and 1830-32",
+     "1830",
+     325
+    ],
+    [
+     "bombay",
+     "india.history.resource.108750",
+     "Regulation XVII., 1827 to 1829 (bounded together)",
+     "1827",
+     288
+    ],
+    [
+     "bombay",
+     "india.history.resource.108761",
+     "Repression of Female Infanticide in the Bombay Presidency: A Compilation Report, setting out briefly all the Measures taken to repress the Crime in Gujarat and some of the Neighbouring Native States and the Result of those Measure",
+     "1875",
+     116
+    ],
+    [
+     "bombay",
+     "india.history.resource.109061",
+     "A Handbook of the Bombay Government Records",
+     "1921",
+     116
+    ],
+    [
+     "bombay",
+     "india.history.resource.109150",
+     "Report on the Work of the Steam Trawler William Carrick, May 1921 to February 1922",
+     "1923",
+     156
+    ],
+    [
+     "bombay",
+     "india.history.resource.109280",
+     "Annual Report of the Administration of the Bombay Presidency, for the year 1863-64",
+     "1863",
+     204
+    ],
+    [
+     "bombay",
+     "india.history.resource.109281",
+     "Bombay-1936-37: A Review of the Administration of the Presidency",
+     "1938",
+     192
+    ],
+    [
+     "bombay",
+     "india.history.resource.109282",
+     "Budget Memorandum, for 1939-40",
+     "1939",
+     282
+    ],
+    [
+     "bombay",
+     "india.history.resource.109284",
+     "Budget Memorandum, for 1940-41",
+     "1940",
+     246
+    ],
+    [
+     "bombay",
+     "india.history.resource.109285",
+     "Budget Memorandum, for 1943-44",
+     "1943",
+     286
+    ],
+    [
+     "bombay",
+     "india.history.resource.109286",
+     "Budget Memorandum, for 1944-45",
+     "1944",
+     252
+    ],
+    [
+     "bombay",
+     "india.history.resource.109287",
+     "Budget Memorandum, for 1945-46",
+     "1945",
+     244
+    ],
+    [
+     "bombay",
+     "india.history.resource.109288",
+     "Budget Memorandum, for 1952-53",
+     "1952",
+     172
+    ],
+    [
+     "bombay",
+     "india.history.resource.109289",
+     "Civil Budget Estimates, for the year 1943-44",
+     "1943",
+     578
+    ],
+    [
+     "bombay",
+     "india.history.resource.109290",
+     "Civil Budget Estimates, for the year 1944-45",
+     "1944",
+     584
+    ],
+    [
+     "bombay",
+     "india.history.resource.109291",
+     "Civil Budget Estimates, for the year 1945-46",
+     "1945",
+     644
+    ],
+    [
+     "bombay",
+     "india.history.resource.109292",
+     "Final Issue Civil Budget Estimates, for the year 1947-48",
+     "1947",
+     660
+    ],
+    [
+     "bombay",
+     "india.history.resource.109293",
+     "Civil Budget Estimates, for the year 1948-49",
+     "1948",
+     668
+    ],
+    [
+     "bombay",
+     "india.history.resource.109296",
+     "Civil Budget Estimates, for the year 1949-50",
+     "1949",
+     696
+    ],
+    [
+     "bombay",
+     "india.history.resource.109297",
+     "Civil Budget Estimates, for the year 1950-51",
+     "1950",
+     768
+    ],
+    [
+     "bombay",
+     "india.history.resource.109298",
+     "Irrigation Administration Report, Bombay Presidency, Part II.- Administrative Accounts and Statistical Statements, for the year 1934-35",
+     "1937",
+     276
+    ],
+    [
+     "bombay",
+     "india.history.resource.109300",
+     "Irrigation Administration Report, Part III.- Administrative Accounts and Statistical Statements, for the year 1931-32",
+     "1934",
+     650
+    ],
+    [
+     "bombay",
+     "india.history.resource.109301",
+     "Irrigation Administration Report, Part III.- Administrative Accounts and Statistical Statements, for the year 1933-34",
+     "1936",
+     578
+    ],
+    [
+     "bombay",
+     "india.history.resource.109302",
+     "Annual Report of the Supplies of Water available, for Irrigation Works and of the Discharge, from Catchment Areas in the Bombay Presidency, for the year 1923",
+     "1926",
+     117
+    ],
+    [
+     "bombay",
+     "india.history.resource.109303",
+     "Annual Report of the Supplies of Water available, for Irrigation Works and of the Discharge, from Catchment Areas in the Bombay Presidency, for the year 1924",
+     "1926",
+     118
+    ],
+    [
+     "bombay",
+     "india.history.resource.109304",
+     "Annual Report of the Supplies of Water available, for Irrigation Works and of the Discharge, from Catchment Areas in the Bombay Presidency, for the year 1925",
+     "1928",
+     117
+    ],
+    [
+     "bombay",
+     "india.history.resource.109305",
+     "Annual Report of the Supplies of Water available, for Irrigation Works and of the Discharge, from Catchment Areas in the Bombay Presidency, for the year 1926",
+     "1928",
+     117
+    ],
+    [
+     "bombay",
+     "india.history.resource.109307",
+     "Report of the Department of Public Instruction in the Bombay Presidency, for the year 1867-68",
+     "1868",
+     406
+    ],
+    [
+     "bombay",
+     "india.history.resource.109308",
+     "Report of the Director of Public Instruction in the Bombay Presidency, for the year 1874-75",
+     "1875",
+     269
+    ],
+    [
+     "bombay",
+     "india.history.resource.109310",
+     "Administration Report of the Public Works Department in the Bombay Presidency, for the year 1923-24; Part I.- with a detailed review of the Civil and Military Works; (Part II.- Irrigation works with accounts and statistical statem",
+     "1925",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.109311",
+     "Administration Report, for the year 1923-24; Part II.- Irrigation Works, Accounts and Statistical Statements",
+     "1925",
+     672
+    ],
+    [
+     "bombay",
+     "india.history.resource.109312",
+     "Administration Report, for the year 1924-25; Part II.- Irrigation Works, Accounts and Statistical Statements",
+     "1926",
+     659
+    ],
+    [
+     "bombay",
+     "india.history.resource.109313",
+     "Administration Report, for the year 1925-26; Part II.- Irrigation Works, Accounts and Statistical Statements",
+     "1927",
+     649
+    ],
+    [
+     "bombay",
+     "india.history.resource.109314",
+     "Administration Report, for the year 1926-27; Part II.- Irrigation Works, Accounts and Statistical Statements",
+     "1928",
+     616
+    ],
+    [
+     "bombay",
+     "india.history.resource.109315",
+     "Administration Report, for the year 1927-28; Part II.- Irrigation Works, Accounts and Statistical Statements",
+     "1930",
+     622
+    ],
+    [
+     "bombay",
+     "india.history.resource.109316",
+     "Administration Report, for the year 1928-29; Part II.- Irrigation Works, Accounts and Statistical Statements",
+     "1930",
+     585
+    ],
+    [
+     "bombay",
+     "india.history.resource.109318",
+     "Police Reports of the Bombay Presidency, including the Province of Sind, for the year 1880",
+     "1881",
+     326
+    ],
+    [
+     "bombay",
+     "india.history.resource.109319",
+     "Police Reports of the Bombay Presidency, including the Province of Sind, for the year 1885",
+     "1886",
+     363
+    ],
+    [
+     "bombay",
+     "india.history.resource.109320",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1868-69; prepared in the office of Commissioner of Customs, Salt and Opium and Reporter General of External Commerce",
+     "1869",
+     280
+    ],
+    [
+     "bombay",
+     "india.history.resource.109321",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1871-72; prepared in the office of Commissioner of Customs and Opium and Reporter General of External Commerce",
+     "1872",
+     402
+    ],
+    [
+     "bombay",
+     "india.history.resource.109322",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1876-77; prepared in the office of Commissioner of Customs and Opium and Reporter General of External Commerce, Vol. II",
+     "1877",
+     1043
+    ],
+    [
+     "bombay",
+     "india.history.resource.109336",
+     "Report of the Administration of the Registration Department in the Bombay Presidency, for 1884-85",
+     "1885",
+     75
+    ],
+    [
+     "bombay",
+     "india.history.resource.109337",
+     "Report of the Administration of the Registration Department in the Bombay Presidency, for 1885-86",
+     "1886",
+     72
+    ],
+    [
+     "bombay",
+     "india.history.resource.109338",
+     "Report of the Administration of the Registration Department in the Bombay Presidency, for 1886-87",
+     "1887",
+     70
+    ],
+    [
+     "bombay",
+     "india.history.resource.109339",
+     "Manual for Mental Hospitals, Bombay Presidency",
+     "1937",
+     156
+    ],
+    [
+     "bombay",
+     "india.history.resource.109340",
+     "Bombay Presidency Registration Department Report, for 1887-88",
+     "1888",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.109341",
+     "Bombay Presidency Registration Department (Acts III of 1877 and XVII of 1879) Report, for 1888-89",
+     "1889",
+     57
+    ],
+    [
+     "bombay",
+     "india.history.resource.109342",
+     "Report of the Administration of the Registration Department (Acts III of 1877 and XVII of 1879) in the Bombay Presidency, for 1889-90",
+     "1890",
+     75
+    ],
+    [
+     "bombay",
+     "india.history.resource.109343",
+     "Note on the Administration of the Registration Department (Acts III of 1877 and XVII of 1879) in the Bombay Presidency, for 1890-91",
+     "1891",
+     55
+    ],
+    [
+     "bombay",
+     "india.history.resource.109344",
+     "Note on the Administration of the Registration Department (Acts III of 1877 and XVII of 1879) in the Bombay Presidency, for 1891-92",
+     "1892",
+     55
+    ],
+    [
+     "bombay",
+     "india.history.resource.109345",
+     "Note on the Administration of the Registration Department (Acts III of 1877 and XVII of 1879) in the Bombay Presidency, for 1892-93",
+     "1893",
+     75
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-45",
+   "volumes": [
+    [
+     "arabicmanuscriptsbyu",
+     "akhlqinir00snar",
+     "Akhlāq-i Nāṣirī",
+     "1612",
+     540
+    ],
+    [
+     "mss-muslim-world",
+     "2006_24_1",
+     "Ḥamlah-ʼi Ḥaydarī [حملۀ حيدرى]",
+     "1600",
+     4
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_12411428_000",
+     "Risala",
+     "1589",
+     404
+    ],
+    [
+     "bplmedmss",
+     "astronomiconlibe00mani",
+     "[Astronomica / Marcus Manilius. In morbis a capite ad pedes / Quintus Sammonicus Serenus].",
+     "1461",
+     238
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0001",
+     "micro_IABDRC0001_0001",
+     "",
+     81
+    ],
+    [
+     "indic-manuscripts",
+     "0001234linguisticapproachtobuddhistthoughtsasakimlbd_202002",
+     "0001234 Linguistic Approach To Buddhist Thought Sasaki MLBD",
+     "",
+     200
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_0001_d_0003",
+     "uttara ramayanamu",
+     "",
+     202
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_10323695_001",
+     "[Perush ha-Torah le-Shadal. : [Ṿa-yikra- Devarim]",
+     "1800",
+     56
+    ],
+    [
+     "Bali",
+     "acin-acin-ida-bhathara",
+     "Acin Acin Ida Bhathara",
+     "",
+     118
+    ],
+    [
+     "newjerseymaps",
+     "high-point-cape-may-bike",
+     "High Point Cape May Bike Route: A Tour Guide for Cyclists (2006)",
+     "2006",
+     38
+    ],
+    [
+     "wcw_ap",
+     "AB-CT-Edmonton-A75-1965",
+     "[Edmonton] Air photo mosaic. [196-] [ 1:12,000]",
+     "",
+     2
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1002504",
+     "Edison Patent 1002504",
+     "1909",
+     6
+    ],
+    [
+     "britishpatents",
+     "britishpatents100001unse",
+     "British Patents",
+     "1917",
+     22
+    ],
+    [
+     "bcgazette",
+     "1946v86n23jun06",
+     "Government Gazette British Columbia (June 06, 1946)",
+     "1946",
+     80
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1877onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1877",
+     "1879",
+     194
+    ],
+    [
+     "pub_foreign-relations-of-the-united-states",
+     "1918papersrelati0000unse",
+     "1918 Papers Relating to the Foreign Relations of the United States",
+     "1918",
+     1000
+    ],
+    [
+     "wwi-pamphlets",
+     "accountofvisitto00redm",
+     "Account of a visit to the front,by J. E. Redmond ... in November, 1915. With a speech delivered by Mr. Redmond on 23rd November, 1915.",
+     "",
+     52
+    ],
+    [
+     "aruba-guera",
+     "ANA-DIG-ARCHIEF-ECURY-INV-000-Archiefinventaris",
+     "ECURY-000: Inventaris van het Boy Ecury en Familie Ecury Archief (1922-2011)",
+     "2018",
+     50
+    ],
+    [
+     "unroralhistory",
+     "AchardAndMcDonald",
+     "An Interview with Ruth D. Achard and Margaret D. McDonald: A Contribution to a Survey of Life in Carson Valley, from First Settlement through the 1950s",
+     "1984",
+     53
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -10269,6 +11151,13 @@
   "McGillLibrary-103412-265": 1798217021,
   "in.ernet.dli.2015.55989": 1798218014,
   "in.ernet.dli.2015.72112": 1795712414,
-  "in.ernet.dli.2015.98632": 1795712414
+  "in.ernet.dli.2015.98632": 1795712414,
+  "india.history.resource.106518": 1795713123,
+  "india.history.resource.107507": 1795713123,
+  "10PersianManuscriptj": 1798218723,
+  "ms-108.865-72-combinepdf": 1798218723,
+  "bdrc-W1FEMC010716": 1798218723,
+  "populationsc18000001unit": 1798218723,
+  "log0019_dispact": 1798218723
  }
 }
