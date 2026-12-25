@@ -158,7 +158,7 @@ def catalogue(out, state, pages, cache=None):
     samples = state.get('samples', [])
     now = int(time.time())
     samples.append([now, sum(p['count'] for p in parts)])
-    return dict(samples=samples[-9:], parts=sorted(parts,key=lambda p:p['start']), total=meta['total_count'],
+    return dict(samples=samples[-50:], parts=sorted(parts,key=lambda p:p['start']), total=meta['total_count'],
                 next=meta['next_page'] or 1, updated=today())
 
 

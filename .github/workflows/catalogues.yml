@@ -2,6 +2,7 @@ name: Refresh archival catalogues
 on:
   schedule:
     - cron: '17 2,8,14,20 * * *'
+    - cron: '17 0,1,3-7,9-13,15-19,21-23 * * *'
   workflow_dispatch:
     inputs:
       pages:
@@ -17,18 +18,30 @@ jobs:
   index:
     runs-on: ubuntu-latest
     timeout-minutes: 110
+    env:
+      FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '17 2,8,14,20 * * *' }}
     steps:
       - uses: actions/checkout@v4
       - name: Load last published index
+        id: load
         run: |
           git fetch --depth=1 origin catalogues
           git worktree add --detach ../data FETCH_HEAD
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          bl = json.load(open("../data/catalogues.json"))["british"]
+          # Only accelerate new ranges. Refresh existing ranges every six hours.
+          if not any(p["start"] == bl["next"] for p in bl["parts"]):
+              print("advance=true")
+          PY
       - name: Update Bombay publications and digital copies
         id: india
+        if: env.FULL == 'true'
         continue-on-error: true
         run: python3 update_catalogues.py ../data --source bombay
       - name: Check the Bombay finding aids for updated OCR
         id: guides
+        if: env.FULL == 'true'
         continue-on-error: true
         run: python3 update_guides.py ../data
       - name: Publish Bombay indexes immediately
@@ -45,6 +58,7 @@ jobs:
           fi
       - name: Advance the British Library catalogue
         id: library
+        if: env.FULL == 'true' || steps.load.outputs.advance == 'true'
         continue-on-error: true
         env:
           PAGES: ${{ inputs.pages || '500' }}
@@ -59,6 +73,10 @@ jobs:
               git push origin HEAD:catalogues
             fi
           fi
-          test "${{ steps.india.outcome }}" = success
-          test "${{ steps.guides.outcome }}" = success
-          test "${{ steps.library.outcome }}" = success
+          if [ "$FULL" = true ]; then
+            test "${{ steps.india.outcome }}" = success
+            test "${{ steps.guides.outcome }}" = success
+          fi
+          if [ "$FULL" = true ] || [ "${{ steps.load.outputs.advance }}" = true ]; then
+            test "${{ steps.library.outcome }}" = success
+          fi
