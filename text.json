@@ -132,7 +132,712 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-2",
+   "volumes": [
+    [
+     "bombay",
+     "10601346bsb",
+     "Catalogue of native publications in the Bombay Presidency: from 1st January 1865 to 30th June 1867, and of some works omitted in the previous catalogue",
+     "1869",
+     133
+    ],
+    [
+     "bombay",
+     "11825524bsb",
+     "Gazetteer of the Bombay Presidency: Under Government Orders. 18,2",
+     "1885",
+     551
+    ],
+    [
+     "bombay",
+     "1263377.nlm.nih.gov",
+     "Journal of a tour of inspection of the principal jails in India made by the Inspector General of Prisons, Bombay Presidency, in December 1862 and January and February 1863",
+     "1865",
+     130
+    ],
+    [
+     "bombay",
+     "1888MH3",
+     "The Bombay Municipal Corporation Act, 1888",
+     "",
+     707
+    ],
+    [
+     "bombay",
+     "1956MH2",
+     "The Bombay Government Premises (Eviction) Act, 1955",
+     "",
+     11
+    ],
+    [
+     "bombay",
+     "aboriginaltribes00wils",
+     "Aboriginal tribes of the Bombay presidency.",
+     "1876",
+     76
+    ],
+    [
+     "bombay",
+     "aclcpl00000265a817",
+     "ACL-CPL 00265 Notes on criminal classes in the Bombay Presidency with Appendices regarding",
+     "",
+     372
+    ],
+    [
+     "bombay",
+     "actslegislature00statgoog",
+     "Acts of the legislature in force in the Presidency of Bombay ..",
+     "1827",
+     759
+    ],
+    [
+     "bombay",
+     "adigesthindulaw00bhgoog",
+     "A digest of the Hindu law of inheritance, partition, and adoption; embodying the replies of the Śâstris in the courts of the Bombay presidency",
+     "1884",
+     693
+    ],
+    [
+     "bombay",
+     "adigesthindulaw00westgoog",
+     "A digest of the Hindu law of inheritance and partition, from the replies of the sâstris in the several courts of the Bombay Presidency, with introductions, notes, and an appendix",
+     "1878",
+     749
+    ],
+    [
+     "bombay",
+     "adigesthindulaw01bhgoog",
+     "A digest of the Hindu law of inheritance, partition, and adoption; embodying the replies of the Śâstris in the courts of the Bombay presidency",
+     "1884",
+     867
+    ],
+    [
+     "bombay",
+     "administrationr00deptgoog",
+     "Administration reports",
+     "1857",
+     362
+    ],
+    [
+     "bombay",
+     "agrammarsanskri00deptgoog",
+     "A grammar of the Sanskrit language",
+     "1880",
+     293
+    ],
+    [
+     "bombay",
+     "agricexperistat00bombrich",
+     "[Miscellaneous reports of agricultural experiment stations",
+     "1906",
+     276
+    ],
+    [
+     "bombay",
+     "aitareyabrahman00hauggoog",
+     "The Aitareya Brahmanam of the Rigveda: Containing the Earliest Speculations of the Brahmans on ...",
+     "1863",
+     320
+    ],
+    [
+     "bombay",
+     "amarakosha-with-commentary-of-maheswara-ed-by-raghunath-shastri-talekar-1907-bom",
+     "Amarakosha With Commentary Of Maheswara Ed By Raghunath Shastri Talekar 1907 Bombay Government Central Book Depot",
+     "",
+     354
+    ],
+    [
+     "bombay",
+     "annualreportofex1906nadi",
+     "Annual report of the experimental work of the Nadiád agricultural station",
+     "1903",
+     356
+    ],
+    [
+     "bombay",
+     "annualreportofki1907bomb",
+     "Annual report of the Kirkee Civil Dairy",
+     "",
+     82
+    ],
+    [
+     "bombay",
+     "appealoflieutcol00burr",
+     "The appeal of Lieut. Colonel Charles Barton Burr, C.B., of the Bombay infantry establishment, to ... the Marquis of Hastings, K.G., governor general and commander in chief of British India, against the conduct of Brigadier General",
+     "1819",
+     132
+    ],
+    [
+     "bombay",
+     "Archaeology_201402",
+     "Archaeology",
+     "1914",
+     87
+    ],
+    [
+     "bombay",
+     "ArtsBombayPresidency",
+     "Arts Bombay Presidency",
+     "1932",
+     165
+    ],
+    [
+     "bombay",
+     "avoyagetochinai00berngoog",
+     "A Voyage to China: Including a Visit to the Bombay Presidency; the Mahratta Country; the Cave ...",
+     "1850",
+     312
+    ],
+    [
+     "bombay",
+     "avoyagetochinai01berngoog",
+     "A Voyage to China: Including a Visit to the Bombay Presidency; the Mahratta Country; the Cave ...",
+     "1850",
+     315
+    ],
+    [
+     "bombay",
+     "avoyagetochinai02berngoog",
+     "A voyage to China; including a visit to the Bombay presidency; the Mahratta country; the cave temples of western India, Singapore, the straits of Malacca and Sunda, and the Cape of Good Hope",
+     "1850",
+     331
+    ],
+    [
+     "bombay",
+     "b20415552",
+     "Catalogue of the vegetable production of the Presidency of Bombay [electronic resource] : including a list of the drugs sold in bazars of western India",
+     "1865",
+     518
+    ],
+    [
+     "bombay",
+     "b21366032",
+     "Supplement to the Account of plague administration in the Bombay Presidency from September 1896 till May 1897",
+     "1897",
+     152
+    ],
+    [
+     "bombay",
+     "b21466592",
+     "A commentary upon a tabular statement of the number of paroxysms of malarious intermittent fever that occurred in 146 medical charges in the Bombay presidency in the year 1861, arranged as data for determining the question of the ",
+     "1862",
+     20
+    ],
+    [
+     "bombay",
+     "b22270826",
+     "Contributions to the military medical statistics of the Bombay Presidency",
+     "1851",
+     138
+    ],
+    [
+     "bombay",
+     "b22345267",
+     "Report on the prevalence & characters of leprosy in the Bombay Presidency, India, based on the official returns of 1867",
+     "1872",
+     190
+    ],
+    [
+     "bombay",
+     "b24915488",
+     "Sketch of the medical history of the native army of Bombay, for the year 1872",
+     "1873",
+     240
+    ],
+    [
+     "bombay",
+     "b2491549x",
+     "Sketch of the medical history of the native army of Bombay, for the year 1876. The regiments are placed as they stood in the army list of the 1st July 1876]",
+     "1877",
+     170
+    ],
+    [
+     "bombay",
+     "b24915506",
+     "Medical and sanitary report for the native army of Bombay, for the year 1877. Framed on the monthly and annual returns, on the reports of regimental medical officers, and on the inspection reports of deputy surgeons general",
+     "1878",
+     128
+    ],
+    [
+     "bombay",
+     "b24915518",
+     "Medical and sanitary report of the native army of Bombay, for the year 1878. Framed on the weekly and annual returns, on the reports of regimental medical officers, and on the inspection reports of deputy surgeons general",
+     "1879",
+     134
+    ],
+    [
+     "bombay",
+     "b2491552x",
+     "Medical and sanitary report of the native army of Bombay, for the year 1879. Framed on the weekly and annual returns, on the reports of regimental medical officers, and on the inspection reports of deputy surgeons general. With st",
+     "1880",
+     146
+    ],
+    [
+     "bombay",
+     "b24915531",
+     "Sketch of the medical history of the native army of Bombay, for the year 1875. [The regiments are placed as they stood in the army list of the 1st July 1875]",
+     "1876",
+     172
+    ],
+    [
+     "bombay",
+     "b24915543",
+     "Sketch of the medical history of the native army of Bombay, for the year 1874. [The regiments are placed as they stood in the army list of the 1st July 1874]",
+     "1875",
+     396
+    ],
+    [
+     "bombay",
+     "b24915555",
+     "Sketch of the medical history of the native army of Bombay, for the year 1873. Extracted from the annual returns, from the reports of regimental medical officers and from the inspection reports of deputy surgeons general. Compiled",
+     "1874",
+     212
+    ],
+    [
+     "bombay",
+     "b29352617_0001",
+     "Materials towards a statistical account of the town and island of Bombay in three volumes",
+     "1893",
+     522
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-3",
+   "volumes": [
+    [
+     "frUS",
+     "frus1864p2",
+     "Papers Relating to Foreign Affairs , 1864, Part II, Accompanying the Annual Message of the President to the Second Session Thirty-eighth Congress",
+     "1864",
+     594
+    ],
+    [
+     "frUS",
+     "frus1864p3",
+     "Papers Relating to Foreign Affairs , 1864, Part III, Accompanying the Annual Message of the President to the Second Session Thirty-eighth Congress",
+     "1864",
+     529
+    ],
+    [
+     "frUS",
+     "frus1864p4",
+     "Papers Relating to Foreign Affairs , 1864, Part IV, Accompanying the Annual Message of the President to the Second Session Thirty-eighth Congress",
+     "1864",
+     484
+    ],
+    [
+     "frUS",
+     "frus1865p1",
+     "Papers Relating to Foreign Affairs , 1865, Part I, Accompanying the Annual Message of the President to the First Session Thirty-ninth Congress",
+     "1865",
+     391
+    ],
+    [
+     "frUS",
+     "frus1865p2",
+     "Papers Relating to Foreign Affairs , 1865, Part II, Accompanying the Annual Message of the President to the First Session Thirty-ninth Congress",
+     "1865",
+     675
+    ],
+    [
+     "frUS",
+     "frus1865p3",
+     "Papers Relating to Foreign Affairs , 1865, Part III, Accompanying the Annual Message of the President to the First Session Thirty-ninth Congress",
+     "1865",
+     766
+    ],
+    [
+     "frUS",
+     "frus1865p4",
+     "Papers Relating to Foreign Affairs , 1865, Part IV, Accompanying the Annual Message of the President to the Second Session Thirty-eighth Congress, Appendix to Diplomatic Correspondence of 1865, The Assassination of Abraham Lincoln",
+     "1865",
+     1146
+    ],
+    [
+     "frUS",
+     "frus1866p1",
+     "Papers Relating to Foreign Affairs , 1866, Part I, Accompanying the Annual Message of the President to the Second Session of the Thirty-ninth Congress",
+     "1866",
+     516
+    ],
+    [
+     "frUS",
+     "frus1866p2",
+     "Papers Relating to Foreign Affairs , 1866, Part II, Accompanying the Annual Message of the President to the Second Session of the Thirty-ninth Congress",
+     "1866",
+     558
+    ],
+    [
+     "frUS",
+     "frus1866p3",
+     "Papers Relating to Foreign Affairs , 1866, Part III, Accompanying the Annual Message of the President to the Second Session of the Thirty-ninth Congress",
+     "1866",
+     223
+    ],
+    [
+     "frUS",
+     "frus1867p1",
+     "Papers Relating to Foreign Affairs , 1867, Part I, Accompanying the Annual Message of the President to the Second Session of the Fortieth Congress",
+     "1867",
+     640
+    ],
+    [
+     "frUS",
+     "frus1867p2",
+     "Papers Relating to Foreign Affairs , 1867, Part II, Accompanying the Annual Message of the President to the Second Session of the Fortieth Congress",
+     "1867",
+     515
+    ],
+    [
+     "frUS",
+     "frus1868p1",
+     "Papers Relating to Foreign Affairs , 1868, Part I, Accompanying the Annual Message of the President to the Third Session of the Fortieth Congress",
+     "1868",
+     399
+    ],
+    [
+     "frUS",
+     "frus1868p2",
+     "Papers Relating to Foreign Affairs , 1868, Part II, Accompanying the Annual Message of the President to the Third Session of the Fortieth Congress",
+     "1868",
+     668
+    ],
+    [
+     "frUS",
+     "frus1870",
+     "Papers Relating to the Foreign Relations of the United States , 1870, Transmitted to Congress with the Annual Message of the President, December 5, 1870",
+     "1870",
+     300
+    ],
+    [
+     "frUS",
+     "frus1871",
+     "Papers Relating to the Foreign Relations of the United States , 1871, Transmitted to Congress with the Annual Message of the President, December 4, 1871",
+     "1871",
+     436
+    ],
+    [
+     "frUS",
+     "frus1872p1",
+     "Papers Relating to the Foreign Relations of the United States , 1872, Part I, Transmitted to Congress with the Annual Message of the President, December 2, 1872",
+     "1872",
+     502
+    ],
+    [
+     "frUS",
+     "frus1872p2v1",
+     "Papers Relating to the Foreign Relations of the United States , 1872, Part II, Volume I, Papers Relating to the Treaty of Washington",
+     "1872",
+     512
+    ],
+    [
+     "frUS",
+     "frus1872p2v2",
+     "Papers Relating to the Foreign Relations of the United States , 1872, Part II, Volume II, Papers Relating to the Treaty of Washington",
+     "1872",
+     272
+    ],
+    [
+     "frUS",
+     "frus1872p2v3",
+     "Papers Relating to the Foreign Relations of the United States , 1872, Part II, Volume III, Papers Relating to the Treaty of Washington",
+     "1872",
+     40
+    ],
+    [
+     "frUS",
+     "frus1872p2v4",
+     "Papers Relating to the Foreign Relations of the United States , 1872, Part II, Volume IV, Papers Relating to the Treaty of Washington",
+     "1872",
+     50
+    ],
+    [
+     "frUS",
+     "frus1872p2v5",
+     "Papers Relating to the Foreign Relations of the United States , 1872, Part II, Volume V, Papers Relating to the Treaty of Washington",
+     "1872",
+     163
+    ],
+    [
+     "frUS",
+     "frus1873p1v1",
+     "Papers Relating to the Foreign Relations of the United States , 1873, Part I, Volume I, General Correspondence; and Papers Relating to Naturalization and Expatriation",
+     "1873",
+     309
+    ],
+    [
+     "frUS",
+     "frus1873p1v2",
+     "Papers Relating to the Foreign Relations of the United States , 1873, Part I, Volume II, General Correspondence; and Papers Relating to Naturalization and Expatriation",
+     "1873",
+     324
+    ],
+    [
+     "frUS",
+     "frus1873p2v3",
+     "Papers Relating to the Foreign Relations of the United States , 1873, Part II, Volume III, Papers Relating to the American and British Joint Claims Commission",
+     "1873",
+     84
+    ],
+    [
+     "frUS",
+     "frus1874",
+     "Papers Relating to the Foreign Relations of the United States , 1874, Transmitted to Congress, With the Annual Message of the President, December 7, 1874",
+     "1874",
+     816
+    ],
+    [
+     "frUS",
+     "frus1875v01",
+     "Papers Relating to the Foreign Relations of the United States , 1875, Volume I, Transmitted to Congress, With the Annual Message of the President, December 6, 1875",
+     "1875",
+     308
+    ],
+    [
+     "frUS",
+     "frus1875v02",
+     "Papers Relating to the Foreign Relations of the United States , 1875, Volume II, Transmitted to Congress, With the Annual Message of the President, December 6, 1875",
+     "1875",
+     399
+    ],
+    [
+     "frUS",
+     "frus1876",
+     "Papers Relating to the Foreign Relations of the United States , 1876, Transmitted to Congress, With the Annual Message of the President, December 4, 1876",
+     "1876",
+     349
+    ],
+    [
+     "frUS",
+     "frus1877",
+     "Papers Relating to the Foreign Relations of the United States , 1877, Transmitted to Congress, With the Annual Message of the President, December 3, 1877",
+     "1877",
+     354
+    ],
+    [
+     "frUS",
+     "frus1877app",
+     "Papers Relating to the Foreign Relations of the United States , 1877, Transmitted to Congress, With the Annual Message of the President, December 3, 1877",
+     "1877",
+     46
+    ],
+    [
+     "frUS",
+     "frus1878",
+     "Papers Relating to the Foreign Relations of the United States , 1878, Transmitted to Congress, With the Annual Message of the President, December 2, 1878",
+     "1878",
+     550
+    ],
+    [
+     "frUS",
+     "frus1879",
+     "Papers Relating to the Foreign Relations of the United States , 1879, Transmitted to Congress, With the Annual Message of the President, December 1, 1879",
+     "1879",
+     535
+    ],
+    [
+     "frUS",
+     "frus1880",
+     "Papers Relating to the Foreign Relations of the United States , 1880, Transmitted to Congress, With the Annual Message of the President, December 6, 1880",
+     "1880",
+     667
+    ],
+    [
+     "frUS",
+     "frus1881",
+     "Papers Relating to the Foreign Relations of the United States , 1881, Transmitted to Congress, With the Annual Message of the President, December 5, 1881",
+     "1881",
+     755
+    ],
+    [
+     "frUS",
+     "frus1882",
+     "Papers Relating to the Foreign Relations of the United States , 1882, Transmitted to Congress, With the Annual Message of the President, December 4, 1882",
+     "1882",
+     405
+    ],
+    [
+     "frUS",
+     "frus1883",
+     "Papers Relating to the Foreign Relations of the United States , 1883, Transmitted to Congress, With the Annual Message of the President, December 4, 1883",
+     "1883",
+     600
+    ],
+    [
+     "frUS",
+     "frus1884",
+     "Papers Relating to the Foreign Relations of the United States , 1884, Transmitted to Congress, With the Annual Message of the President, December 1, 1884",
+     "1884",
+     474
+    ],
+    [
+     "frUS",
+     "frus1885",
+     "Papers Relating to the Foreign Relations of the United States , 1885, Transmitted to Congress, With the Annual Message of the President, December 8, 1885",
+     "1885",
+     715
+    ],
+    [
+     "frUS",
+     "frus1886",
+     "Papers Relating to the Foreign Relations of the United States , 1886, Transmitted to Congress, With the Annual Message of the President, December 6, 1886",
+     "1886",
+     452
+    ],
+    [
+     "frUS",
+     "frus1887",
+     "Papers Relating to the Foreign Relations of the United States , 1887, For the Year 1887, Transmitted to Congress, With a Message of the President, June 26, 1888",
+     "1887",
+     701
+    ],
+    [
+     "frUS",
+     "frus1888p1",
+     "Papers Relating to the Foreign Relations of the United States , 1888, Part I, Transmitted to Congress, With the Annual Message of the President, December 3, 1888",
+     "1888",
+     715
+    ],
+    [
+     "frUS",
+     "frus1888p2",
+     "Papers Relating to the Foreign Relations of the United States , 1888, Part II, Transmitted to Congress, With the Annual Message of the President, December 3, 1888",
+     "1888",
+     644
+    ],
+    [
+     "frUS",
+     "frus1889",
+     "Papers Relating to the Foreign Relations of the United States , 1889, Transmitted to Congress, With the Annual Message of the President, December 3, 1889",
+     "1889",
+     350
+    ],
+    [
+     "frUS",
+     "frus1890",
+     "Papers Relating to the Foreign Relations of the United States , 1890, Transmitted to Congress, With the Annual Message of the President, December 1, 1890",
+     "1890",
+     502
+    ],
+    [
+     "frUS",
+     "frus1891",
+     "Papers Relating to the Foreign Relations of the United States , 1891, Transmitted to Congress, With the Annual Message of the President, December 9, 1891",
+     "1891",
+     688
+    ],
+    [
+     "frUS",
+     "frus1892",
+     "Papers Relating to the Foreign Relations of the United States , 1892, Transmitted to Congress, With the Annual Message of the President, December 5, 1892",
+     "1892",
+     536
+    ],
+    [
+     "frUS",
+     "frus1893",
+     "Papers Relating to the Foreign Relations of the United States , 1893, With the Annual Message of the President, Transmitted to Congress, December 4, 1893",
+     "1893",
+     698
+    ],
+    [
+     "frUS",
+     "frus1894",
+     "Papers Relating to the Foreign Relations of the United States , 1894, With the Annual Message of the President, Transmitted to Congress, December 3, 1894",
+     "1894",
+     825
+    ],
+    [
+     "frUS",
+     "frus1894Nicaragua",
+     "Foreign Relations of the United States , 1894, Nicaragua (Mosquito Territory)",
+     "1894",
+     138
+    ],
+    [
+     "frUS",
+     "frus1894app1",
+     "Foreign Relations of the United States , 1894, Appendix I, Chinese-Japanese War, Enforcement of Regulation Respective to Fur Seals, Mosquito Territory, Affairs at Bluefields, Claim of Antonio Maximo Mora, Import Duties on Certain ",
+     "1894",
+     812
+    ],
+    [
+     "frUS",
+     "frus1894app2",
+     "Foreign Relations of the United States , 1894, Appendix II, Affairs in Hawaii",
+     "1894",
+     522
+    ],
+    [
+     "frUS",
+     "frus1895p1",
+     "Papers Relating to the Foreign Relations of the United States , 1895, Part I, With the Annual Message of the President, Transmitted to Congress December 2, 1895",
+     "1895",
+     686
+    ],
+    [
+     "frUS",
+     "frus1895p2",
+     "Papers Relating to the Foreign Relations of the United States , 1895, Part II, With the Annual Message of the President, Transmitted to Congress December 2, 1895",
+     "1895",
+     767
+    ],
+    [
+     "frUS",
+     "frus1896",
+     "Papers Relating to the Foreign Relations of the United States , 1896, With the Annual Message of the President Transmitted to Congress December 7, 1896, and the Annual Report of the Secretary of State",
+     "1896",
+     897
+    ],
+    [
+     "frUS",
+     "frus1897",
+     "Papers Relating to the Foreign Relations of the United States , 1897, With the Annual Message of the President Transmitted to Congress December 6, 1897",
+     "1897",
+     621
+    ],
+    [
+     "frUS",
+     "frus1898",
+     "Papers Relating to the Foreign Relations of the United States , 1898, With the Annual Message of the President Transmitted to Congress December 5, 1898",
+     "1898",
+     1194
+    ],
+    [
+     "frUS",
+     "frus1899",
+     "Papers Relating to the Foreign Relations of the United States , 1899, With the Annual Message of the President Transmitted to Congress December 5, 1899",
+     "1899",
+     810
+    ],
+    [
+     "frUS",
+     "frus1900",
+     "Papers Relating to the Foreign Relations of the United States , 1900, With the Annual Message of the President Transmitted to Congress December 3, 1900",
+     "1900",
+     1075
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
- "checked": {}
+ "checked": {
+  "1880GazetteerOfBombayPresidencyVol12Khandesh353D": 1798191905,
+  "1880GazetteerOfBombayPresidencyVol5KutchPalanpurAndMahikantha346D": 1798191905,
+  "1880GazetteerOfTheBombayPresidency185D": 1798191905,
+  "1882GazetteerOfBombayPresidencyThanaVol13348D": 1798191905,
+  "1884GazetteerByBombayPresidencyVol8Kathiawar349D": 1798191905,
+  "1886GazetteerOfTheBombayPresidencyVol24Kolhapur351D": 1798191905,
+  "1896GazetteerOfTheBombayPresidencyVol1Part1HistoryOfGujarat354D": 1798191905,
+  "1899GazetteerOfTheBombayPresidencyVol9Part2MusalmansParsis355D": 1798191905,
+  "1899MuslimParsiOfGujaratGazetteerOfBombayPresidency108SelectPagesOnlyCleanD": 1798191905,
+  "1901GazetteerOfTheBombayPresidencyVol9Part1Hindus358D": 1798191905,
+  "1904GazetteerOfBombayPresidencyVol27GeneralIndexFrom1873To1901359D": 1798191905
+ }
 }
