@@ -30,6 +30,11 @@ def records(end):
     text = snapshot('text-index', end)
     countries = snapshot('country-index', end)
     print(datetime.fromtimestamp(end, timezone.utc), cat[:8], text[:8], countries[:8])
+    for branch, ref in [('catalogues', cat), ('text-index', text), ('country-index', countries)]:
+        if not ref:
+            root = git('rev-list', '--max-parents=0', 'origin/' + branch).splitlines()[-1]
+            print('No prior snapshot for', branch, 'first commit', root[:8],
+                  git('show', '-s', '--format=%cI', root), 'initial publication included')
     if cat:
         files = set(git('ls-tree', '-r', '--name-only', cat).splitlines())
         def rows(name):
@@ -78,4 +83,6 @@ if __name__ == '__main__':
     current = set(records(now))
     added = current - old
     print('previous', len(old), 'current', len(current), 'added', len(added), 'removed', len(old-current))
-    print(Counter(source for source, ident in added))
+    counts = Counter(source for source, ident in added)
+    print(counts)
+    print('BL and FRUS document IDs alone', counts['BL'] + counts['FRUS'])

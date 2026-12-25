@@ -5,7 +5,7 @@ import json
 import re
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import zip_longest, chain
 from pathlib import Path
 from urllib.parse import quote
@@ -64,14 +64,17 @@ def candidates(data):
             yield source,key,title,year
 
 
-def international():
+def international(coverage=None):
     # Interleave collections so one large library cannot stall the others.
     groups = defaultdict(list)
     config = json.loads(Path("collections.json").read_text())
     for source,key,title,_,year,*_ in unpack(Path("public/indices/international.bin")):
         if source in config and len(config[source]) == 2:
             groups[source].append((source,key,title,year))
-    for row in zip_longest(*groups.values()):
+    # Give unrepresented collections a turn before the per-run cap is reached.
+    coverage = coverage or Counter()
+    ordered = sorted(groups, key=lambda source: coverage[source])
+    for row in zip_longest(*(groups[key] for key in ordered)):
         yield from (item for item in row if item)
 
 
@@ -81,7 +84,8 @@ def run(out, data, cache=None):
     known={v[1] for part in meta['parts'] for v in part['volumes']}
     now=int(time.time())
     queues=defaultdict(list)
-    for source,key,title,year in chain(candidates(data), international()):
+    coverage = Counter(v[0] for part in meta['parts'] for v in part['volumes'])
+    for source,key,title,year in chain(candidates(data), international(coverage)):
         if not re.fullmatch(r'[\w.-]+',key) or key in known: continue
         if cache and not (cache/(key+'.xml')).exists(): continue
         if meta['checked'].get(key,0)>now-30*86400: continue
