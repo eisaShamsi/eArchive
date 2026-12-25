@@ -1437,6 +1437,7 @@ dialog .unquoted {
 .indexTools {
   grid-template-columns: 2fr 1fr auto;
 }
+#advanced select,
 #advanced input,
 #indexing input,
 #indexing select {
@@ -1451,10 +1452,21 @@ dialog .unquoted {
   height: 46px;
   padding: 8px 12px;
 }
+#gulfExample {
+  margin-bottom: 16px;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+}
+.readingFields label {
+  min-width: 0;
+}
+#advanced select:focus,
 #advanced input:focus,
 #indexing input:focus {
   outline: 2px solid var(--gold);
 }
+#gulfExample,
 .primaryAction,
 #indexMore {
   background: var(--green);

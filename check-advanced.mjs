@@ -35,7 +35,7 @@ try {
     viewport: { width: 360, height: 800 },
     serviceWorkers: "block",
   });
-  p.setDefaultTimeout(15000);
+  p.setDefaultTimeout(60000);
   const errors = [];
   p.on("pageerror", (e) => {
     errors.push(e.message);

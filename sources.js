@@ -128,7 +128,9 @@ export function normalize(x) {
     work: /^\/works\/OL\d+W$/.test(x.work) ? x.work : "",
     publisher: clean(x.publisher),
     dateRange: clean(x.dateRange),
-    summary: clean(x.summary),
+    summary:
+      typeof x.summary === "string" ? x.summary.trim().slice(0, 6000) : "",
+    excerpt: clean(x.excerpt),
     alternate: clean(x.alternate),
     repository: clean(x.repository),
     matchedPage:
@@ -340,6 +342,7 @@ export async function search(engine, query, signal, key, options) {
         language: v.language,
         publisher: v.publisher,
         summary: v.description,
+        excerpt: d.searchInfo?.textSnippet?.replace(/<[^>]+>/g, " "),
         code: v.industryIdentifiers?.find((i) => i.type === "ISBN_13")
           ?.identifier,
         cover: v.imageLinks?.thumbnail?.replace(/^http:/, "https:"),

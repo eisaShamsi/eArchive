@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+import { readingPlan, qualify } from "./reading.js";
+const gulf = readingPlan("عروبة بحر الخليج");
+assert.ok(gulf.preset);
+assert.equal(
+  qualify({ format: "book", title: "تاريخ الخليج العربي" }, gulf, "archive"),
+  null,
+);
+assert.equal(
+  qualify(
+    {
+      format: "journal",
+      title: "Persian Gulf War and American national identity",
+    },
+    gulf,
+    "crossref",
+  ),
+  null,
+);
+assert.ok(
+  qualify(
+    { format: "journal", title: "Persian Gulf naming dispute" },
+    gulf,
+    "crossref",
+  ),
+);
+assert.equal(
+  qualify(
+    { title: "قلعة بهلا", summary: "عمان" },
+    readingPlan("قلعة بهلا", { within: "body" }),
+    "crossref",
+  ),
+  null,
+);
+assert.ok(
+  qualify(
+    { summary: "The history of the Persian Gulf and Arab identity" },
+    readingPlan("الخليج", {
+      within: "summary",
+      synonyms: "Persian Gulf",
+      focus: "Arab identity",
+    }),
+    "crossref",
+  ),
+);
+const browser = await chromium.launch({
+  executablePath: "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+try {
+  const p = await browser.newPage({
+    serviceWorkers: "block",
+    viewport: { width: 390, height: 820 },
+  });
+  const errors = [];
+  p.on("pageerror", (e) => {
+    errors.push(e.message);
+    console.log(e.message);
+  });
+  const base = process.env.APP_URL || "http://localhost:4242";
+  if (!process.env.LIVE) await p.route(/^https:/, (r) => r.abort());
+  await p.goto(
+    base +
+      "/search.html?q=" +
+      encodeURIComponent("عروبة بحر الخليج") +
+      "&within=literature",
+    { waitUntil: "domcontentloaded" },
+  );
+  p.setDefaultTimeout(55000);
+  await p.waitForSelector(".retry:enabled");
+  const grid = p.locator("#grid");
+  const titles = await grid.locator("article strong").allTextContents();
+  console.log(titles.length, titles.slice(0, 6));
+  const matches = grid.locator('a[href*="2000_20250917/page/n7/"]');
+  assert.ok(await matches.count());
+  assert.ok(
+    await grid.locator('a[href*="20230723_20230723_1551/page/n12/"]').count(),
+  );
+  assert.ok(await grid.locator('a[href*="10.1093/cjcl/cxae010"]').count());
+  assert.equal(await p.evaluate(() => document.body.scrollWidth), 390);
+  await p.selectOption("#scope", "book");
+  await p.selectOption("#within", "body");
+  await p.press("#hero input", "Enter");
+  await p.waitForSelector(".retry:enabled");
+  assert.ok(await matches.count());
+  assert.equal(
+    await grid
+      .locator('a[href*="10.1093/"],a[href*="20230723_20230723_1551"]')
+      .count(),
+    0,
+  );
+  await p.click("#remember");
+  await p.waitForSelector('#remember:text("حفظ التغييرات")');
+  await p.click("#saved");
+  await p.click(".openSearch");
+  assert.equal(await p.inputValue("#within"), "body");
+  assert.ok(await matches.count());
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}

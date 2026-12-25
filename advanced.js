@@ -35,14 +35,32 @@ const languageCodes = new Map(
 );
 export const language2 = (c) =>
   codes[c]?.split(" ")[0].length === 2 ? codes[c].split(" ")[0] : "";
-export const fields = ["from", "to", "author", "publisher", "title"];
+export const ranges = {
+  title: "العناوين فقط",
+  summary: "الأوصاف والملخصات فقط",
+  body: "داخل النصوص المتاحة فقط",
+  topic: "الموضوع في العنوان والملخص والنص",
+  literature: "الموضوع في الكتب والمراجع والدراسات",
+};
+export const fields = [
+  "from",
+  "to",
+  "author",
+  "publisher",
+  "title",
+  "within",
+  "synonyms",
+  "focus",
+];
 export function readFilters(input) {
   const state = {};
   for (const k of fields) {
     const v = digit(input[k]).trim().slice(0, 120);
+    if (k === "within" && !Object.hasOwn(ranges, v)) continue;
     if (v && (!["from", "to"].includes(k) || (/^\d{1,4}$/.test(v) && +v > 0)))
       state[k] = v;
   }
+  if (!state.within && (state.synonyms || state.focus)) state.within = "topic";
   for (const key of ["countries", "archives"]) {
     const values = Array.isArray(input[key])
       ? input[key]
@@ -81,6 +99,9 @@ export function matches(b, { language, from, to, author, publisher, title }) {
 }
 export function describe(f = {}) {
   return [
+    f.within && ranges[f.within],
+    f.synonyms && "تسميات بديلة «" + f.synonyms + "»",
+    f.focus && "محور البحث «" + f.focus + "»",
     f.from && "من " + f.from,
     f.to && "إلى " + f.to,
     f.title && "العنوان «" + f.title + "»",

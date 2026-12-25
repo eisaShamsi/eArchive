@@ -1,0 +1,361 @@
+import { normalize } from "./sources.js";
+import { ranges } from "./advanced.js";
+const fold = (s) =>
+  String(s || "")
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[ـ\p{M}]/gu, "")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+const alternatives = (s) =>
+  [
+    ...new Set(
+      (s || "")
+        .split(/[|،,]/)
+        .map((t) => t.trim())
+        .filter((t) => fold(t)),
+    ),
+  ].slice(0, 5);
+const gulfNames = [
+  "الخليج العربي",
+  "خليج فارس",
+  "الخليج الفارسي",
+  "Arabian Gulf",
+  "Persian Gulf",
+];
+const identity = [
+  "عروبة الخليج",
+  "عروبة سواحل الخليج",
+  "عروبة بحر الخليج",
+  "الهوية العربية للخليج",
+  "الطابع العربي للخليج",
+  "arab identity",
+  "arab character",
+  "arabness",
+];
+const naming = [
+  "تسمية الخليج",
+  "اسم الخليج",
+  "naming dispute",
+  "name dispute",
+  "name of the gulf",
+];
+export function readingPlan(q, f = {}) {
+  const text = fold(q);
+  const gulf =
+    /(?:عروبه|الهويه العربيه) (?:ل?بحر |سواحل )?(?:الخليج|للخليج|خليج فارس)/.test(
+      text,
+    );
+  const mode = f.within || (gulf ? "literature" : "");
+  if (!Object.hasOwn(ranges, mode)) return null;
+  const preset = gulf && !f.focus && !f.synonyms && mode !== "title";
+  const names = preset
+    ? gulfNames
+    : [...new Set([q, ...alternatives(f.synonyms)])];
+  const focus = preset ? [...identity, ...naming] : alternatives(f.focus);
+  return { mode, preset, names, focus, q };
+}
+const bodySources = [
+  "fulltext",
+  "lawText",
+  "guides",
+  "europePMC",
+  "gulfText",
+  "cambridge",
+  "google",
+];
+const literatureSources = [
+  "google",
+  "archive",
+  "library",
+  "openalex",
+  "crossref",
+  "datacite",
+  "europePMC",
+  "fulltext",
+  "international",
+  "guides",
+];
+export function readingEngines(engines, p, scope, enabled, plan) {
+  if (!p) return engines;
+  const result = [];
+  if (
+    !plan &&
+    enabled("archive") &&
+    ["all", "book", "journal"].includes(scope) &&
+    p.mode !== "summary"
+  )
+    result.push({
+      kind: "reading",
+      name: "أرشيف الإنترنت · فهرس صفحات الكتب",
+      page: 1,
+    });
+  if (
+    !plan &&
+    enabled("crossref") &&
+    ["all", "journal"].includes(scope) &&
+    p.preset &&
+    ["literature", "topic"].includes(p.mode)
+  )
+    result.push({
+      kind: "bibliography",
+      name: "Crossref · مراجع التسمية",
+      page: 1,
+    });
+  for (const e of engines) {
+    if (p.mode === "body" && !bodySources.includes(e.kind)) continue;
+    if (p.mode === "literature" && !literatureSources.includes(e.kind))
+      continue;
+    if (
+      p.mode === "title" &&
+      ["fulltext", "lawText", "guides", "europePMC", "gulfText"].includes(
+        e.kind,
+      )
+    )
+      continue;
+    if (
+      p.mode === "summary" &&
+      ["fulltext", "lawText", "guides", "europePMC"].includes(e.kind)
+    )
+      continue;
+    if (
+      p.preset &&
+      !literatureSources.includes(e.kind) &&
+      !bodySources.includes(e.kind) &&
+      !plan
+    )
+      continue;
+    const expand = [
+      "google",
+      "openalex",
+      "crossref",
+      "archive",
+      "library",
+      "fulltext",
+      "europePMC",
+      "datacite",
+    ].includes(e.kind);
+    let queries = p.names.map((name, i) =>
+      [name, p.focus[i] || p.focus[0]].filter(Boolean).join(" "),
+    );
+    if (p.focus.length > 1)
+      queries.push(...p.focus.slice(1).map((term) => p.names[0] + " " + term));
+    if (p.preset)
+      queries = [
+        "عروبة الخليج",
+        "Persian Gulf naming dispute",
+        "Arabian Gulf Arab identity",
+      ];
+    if (p.preset && ["fulltext", "lawText", "guides"].includes(e.kind))
+      queries = ["Persian Gulf naming dispute", "Arabian Gulf Arab identity"];
+    if (p.preset && e.kind === "archive")
+      queries = [
+        "تسمية الخليج العربي",
+        "عروبة الخليج",
+        "Persian Gulf naming dispute",
+      ];
+    for (const lookup of [...new Set(queries)].slice(
+      0,
+      expand ? (p.preset ? 3 : 6) : 1,
+    ))
+      result.push({
+        ...e,
+        lookup,
+        name: e.name,
+        requestLabel: e.name + " · " + lookup,
+      });
+  }
+  return result;
+}
+function includes(s, value) {
+  const needle = fold(value);
+  return (
+    needle &&
+    ["", ...(/^[ء-ي]/.test(needle) ? ["و", "ب", "ل", "ف"] : [])].some(
+      (prefix) => (" " + s + " ").includes(" " + prefix + needle + " "),
+    )
+  );
+}
+function evidence(value, p) {
+  const line = fold(value);
+  if (!line) return "";
+  const name = p.names.find((n) => includes(line, n));
+  if (p.preset) {
+    const arab = [...identity, ...naming].find(
+      (n) => /^[ء-ي]/.test(n) && includes(line, n),
+    );
+    if (arab) return arab;
+    if (!name) return "";
+    const focus = p.focus.find((n) => /^[a-z]/.test(n) && includes(line, n));
+    if (focus) return name + " · " + focus;
+    if (
+      includes(line, "Arabian Gulf") &&
+      includes(line, "Persian Gulf") &&
+      /\b(name|naming|dispute|toponym)\b/.test(line)
+    )
+      return "Arabian Gulf · Persian Gulf";
+    return "";
+  }
+  const focus = p.focus.find((n) => includes(line, n));
+  return name && (!p.focus.length || focus)
+    ? [name, focus].filter(Boolean).join(" · ")
+    : "";
+}
+export function qualify(b, p, kind) {
+  if (
+    p.mode === "literature" &&
+    ["video", "image", "audio", "television", "radio", "photograph"].includes(
+      b.format,
+    )
+  )
+    return null;
+  if (
+    p.mode === "literature" &&
+    ![
+      "book",
+      "ebook",
+      "journal",
+      "research",
+      "reference",
+      "thesis",
+      "report",
+      "manual",
+    ].includes(b.format) &&
+    !["international", "fulltext", "guides", "archive"].includes(kind)
+  )
+    return null;
+  const fields = [];
+  if (!["summary", "body"].includes(p.mode))
+    fields.push(["العنوان", b.title], ["العنوان البديل", b.alternate]);
+  if (!["title", "summary"].includes(p.mode)) {
+    if (b.pageEvidence)
+      return {
+        ...b,
+        proof:
+          (p.preset ? "عبارة في النص" : "كلمات في الصفحة نفسها") +
+          " · " +
+          b.pageEvidence,
+        readingRank: p.preset && !b.pageEvidence.includes("عروبة") ? 2 : 0,
+      };
+    if (b.excerpt) fields.push(["مقتطف من النص", b.excerpt]);
+    if (kind === "gulfText" && b.matchedPage && b.fullTextQuery)
+      fields.push(["صفحة مطابقة بحسب الأرشيف", b.fullTextQuery]);
+    if (
+      ["fulltext", "guides", "lawText", "europePMC"].includes(kind) &&
+      b.fullTextQuery
+    )
+      fields.push([
+        kind === "europePMC" ? "متن البحث" : "كلمات في الصفحة أو الوثيقة نفسها",
+        b.fullTextQuery,
+      ]);
+  }
+  if (
+    !["title", "body"].includes(p.mode) &&
+    !["fulltext", "lawText", "guides", "reading", "europePMC"].includes(kind)
+  )
+    fields.push(["الوصف أو الملخص", b.summary]);
+  for (const [label, value] of fields) {
+    const hit = evidence(value, p);
+    if (hit)
+      return {
+        ...b,
+        proof: label + " · " + hit,
+        readingRank:
+          p.preset &&
+          /تسمية|اسم الخليج|naming|name dispute|name of|Arabian Gulf · Persian Gulf/.test(
+            hit,
+          )
+            ? 2
+            : 1,
+      };
+  }
+  return null;
+}
+const references = [
+  [
+    "Analyzing the Persian Gulf Naming Dispute from International Law Perspective",
+    "Ali Omidi",
+    "2024",
+    "10.1093/cjcl/cxae010",
+  ],
+  [
+    "Mapping the Persian Gulf Naming Dispute",
+    "Martin H. Levinson",
+    "2011",
+    "10.66774/etc_6803_279",
+  ],
+];
+export async function readLocal(kind, p, scope, signal) {
+  if (kind === "bibliography")
+    return {
+      items: references.map(([title, author, year, doi]) =>
+        normalize({
+          title,
+          author,
+          year,
+          format: "journal",
+          language: "en",
+          source: "Crossref",
+          url: "https://doi.org/" + doi,
+        }),
+      ),
+    };
+  const r = await fetch("./indices/reading.bin", { signal });
+  if (!r.ok) throw Error("reading index");
+  const books = await new Response(
+    r.body.pipeThrough(new DecompressionStream("gzip")),
+  ).json();
+  const items = [];
+  for (const [id, title, author, format, index] of books) {
+    if (scope !== "all" && scope !== format) continue;
+    const base = {
+      title,
+      author,
+      format,
+      language: "ar",
+      source: "أرشيف الإنترنت",
+      url: "https://archive.org/details/" + id,
+    };
+    if (p.mode !== "body") items.push(normalize(base));
+    if (p.mode === "title") continue;
+    const pages = new Map();
+    if (p.preset) {
+      for (const [phrase, positions] of Object.entries(index)) {
+        if (!phrase.startsWith("@")) continue;
+        for (const pos of positions)
+          if (!pages.has(pos) || phrase.includes("عروبة"))
+            pages.set(pos, phrase.slice(1));
+      }
+    } else {
+      for (const name of p.names)
+        for (const term of p.focus.length ? p.focus : [""]) {
+          const phrase = [name, term].filter(Boolean).join(" ");
+          const groups = fold(phrase)
+            .split(" ")
+            .map((t) => (Object.hasOwn(index, t) ? index[t] : []))
+            .sort((a, b) => a.length - b.length);
+          for (const pos of groups[0])
+            if (groups.every((g) => g.includes(pos))) pages.set(pos, phrase);
+        }
+    }
+    for (const [pos, hit] of pages) {
+      const row = normalize({
+        ...base,
+        url: base.url + "/page/n" + pos + "/mode/1up",
+        title: title + " · صورة " + (pos + 1),
+        summary:
+          (p.preset
+            ? "وردت العبارة في النص المستخرج آليًا"
+            : "وردت الكلمات في الصفحة نفسها وقد تكون متباعدة") +
+          " «" +
+          hit +
+          "». قد يختلف رقم الصفحة المطبوع.",
+      });
+      items.push({ ...row, pageEvidence: hit });
+    }
+  }
+  return { items };
+}

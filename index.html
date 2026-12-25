@@ -129,6 +129,37 @@
         الفترة التي تغطيها الوثيقة. تُستبعد السجلات التي تفتقر إلى البيانات
         المطلوبة.
       </p>
+      <div class="advancedFields readingFields">
+        <label
+          >نطاق البحث<select id="within" form="searchForm">
+            <option value="">تلقائي</option>
+          </select></label
+        >
+        <label
+          >تسميات بديلة<input
+            id="synonyms"
+            dir="auto"
+            form="searchForm"
+            maxlength="120"
+            placeholder="خليج فارس | Persian Gulf"
+        /></label>
+        <label
+          >محور البحث<input
+            id="focus"
+            dir="auto"
+            form="searchForm"
+            maxlength="120"
+            placeholder="عروبة | الهوية العربية"
+        /></label>
+      </div>
+      <p>
+        اكتب الموضوع في شريط البحث. افصل البدائل بعلامة |. عند تحديد محور يجب أن
+        يظهر أيضًا في حقل المطابقة نفسه. تعتمد تغطية النصوص على إتاحة المصدر
+        وجودة المسح.
+      </p>
+      <button type="button" id="gulfExample">
+        جرّب عروبة الخليج في الكتب والمراجع
+      </button>
       <div id="targetFilters">
         <div class="targetColumns">
           <fieldset id="countriesBox">

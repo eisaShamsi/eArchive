@@ -410,7 +410,8 @@ export async function federatedSearch(engine, text, signal, options) {
         title: x.title || x.shelfLocator,
         author: x.shelfLocator,
         category: "مجموعات كامبريدج",
-        summary: clean(snippets?.[0] || x.abstractShort),
+        summary: clean(x.abstractShort),
+        excerpt: clean(snippets?.[0]),
         cover: pageThumbnailURL,
         url:
           origins.cambridge +
@@ -441,11 +442,18 @@ export async function federatedSearch(engine, text, signal, options) {
         (types[scope] || "book|book-chapter|report|dissertation|other"),
       per_page: 20,
       page,
-      select: "title,type,publication_year,language,authorships,locations,doi",
+      select:
+        "title,type,publication_year,language,authorships,locations,doi,abstract_inverted_index",
     },
     signal,
   );
   const rows = data.results.flatMap((x) => {
+    const abstract = [];
+    for (const [word, positions] of Object.entries(
+      x.abstract_inverted_index || {},
+    ))
+      for (const i of positions)
+        if (Number.isSafeInteger(i) && i >= 0 && i < 1500) abstract[i] = word;
     const location =
       x.locations.find(
         (l) =>
@@ -457,6 +465,7 @@ export async function federatedSearch(engine, text, signal, options) {
     return [
       {
         title: x.title,
+        summary: abstract.join(" "),
         author: x.authorships
           ?.slice(0, 6)
           .map((a) => a.author.display_name)

@@ -1,3 +1,4 @@
+import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
 import { classifyFile } from "./file-media.js";
 import { searchIntent, intentRank, titleMatches } from "./search-intent.js";
 import { domainIcons, materialMark } from "./material-icons.js";
@@ -7,6 +8,7 @@ import { mediaExamples } from "./media.js";
 import { setupTargets, planFor, targetNames } from "./targets.js";
 import {
   fields,
+  ranges,
   readFilters,
   describe,
   matches as matchesFilters,
@@ -301,6 +303,17 @@ async function loadInventory() {
   }
   if (page === "نتائج البحث") render();
 }
+for (const [id, label] of Object.entries(ranges))
+  $("#within").add(new Option(label, id));
+$("#gulfExample").onclick = () => {
+  input.value = "عروبة بحر الخليج";
+  $("#within").value = "literature";
+  $("#focus").value = $("#synonyms").value = "";
+  scopeMenu.value = "all";
+  syncDomains();
+  $("#searchForm").requestSubmit();
+};
+let reading = null;
 let advanced = {},
   scope = "all",
   language = "",
@@ -490,8 +503,21 @@ async function online(previous, append = false) {
               ),
         );
   if (!q) return;
+  const requestPlan = reading;
+  if (!append)
+    engines = readingEngines(
+      engines,
+      requestPlan,
+      scope,
+      (kind) => prefs.engines.some((e) => e.enabled && e.kind === kind),
+      plan,
+    );
   if (!navigator.onLine && !previous)
-    engines = engines.filter((e) => localKinds.includes(e.kind));
+    engines = engines.filter(
+      (e) =>
+        localKinds.includes(e.kind) ||
+        ["reading", "bibliography"].includes(e.kind),
+    );
   if (!navigator.onLine && (previous || !engines.length)) {
     message = previous
       ? "أنت دون اتصال. احتفظنا بالنتائج السابقة."
@@ -499,9 +525,11 @@ async function online(previous, append = false) {
     return;
   }
   if (!engines.length) {
-    message = plan
-      ? "لا توجد مصادر مفعّلة مطابقة للدول والأرشيفات ونوع المادة."
-      : "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
+    message = reading
+      ? "لا يوجد مصدر مفعّل يدعم هذا النطاق مع التصفية المحددة."
+      : plan
+        ? "لا توجد مصادر مفعّلة مطابقة للدول والأرشيفات ونوع المادة."
+        : "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
     return;
   }
   const lookup = intent?.subject || q;
@@ -521,7 +549,8 @@ async function online(previous, append = false) {
       if (storefronts[index])
         nextPages.push({ ...engine, index, country: storefronts[index] });
     }
-    archiveStatus.set(engine.name, "جارٍ البحث");
+    const requestLabel = engine.requestLabel || engine.name;
+    archiveStatus.set(requestLabel, "جارٍ البحث");
     const request = new AbortController();
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
     const timeout = setTimeout(
@@ -533,21 +562,23 @@ async function online(previous, append = false) {
         : 12000,
     );
     try {
-      const data = await search(
-        engine,
-        query,
-        request.signal,
-        engine.kind === "google" ? localStorage.getItem("books-key") : "",
-        {
-          scope,
-          work,
-          language,
-          ...advanced,
-          allowed: plan?.get(engine.kind),
-          page: engine.page,
-          country: engine.country,
-        },
-      );
+      const data = ["reading", "bibliography"].includes(engine.kind)
+        ? await readLocal(engine.kind, requestPlan, scope, request.signal)
+        : await search(
+            engine,
+            engine.lookup || query,
+            request.signal,
+            engine.kind === "google" ? localStorage.getItem("books-key") : "",
+            {
+              scope,
+              work,
+              language,
+              ...advanced,
+              allowed: plan?.get(engine.kind),
+              page: engine.page,
+              country: engine.country,
+            },
+          );
       if (run.signal.aborted) return;
       if (data.more)
         nextPages.push({
@@ -555,11 +586,15 @@ async function online(previous, append = false) {
           cursor: data.cursor,
           page: engine.page + 1,
         });
-      const accepted = intent
-        ? data.items.filter((b) => Number.isFinite(intentRank(b, intent)))
-        : data.items;
+      const accepted = requestPlan
+        ? data.items
+            .map((b) => qualify(b, requestPlan, engine.kind))
+            .filter(Boolean)
+        : intent
+          ? data.items.filter((b) => Number.isFinite(intentRank(b, intent)))
+          : data.items;
       archiveStatus.set(
-        engine.name,
+        requestLabel,
         (accepted.length
           ? accepted.length + " نتيجة"
           : "لا نتائج في هذه الصفحة") + (data.note ? " · " + data.note : ""),
@@ -571,7 +606,7 @@ async function online(previous, append = false) {
       if (!previous) render();
     } catch (error) {
       if (run.signal.aborted) return;
-      archiveStatus.set(engine.name, "تعذّر البحث");
+      archiveStatus.set(requestLabel, "تعذّر البحث");
       if (append && !run.signal.aborted && engine.kind !== "apple")
         nextPages.push(engine);
       failed.push(
@@ -664,7 +699,8 @@ function go(
   message = "";
   page = p;
   q = query;
-  intent = page === "نتائج البحث" && !work ? searchIntent(q) : null;
+  reading = page === "نتائج البحث" && !work ? readingPlan(q, advanced) : null;
+  intent = page === "نتائج البحث" && !work && !reading ? searchIntent(q) : null;
   input.value = query;
   sort = record?.sort || "";
   gradeFilter = record?.gradeFilter || "";
@@ -720,7 +756,7 @@ function render() {
       (page === "المحفوظات" && saved.includes(b.id))
     );
   });
-  if (page === "نتائج البحث" && !snapshot && !plan) {
+  if (page === "نتائج البحث" && !snapshot && !plan && !reading) {
     const words = norm(lookup).trim().split(/\s+/);
     const matches = inventory.filter((b) => {
       const fields = norm(
@@ -779,6 +815,16 @@ function render() {
       );
     else list = web.slice();
   }
+  if (reading) {
+    const local =
+      plan || !["all", "book"].includes(scope)
+        ? []
+        : catalog
+            .filter((b) => scope === "all" || b.type === "الكتب")
+            .map((b) => qualify(b, reading, "local"))
+            .filter(Boolean);
+    list = [...local, ...web];
+  }
   if (snapshot) list = snapshot.results.map(classifyFile);
   if (intent) list = list.filter((b) => Number.isFinite(intentRank(b, intent)));
   if (intent?.phrase && !includeRelated)
@@ -791,7 +837,10 @@ function render() {
         .filter((b) => saved.includes(b.id))
         .map((b) => inventory.find((item) => item.id === b.id) || b),
     );
-  if (page === "نتائج البحث" && scope !== "all" && scope !== "book")
+  if (
+    reading ||
+    (page === "نتائج البحث" && scope !== "all" && scope !== "book")
+  )
     usedOnly = false;
   $("#online").innerHTML =
     page === "المحفوظات"
@@ -816,7 +865,10 @@ function render() {
       : "";
 
     onlineBox.innerHTML =
-      `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))} ${esc(targetNames(advanced))}</b>${!plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))} ${esc(targetNames(advanced))}</b>${!reading && !plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      (reading?.preset
+        ? "<p>عروبة الخليج وهويته العربية · تشمل التسميات الخليج العربي وخليج فارس والخليج الفارسي وArabian Gulf وPersian Gulf. تظهر دراسات التسمية بعد المطابقات المباشرة. يمكن تخصيص المحور في البحث المتقدم.</p>"
+        : "") +
       (intent?.phrase
         ? `<div class="searchActions"><button id="matchTitle" aria-pressed="${!includeRelated}">الاسم المطابق في العنوان</button><button id="matchRelated" aria-pressed="${includeRelated}">تضمين الوصف والنصوص</button></div><p>${includeRelated ? "تشمل النتائج أيضًا المطابقات في بيانات السجل والنصوص المفهرسة." : "يظهر اسم المعلم في العنوان بالعربية أو بإحدى صيغه المعروفة."}</p>`
         : "") +
@@ -829,7 +881,7 @@ function render() {
       onlineBox.innerHTML +
       (q
         ? '<a class="directoryLink" href="#archives">استكشف دليل الأرشيفات والمكتبات ↗</a>' +
-          (plan ? "" : marketplace(lookup, usedOnly))
+          (plan || reading ? "" : marketplace(lookup, usedOnly))
         : "") +
       (inventoryError && !plan
         ? "<p>تعذّر تحديث فهرس المستعمل. تظهر البيانات المحفوظة إن توفرت.</p>"
@@ -895,6 +947,7 @@ function render() {
       .sort((a, b) => a.score - b.score)
       .map((hit) => hit.book);
   }
+  if (reading) list.sort((a, b) => a.readingRank - b.readingRank);
   if (sort)
     list.sort((a, b) =>
       sort === "name"
@@ -944,7 +997,7 @@ function render() {
         (b) => `<article>
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
- <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.fullTextQuery ? "تطابق في النص أو الوصف" : "", b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
+ <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
  <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
  </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
@@ -1069,6 +1122,8 @@ function detail(b) {
  <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
+ ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
+ ${b.excerpt ? `<p dir="auto">${esc(b.excerpt)}</p>` : ""}
  ${b.summary ? `<p dir="auto">${esc(b.summary)}</p>` : ""}
  ${b.matchedPage ? `<p>أول صفحة مطابقة بحسب الفهرس · ${b.matchedPage}</p>` : ""}
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "روابط المصادر"}</h3>
