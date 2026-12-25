@@ -20,7 +20,12 @@ const fixtures = {
     "maps",
   ]),
   "guides.json": { "archive-guide": { title: "Bombay guide", pages: 200 } },
-  "archive-guide.bin": { muscat: [30, 34], muskat: [55] },
+  "archive-guide.bin": {
+    muscat: [30, 34],
+    muskat: [55],
+    bagdad: [22],
+    baghdad: [22, 23],
+  },
   "bombay.bin": [
     ["Bombay Archives", "", "", ""],
     ["Bombay Government", "Test", "1901", "test-archive"],
@@ -71,3 +76,5 @@ assert.match(
   /^https:\/\/mahaarchives.org\/en\/online-services\/publications\/#:~:text=/,
 );
 assert.equal(items[1].refs[0][1], "https://archive.org/details/test-archive");
+
+assert.equal((await run("guides", "بغداد")).items.length, 2);

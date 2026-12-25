@@ -45,6 +45,15 @@ const fold = (s) =>
     .trim();
 const aliases = new Map(
   Object.entries({
+    بغداد: "Baghdad",
+    اللؤلؤ: "Pearl",
+    لؤلؤ: "Pearl",
+    "صيد اللؤلؤ": "Pearl fisheries",
+    عدن: "Aden",
+    السند: "Sind",
+    سيلان: "Ceylon",
+    كراتشي: "Karachi",
+    سورات: "Surat",
     مسقط: "Muscat",
     عمان: "Oman",
     "سلطنة عمان": "Oman",
@@ -136,7 +145,10 @@ async function readIndex(kind) {
           : kind === "holdings"
             ? row[1] + " " + identifiers.get(row[0])
             : row.flat().join(" ");
-    return { row, words: fold(text) };
+    let words = fold(text);
+    if (kind === "international" && /\b(qur[ʾʿʼ ]?an|koran)\b/.test(words))
+      words += " القران الكريم";
+    return { row, words };
   });
 }
 function record(kind, row, lang) {
@@ -214,12 +226,14 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
           (alternate && words.includes(alternate))) &&
         (scope !== "manuscript" ||
           (kind === "international"
-            ? [
+            ? collections[row[0]]?.[2] === "ms" ||
+              [
                 "nplmedievalmanuscripts",
                 "bplscarwm",
                 "dharmarthtrustjkcollectionbyegangotri",
                 "bplmanuscriptcatalog",
-              ].includes(row[0]) || manuscript.test(row[2] + " " + row[6])
+              ].includes(row[0]) ||
+              manuscript.test(row[2] + " " + row[6])
             : manuscript.test(row[1] + " " + row[2]))) &&
         (!(
           options.from ||

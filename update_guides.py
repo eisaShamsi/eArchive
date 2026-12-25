@@ -10,6 +10,15 @@ from xml.etree import ElementTree as ET
 from update_catalogues import fetch, pack, words, today
 
 GUIDES = {
+    'india.history.resource.15202': 'سجلات حكومة بومباي · رحلة جيمس فيلكس جونز شمال بغداد سنة 1846',
+    'india.history.resource.92493': 'سجلات حكومة بومباي · مصائد اللؤلؤ في سيلان',
+    'india.history.resource.107510': 'سجلات حكومة بومباي · مذكرات عن السند وشيكاربور وخيربور',
+    'india.history.resource.92497': 'سجلات حكومة بومباي · نظام الإرشاد البحري في بومباي',
+    'india.history.resource.109845': 'سجلات حكومة بومباي · تقرير السجون في السند وعدن ورئاسة بومباي سنة 1863',
+    'india.history.resource.112476': 'سجلات حكومة بومباي · ملاحظات تاريخية وإحصائية عن الإمارات المحلية غربي الهند',
+    'india.history.resource.72533': 'سجلات حكومة بومباي · ساونت واري وتعداد سنة 1851',
+    'india.history.resource.109812': 'سجلات حكومة بومباي · تقرير المقاطعات الجنوبية في سورات',
+    'india.history.resource.108394': 'سجلات حكومة بومباي · إدارة القنوات والغابات في السند سنة 1853',
     'india.history.resource.89819': 'الفهرس الأبجدي لسجلات أمانة بومباي 1630–1780',
     'india.history.resource.70440': 'سجلات حكومة بومباي · عُمان ومسقط والبحرين والخليج',
     'india.history.resource.107787': 'فهرس رسائل أمانة بومباي والبرقيات وأوراق الدولة',
@@ -60,7 +69,10 @@ def refresh(out, cache=None):
             'https://archive.org/download/'+key+'/'+quote(file['name']), binary=True)
         if len(xml) != int(file['size']):
             raise ValueError('Short download')
-        pages, index = extract(xml, 75 if key=="india.history.resource.106549" else 100)
+        pages, index = extract(xml, {
+            'india.history.resource.106549': 75, 'india.history.resource.92497': 50,
+            'india.history.resource.109812': 30, 'india.history.resource.108394': 90,
+        }.get(key, 100))
         info[key] = dict(seconds=round(time.monotonic()-start,4),title=title, pages=pages, mtime=file['mtime'], updated=today())
         changed[key] = index
     for key, index in changed.items():

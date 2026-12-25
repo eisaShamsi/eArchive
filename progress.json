@@ -65,11 +65,24 @@
           "count": 50000,
           "shards": 128,
           "updated": "2026-12-24"
+        },
+        {
+          "start": 1641,
+          "end": 2140,
+          "count": 50000,
+          "shards": 128,
+          "updated": "2026-12-25"
         }
       ],
       "total": 2431178,
-      "next": 1641,
-      "updated": "2026-12-24"
+      "next": 2141,
+      "updated": "2026-12-25",
+      "samples": [
+        [
+          1798167259,
+          214000
+        ]
+      ]
     }
   },
   "guides": {
@@ -150,6 +163,69 @@
       "pages": 604,
       "mtime": "1494292900",
       "updated": "2026-12-24"
+    },
+    "india.history.resource.15202": {
+      "title": "سجلات حكومة بومباي · رحلة جيمس فيلكس جونز شمال بغداد سنة 1846",
+      "seconds": 6.7787,
+      "pages": 586,
+      "mtime": "1784128423",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.92493": {
+      "title": "سجلات حكومة بومباي · مصائد اللؤلؤ في سيلان",
+      "seconds": 1.9189,
+      "pages": 122,
+      "mtime": "1784874769",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.107510": {
+      "title": "سجلات حكومة بومباي · مذكرات عن السند وشيكاربور وخيربور",
+      "seconds": 5.1328,
+      "pages": 469,
+      "mtime": "1784955768",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.92497": {
+      "title": "سجلات حكومة بومباي · نظام الإرشاد البحري في بومباي",
+      "seconds": 1.556,
+      "pages": 54,
+      "mtime": "1784873187",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.109845": {
+      "title": "سجلات حكومة بومباي · تقرير السجون في السند وعدن ورئاسة بومباي سنة 1863",
+      "seconds": 10.2347,
+      "pages": 264,
+      "mtime": "1784996656",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.112476": {
+      "title": "سجلات حكومة بومباي · ملاحظات تاريخية وإحصائية عن الإمارات المحلية غربي الهند",
+      "seconds": 3.9573,
+      "pages": 302,
+      "mtime": "1785042476",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.72533": {
+      "title": "سجلات حكومة بومباي · ساونت واري وتعداد سنة 1851",
+      "seconds": 3.1209,
+      "pages": 418,
+      "mtime": "1784613073",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.109812": {
+      "title": "سجلات حكومة بومباي · تقرير المقاطعات الجنوبية في سورات",
+      "seconds": 1.2134,
+      "pages": 31,
+      "mtime": "1784993698",
+      "updated": "2026-12-25"
+    },
+    "india.history.resource.108394": {
+      "title": "سجلات حكومة بومباي · إدارة القنوات والغابات في السند سنة 1853",
+      "seconds": 1.6968,
+      "pages": 91,
+      "mtime": "1784968895",
+      "updated": "2026-12-25"
     }
   },
   "agda": {
@@ -507,6 +583,138 @@
       "total": 749,
       "updated": "2026-12-25",
       "seconds": 1.8076
+    },
+    "arabicmanuscriptsbyu": {
+      "count": 57,
+      "total": 57,
+      "updated": "2026-12-25",
+      "seconds": 1.3581
+    },
+    "nplislamicmanuscripts": {
+      "count": 40,
+      "total": 40,
+      "updated": "2026-12-25",
+      "seconds": 1.3478
+    },
+    "mss-muslim-world": {
+      "count": 232,
+      "total": 232,
+      "updated": "2026-12-25",
+      "seconds": 1.6566
+    },
+    "muslim-world-manuscripts": {
+      "count": 122,
+      "total": 122,
+      "updated": "2026-12-25",
+      "seconds": 1.7395
+    },
+    "bplmedmss": {
+      "count": 14,
+      "total": 14,
+      "updated": "2026-12-25",
+      "seconds": 1.4196
+    },
+    "rcplondonmanuscripts": {
+      "count": 48,
+      "total": 48,
+      "updated": "2026-12-25",
+      "seconds": 1.6608
+    },
+    "bibliothequesaintegenevievemanuscrit": {
+      "count": 601,
+      "total": 601,
+      "updated": "2026-12-25",
+      "seconds": 2.5319
+    },
+    "bdrc-khmermanuscripts": {
+      "count": 5404,
+      "total": 5404,
+      "updated": "2026-12-25",
+      "seconds": 7.4602
+    },
+    "matsunami": {
+      "count": 35,
+      "total": 35,
+      "updated": "2026-12-25",
+      "seconds": 1.3721
+    },
+    "buddhist-sanskrit-manuscripts": {
+      "count": 500,
+      "total": 500,
+      "updated": "2026-12-25",
+      "seconds": 1.4904
+    },
+    "indic-manuscripts": {
+      "count": 2663,
+      "total": 2663,
+      "updated": "2026-12-25",
+      "seconds": 4.949
+    },
+    "palmleafmanuscripts": {
+      "count": 375,
+      "total": 376,
+      "updated": "2026-12-25",
+      "seconds": 1.511
+    },
+    "telugu-palm-leaf": {
+      "count": 1863,
+      "total": 1863,
+      "updated": "2026-12-25",
+      "seconds": 2.167
+    },
+    "culhebrewmss": {
+      "count": 630,
+      "total": 630,
+      "updated": "2026-12-25",
+      "seconds": 1.6348
+    },
+    "Bali": {
+      "count": 2761,
+      "total": 2761,
+      "updated": "2026-12-25",
+      "seconds": 4.0764
+    },
+    "vangoghmuseumlibrary": {
+      "count": 48,
+      "total": 48,
+      "updated": "2026-12-25",
+      "seconds": 1.4061
+    },
+    "romarchives": {
+      "count": 1,
+      "total": 1,
+      "updated": "2026-12-25",
+      "seconds": 1.3323
+    },
+    "mcgilluniversityrarebooks": {
+      "count": 5874,
+      "total": 5874,
+      "updated": "2026-12-25",
+      "seconds": 9.1711
+    },
+    "kingscollegelondon": {
+      "count": 1948,
+      "total": 1948,
+      "updated": "2026-12-25",
+      "seconds": 2.14
+    },
+    "ealmucollection": {
+      "count": 5022,
+      "total": 5022,
+      "updated": "2026-12-25",
+      "seconds": 6.1437
+    },
+    "bibliotheques-ecole-normale-superieure": {
+      "count": 302,
+      "total": 302,
+      "updated": "2026-12-25",
+      "seconds": 1.5211
+    },
+    "nationalarchivesboston": {
+      "count": 41,
+      "total": 41,
+      "updated": "2026-12-25",
+      "seconds": 1.3823
     }
   }
 }

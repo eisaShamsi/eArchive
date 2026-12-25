@@ -481,7 +481,7 @@ async function online(previous, append = false) {
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
     const timeout = setTimeout(
       () => request.abort(),
-      ["gulfText", "blIndex"].includes(engine.kind) ? 35000 : 12000,
+      ["gulfText", "blIndex", "guides"].includes(engine.kind) ? 35000 : 12000,
     );
     try {
       const data = await search(

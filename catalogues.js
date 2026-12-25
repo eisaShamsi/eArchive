@@ -174,6 +174,14 @@ async function bombay(cursor, query, page, signal, fold) {
       meta.updated,
   };
 }
+const spellings = new Map(
+  [
+    ["muscat", "muskat"],
+    ["baghdad", "bagdad"],
+    ["sind", "sindh", "scinde"],
+    ["pearl", "pearls"],
+  ].flatMap((group) => group.map((word) => [word, group])),
+);
 async function guides(cursor, query, page, signal) {
   if (!cursor) {
     const terms = query.split(" ").filter((t) => t.length > 1);
@@ -184,7 +192,7 @@ async function guides(cursor, query, page, signal) {
       const index = await load(id, signal);
       let pages = null;
       for (const word of terms) {
-        const candidates = word === "muscat" ? ["muscat", "muskat"] : [word];
+        const candidates = spellings.get(word) || [word];
         const possible = new Set(
           candidates.flatMap((t) => (Object.hasOwn(index, t) ? index[t] : [])),
         );
@@ -196,7 +204,7 @@ async function guides(cursor, query, page, signal) {
       return pages.map((n) => ({
         title: title + " · صورة " + (n + 1),
         author: "نسخة رقمية · أرشيف الإنترنت",
-        category: "صفحة من دليل أو فهرس",
+        category: "صفحة من دليل أو مجلد",
         summary:
           "تطابق آلي لكلمات البحث في الصفحة المصوّرة. قد يختلف رقم الصورة عن الترقيم المطبوع، وقد يخطئ التعرّف الضوئي على الحروف.",
         url: "https://archive.org/details/" + id + "/page/n" + n + "/mode/1up",
