@@ -32,3 +32,26 @@ const filtered = (await query()).rows;
 assert.ok(filtered.length > 0 && filtered.length < hits.length);
 assert.ok(filtered.every((row) => row.url.includes("_0/page/")));
 console.log(hits[0].url);
+// Exercise packaged, sharded OCR while the remote manifest is unavailable.
+global.fetch = async (url) => {
+  if (url.endsWith("/text.json")) throw new Error("network");
+  assert.match(url, /^\.\/indices\/part-local-\d+\/\d+\.bin$/);
+  return new Response(await readFile("public/" + url.slice(2)));
+};
+for (const [source, word] of [
+  ["nationallibraryofscotland", "gordon"],
+  ["bombay", "bombay"],
+]) {
+  const result = await expanded(
+    { kind: "fulltext" },
+    word,
+    new AbortController().signal,
+    { allowed: new Set([source]) },
+    (s) => s,
+    new Map(),
+  );
+  assert.match(result.note, /المرفقة/);
+  assert.ok(result.rows.length > 0, source);
+  assert.ok(result.rows.every((row) => row.url.includes("/page/n")));
+  console.log(source, result.rows[0].url);
+}

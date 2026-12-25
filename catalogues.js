@@ -200,12 +200,19 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
   );
   if (!terms.length) return { rows: [] };
   if (!cursor) {
-    const meta = await get(root + (laws ? "law.json" : "text.json"), signal);
+    let meta;
+    try {
+      meta = await get(root + (laws ? "law.json" : "text.json"), signal);
+    } catch (error) {
+      if (laws || signal?.aborted) throw error;
+      meta = { parts: [], offline: true };
+    }
     const available = laws ? meta.parts : textParts(meta.parts);
     const parts = available.filter(
       (part) => !allowed || part.volumes.some((v) => v && allowed.has(v[0])),
     );
-    cursor = { parts, next: 0, hits: [], missing: 0 };
+    if (meta.offline && !parts.length) throw Error("text index unavailable");
+    cursor = { parts, next: 0, hits: [], missing: 0, offline: meta.offline };
   }
   let { parts, next, hits, missing } = cursor;
   // Intersect postings within a single page or TEI document, never across volumes.
@@ -214,8 +221,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
     next += batch.length;
     const found = await mapLimit(batch, async (part) => {
       try {
-        if (part.name !== "part-local" && !/^part-\d+$/.test(part.name))
-          throw Error();
+        if (!/^part-(?:local(?:-\d+)?|\d+)$/.test(part.name)) throw Error();
         const files = new Map();
         let matches;
         for (const term of terms) {
@@ -228,8 +234,10 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
               files.set(
                 bucket,
                 await get(
-                  !laws && part.name === "part-local"
-                    ? "./indices/ocr-20261225.bin"
+                  !laws && part.local
+                    ? part.name === "part-local"
+                      ? "./indices/ocr-20261225.bin"
+                      : "./indices/" + part.name + "/" + bucket + ".bin"
                     : folder + part.name + "/" + bucket + ".bin",
                   signal,
                   true,
@@ -309,7 +317,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
             (source === "bombay" ? "بومباي" : "أرشيف الإنترنت")) +
           " · نصوص النسخ الرقمية",
         summary:
-          "تطابق في النص المستخرج آليًا من الصورة. قد يختلف ترقيم الصفحات المطبوع.",
+          "تطابق في النص المستخرج آليًا من الصورة. تحقّق من الأصل لاحتمال وجود أخطاء في القراءة أو اختلاف ترقيم الصفحات.",
         url:
           "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up",
       };
@@ -317,13 +325,21 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
   );
   return {
     rows,
-    cursor: { parts, next, hits: hits.slice(30), missing },
+    cursor: {
+      parts,
+      next,
+      hits: hits.slice(30),
+      missing,
+      offline: cursor.offline,
+    },
     more: hits.length > 30 || next < parts.length,
-    note: missing
-      ? "تعذّر تحميل بعض فهارس النصوص"
-      : laws
-        ? "تطابق داخل الفقرة الدستورية نفسها"
-        : "تطابق الكلمات داخل الصفحة أو الوثيقة نفسها",
+    note: cursor.offline
+      ? "تعذّر الاتصال بفهرس النصوص، اقتصر البحث على المجلدات المرفقة"
+      : missing
+        ? "تعذّر تحميل بعض فهارس النصوص"
+        : laws
+          ? "تطابق داخل الفقرة الدستورية نفسها"
+          : "تطابق الكلمات داخل الصفحة أو الوثيقة نفسها",
   };
 }
 

@@ -62,6 +62,160 @@
    ],
    "updated": "2026-12-25",
    "shards": 1
+  },
+  {
+   "name": "part-local-1",
+   "volumes": [
+    [
+     "bombay",
+     "wbsl.7292",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1893-94",
+     "1894",
+     103
+    ],
+    [
+     "bombay",
+     "wbsl.7324",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1874-75",
+     "1875",
+     190
+    ],
+    [
+     "bombay",
+     "wbsl.7343",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1873-74",
+     "1875",
+     186
+    ],
+    [
+     "bombay",
+     "wbsl.7446",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1878-79",
+     "1879",
+     149
+    ],
+    [
+     "bombay",
+     "wbsl.7591",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1879-80",
+     "1880",
+     164
+    ],
+    [
+     "bombay",
+     "wbsl.7592",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1883-84",
+     "1884",
+     304
+    ],
+    [
+     "bombay",
+     "wbsl.7641",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1891-92",
+     "1892",
+     96
+    ],
+    [
+     "bombay",
+     "wbsl.7689",
+     "Report Of The Department Of Public Instruction In The Bombay Presidency For The Year 1870-71",
+     "1871",
+     646
+    ],
+    [
+     "bombay",
+     "wbsl.7865",
+     "History Of Services Bombay Presidency Part 5",
+     "",
+     37
+    ],
+    [
+     "bombay",
+     "wbsl.8744",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1872-73",
+     "1874",
+     389
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 32
+  },
+  {
+   "name": "part-local-2",
+   "volumes": [
+    [
+     "national-library-china-rare-books",
+     "nlc-011-411999008612-340",
+     "飲膳正要",
+     "1456",
+     55
+    ],
+    [
+     "nationallibraryofscotland",
+     "1stdukeofgordon00bull",
+     "The 1st Duke of Gordon",
+     "1908",
+     144
+    ],
+    [
+     "uconn_libraries",
+     "13novelle00gall",
+     "13 novelle",
+     "1904",
+     200
+    ],
+    [
+     "duke_libraries",
+     "16cylinderaircoo00madl",
+     "The 16 cylinder air-cooled diesel engine of the Simmering Graz Pauker A.G.",
+     "1946",
+     32
+    ],
+    [
+     "lincolncollection",
+     "100outstandinge00warr",
+     "100 outstanding events in Lincoln's life",
+     "1935",
+     4
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-011-411999008612-341",
+     "飲膳正要",
+     "1456",
+     56
+    ],
+    [
+     "nationallibraryofscotland",
+     "2nddukeofgordonp00bull",
+     "The 2nd Duke of Gordon and the part he played at the battle of Sheriffmuir",
+     "1911",
+     32
+    ],
+    [
+     "uconn_libraries",
+     "150yearsofmeride00meri",
+     "150 years of Meriden; published in connection with the observance of the city's sesquicentennial, June 17-23, 1956",
+     "1956",
+     408
+    ],
+    [
+     "duke_libraries",
+     "180001furs",
+     "1800",
+     "1903",
+     514
+    ],
+    [
+     "lincolncollection",
+     "100outstandingev00warr",
+     "100 outstanding events in Lincoln's life",
+     "1940",
+     4
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 32
   }
  ],
  "checked": {}

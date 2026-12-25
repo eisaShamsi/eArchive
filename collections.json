@@ -133,5 +133,10 @@
   "canadianpamphlets":["مجموعة المنشورات والملصقات الكندية","CA"],
   "universityofglasgow":["مكتبة جامعة غلاسكو","GB"],
   "ubclibrary":["مكتبة جامعة كولومبيا البريطانية","CA"],
-  "darwin-online":["أرشيف داروين الرقمي","SG"]
+  "darwin-online":["أرشيف داروين الرقمي","SG"],
+  "national-library-china-rare-books":["الكتب النادرة · المكتبة الوطنية الصينية","CN"],
+  "nationallibraryofscotland":["المكتبة الوطنية الإسكتلندية","GB"],
+  "uconn_libraries":["مكتبة جامعة كونيتيكت","US"],
+  "duke_libraries":["مكتبات جامعة ديوك","US"],
+  "lincolncollection":["مجموعة مؤسسة لينكولن المالية","US"]
 }
