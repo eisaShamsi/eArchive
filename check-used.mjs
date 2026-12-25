@@ -49,6 +49,7 @@ try {
       : route.abort(),
   );
   await page.goto(process.env.APP_URL || "http://localhost:3000");
+  await page.selectOption("#scope", "book");
   await page.click("#used");
   await page.waitForSelector(".usedTag");
   await page.selectOption("#sellerFilter", "World of Books");

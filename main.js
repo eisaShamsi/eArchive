@@ -322,7 +322,13 @@ $("#showDomains").onclick = () => {
   $("#showDomains").setAttribute("aria-expanded", String(!extra.hidden));
 };
 const examples = {
-  all: ["مسقط", "ابن خلدون", "خرائط بومباي"],
+  all: [
+    "زايد بن سلطان",
+    "أبوظبي",
+    "الإمارات",
+    "إبن خلدون",
+    "خرائط الخليج العربي",
+  ],
   book: ["عمان عبر التاريخ", "المقدمة", "الزمن المفقود"],
   ebook: ["ألف ليلة وليلة", "الأيام", "العبر"],
   manuscript: ["الطب", "الفلك", "ابن سينا"],
@@ -338,10 +344,16 @@ const examples = {
 };
 function syncDomains() {
   const kind = scopeMenu.value;
-  $("#used").hidden = !["all", "book"].includes(kind);
-  document.querySelectorAll("#popular [data-query]").forEach((button, i) => {
-    button.textContent = button.dataset.query = examples[kind][i];
-  });
+  const used = $("#used");
+  used.hidden = kind !== "book";
+  document
+    .querySelectorAll("#popular [data-query]")
+    .forEach((el) => el.remove());
+  for (const query of examples[kind]) {
+    const button = document.createElement("button");
+    button.textContent = button.dataset.query = query;
+    used.before(button);
+  }
 
   for (const el of document.querySelectorAll("[data-domain]"))
     el.setAttribute(
@@ -350,6 +362,7 @@ function syncDomains() {
     );
 }
 scopeMenu.addEventListener("change", syncDomains);
+syncDomains();
 const targets = setupTargets((kind) =>
   prefs.engines.some((e) => e.enabled && e.kind === kind),
 );
