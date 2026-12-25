@@ -1,3 +1,5 @@
+import { showActivity } from "./activity.js";
+import activityBackup from "./activity.json" with { type: "json" };
 import { broadcastGroups, broadcastLink, broadcastMeta } from "./broadcast.js";
 import broadcasts from "./broadcasts.json" with { type: "json" };
 import collections from "./collections.json" with { type: "json" };
@@ -256,6 +258,7 @@ export function setupIndexing() {
   panel.innerHTML = `<div class="row"><h2>حالة الفهرسة</h2><button data-page="الرئيسة">العودة للرئيسة</button></div>
  <p>تقيس النسبة السجلات المفهرسة من النطاق المبيّن لكل مصدر. تشير الشرطة (—) إلى بيانات غير متاحة أو مقياس لا ينطبق على البحث المباشر. التاريخ يخص آخر تحديث للفهرس. قد تظهر المؤسسة ضمن أكثر من مجموعة.</p>
  <details class="paceHelp"><summary>كيف تُحسب السرعة وموعد الاكتمال؟</summary><p>لفهرس المكتبة البريطانية نحسب صافي السجلات المضافة خلال آخر 24 ساعة حسب الدفعات المنشورة. لا نحتسب إعادة نشر العدد نفسه زيادةً. التاريخ تقريبي بتوقيت الإمارات. يتوقف التقدير بعد يوم دون قياس جديد. لبقية الفهارس تظهر سرعة معالجة آخر دفعة مقاسة بالثانية أو الدقيقة. يشمل الاكتمال النطاق الموضّح فقط. لا نُقدّر موعدًا عند غياب الإجمالي أو عدم وجود فهرسة متدرّجة. قد تتكرر السجلات بين إجمالي المصدر ومجموعات الدول.</p></details>
+ <section id="activity" aria-live="polite">جارٍ جلب حصيلة الفهرسة…</section>
  <div id="metrics"></div>
  <div class="indexTools"><label>اسم المصدر أو البلد<input type="search" id="indexQuery" placeholder="المكتبة البريطانية، بومباي، الهند…"></label>
  <label>حالة المصدر<select id="indexMode"><option value="">كل الحالات</option>${Object.entries(
@@ -307,6 +310,7 @@ export function setupIndexing() {
     $("#reloadIndex").disabled = true;
     $("#freshness").textContent = "جارٍ التحقق من آخر تحديث…";
     let failed = 0;
+    const activity = showActivity($("#activity"), activityBackup);
     try {
       if (!world.length)
         try {
@@ -354,6 +358,7 @@ export function setupIndexing() {
           }
         }),
       );
+      await activity;
       display({ ...data, broadcasts: await broadcastMeta() });
       $("#freshness").textContent = failed
         ? "تعذّر تحديث بعض البيانات. تظهر آخر نسخة مرفقة عند توفرها."

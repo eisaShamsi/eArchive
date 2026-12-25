@@ -4,8 +4,8 @@
       "official": 10,
       "related": 2214,
       "updated": "2026-12-25",
-      "officialSeconds": 2.1524,
-      "relatedSeconds": 3.2178,
+      "officialSeconds": 1.6727,
+      "relatedSeconds": 1.829,
       "relatedTotal": 2214
     },
     "british": {
@@ -1304,6 +1304,30 @@
       "total": 12862,
       "updated": "2026-12-25",
       "seconds": 44.5427
+    },
+    "museumofcomparativezoology": {
+      "count": 11506,
+      "total": 11506,
+      "updated": "2026-12-25",
+      "seconds": 44.6326
+    },
+    "libraryofvirginia": {
+      "count": 7384,
+      "total": 7384,
+      "updated": "2026-12-25",
+      "seconds": 40.5573
+    },
+    "toronto_public_library": {
+      "count": 604,
+      "total": 604,
+      "updated": "2026-12-25",
+      "seconds": 2.1765
+    },
+    "bplill": {
+      "count": 2933,
+      "total": 2933,
+      "updated": "2026-12-25",
+      "seconds": 8.8745
     }
   },
   "text": {
@@ -9598,6 +9622,118 @@
             "",
             "1948",
             312
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-36",
+        "volumes": [
+          [
+            "bombay",
+            "wbsl.8913",
+            "",
+            "1876",
+            156
+          ],
+          [
+            "bombay",
+            "wbsl.9070",
+            "",
+            "1875",
+            494
+          ],
+          [
+            "bombay",
+            "wbsl.9157",
+            "",
+            "1870",
+            552
+          ],
+          [
+            "bombay",
+            "workingplanrepor00bombrich",
+            "",
+            "1910",
+            130
+          ],
+          [
+            "bombay",
+            "yCKD_atharva-veda-samhita-with-the-commentary-of-shankaracharya-vol-2-edited-by-shank",
+            "",
+            "",
+            831
+          ],
+          [
+            "bombay",
+            "ziqm_nyaya-kosha-dictionary-of-nyaya-philosophy-terms-by-mahamahopadhyaya-bhimacharya",
+            "",
+            "",
+            1112
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-37",
+        "volumes": [
+          [
+            "bplill",
+            "17761876democrac00rile",
+            "",
+            "1876",
+            66
+          ],
+          [
+            "museumofcomparativezoology",
+            "5fishesachronolo00boul",
+            "",
+            "",
+            26
+          ],
+          [
+            "toronto_public_library",
+            "1881prizelistofa00nortuoft",
+            "",
+            "1881",
+            24
+          ],
+          [
+            "bplill",
+            "18studiesinpedal01buck",
+            "",
+            "1868",
+            42
+          ],
+          [
+            "libraryofvirginia",
+            "1928ThePeanut",
+            "",
+            "1928",
+            142
+          ],
+          [
+            "museumofcomparativezoology",
+            "AbbildungenneuetextSchl",
+            "",
+            "1837",
+            164
+          ],
+          [
+            "toronto_public_library",
+            "1897souvenirofmu00godfuoft",
+            "",
+            "1897",
+            48
+          ],
+          [
+            "libraryofvirginia",
+            "1929ThePeanut",
+            "",
+            "1929",
+            148
           ]
         ],
         "updated": "2026-12-25",

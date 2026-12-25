@@ -2177,3 +2177,26 @@ h1 {
 #resetMeaning {
   margin-bottom: 16px;
 }
+#activity {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:clamp(16px,3vw,30px);
+  margin:20px 0;
+}
+#activity .activityHeader, #activity li {
+  display:flex;
+  justify-content:space-between;
+  gap:6px 22px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+#activity h3, #activity p {margin:0}
+#activity .activityValue {margin-top:12px}
+#activity .activityValue bdi {font-size:clamp(30px,5vw,44px);font-weight:700}
+#activity progress {width:100%;height:16px;accent-color:var(--green);margin:6px 0}
+#activity summary {cursor:pointer;font-weight:bold;margin-top:12px}
+#activity ul {padding:0;max-width:680px}
+#activity li {border-bottom:1px solid var(--line);padding:4px 0}
+.directoryTools form { container-type: inline-size; }
+#archiveTerm::placeholder { font-size: clamp(12px, 6cqi, 16px); }

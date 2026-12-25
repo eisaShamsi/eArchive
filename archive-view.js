@@ -126,7 +126,7 @@ export function setupArchives() {
  <label>تصفية الدليل<input type="search" id="archiveFilter" placeholder="بومباي، مخطوطات، أرشيف عسكري"></label>
  <label>الدولة أو الإقليم<select id="archiveCountry"><option value="">كل البلدان</option><option value="gulf">دول مجلس التعاون الخليجي</option></select></label>
  <label>نوع المصدر<select id="archiveMode"><option value="all">كل المصادر</option><option value="featured">مصادر مختارة</option><option value="integrated">بحث مدمج</option><option value="query">رابط بحث مباشر</option><option value="countries">وثائق الدول في المصادر الدولية</option><option value="national">أرشيفات ومكتبات وطنية</option><option value="broadcast">الإذاعات والتلفزيون</option><option value="direct">مواقع المؤسسات</option><option value="custom">روابطي</option></select></label>
- <form action="./search.html" method="get"><input type="hidden" name="scope" value="records"><label>عبارة البحث في الفهارس<input name="q" required id="archiveTerm" type="search" maxlength="240" placeholder="مسقط أو Muscat"></label><button type="submit">بحث موحّد في الأرشيفات المدمجة</button></form>
+ <form action="./search.html" method="get"><input type="hidden" name="scope" value="records"><label>عبارة البحث في الفهارس<input name="q" required id="archiveTerm" type="search" maxlength="240" placeholder="الشارقة أو الشارجة أو Sharjah أو Sharga"></label><button type="submit">بحث موحّد في الأرشيفات المدمجة</button></form>
  </div><p id="worldStatus"></p>
  <div class="row"><strong role="status" id="archiveCount"></strong><button id="newArchive">＋ إضافة رابط</button></div>
  <div id="archiveList"></div><button id="archiveMore">عرض المزيد</button>`;

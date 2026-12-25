@@ -125,5 +125,9 @@
   "usnavalwarcollege":["كلية الحرب البحرية الأمريكية","US"],
   "royalasiaticsociety":["الجمعية الملكية الآسيوية لبريطانيا العظمى وأيرلندا","GB"],
   "americanmuseumnaturalhistory":["المتحف الأمريكي للتاريخ الطبيعي","US"],
-  "smithsonian":["مكتبات وأرشيفات مؤسسة سميثسونيان","US"]
+  "smithsonian":["مكتبات وأرشيفات مؤسسة سميثسونيان","US"],
+  "bplill":["الإعارة بين المكتبات · مكتبة بوسطن العامة","US"],
+  "libraryofvirginia":["مكتبة فرجينيا","US"],
+  "museumofcomparativezoology":["مكتبة إرنست ماير · متحف علم الحيوان المقارن بجامعة هارفارد","US"],
+  "toronto_public_library":["مكتبة تورونتو العامة","CA"]
 }
