@@ -2393,6 +2393,230 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-11",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.117798",
+     "General Report on the Administration of the Bombay Presidency, for the year 1865-66",
+     "1867",
+     556
+    ],
+    [
+     "bombay",
+     "india.history.resource.117799",
+     "Administration Report of Municipal Commissioner, for the City of Bombay, for the year 1900-1901; together with Annual Report of the Auditors Review of the Report by the Standing Committee of the Municipal Corporation",
+     "1901",
+     755
+    ],
+    [
+     "bombay",
+     "india.history.resource.15044",
+     "Report on the Police of the Bombay Presidency for 1858",
+     "1860",
+     100
+    ],
+    [
+     "bombay",
+     "india.history.resource.184",
+     "A Short History of the Bombay Presidency",
+     "1887",
+     432
+    ],
+    [
+     "bombay",
+     "india.history.resource.269",
+     "A Statistical Account of the Town and Island of Bombay in 3 Vol, Vol II",
+     "1894",
+     548
+    ],
+    [
+     "bombay",
+     "india.history.resource.34446",
+     "Report on the Working of the Criminal Tribes Act in the Bombay Presidency Part-I,For the Year Ending March 31St,1936",
+     "1936",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.34448",
+     "Report on the Working of the Criminal Tribes Act in the Bombay Presidency Part-I,For the Year Ending March 31St,1938",
+     "1938",
+     36
+    ],
+    [
+     "bombay",
+     "india.history.resource.34449",
+     "Annual Administration Report on the Working of the Criminal Tribes Act in the Province of Bombay for the Year 31st March 1939",
+     "1939",
+     38
+    ],
+    [
+     "bombay",
+     "india.history.resource.34450",
+     "Report on the Administration of Public Affairs in the Bombay Presidency for the Year 1856 - 57 Appendices Only",
+     "1857",
+     132
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-12",
+   "volumes": [
+    [
+     "scottishchurchhistorysociety",
+     "rschsv010p1drummond",
+     "The significance of the United Presbyterian Church",
+     "1950",
+     8
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-000541318-19361",
+     "Text-book of ophthalmology",
+     "1911",
+     312
+    ],
+    [
+     "pacifica",
+     "apr81wbaifolio00wbairich",
+     "WBAI folio",
+     "1981",
+     19
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv010p1gray",
+     "Chalmers and Gladstone, an unrecorded episode",
+     "1950",
+     12
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-002238774-19358",
+     "Breuiarius Ypochratis. [Latin medical notes beginning] Theorica est perfecta noticia rerum",
+     "1200",
+     173
+    ],
+    [
+     "pacifica",
+     "aprifolio1301967kpfkrich",
+     "KPFK folio",
+     "1960",
+     36
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-13",
+   "volumes": [
+    [
+     "fieldmuseumlibrary-texts",
+     "12thafricansmal00afri",
+     "The 12th African Small Mammal Symposium : scientific programme and abstracts : 12th ASMS, Le Domaine de l'Ermitage, Mantasoa, Madagascar, 12-17 April 2015",
+     "2015",
+     144
+    ],
+    [
+     "johnmkellyrare",
+     "1829lvangilemdit03gira",
+     "L'Évangile médité et distribué pour tous les jours de l'année : suivant la concorde des quatre évangélistes",
+     "1829",
+     586
+    ],
+    [
+     "fanfulla",
+     "bncr-to-00184052-1872-01-images",
+     "Fanfulla 1872-01",
+     "1872",
+     120
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_001",
+     "Teacher's Salaries. The just and the unjust!",
+     "",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_came",
+     "Program Summary of the International Southern Ocean Studies... National Science Foundation... March 1980",
+     "1980",
+     50
+    ],
+    [
+     "lbiarchives",
+     "abelesfamilycoll1350unse",
+     "Abeles Family Collection",
+     "",
+     25
+    ],
+    [
+     "irishhistory",
+     "abstractofpatent00irel",
+     "Abstract of the patent and miscellaneous rolls of chancery, inrolled during the reign of William the Fourth. 1830-1837",
+     "1838",
+     130
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "abbildungenundbejoha",
+     "Abbildungen und Beschreibungen merkwürdiger naturgeschichtlicher Gegenstände",
+     "1818",
+     150
+    ],
+    [
+     "johnmkellyrare",
+     "1842leprocession00cath",
+     "Le processionnal romain : a l'usage du diocese de Quebec",
+     "1842",
+     456
+    ],
+    [
+     "fanfulla",
+     "bncr-to-00184052-1872-02-images",
+     "Fanfulla 1872-02",
+     "1872",
+     112
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_002",
+     "Salaries! Which Path?",
+     "",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_ed-1322-26-97",
+     "Japaan Hopes to Double Its Government Spending on R&D... Division of Science Resources Studies, Issue Brief... U.S. Department of Education... June 13, 1997",
+     "1997",
+     4
+    ],
+    [
+     "lbiarchives",
+     "abmeldungausderl1439unse",
+     "Abmeldung aus der Lebensmittelversorgung.",
+     "",
+     4
+    ],
+    [
+     "irishhistory",
+     "accountofantisep00vica",
+     "An account of the antiseptic vaults beneath S. Michan's Church, Dublin, : read at the annual meeting of the Royal ArchÃ¦ological Institute of Great Britain and Ireland, at Leamington,",
+     "1888",
+     54
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
