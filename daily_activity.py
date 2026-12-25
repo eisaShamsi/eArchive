@@ -10,7 +10,7 @@ from audit_day import git, link
 
 FILES = {
     'catalogues': ['bl-*/rows-*.bin','british.bin','agda.bin','international.bin',
-                   'international-v2.bin','bombay.bin','holdings.bin',
+                   'international-v2.bin','collections/ebooks.bin','bombay.bin','holdings.bin',
                    'broadcasts/programmes.bin','broadcasts/shahid.bin'],
     'country-index': ['globalDocs.bin'],
     'text-index': ['frus*.bin'],
@@ -18,7 +18,10 @@ FILES = {
 
 
 def identifiers(path, rows):
-    if path == 'globalDocs.bin':
+    if path == 'collections/ebooks.bin':
+        for row in rows:
+            yield 'PG', row[0]
+    elif path == 'globalDocs.bin':
         for source, key, *_ in rows:
             if source.startswith('wb'):
                 yield 'link', link(key)

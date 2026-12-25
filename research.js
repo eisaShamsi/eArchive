@@ -63,7 +63,8 @@ export function supports(kind, scope, work) {
   if (kind === "wayback") return scope === "webhistory";
   if (
     kind === "international" &&
-    (scope === "report" || Object.hasOwn(specialties, scope))
+    (["report", "newspaper", "magazine", "ebook", "book"].includes(scope) ||
+      Object.hasOwn(specialties, scope))
   )
     return true;
   if (scope === "all" || kind === "json") return true;

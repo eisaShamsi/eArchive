@@ -370,6 +370,195 @@
    ],
    "updated": "2026-12-25",
    "shards": 32
+  },
+  {
+   "name": "part-local-5",
+   "volumes": [
+    [
+     "bombay",
+     "wbsl.19941",
+     "Gazetter Of The Bombay Presidency, Gujarat, Surat And Broach 1877 Vol. 2 Prepared Under The Orders Of Government",
+     "1877",
+     587
+    ],
+    [
+     "bombay",
+     "wbsl.20018",
+     "Bombay Government Regulations 1826-27",
+     "1827",
+     569
+    ],
+    [
+     "bombay",
+     "wbsl.20853",
+     "Report Of The Director Of Public Instruction In The Bombay Presidency For The Year 1877-78",
+     "1878",
+     107
+    ],
+    [
+     "bombay",
+     "wbsl.2197",
+     "Crop Experiments Bombay Presidency 1886-87",
+     "1886",
+     27
+    ],
+    [
+     "bombay",
+     "wbsl.2198",
+     "Crop Experiments Bombay Presidency 1887-88",
+     "1887",
+     58
+    ],
+    [
+     "bombay",
+     "wbsl.2199",
+     "Crop Experiments Bombay Presidency 1893-94",
+     "1893",
+     102
+    ],
+    [
+     "bombay",
+     "wbsl.2200",
+     "Crop Experiments Bombay Presidency 1894-95",
+     "1894",
+     97
+    ],
+    [
+     "bombay",
+     "wbsl.2201",
+     "Crop Experiments Bombay Presidency 1895-96",
+     "1895",
+     217
+    ],
+    [
+     "bombay",
+     "wbsl.260",
+     "General Report On The Administration Of The Bombay Presidency For The Year 1868-69",
+     "1868",
+     324
+    ],
+    [
+     "bombay",
+     "wbsl.261",
+     "General Report On The Administration Of The Bombay Presidency For The Year 1875-76",
+     "1876",
+     745
+    ],
+    [
+     "bombay",
+     "wbsl.2745",
+     "The Fodder Problem In The Bombay Presidency",
+     "",
+     27
+    ],
+    [
+     "bombay",
+     "wbsl.2906",
+     "Agricultural Engineering In The Bombay Presidency",
+     "",
+     31
+    ],
+    [
+     "bombay",
+     "wbsl.2915",
+     "Crop Experiments, Bombay Presidency 1885-86",
+     "1885",
+     29
+    ],
+    [
+     "bombay",
+     "wbsl.3200",
+     "Notes On Arboriculture In The Bombay Presidency",
+     "1884",
+     26
+    ],
+    [
+     "bombay",
+     "wbsl.3327",
+     "Crops Experiments, Bombay Presidency 1890-91",
+     "1890",
+     51
+    ],
+    [
+     "bombay",
+     "wbsl.3328",
+     "Crops Experiments, Bombay Presidency 1891-92",
+     "1891",
+     46
+    ],
+    [
+     "bombay",
+     "wbsl.4056",
+     "General Report And Tables Of The Population, Houses, And Enumerated In The Bombay Presidency On The 21st February 1872 Part 2 Census Of Bombay Presidency 1872",
+     "1875",
+     39
+    ],
+    [
+     "bombay",
+     "wbsl.4889",
+     "Census Of The Bombay Presidency, General Report On The Organisation, Method, Agency, Employed For Enumeration And Compilation Taken On 21st February 1872 Part 1",
+     "1875",
+     246
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 32
+  },
+  {
+   "name": "part-local-6",
+   "volumes": [
+    [
+     "fbis-reports-western-europe",
+     "micro_IA1176907_0696",
+     "FBIS Daily Report: West Europe, No. 015, 24 January 1994",
+     "1994",
+     76
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1640",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 191-211, October 1978",
+     "1978",
+     58
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.11",
+     "民報 1945.10.11",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue01021811ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     8
+    ],
+    [
+     "persian-literature-gems",
+     "0c0f481f-1224-4e51-8716-ca749a6ceb90",
+     "مورای فارسی",
+     "",
+     386
+    ],
+    [
+     "jpn-brochures",
+     "0001_20230107",
+     "22年下期 北陸新幹線で行く かに旅北陸",
+     "2022",
+     16
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "10resumo1943",
+     "Comércio Exterior do Brasil Resumo Mensal Janeiro a Outubro 1943-1945",
+     "1947",
+     42
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 32
   }
  ],
  "checked": {}

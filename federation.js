@@ -104,7 +104,11 @@ async function readIndex(kind) {
       const r = await fetch(
         "https://raw.githubusercontent.com/eisaShamsi/eArchive/" +
           (kind === "globalDocs" ? "country-index/" : "catalogues/") +
-          (kind === "international" ? "international-v2" : kind) +
+          (kind === "international"
+            ? "international-v2"
+            : kind === "ebooks"
+              ? "collections/ebooks"
+              : kind) +
           ".bin",
         {
           credentials: "omit",
@@ -145,10 +149,11 @@ async function readIndex(kind) {
     for (const [, , name, , id] of world) identifiers.set(id, name);
   }
   return data.map((row) => {
+    if (kind === "ebooks") row = ["ebooks", ...row];
     const text =
       kind === "globalDocs"
         ? globalText(row)
-        : kind === "international"
+        : kind === "international" || kind === "ebooks"
           ? row.slice(1).join(" ") + " " + collections[row[0]]?.[0]
           : kind === "holdings"
             ? row[1] + " " + identifiers.get(row[0])
@@ -163,7 +168,21 @@ function record(kind, row, lang) {
   if (kind === "globalDocs") return globalRecord(row);
   if (kind === "international") {
     const [id, key, title, author, year, language, subject] = row;
-    const report = collections[id]?.[2] === "report";
+    if (id === "ebooks")
+      return {
+        title,
+        author,
+        language,
+        format: "ebook",
+        category: subject || "كتاب إلكتروني",
+        source: collections[id][0],
+        summary: row[7]
+          ? "تاريخ إتاحة النسخة الرقمية في مشروع غوتنبرغ · " + row[7]
+          : "",
+        url: "https://www.gutenberg.org/ebooks/" + encodeURIComponent(key),
+      };
+    const medium = collections[id]?.[2];
+    const report = medium === "report";
     return {
       title:
         title === key && collections[id]
@@ -172,13 +191,15 @@ function record(kind, row, lang) {
       author,
       year,
       language,
-      format: report
-        ? "report"
-        : collections[id]?.[2] === "ms"
-          ? "manuscript"
-          : specialties[collections[id]?.[2]]
-            ? collections[id][2]
-            : "records",
+      format: ["newspaper", "magazine"].includes(medium)
+        ? medium
+        : report
+          ? "report"
+          : collections[id]?.[2] === "ms"
+            ? "manuscript"
+            : specialties[collections[id]?.[2]]
+              ? collections[id][2]
+              : "records",
       category:
         subject ||
         specialties[collections[id]?.[2]] ||
@@ -222,15 +243,35 @@ function record(kind, row, lang) {
 const manuscript =
   /(?:\b(?:mss?|manuscripts?|handschrift|codex|manuscrits?|manuscrito|manoscritto)\b|مخطوط|قسم المخطوطات|département des manuscrits)/i;
 async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
-  if (!cache.has(kind))
-    cache.set(
-      kind,
-      readIndex(kind).catch((e) => {
-        cache.delete(kind);
-        throw e;
-      }),
-    );
-  const index = await cache.get(kind);
+  const load = (key) => {
+    if (!cache.has(key))
+      cache.set(
+        key,
+        readIndex(key).catch((e) => {
+          cache.delete(key);
+          throw e;
+        }),
+      );
+    return cache.get(key);
+  };
+  const books =
+    kind === "international" &&
+    ["all", "book", "ebook", "records"].includes(scope) &&
+    (!options.allowed || options.allowed.has("ebooks"));
+  if (kind === "international" && !books && ["book", "ebook"].includes(scope))
+    return { rows: [] };
+  const onlyBooks =
+    books && (["book", "ebook"].includes(scope) || options.allowed?.size === 1);
+  let index = [];
+  if (!cursor) {
+    const keys = onlyBooks ? ["ebooks"] : books ? [kind, "ebooks"] : [kind];
+    const loaded = await Promise.allSettled(keys.map(load));
+    const valid = loaded
+      .filter((r) => r.status === "fulfilled")
+      .map((r) => r.value);
+    if (!valid.length) throw loaded[0].reason;
+    index = valid.length === 1 ? valid[0] : valid[0].concat(valid[1]);
+  }
   signal.throwIfAborted();
   const tokens = fold(text).split(" ").filter(Boolean);
   if (!tokens.length) return { rows: [] };
@@ -242,7 +283,8 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     index.filter(
       ({ row, words }) =>
         (kind !== "international" ||
-          (scope !== "report" && !Object.hasOwn(specialties, scope)) ||
+          (!["report", "newspaper", "magazine"].includes(scope) &&
+            !Object.hasOwn(specialties, scope)) ||
           collections[row[0]]?.[2] === scope) &&
         (kind !== "agda" ||
           scope === "all" ||

@@ -32,7 +32,9 @@ for (const [name, url, , , , kind, code] of archives) {
     name,
     code,
     kinds:
-      kind === "international" && collections[key]?.length === 2
+      kind === "international" &&
+      collections[key] &&
+      (collections[key].length < 4 || collections[key][3] === "texts")
         ? [kind, "fulltext"]
         : grouped[kind] || [kind],
   });

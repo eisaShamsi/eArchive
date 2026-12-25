@@ -64,7 +64,7 @@ jobs:
         if: env.FULL == 'true' || steps.load.outputs.advance == 'true'
         continue-on-error: true
         env:
-          PAGES: ${{ inputs.pages || '500' }}
+          PAGES: ${{ inputs.pages || '400' }}
         run: python3 update_catalogues.py ../data --source british --pages "$PAGES"
       - name: Publish British Library progress
         id: checkpoint
@@ -83,7 +83,7 @@ jobs:
           import json, sys
           state = json.load(open("catalogues.json"))["british"]
           # Only extend a complete, healthy batch. Never wrap around to a refresh.
-          if state["next"] == int(sys.argv[1])+500 and not any(p["start"] == state["next"] for p in state["parts"]):
+          if state["next"] == int(sys.argv[1])+400 and not any(p["start"] == state["next"] for p in state["parts"]):
               print("extend=true")
           PY
           fi
@@ -95,10 +95,10 @@ jobs:
             test "${{ steps.library.outcome }}" = success
           fi
 
-      - name: Use remaining half-hour slot for up to 250 new pages
+      - name: Use remaining half-hour slot for up to 400 new pages
         if: github.event_name == 'schedule' && steps.checkpoint.outputs.extend == 'true'
         run: |
-          python3 update_catalogues.py ../data --source british --pages 250
+          python3 update_catalogues.py ../data --source british --pages 400
           cd ../data
           git add catalogues.json bl-*
           if ! git diff --cached --quiet; then

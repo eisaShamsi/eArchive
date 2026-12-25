@@ -5,6 +5,7 @@ import gzip
 import re
 import sys
 import time
+from gutenberg import catalogue
 from update_catalogues import IA, fetch, today, clean, pack
 
 
@@ -48,6 +49,8 @@ def collect(key, media="texts"):
 def combine(out):
     rows = []
     for key in json.loads(Path("collections.json").read_text()):
+        if key == 'ebooks':
+            continue
         with gzip.open(out/(key+'.bin')) as file:
             rows.extend([[key,*r] for r in json.load(file)])
     pack(out.parent/'international-v2.bin',rows)
@@ -62,7 +65,7 @@ def run(out):
     for key, config in json.loads(Path('collections.json').read_text()).items():
         try:
             start = time.monotonic()
-            rows, total = collect(key, config[3] if len(config) > 3 else 'texts')
+            rows, total = catalogue() if key == "ebooks" else collect(key, config[3] if len(config) > 3 else 'texts')
             if len(rows) < stats.get(key,{}).get('count',0) * .95:
                 raise ValueError('Unexpected drop in records')
             pack(out/(key+'.bin'), rows)

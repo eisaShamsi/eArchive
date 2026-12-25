@@ -2,6 +2,7 @@ const day = 86400;
 const goal = 1_000_000;
 const fmt = (n) => n.toLocaleString("en-US");
 const sources = {
+  PG: "مشروع غوتنبرغ",
   BL: "المكتبة البريطانية",
   FRUS: "الوثائق الدبلوماسية الأمريكية",
   IA: "أرشيف الإنترنت، بما فيه بومباي",

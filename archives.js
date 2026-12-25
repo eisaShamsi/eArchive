@@ -464,11 +464,15 @@ export const archives = [
   ],
   ...Object.entries(collections).map(([id, [name, country, topic]]) => [
     name,
-    "https://archive.org/details/" + id,
+    id === "ebooks"
+      ? "https://www.gutenberg.org/ebooks"
+      : "https://archive.org/details/" + id,
     "مجموعة رقمية",
-    specialties[topic]
-      ? specialties[topic] + " · فهرس المواد المتاحة عبر أرشيف الإنترنت."
-      : "فهرس النصوص المنشورة ضمن المجموعة في أرشيف الإنترنت.",
+    id === "ebooks"
+      ? "فهرس الكتب الإلكترونية مع وصلة مباشرة إلى صفحة الكتاب وخيارات القراءة والتنزيل."
+      : specialties[topic]
+        ? specialties[topic] + " · فهرس المواد المتاحة عبر أرشيف الإنترنت."
+        : "فهرس النصوص المنشورة ضمن المجموعة في أرشيف الإنترنت.",
     null,
     "international",
     country,

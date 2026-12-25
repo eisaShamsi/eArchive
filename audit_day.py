@@ -49,6 +49,8 @@ def records(end):
             yield 'AGDA', row[0]
         for row in rows('international-v2.bin' if 'international-v2.bin' in files else 'international.bin'):
             yield 'IA', row[1]
+        for row in rows('collections/ebooks.bin'):
+            yield 'PG', row[0]
         for row in rows('bombay.bin'):
             if row[3]:
                 yield 'IA', row[3]

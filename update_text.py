@@ -103,6 +103,9 @@ def run(out, data, cache=None):
     path=out/'text.json'
     meta=json.loads(path.read_text()) if path.exists() else {'parts':[], 'checked':{}}
     known={v[1] for part in meta['parts'] for v in part['volumes']}
+    # The app already searches these packaged OCR postings.
+    local = json.loads(Path('local-ocr.json').read_text())
+    known.update(v[1] for part in local['parts'] for v in part['volumes'])
     now=int(time.time())
     queues=defaultdict(list)
     coverage = Counter(v[0] for part in meta['parts'] for v in part['volumes'])
@@ -120,7 +123,7 @@ def run(out, data, cache=None):
         buckets=[defaultdict(list) for _ in range(SHARDS)]
         volumes=[]
         size=0
-        limit = 125 if group == 'bombay' else 60 if group == 'frUS' else 24
+        limit = 200 if group == 'bombay' else 60 if group == 'frUS' else 24
         cap = 950000000 if group == 'bombay' else 350000000
         for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline):
             if time.monotonic()>deadline or size>cap: break

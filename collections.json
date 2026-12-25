@@ -146,5 +146,14 @@
   "arabicislamicbookscollection":["كتب الجماعة الإسلامية الأحمدية بالعربية",""],
   "jcbmexicoincunables":["المطبوعات المكسيكية المبكرة · مكتبة جون كارتر براون","US"],
   "japaneserarebooks":["الكتب اليابانية النادرة · جامعة بريغهام يونغ","US"],
-  "india-registers":["سجلات الهند · India Registers","IN"]
+  "india-registers":["سجلات الهند · India Registers","IN"],
+  "fbis-reports-western-europe":["تقارير رصد الإذاعات الأجنبية · أوروبا الغربية FBIS","US","report"],
+  "fbis-reports-latin-america":["تقارير رصد الإذاعات الأجنبية · أمريكا اللاتينية FBIS","US","report"],
+  "minbao-archive":["أرشيف صحيفة مينباو التايوانية · 民報","TW","newspaper"],
+  "jcbargentinagazeta":["صحيفة بوينس آيرس · مكتبة جون كارتر براون","US","newspaper"],
+  "memoriaestatisticadobrasil":["الذاكرة الإحصائية للبرازيل","BR"],
+  "revista-caras-y-caretas-argentina":["مجلة كاراس إي كاريتاس الأرجنتينية","AR","magazine"],
+  "persian-literature-gems":["مجموعة الأدب الفارسي",""],
+  "jpn-brochures":["كتيبات السفر اليابانية","JP"],
+  "ebooks":["مشروع غوتنبرغ · Project Gutenberg","US","ebook","catalogue"]
 }
