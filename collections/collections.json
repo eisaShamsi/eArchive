@@ -886,5 +886,58 @@
     "total": 79,
     "updated": "2026-12-25",
     "seconds": 1.6089
+  },
+  "fbis-reports-western-europe": {
+    "count": 14,
+    "total": 14,
+    "updated": "2026-12-25",
+    "seconds": 1.4117
+  },
+  "fbis-reports-latin-america": {
+    "count": 4697,
+    "total": 4697,
+    "updated": "2026-12-25",
+    "seconds": 11.718
+  },
+  "minbao-archive": {
+    "count": 495,
+    "total": 495,
+    "updated": "2026-12-25",
+    "seconds": 1.8557
+  },
+  "jcbargentinagazeta": {
+    "count": 697,
+    "total": 697,
+    "updated": "2026-12-25",
+    "seconds": 2.1137
+  },
+  "memoriaestatisticadobrasil": {
+    "count": 6708,
+    "total": 6708,
+    "updated": "2026-12-25",
+    "seconds": 22.6344
+  },
+  "revista-caras-y-caretas-argentina": {
+    "count": 2121,
+    "total": 2121,
+    "updated": "2026-12-25",
+    "seconds": 6.2902
+  },
+  "persian-literature-gems": {
+    "count": 84,
+    "total": 84,
+    "updated": "2026-12-25",
+    "seconds": 2.0277
+  },
+  "jpn-brochures": {
+    "count": 812,
+    "total": 812,
+    "updated": "2026-12-25",
+    "seconds": 4.911
+  },
+  "ebooks": {
+    "count": 78569,
+    "total": 78569,
+    "updated": "2026-12-25"
   }
 }
