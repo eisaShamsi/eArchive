@@ -981,7 +981,15 @@ html[data-temporary] footer:before {
     serif;
   margin: 5px 0 24px;
 }
+/* The flag is fixed artwork, independent of UI and accessibility palettes. */
 .about .uae {
+  color-scheme: only light;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  filter: none !important;
+  mix-blend-mode: normal;
+  border-radius: 0;
   display: block;
   margin: auto;
   width: 108px;

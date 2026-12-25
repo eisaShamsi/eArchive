@@ -891,7 +891,7 @@ function about() {
   dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
  <section class="about">
  <img src="./icon-192.png" alt="" width="62" height="62"><h3 dir="ltr">eArchive</h3>
- <svg class="uae" role="img" aria-label="علم دولة الإمارات العربية المتحدة" viewBox="0 0 12 6"><path fill="#009639" d="M0 0h12v2H0z"/><path fill="#fff" d="M0 2h12v2H0z"/><path fill="#000" d="M0 4h12v2H0z"/><path fill="#EF3340" d="M0 0h3v6H0z"/></svg>
+ <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
  <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b></p>
  </section>`;
   icons();
