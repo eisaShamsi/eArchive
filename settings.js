@@ -22,7 +22,12 @@ const kinds = {
   json: "واجهة بيانات JSON",
 };
 const themes = { classic: "أخضر الأرشيف", night: "ليلي", blue: "أزرق بحري" };
-const fonts = { default: "وزير", amiri: "أميري", system: "خط الجهاز" };
+const fonts = {
+  default: "دبي · Dubai",
+  vazir: "وزير",
+  amiri: "أميري",
+  system: "خط الجهاز",
+};
 export const prefs = {
   theme: "classic",
   currency: "AED",

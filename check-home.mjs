@@ -16,6 +16,28 @@ try {
   await p.waitForSelector("#discover button");
   await p.evaluate(async () => {
     await document.fonts.ready;
+    for (const weight of [300, 400, 500, 700]) {
+      const faces = await document.fonts.load(
+        weight + " 20px Dubai",
+        "أرشيف عيسى",
+      );
+      if (!faces.length || faces[0].status !== "loaded")
+        throw Error("Dubai " + weight);
+    }
+    for (const selector of [
+      "body",
+      "#brand",
+      "h1",
+      "#searchForm input",
+      "#scope",
+    ]) {
+      if (
+        !getComputedStyle(
+          document.querySelector(selector),
+        ).fontFamily.startsWith("Dubai")
+      )
+        throw Error(selector);
+    }
     await document.querySelector(".hero img").decode();
     const img = new Image();
     img.src = getComputedStyle(

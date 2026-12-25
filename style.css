@@ -11,7 +11,8 @@ body {
   background: #fbfaf6;
   color: #143b34;
   font:
-    16px "Vazirmatn Variable",
+    16px Dubai,
+    "Vazirmatn Variable",
     sans-serif;
 }
 button,
@@ -758,6 +759,13 @@ dialog a {
 }
 dialog time {
   font-size: 12px;
+}
+[data-font="vazir"] body {
+  font-family: "Vazirmatn Variable", sans-serif;
+}
+[data-font="default"]
+  :is(#brand, #brand small, h1, .paper, .fallback, .about h3) {
+  font-family: Dubai, "Vazirmatn Variable", sans-serif;
 }
 [data-font="amiri"] body {
   font-family: Amiri, serif;
@@ -1950,5 +1958,10 @@ h1 {
 @media (hover: hover) {
   .domains [data-domain="manuscript"]:hover span {
     transform: scale(1.2);
+  }
+}
+@media (max-width: 700px) {
+  [data-font="default"] h1 {
+    font-size: 7.35vw;
   }
 }
