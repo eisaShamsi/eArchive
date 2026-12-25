@@ -27,6 +27,7 @@ import "@fontsource-variable/vazirmatn";
 import "@fontsource/amiri/700.css";
 import {
   createIcons,
+  SlidersHorizontal,
   Bookmark,
   Search,
   ArrowLeft,
@@ -45,6 +46,7 @@ catalog.forEach((book) => book.offers.sort((a, b) => a[1] - b[1]));
 const icons = () =>
   createIcons({
     icons: {
+      SlidersHorizontal,
       Bookmark,
       Search,
       ArrowLeft,
@@ -66,8 +68,10 @@ const nav = $("nav"),
 const types = ["الرئيسية", "الكتب", "المجلات", "المطبوعات"];
 const categories = [...new Set(catalog.map((b) => b.category))];
 nav.innerHTML =
-  types.map((t) => `<button data-page="${t}">${t}</button>`).join("") +
-  `<div class="menu"><button id="cats" aria-expanded="false">التصنيفات ${icon("chevron-down")}</button><div hidden>${categories.map((t) => `<button data-page="${t}">${t}</button>`).join("")}</div></div>`;
+  `<button data-page="الرئيسية">الرئيسية</button>
+  <a href="#archives">دليل الأرشيفات</a>
+  <a href="#indexing">حالة الفهرسة</a>` +
+  `<div class="menu"><button id="cats" aria-expanded="false">التصنيفات ${icon("chevron-down")}</button><div hidden>${[...types.slice(1), ...categories].map((t) => `<button data-page="${t}">${t}</button>`).join("")}</div></div><button id="navAbout">حول</button>`;
 const menu = $(".menu div");
 let page = types[0],
   q = "",
@@ -291,6 +295,61 @@ const scopeMenu = $("#scope"),
 scopeMenu.innerHTML = Object.entries(scopes)
   .map(([k, v]) => `<option value="${k}">${v}</option>`)
   .join("");
+const domains = [
+  ["book", "الكتب والطبعات"],
+  ["manuscript", "المخطوطات"],
+  ["records", "الوثائق الأرشيفية"],
+  ["journal", "الدوريات والمجلات"],
+  ["thesis", "الرسائل العلمية"],
+  ["report", "التقارير"],
+];
+$(".domains").innerHTML = domains
+  .map(
+    ([id, label], i) =>
+      `<button data-domain="${id}" aria-pressed="false"><span aria-hidden="true" style="background-position:${100 - (i % 3) * 50}% ${i < 3 ? 0 : 100}%"></span>${label}</button>`,
+  )
+  .join("");
+const manuscriptCard = $('[data-domain="manuscript"]');
+manuscriptCard.title = "من جد وجد، ومن زرع حصد";
+manuscriptCard.setAttribute("aria-description", manuscriptCard.title);
+$("#extraDomains").innerHTML = Object.entries(scopes)
+  .filter(([id]) => !domains.some(([k]) => id === k))
+  .map(([id, name]) => `<button data-domain="${id}">${name}</button>`)
+  .join("");
+$("#showDomains").onclick = () => {
+  const extra = $("#extraDomains");
+  extra.hidden = !extra.hidden;
+  $("#showDomains").setAttribute("aria-expanded", String(!extra.hidden));
+};
+const examples = {
+  all: ["مسقط", "ابن خلدون", "خرائط بومباي"],
+  book: ["عمان عبر التاريخ", "المقدمة", "الزمن المفقود"],
+  ebook: ["ألف ليلة وليلة", "الأيام", "العبر"],
+  manuscript: ["الطب", "الفلك", "ابن سينا"],
+  records: ["مسقط", "دستور", "خرائط بومباي"],
+  journal: ["التاريخ", "الاقتصاد", "اللغة العربية"],
+  reference: ["لسان العرب", "معجم البلدان", "الموسوعات"],
+  military: ["الاستراتيجية", "التاريخ العسكري", "الملاحة"],
+  manual: ["التصوير", "الطيران", "الحاسوب"],
+  thesis: ["التعليم", "المياه", "الطاقة المتجددة"],
+  report: ["Oman", "Climate", "Education"],
+  center: ["جامعة الإمارات", "Oxford", "Cambridge"],
+  translations: ["الأمير الصغير", "The Hobbit", "البؤساء"],
+};
+function syncDomains() {
+  const kind = scopeMenu.value;
+  $("#used").hidden = !["all", "book"].includes(kind);
+  document.querySelectorAll("#popular [data-query]").forEach((button, i) => {
+    button.textContent = button.dataset.query = examples[kind][i];
+  });
+
+  for (const el of document.querySelectorAll("[data-domain]"))
+    el.setAttribute(
+      "aria-pressed",
+      String(el.dataset.domain === scopeMenu.value),
+    );
+}
+scopeMenu.addEventListener("change", syncDomains);
 const targets = setupTargets((kind) =>
   prefs.engines.some((e) => e.enabled && e.kind === kind),
 );
@@ -309,6 +368,7 @@ $("#clearAdvanced").onclick = () => {
   $("#filterError").textContent = "";
   languageMenu.value = "";
   scopeMenu.value = "all";
+  syncDomains();
   targets.restore();
   if (q && page === "نتائج البحث") $("#searchForm").requestSubmit();
 };
@@ -525,6 +585,7 @@ function go(
   work = config.work || "";
   language = config.language || "";
   scopeMenu.value = scope;
+  syncDomains();
   advanced = readFilters(config.advanced || {});
   plan = planFor(advanced);
   targets.restore(advanced);
@@ -575,6 +636,8 @@ function go(
 function render() {
   const expanded = $(".federationBar details")?.open;
   const home = page === types[0];
+  $("#discover").hidden = !home;
+  $("#journeys").hidden = !home;
   document
     .querySelectorAll("nav button,#saved")
     .forEach((e) =>
@@ -1031,15 +1094,26 @@ document.onclick = (e) => {
     limit = 30;
     render();
   }
+  if (btn.dataset.domain) {
+    scopeMenu.value = btn.dataset.domain;
+    scopeMenu.dispatchEvent(new Event("change", { bubbles: true }));
+    input.focus({ preventScroll: true });
+    $("#searchForm").scrollIntoView({ block: "center", behavior: "smooth" });
+    return;
+  }
   if (btn.id === "used") {
     go("نتائج البحث", "", true);
     $("main").scrollIntoView({ behavior: "smooth" });
-  } else if (btn.closest("#popular")) go(btn.textContent);
+  } else if (btn.dataset.query) {
+    input.value = btn.dataset.query;
+    $("#searchForm").requestSubmit();
+  }
   if (step) {
     offset = (offset + Number(step) + catalog.length) % catalog.length;
     render();
   }
-  if (btn.id === "about" || btn.id === "aboutPrefs") return about();
+  if (btn.id === "navAbout" || btn.id === "about" || btn.id === "aboutPrefs")
+    return about();
   if (btn.id === "settings") location.hash = "settings";
   if (btn.classList.contains("retry")) {
     if (!dialog.open) {

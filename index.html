@@ -50,8 +50,8 @@
     <section id="hero">
       <div class="wrap hero">
         <div class="intro">
-          <h1>اكتشف <em>كتابك القادم</em></h1>
-          <p>ابحث في كتب العالم ومخطوطاته ودورياته وأبحاثه، وقارن الأسعار.</p>
+          <h1>اكتشف <em>ذاكرة العالم</em></h1>
+          <p>ابحث في الكتب والمخطوطات والوثائق والأبحاث من حول العالم.</p>
           <div class="scopeBar">
             <select id="scope" aria-label="نوع المادة"></select
             ><select id="language" aria-label="لغة المادة">
@@ -80,25 +80,32 @@
               aria-controls="advanced"
               aria-expanded="false"
             >
-              بحث متقدم
+              <i data-lucide="sliders-horizontal"></i>بحث متقدم
             </button>
-            <a class="directoryLink" href="#archives">دليل الأرشيفات ↗</a
-            ><a class="directoryLink" href="#indexing">حالة الفهرسة</a>
           </div>
           <form id="searchForm">
             <i data-lucide="search"></i
             ><input
               type="search"
-              placeholder="عنوان، مؤلف، موضوع، مؤسسة أو ISBN"
+              placeholder="عنوان، مؤلف، موضوع أو رقم مرجعي…"
               aria-label="البحث"
             /><button>بحث</button>
           </form>
           <div id="popular">
-            الأكثر بحثًا <button>روايات</button><button>علم النفس</button
-            ><button>تطوير الذات</button><button id="used">كتب مستعملة</button>
+            <span>جرّب البحث عن</span>
+            <button data-query="مسقط">مسقط</button>
+            <button data-query="ابن خلدون">ابن خلدون</button>
+            <button data-query="خرائط بومباي">خرائط بومباي</button>
+            <button id="used">كتب مستعملة</button>
           </div>
         </div>
-        <img src="./hero.webp" alt="" />
+        <img
+          src="./atlas.webp"
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          alt=""
+        />
       </div>
     </section>
     <section class="wrap" id="advanced" hidden>
@@ -107,7 +114,7 @@
         <button id="clearAdvanced">مسح التصفية</button>
       </div>
       <p>
-        اختر نوع المادة واللغة أعلى شريط البحث. تحدّد السنوات تاريخ النشر أو
+        اختر نوع المادة واللغة بجوار شريط البحث. تحدّد السنوات تاريخ النشر أو
         الفترة التي تغطيها الوثيقة. تُستبعد السجلات التي تفتقر إلى البيانات
         المطلوبة.
       </p>
@@ -176,6 +183,20 @@
       </div>
     </section>
     <main class="wrap">
+      <section id="discover" aria-labelledby="discoverTitle" hidden>
+        <div class="bar">
+          <h3 id="discoverTitle">استكشف حسب المجال</h3>
+          <button
+            id="showDomains"
+            aria-controls="extraDomains"
+            aria-expanded="false"
+          >
+            كل المجالات <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+        <div class="domains"></div>
+        <div id="extraDomains" hidden></div>
+      </section>
       <div class="bar">
         <h2></h2>
         <div id="controls"></div>
@@ -183,6 +204,27 @@
       <div id="online" role="status"></div>
       <div id="grid"></div>
       <button hidden id="more">عرض المزيد</button>
+      <section id="journeys" aria-labelledby="journeysTitle" hidden>
+        <h2 id="journeysTitle">جولات في الأرشيف</h2>
+        <div>
+          <a href="./search.html?scope=records&amp;archives=unAE&amp;q=خطاب"
+            ><span><small>الأمم المتحدة</small>كلمات وفد الإمارات</span
+            ><i data-lucide="arrow-left"></i
+          ></a>
+          <a
+            href="./search.html?scope=records&amp;archives=agda,bombay&amp;q=مسقط"
+            ><span
+              ><small>أرشيف الخليج العربي وأرشيف بومباي</small>مسقط في الوثائق
+              التاريخية</span
+            ><i data-lucide="arrow-left"></i
+          ></a>
+          <a
+            href="./search.html?scope=records&amp;archives=ccAE,ccOM,ccKW,ccBH,ccQA,ccSA&amp;q=دستور"
+            ><span><small>مشروع Constitute</small>دساتير دول الخليج</span
+            ><i data-lucide="arrow-left"></i
+          ></a>
+        </div>
+      </section>
     </main>
     <footer>
       أرشيف عيسى &nbsp; · &nbsp; eArchive · الإمارات العربية المتحدة
