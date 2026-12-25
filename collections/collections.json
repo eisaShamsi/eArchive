@@ -358,5 +358,173 @@
     "total": 41,
     "updated": "2026-12-25",
     "seconds": 1.3823
+  },
+  "newjerseymaps": {
+    "count": 27,
+    "total": 27,
+    "updated": "2026-12-25",
+    "seconds": 1.443
+  },
+  "usgs_co": {
+    "count": 1938,
+    "total": 1938,
+    "updated": "2026-12-25",
+    "seconds": 1.7698
+  },
+  "satellite_images": {
+    "count": 786,
+    "total": 786,
+    "updated": "2026-12-25",
+    "seconds": 1.7698
+  },
+  "wcw_ap": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25",
+    "seconds": 1.3702
+  },
+  "britishpatents": {
+    "count": 6,
+    "total": 6,
+    "updated": "2026-12-25",
+    "seconds": 1.5328
+  },
+  "edison-patent": {
+    "count": 1093,
+    "total": 1093,
+    "updated": "2026-12-25",
+    "seconds": 1.7433
+  },
+  "1800_census": {
+    "count": 52,
+    "total": 52,
+    "updated": "2026-12-25",
+    "seconds": 1.4989
+  },
+  "ontariovitalstats": {
+    "count": 102,
+    "total": 102,
+    "updated": "2026-12-25",
+    "seconds": 1.4149
+  },
+  "pub_foreign-relations-of-the-united-states": {
+    "count": 98,
+    "total": 98,
+    "updated": "2026-12-25",
+    "seconds": 1.4763
+  },
+  "wwi-pamphlets": {
+    "count": 398,
+    "total": 398,
+    "updated": "2026-12-25",
+    "seconds": 1.5834
+  },
+  "aruba-guera": {
+    "count": 138,
+    "total": 138,
+    "updated": "2026-12-25",
+    "seconds": 1.466
+  },
+  "unroralhistory": {
+    "count": 245,
+    "total": 245,
+    "updated": "2026-12-25",
+    "seconds": 1.7193
+  },
+  "iowaoralhistoryproject": {
+    "count": 102,
+    "total": 102,
+    "updated": "2026-12-25",
+    "seconds": 1.4696
+  },
+  "bcgazette": {
+    "count": 6558,
+    "total": 6558,
+    "updated": "2026-12-25",
+    "seconds": 7.2759
+  },
+  "pemlogbooks": {
+    "count": 338,
+    "total": 338,
+    "updated": "2026-12-25",
+    "seconds": 1.6507
+  },
+  "newbedfordfreemaritimelogbooksandjournals": {
+    "count": 454,
+    "total": 454,
+    "updated": "2026-12-25",
+    "seconds": 1.9189
+  },
+  "slmtradecatalogues": {
+    "count": 545,
+    "total": 545,
+    "updated": "2026-12-25",
+    "seconds": 1.7045
+  },
+  "webarchivedatasets": {
+    "count": 5,
+    "total": 5,
+    "updated": "2026-12-25",
+    "seconds": 1.5221
+  },
+  "covid19webarchive": {
+    "count": 99,
+    "total": 99,
+    "updated": "2026-12-25",
+    "seconds": 1.52
+  },
+  "clevelandart": {
+    "count": 38602,
+    "total": 38602,
+    "updated": "2026-12-25",
+    "seconds": 147.9923
+  },
+  "canadastatsreview": {
+    "count": 99,
+    "total": 99,
+    "updated": "2026-12-25",
+    "seconds": 1.4547
+  },
+  "averylibrarytradecatalogs": {
+    "count": 4034,
+    "total": 4034,
+    "updated": "2026-12-25",
+    "seconds": 8.1073
+  },
+  "bankofcanadastats": {
+    "count": 38,
+    "total": 38,
+    "updated": "2026-12-25",
+    "seconds": 1.428
+  },
+  "usda-agriculturalstatistics": {
+    "count": 58,
+    "total": 58,
+    "updated": "2026-12-25",
+    "seconds": 1.4365
+  },
+  "nasa-3d-resources": {
+    "count": 94,
+    "total": 94,
+    "updated": "2026-12-25",
+    "seconds": 1.4665
+  },
+  "aruba3d": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-25",
+    "seconds": 1.3399
+  },
+  "harwooddiaries": {
+    "count": 14,
+    "total": 14,
+    "updated": "2026-12-25",
+    "seconds": 1.4775
+  },
+  "Ila-thiell-letters": {
+    "count": 99,
+    "total": 99,
+    "updated": "2026-12-25",
+    "seconds": 1.454
   }
 }
