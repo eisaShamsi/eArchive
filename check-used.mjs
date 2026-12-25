@@ -63,6 +63,7 @@ try {
     directory.length,
   );
   assert.equal(await page.evaluate(() => document.body.scrollWidth), 360);
+  await page.waitForSelector(".retry:enabled", { timeout: 45000 });
   await page.locator(".item").first().click();
   assert.match(await page.locator("dialog").innerText(), /\u20C3/);
   assert.equal(
