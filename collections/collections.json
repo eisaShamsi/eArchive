@@ -838,5 +838,53 @@
     "total": 27540,
     "updated": "2026-12-25",
     "seconds": 57.076
+  },
+  "thomasfisherarabic": {
+    "count": 499,
+    "total": 500,
+    "updated": "2026-12-25",
+    "seconds": 1.8241
+  },
+  "mcgilluniversityarabiccalligraphy": {
+    "count": 289,
+    "total": 289,
+    "updated": "2026-12-25",
+    "seconds": 2.132
+  },
+  "fbis-reports-middle-east-africa": {
+    "count": 2520,
+    "total": 2520,
+    "updated": "2026-12-25",
+    "seconds": 3.4965
+  },
+  "arabicislamicbookscollection": {
+    "count": 248,
+    "total": 248,
+    "updated": "2026-12-25",
+    "seconds": 2.3322
+  },
+  "fbis-reports-near-east-south-asia": {
+    "count": 2307,
+    "total": 2307,
+    "updated": "2026-12-25",
+    "seconds": 5.3378
+  },
+  "jcbmexicoincunables": {
+    "count": 102,
+    "total": 102,
+    "updated": "2026-12-25",
+    "seconds": 1.7094
+  },
+  "japaneserarebooks": {
+    "count": 148,
+    "total": 148,
+    "updated": "2026-12-25",
+    "seconds": 1.602
+  },
+  "india-registers": {
+    "count": 79,
+    "total": 79,
+    "updated": "2026-12-25",
+    "seconds": 1.6089
   }
 }
