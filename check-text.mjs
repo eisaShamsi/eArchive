@@ -140,6 +140,9 @@ try {
   await card.locator(icon).waitFor();
   if (process.env.LIVE) {
     for (const [id, q, match] of [
+      ["pacifica", "Samori Marksman", "apr81wbaifolio00wbairich/page/n4/"],
+      ["scottishchurchhistorysociety", "Drummond Presbyterian", "rschsv010p1drummond/page/n0/"],
+      ["bombay", "intestates heirs", "india.history.resource.34450/page/n2/"],
       [
         "ocul_govinfocommunity",
         "grant entitlements",

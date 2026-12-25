@@ -45,6 +45,10 @@
         [
           1798198947,
           492000
+        ],
+        [
+          1798200969,
+          524800
         ]
       ],
       "parts": [
@@ -166,10 +170,17 @@
           "count": 35000,
           "shards": 128,
           "updated": "2026-12-25"
+        },
+        {
+          "start": 4921,
+          "end": 5248,
+          "count": 32800,
+          "shards": 128,
+          "updated": "2026-12-25"
         }
       ],
       "total": 2431178,
-      "next": 4921,
+      "next": 5249,
       "updated": "2026-12-25"
     }
   },
@@ -1121,6 +1132,66 @@
       "total": 592,
       "updated": "2026-12-25",
       "seconds": 2.3379
+    },
+    "scottishchurchhistorysociety": {
+      "count": 576,
+      "total": 576,
+      "updated": "2026-12-25",
+      "seconds": 2.0624
+    },
+    "mcgilluniversityosler": {
+      "count": 1933,
+      "total": 1933,
+      "updated": "2026-12-25",
+      "seconds": 4.9221
+    },
+    "pacifica": {
+      "count": 1764,
+      "total": 1764,
+      "updated": "2026-12-25",
+      "seconds": 2.4309
+    },
+    "fieldmuseumlibrary-texts": {
+      "count": 1546,
+      "total": 1546,
+      "updated": "2026-12-25",
+      "seconds": 2.2997
+    },
+    "johnmkellyrare": {
+      "count": 1351,
+      "total": 1351,
+      "updated": "2026-12-25",
+      "seconds": 6.1866
+    },
+    "fanfulla": {
+      "count": 344,
+      "total": 344,
+      "updated": "2026-12-25",
+      "seconds": 1.5578
+    },
+    "nationalunionofwomenteachers": {
+      "count": 420,
+      "total": 420,
+      "updated": "2026-12-25",
+      "seconds": 1.6954
+    },
+    "ns-reports": {
+      "count": 552,
+      "total": 552,
+      "updated": "2026-12-25",
+      "seconds": 1.5556
+    },
+    "lbiarchives": {
+      "count": 866,
+      "total": 866,
+      "updated": "2026-12-25",
+      "seconds": 1.9052
+    },
+    "irishhistory": {
+      "count": 791,
+      "total": 791,
+      "updated": "2026-12-25",
+      "seconds": 2.0038
     }
   },
   "text": {
@@ -3514,6 +3585,230 @@
             "",
             "1878",
             664
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-11",
+        "volumes": [
+          [
+            "bombay",
+            "india.history.resource.117798",
+            "",
+            "1867",
+            556
+          ],
+          [
+            "bombay",
+            "india.history.resource.117799",
+            "",
+            "1901",
+            755
+          ],
+          [
+            "bombay",
+            "india.history.resource.15044",
+            "",
+            "1860",
+            100
+          ],
+          [
+            "bombay",
+            "india.history.resource.184",
+            "",
+            "1887",
+            432
+          ],
+          [
+            "bombay",
+            "india.history.resource.269",
+            "",
+            "1894",
+            548
+          ],
+          [
+            "bombay",
+            "india.history.resource.34446",
+            "",
+            "1936",
+            40
+          ],
+          [
+            "bombay",
+            "india.history.resource.34448",
+            "",
+            "1938",
+            36
+          ],
+          [
+            "bombay",
+            "india.history.resource.34449",
+            "",
+            "1939",
+            38
+          ],
+          [
+            "bombay",
+            "india.history.resource.34450",
+            "",
+            "1857",
+            132
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-12",
+        "volumes": [
+          [
+            "scottishchurchhistorysociety",
+            "rschsv010p1drummond",
+            "",
+            "1950",
+            8
+          ],
+          [
+            "mcgilluniversityosler",
+            "McGillLibrary-000541318-19361",
+            "",
+            "1911",
+            312
+          ],
+          [
+            "pacifica",
+            "apr81wbaifolio00wbairich",
+            "",
+            "1981",
+            19
+          ],
+          [
+            "scottishchurchhistorysociety",
+            "rschsv010p1gray",
+            "",
+            "1950",
+            12
+          ],
+          [
+            "mcgilluniversityosler",
+            "McGillLibrary-002238774-19358",
+            "",
+            "1200",
+            173
+          ],
+          [
+            "pacifica",
+            "aprifolio1301967kpfkrich",
+            "",
+            "1960",
+            36
+          ]
+        ],
+        "updated": "2026-12-25",
+        "shards": 128
+      },
+      {
+        "name": "part-13",
+        "volumes": [
+          [
+            "fieldmuseumlibrary-texts",
+            "12thafricansmal00afri",
+            "",
+            "2015",
+            144
+          ],
+          [
+            "johnmkellyrare",
+            "1829lvangilemdit03gira",
+            "",
+            "1829",
+            586
+          ],
+          [
+            "fanfulla",
+            "bncr-to-00184052-1872-01-images",
+            "",
+            "1872",
+            120
+          ],
+          [
+            "nationalunionofwomenteachers",
+            "ucl_uwtd104_001",
+            "",
+            "",
+            4
+          ],
+          [
+            "ns-reports",
+            "ns-reports_came",
+            "",
+            "1980",
+            50
+          ],
+          [
+            "lbiarchives",
+            "abelesfamilycoll1350unse",
+            "",
+            "",
+            25
+          ],
+          [
+            "irishhistory",
+            "abstractofpatent00irel",
+            "",
+            "1838",
+            130
+          ],
+          [
+            "fieldmuseumlibrary-texts",
+            "abbildungenundbejoha",
+            "",
+            "1818",
+            150
+          ],
+          [
+            "johnmkellyrare",
+            "1842leprocession00cath",
+            "",
+            "1842",
+            456
+          ],
+          [
+            "fanfulla",
+            "bncr-to-00184052-1872-02-images",
+            "",
+            "1872",
+            112
+          ],
+          [
+            "nationalunionofwomenteachers",
+            "ucl_uwtd104_002",
+            "",
+            "",
+            4
+          ],
+          [
+            "ns-reports",
+            "ns-reports_ed-1322-26-97",
+            "",
+            "1997",
+            4
+          ],
+          [
+            "lbiarchives",
+            "abmeldungausderl1439unse",
+            "",
+            "",
+            4
+          ],
+          [
+            "irishhistory",
+            "accountofantisep00vica",
+            "",
+            "1888",
+            54
           ]
         ],
         "updated": "2026-12-25",
