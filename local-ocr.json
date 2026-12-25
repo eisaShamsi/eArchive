@@ -1,0 +1,68 @@
+{
+ "parts": [
+  {
+   "name": "part-local",
+   "volumes": [
+    [
+     "canadianpamphlets",
+     "100glimpsesoftor00unse",
+     "100 glimpses of Toronto : Queen City of Canada",
+     "1904",
+     52
+    ],
+    [
+     "universityofglasgow",
+     "b21449211",
+     "Ein Hospital im Mittelalter : Beitrag zu der Geschichte der Wohlth‚Ä∞tigkeitsstiftungen / entworfen von Dr. Heinrich Wilhelm Bensen",
+     "1853",
+     430
+    ],
+    [
+     "ubclibrary",
+     "100jahretechnisc00stut",
+     "100 jahre Technische hochschule, Stuttgart. Zur jubiläumsfeier 15.-18. mai 1929",
+     "1929",
+     160
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1764_Shenstone_A927.1",
+     "Shenstone",
+     "1764",
+     378
+    ],
+    [
+     "canadianpamphlets",
+     "100glimpsesoftor00unse_0",
+     "100 glimpses of Toronto : Queen City of Canada.",
+     "1920",
+     52
+    ],
+    [
+     "universityofglasgow",
+     "b21449235",
+     "On some of the medico-legal relations of the habit of intemperance / by Robert Christison",
+     "1861",
+     470
+    ],
+    [
+     "ubclibrary",
+     "15predictedevent00baxt",
+     "15 predicted events from 1892 until the end of this age on April 11, 1901",
+     "1887",
+     48
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1764_Shenstone_A927.2",
+     "Shenstone",
+     "1764",
+     406
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 1
+  }
+ ],
+ "checked": {}
+}

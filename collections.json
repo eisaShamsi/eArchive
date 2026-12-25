@@ -129,5 +129,9 @@
   "bplill":["الإعارة بين المكتبات · مكتبة بوسطن العامة","US"],
   "libraryofvirginia":["مكتبة فرجينيا","US"],
   "museumofcomparativezoology":["مكتبة إرنست ماير · متحف علم الحيوان المقارن بجامعة هارفارد","US"],
-  "toronto_public_library":["مكتبة تورونتو العامة","CA"]
+  "toronto_public_library":["مكتبة تورونتو العامة","CA"],
+  "canadianpamphlets":["مجموعة المنشورات والملصقات الكندية","CA"],
+  "universityofglasgow":["مكتبة جامعة غلاسكو","GB"],
+  "ubclibrary":["مكتبة جامعة كولومبيا البريطانية","CA"],
+  "darwin-online":["أرشيف داروين الرقمي","SG"]
 }

@@ -81,6 +81,10 @@
         [
           1798214654,
           785000
+        ],
+        [
+          1798216804,
+          835000
         ]
       ],
       "parts": [
@@ -265,10 +269,17 @@
           "count": 40000,
           "shards": 128,
           "updated": "2026-12-25"
+        },
+        {
+          "start": 7851,
+          "end": 8350,
+          "count": 50000,
+          "shards": 128,
+          "updated": "2026-12-25"
         }
       ],
       "total": 2431178,
-      "next": 7851,
+      "next": 8351,
       "updated": "2026-12-25"
     }
   },
@@ -1328,6 +1339,30 @@
       "total": 2933,
       "updated": "2026-12-25",
       "seconds": 8.8745
+    },
+    "canadianpamphlets": {
+      "count": 2402,
+      "total": 2402,
+      "updated": "2026-12-25",
+      "seconds": 4.6064
+    },
+    "universityofglasgow": {
+      "count": 5391,
+      "total": 5391,
+      "updated": "2026-12-25",
+      "seconds": 15.7231
+    },
+    "ubclibrary": {
+      "count": 3764,
+      "total": 3764,
+      "updated": "2026-12-25",
+      "seconds": 10.5493
+    },
+    "darwin-online": {
+      "count": 769,
+      "total": 770,
+      "updated": "2026-12-25",
+      "seconds": 2.0822
     }
   },
   "text": {

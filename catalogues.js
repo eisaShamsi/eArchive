@@ -1,3 +1,4 @@
+import { textParts } from "./local-ocr.js";
 import collections from "./collections.json" with { type: "json" };
 import { matches } from "./advanced.js";
 const base =
@@ -200,9 +201,9 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
   if (!terms.length) return { rows: [] };
   if (!cursor) {
     const meta = await get(root + (laws ? "law.json" : "text.json"), signal);
-    const parts = meta.parts.filter(
-      (part) =>
-        !allowed || part.volumes.some(([source]) => allowed.has(source)),
+    const available = laws ? meta.parts : textParts(meta.parts);
+    const parts = available.filter(
+      (part) => !allowed || part.volumes.some((v) => v && allowed.has(v[0])),
     );
     cursor = { parts, next: 0, hits: [], missing: 0 };
   }
@@ -213,7 +214,8 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
     next += batch.length;
     const found = await mapLimit(batch, async (part) => {
       try {
-        if (!/^part-\d+$/.test(part.name)) throw Error();
+        if (part.name !== "part-local" && !/^part-\d+$/.test(part.name))
+          throw Error();
         const files = new Map();
         let matches;
         for (const term of terms) {
@@ -226,7 +228,9 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
               files.set(
                 bucket,
                 await get(
-                  folder + part.name + "/" + bucket + ".bin",
+                  !laws && part.name === "part-local"
+                    ? "./indices/ocr-20261225.bin"
+                    : folder + part.name + "/" + bucket + ".bin",
                   signal,
                   true,
                 ),
@@ -234,7 +238,10 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
             const index = files.get(bucket);
             if (Object.hasOwn(index, variant))
               for (const [v, positions] of index[variant])
-                if (!allowed || allowed.has(part.volumes[v][0]))
+                if (
+                  part.volumes[v] &&
+                  (!allowed || allowed.has(part.volumes[v][0]))
+                )
                   for (const pos of positions) ids.add(v + ":" + pos);
           }
           matches = matches ? matches.filter((id) => ids.has(id)) : [...ids];

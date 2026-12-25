@@ -1,3 +1,4 @@
+import { textParts } from "./local-ocr.js";
 import { showActivity } from "./activity.js";
 import activityBackup from "./activity.json" with { type: "json" };
 import { broadcastGroups, broadcastLink, broadcastMeta } from "./broadcast.js";
@@ -185,8 +186,12 @@ function rows(data, world) {
       count ? { count, updated: data.holdings.updated } : {},
     );
   }
+  const coverage = textParts(data.text.parts).map((p) => ({
+    ...p,
+    volumes: p.volumes.filter(Boolean),
+  }));
   const textSources = new Set(
-    data.text.parts.flatMap((p) => p.volumes.map(([id]) => id)),
+    coverage.flatMap((p) => p.volumes.map(([id]) => id)),
   );
   for (const [key, label, url, unit] of [
     ...[...textSources]
@@ -210,9 +215,7 @@ function rows(data, world) {
       "وثيقة",
     ],
   ]) {
-    const parts = data.text.parts.filter((p) =>
-      p.volumes.some(([id]) => id === key),
-    );
+    const parts = coverage.filter((p) => p.volumes.some(([id]) => id === key));
     const volumes = parts
       .flatMap((p) => p.volumes)
       .filter(([id]) => id === key);

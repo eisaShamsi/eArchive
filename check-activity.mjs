@@ -1,19 +1,34 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
-import { measure } from "./activity.js";
+import { measure, baseline } from "./activity.js";
 const through = 10 * 86400;
-const result = measure({
-  through,
-  batches: [
-    [through - 2 * 86400, { IA: 5 }],
-    [through - 86400, { BL: 10 }],
-    [through - 86399, { IA: 11 }],
-    [through, { BL: 4 }],
-  ],
-});
+const result = measure(
+  {
+    through,
+    batches: [
+      [through - 2 * 86400, { IA: 5 }],
+      [through - 86400, { BL: 10 }],
+      [through - 86399, { IA: 11 }],
+      [through, { BL: 4 }],
+    ],
+  },
+  through - 2 * 86400 - 1,
+);
 assert.deepEqual(result.totals.slice(0, 3), [15, 10, 5]);
 assert.equal(result.complete, 2);
 assert.throws(() => measure({ through, batches: [[through, { BL: -1 }]] }));
+const firstDay = measure({
+  through: baseline + 3600,
+  batches: [
+    [baseline - 10, { BL: 90 }],
+    [baseline, { IA: 10 }],
+    [baseline + 1, { BL: 5 }],
+  ],
+});
+assert.equal(firstDay.totals[0], 5);
+assert.equal(firstDay.excluded, 100);
+assert.equal(firstDay.complete, 0);
+assert.equal(firstDay.current.has("IA"), false);
 const b = await chromium.launch({
   executablePath: "/usr/bin/chromium",
   args: ["--no-sandbox"],
@@ -39,7 +54,7 @@ try {
     (await p.locator("#activity .activityValue bdi").innerText()).length,
   );
   await p.click("#activity summary");
-  assert.ok((await p.locator("#activity li").count()) > 0);
+  assert.match(await p.innerText("#activity"), /أول لقطة للعدّاد/);
   assert.equal(await p.evaluate(() => document.body.scrollWidth), 360);
   await p.goto(base + "/#archives");
   await p.waitForSelector("#archiveTerm");
