@@ -21391,6 +21391,867 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-66",
+   "volumes": [
+    [
+     "bombay",
+     "reportsanitaryc00workgoog",
+     "Report of the sanitary commission [afterw.] Annual report of the sanitary ...",
+     "1876",
+     439
+    ],
+    [
+     "bombay",
+     "reportsanitaryc01unkngoog",
+     "Report of the sanitary commission [afterw.] Annual report of the sanitary ...",
+     "1864",
+     444
+    ],
+    [
+     "bombay",
+     "reportuponentom00agrigoog",
+     "Report Upon the Entomological Work Conducted in the District",
+     "1908",
+     40
+    ],
+    [
+     "bombay",
+     "revisionofflorao00blat",
+     "Revision of the flora of the Bombay presidency",
+     "1900",
+     356
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.149856",
+     "I. Accounts (1994-95) of the Bombay Port Trust, Bombay and Visakhapatnam Port Trust, Visakhapatnam., II. Notifications of the Ministry of Surface Transport., III. Report and Accounts (1993-94) and (1994-95) of the Indian Road Cons",
+     "1995",
+     5
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.183208",
+     "Supply of substandard medicines to Bombay Municipal Corporation (25-Aug-1993)",
+     "1993",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.202760",
+     "Re: Murder of corporator of Bombay Municipal Corporation (25-Aug-1994)",
+     "1994",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.205609",
+     "Demand of land by Bombay Municipal Corporation (18-Aug-1994)",
+     "1994",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.216483",
+     "Non-Payment of dues to Bombay Port Trust (8-Jul-1992)",
+     "1992",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.225799",
+     "I. Accounts (1990-91) of the Visakhapatnam Port Trust and Bombay Port Trust and related papers., II Report and Accounts (1990-91) of the National Institute for the Training of Highway Engineers, New Delhi and related papers., III.",
+     "1992",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.233524",
+     "I. Report and Accounts (1990-91) of the Cochin Dock Labour Board, Kochi and Related papers. II. Administration Reports (1990-91) of the Bombay Port Trust and Madras Port trust and related papers. III. Notifications of the Ministry",
+     "1991",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.251477",
+     "I. Report and Accounts (1987-88) of the Hooghly Dock and Port Engineers Limited,Calcutta and related papers.,II. The Merchant Shipping (Prevention of Collisions at Sea) Amendment Regulations, 1990.,III. Bombay Port Trust Docks (Am",
+     "1990",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.258143",
+     "Demurrage charges payable by Nafed to Bombay port trust (30-May-1990)",
+     "1990",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.260852",
+     "Pilferage at Bombay Port Trust (28-Mar-1990)",
+     "1990",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.264050",
+     "Assigning of construction work by Bombay port trust to Gujarat State Construction Corporation (26-Apr-1989)",
+     "1989",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.264072",
+     "Delay in the application of dock bye Laws and dock scales of rates at Bombay Port Trust (26-Apr-1989)",
+     "1989",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.267114",
+     "Recovery of demurrage by Bombay Port Trust from NAFED (19-Jul-1989)",
+     "1989",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.267488",
+     "Bombay Municipal corporation dues against ONGC (24-Jul-1989)",
+     "1989",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.272723",
+     "Application of Dock Bye-Laws and Dock Scales of Rates by Bombay Port Trust (29-Mar-1989)",
+     "1989",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.297938",
+     "Renewal of lease argreement with Minerva Premises Cooperative Society Ltd. by Bombay Port Trust (9-Dec-1987)",
+     "1987",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.297976",
+     "Licence fee/compensation charged from Cooperative Societies by Bombay port Trust (9-Dec-1987)",
+     "1987",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.298396",
+     "Oil pollution at Bombay Port Trust (11-Nov-1987)",
+     "1987",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.299370",
+     "Amount due to Bombay Port Trust from various parties (18-Nov-1987)",
+     "1987",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.300798",
+     "I. Accounts (1986-87)of the Bombay Port Trust and related papers. II. Administration report (1986-87) of the various trusts and related papers III. Cochin port trust employees family Welfare Amendment Regulation 1988 IV. Cochin po",
+     "1988",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.302160",
+     "Suspension of Bombay Port Trust Officers (9-Mar-1988)",
+     "1988",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.319707",
+     "Welfare scheme for Bombay Port Trust workers (19-Nov-1986)",
+     "1986",
+     1
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.324358",
+     "Trustees of the Bombay Port Trust (6-Aug-1986)",
+     "1986",
+     2
+    ],
+    [
+     "bombay",
+     "rsdebate.nic.in.326550",
+     "I. Accounts (1984-85) of the varous major part trust and related paeprs,II. Report and and accounts (1984-85) of the indian road contruction corporation limited new delhi and related paeprs, III. Administrative report (1984-85) of",
+     "1986",
+     2
+    ],
+    [
+     "bombay",
+     "rulesforopeningo00bomb",
+     "Rules for the opening of a railway or section of a railway for the public carriage of passengers",
+     "1905",
+     48
+    ],
+    [
+     "bombay",
+     "selectionsfrombombaysecretariatmarthaseriesgeogeforrestw.vol1part1_733_F",
+     "Selections From Bombay Secretariat Martha Series Geoge Forrest W. Vol 1 Part 1",
+     "",
+     264
+    ],
+    [
+     "bombay",
+     "selectionsfrombombaysecretariatmarthaseriesgeogeforrestw.vol1part2_197_T",
+     "Selections From Bombay Secretariat Martha Series Geoge Forrest W. Vol 1 Part 2",
+     "",
+     294
+    ],
+    [
+     "bombay",
+     "selectionsfromt00forr",
+     "Selections from the travels and journals preserved in the Bombay secretariat",
+     "1906",
+     388
+    ],
+    [
+     "bombay",
+     "selectionsfromtr00forr",
+     "Selections from the travels and journals preserved in the Bombay secretariat",
+     "1906",
+     386
+    ],
+    [
+     "bombay",
+     "Series43-gazetteerOfBombayPresidency-volIx-partIi-year1899",
+     "Series 43 -Gazetteer of Bombay Presidency -Vol IX -Part II -Year 1899",
+     "2012",
+     25
+    ],
+    [
+     "bombay",
+     "Series44-momnaOfKutch-bombayPresidencyGazetter1880",
+     "Series 44 -Momna of Kutch -Bombay Presidency Gazetter 1880",
+     "2012",
+     12
+    ],
+    [
+     "bombay",
+     "shorthistoryofbo00coxerich",
+     "A short history of the Bombay Presidency",
+     "1887",
+     450
+    ],
+    [
+     "bombay",
+     "shorthistoryofbombaypresidencyedmundcoxc.1879_889_y",
+     "Short History Of Bombay Presidency Edmund Cox C. 1879",
+     "",
+     450
+    ],
+    [
+     "bombay",
+     "sirsitownworking00bombrich",
+     "Sirsi Town working plan",
+     "1911",
+     36
+    ],
+    [
+     "bombay",
+     "sktmsssoutherndivisionofbombayfascicle1kielhorn",
+     "A Classified Alphabetical Catalogue of Sanskrit Mss. in the Southern Division of the Bombay Presidency Fascicle 1",
+     "1869",
+     99
+    ],
+    [
+     "bombay",
+     "statisticalacco00watsgoog",
+     "Statistical account of Dhrángadhrá; being the Dhrángadhrá contribution to the Káthiáwár portion of the Bombay gazetteer",
+     "1884",
+     173
+    ],
+    [
+     "bombay",
+     "statisticalrepo10unkngoog",
+     "Statistical reports on the pergunnahs of Padshapoor, Belgam, Kalaniddee and ...",
+     "1822",
+     224
+    ],
+    [
+     "bombay",
+     "surveyandsettle00deptgoog",
+     "The Survey and Settlement Manual: Being a Compilation of All Acts, Rules ...",
+     "1882",
+     420
+    ],
+    [
+     "bombay",
+     "surveyandsettle01deptgoog",
+     "The Survey and Settlement Manual: Being a Compilation of All Acts, Rules ...",
+     "1882",
+     421
+    ],
+    [
+     "bombay",
+     "systematiclistof1894talb",
+     "Systematic list of the trees, shrubs and woody-climbers of the Bombay Presidency",
+     "1894",
+     252
+    ],
+    [
+     "bombay",
+     "TalbotTreesBombay",
+     "The Trees, Shrubs and Wood-Climbers of the Bombay Presidency",
+     "",
+     597
+    ],
+    [
+     "bombay",
+     "tdl.33990-a-monograph-on-the-art-practice-of-carpet-making-in-the-bombay-preside",
+     "நூல் - A Monograph on the Art & practice of Carpet-making in the Bombay presidency",
+     "",
+     140
+    ],
+    [
+     "bombay",
+     "tdl.36641-alphabetical-catalogue-of-the-contents-of-the-bombay-secretariat-recor",
+     "நூல் - Alphabetical Catalogue of the Contents of the Bombay Secretariat Records (1630 - 1780)",
+     "",
+     181
+    ],
+    [
+     "bombay",
+     "tdl.37068-caste-discrimination-in-indigenous-indian-education-iii-study-of-early",
+     "நூல் - Caste-discrimination in indigenous Indian education - III : study of early 19th century Bombay presidency",
+     "",
+     61
+    ],
+    [
+     "bombay",
+     "tdl.42948-breeds-of-indian-cattle-bombay-presidency",
+     "நூல் - Breeds of Indian cattle, Bombay presidency",
+     "",
+     70
+    ],
+    [
+     "bombay",
+     "tdl.43677-first-experiments-in-the-treatment-of-grape-vine-mildew-in-the-bombay-",
+     "நூல் - First Experiments in the Treatment of Grape Vine Mildew in the Bombay Presidency",
+     "",
+     22
+    ],
+    [
+     "bombay",
+     "tdl.43678-second-years-experiments-in-the-treatment-of-grape-vine-mildew-in-the-",
+     "நூல் - Second Years Experiments in the Treatment of Grape Vine Mildew in the Bombay Presidency",
+     "",
+     28
+    ],
+    [
+     "bombay",
+     "tdl.43679-third-years-experiments-in-the-treatment-of-grape-vine-mildew-in-the-b",
+     "நூல் - Third Years Experiments in the Treatment of Grape Vine Mildew in the Bombay Presidency",
+     "",
+     10
+    ],
+    [
+     "bombay",
+     "tdl.46420-the-english-factories-in-india-1630-1633-a-calendar-of-documents-in-th",
+     "நூல் - The English factories in India, 1630-1633 : a calendar of documents in the India office, Bombay record office, etc.",
+     "",
+     395
+    ],
+    [
+     "bombay",
+     "tdl.47200-selections-from-the-travels-and-journals-preserved-in-the-bombay-secre",
+     "நூல் - Selections from the travels and journals preserved in the Bombay secretariat",
+     "",
+     370
+    ],
+    [
+     "bombay",
+     "tdl.57655-preservation-of-national-monuments-bombay-presidency-biapur",
+     "நூல் - Preservation of national monuments Bombay presidency : Biapur",
+     "",
+     24
+    ],
+    [
+     "bombay",
+     "tdl.57656-preservation-of-national-monuments-bombay-presidency-ahmedabad-poona-k",
+     "நூல் - Preservation of national monuments Bombay presidency : Ahmedabad, Poona, Karli, Ambarnath, Elephanta",
+     "",
+     20
+    ],
+    [
+     "bombay",
+     "treesshrubswoody1902talb",
+     "The trees, shrubs, and woody-climbers of the Bombay Presidency",
+     "1902",
+     428
+    ],
+    [
+     "bombay",
+     "variouscensusin05unkngoog",
+     "Census of the Bombay Presidency taken on the 21st February 1872",
+     "1875",
+     766
+    ],
+    [
+     "bombay",
+     "wbsl.1129",
+     "Annual Report Of The Director Of Agriculture,Bombay Presidency For The Year 1885-86",
+     "1886",
+     96
+    ],
+    [
+     "bombay",
+     "wbsl.11527",
+     "Civil Budget Estimate 1865-1866",
+     "1865",
+     505
+    ],
+    [
+     "bombay",
+     "wbsl.13185",
+     "Administration Reports Of The Forest Department In The Bombay Presidency, Including Sind For The Year 1891-92",
+     "1893",
+     272
+    ],
+    [
+     "bombay",
+     "wbsl.13546",
+     "Administration Reports Of The Forest Department In The Bombay Presidency, Including Sind For The Year 1893-94",
+     "1895",
+     356
+    ],
+    [
+     "bombay",
+     "wbsl.13592",
+     "Administration Reports Of The Forest Department In The Bombay Presidency Including Sind For The Year 1892-93",
+     "1894",
+     303
+    ],
+    [
+     "bombay",
+     "wbsl.13728",
+     "Administration Reports Of The Forest Department In The Bombay Presidency Including Sind For The Year 1875-76",
+     "1877",
+     238
+    ],
+    [
+     "bombay",
+     "wbsl.13909",
+     "Gazetteer Of The Bombay Presidency, Poona Vol. 18 Part 3 (1885)",
+     "1885",
+     488
+    ],
+    [
+     "bombay",
+     "wbsl.140",
+     "Report On The Administration Of The Bombay Presidency For The Year 1876-77",
+     "1877",
+     833
+    ],
+    [
+     "bombay",
+     "wbsl.14646",
+     "Forest Administration Report Of The Northern Circle, Bombay Presidency For The Year 1890-91",
+     "1890",
+     221
+    ],
+    [
+     "bombay",
+     "wbsl.1470",
+     "Report On The Administration Of The Bombay Presidency For The Year 1881-82",
+     "1882",
+     677
+    ],
+    [
+     "bombay",
+     "wbsl.14808",
+     "Bombay Gazetteer, Sholapur 1884 Vol. 20 Published Under Government Order",
+     "1884",
+     543
+    ],
+    [
+     "bombay",
+     "wbsl.15075",
+     "Systematic List Of The Trees, Shurbs And Woody-Climbers Of The Bombay Presidency (1894)",
+     "1894",
+     240
+    ],
+    [
+     "bombay",
+     "wbsl.15257",
+     "Gazetteer Of The Bombay Presidency, Satra Vol. 19 (1885)",
+     "1885",
+     684
+    ],
+    [
+     "bombay",
+     "wbsl.15453",
+     "Gazetteer Of The Bombay Presidency, Dharwar Vol. 22 (1884)",
+     "1884",
+     840
+    ],
+    [
+     "bombay",
+     "wbsl.16117",
+     "Gazetteer Of The Bombay Presidency, Kolhapur Vol. 24 (1886)",
+     "1886",
+     441
+    ],
+    [
+     "bombay",
+     "wbsl.16181",
+     "Forest Report Of The Bombay Presidency Including Sind For The Year 1870-71",
+     "1872",
+     85
+    ],
+    [
+     "bombay",
+     "wbsl.16344",
+     "Gazetteer Of The Bombay Presidency, Poona Vol. 18 Part 2 (1885)",
+     "1885",
+     533
+    ],
+    [
+     "bombay",
+     "wbsl.16465",
+     "Gazetteer Of The Bombay Presidency, Khandesh Vol. 12 (1880)",
+     "1880",
+     632
+    ],
+    [
+     "bombay",
+     "wbsl.16641",
+     "Gazetteer Of The Bombay Presidency, Botany Vol. 25 (1886)",
+     "1886",
+     412
+    ],
+    [
+     "bombay",
+     "wbsl.16844",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1891 Including Sind",
+     "1891",
+     69
+    ],
+    [
+     "bombay",
+     "wbsl.16979",
+     "Report Of The Civil Judicial Administration Of The Bombay Presidency For The Year 1857-62",
+     "1858",
+     175
+    ],
+    [
+     "bombay",
+     "wbsl.16983",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1881",
+     "1881",
+     69
+    ],
+    [
+     "bombay",
+     "wbsl.17015",
+     "Gazetteer Of The Bombay Presidency, Ahmadnagar Vol. 17 (1884)",
+     "1884",
+     763
+    ],
+    [
+     "bombay",
+     "wbsl.17016",
+     "Gazetteer Of The Bombay Presidency, Belgaum Vol. 21 (1884)",
+     "1884",
+     632
+    ],
+    [
+     "bombay",
+     "wbsl.17074",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1892 Including Sind",
+     "1892",
+     82
+    ],
+    [
+     "bombay",
+     "wbsl.17075",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1893 Including Sind",
+     "1893",
+     83
+    ],
+    [
+     "bombay",
+     "wbsl.17295",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1882",
+     "1882",
+     64
+    ],
+    [
+     "bombay",
+     "wbsl.17296",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1894 Including Sind",
+     "1894",
+     74
+    ],
+    [
+     "bombay",
+     "wbsl.17519",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1885",
+     "1885",
+     76
+    ],
+    [
+     "bombay",
+     "wbsl.17767",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1890 Including Sind",
+     "1890",
+     85
+    ],
+    [
+     "bombay",
+     "wbsl.17812",
+     "Report On The Administration Of Civil Justice In The Bombay Presidency For The Year 1880",
+     "1880",
+     26
+    ],
+    [
+     "bombay",
+     "wbsl.17819",
+     "Report On The Administration Of Criminal And Civil Justice In The Bombay Presidency For The Year 1887",
+     "1887",
+     75
+    ],
+    [
+     "bombay",
+     "wbsl.1863",
+     "Annual Report Of The Director Of Agriculture Bombay Presidency For The Year 1884-85",
+     "1885",
+     83
+    ],
+    [
+     "bombay",
+     "wbsl.19223",
+     "Gazetteer Of The Bombay Presidency, Nasik Vol. 16 (1883)",
+     "1883",
+     685
+    ],
+    [
+     "bombay",
+     "wbsl.19227",
+     "Gazetteer Of The Bombay Presidency, Ratnagiri And Savantvadi Vol. 10 (1880)",
+     "1880",
+     487
+    ],
+    [
+     "bombay",
+     "wbsl.19247",
+     "Gazetteer Of The Bombay Presidency, Thana Vol. 13 Part 1 (1882)",
+     "1882",
+     404
+    ],
+    [
+     "bombay",
+     "wbsl.19301",
+     "Gazetteer Of The Bombay Presidency, Thana Vol. 13 Part 2 (1882)",
+     "1882",
+     358
+    ],
+    [
+     "bombay",
+     "wbsl.19319",
+     "Gazetteer Of The Bombay Presidency, Ahmedabad Vol. 4 (1879) With General Index",
+     "1879",
+     358
+    ],
+    [
+     "bombay",
+     "wbsl.19792",
+     "Gazetteer Of The Bombay Presidency, Poona 1885 Vol. 18 Part 1",
+     "1885",
+     584
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-67",
+   "volumes": [
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_004",
+     "The National Union of Teachers Provides the Only Avenue to Unity",
+     "",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-003",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     21
+    ],
+    [
+     "lbiarchives",
+     "adalbertmayercol1328unse",
+     "Adalbert Mayer Collection",
+     "",
+     48
+    ],
+    [
+     "irishhistory",
+     "administrationof00io18",
+     "The administration of Ireland, 1920",
+     "1921",
+     486
+    ],
+    [
+     "usnavalwarcollege",
+     "angelonyardarmbe00mons",
+     "Angel on the yardarm : the beginnings of fleet radar defense and the kamikaze threat",
+     "1985",
+     208
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "1948archboldcap00tate",
+     "1948 Archbold Cape York Expedition Journal of G. H. H. Tate. December1, 1947-October27, 1948",
+     "1947",
+     360
+    ],
+    [
+     "smithsonian",
+     "1903illustrated00theo",
+     "1903 illustrated catalogue : barbers' supplies, patent barbers' chairs, barbers' furniture",
+     "1903",
+     160
+    ],
+    [
+     "bplill",
+     "230easypiecesfor00conv",
+     "230 easy pieces for the banjo : comprising a choice collection of polkas, waltzes, clog hornpipes, reels, jigs, walkarounds, songs, etc., etc., in both the \"guitar\" and \"banjo\" styles of execution",
+     "1887",
+     112
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungen32senc",
+     "Abhandlungen",
+     "1854",
+     601
+    ],
+    [
+     "toronto_public_library",
+     "1901curlannual27ontauoft",
+     "Annual",
+     "1901",
+     226
+    ],
+    [
+     "canadianpamphlets",
+     "1899prizelistcou00coun",
+     "1899 Prize list : the County of Shefford Agricultural Society will hold their annual fall exhibition on the grounds of the Waterloo park association, Waterloo, P.Q., Thursday and Friday, 14th and 15th September, 1899",
+     "1899",
+     20
+    ],
+    [
+     "universityofglasgow",
+     "b21449259",
+     "Incubation : or, the cure of disease in pagan temples and Christian churches / by Mary Hamilton",
+     "1906",
+     244
+    ],
+    [
+     "ubclibrary",
+     "189091censusofca02cana",
+     "Census of Canada. 1890-91. Recensement du Canada",
+     "1893",
+     386
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1791_Labillardiere_A797.02",
+     "Labillardiere",
+     "1797",
+     90
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-000100140-381945",
+     "漳州府龍溪縣志 隆慶 六卷 第2冊",
+     "1911",
+     104
+    ],
+    [
+     "nationallibraryofscotland",
+     "aberdeenpostoffi183536uns",
+     "The Aberdeen Post Office Directory",
+     "1835",
+     186
+    ],
+    [
+     "uconn_libraries",
+     "2000milesthroughc00maye",
+     "2000 miles through Chile, the land of more or less",
+     "1924",
+     538
+    ],
+    [
+     "duke_libraries",
+     "190501trot",
+     "1905 /",
+     "1922",
+     476
+    ],
+    [
+     "lincolncollection",
+     "18091909lincolnc00amer",
+     "1809-1909, Lincoln centennial anniversary : American Missionary Association brief concert exercise",
+     "1909",
+     4
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-131952-5237",
+     "[Miniatures of two ibex]",
+     "1275",
+     2
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0004",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 4, 6 January 1978",
+     "1978",
+     62
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1190",
+     "FBIS Daily Report: Near East & South Asia, No. 105, 2 June 1987",
+     "1987",
+     48
+    ],
+    [
+     "arabicislamicbookscollection",
+     "4BooksOfVol192018",
+     "الخزائن الروحانية (من المجلد 19)",
+     "",
+     222
+    ],
+    [
+     "jcbmexicoincunables",
+     "aquicomienavnvoc00moli",
+     "Aqui comiença vn vocabulario enla lengua castellana y mexicana,",
+     "1555",
+     540
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -21549,6 +22410,13 @@
   "lbg.582.16.tal.6004": 1798230666,
   "peasantsimperial0000char": 1798230666,
   "reportonadminis03statgoog": 1795725066,
-  "ReportOnTheAdministrationOfTheBombayPresidencyForTheYear191920": 1798230666
+  "ReportOnTheAdministrationOfTheBombayPresidencyForTheYear191920": 1798230666,
+  "ruralcreditinwes0000cata": 1798231789,
+  "sindh-under-bombay-presidency-aamir-mugheri-1": 1798231789,
+  "sirgeorgearthurb0000shaw": 1798231789,
+  "sourcematerialfo0000bomb": 1798231789,
+  "sourcematerialfo3pt1bomb": 1798231789,
+  "spottedbollworms0000unse": 1798231789,
+  "tdl.tdl_0ac866-bombay-presidency-_-poastal-lines": 1798231789
  }
 }
