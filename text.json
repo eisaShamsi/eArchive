@@ -2351,6 +2351,48 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-10",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.112542",
+     "Fifteenth Annual Report of the Sanitary Commsissioner for the Government of Bombay, 1878; with Appendices",
+     "1879",
+     473
+    ],
+    [
+     "bombay",
+     "india.history.resource.112543",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1888-89; prepared in the Office of Commissioner of Customs, Salt, Opium and Abkari, and Reporter General of External Commerce",
+     "1889",
+     554
+    ],
+    [
+     "bombay",
+     "india.history.resource.112544",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1878-79; prepared in the Office of Commissioner of Customs, Opium and Abkari, and Reporter General of External Commerce, Vol. I",
+     "1979",
+     680
+    ],
+    [
+     "bombay",
+     "india.history.resource.112545",
+     "Fourteenth Annual Report of the Sanitary Commissioner for the Government of Bombay, 1877; with Appendices",
+     "1878",
+     317
+    ],
+    [
+     "bombay",
+     "india.history.resource.112546",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay, for the year 1877-78; prepared in the Office of Commissioner of Customs, Opium and Abkari, and Reporter General of External Commerce, Vol. II",
+     "1878",
+     664
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
