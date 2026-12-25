@@ -1,3 +1,5 @@
+import collections from "./collections.json" with { type: "json" };
+import { specialties } from "./specialties.js";
 import { pace } from "./pace.js";
 import { providers, countrySources, browseCountry } from "./global.js";
 import globalDocs from "./globalDocs.json" with { type: "json" };
@@ -55,7 +57,8 @@ function rows(data, world) {
       add(
         name,
         url,
-        "النصوص في المجموعة الرقمية · " +
+        (specialties[collections[id]?.[2]] || "النصوص في المجموعة الرقمية") +
+          " · " +
           (country ? regions.of(country) : place),
         {
           ...fallback.collections[id],

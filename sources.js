@@ -1,3 +1,4 @@
+import { specialties } from "./specialties.js";
 import {
   mediaEngines,
   mediaSearch,
@@ -226,7 +227,7 @@ export async function search(engine, query, signal, key, options) {
         '")';
   const en =
     engine.kind === "archive" &&
-    Object.hasOwn(mediaScopes, scope) &&
+    (Object.hasOwn(mediaScopes, scope) || Object.hasOwn(specialties, scope)) &&
     translation(text);
   const term = en
     ? "(" + archiveTerm(text) + " OR " + archiveTerm(en) + ")"
@@ -254,6 +255,7 @@ export async function search(engine, query, signal, key, options) {
       format: archiveFormat(d, scope),
       category:
         value(d.subject) ||
+        specialties[scope] ||
         mediaScopes[scope] ||
         (d.mediatype === "image" ? "صورة" : "مادة رقمية"),
       year: d.year,

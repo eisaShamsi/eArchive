@@ -1722,7 +1722,7 @@ h1 {
   color: #133c34;
   border: 1px solid #e6dece;
   border-radius: 15px;
-  padding: 11px 3px 15px;
+  padding: 9px 3px 11px;
   font-weight: 650;
   font-size: clamp(14px, 1.18vw, 17px);
   transition:
@@ -1730,7 +1730,7 @@ h1 {
     border-color 0.2s;
 }
 .domains span {
-  width: min(118px, 80%);
+  width: min(84px, 75%);
   margin-block: -5px;
   aspect-ratio: 1;
   background: url("./domains.webp") no-repeat;
@@ -1754,15 +1754,74 @@ h1 {
   border-color: #e8dfe5;
 }
 #extraDomains {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
 }
 #extraDomains button {
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 8px 14px;
+  padding: 6px 9px;
+  min-height: 46px;
+  font-size: 14px;
+  line-height: 1.35;
+  justify-content: flex-start;
+  text-align: start;
+  gap: 8px;
+}
+#extraDomains svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  stroke-width: 1.8;
+  color: #875824;
+  background: #f6ecdb;
+  border-radius: 8px;
+}
+#extraDomains button:nth-child(3n + 2) svg {
+  color: #22584a;
+  background: #e4efe8;
+}
+#extraDomains button:nth-child(3n) svg {
+  color: #34596b;
+  background: #e5eef3;
+}
+#extraDomains button[aria-pressed="true"] svg {
+  color: #f8cf85;
+  background: #113e35;
+}
+@media (max-width: 1180px) {
+  #extraDomains {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  #extraDomains {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  #extraDomains {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  #extraDomains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #extraDomains button {
+    font-size: 13px;
+    padding: 5px;
+    gap: 6px;
+  }
+  #extraDomains svg {
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+  }
 }
 #discover [data-domain]:is(:hover, [aria-pressed="true"]) {
   border-color: #bb893d;
@@ -1816,7 +1875,7 @@ h1 {
     grid-template-columns: repeat(3, 1fr);
   }
   .domains span {
-    width: 90px;
+    width: 74px;
   }
   #hero .scopeBar {
     font-size: 13px;
@@ -1905,7 +1964,7 @@ h1 {
     border-radius: 11px;
   }
   .domains span {
-    width: min(86%, 100px);
+    width: min(75%, 68px);
   }
   .domains {
     gap: 8px;

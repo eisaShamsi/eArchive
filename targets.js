@@ -1,3 +1,5 @@
+import collections from "./collections.json" with { type: "json" };
+import { specialties } from "./specialties.js";
 import { countrySources } from "./global.js";
 import { archives } from "./archives.js";
 
@@ -81,6 +83,10 @@ export function setupTargets(enabled) {
     const eligible = (k) =>
       enabled(k) &&
       supports(k, scope(), "") &&
+      (k !== "international" ||
+        !Object.hasOwn(specialties, scope()) ||
+        !plan ||
+        [...plan.get(k)].some((id) => collections[id]?.[2] === scope())) &&
       (k !== "globalDocs" ||
         scope() !== "report" ||
         !plan ||
@@ -90,6 +96,9 @@ export function setupTargets(enabled) {
       : data.archives?.some(
             (id) =>
               !targets.get(id).kinds.some(eligible) ||
+              (collections[id] &&
+                Object.hasOwn(specialties, scope()) &&
+                collections[id][2] !== scope()) ||
               (scope() === "report" &&
                 countrySources.has(id) &&
                 !id.startsWith("wb")),

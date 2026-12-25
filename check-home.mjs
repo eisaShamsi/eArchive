@@ -47,6 +47,21 @@ try {
   });
   assert.equal(await p.locator(".domains button").count(), 6);
   await p.click("#showDomains");
+  const extra = p.locator("#extraDomains button");
+  assert.equal(
+    await extra.count(),
+    (await p.locator("#scope option").count()) - 6,
+  );
+  assert.equal(
+    await extra.locator('svg[aria-hidden="true"]').count(),
+    await extra.count(),
+  );
+  assert.ok(
+    await extra.evaluateAll((buttons) =>
+      buttons.every((b) => b.clientWidth >= b.scrollWidth),
+    ),
+  );
+
   for (const kind of [
     "manuscript",
     "records",

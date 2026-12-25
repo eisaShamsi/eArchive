@@ -1,3 +1,4 @@
+import { specialties, topicFilters } from "./specialties.js";
 import {
   archiveType,
   mediaScopes,
@@ -14,6 +15,7 @@ export const scopes = {
   manuscript: "المخطوطات",
   journal: "الدوريات والمجلات والمقالات",
   ...mediaScopes,
+  ...specialties,
   reference: "المراجع التخصصية",
   military: "المراجع العسكرية",
   manual: "الأدلة وكتيبات المستخدم",
@@ -24,6 +26,7 @@ export const scopes = {
 };
 const filters = {
   ...mediaFilters,
+  ...topicFilters,
   records:
     "(collection:archives OR subject:archives OR subject:records OR subject:وثائق)",
   manuscript:
@@ -48,6 +51,8 @@ const cross = {
   thesis: "dissertation",
 };
 const cite = {
+  datasets: "Dataset",
+  models: "Model",
   book: "Book",
   journal: "JournalArticle",
   report: "Report",
@@ -55,6 +60,9 @@ const cite = {
 };
 export function supports(kind, scope, work) {
   if (work || scope === "translations") return kind === "library";
+  if (kind === "wayback") return scope === "webhistory";
+  if (kind === "international" && Object.hasOwn(specialties, scope))
+    return true;
   if (scope === "all" || kind === "json") return true;
   if (Object.hasOwn(mediaEngines, kind)) return mediaSupports(kind, scope);
   if (kind === "agda")
@@ -176,7 +184,10 @@ export function endpoint(
       });
     case "datacite":
       return build("https://api.datacite.org/dois", {
-        query: text,
+        query:
+          scope === "models"
+            ? '(3D OR "three-dimensional") AND (' + text + ")"
+            : text,
         "page[size]": 20,
         "page[number]": page,
         ...(cite[scope]

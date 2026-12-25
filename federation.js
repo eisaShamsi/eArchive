@@ -1,3 +1,5 @@
+import { specialties } from "./specialties.js";
+import { translation } from "./media.js";
 import { globalText, globalRecord } from "./global.js";
 import collections from "./collections.json" with { type: "json" };
 import { matches } from "./advanced.js";
@@ -160,7 +162,10 @@ function record(kind, row, lang) {
       author,
       year,
       language,
-      category: subject || "نص رقمي",
+      format: specialties[collections[id]?.[2]]
+        ? collections[id][2]
+        : "records",
+      category: subject || specialties[collections[id]?.[2]] || "نص رقمي",
       source: collections[id]?.[0] || id,
       url: "https://archive.org/details/" + encodeURIComponent(key),
     };
@@ -212,11 +217,16 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
   signal.throwIfAborted();
   const tokens = fold(text).split(" ").filter(Boolean);
   if (!tokens.length) return { rows: [] };
-  const alternate = aliases.get(fold(text));
+  const alternate =
+    aliases.get(fold(text)) ||
+    (kind === "international" && fold(translation(text) || ""));
   const hits =
     cursor ||
     index.filter(
       ({ row, words }) =>
+        (kind !== "international" ||
+          !Object.hasOwn(specialties, scope) ||
+          collections[row[0]]?.[2] === scope) &&
         (kind !== "agda" ||
           scope === "all" ||
           scope === "records" ||
@@ -261,7 +271,7 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
   // Give each selected collection a place on the first page before repeating it.
   if (
     !cursor &&
-    options.allowed?.size > 1 &&
+    (options.allowed?.size > 1 || Object.hasOwn(specialties, scope)) &&
     ["international", "holdings", "globalDocs"].includes(kind)
   ) {
     const counts = new Map();

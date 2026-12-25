@@ -1,3 +1,9 @@
+import {
+  specialties,
+  topicTypes,
+  topicsArabic,
+  waybackSearch,
+} from "./specialties.js";
 // Search source metadata only. Links point to the provider's item page.
 export const mediaScopes = {
   plans: "المخططات الهندسية والمعمارية",
@@ -21,6 +27,7 @@ export const mediaExamples = {
 };
 const english = new Map(
   Object.entries({
+    ...topicsArabic,
     طائرة: "aircraft",
     طائرات: "aircraft",
     الطائرات: "aircraft",
@@ -62,6 +69,7 @@ const types = {
   television: "movies",
 };
 export function archiveType(scope) {
+  if (Object.hasOwn(specialties, scope)) return topicTypes(scope);
   if (scope === "all")
     return "(mediatype:texts OR mediatype:image OR mediatype:movies OR mediatype:audio)";
   if (scope === "plans") return "(mediatype:texts OR mediatype:image)";
@@ -96,16 +104,24 @@ export function archiveFormat(d, scope) {
   );
 }
 export const mediaEngines = {
+  wayback: "أرشيف الويب · Wayback Machine",
   nasa: "ناسا · الصور والفيديو والصوت",
   commons: "ويكيميديا كومنز",
 };
 const nasaTypes = {
+  aerial: "image",
   all: "image,video,audio",
   photograph: "image",
   video: "video",
   audio: "audio",
 };
 const commonsTerms = {
+  maps: "(map OR atlas OR خريطة)",
+  aerial: '("aerial view" OR "satellite image" OR "aerial photograph")',
+  patents: '("patent drawing" OR "patent illustration")',
+  museum: "(museum OR artifact OR antiquities)",
+  maritime: '("ship log" OR "nautical chart" OR maritime)',
+  models: "filetype:3d",
   all: "",
   plans:
     '(blueprint OR schematic OR "technical drawing" OR "floor plan" OR "architectural drawing" OR مخطط)',
@@ -122,10 +138,14 @@ export async function mediaSearch(
   signal,
   { page, scope, from, to },
 ) {
+  if (kind === "wayback") return waybackSearch(text, signal, { from, to });
   const nasa = kind === "nasa";
   const params = nasa
     ? {
-        q: translation(text) || text,
+        q:
+          scope === "aerial"
+            ? (translation(text) || text) + " Earth"
+            : translation(text) || text,
         media_type: nasaTypes[scope],
         page,
         page_size: 20,
@@ -167,7 +187,12 @@ export async function mediaSearch(
           publisher: "NASA",
           year: d.date_created?.slice(0, 4),
           summary: d.description?.slice(0, 600),
-          format: d.media_type === "image" ? "photograph" : d.media_type,
+          format:
+            scope === "aerial"
+              ? "aerial"
+              : d.media_type === "image"
+                ? "photograph"
+                : d.media_type,
           url:
             "https://images.nasa.gov/details/" + encodeURIComponent(d.nasa_id),
           cover: item.links?.find(
@@ -184,7 +209,7 @@ export async function mediaSearch(
   const rows = data.query.search.map((d) => ({
     title: d.title.replace(/^File:/, "").replaceAll("_", " "),
     format: scope === "all" ? "records" : scope,
-    category: mediaScopes[scope] || "ملف وسائط",
+    category: specialties[scope] || mediaScopes[scope] || "ملف وسائط",
     url:
       "https://commons.wikimedia.org/wiki/" +
       encodeURIComponent(d.title.replaceAll(" ", "_")),

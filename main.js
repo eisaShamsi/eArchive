@@ -1,3 +1,4 @@
+import { suggestions } from "./specialties.js";
 import { mediaExamples } from "./media.js";
 import { setupTargets, planFor, targetNames } from "./targets.js";
 import {
@@ -28,6 +29,37 @@ import "@fontsource-variable/vazirmatn";
 import "@fontsource/amiri/700.css";
 import {
   createIcons,
+  createElement,
+  LayoutGrid,
+  Tablet,
+  DraftingCompass,
+  Newspaper,
+  BookOpenText,
+  Camera,
+  Film,
+  AudioLines,
+  Radio,
+  Tv,
+  MapPinned,
+  Satellite,
+  Lightbulb,
+  Landmark,
+  Network,
+  Handshake,
+  Medal,
+  MicVocal,
+  Amphora,
+  Ship,
+  Factory,
+  Globe,
+  ChartColumn,
+  Box,
+  MailOpen,
+  Library,
+  Shield,
+  BookMarked,
+  University,
+  Languages,
   SlidersHorizontal,
   Bookmark,
   Search,
@@ -313,10 +345,47 @@ $(".domains").innerHTML = domains
 const manuscriptCard = $('[data-domain="manuscript"]');
 manuscriptCard.title = "من جد وجد، ومن زرع حصد";
 manuscriptCard.setAttribute("aria-description", manuscriptCard.title);
+const domainIcons = {
+  all: LayoutGrid,
+  ebook: Tablet,
+  plans: DraftingCompass,
+  newspaper: Newspaper,
+  magazine: BookOpenText,
+  photograph: Camera,
+  video: Film,
+  audio: AudioLines,
+  radio: Radio,
+  television: Tv,
+  maps: MapPinned,
+  aerial: Satellite,
+  patents: Lightbulb,
+  government: Landmark,
+  genealogy: Network,
+  diplomacy: Handshake,
+  war: Medal,
+  oral: MicVocal,
+  museum: Amphora,
+  maritime: Ship,
+  industry: Factory,
+  webhistory: Globe,
+  datasets: ChartColumn,
+  models: Box,
+  personal: MailOpen,
+  reference: Library,
+  military: Shield,
+  manual: BookMarked,
+  center: University,
+  translations: Languages,
+};
 $("#extraDomains").innerHTML = Object.entries(scopes)
   .filter(([id]) => !domains.some(([k]) => id === k))
   .map(([id, name]) => `<button data-domain="${id}">${name}</button>`)
   .join("");
+for (const button of document.querySelectorAll("#extraDomains button")) {
+  const glyph = createElement(domainIcons[button.dataset.domain]);
+  glyph.setAttribute("aria-hidden", "true");
+  button.prepend(glyph);
+}
 $("#showDomains").onclick = () => {
   const extra = $("#extraDomains");
   extra.hidden = !extra.hidden;
@@ -324,6 +393,7 @@ $("#showDomains").onclick = () => {
 };
 const examples = {
   ...mediaExamples,
+  ...suggestions,
   all: [
     "زايد بن سلطان",
     "أبوظبي",
@@ -346,6 +416,10 @@ const examples = {
 };
 function syncDomains() {
   const kind = scopeMenu.value;
+  $("#searchForm input").placeholder =
+    kind === "webhistory"
+      ? "عنوان موقع مثل uae.gov.ae أو كلمات من عنوان مجموعة"
+      : "عنوان، مؤلف، موضوع أو رقم مرجعي…";
   const used = $("#used");
   used.hidden = kind !== "book";
   document

@@ -1,3 +1,4 @@
+import { specialties } from "./specialties.js";
 import collections from "./collections.json" with { type: "json" };
 import { partners } from "./catalogues.js";
 // Name, URL, geographic focus, description, optional search, engine, country codes, catalogue.
@@ -146,6 +147,23 @@ export const archives = [
     "https://archive.org/search?query={q}",
     "archive",
     "US",
+  ],
+  [
+    "أرشيف الويب · Wayback Machine",
+    "https://web.archive.org/",
+    "عالمي",
+    "اختر أرشيف الإنترنت التاريخي وأدخل عنوان الموقع للحصول على أقرب لقطة متاحة. استخدم السنة لتقييد النطاق.",
+    null,
+    "wayback",
+    "US",
+  ],
+  [
+    "DataCite · مستودعات البيانات والنماذج",
+    "https://commons.datacite.org/",
+    "عالمي",
+    "بيانات بحثية ونماذج موثقة بمعرّفات DOI. قد تكون بعض النماذج رياضية.",
+    null,
+    "datacite",
   ],
   [
     "ناسا · مكتبة الصور والفيديو والصوت",
@@ -435,11 +453,13 @@ export const archives = [
     "finna",
     "FI",
   ],
-  ...Object.entries(collections).map(([id, [name, country]]) => [
+  ...Object.entries(collections).map(([id, [name, country, topic]]) => [
     name,
     "https://archive.org/details/" + id,
     "مجموعة رقمية",
-    "فهرس النصوص المنشورة ضمن المجموعة في أرشيف الإنترنت.",
+    specialties[topic]
+      ? specialties[topic] + " · فهرس المواد المتاحة عبر أرشيف الإنترنت."
+      : "فهرس النصوص المنشورة ضمن المجموعة في أرشيف الإنترنت.",
     null,
     "international",
     country,

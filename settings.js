@@ -33,7 +33,7 @@ const fonts = {
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 10,
+  revision: 11,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -109,8 +109,12 @@ export function valid(config) {
       ...defaults.find((e) => e.kind === "globalDocs"),
       enabled: engines.some((e) => e.enabled && e.kind !== "link"),
     });
-  if (!(config.revision >= 10)) {
-    for (const e of defaults.filter((e) => Object.hasOwn(mediaEngines, e.kind)))
+  if (!(config.revision >= 11)) {
+    for (const e of defaults.filter(
+      (e) =>
+        Object.hasOwn(mediaEngines, e.kind) &&
+        (!(config.revision >= 10) || e.kind === "wayback"),
+    ))
       if (engines.length < 120 && !engines.some((x) => x.kind === e.kind))
         engines.push({
           ...e,
@@ -120,7 +124,7 @@ export function valid(config) {
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 10,
+    revision: 11,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (
