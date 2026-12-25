@@ -183,6 +183,33 @@ function rows(data, world) {
       count ? { count, updated: data.holdings.updated } : {},
     );
   }
+  for (const [key, label, url, unit] of [
+    [
+      "bombay",
+      "بومباي · نصوص المجلدات الإضافية",
+      "https://archive.org/",
+      "صفحة مصوّرة",
+    ],
+    [
+      "frUS",
+      "الوثائق الدبلوماسية الأمريكية · النصوص الكاملة",
+      "https://history.state.gov/historicaldocuments/ebooks",
+      "وثيقة",
+    ],
+  ]) {
+    const parts = data.text.parts.filter((p) => p.volumes[0]?.[0] === key);
+    const volumes = parts.flatMap((p) => p.volumes);
+    if (volumes.length)
+      add(
+        label,
+        url,
+        fmt(volumes.reduce((sum, v) => sum + v[4], 0)) +
+          " " +
+          unit +
+          " · وحدة العدّ مجلد متاح بالنص",
+        { count: volumes.length, updated: parts.at(-1).updated },
+      );
+  }
   const order = ["partial", "done", "subset", "live", "link"];
   return list.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }
@@ -269,9 +296,11 @@ export function setupIndexing() {
         Object.keys(data).map(async (key) => {
           try {
             const r = await fetch(
-              (key === "globalDocs"
-                ? base.replace("/catalogues/", "/country-index/")
-                : base) +
+              (key === "text"
+                ? base.replace("/catalogues/", "/text-index/")
+                : key === "globalDocs"
+                  ? base.replace("/catalogues/", "/country-index/")
+                  : base) +
                 (key === "collections" ? "collections/" : "") +
                 key +
                 ".json",

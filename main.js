@@ -1,3 +1,4 @@
+import { classifyFile } from "./file-media.js";
 import { parseIntent, intentRank } from "./search-intent.js";
 import { domainIcons, materialMark } from "./material-icons.js";
 import { broadcastRequests } from "./broadcast.js";
@@ -524,7 +525,9 @@ async function online(previous, append = false) {
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
     const timeout = setTimeout(
       () => request.abort(),
-      ["gulfText", "blIndex", "guides", "broadcast"].includes(engine.kind)
+      ["gulfText", "blIndex", "guides", "fulltext", "broadcast"].includes(
+        engine.kind,
+      )
         ? 35000
         : 12000,
     );
@@ -774,7 +777,7 @@ function render() {
       );
     else list = web.slice();
   }
-  if (snapshot) list = [...snapshot.results];
+  if (snapshot) list = snapshot.results.map(classifyFile);
   if (intent) list = list.filter((b) => Number.isFinite(intentRank(b, intent)));
   if (page === "نتائج البحث" && (language || Object.keys(advanced).length))
     list = list.filter((b) => matchesFilters(b, { ...advanced, language }));
@@ -1056,7 +1059,7 @@ function detail(b) {
   const refs = (b.refs || []).filter((r) => !offers.some((o) => o[2] === r[1]));
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
- <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.summary ? `<p dir="auto">${esc(b.summary)}</p>` : ""}

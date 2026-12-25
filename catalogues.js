@@ -2,6 +2,8 @@ import { matches } from "./advanced.js";
 const base =
   "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/";
 export const extra = {
+  europePMC: "Europe PMC · نصوص الأبحاث المفتوحة",
+  fulltext: "النصوص الكاملة · مجلدات بومباي والوثائق الدبلوماسية",
   blIndex: "المكتبة البريطانية · فهرس الأرشيف والمخطوطات",
   guides: "بومباي · البحث داخل صفحات الأدلة",
   bombay: "أرشيف بومباي · الإصدارات والنسخ الرقمية",
@@ -177,11 +179,117 @@ async function bombay(cursor, query, page, signal, fold) {
 const spellings = new Map(
   [
     ["muscat", "muskat"],
+    ["bahrain", "bahrein"],
     ["baghdad", "bagdad"],
     ["sind", "sindh", "scinde"],
     ["pearl", "pearls"],
   ].flatMap((group) => group.map((word) => [word, group])),
 );
+const textBase = base.replace("/catalogues/", "/text-index/");
+async function fullText(cursor, query, signal, allowed) {
+  const terms = [...new Set(query.split(" ").filter(Boolean))].sort(
+    (a, b) => b.length - a.length,
+  );
+  if (!terms.length) return { rows: [] };
+  if (!cursor) {
+    const meta = await get(textBase + "text.json", signal);
+    const parts = meta.parts.filter(
+      (part) => !allowed || allowed.has(part.volumes[0][0]),
+    );
+    cursor = { parts, next: 0, hits: [], missing: 0 };
+  }
+  let { parts, next, hits, missing } = cursor;
+  // Intersect postings within a single page or TEI document, never across volumes.
+  while (hits.length < 30 && next < parts.length) {
+    const batch = parts.slice(next, next + 5);
+    next += batch.length;
+    const found = await mapLimit(batch, async (part) => {
+      try {
+        if (!/^part-\d+$/.test(part.name)) throw Error();
+        const files = new Map();
+        let matches;
+        for (const term of terms) {
+          const ids = new Set();
+          for (const variant of spellings.get(term) || [term]) {
+            const bucket =
+              Array.from(variant).reduce((n, c) => n + c.codePointAt(0), 0) %
+              part.shards;
+            if (!files.has(bucket))
+              files.set(
+                bucket,
+                await get(
+                  textBase + part.name + "/" + bucket + ".bin",
+                  signal,
+                  true,
+                ),
+              );
+            const index = files.get(bucket);
+            if (Object.hasOwn(index, variant))
+              for (const [v, positions] of index[variant])
+                for (const pos of positions) ids.add(v + ":" + pos);
+          }
+          matches = matches ? matches.filter((id) => ids.has(id)) : [...ids];
+          if (!matches.length) return [];
+        }
+        return matches.map((id) => {
+          const [v, pos] = id.split(":").map(Number);
+          return [part.volumes[v], pos];
+        });
+      } catch (e) {
+        if (signal.aborted) throw e;
+        missing++;
+        return [];
+      }
+    });
+    hits = hits.concat(found.flat());
+  }
+  if (missing && missing === parts.length)
+    throw Error("text index unavailable");
+  const docs = new Map();
+  const rows = await mapLimit(
+    hits.slice(0, 30),
+    async ([[source, key, title, year], pos]) => {
+      if (!/^[\w.-]+$/.test(key)) throw Error("invalid key");
+      if (source === "frUS") {
+        if (!docs.has(key))
+          docs.set(key, get(textBase + key + ".bin", signal, true));
+        const [id, heading] = (await docs.get(key))[pos];
+        return {
+          title: heading || title + " · " + id,
+          category: "وثيقة دبلوماسية",
+          year,
+          source: "مكتب المؤرخ الأمريكي · FRUS",
+          language: "en",
+          summary: "تطابق داخل نص الوثيقة · " + id + " · " + title,
+          url:
+            "https://history.state.gov/historicaldocuments/" +
+            key +
+            "/" +
+            encodeURIComponent(id),
+        };
+      }
+      return {
+        title: "صورة " + (pos + 1) + " · " + title,
+        year,
+        category: "صفحة من مجلد",
+        source: "بومباي · نصوص النسخ الرقمية",
+        summary:
+          "تطابق في النص المستخرج آليًا من الصورة. قد يختلف ترقيم الصفحات المطبوع.",
+        url:
+          "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up",
+      };
+    },
+  );
+  return {
+    rows,
+    cursor: { parts, next, hits: hits.slice(30), missing },
+    more: hits.length > 30 || next < parts.length,
+    note: missing
+      ? "تعذّر تحميل بعض فهارس النصوص"
+      : "تطابق الكلمات داخل الصفحة أو الوثيقة نفسها",
+  };
+}
+
 async function guides(cursor, query, page, signal) {
   if (!cursor) {
     const terms = query.split(" ").filter((t) => t.length > 1);
@@ -235,6 +343,8 @@ export async function expanded(
   const { kind, cursor } = engine;
   const alt = aliases.get(fold(text));
   const query = alt || text;
+  if (kind === "fulltext")
+    return fullText(cursor, fold(query), signal, filters.allowed);
   if (kind === "guides") return guides(cursor, fold(query), page, signal);
   if (kind === "blIndex")
     return british(
@@ -247,6 +357,39 @@ export async function expanded(
   if (kind === "bombay") return bombay(cursor, fold(query), page, signal, fold);
   const fetchPage = (url, params) =>
     get(url + "?" + new URLSearchParams(params), signal);
+  if (kind === "europePMC") {
+    const phrase = query.replace(/["\\\x00-\x1f]/g, " ").trim();
+    if (!phrase) return { rows: [] };
+    const result = await fetchPage(
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      {
+        query: 'BODY:"' + phrase + '" AND OPEN_ACCESS:y',
+        format: "json",
+        pageSize: 20,
+        cursorMark: cursor || "*",
+      },
+    );
+    const rows = result.resultList.result
+      .filter((r) => /^PMC[0-9]+$/.test(r.pmcid))
+      .map((r) => ({
+        title: r.title,
+        author: r.authorString,
+        year: r.pubYear,
+        format: "journal",
+        category: "مقالة · تطابق في متن البحث",
+        publisher: r.journalTitle,
+        summary: "تطابق في متن مقالة متاحة للقراءة على Europe PMC.",
+        url: "https://europepmc.org/articles/" + r.pmcid,
+      }));
+    return {
+      rows,
+      more:
+        !!result.nextCursorMark &&
+        result.nextCursorMark !== cursor &&
+        page * 20 < result.hitCount,
+      cursor: result.nextCursorMark,
+    };
+  }
   if (kind === "nara") {
     const {
       body: { hits },

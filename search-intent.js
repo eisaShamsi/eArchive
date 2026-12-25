@@ -60,6 +60,7 @@ export function parseIntent(text) {
 // An inferred domain is a ranking hint. Only explicit filters limit the format.
 export function intentRank(b, intent) {
   const title = fold(b.title || "");
+  if (b.fullTextQuery && intent.names.includes(fold(b.fullTextQuery))) return 5;
   const fields = new Set(
     fold(
       [title, b.alternate, b.summary, b.category, b.author, b.code].join(" "),

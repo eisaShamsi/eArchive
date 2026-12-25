@@ -13,9 +13,10 @@ const english = new Intl.DisplayNames(["en"], { type: "region" });
 const grouped = {
   agda: ["agda", "gulfText"],
   blIndex: ["blIndex", "british"],
-  bombay: ["bombay", "guides"],
+  bombay: ["bombay", "guides", "fulltext"],
 };
 const targets = new Map([...countrySources, ...broadcastGroups]);
+targets.get("frUS").kinds.push("fulltext");
 for (const [name, url, , , , kind, code] of archives) {
   if (!kind) continue;
   const key =

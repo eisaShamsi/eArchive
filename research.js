@@ -69,6 +69,8 @@ export function supports(kind, scope, work) {
     return ["records", "television", "radio", "video", "audio"].includes(scope);
   if (kind === "agda")
     return ["records", "photograph", "video", "audio"].includes(scope);
+  if (kind === "europePMC") return scope === "journal";
+  if (kind === "fulltext") return scope === "records";
   if (kind === "globalDocs") return ["records", "report"].includes(scope);
   if (kind === "openalex")
     return ["thesis", "report", "journal", "book"].includes(scope);

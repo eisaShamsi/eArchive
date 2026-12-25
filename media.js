@@ -102,7 +102,7 @@ export function archiveFormat(d, scope) {
   if (groups.has("manuscripts")) return "manuscript";
   if (groups.has("photography")) return "photograph";
   return (
-    { audio: "audio", movies: "video", image: "records" }[d.mediatype] ||
+    { audio: "audio", movies: "video", image: "image" }[d.mediatype] ||
     "research"
   );
 }

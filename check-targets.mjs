@@ -7,6 +7,7 @@ assert.deepEqual(sel.countries, ["AE", "IN"]);
 assert.deepEqual([...planFor(sel).keys()].sort(), [
   "agda",
   "bombay",
+  "fulltext",
   "guides",
   "gulfText",
 ]);

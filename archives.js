@@ -453,6 +453,15 @@ export const archives = [
     "finna",
     "FI",
   ],
+  [
+    "Europe PMC · أرشيف الأبحاث المفتوحة",
+    "https://europepmc.org/",
+    "دولي",
+    "بحث مباشر داخل متون المقالات العلمية المفتوحة مع رابط لكل نص.",
+    null,
+    "europePMC",
+    "GB",
+  ],
   ...Object.entries(collections).map(([id, [name, country, topic]]) => [
     name,
     "https://archive.org/details/" + id,

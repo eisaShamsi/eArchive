@@ -1,3 +1,4 @@
+import { classifyFile } from "./file-media.js";
 import { specialties } from "./specialties.js";
 import {
   mediaEngines,
@@ -71,10 +72,15 @@ export function normalize(x) {
     code = clean(x.code).replace(/[^0-9X]/g, "");
   const url = safe(x.url);
   if (!title || !url) return null;
+  // Retain the original record ID for bookmarks saved before file detection.
   const format =
-    Object.hasOwn(scopes, x.format) || x.format === "research"
-      ? x.format
-      : "book";
+    x.format === "image" ||
+    (["audio", "video"].includes(x.format) &&
+      x.id === "web-" + encodeURIComponent("records-" + url))
+      ? "records"
+      : Object.hasOwn(scopes, x.format) || x.format === "research"
+        ? x.format
+        : "book";
   const used = x.condition === "used" && format === "book";
   const id =
     (used ? "web-used-" : "web-") +
@@ -99,7 +105,7 @@ export function normalize(x) {
       Boolean(x.failed),
       used ? clean(x.grade) : "",
     ]);
-  return {
+  return classifyFile({
     id,
     title,
     author,
@@ -107,7 +113,7 @@ export function normalize(x) {
     format,
     condition: used ? "used" : "",
     category:
-      clean(x.category) ||
+      (x.format === "image" ? "صورة" : clean(x.category)) ||
       (format === "ebook"
         ? "كتاب إلكتروني"
         : format === "book"
@@ -134,7 +140,7 @@ export function normalize(x) {
     cover: safe(x.cover),
     offers,
     refs: [[clean(x.source), url]],
-  };
+  });
 }
 export async function search(engine, query, signal, key, options) {
   const { page, scope, work, country } = options;
@@ -182,7 +188,13 @@ export async function search(engine, query, signal, key, options) {
               engine.kind === "gulfText" ? x.source : x.source || engine.name,
           }),
         )
-        .filter(Boolean),
+        .filter(Boolean)
+        .map((row) =>
+          ["guides", "fulltext", "europePMC"].includes(engine.kind) ||
+          row.matchedPage
+            ? { ...row, fullTextQuery: query }
+            : row,
+        ),
     };
   }
   if (engine.kind === "qdl") {

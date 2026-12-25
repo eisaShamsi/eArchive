@@ -1,3 +1,4 @@
+import { fileKind } from "./file-media.js";
 import {
   createElement,
   Book,
@@ -139,6 +140,8 @@ const categories = new Map([
   ["صورة فوتوغرافية", "photograph"],
 ]);
 export function materialKind(b) {
+  const file = fileKind(b);
+  if (file) return file;
   if (
     categories.has(b.category) &&
     ["records", "research", "television", "radio"].includes(b.format)
