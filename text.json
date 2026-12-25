@@ -22819,6 +22819,181 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-72",
+   "volumes": [
+    [
+     "cardiffuniversitycollection",
+     "arg100",
+     "Edward Thomas, Up in the Wind, 3 Dec 1914",
+     "1914",
+     5
+    ],
+    [
+     "kerala-archives",
+     "02sabhavalarunnu",
+     "സഭ വളരുന്നു (ഭാരത സഭാചരിത്ര പ്രവേശിക) / ഫാ. ഡോ. വി. സി. ശാമുവേല്‍",
+     "1984",
+     184
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1929-1930",
+     "Report of the Board of Governors of the University of Alberta 1929-1930",
+     "1930",
+     78
+    ],
+    [
+     "californiastatelibrary",
+     "7273governor7273unse",
+     "1972-1973 Governor's Budget",
+     "",
+     1282
+    ],
+    [
+     "state_library_mass",
+     "13thto26thannual00mass",
+     "13th to 26th Annual Reports of the Controller of County Accounts (1899-1912)",
+     "",
+     688
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "1942prizesandrules",
+     "1942 prizes and rules : fifth annual fighing tournament Jacksonville, Florida.",
+     "1942",
+     3
+    ],
+    [
+     "landsbokasafn",
+     "ActaYfirrettarin000817006v0YfirReyk",
+     "Acta Yfirréttarins á Íslandi fyrir árin 1756-1762.",
+     "1803",
+     64
+    ],
+    [
+     "bulac",
+     "ARC.BLO.13",
+     "Ancien Fonds. Catalogue méthodique. Section X . XI. (B) (R) Section X. Langue et littérature bulgares (en caractères slaves). Section XI. Langue et littérature roumaines (en caractères français).",
+     "1872",
+     7
+    ],
+    [
+     "sciencespo",
+     "2020-iepp-0033-mottironi-henri-pierre",
+     "La bourse et la ville : une histoire du modèle constitutionnel bourgeois en France du Moyen-Âge central à la Révolution",
+     "2020",
+     475
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-17",
+     "«Il Popolo Trentino» - 17 luglio 1946",
+     "1946",
+     2
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1018484",
+     "Dissertazioni accademiche ed altri opusculi inediti di monsignor conte Francesco Florio patrizio udinese",
+     "1816",
+     282
+    ],
+    [
+     "opallibriantichi",
+     "AmorCostantePiccolominiOpal",
+     "L'amor costante (Alessandro Piccolomini)",
+     "1536",
+     215
+    ],
+    [
+     "ocul_govinfocommunity",
+     "1992ontariobudge00laug",
+     "The 1992 Ontario budget guidebook : basics in government budget-making",
+     "1992",
+     36
+    ],
+    [
+     "YorkUniversity",
+     "1735essayconcern01lockuoft",
+     "An essay concerning human understanding : in four books",
+     "1735",
+     410
+    ],
+    [
+     "ncsulibraries",
+     "actesduiiimecong01inte",
+     "Actes du IIIme Congres international de botanique : Bruxelles 1910",
+     "1910",
+     434
+    ],
+    [
+     "bibliotecafedericianafano",
+     "21_C_VI_012_33",
+     "Origini e antichità di Fano. Ricerche archeologiche e storiche",
+     "1895",
+     114
+    ],
+    [
+     "dulhom",
+     "additionslanatom01becl",
+     "Additions à L'anatomie générale de Xav. Bichat :",
+     "1821",
+     388
+    ],
+    [
+     "carletonlibrary",
+     "alternateroutesc05alte",
+     "Alternate Routes: A Critical Review, Vol. 5, 1982",
+     "1982",
+     180
+    ],
+    [
+     "dulutl",
+     "acrosszodiacstor02greg",
+     "Across the zodiac : the story of a wrecked record",
+     "1880",
+     302
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv010p1mcmillan",
+     "The baptismal record of the Rev. John MacMillan",
+     "1950",
+     14
+    ],
+    [
+     "pacifica",
+     "aprifolio1992kpfkrich",
+     "KPFK folio",
+     "1960",
+     24
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "abstractofprocee189094sout",
+     "Abstract of proceedings of the South London Entomological & Natural History Society",
+     "1885",
+     504
+    ],
+    [
+     "johnmkellyrare",
+     "abrgdethol00bert",
+     "Abrégé de théologie dogmatique et morale",
+     "1892",
+     857
+    ],
+    [
+     "fanfulla",
+     "bncr-to-00184052-1872-05-images",
+     "Fanfulla 1872-05",
+     "1872",
+     120
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
