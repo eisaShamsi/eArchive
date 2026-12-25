@@ -22994,6 +22994,174 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-73",
+   "volumes": [
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_005",
+     "This Critical Year' an address by the General Secretary of NUT",
+     "1921",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-004",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     36
+    ],
+    [
+     "lbiarchives",
+     "adamifriedmanfam1314unse",
+     "Adam I. Friedman Family Collection",
+     "",
+     28
+    ],
+    [
+     "irishhistory",
+     "againsthomerulec00rose",
+     "Against home rule, the case for the union",
+     "1912",
+     360
+    ],
+    [
+     "usnavalwarcollege",
+     "annotatedsupplem73thom",
+     "Annotated supplement to the commander's handbook on the law of naval operations",
+     "1999",
+     584
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "1948archboldcap00tatea",
+     "1948 Archbold Cape York Expedition Reptile Catalogue (for insect notes, see last pages) : Catalog kept by G. M. Tate, general collector on expedition (except birds and mammals) March 11, to September 7, 1948",
+     "1948",
+     31
+    ],
+    [
+     "smithsonian",
+     "19141916laguerre00kerv",
+     "1914-1916. La guerre et les oeuvres d'art en Belgique",
+     "1917",
+     212
+    ],
+    [
+     "bplill",
+     "2passacaglias00scot",
+     "2 passacaglias",
+     "1922",
+     46
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungenausd01natu",
+     "Abhandlungen aus dem Gebiete der Naturwissenschaften",
+     "1846",
+     382
+    ],
+    [
+     "toronto_public_library",
+     "1908worldsfairun00worluoft",
+     "World's Fair : under the auspices of Rockton Agricultural Society, will be held at Rockton Tuesday and Wednesday Oct. 13th and 14th, 1908. --]",
+     "1908",
+     120
+    ],
+    [
+     "canadianpamphlets",
+     "1915supplementto00spen",
+     "1915 supplement to the campaign manual",
+     "1915",
+     12
+    ],
+    [
+     "universityofglasgow",
+     "b21449260",
+     "Contributions to vital statistics : being a development of the rate of mortality and the laws of sickness from original and extensive data procured from friendly societies showing the instability of friendly societies, Odd Fellows",
+     "1846",
+     172
+    ],
+    [
+     "ubclibrary",
+     "2500booksforpris00jone",
+     "2500 books for the prison library",
+     "1933",
+     76
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1794_Zoonomia_A967.1",
+     "Zoonomia",
+     "1794",
+     616
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-000100140-381946",
+     "漳州府龍溪縣志 隆慶 六卷 第1冊",
+     "1911",
+     75
+    ],
+    [
+     "uconn_libraries",
+     "25rshistorik00vasa",
+     "25-års historik öfver Distriktlogen Connecticut No. 1, Vasa Orden af Amerika, 1896-1921",
+     "1921",
+     208
+    ],
+    [
+     "duke_libraries",
+     "19201922agreemen00unit",
+     "1920-1922 agreement between the members of district no.13 U. M. W. of A.",
+     "1922",
+     66
+    ],
+    [
+     "lincolncollection",
+     "18091910briefcon00amer",
+     "1809-1910, brief concert exercise",
+     "1910",
+     4
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-131953-5238",
+     "[Miniature of Bahrām Gūr in a peasent's house from the Shāhnāmah]",
+     "1325",
+     1
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0005",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 5, 9 January 1978",
+     "1978",
+     65
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1191",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 107, 4 June 1987",
+     "1987",
+     46
+    ],
+    [
+     "arabicislamicbookscollection",
+     "a-man-of-god-arabic",
+     "رجل الله - القصة المذهلة للخليفة الرابع للمسيح الموعود",
+     "",
+     240
+    ],
+    [
+     "jcbmexicoincunables",
+     "artedelalenguade00gilb",
+     "Arte de la le[n]gua de Michuaca[n]",
+     "1558",
+     358
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -23178,6 +23346,7 @@
   "002harvardclassicstext_830_Z": 1798233106,
   "WCWdb_1788": 1798235391,
   "bwb_P8-CZB-954_2": 1798235391,
-  "McGillLibrary-103414-267": 1798235391
+  "McGillLibrary-103414-267": 1798235391,
+  "aberdeenpostoffi185657uns": 1795734723
  }
 }
