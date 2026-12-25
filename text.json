@@ -15630,6 +15630,1539 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-58",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.34732",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1898",
+     "1899",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.34733",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1899",
+     "1900",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.34734",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1900",
+     "1901",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.34735",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1901",
+     "1902",
+     12
+    ],
+    [
+     "bombay",
+     "india.history.resource.34736",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1902",
+     "1903",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34737",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1903",
+     "1904",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34738",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1904",
+     "1905",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34739",
+     "Eleventh Annual Report of the Department of Land Records and Agroculture, for the year 1894-1895",
+     "1896",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.34740",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1905",
+     "1906",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34741",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1906",
+     "1907",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34742",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1907",
+     "1908",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34743",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1908",
+     "1909",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34744",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1909",
+     "1910",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34745",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1910",
+     "1911",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34746",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1911",
+     "1912",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34747",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1912",
+     "1913",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34748",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1913",
+     "1914",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34749",
+     "Annual Report of the Reformatory School at Yerrowda for the Years 1914",
+     "1915",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34750",
+     "Eleventh Annual Report of the Department of Land Records and Agroculture, for the year 1895-1896",
+     "1897",
+     98
+    ],
+    [
+     "bombay",
+     "india.history.resource.34753",
+     "Reports on the Administration of the Excise Department in the Bombay Presidency, Sind and Aden Financial Year 1922-23",
+     "1923",
+     142
+    ],
+    [
+     "bombay",
+     "india.history.resource.34754",
+     "Reports on the Administration of the Excise Department in the Bombay Presidency, Sind and Aden Financial Year 1923-24",
+     "1925",
+     148
+    ],
+    [
+     "bombay",
+     "india.history.resource.34755",
+     "Reports on the Administration of the Excise Department in the Bombay Presidency, Sind and Aden Financial Year 1924-25",
+     "1926",
+     144
+    ],
+    [
+     "bombay",
+     "india.history.resource.34756",
+     "Reports on the Administration of the Excise Department in the Bombay Presidency, Sind and Aden Financial Year 1925-26",
+     "1927",
+     138
+    ],
+    [
+     "bombay",
+     "india.history.resource.34757",
+     "Reports on the Administration of the Excise Department in the Bombay Presidency, Sind and Aden Financial Year 1926-27",
+     "1928",
+     160
+    ],
+    [
+     "bombay",
+     "india.history.resource.34758",
+     "Reports on the Administration of the Excise Department in the Bombay Presidency, Sind and Aden Financial Year 1927-28",
+     "1929",
+     144
+    ],
+    [
+     "bombay",
+     "india.history.resource.34759",
+     "Reports on the Administration of the Excise Department in the Bombay Presidency, Sind and Aden Financial Year 1928-29",
+     "1930",
+     140
+    ],
+    [
+     "bombay",
+     "india.history.resource.34760",
+     "Administration Report on the Bombay Prison Department for the Year 1894",
+     "1895",
+     94
+    ],
+    [
+     "bombay",
+     "india.history.resource.34761",
+     "Eleventh Annual Report of the Department of Land Records and Agroculture, for the year 1896-1897",
+     "1898",
+     106
+    ],
+    [
+     "bombay",
+     "india.history.resource.34762",
+     "Administration Report on the Bombay Prison Department for the Year 1895",
+     "1896",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.34763",
+     "Administration Report on the Bombay Prison Department for the Year 1896",
+     "1897",
+     98
+    ],
+    [
+     "bombay",
+     "india.history.resource.34764",
+     "Administration Report on the Bombay Prison Department for the Year 1897",
+     "1898",
+     90
+    ],
+    [
+     "bombay",
+     "india.history.resource.34765",
+     "Administration Report on the Bombay Prison Department for the Year 1898",
+     "1899",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.34766",
+     "Administration Report on the Bombay Prison Department for the Year 1899",
+     "1900",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.34767",
+     "Administration Report on the Bombay Prison Department for the Year 1900",
+     "1901",
+     99
+    ],
+    [
+     "bombay",
+     "india.history.resource.34768",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1889-90",
+     "1891",
+     138
+    ],
+    [
+     "bombay",
+     "india.history.resource.34769",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1890-91",
+     "1892",
+     188
+    ],
+    [
+     "bombay",
+     "india.history.resource.34770",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1891-92",
+     "1893",
+     194
+    ],
+    [
+     "bombay",
+     "india.history.resource.34771",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1892-93",
+     "1894",
+     205
+    ],
+    [
+     "bombay",
+     "india.history.resource.34772",
+     "Eleventh Annual Report of the Department of Land Records and Agroculture, for the year 1897-1898",
+     "1899",
+     105
+    ],
+    [
+     "bombay",
+     "india.history.resource.34773",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1893-94",
+     "1895",
+     216
+    ],
+    [
+     "bombay",
+     "india.history.resource.34774",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1894-95",
+     "1896",
+     228
+    ],
+    [
+     "bombay",
+     "india.history.resource.34775",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1895-96",
+     "1897",
+     238
+    ],
+    [
+     "bombay",
+     "india.history.resource.34776",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Years 1896-97",
+     "1898",
+     248
+    ],
+    [
+     "bombay",
+     "india.history.resource.34777",
+     "Report on the Administration of the Local Boards on the Bombay Presidency Ibcluding Sind for the Year 1897-98",
+     "1899",
+     266
+    ],
+    [
+     "bombay",
+     "india.history.resource.34778",
+     "Report on the Administration of the Local Boards on the Bombay Presidency Ibcluding Sind for the Year 1898-99",
+     "1900",
+     260
+    ],
+    [
+     "bombay",
+     "india.history.resource.34779",
+     "Report on the Administration of the Local Boards on the Bombay Presidency Ibcluding Sind for the Year 1899-1900",
+     "1901",
+     257
+    ],
+    [
+     "bombay",
+     "india.history.resource.34783",
+     "Report on the Administration of the Bombay Presidency for the Years 1902-03",
+     "1904",
+     104
+    ],
+    [
+     "bombay",
+     "india.history.resource.34784",
+     "Sixteenth Annual Report of the Department of Land Records and Agriculture, for the Year 1898 -1899",
+     "1900",
+     113
+    ],
+    [
+     "bombay",
+     "india.history.resource.34791",
+     "Report of the Director of Public Instruction in the Bombay Presidency for the Year 1875 -76",
+     "1876",
+     154
+    ],
+    [
+     "bombay",
+     "india.history.resource.34792",
+     "Report of the Director of Public Instruction in the Bombay Presidency for the Year 1876 -77",
+     "1877",
+     134
+    ],
+    [
+     "bombay",
+     "india.history.resource.34793",
+     "Report of the Director of Public Instruction in the Bombay Presidency for the Year 1882 -83",
+     "1883",
+     240
+    ],
+    [
+     "bombay",
+     "india.history.resource.34794",
+     "Report of the Director of Public Instruction in the Bombay Presidency for the Year 1883 -84",
+     "1884",
+     304
+    ],
+    [
+     "bombay",
+     "india.history.resource.34795",
+     "Sixteenth Annual Report of the Department of Land Records and Agriculture, for the Year 1899-1900",
+     "1901",
+     124
+    ],
+    [
+     "bombay",
+     "india.history.resource.34796",
+     "Administration Report of the Public Works Department, Bombay Presidency for the Year 1872-1873",
+     "1873",
+     48
+    ],
+    [
+     "bombay",
+     "india.history.resource.34797",
+     "Administration Report of the Public Works Department, Bombay Presidency for the Year 1873-1874",
+     "1874",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.34798",
+     "Administration Report of the Public Works Department, Bombay Presidency for the Year 1874-1875",
+     "1875",
+     74
+    ],
+    [
+     "bombay",
+     "india.history.resource.34799",
+     "Administration Report of the Public Works Department, Bombay Presidency for the Year 1875-1876",
+     "1876",
+     57
+    ],
+    [
+     "bombay",
+     "india.history.resource.34800",
+     "Administration Report of the Public Works Department, (Buildings and Roads Branch), Bombay Presidency for the Year 1880-1881",
+     "1881",
+     14
+    ],
+    [
+     "bombay",
+     "india.history.resource.34801",
+     "Administration Report of the Public Works Department, (Buildings and Roads Branch), Bombay Presidency for the Year 1881-1882",
+     "1882",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34802",
+     "Administration Report of the Public Works Department, (Buildings and Roads Branch), Bombay Presidency for the Year 1882-1883",
+     "1883",
+     12
+    ],
+    [
+     "bombay",
+     "india.history.resource.34803",
+     "Administration Report of the Public Works Department, (Buildings and Roads Branch), Bombay Presidency for the Year 1883-1884",
+     "1884",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.34804",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1884-1885",
+     "1885",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.34805",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1885-1886",
+     "1886",
+     20
+    ],
+    [
+     "bombay",
+     "india.history.resource.34806",
+     "Sixteenth Annual Report of the Department of Land Records and Agriculture, for the Year 1900-1901",
+     "1902",
+     108
+    ],
+    [
+     "bombay",
+     "india.history.resource.34807",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1886-1887",
+     "1887",
+     18
+    ],
+    [
+     "bombay",
+     "india.history.resource.34808",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1887-1888",
+     "1888",
+     20
+    ],
+    [
+     "bombay",
+     "india.history.resource.34809",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1888-1889",
+     "1889",
+     20
+    ],
+    [
+     "bombay",
+     "india.history.resource.34810",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1889-1890",
+     "1890",
+     162
+    ],
+    [
+     "bombay",
+     "india.history.resource.34811",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1890-1891",
+     "1891",
+     176
+    ],
+    [
+     "bombay",
+     "india.history.resource.34812",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1891-1892",
+     "1892",
+     190
+    ],
+    [
+     "bombay",
+     "india.history.resource.34813",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1893-1894",
+     "1894",
+     126
+    ],
+    [
+     "bombay",
+     "india.history.resource.34814",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1894-1895",
+     "1895",
+     156
+    ],
+    [
+     "bombay",
+     "india.history.resource.34815",
+     "Administration Report of the Public Works Department, (General Branch), Bombay Presidency for the Year 1895-1896",
+     "1896",
+     97
+    ],
+    [
+     "bombay",
+     "india.history.resource.34816",
+     "Administration Report of Civil Works of the Public Works Department, (General Branch), Bombay Presidency for the Years 1896-1897",
+     "1897",
+     162
+    ],
+    [
+     "bombay",
+     "india.history.resource.34817",
+     "Sixteenth Annual Report of the Department of Land Records and Agriculture, for the Year 1901-1902",
+     "1903",
+     90
+    ],
+    [
+     "bombay",
+     "india.history.resource.34818",
+     "Administration Report of Civil Works of the Public Works Department, (General Branch), Bombay Presidency for the Years 1897-1898",
+     "1898",
+     126
+    ],
+    [
+     "bombay",
+     "india.history.resource.34819",
+     "Administration Report of Civil Works of the Public Works Department, (General Branch), Bombay Presidency for the Years 1898-1899",
+     "1899",
+     140
+    ],
+    [
+     "bombay",
+     "india.history.resource.34820",
+     "Administration Report of Civil Works of the Public Works Department, (General Branch), Bombay Presidency for the Years 1899-1900",
+     "1900",
+     151
+    ],
+    [
+     "bombay",
+     "india.history.resource.34821",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1885-86",
+     "1886",
+     14
+    ],
+    [
+     "bombay",
+     "india.history.resource.34822",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1886-87",
+     "1887",
+     14
+    ],
+    [
+     "bombay",
+     "india.history.resource.34823",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1887-88",
+     "1888",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34824",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1888-89",
+     "1889",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34825",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1889-90",
+     "1890",
+     12
+    ],
+    [
+     "bombay",
+     "india.history.resource.34826",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1890-91",
+     "1891",
+     10
+    ],
+    [
+     "bombay",
+     "india.history.resource.34827",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1891-92",
+     "1892",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34828",
+     "Sixteenth Annual Report of the Department of Land Records and Agriculture, for the Year 1903-1904",
+     "1905",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.34829",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1892-93",
+     "1893",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34830",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1893-94",
+     "1894",
+     6
+    ],
+    [
+     "bombay",
+     "india.history.resource.34831",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1894-95",
+     "1895",
+     6
+    ],
+    [
+     "bombay",
+     "india.history.resource.34832",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1895-96",
+     "1896",
+     6
+    ],
+    [
+     "bombay",
+     "india.history.resource.34833",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1896-97",
+     "1897",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34834",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1897-98",
+     "1898",
+     6
+    ],
+    [
+     "bombay",
+     "india.history.resource.34835",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1898-99",
+     "1899",
+     8
+    ],
+    [
+     "bombay",
+     "india.history.resource.34836",
+     "Administration Report of Military Works of the Public Works Department, Bombay Presidency for the Year, 1899-1900",
+     "1900",
+     7
+    ],
+    [
+     "bombay",
+     "india.history.resource.34837",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1884-85",
+     "1885",
+     116
+    ],
+    [
+     "bombay",
+     "india.history.resource.34838",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1885-86",
+     "1886",
+     110
+    ],
+    [
+     "bombay",
+     "india.history.resource.34839",
+     "Department of Land Record and Agriculture, Report of the Department of Agriculture for the Year 1903-1904",
+     "1904",
+     20
+    ],
+    [
+     "bombay",
+     "india.history.resource.34840",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1886-87",
+     "1887",
+     110
+    ],
+    [
+     "bombay",
+     "india.history.resource.34841",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1887-88",
+     "1888",
+     100
+    ],
+    [
+     "bombay",
+     "india.history.resource.34842",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1888-89",
+     "1889",
+     97
+    ],
+    [
+     "bombay",
+     "india.history.resource.34843",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1889-90",
+     "1890",
+     98
+    ],
+    [
+     "bombay",
+     "india.history.resource.34844",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1890-91",
+     "1891",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.34845",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1891-92",
+     "1892",
+     109
+    ],
+    [
+     "bombay",
+     "india.history.resource.34846",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1892-93",
+     "1893",
+     106
+    ],
+    [
+     "bombay",
+     "india.history.resource.34847",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the official Years 1893-94",
+     "1894",
+     101
+    ],
+    [
+     "bombay",
+     "india.history.resource.34848",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the Years 1894-1895",
+     "1895",
+     100
+    ],
+    [
+     "bombay",
+     "india.history.resource.34849",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the Years 1896-1897",
+     "1897",
+     100
+    ],
+    [
+     "bombay",
+     "india.history.resource.34850",
+     "Department of Land Record and Agriculture, Report of the Department of Agriculture for the Year 1904-1905",
+     "1905",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.34851",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the Years 1897-1898",
+     "1898",
+     103
+    ],
+    [
+     "bombay",
+     "india.history.resource.34852",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the Years 1898-1899",
+     "1899",
+     72
+    ],
+    [
+     "bombay",
+     "india.history.resource.34853",
+     "Report on the Administration of the Salt and Continental Customs Department of the Bombay Presidency for the Years 1899-1900",
+     "1900",
+     56
+    ],
+    [
+     "bombay",
+     "india.history.resource.34854",
+     "Twenty - Eighth Annual Report of the Sanitary Commissioner for the Government of Bombay for the Year 1891 with Appendices",
+     "1892",
+     157
+    ],
+    [
+     "bombay",
+     "india.history.resource.34855",
+     "Twenty - Eighth Annual Report of the Sanitary Commissioner for the Government of Bombay for the Year 1892 with Appendices",
+     "1893",
+     183
+    ],
+    [
+     "bombay",
+     "india.history.resource.34856",
+     "Twenty - Eighth Annual Report of the Sanitary Commissioner for the Government of Bombay for the Year 1893 with Appendices",
+     "1894",
+     207
+    ],
+    [
+     "bombay",
+     "india.history.resource.34857",
+     "Twenty- Fifth Annual Report of the Sanitary Commissioner for the Government of Bombay, 1888 to 1889 with Appendices",
+     "1889",
+     172
+    ],
+    [
+     "bombay",
+     "india.history.resource.34858",
+     "Twenty- Fifth Annual Report of the Sanitary Commissioner for the Government of Bombay, 1889 to 1890 with Appendices",
+     "1890",
+     133
+    ],
+    [
+     "bombay",
+     "india.history.resource.34859",
+     "Twenty- Fifth Annual Report of the Sanitary Commissioner for the Government of Bombay, 1890 to 1891 with Appendices",
+     "1891",
+     121
+    ],
+    [
+     "bombay",
+     "india.history.resource.34860",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1899 - 1900",
+     "1900",
+     176
+    ],
+    [
+     "bombay",
+     "india.history.resource.34861",
+     "Department of Land Record and Agriculture, Report of the Department of Agriculture for the Year 1905-1906",
+     "1906",
+     48
+    ],
+    [
+     "bombay",
+     "india.history.resource.34862",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1900 - 1901",
+     "1901",
+     102
+    ],
+    [
+     "bombay",
+     "india.history.resource.34863",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1901 - 1902",
+     "1902",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.34864",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1902 - 1903",
+     "1903",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.34865",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1903 - 1904",
+     "1904",
+     56
+    ],
+    [
+     "bombay",
+     "india.history.resource.34866",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1904 - 1905",
+     "1905",
+     51
+    ],
+    [
+     "bombay",
+     "india.history.resource.34867",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1905 - 1906",
+     "1906",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.34868",
+     "Thirty-Sixth Annual Report of the Sanitary Commission for the Government of Bombay for the Year 1906 - 1907",
+     "1907",
+     64
+    ],
+    [
+     "bombay",
+     "india.history.resource.34872",
+     "Department of Land Record and Agriculture, Report of the Department of Agriculture for the Year 1906-1907",
+     "1907",
+     68
+    ],
+    [
+     "bombay",
+     "india.history.resource.34878",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay for the Year 1869 - 70 (Part - I Only)",
+     "1871",
+     329
+    ],
+    [
+     "bombay",
+     "india.history.resource.34879",
+     "Annual Statement of the Trade and Navigation of the Presidency of Bombay for the Year 1870 -71 (Part - I Only)",
+     "1871",
+     361
+    ],
+    [
+     "bombay",
+     "india.history.resource.34880",
+     "Department of Land Record and Agriculture, Report of the Department of Agriculture for the Year 1908-1909",
+     "1909",
+     62
+    ],
+    [
+     "bombay",
+     "india.history.resource.34881",
+     "Report on the Administration of the Bombay Presidency for the Years 1903-04",
+     "1905",
+     110
+    ],
+    [
+     "bombay",
+     "india.history.resource.34882",
+     "Department of Land Record and Agriculture, Report of the Department of Agriculture for the Year 1909-1910",
+     "1910",
+     62
+    ],
+    [
+     "bombay",
+     "india.history.resource.34883",
+     "Department of Land Record and Agriculture, Report of the Department of Agriculture for the Year 1910-1911",
+     "1911",
+     83
+    ],
+    [
+     "bombay",
+     "india.history.resource.34884",
+     "Annual Report of the Deparment of Agriculture for the year 1922-1923",
+     "1924",
+     204
+    ],
+    [
+     "bombay",
+     "india.history.resource.34885",
+     "Annual Report of the Deparment of Agriculture for the year 1923-1924",
+     "1925",
+     216
+    ],
+    [
+     "bombay",
+     "india.history.resource.34886",
+     "Annual Report of the Deparment of Agriculture for the year 1924-1925",
+     "1926",
+     207
+    ],
+    [
+     "bombay",
+     "india.history.resource.34887",
+     "Annual Report of the Deparment of Agriculture for the year 1925-1926",
+     "1927",
+     238
+    ],
+    [
+     "bombay",
+     "india.history.resource.34888",
+     "Annual Report of the Deparment of Agriculture for the year 1926-1927",
+     "1928",
+     273
+    ],
+    [
+     "bombay",
+     "india.history.resource.34889",
+     "Annual Report of the Department of Agriculture in the Year 1927-1928",
+     "1929",
+     286
+    ],
+    [
+     "bombay",
+     "india.history.resource.34890",
+     "Annual Report of the Department of Agriculture in the Year 1928-1929",
+     "1930",
+     283
+    ],
+    [
+     "bombay",
+     "india.history.resource.34891",
+     "Annual Report of the Department of Agriculture in the Year 1929-1930",
+     "1930",
+     332
+    ],
+    [
+     "bombay",
+     "india.history.resource.34892",
+     "Report on the Administration of the Bombay Presidency for the Years 1904-05",
+     "1906",
+     114
+    ],
+    [
+     "bombay",
+     "india.history.resource.34893",
+     "Annual Report of the Department of Agriculture in the Year 1930-1931",
+     "1931",
+     276
+    ],
+    [
+     "bombay",
+     "india.history.resource.34894",
+     "Annual Report of the Department of Agriculture in the Year 1931-1932",
+     "1933",
+     342
+    ],
+    [
+     "bombay",
+     "india.history.resource.34895",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1932-1933",
+     "1934",
+     256
+    ],
+    [
+     "bombay",
+     "india.history.resource.34896",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1933-1934",
+     "1935",
+     254
+    ],
+    [
+     "bombay",
+     "india.history.resource.34897",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1934-1935",
+     "1936",
+     250
+    ],
+    [
+     "bombay",
+     "india.history.resource.34898",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1935-1936",
+     "1937",
+     294
+    ],
+    [
+     "bombay",
+     "india.history.resource.34899",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1936-1937",
+     "1938",
+     324
+    ],
+    [
+     "bombay",
+     "india.history.resource.34900",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1937-1938",
+     "1939",
+     362
+    ],
+    [
+     "bombay",
+     "india.history.resource.34901",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1938-1939",
+     "1940",
+     334
+    ],
+    [
+     "bombay",
+     "india.history.resource.34902",
+     "Annual Report of the Department of Agriculture in the Bombay Presidency for the Year 1939-1940",
+     "1941",
+     286
+    ],
+    [
+     "bombay",
+     "india.history.resource.34903",
+     "Report on the Administration of the Bombay Presidency for the Years 1905-06",
+     "1907",
+     128
+    ],
+    [
+     "bombay",
+     "india.history.resource.34904",
+     "Annual Report on the Working of the Local Audit Department, Bombay, 1935-1936",
+     "1937",
+     37
+    ],
+    [
+     "bombay",
+     "india.history.resource.34905",
+     "Annual Report on the Working of the Local Audit Department, Bombay, 1936-1937",
+     "1938",
+     64
+    ],
+    [
+     "bombay",
+     "india.history.resource.34906",
+     "Annual Report on the Working of the Local Audit Department, Bombay, 1937-1938",
+     "1939",
+     99
+    ],
+    [
+     "bombay",
+     "india.history.resource.34907",
+     "Annual Report on the Working of the Local Audit Department, Bombay, 1938-1939",
+     "1940",
+     78
+    ],
+    [
+     "bombay",
+     "india.history.resource.34908",
+     "Annual Report on the Working of the Local Audit Department, Bombay, 1939-1940",
+     "1940",
+     90
+    ],
+    [
+     "bombay",
+     "india.history.resource.34909",
+     "Administration Report of the Borstal School, Dharwar and of the Bombay Presidency, Borstal Association for the Year 1934",
+     "1935",
+     29
+    ],
+    [
+     "bombay",
+     "india.history.resource.34910",
+     "Administration Report of the Borstal School, Dharwar and of the Bombay Presidency, Borstal Association for the Year 1935",
+     "1936",
+     46
+    ],
+    [
+     "bombay",
+     "india.history.resource.34911",
+     "Administration Report of the Borstal School, Dharwar and of the Bombay Presidency, Borstal Association for the Year 1936",
+     "1937",
+     52
+    ],
+    [
+     "bombay",
+     "india.history.resource.34912",
+     "Administration Report of the Borstal School, Dharwar and of the Bombay Presidency, Borstal Association for the Year 1937",
+     "1938",
+     54
+    ],
+    [
+     "bombay",
+     "india.history.resource.34913",
+     "Administration Report of the Borstal School, Dharwar and of the Bombay Presidency, Borstal Association for the Year 1938",
+     "1939",
+     49
+    ],
+    [
+     "bombay",
+     "india.history.resource.34914",
+     "Report on the Administration of the Bombay Presidency for the Year 1906 - 1907",
+     "1908",
+     126
+    ],
+    [
+     "bombay",
+     "india.history.resource.34919",
+     "Report of the Chemical Analyser to Government, Bombay, for the Year 1885",
+     "1886",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.34920",
+     "Report of the Chemical Analyser to Government, Bombay, for the Year 1886",
+     "1887",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.34921",
+     "Report of the Chemical Analyser to Government, Bombay, for the Year 1887",
+     "1888",
+     24
+    ],
+    [
+     "bombay",
+     "india.history.resource.34922",
+     "Report of the Chemical Analyser to Government, Bombay, for the Year 1888",
+     "1889",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.34923",
+     "Report of the Chemical Analyser to Government, Bombay, for the Year 1890",
+     "1891",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.34924",
+     "Report of the Chemical Analyser to Government, Bombay, for the Year 1891",
+     "1892",
+     24
+    ],
+    [
+     "bombay",
+     "india.history.resource.35218",
+     "Selections from the Records of the Bombay Government: Papers Relative to a Project for Wet and Dry Docks in the Harbour of Bombay",
+     "1856",
+     94
+    ],
+    [
+     "bombay",
+     "india.history.resource.36247",
+     "Government of Bombay Civil Budget Estimate for the Year 1937-38",
+     "1937",
+     358
+    ],
+    [
+     "bombay",
+     "india.history.resource.36248",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1929-30",
+     "1930",
+     52
+    ],
+    [
+     "bombay",
+     "india.history.resource.36249",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1930-31",
+     "1931",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.36250",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1931-32",
+     "1932",
+     69
+    ],
+    [
+     "bombay",
+     "india.history.resource.36251",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1932-33",
+     "1933",
+     44
+    ],
+    [
+     "bombay",
+     "india.history.resource.36252",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1933-34",
+     "1934",
+     58
+    ],
+    [
+     "bombay",
+     "india.history.resource.36253",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1934-35",
+     "1935",
+     59
+    ],
+    [
+     "bombay",
+     "india.history.resource.36254",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1935-36",
+     "1937",
+     65
+    ],
+    [
+     "bombay",
+     "india.history.resource.36255",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1936-37",
+     "1938",
+     125
+    ],
+    [
+     "bombay",
+     "india.history.resource.36258",
+     "Government of Bombay Civil Budget Estimate for the Year 1938-39",
+     "1938",
+     373
+    ],
+    [
+     "bombay",
+     "india.history.resource.36261",
+     "Land Revenue Administration Report of the Bombay Presidency (Including Sind) for the Year 1929-30",
+     "1931",
+     131
+    ],
+    [
+     "bombay",
+     "india.history.resource.36262",
+     "Land Revenue Administration Report of the Bombay Presidency (Including Sind) for the Year 1930-31",
+     "1932",
+     148
+    ],
+    [
+     "bombay",
+     "india.history.resource.36263",
+     "Land Revenue Administration Report of the Bombay Presidency (Including Sind) for the Year 1931-32",
+     "1933",
+     160
+    ],
+    [
+     "bombay",
+     "india.history.resource.36264",
+     "Land Revenue Administration Report of the Bombay Presidency (Including Sind) for the Year 1932-33",
+     "1934",
+     141
+    ],
+    [
+     "bombay",
+     "india.history.resource.36265",
+     "Land Revenue Administration Report of the Bombay Presidency (Including Sind) for the Year 1933-34",
+     "1935",
+     149
+    ],
+    [
+     "bombay",
+     "india.history.resource.36266",
+     "Land Revenue Administration Report of the Bombay Presidency (Including Sind) for the Year 1934-35",
+     "1936",
+     143
+    ],
+    [
+     "bombay",
+     "india.history.resource.36267",
+     "Land Revenue Administration Report of the Bombay Presidency (Including Sind) for the Year 1935-36",
+     "1937",
+     154
+    ],
+    [
+     "bombay",
+     "india.history.resource.36269",
+     "Government of Bombay Report on the Working of the Development Department for the Year Ending 31st March 1927",
+     "1927",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.36280",
+     "Government of Bombay Report on the Working of the Development Department for the Year Ending 31st March 1928",
+     "1928",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.36281",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1915-16(Excep 1918-19)",
+     "1917",
+     49
+    ],
+    [
+     "bombay",
+     "india.history.resource.36282",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1916-17",
+     "1918",
+     48
+    ],
+    [
+     "bombay",
+     "india.history.resource.36283",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1917-18",
+     "1919",
+     48
+    ],
+    [
+     "bombay",
+     "india.history.resource.36284",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1919-20",
+     "1921",
+     52
+    ],
+    [
+     "bombay",
+     "india.history.resource.36285",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1920-21",
+     "1922",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.36286",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1921-22",
+     "1923",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.36287",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1922-23",
+     "1924",
+     55
+    ],
+    [
+     "bombay",
+     "india.history.resource.36288",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1923-24",
+     "1925",
+     55
+    ],
+    [
+     "bombay",
+     "india.history.resource.36289",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1924-25",
+     "1926",
+     49
+    ],
+    [
+     "bombay",
+     "india.history.resource.36290",
+     "Report on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1925-26",
+     "1927",
+     47
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-59",
+   "volumes": [
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1641",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 212-231, November 1978",
+     "1978",
+     53
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.12",
+     "民報 1945.10.12",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue01031811ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     18
+    ],
+    [
+     "persian-literature-gems",
+     "0de6fec3-d63e-4f1f-9901-11c7689fd3c4",
+     "پاتولوژی عمومی",
+     "",
+     159
+    ],
+    [
+     "jpn-brochures",
+     "0020191127155546_202111",
+     "ANA 安心の頼れる添乗員同行ツアー ヨーロッパ, 南米, オーストラリア",
+     "2019",
+     58
+    ],
+    [
+     "fbis-reports-western-europe",
+     "micro_IA41152803_0510",
+     "Daily Report: Western Europe, Vol. VII, No. 001, 2 January 1986",
+     "1986",
+     48
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1642",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 232-251, December 1978",
+     "1978",
+     57
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.13",
+     "民報 1945.10.13",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue0103181ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     8
+    ],
+    [
+     "jpn-brochures",
+     "00_20220929",
+     "レゴランド（Ｒ）・ジャパン・リゾートへの旅 2022/04 - 09",
+     "2022",
+     16
+    ],
+    [
+     "fbis-reports-western-europe",
+     "micro_IA41152803_0511",
+     "FBIS Daily Report: Western Europe, Tables of Contents, Vol. VII No. 041, March 1986",
+     "1986",
+     45
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1643",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 001-022, January 1979",
+     "1979",
+     62
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.14",
+     "民報 1945.10.14",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue0103181sram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     8
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "11relatriodacompa1861estr",
+     "11º Relatório da Semestral da Directoria Estrada de Ferro de D. Pedro II lido em Sessão de 29 de Janeiro de 1861",
+     "1928",
+     45
+    ],
+    [
+     "jpn-brochures",
+     "01002-0409",
+     "びゅう 日帰り 東京・横浜・鎌倉・大宮",
+     "2021",
+     12
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno1701hash",
+     "Kitāb-i haftah, no. 17-20",
+     "1962",
+     760
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -15767,6 +17300,13 @@
   "ldpd_11536468_000": 1798225899,
   "WCWdb_1787": 1798225899,
   "bwb_P8-BNZ-169": 1798225899,
-  "McGillLibrary-103413-266": 1798225899
+  "McGillLibrary-103413-266": 1798225899,
+  "caras-y-caretas-arg-n-1-8-octubre-1898": 1798226943,
+  "micro_IA41152628_0001": 1798226943,
+  "caras-y-caretas-n-2-15-octubre-1898": 1798226943,
+  "caras-y-caretas-n-3-22-octubre-1898": 1798226943,
+  "0e707176-1e98-4ba5-a37c-df4c174df358": 1798226943,
+  "caras-y-caretas-n-4-29-octubre-1898": 1798226943,
+  "1454c8dc-fa4b-4f23-8cfd-a5c206ccc1e8": 1798226943
  }
 }
