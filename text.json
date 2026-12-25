@@ -8406,6 +8406,587 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-38",
+   "volumes": [
+    [
+     "bombay",
+     "in.ernet.dli.2015.107093",
+     "List Of Art Manufactures Exclusive Of Textiles Of The Bombay Presidency",
+     "1885",
+     26
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.107538",
+     "Bombay Legislative Council Debaes Vol Xvii 22nd Feb 1926 To 3rd March 1926",
+     "1926",
+     689
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.108544",
+     "Administration Of The Bombay Presidency(1881-82)",
+     "1882",
+     686
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.109797",
+     "Gazetteer Of The Bombay Presidency Vol. 2",
+     "1877",
+     594
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.109799",
+     "General Report On The Administration Of The Bombay Presidency(1864-65)",
+     "1870",
+     840
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.113147",
+     "Gazetteer Of The Bombay Presidency Vol-ix Part I. Gujrat Populations: Hindus",
+     "1901",
+     630
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.113335",
+     "Gazetteer Of The Bombay Presidency Vol Ix Part Ii, Gujrat Population: Musalmans And Parsis",
+     "1899",
+     310
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.11518",
+     "Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol-ii (1909)",
+     "1909",
+     695
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.115499",
+     "A Monograph On Dyes And Dyeing In The Bombay Presidency",
+     "1896",
+     51
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.115621",
+     "Report On Cattle Breeding In Bombay Presidency",
+     "1923",
+     20
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.115656",
+     "Vernacular Reading Books In The Bombay Presidency 1906",
+     "1906",
+     116
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.115974",
+     "Evidence Ofwitnesses Form The Bombay Presidency",
+     "1898",
+     282
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.115977",
+     "Report On The Famine In The Bombay Presidency Volume.i",
+     "1903",
+     124
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.116048",
+     "Census Of India 1921 Bombay Presidency Vol Viii",
+     "1922",
+     492
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.116590",
+     "The Teaties Amp Relating To The Bombay Presidency Part Ii",
+     "1892",
+     480
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.116603",
+     "The Treaties Amp Relating To The Bombay Presidency Part I",
+     "1890",
+     557
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.120369",
+     "The Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol.-i",
+     "1909",
+     590
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.120371",
+     "The Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol.-ii",
+     "1909",
+     692
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.124514",
+     "Report On The Search For Sanskrit Manuscripts In The Bombay Presidency",
+     "1887",
+     484
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.128502",
+     "Note On Local Self Government In The Bombay Presidency",
+     "1882",
+     48
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.1381",
+     "Gazetteer Bombay Presidency Ahmadnagar Vol-i (1884)",
+     "1884",
+     764
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.1382",
+     "Gazetteer Bombay Presidency Nasik Vol-xvii (1883)",
+     "1883",
+     680
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.1383",
+     "Gazetteer Bombay Presidency Sholapur Vol-xvi (1884)",
+     "1884",
+     549
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.142428",
+     "Report On The Search For Sanskrit Manuscripts In The Bombay Presidency",
+     "1887",
+     484
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.146787",
+     "The Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol.-i",
+     "1909",
+     590
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.146789",
+     "The Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol.-ii",
+     "1909",
+     692
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.161808",
+     "The Vegetable Oil In Industry In The Bombay Presidency",
+     "1921",
+     106
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.161901",
+     "The Vegetable Oil In Industry In The Bombay Presidency",
+     "1921",
+     106
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.17259",
+     "Report On The Administration Of The Bombay Presidency For The Year 1906-07",
+     "1908",
+     128
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.172848",
+     "Archaeology",
+     "1916",
+     78
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.17294",
+     "Report On The Administration Of The Bombay Presidency For The Year 1908-09",
+     "1910",
+     132
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.17298",
+     "Report On The Administration Of The Bombay Presidency For The Year 1913-14",
+     "1915",
+     156
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.17312",
+     "Report On The Administration Of The Bombay Presidency For The Year 1902-03",
+     "1904",
+     106
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.202005",
+     "Evidence Taken In The Bombay Presidency Vol Ii",
+     "1927",
+     762
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.206551",
+     "Selection From The Letters Despatches And Other State Papers Preserved In The Bombay Secretariat Vol-i Part-i",
+     "1885",
+     788
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.206552",
+     "Selections From The Letters, Despatches, And Other State Papers Preserved In The Bombay Secretariat Vol-ii",
+     "1887",
+     466
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.206819",
+     "A Collection Of Treaties Engagements And Sanads Vol-vii Bombay Presidency Part-i",
+     "1931",
+     280
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.206820",
+     "A Collection Of Treaties Engagements And Sanads Vol-vi Bombay Presidency Part-ii",
+     "1909",
+     544
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.206821",
+     "A Collection Of Treaties Engagements And Sanads Vol-viii Bombay Presidency Part-ii",
+     "1931",
+     478
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.206989",
+     "The Imperial Gazetteer Of India Vol-ii Bombay Presidency",
+     "1909",
+     708
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.207009",
+     "Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol-i",
+     "1909",
+     634
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.207230",
+     "Selections From The Letters Despatches And Other State Papers Preserved In The Bombay Secretariat Vol-i",
+     "1887",
+     524
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.207459",
+     "A Collection Of Treaties Engagements And Sanads Vol-vi Relating To Bombay Presidency Part-i",
+     "1909",
+     506
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.207461",
+     "A Collection Of Treaties Engagements And Sanads Vol-vii Relating To Bombay Presidency Part-ii",
+     "1909",
+     544
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.213156",
+     "Gazetteer Of The Bombay Presidency. Vol. X",
+     "1880",
+     484
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.220957",
+     "Handbook To The Birds Of The Bombay Presidency",
+     "1885",
+     496
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.235970",
+     "Gazetteer Bombay Presidency Ahmadnagar Vol-i (1884)",
+     "1884",
+     764
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.235971",
+     "Gazetteer Bombay Presidency Nasik Vol-xvii (1883)",
+     "1883",
+     680
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.235972",
+     "Gazetteer Bombay Presidency Sholapur Vol-xvi (1884)",
+     "1884",
+     549
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.23932",
+     "Records Of The Bombay Government, No.23, Pt. 1",
+     "1866",
+     404
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.23933",
+     "Records Of The Bombay Government, No.23, Pt. 2",
+     "1866",
+     467
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.23934",
+     "Records Of The Bombay Government, No.25",
+     "1856",
+     204
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.23936",
+     "Records Of The Bombay Government, No.45",
+     "1857",
+     121
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.271533",
+     "Systematic List Of The Trees Shrubs And Woody-climbers Of The Bombay Presidency",
+     "",
+     244
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.275055",
+     "Gazetteer Of The Bombay Presidency Vol. I Part. I",
+     "",
+     636
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.278480",
+     "A Grammar Of The Persian Tongue : Designed For The Use Of High Schools And Colleges In The Bombay Presidency As Also For Self Instructing Students In General",
+     "",
+     208
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.280089",
+     "Gazetteer Of The Bombay Presidency Vol.i Part.ii",
+     "1896",
+     832
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.280090",
+     "Gazetteer Of The Bombay Presidency Vol.vii",
+     "1883",
+     650
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.280091",
+     "Gazetteer Of The Bombay Presidency Vol.xv Part.i Kanara",
+     "1883",
+     464
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.280092",
+     "Gazetteer Of The Bombay Presidency Vol Xxiv Kolhapur 1886",
+     "",
+     445
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.280279",
+     "Imperial Gazetteer Of Inda Provincial Series Bombay Presidency Vol.i",
+     "1909",
+     620
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-39",
+   "volumes": [
+    [
+     "smithsonian",
+     "16891921firstret00ster",
+     "1689-1921 : first retrospective exhibition of American art : inaugurating the Junior Art Patrons of America, May 7 to 21, 1921, Fine Arts Building",
+     "1921",
+     68
+    ],
+    [
+     "biblioteca-pentru-toti",
+     "00001_20221125",
+     "a 00 1954 Don Carlos infante de Spania * Poem dramatic",
+     "2022",
+     320
+    ],
+    [
+     "smithsonian",
+     "18951905american00smed",
+     "1895-1905 : American National Institute (Prix de Paris) (Paris, France), founded by Matilda Smedley : incorporated under the laws of the State of New York, December 9, 1895 : act to reincorporate passed the United States Senate Ap",
+     "1905",
+     216
+    ],
+    [
+     "jcbvenezuela",
+     "constitucionfede00vene",
+     "Constitucion federal, para los estados de Venezuela,",
+     "1812",
+     40
+    ],
+    [
+     "jcbecuador",
+     "bosquejodelmodof00pere",
+     "Bosquejo del modo facil; sòlido, util, y agradable con que conviene establecer las sabatinas, o conclusiones en la Real Universidad; y en los Colegios de San Luis y San Fernando. : Este mismo bosquejo sirve para qualquier exercici",
+     "1791",
+     48
+    ],
+    [
+     "jcbpuertorico",
+     "dantonioignaciod00cort",
+     "D. Antonio Ignacio de Cortabarria, caballero pensionado de la Real y distinguida Orden española de Carlos III., ministro togado del Real y Supremo Consejo de Castilla, y comisionado regio para la pacificacion general de las provin",
+     "1811",
+     70
+    ],
+    [
+     "jcbfrench",
+     "abregportatifdud00bruz",
+     "Abregé portatif du dictionnaire geographique de La Martiniére",
+     "1759",
+     848
+    ],
+    [
+     "jcbindigenous",
+     "accountofabipone07dobr",
+     "An account of the Abipones, an equestrian people of Paraguay.",
+     "1822",
+     436
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "album-boetzel-chefs-doeuvre-de-lart-contemporain",
+     "Album Boetzel : chefs-d'oeuvre de l'art contemporain",
+     "1870",
+     114
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-000162610-19367",
+     "Complete theoretical and practical piano forte school : from the first rudiments of playing to the highest and most refined state of cultivation with the requisite numerous examples newly and expressly composed for the occasion, o",
+     "1839",
+     230
+    ],
+    [
+     "kingscollegelondon",
+     "b21291767_0001",
+     "The anatomy of melancholy [electronic resource] : what it is, with all the kinds, causes, symptomes, prgnostics, and several cures of it. In three partitions : with their several sections, members, and subsections, philosophically",
+     "1813",
+     620
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis03unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     252
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00002",
+     "Prêts aux fonctionnaires. 1841-1850",
+     "",
+     374
+    ],
+    [
+     "nationalarchivesboston",
+     "118piercebushnel00usco",
+     "118. Pierce & Bushnell Mfg. Co. -v- Emil Werkmeister, 1st Circuit",
+     "1891",
+     244
+    ],
+    [
+     "cardiffuniversitycollection",
+     "101-19-2-1-1-3",
+     "David Evans, Carmen, 1909",
+     "1909",
+     24
+    ],
+    [
+     "kerala-archives",
+     "01prakasathilekku",
+     "പ്രകാശത്തിലേയ്ക്ക് / ഫാ. ഡോ. ടി. ജെ. ജോഷ്വാ",
+     "1984",
+     136
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1928",
+     "Report of the Board of Governors of the University of Alberta 1928",
+     "1928",
+     72
+    ],
+    [
+     "californiastatelibrary",
+     "7172budgetsu197172unse",
+     "1971-1972 Budget Supplement for Business",
+     "1972",
+     614
+    ],
+    [
+     "state_library_mass",
+     "12thto23rdannual00mass",
+     "12th to 23rd Annual Report of the Trustees of the State Industrial School for Girls at Lancaster (1867-1878)",
+     "",
+     302
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "193022",
+     "Florida health notes (1930)",
+     "1930",
+     213
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -8480,6 +9061,11 @@
   "koten-01466091-970c-4f8a-2e36-bfb0e88733c8": 1798213185,
   "11.Bible": 1798213185,
   "20220820_20220820_1034": 1798213185,
-  "womans-era-1.2": 1798213185
+  "womans-era-1.2": 1798213185,
+  "in.ernet.dli.2015.109796": 1795710691,
+  "matsunami-09c5b887-6418-673f-1252-392a47e61313": 1798216291,
+  "car_000291": 1798216291,
+  "1853-colecao-das-leis-da-provincia-do-amazonas-tomo-2-parte-1": 1798216291,
+  "100.-i-centocinquantanni-dell-archivio-di-stato-di-siena": 1798216291
  }
 }
