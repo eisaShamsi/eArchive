@@ -8987,6 +8987,559 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-40",
+   "volumes": [
+    [
+     "bombay",
+     "in.ernet.dli.2015.280807",
+     "List Of Archaeological Phota Negatives Of The Bombay Presidency",
+     "1933",
+     125
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.280808",
+     "List Of Archaeological Photo Negatives Of The Bombay Presidency Including Sind And Indian States",
+     "1933",
+     125
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281420",
+     "Gazetteer Of The Bombay Presidency Vol Ix Part I Gujrat Population",
+     "1901",
+     634
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281421",
+     "Gazetteer Of The Bombay Presidency Vol; Ix Part Ii",
+     "1899",
+     304
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281422",
+     "Gazetteer Of The Bombay Presidency Vol Viii Kathiawar",
+     "1889",
+     741
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281423",
+     "Gazetteer Of The Bombay Presidency Vol X",
+     "1880",
+     493
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281424",
+     "Gazetteer Of The Bombay Presidency Vol Xi 1883",
+     "1883",
+     505
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281425",
+     "Gazetteer Of The Bombay Presidency Vol Xii Khandesh",
+     "1880",
+     634
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281426",
+     "Gazetteer Of The Bombay Presidency Vol Xix Satara",
+     "1885",
+     684
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281427",
+     "Gazetteer Of The Bombay Presidency Vol Xx Sholapur",
+     "1884",
+     545
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.281429",
+     "Gazetteer Of The Bombay Presidency Vol Xxvii",
+     "1904",
+     797
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.313498",
+     "Report On The Search For Sanskrit Mss In The Bombay Presidency",
+     "1881",
+     114
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.34493",
+     "Bombay Presidency Indian Irrigation Commission",
+     "1902",
+     552
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.34719",
+     "A Monograph On Dyes And Dyeing In The Bombay Presidency",
+     "1896",
+     51
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.34884",
+     "Royal Commission On Agriculture In India Vol.vii Part I Evidence Taken In Bombay Presidency",
+     "1927",
+     748
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.34896",
+     "Royal Commission On Agriculture In India Introduction To Vol. Ii Evidence Taken In The Bombay Presidency",
+     "1928",
+     34
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35042",
+     "Report On Cattle Breeding In Bombay Presidency",
+     "1923",
+     20
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35090",
+     "A Monograph On The Woollen Fabrics Of The Bombay Presidency",
+     "1899",
+     22
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35159",
+     "Vernacular Reading Books In The Bombay Presidency 1906",
+     "1906",
+     116
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35162",
+     "Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol. Iii",
+     "1909",
+     692
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35163",
+     "0667-bombay Presidency Vol I (1909)",
+     "1909",
+     616
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35170",
+     "0673-bombay Presidency Vol Xx(1884)",
+     "1884",
+     544
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35194",
+     "Gazetteer Of The Bombay Presidency Vol V-b",
+     "",
+     74
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35216",
+     "Gazetteer Of The Bombay Presidency Vol Xiii, Part Ii, Thana",
+     "1882",
+     354
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35217",
+     "Gazetteer Of The Bombay Presidency Vol Xv, Part Ii, Kanara",
+     "1883",
+     348
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35219",
+     "Gazetteer Of The Bombay Presidency Vol Xxv, Botany",
+     "1886",
+     408
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35359",
+     "Routes In The Bombay Presidency",
+     "1876",
+     585
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.35698",
+     "Selections From The Records Of The Bombay Government",
+     "1856",
+     410
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.37895",
+     "Records Of The Bombay Government, No.39, Pt. 1",
+     "1856",
+     346
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.39790",
+     "Short History Of The Bombay Presidency",
+     "1887",
+     454
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.407081",
+     "Report On The Search For Sanskrit Mss In The Bombay Presidency",
+     "1881",
+     116
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.44122",
+     "Annual Report Of The Administration Of The Bombay Presidency (1860-63)",
+     "1860",
+     830
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.48662",
+     "Bombay Presidency Vol Xvii",
+     "1881",
+     696
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.48663",
+     "Bombay Presidency Vol Xxviii(1884)",
+     "1884",
+     465
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.48677",
+     "Bombay Civil List",
+     "1945",
+     584
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.48682",
+     "Breeds Of Indian Cattle Bombay Presidency",
+     "1879",
+     76
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.500948",
+     "The Trees, Shrubs And Woody Climbers Of The Bombay Presidency",
+     "1902",
+     415
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.501650",
+     "Gazette Of The Bombay Presidency, Vol.22",
+     "1884",
+     852
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.503673",
+     "Oral Evidence And Written Statements Of Witnesses From The Bombay Presidency",
+     "1929",
+     772
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.503677",
+     "Oral Evidence And Written Statements Of Witnesses From The Bombay Presidency",
+     "1929",
+     574
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.511663",
+     "Gazetteer Of The Bombay Presidency, Vol.24",
+     "1886",
+     302
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.511664",
+     "Gazetteer Of The Bombay Presidency, Vol.25",
+     "1886",
+     426
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.51453",
+     "Selections From The Records Of The Bombay Government No.17",
+     "1855",
+     506
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.529435",
+     "Gezetteer Of Bombay Presidency Vol Xii (1880)",
+     "1880",
+     629
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.531207",
+     "Gazetteer Of The Bombay Presidency Vol.xiii; Pt.ii",
+     "1882",
+     368
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.531208",
+     "Gazetteer Of The Bombay Presidency Vol.xviii; Pt.ii",
+     "1885",
+     539
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.53162",
+     "Revised Lists Of Antiquarian Remains In The Bombay Presidency",
+     "1897",
+     461
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.53185",
+     "Selections From The Records Of The Bombay Government, No.45, New Series",
+     "1857",
+     119
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.536352",
+     "Lists Of The Antiquarian Remains In The Bombay Presidency",
+     "1885",
+     366
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.537300",
+     "Gazetteer Of The Bombay Presidency Vol-v",
+     "1880",
+     478
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.537301",
+     "Gazetteer Of The Bombay Presidency Vol. Vii",
+     "1883",
+     652
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.537302",
+     "Gazetteer Of The Bombay Presidency Vol.xiv",
+     "1882",
+     468
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.537303",
+     "Gazetteer Of The Bombay Presidency Vol.xv Pt.1",
+     "1883",
+     478
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.537304",
+     "Gazetteer Of The Bombay Presidency Vol.xvi",
+     "1883",
+     703
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.537305",
+     "Gazetteer Of The Bombay Presidency Vol-xix",
+     "1884",
+     774
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.537306",
+     "Gazetteer Of The Bombay Presidency Vol.xix",
+     "1885",
+     700
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-41",
+   "volumes": [
+    [
+     "landsbokasafn",
+     "8diDecember1833000603519v0ogmuReyk",
+     "8. desember 1833",
+     "1833",
+     4
+    ],
+    [
+     "bulac",
+     "ARC.BLO.11",
+     "Ancien Fonds. Catalogue méthodique. Section VIII. (M) Langue et littérature malaies et javanaises",
+     "1872",
+     7
+    ],
+    [
+     "sciencespo",
+     "1NationalConventionOfTheSocialistParty1928PhotoKarlMarxEtSaFille",
+     "[Photo représentant Jenny Marx et Karl Marx.] In National Convention Of The Socialist Party 1928",
+     "1928",
+     2
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-13",
+     "«Il Popolo Trentino» - 13 luglio 1946",
+     "1946",
+     2
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1016575",
+     "Concilium prouinciale Aquileiense primum",
+     "1598",
+     149
+    ],
+    [
+     "opallibriantichi",
+     "AmarantaCasalioOpal",
+     "Amaranta (Giambattista Casalio)",
+     "1538",
+     45
+    ],
+    [
+     "YorkUniversity",
+     "1729essaiphiloso00lockuoft",
+     "Essai philosophique concernant l'entendement humain : où l'on montre quelle est l'étendue de nos connoissances certaines, et la manière dont nous y parvenons",
+     "1729",
+     668
+    ],
+    [
+     "ncsulibraries",
+     "abhandlungenbe02schr",
+     "Abhandlungen über verschiedene Gegenstände der Naturgeschichte",
+     "1776",
+     492
+    ],
+    [
+     "bibliotecafedericianafano",
+     "21_C_VI_006_25",
+     "La Basilica di Vitruvio in Fano e i suoi ruderi. Nuove considerazioni e conclusioni",
+     "1934",
+     42
+    ],
+    [
+     "dulhom",
+     "accountofstructu01gata",
+     "An account of the structure of the eye :",
+     "1761",
+     100
+    ],
+    [
+     "carletonlibrary",
+     "alternateroutesc03alte",
+     "Alternate Routes: A Critical Review, Vol. 3, 1979",
+     "1979",
+     140
+    ],
+    [
+     "dulutl",
+     "acrosszodiacstor00pall",
+     "Across the zodiac; a story of adventure",
+     "1896",
+     338
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv010p1macinnes",
+     "Gaelic religious poetry, 1650-1850",
+     "1950",
+     24
+    ],
+    [
+     "pacifica",
+     "aprifolio1990kpfkrich",
+     "KPFK folio",
+     "1960",
+     14
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "abbildungenundbejoha_0",
+     "Abbildungen und Beschreibungen merkwürdiger naturgeschichtlicher Gegenstände",
+     "1818",
+     344
+    ],
+    [
+     "johnmkellyrare",
+     "abregdelaviede00slsn",
+     "Abregé de la vie de M. Creusot : curé de la paroisse de S. Loup d'Auxerre, décédé en odeur de sainteté le 31 Décembre 1761",
+     "1764",
+     110
+    ],
+    [
+     "fanfulla",
+     "bncr-to-00184052-1872-03-images",
+     "Fanfulla 1872-03",
+     "1872",
+     124
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_003",
+     "The NUT Presents the Facts",
+     "",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-002",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     20
+    ],
+    [
+     "lbiarchives",
+     "abschriftderurku1440unse",
+     "Abschrift der Urkunde ... welche am 19. August 1838 in den Grundstein der Volksschule Wachtersbach",
+     "",
+     66
+    ],
+    [
+     "irishhistory",
+     "achill00kilc",
+     "Achill",
+     "1900",
+     48
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -9066,6 +9619,9 @@
   "matsunami-09c5b887-6418-673f-1252-392a47e61313": 1798216291,
   "car_000291": 1798216291,
   "1853-colecao-das-leis-da-provincia-do-amazonas-tomo-2-parte-1": 1798216291,
-  "100.-i-centocinquantanni-dell-archivio-di-stato-di-siena": 1798216291
+  "100.-i-centocinquantanni-dell-archivio-di-stato-di-siena": 1798216291,
+  "1925ThePeanut": 1798217021,
+  "20260702_20260702_1410": 1798217021,
+  "McGillLibrary-103412-265": 1798217021
  }
 }
