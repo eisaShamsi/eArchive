@@ -251,6 +251,7 @@ export async function search(engine, query, signal, key, options) {
     rows = data.response.docs.map((d) => ({
       title: value(d.title)?.replaceAll("_", " "),
       author: value(d.creator),
+      summary: value(d.description)?.replace(/<[^>]+>/g, " "),
       language: value(d.language),
       format: archiveFormat(d, scope),
       category:
@@ -324,6 +325,7 @@ export async function search(engine, query, signal, key, options) {
         year: v.publishedDate,
         language: v.language,
         publisher: v.publisher,
+        summary: v.description,
         code: v.industryIdentifiers?.find((i) => i.type === "ISBN_13")
           ?.identifier,
         cover: v.imageLinks?.thumbnail?.replace(/^http:/, "https:"),

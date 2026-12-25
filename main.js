@@ -1,3 +1,4 @@
+import { parseIntent, intentRank } from "./search-intent.js";
 import { domainIcons, materialMark } from "./material-icons.js";
 import { broadcastRequests } from "./broadcast.js";
 import { suggestions } from "./specialties.js";
@@ -80,6 +81,7 @@ nav.innerHTML =
 const menu = $(".menu div");
 let page = types[0],
   q = "",
+  intent = null,
   offset = 0,
   sort = "",
   saved = [];
@@ -500,10 +502,11 @@ async function online(previous, append = false) {
       : "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
     return;
   }
-  const digits = norm(q).replace(/\s/g, "");
+  const lookup = intent?.subject || q;
+  const digits = norm(lookup).replace(/\s/g, "");
   const query = /^\d{10,13}$/.test(digits)
     ? digits
-    : q.replace(/[\u0640\u064B-\u0652]/g, "");
+    : lookup.replace(/[\u0640\u064B-\u0652]/g, "");
   const run = (controller = new AbortController());
   nextPages = [];
   const rows = loaded,
@@ -548,13 +551,16 @@ async function online(previous, append = false) {
           cursor: data.cursor,
           page: engine.page + 1,
         });
+      const accepted = intent
+        ? data.items.filter((b) => Number.isFinite(intentRank(b, intent)))
+        : data.items;
       archiveStatus.set(
         engine.name,
-        (data.items.length
-          ? data.items.length + " نتيجة"
+        (accepted.length
+          ? accepted.length + " نتيجة"
           : "لا نتائج في هذه الصفحة") + (data.note ? " · " + data.note : ""),
       );
-      rows.push(...data.items);
+      rows.push(...accepted);
       web = merge(rows).sort(
         (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
       );
@@ -653,6 +659,7 @@ function go(
   message = "";
   page = p;
   q = query;
+  intent = page === "نتائج البحث" && !work ? parseIntent(q) : null;
   input.value = query;
   sort = record?.sort || "";
   gradeFilter = record?.gradeFilter || "";
@@ -676,6 +683,7 @@ function go(
   render();
 }
 function render() {
+  const lookup = intent?.subject || q;
   const expanded = $(".federationBar details")?.open;
   const home = page === types[0];
   $("#discover").hidden = !home;
@@ -695,7 +703,7 @@ function render() {
       const fields = norm(
         [b.title, b.author, b.category, b.publisher, b.code, b.type].join(" "),
       );
-      return norm(q)
+      return norm(lookup)
         .trim()
         .split(/\s+/)
         .every((word) => fields.includes(word));
@@ -708,15 +716,15 @@ function render() {
     );
   });
   if (page === "نتائج البحث" && !snapshot && !plan) {
-    const words = norm(q).trim().split(/\s+/);
+    const words = norm(lookup).trim().split(/\s+/);
     const matches = inventory.filter((b) => {
       const fields = norm(
         [b.title, b.author, b.code, ...b.refs.map((r) => r[0])].join(" "),
       );
       return words.every((w) => fields.includes(w));
     });
-    if (!usedOnly && terms(q)) {
-      const keywords = terms(q).split(" ");
+    if (!usedOnly && terms(lookup)) {
+      const keywords = terms(lookup).split(" ");
       list.push(
         ...library.filter((b) => {
           const fields = terms(
@@ -767,6 +775,7 @@ function render() {
     else list = web.slice();
   }
   if (snapshot) list = [...snapshot.results];
+  if (intent) list = list.filter((b) => Number.isFinite(intentRank(b, intent)));
   if (page === "نتائج البحث" && (language || Object.keys(advanced).length))
     list = list.filter((b) => matchesFilters(b, { ...advanced, language }));
   if (page === "المحفوظات")
@@ -784,7 +793,7 @@ function render() {
         ? '<div class="row"><span>' +
           esc(message) +
           `</span></div><div class="searchActions"><button id="remember">${savedQuery() ? "حفظ التغييرات" : "حفظ البحث"}</button><button class="retry" ${updating ? "disabled" : ""}>تحديث النتائج</button>${!updating && !snapshot && nextPages.length ? '<button id="loadPages">جلب المزيد من المصادر</button>' : ""}<button data-page="المحفوظات">السجل المحفوظ</button><span>${esc(historyMessage)}</span></div><div class="links">` +
-          (plan ? "" : anchors(links(q))) +
+          (plan ? "" : anchors(links(lookup))) +
           "</div>"
         : "";
   if (page === "نتائج البحث") {
@@ -801,13 +810,16 @@ function render() {
 
     onlineBox.innerHTML =
       `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))} ${esc(targetNames(advanced))}</b>${!plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      (intent
+        ? `<p>البحث عن «<bdi>${esc(intent.subject)}</bdi>» ضمن ${esc(intent.label)} والمواد ذات الصلة</p>`
+        : "") +
       (scope === "translations"
         ? "<p>تعرض المكتبة المفتوحة الأعمال وطبعاتها حسب بيانات الفهرس. قد تشمل الطبعات اللغة الأصلية. اختر العمل ثم افتح طبعاته للتحقق من الترجمة.</p>"
         : "") +
       onlineBox.innerHTML +
       (q
         ? '<a class="directoryLink" href="#archives">استكشف دليل الأرشيفات والمكتبات ↗</a>' +
-          (plan ? "" : marketplace(q, usedOnly))
+          (plan ? "" : marketplace(lookup, usedOnly))
         : "") +
       (inventoryError && !plan
         ? "<p>تعذّر تحديث فهرس المستعمل. تظهر البيانات المحفوظة إن توفرت.</p>"
@@ -864,9 +876,12 @@ function render() {
     }
   }
   if (!sort && page === "نتائج البحث" && q) {
-    const query = terms(q);
+    const query = terms(lookup);
     list = list
-      .map((book) => ({ book, score: relevance(book, query) }))
+      .map((book) => ({
+        book,
+        score: intent ? intentRank(book, intent) : relevance(book, query),
+      }))
       .sort((a, b) => a.score - b.score)
       .map((hit) => hit.book);
   }
@@ -934,7 +949,8 @@ function about() {
  <section class="about">
  <h3 class="aboutBrand" dir="rtl">${$("#brand").innerHTML}</h3>
  <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
- <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b></p>
+ <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b>
+ <a dir="ltr" href="mailto:eisa.alshamsi@gmail.com">eisa.alshamsi@gmail.com</a></p>
  </section>`;
   icons();
   if (!dialog.open) dialog.showModal();
@@ -1042,6 +1058,7 @@ function detail(b) {
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)} / ${esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
+ ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.summary ? `<p dir="auto">${esc(b.summary)}</p>` : ""}
  ${b.matchedPage ? `<p>أول صفحة مطابقة بحسب الفهرس · ${b.matchedPage}</p>` : ""}
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "روابط المصادر"}</h3>

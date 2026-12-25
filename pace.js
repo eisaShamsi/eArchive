@@ -21,22 +21,19 @@ export function pace(r, now = Date.now() / 1000) {
   }
   if (!r.incremental || done) return { speed, eta };
   const history = r.samples || [];
-  const samples = [
-    ...seed,
-    ...history.filter((x) => x[0] > seed.at(-1)[0]),
-  ].slice(-9);
+  const samples = [...seed, ...history.filter((x) => x[0] > seed.at(-1)[0])];
   const [end, count] = samples.at(-1),
-    [start, first] = samples[0];
-  if (count > r.count || end <= start || now < end - 300) return { speed, eta };
-  if (now - end > 86400) return { speed, eta: "القياس قديم" };
+    [start, first] = samples.findLast(([t]) => t <= now - 86400) || samples[0];
+  if (count !== r.count || now < end - 300) return { speed, eta };
+  if (now - end >= 86400) return { speed: "0 سجل/يوم", eta: "القياس قديم" };
+  if (end <= start) return { speed, eta };
   const delta = count - first;
   if (delta <= 0) return { speed: "لا تقدّم صافٍ", eta: "غير محدد" };
-  // Never project manual bursts as sustained throughput. Include missed intervals.
-  const seconds = Math.max(end - start, (samples.length - 1) * 21600);
-  const rate = delta / seconds;
+  // Count published additions only, without extrapolating a partial first day.
+  const rate = delta / 86400;
   speed = number(rate * 86400) + " سجل/يوم";
   if (r.total > r.count) {
-    const finish = (count === r.count ? end : now) + (r.total - r.count) / rate;
+    const finish = now + (r.total - r.count) / rate;
     eta =
       finish <= now
         ? "بانتظار تحديث"

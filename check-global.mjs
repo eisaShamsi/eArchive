@@ -26,7 +26,7 @@ for (const row of rows) {
   );
 }
 const r = { incremental: true, count: 164000, total: 2431178, kind: "partial" };
-assert.match(pace(r, 1798147409).speed, /200,000/);
+assert.match(pace(r, 1798147409).speed, /100,000/);
 assert.match(pace(r, 1798147409).eta, /نحو/);
 assert.match(pace(r, 1798247409).eta, /قديم/);
 assert.equal(pace({ kind: "link" }).eta, "—");
@@ -34,9 +34,15 @@ assert.equal(pace({ kind: "done", count: 100, seconds: 2 }).speed, "50 سجل/ث
 assert.equal(
   pace({ ...r, count: 184000, samples: [[1798233809, 184000]] }, 1798233809)
     .speed,
-  ((120000 * 86400) / (1798233809 - 1798139372)).toLocaleString("en-US", {
-    maximumFractionDigits: 1,
-  }) + " سجل/يوم",
+  "20,000 سجل/يوم",
+);
+const hourly = Array.from({ length: 25 }, (_, i) => [
+  1798247409 + i * 3600,
+  164000 + Math.min(i, 20) * 50000,
+]);
+assert.equal(
+  pace({ ...r, count: 1164000, samples: hourly }, hourly.at(-1)[0]).speed,
+  "1,000,000 سجل/يوم",
 );
 const url = process.env.APP_URL || "http://localhost:4190";
 const b = await chromium.launch({

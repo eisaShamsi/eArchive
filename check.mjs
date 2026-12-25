@@ -31,7 +31,7 @@ await p.click("#cats");
 await p.click('[data-page="روايات"]');
 assert.equal(await p.locator("article").count(), 3);
 await p.click("#about");
-assert.equal(await p.locator("dialog .about h3").textContent(), "eArchive");
+assert.match(await p.locator("dialog .about h3").textContent(), /أرشيف عيسى[\s\S]*eArchive/);
 assert.equal(await p.locator("dialog .uae").count(), 1);
 await p.keyboard.press("Escape");
 await p.click("#settings");

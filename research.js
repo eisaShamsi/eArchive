@@ -110,7 +110,7 @@ export function endpoint(
         output: "json",
         rows: 20,
         page,
-        fl: "identifier,title,creator,year,publisher,language,subject,mediatype,collection",
+        fl: "identifier,title,creator,year,publisher,language,subject,mediatype,collection,description",
         q:
           archiveType(scope) +
           " AND " +
@@ -226,6 +226,7 @@ export function researchRows(kind, data) {
         ?.map((a) => a.name || [a.given, a.family].filter(Boolean).join(" "))
         .join("، "),
       publisher: x.publisher,
+      summary: x.abstract?.replace(/<[^>]+>/g, " "),
       year: x.issued?.["date-parts"]?.[0]?.[0],
       language: x.language,
       url: "https://doi.org/" + x.DOI,
@@ -237,6 +238,7 @@ export function researchRows(kind, data) {
       title: x.titles?.[0]?.title,
       author: x.creators?.map((a) => a.name).join("، "),
       publisher: x.publisher,
+      summary: x.descriptions?.[0]?.description,
       year: x.publicationYear,
       language: x.language,
       url: "https://doi.org/" + id,

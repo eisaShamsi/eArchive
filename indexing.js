@@ -189,7 +189,7 @@ function line(r) {
  <td data-key="الحالة"><span class="state ${r.kind}">${labels[r.kind]}</span></td>
  <td data-key="الإجمالي">${fmt(r.total)}</td><td data-key="المفهرس">${fmt(r.count)}</td>
  <td data-key="الإنجاز">${percent === null ? "—" : '<span dir="ltr">' + Number(percent.toFixed(2)) + '%</span><progress aria-label="نسبة الإنجاز" max="100" value="' + percent + '"></progress>'}</td>
- <td data-key="سرعة الفهرسة"><bdi>${esc(speed)}</bdi></td>
+ <td data-key="سرعة الفهرسة"><bdi>${esc(speed)}</bdi>${r.incremental && r.kind !== "done" ? "<small>الهدف اليومي 1,000,000 سجل</small>" : ""}</td>
  <td data-key="الاكتمال المتوقع"><bdi>${esc(eta)}</bdi></td>
  <td data-key="آخر تحديث"><bdi>${esc(r.updated || "—")}</bdi></td></tr>`;
 }
@@ -197,7 +197,7 @@ export function setupIndexing() {
   const panel = document.querySelector("#indexing");
   panel.innerHTML = `<div class="row"><h2>حالة الفهرسة</h2><button data-page="الرئيسة">العودة للرئيسة</button></div>
  <p>تقيس النسبة السجلات المفهرسة من النطاق المبيّن لكل مصدر. تشير الشرطة (—) إلى بيانات غير متاحة أو مقياس لا ينطبق على البحث المباشر. التاريخ يخص آخر تحديث للفهرس. قد تظهر المؤسسة ضمن أكثر من مجموعة.</p>
- <details class="paceHelp"><summary>كيف تُحسب السرعة وموعد الاكتمال؟</summary><p>لفهرس المكتبة البريطانية نحسب صافي السجلات المضافة يوميًا بين آخر دفعات منشورة، مع احتساب التأخير وفاصل ست ساعات على الأقل لكل دفعة. التاريخ تقريبي بتوقيت الإمارات. يتوقف التقدير بعد يوم دون قياس جديد. لبقية الفهارس تظهر سرعة معالجة آخر دفعة مقاسة بالثانية أو الدقيقة. يشمل الاكتمال النطاق الموضّح فقط. لا نُقدّر موعدًا عند غياب الإجمالي أو عدم وجود فهرسة متدرّجة. قد تتكرر السجلات بين إجمالي المصدر ومجموعات الدول.</p></details>
+ <details class="paceHelp"><summary>كيف تُحسب السرعة وموعد الاكتمال؟</summary><p>لفهرس المكتبة البريطانية نحسب صافي السجلات المضافة خلال آخر 24 ساعة حسب الدفعات المنشورة. لا نحتسب إعادة نشر العدد نفسه زيادةً. التاريخ تقريبي بتوقيت الإمارات. يتوقف التقدير بعد يوم دون قياس جديد. لبقية الفهارس تظهر سرعة معالجة آخر دفعة مقاسة بالثانية أو الدقيقة. يشمل الاكتمال النطاق الموضّح فقط. لا نُقدّر موعدًا عند غياب الإجمالي أو عدم وجود فهرسة متدرّجة. قد تتكرر السجلات بين إجمالي المصدر ومجموعات الدول.</p></details>
  <div id="metrics"></div>
  <div class="indexTools"><label>اسم المصدر أو البلد<input type="search" id="indexQuery" placeholder="المكتبة البريطانية، بومباي، الهند…"></label>
  <label>حالة المصدر<select id="indexMode"><option value="">كل الحالات</option>${Object.entries(

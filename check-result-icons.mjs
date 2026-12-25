@@ -44,7 +44,13 @@ try {
               message: {
                 items: [
                   {
-                    title: ["دراسة عن المسلسلات"],
+                    title: ["امید شماره نهم مسلسل ۴۴"],
+                    DOI: "10.1234/irrelevant",
+                    type: "journal-article",
+                  },
+                  {
+                    title: ["دراسة عن الدراما الإماراتية"],
+                    abstract: "<p>تحليل سيناريو إشحفان</p>",
                     type: "journal-article",
                     DOI: "10.1234/a",
                     URL: "https://example.org/study",
@@ -58,7 +64,7 @@ try {
                   numFound: 3,
                   docs: ["audio", "image", "movies"].map((mediatype) => ({
                     identifier: mediatype,
-                    title: mediatype,
+                    title: mediatype + " إشحفان",
                     mediatype,
                   })),
                 },
@@ -83,12 +89,18 @@ try {
         .first()
         .waitFor();
   }
+  assert.equal(
+    await p.locator("#grid article").first().locator("strong").textContent(),
+    "إشحفان",
+  );
+  assert.equal(await p.locator('#grid a[href*="irrelevant"]').count(), 0);
   if (process.env.PREVIEW)
     await p.locator("#grid").screenshot({ path: "/tmp/result-grid.png" });
   await p.setViewportSize({ width: 375, height: 800 });
   await p.evaluate(() => (document.documentElement.dataset.theme = "night"));
   await card.locator(".item").click();
   await p.locator("dialog " + tv + " svg").waitFor();
+  assert.equal(await p.locator('dialog a[href*="1391608"]').count(), 1);
   if (process.env.PREVIEW)
     await p.locator("dialog").screenshot({ path: "/tmp/result-detail.png" });
   assert.ok(
@@ -106,6 +118,22 @@ try {
     await p.click("#saved");
     await card.locator(tv + " svg").waitFor();
   }
+  if (await p.locator("dialog").isVisible()) await p.click("#close");
+  await p.click("#about");
+  const email = p.locator("dialog .about b + a");
+  assert.equal(
+    await email.getAttribute("href"),
+    "mailto:eisa.alshamsi@gmail.com",
+  );
+  assert.equal(await email.textContent(), "eisa.alshamsi@gmail.com");
+  assert.ok(
+    await email.evaluate(
+      (el) =>
+        el.getBoundingClientRect().top >=
+          el.previousElementSibling.getBoundingClientRect().bottom &&
+        el.scrollWidth <= el.clientWidth,
+    ),
+  );
   assert.deepEqual(errors, []);
   console.log(
     "TV result and detail verified",
