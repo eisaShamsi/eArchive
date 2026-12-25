@@ -27,6 +27,7 @@ function fold(text) {
     .replace(/[ـ\p{M}]/gu, "")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
+    .replace(/[٠-٩]/g, (n) => "٠١٢٣٤٥٦٧٨٩".indexOf(n))
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
@@ -51,32 +52,120 @@ export function parseIntent(text) {
     if (fold(words[n] || "") === "عن") n++;
     const subject = words.slice(n).join(" ");
     if (!subject) return null;
-    const names = [subject, translation(subject)].filter(Boolean).map(fold);
-    return { kind, label, subject, names };
+    return { kind, label, ...subjectTerms(subject) };
   }
   return null;
 }
 
-// An inferred domain is a ranking hint. Only explicit filters limit the format.
+// Match the same name across catalogues without accepting the building type alone.
+const equivalents = [
+  [
+    "قلعة بهلا",
+    "قلعة بهلاء",
+    "حصن بهلا",
+    "حصن بهلاء",
+    "Bahla Fort",
+    "Bahla Castle",
+    "Fort of Bahla",
+    "Bahlā Fort",
+    "Fort de Bahla",
+    "Fortaleza de Bahla",
+  ],
+  ["أبو ظبي", "أبوظبي", "Abu Dhabi"],
+  ["عمان عبر التاريخ", "Oman through history"],
+  ["زايد بن سلطان", "Zayed bin Sultan"],
+  ["ابن خلدون", "Ibn Khaldun", "Ibn Khaldoun"],
+  ["الخليج العربي", "Arabian Gulf", "Persian Gulf"],
+].map((names) => names.map(fold));
+
+function subjectTerms(subject) {
+  const name = fold(subject);
+  const group = equivalents.find((names) => names.includes(name));
+  const names = [
+    ...new Set(
+      [name, ...(group || []), translation(subject)].filter(Boolean).map(fold),
+    ),
+  ];
+  return {
+    subject,
+    names,
+    phrase: names.some((n) => /^(?:قلعه|حصن|مسجد|قصر|متحف|جامعه) /.test(n)),
+  };
+}
+
+export function searchIntent(text) {
+  const typed = parseIntent(text);
+  if (typed) return typed;
+  const subject = text
+    .trim()
+    .replace(/^[«“"]|[»”"]$/g, "")
+    .trim();
+  if (!fold(subject).includes(" ") || /^[0-9٠-٩ -]+$/.test(subject))
+    return null;
+  return subjectTerms(subject);
+}
+
+const stop = new Set(["عن", "من", "في", "و", "the", "and", "of", "in", "a"]);
+function tokens(name) {
+  const all = name.split(" ");
+  const important = all.filter((t) => !stop.has(t));
+  return important.length ? important : all;
+}
+function contains(words, token) {
+  if (words.has(token)) return true;
+  if (token.startsWith("ال") && words.has("لل" + token.slice(2))) return true;
+  if (!/^[ء-ي]{3}/.test(token)) return false;
+  return ["و", "ب", "ل", "ف", "ال", "وال", "بال"].some((prefix) =>
+    words.has(prefix + token),
+  );
+}
+function includesPhrase(field, name) {
+  return (
+    (" " + field + " ").includes(" " + name + " ") ||
+    (/^[ء-ي]/.test(name) &&
+      ["و", "ب", "ل", "ف"].some((prefix) =>
+        (" " + field + " ").includes(" " + prefix + name + " "),
+      ))
+  );
+}
 export function intentRank(b, intent) {
   const title = fold(b.title || "");
-  if (b.fullTextQuery && intent.names.includes(fold(b.fullTextQuery))) return 5;
-  const fields = new Set(
-    fold(
-      [title, b.alternate, b.summary, b.category, b.author, b.code].join(" "),
-    ).split(" "),
-  );
+  const fields = [
+    title,
+    b.alternate,
+    b.summary,
+    b.category,
+    b.author,
+    b.code,
+    b.repository,
+    b.publisher,
+    b.year,
+  ]
+    .filter(Boolean)
+    .map((x) => fold(String(x)));
+  const all = new Set(fields.join(" ").split(" "));
   const direct =
-    b.format === intent.kind ||
-    (intent.kind === "book" && (b.type === "الكتب" || b.format === "ebook"));
+    !!intent.kind &&
+    (b.format === intent.kind ||
+      (intent.kind === "book" && (b.type === "الكتب" || b.format === "ebook")));
   let best = Infinity;
   for (const name of intent.names) {
-    if (!name.split(" ").every((w) => fields.has(w))) continue;
-    const inTitle = (" " + title + " ").includes(" " + name + " ");
+    const inTitle = includesPhrase(title, name);
+    if (
+      !inTitle &&
+      !(intent.phrase
+        ? fields.some((field) => includesPhrase(field, name))
+        : tokens(name).every((t) => contains(all, t)))
+    )
+      continue;
     best = Math.min(
       best,
-      (direct && inTitle ? 0 : 3) + (title === name ? 0 : inTitle ? 1 : 2),
+      (direct || !intent.kind ? 0 : 3) + (title === name ? 0 : inTitle ? 1 : 2),
     );
   }
+  // Only locally intersected text postings or exact provider body queries
+  // can support a hit that has no matching title or description.
+  if (b.fullTextQuery && intent.names.includes(fold(b.fullTextQuery)))
+    best = Math.min(best, 5);
   return best;
 }

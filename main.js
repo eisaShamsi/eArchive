@@ -1,5 +1,5 @@
 import { classifyFile } from "./file-media.js";
-import { parseIntent, intentRank } from "./search-intent.js";
+import { searchIntent, intentRank } from "./search-intent.js";
 import { domainIcons, materialMark } from "./material-icons.js";
 import { broadcastRequests } from "./broadcast.js";
 import { suggestions } from "./specialties.js";
@@ -662,7 +662,7 @@ function go(
   message = "";
   page = p;
   q = query;
-  intent = page === "نتائج البحث" && !work ? parseIntent(q) : null;
+  intent = page === "نتائج البحث" && !work ? searchIntent(q) : null;
   input.value = query;
   sort = record?.sort || "";
   gradeFilter = record?.gradeFilter || "";
@@ -813,7 +813,7 @@ function render() {
 
     onlineBox.innerHTML =
       `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))} ${esc(targetNames(advanced))}</b>${!plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
-      (intent
+      (intent?.kind
         ? `<p>البحث عن «<bdi>${esc(intent.subject)}</bdi>» ضمن ${esc(intent.label)} والمواد ذات الصلة</p>`
         : "") +
       (scope === "translations"
@@ -937,7 +937,7 @@ function render() {
         (b) => `<article>
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
- <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
+ <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.fullTextQuery ? "تطابق في النص أو الوصف" : "", b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
  <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
  </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )

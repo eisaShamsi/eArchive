@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { intentRank, parseIntent } from "./search-intent.js";
+import { intentRank, parseIntent, searchIntent } from "./search-intent.js";
 for (const query of [
   "مسلسل اشحفان",
   "سيناريو مسلسل إشحفان",
@@ -34,3 +34,42 @@ assert.equal(
   ),
   Infinity,
 );
+
+const fort = searchIntent("قلعة بهلا");
+for (const title of [
+  "معركة قلعة الشقيف 1982 : روايتان",
+  "قلعة نزوى",
+  "مدينة بهلا",
+  "قلعة بهلال",
+  "قلعة أخرى قرب بهلا",
+])
+  assert.equal(intentRank({ title }, fort), Infinity);
+for (const title of [
+  "قلعة بهلا",
+  "قَلْعَة بَهْلاء",
+  "Bahla Fort in Oman 1.JPG",
+  "Bahla Castle",
+  "تاريخ قلعة بهلا",
+])
+  assert.ok(Number.isFinite(intentRank({ title }, fort)));
+assert.equal(
+  intentRank({ title: "معركة قلعة الشقيف", author: "بهلا" }, fort),
+  Infinity,
+);
+assert.ok(
+  Number.isFinite(
+    intentRank({ title: "القلاع العمانية", summary: "ترميم قلعة بهلا" }, fort),
+  ),
+);
+assert.equal(
+  intentRank(
+    { title: "عمان خلال القرن التاسع عشر" },
+    searchIntent("عمان عبر التاريخ"),
+  ),
+  Infinity,
+);
+assert.equal(
+  intentRank({ title: "قلعة الشقيف", fullTextQuery: "قلعة" }, fort),
+  Infinity,
+);
+assert.equal(intentRank({ title: "نص", fullTextQuery: "قلعة بهلا" }, fort), 5);

@@ -49,7 +49,13 @@ try {
         revision: 13,
         theme: "classic",
         font: "default",
-        engines: ["commons", "fulltext", "europePMC"].map((kind) => ({
+        engines: [
+          "commons",
+          "crossref",
+          "fulltext",
+          "europePMC",
+          "lawText",
+        ].map((kind) => ({
           kind,
           name: kind,
           enabled: true,
@@ -71,7 +77,25 @@ try {
                 ].map((title) => ({ title: "File:" + title })),
               },
             }
-          : null;
+          : url.hostname === "api.crossref.org"
+            ? {
+                message: {
+                  items: [
+                    {
+                      title: ["معركة قلعة الشقيف 1982 : روايتان"],
+                      type: "journal-article",
+                      DOI: "10.12816/0025236",
+                    },
+                    {
+                      title: ["القلاع العمانية"],
+                      abstract: "دراسة ترميم قلعة بهلا",
+                      type: "journal-article",
+                      DOI: "10.1234/bahla",
+                    },
+                  ],
+                },
+              }
+            : null;
       return json
         ? route.fulfill({
             json,
@@ -89,6 +113,10 @@ try {
   const icon = '[data-material="image"]';
   await card.locator(icon + " svg").waitFor();
   assert.equal(await card.locator(icon + " b").textContent(), "صورة");
+  await p.waitForSelector(".retry:enabled");
+  assert.equal(await p.locator('#grid a[href*="0025236"]').count(), 0);
+  if (!process.env.LIVE)
+    assert.equal(await p.locator('#grid a[href*="10.1234/bahla"]').count(), 1);
   console.log(await card.locator("strong").innerText());
   await card.locator(".item").click();
   await p.locator("dialog " + icon).waitFor();
@@ -99,6 +127,7 @@ try {
   await card.locator(icon).waitFor();
   if (process.env.LIVE) {
     for (const [id, q, match] of [
+      ["ccOM", "Muscat is its capital", "Oman_2011#s3"],
       ["frUS", "دبي", "frus1964-68v21/d51"],
       ["bombay", "basalt", "india.history.resource.100157/page/n10"],
       ["europePMC", "Bahla Fort", "europepmc.org/articles/PMC8668394"],

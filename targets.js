@@ -16,6 +16,8 @@ const grouped = {
   bombay: ["bombay", "guides", "fulltext"],
 };
 const targets = new Map([...countrySources, ...broadcastGroups]);
+for (const [id, entry] of targets)
+  if (/^cc[A-Z]{2}$/.test(id)) entry.kinds.push("lawText");
 targets.get("frUS").kinds.push("fulltext");
 for (const [name, url, , , , kind, code] of archives) {
   if (!kind) continue;

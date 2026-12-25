@@ -2,6 +2,7 @@ import { matches } from "./advanced.js";
 const base =
   "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/";
 export const extra = {
+  lawText: "النصوص الدستورية · Constitute",
   europePMC: "Europe PMC · نصوص الأبحاث المفتوحة",
   fulltext: "النصوص الكاملة · مجلدات بومباي والوثائق الدبلوماسية",
   blIndex: "المكتبة البريطانية · فهرس الأرشيف والمخطوطات",
@@ -186,15 +187,20 @@ const spellings = new Map(
   ].flatMap((group) => group.map((word) => [word, group])),
 );
 const textBase = base.replace("/catalogues/", "/text-index/");
-async function fullText(cursor, query, signal, allowed) {
+async function fullText(cursor, query, signal, allowed, laws = false) {
+  const root = laws
+    ? base.replace("/catalogues/", "/country-index/")
+    : textBase;
+  const folder = laws ? root + "laws/" : root;
   const terms = [...new Set(query.split(" ").filter(Boolean))].sort(
     (a, b) => b.length - a.length,
   );
   if (!terms.length) return { rows: [] };
   if (!cursor) {
-    const meta = await get(textBase + "text.json", signal);
+    const meta = await get(root + (laws ? "law.json" : "text.json"), signal);
     const parts = meta.parts.filter(
-      (part) => !allowed || allowed.has(part.volumes[0][0]),
+      (part) =>
+        !allowed || part.volumes.some(([source]) => allowed.has(source)),
     );
     cursor = { parts, next: 0, hits: [], missing: 0 };
   }
@@ -218,7 +224,7 @@ async function fullText(cursor, query, signal, allowed) {
               files.set(
                 bucket,
                 await get(
-                  textBase + part.name + "/" + bucket + ".bin",
+                  folder + part.name + "/" + bucket + ".bin",
                   signal,
                   true,
                 ),
@@ -226,7 +232,8 @@ async function fullText(cursor, query, signal, allowed) {
             const index = files.get(bucket);
             if (Object.hasOwn(index, variant))
               for (const [v, positions] of index[variant])
-                for (const pos of positions) ids.add(v + ":" + pos);
+                if (!allowed || allowed.has(part.volumes[v][0]))
+                  for (const pos of positions) ids.add(v + ":" + pos);
           }
           matches = matches ? matches.filter((id) => ids.has(id)) : [...ids];
           if (!matches.length) return [];
@@ -250,6 +257,22 @@ async function fullText(cursor, query, signal, allowed) {
     hits.slice(0, 30),
     async ([[source, key, title, year], pos]) => {
       if (!/^[\w.-]+$/.test(key)) throw Error("invalid key");
+      if (laws) {
+        return {
+          title: title + " · § " + pos,
+          year,
+          language: "en",
+          source: "Constitute · نصوص الدساتير",
+          category: "فقرة دستورية",
+          summary:
+            "وردت كلمات البحث في الفقرة نفسها من هذه النسخة. الرقم معرّف للموضع في الموقع وقد يختلف عن رقم المادة القانونية.",
+          url:
+            "https://www.constituteproject.org/constitution/" +
+            key +
+            "#s" +
+            pos,
+        };
+      }
       if (source === "frUS") {
         if (!docs.has(key))
           docs.set(key, get(textBase + key + ".bin", signal, true));
@@ -286,7 +309,9 @@ async function fullText(cursor, query, signal, allowed) {
     more: hits.length > 30 || next < parts.length,
     note: missing
       ? "تعذّر تحميل بعض فهارس النصوص"
-      : "تطابق الكلمات داخل الصفحة أو الوثيقة نفسها",
+      : laws
+        ? "تطابق داخل الفقرة الدستورية نفسها"
+        : "تطابق الكلمات داخل الصفحة أو الوثيقة نفسها",
   };
 }
 
@@ -343,6 +368,8 @@ export async function expanded(
   const { kind, cursor } = engine;
   const alt = aliases.get(fold(text));
   const query = alt || text;
+  if (kind === "lawText")
+    return fullText(cursor, fold(query), signal, filters.allowed, true);
   if (kind === "fulltext")
     return fullText(cursor, fold(query), signal, filters.allowed);
   if (kind === "guides") return guides(cursor, fold(query), page, signal);

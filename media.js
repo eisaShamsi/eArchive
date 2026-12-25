@@ -28,6 +28,8 @@ export const mediaExamples = {
 const english = new Map(
   Object.entries({
     ...topicsArabic,
+    "قلعة بهلا": "Bahla Fort",
+    "قلعة بهلاء": "Bahla Fort",
     طائرة: "aircraft",
     طائرات: "aircraft",
     الطائرات: "aircraft",

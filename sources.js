@@ -190,8 +190,10 @@ export async function search(engine, query, signal, key, options) {
         )
         .filter(Boolean)
         .map((row) =>
-          ["guides", "fulltext", "europePMC"].includes(engine.kind) ||
-          row.matchedPage
+          ["guides", "fulltext", "lawText", "europePMC", "blIndex"].includes(
+            engine.kind,
+          ) ||
+          (row.matchedPage && !query.trim().includes(" "))
             ? { ...row, fullTextQuery: query }
             : row,
         ),

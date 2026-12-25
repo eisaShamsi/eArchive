@@ -9,7 +9,8 @@ import { expanded, extra } from "./catalogues.js";
 export const federation = {
   broadcast: "فهارس البث · البرامج والمحطات",
   ...extra,
-  globalDocs: "وثائق الدول · الأمم المتحدة والدساتير والبنك الدولي واليونسكو والوثائق الدبلوماسية",
+  globalDocs:
+    "وثائق الدول · الأمم المتحدة والدساتير والبنك الدولي واليونسكو والوثائق الدبلوماسية",
   international: "مجموعات الأرشيفات العالمية",
   agda: "AGDA · الأرشيف الرقمي للخليج العربي",
   gulfText: "AGDA · البحث الحي في محتوى الوثائق",
@@ -50,6 +51,8 @@ const fold = (s) =>
     .trim();
 const aliases = new Map(
   Object.entries({
+    "قلعة بهلا": "Bahla Fort",
+    "قلعة بهلاء": "Bahla Fort",
     بغداد: "Baghdad",
     اللؤلؤ: "Pearl",
     لؤلؤ: "Pearl",

@@ -210,6 +210,16 @@ function rows(data, world) {
         { count: volumes.length, updated: parts.at(-1).updated },
       );
   }
+  add(
+    "Constitute · النصوص الدستورية",
+    "https://www.constituteproject.org/constitutions",
+    fmt(data.law.sections) + " فقرة · وحدة العدّ نسخة دستورية بالإنجليزية",
+    {
+      count: data.law.count ?? data.law.parts[0].volumes.length,
+      total: data.law.total,
+      updated: data.law.updated,
+    },
+  );
   const order = ["partial", "done", "subset", "live", "link"];
   return list.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }
@@ -298,7 +308,7 @@ export function setupIndexing() {
             const r = await fetch(
               (key === "text"
                 ? base.replace("/catalogues/", "/text-index/")
-                : key === "globalDocs"
+                : key === "globalDocs" || key === "law"
                   ? base.replace("/catalogues/", "/country-index/")
                   : base) +
                 (key === "collections" ? "collections/" : "") +
