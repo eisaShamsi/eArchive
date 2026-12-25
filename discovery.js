@@ -48,9 +48,8 @@ async function api(site, params, signal) {
   return data;
 }
 // Resolve article redirects and alternative labels through a stable item identifier.
-async function resolve(term, preferred, signal) {
-  const lang = script(term),
-    id = lang + ":" + preferred + ":" + term;
+async function resolve(term, preferred, signal, lang = script(term)) {
+  const id = lang + ":" + preferred + ":" + term;
   if (cache.has(id)) return cache.get(id);
   const langs = distinct([
     preferred,
@@ -131,6 +130,17 @@ async function resolve(term, preferred, signal) {
     const label = item.labels?.[l]?.value;
     if (usable(label)) labels[l] = label;
   }
+  // Use an attested definite form when translating into Arabic.
+  if (lang !== "ar" && labels.ar) {
+    const bare = (text) => key(text).replace(/(^| )ال/g, "$1");
+    const definite = item.aliases?.ar?.find(
+      ({ value }) =>
+        usable(value) &&
+        value.startsWith("ال") &&
+        bare(value) === bare(labels.ar),
+    );
+    if (definite) labels.ar = definite.value;
+  }
   const aliases = (item.aliases?.[lang] || [])
     .map((a) => a.value)
     .filter((a) => usable(a) && a.length > 2 && key(a) !== key(term));
@@ -139,18 +149,19 @@ async function resolve(term, preferred, signal) {
   cache.set(id, result);
   return result;
 }
+const contextLanguages = ["ar", "en", "fr", "de", "es"];
 const contexts = [
   ["تاريخ", "history", "histoire", "Geschichte", "historia"],
   ["أسباب", "causes", "causes", "Ursachen", "causas"],
   ["آثار", "effects", "effets", "Auswirkungen", "efectos"],
   ["تطور", "development", "évolution", "Entwicklung", "desarrollo"],
-  ["نشأة", "origins", "origines"],
-  ["اقتصاد", "economy", "économie"],
-  ["جغرافيا", "geography", "géographie"],
-  ["هندسة", "engineering", "ingénierie"],
-  ["سيرة", "biography", "biographie"],
+  ["نشأة", "origins", "origines", "Ursprünge", "orígenes"],
+  ["اقتصاد", "economy", "économie", "Wirtschaft", "economía"],
+  ["جغرافيا", "geography", "géographie", "Geographie", "geografía"],
+  ["هندسة", "engineering", "ingénierie", "Ingenieurwesen", "ingeniería"],
+  ["سيرة", "biography", "biographie", "Biografie", "biografía"],
   ["عمارة", "architecture", "architecture", "Architektur", "arquitectura"],
-  ["أهمية", "importance"],
+  ["أهمية", "importance", "importance", "Bedeutung", "importancia"],
 ];
 export function decompose(q) {
   const clean = q
@@ -171,12 +182,29 @@ export function decompose(q) {
   );
   if (relation)
     return { subject: relation[1] || relation[2], focus: relation[3] };
-  const parts = subject.match(
-    /^(\S+)\s+(?:(?:of|de|du|des|der|del)\s+)?(.+)$/i,
-  );
+  const parts = subject.match(/^(\S+)\s+(.+)$/i);
   const group =
     parts && contexts.find((g) => g.some((w) => key(w) === key(parts[1])));
-  if (group) return { subject: parts[2], focus: parts[1], group };
+  if (group) {
+    const matches = contextLanguages.filter(
+      (_, i) => key(group[i]) === key(parts[1]),
+    );
+    const lang =
+      matches.includes("fr") && /^(?:de|du|des)\s/i.test(parts[2])
+        ? "fr"
+        : matches[0];
+    const connectors = {
+      en: /^of\s+(?:the\s+)?/i,
+      fr: /^(?:de\s+(?:la\s+|l[’'])?|du\s+|des\s+)/i,
+      es: /^(?:de\s+(?:(?:la|las|los)\s+)?|del\s+)/i,
+      de: /^(?:der|des|von)\s+/i,
+    };
+    const name = connectors[lang]
+      ? parts[2].replace(connectors[lang], "").trim()
+      : parts[2];
+    if (name)
+      return { subject: name, focus: parts[1], group, lang, original: subject };
+  }
   const pair = subject.match(
     /^(.+?)\s+(?:في|عند|in|during|au|dans|en)\s+(.+)$/i,
   );
@@ -189,14 +217,14 @@ export async function discover(q, language, signal) {
   const lookup = async (term) => {
     if (!term || !usable(term) || !navigator.onLine) return { labels: {} };
     try {
-      return await resolve(term, preferred, signal);
+      return await resolve(term, preferred, signal, info.lang);
     } catch {
       return { labels: {}, failed: true };
     }
   };
   let [main, secondary, whole] = await Promise.all([
     lookup(info.subject),
-    lookup(info.focus),
+    lookup(info.group ? "" : info.focus),
     lookup(info.checkWhole),
   ]);
   if (
@@ -235,7 +263,7 @@ export async function discover(q, language, signal) {
       }
     }
   }
-  const lang = script(info.subject);
+  const lang = info.lang || script(info.subject);
   const names = [info.subject],
     focus = info.focus ? [info.focus] : [],
     pairs = [];
@@ -245,18 +273,18 @@ export async function discover(q, language, signal) {
     secondary.labels = {
       ...secondary.labels,
       ...Object.fromEntries(
-        ["ar", "en", "fr", "de", "es"].flatMap((l, i) =>
+        contextLanguages.flatMap((l, i) =>
           info.group[i] ? [[l, info.group[i]]] : [],
         ),
       ),
     };
   // Keep the direction of a modifier: history of X differs from using X to teach history.
-  const phrases = [];
+  const phrases = info.original ? [info.original] : [];
   function related(code, name, aspect) {
     const connectors = {
       ar: [""],
       en: [" of ", " of the "],
-      es: [" de ", " de la ", " del "],
+      es: [" de ", " de la ", " del ", " de los ", " de las "],
       fr: [" de ", " de l’", " du ", " des ", " de la "],
       de: [" der ", " des ", " von "],
     };
@@ -266,6 +294,8 @@ export async function discover(q, language, signal) {
     if (code === "en") forms.push(name + " " + aspect);
     if (!forms.length) forms.push(name + " " + aspect);
     phrases.push(...forms);
+    if (code === "fr" && /^[aeiouyœ]/.test(key(name)))
+      return aspect + " de l’" + name;
     return forms[0];
   }
   if (info.group) related(lang, info.subject, info.focus);
@@ -287,6 +317,8 @@ export async function discover(q, language, signal) {
     ...(main.aliases || []),
   ]).filter((n) => usable(n) && key(n) !== key(info.subject));
   names.splice(2, 0, ...native.slice(0, 1));
+  if (info.group && native.length)
+    pairs.push(related(lang, native[0], info.focus));
   const translated = translation(info.subject);
   if (translated) names.splice(1, 0, translated);
   const aliases = distinct(names)

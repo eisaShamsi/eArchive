@@ -202,10 +202,17 @@ function evidence(value, p) {
       return "Arabian Gulf · Persian Gulf";
     return "";
   }
-  const focus = p.focus.find((n) => includes(line, n));
-  return name && (!p.focus.length || focus)
-    ? [name, focus].filter(Boolean).join(" · ")
-    : "";
+  if (!name || !p.focus.length) return name || "";
+  // Require both parts of a research question in the same short passage.
+  const words = line.split(" ");
+  for (let start = 0; start < words.length; start += 24) {
+    const passage = words.slice(start, start + 48).join(" ");
+    const topic = p.names.find((n) => includes(passage, n));
+    if (!topic) continue;
+    const aspect = p.focus.find((n) => includes(passage, n));
+    if (aspect) return topic + " · " + aspect;
+  }
+  return "";
 }
 export function qualify(b, p, kind) {
   if (
@@ -232,20 +239,19 @@ export function qualify(b, p, kind) {
     return null;
   const fields = [];
   if (!["summary", "body"].includes(p.mode))
-    fields.push(["العنوان", b.title], ["العنوان البديل", b.alternate]);
+    fields.push(["العنوان", b.title, 1], ["العنوان البديل", b.alternate, 2]);
   if (!["title", "summary"].includes(p.mode)) {
-    if (b.pageEvidence && (!p.phrases?.length || p.mode === "body"))
+    if (p.preset && b.pageEvidence)
       return {
         ...b,
-        proof:
-          (p.preset ? "عبارة في النص" : "كلمات في الصفحة نفسها") +
-          " · " +
-          b.pageEvidence,
-        readingRank: p.preset && !b.pageEvidence.includes("عروبة") ? 2 : 0,
+        proof: "عبارة في النص" + " · " + b.pageEvidence,
+        readingRank: !b.pageEvidence.includes("عروبة") ? 2 : 0,
       };
-    if (b.excerpt) fields.push(["مقتطف من النص", b.excerpt]);
+    if (b.excerpt) fields.push(["مقتطف من النص", b.excerpt, 3]);
+    if (b.pageEvidence && (!p.phrases?.length || p.mode === "body"))
+      fields.push(["كلمات في الصفحة نفسها", b.pageEvidence, 4, true]);
     if (kind === "gulfText" && b.matchedPage && b.fullTextQuery)
-      fields.push(["صفحة مطابقة بحسب الأرشيف", b.fullTextQuery]);
+      fields.push(["صفحة مطابقة بحسب الأرشيف", b.fullTextQuery, 6]);
     if (
       ["fulltext", "guides", "lawText", "europePMC"].includes(kind) &&
       b.fullTextQuery &&
@@ -254,24 +260,27 @@ export function qualify(b, p, kind) {
       fields.push([
         kind === "europePMC" ? "متن البحث" : "كلمات في الصفحة أو الوثيقة نفسها",
         b.fullTextQuery,
+        6,
       ]);
   }
   if (
     !["title", "body"].includes(p.mode) &&
     !["fulltext", "lawText", "guides", "reading", "europePMC"].includes(kind)
   )
-    fields.push(["الوصف أو الملخص", b.summary]);
-  for (const [label, value] of fields) {
-    const hit = evidence(value, p);
+    fields.push(["الوصف أو الملخص", b.summary, 5]);
+  for (const [label, value, rank, verified] of fields) {
+    const hit = verified ? value : evidence(value, p);
     if (hit)
       return {
         ...b,
         proof: label + " · " + hit,
-        readingRank:
-          p.preset &&
-          /تسمية|اسم الخليج|naming|name dispute|name of|Arabian Gulf · Persian Gulf/.test(
-            hit,
-          )
+        readingRank: !p.preset
+          ? rank === 1 && fold(hit) === fold(value)
+            ? 0
+            : rank
+          : /تسمية|اسم الخليج|naming|name dispute|name of|Arabian Gulf · Persian Gulf/.test(
+                hit,
+              )
             ? 2
             : 1,
       };

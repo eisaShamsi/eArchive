@@ -711,6 +711,7 @@ async function online(previous, append = false) {
           : "لا نتائج في هذه الصفحة") + (data.note ? " · " + data.note : ""),
       );
       rows.push(...accepted);
+      if (requestPlan) rows.sort((a, b) => a.readingRank - b.readingRank);
       web = merge(rows).sort(
         (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
       );
@@ -1483,7 +1484,8 @@ input.oninput = () => {
   if (
     meaning &&
     input.value.trim() !== q &&
-    $("#subject").value === meaning.subject
+    ($("#subject").value === meaning.subject ||
+      (meaning.manual && !$("#subject").value))
   )
     clearMeaningFields();
   if (

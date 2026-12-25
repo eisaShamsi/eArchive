@@ -1,6 +1,33 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { readingPlan, qualify } from "./reading.js";
+const plan = {
+  mode: "topic",
+  names: ["printing press"],
+  focus: ["history"],
+  phrases: ["history of the printing press"],
+};
+const phrase = plan.phrases[0];
+const ranks = [
+  { title: phrase },
+  { title: "A short " + phrase },
+  { alternate: phrase },
+  { excerpt: phrase },
+  { summary: phrase },
+].map((b) => qualify(b, plan, "crossref").readingRank);
+assert.deepEqual(ranks, [0, 1, 2, 3, 5]);
+const research = { mode: "topic", names: ["تغير المناخ"], focus: ["الزراعة"] };
+assert.ok(
+  qualify({ summary: "أثر تغير المناخ على الزراعة" }, research, "crossref"),
+);
+assert.equal(
+  qualify(
+    { summary: "تغير المناخ " + "كلمة ".repeat(90) + "الزراعة" },
+    research,
+    "crossref",
+  ),
+  null,
+);
 const gulf = readingPlan("عروبة بحر الخليج");
 assert.ok(gulf.preset);
 assert.equal(

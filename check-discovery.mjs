@@ -7,6 +7,21 @@ assert.equal(
 );
 assert.equal(decompose("أثر تغير المناخ على الزراعة").focus, "الزراعة");
 assert.equal(decompose("مسلسل اشحفان").subject, "اشحفان");
+for (const [query, language, subject] of [
+  [
+    "Histoire de l’intelligence artificielle",
+    "fr",
+    "intelligence artificielle",
+  ],
+  ["Historia de la imprenta", "es", "imprenta"],
+  ["Geschichte der Fotografie", "de", "Fotografie"],
+  ["History of the printing press", "en", "printing press"],
+  ["Architecture des villes", "fr", "villes"],
+]) {
+  const parsed = decompose(query);
+  assert.equal(parsed.subject, subject);
+  assert.equal(parsed.lang, language);
+}
 const b = await chromium.launch({
   executablePath: "/usr/bin/chromium",
   args: ["--no-sandbox"],
