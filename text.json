@@ -8238,6 +8238,62 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-35",
+   "volumes": [
+    [
+     "usnavalwarcollege",
+     "abstractofcourse00nava",
+     "Abstract of the course, 1899",
+     "1900",
+     32
+    ],
+    [
+     "royalasiaticsociety",
+     "rasburmese1",
+     "Kammavācā",
+     "",
+     170
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "1938newguineaexp0000rich",
+     "1938 N. G. Exp.",
+     "1938",
+     244
+    ],
+    [
+     "smithsonian",
+     "12bucklemyshoe00Cran",
+     "1, 2, buckle my shoe",
+     "1869",
+     16
+    ],
+    [
+     "usnavalwarcollege",
+     "abstractofcourse1900nava",
+     "Abstract of the course, 1900",
+     "1901",
+     86
+    ],
+    [
+     "royalasiaticsociety",
+     "rasburmese11",
+     "Dhammapadanissya",
+     "1787",
+     320
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "1948archboldcap00bras",
+     "1948 Archbold Cape York Expedition : Analysis of Plant collections by Habitat. [1948-1949]",
+     "1948",
+     312
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
