@@ -23204,6 +23204,160 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-75",
+   "volumes": [
+    [
+     "persian-literature-gems",
+     "1bdc4183-3927-477b-9252-51df5582f205",
+     "ensan_dar_islam",
+     "",
+     14
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_11536929_000",
+     "Seder shel Chag HaSukot : [festival prayers according to the rite of Avignon]",
+     "1689",
+     288
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "1886-annaes-da-assemblea-provincial-do-amazonas-1-sessao._202505",
+     "Annaes da Assembléa Provincial do Amazonas: 1 sessão ordinária da 18. legislatura: 1886 a 1887",
+     "1886",
+     145
+    ],
+    [
+     "fbis-reports-western-europe",
+     "micro_IA41152803_0513",
+     "FBIS Daily Report: Western Europe, Vol. VII No. 080, 25 April 1986",
+     "1986",
+     41
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1921193603",
+     "Bibliografía Cubana 1929-1936",
+     "1979",
+     215
+    ],
+    [
+     "kashijangamwadimath",
+     "747_Lshiva-rahasya-part-3-second-half-tamil-manuscript-jangamwadi-math-collection_",
+     "Shiva Rahasya Part 3 Second Half Tamil Manuscript Jangamwadi Math Collection",
+     "",
+     227
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsumjj1961bank",
+     "Statistical summary, January - June 1961",
+     "1961",
+     416
+    ],
+    [
+     "giuseppe-grosso-library",
+     "20260703_20260703_0855",
+     "De balneorum naturalium viribus Libri Quatuor",
+     "1552",
+     188
+    ],
+    [
+     "libraryofvirginia",
+     "1932ThePeanut",
+     "Peanut, The 1932",
+     "1932",
+     68
+    ],
+    [
+     "nationallibraryofscotland",
+     "aberdeenpostoffi185758uns",
+     "The Aberdeen Post Office Directory",
+     "1857",
+     382
+    ],
+    [
+     "thomasfisherarabic",
+     "ahmadaldardir00unse",
+     "Ahmad al-dardir",
+     "",
+     36
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1645",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 042-063, March 1979",
+     "1979",
+     57
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.16",
+     "民報 1945.10.16",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue01101811ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     14
+    ],
+    [
+     "jpn-brochures",
+     "01500-1003",
+     "びゅう 東北・信越 発 TYO舞浜 2021/10/01 から 22/03/30まで",
+     "2021",
+     20
+    ],
+    [
+     "africanlibraries",
+     "aantafelbaaisstr00vano",
+     "Aan Tafelbaai's strand : of, Twintig jaren uit het leven van een kapenaar (1791-1811)",
+     "1903",
+     270
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104394-279",
+     "Tuhfet ül-kibar fi esfar il-bihar",
+     "1141",
+     181
+    ],
+    [
+     "dulturk",
+     "aksamgunesi0001gu",
+     "Aks?am gu?nes?i :",
+     "1926",
+     432
+    ],
+    [
+     "osulotbc",
+     "akmalawqf00merh",
+     "Aḥkām al-awqāf",
+     "1888",
+     1082
+    ],
+    [
+     "libraryofcongress_southasia",
+     "ayodhyecenababaa00para",
+     "Ayodhyece nabāba : Ayodhyā va Lakhanau yethīla sthalavarṇanāsaha",
+     "1899",
+     184
+    ],
+    [
+     "statelibraryofqueensland",
+     "70269219140808",
+     "The Queenslander Pictorial 8 August 1914",
+     "1914",
+     8
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -23408,6 +23562,9 @@
   "004harvardclassicstext_831_L": 1798241362,
   "departmentofstat0000unse_o3n8": 1798241362,
   "AplinCharles": 1798241362,
-  "McGillLibrary-103415-268": 1798241362
+  "McGillLibrary-103415-268": 1798241362,
+  "ms-102.-siam-to-smith-ezra-c.": 1798242597,
+  "0002-ion-luca-caragiale-o-scrisoare-pierduta-1971": 1798242597,
+  "accountofpowdert00stou": 1798242597
  }
 }
