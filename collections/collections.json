@@ -808,5 +808,35 @@
     "total": 770,
     "updated": "2026-12-25",
     "seconds": 2.0822
+  },
+  "nationallibraryofscotland": {
+    "count": 4842,
+    "total": 4842,
+    "updated": "2026-12-25",
+    "seconds": 7.8099
+  },
+  "uconn_libraries": {
+    "count": 9246,
+    "total": 9246,
+    "updated": "2026-12-25",
+    "seconds": 16.8359
+  },
+  "duke_libraries": {
+    "count": 17822,
+    "total": 17822,
+    "updated": "2026-12-25",
+    "seconds": 61.4974
+  },
+  "lincolncollection": {
+    "count": 15465,
+    "total": 15465,
+    "updated": "2026-12-25",
+    "seconds": 48.777
+  },
+  "national-library-china-rare-books": {
+    "count": 27540,
+    "total": 27540,
+    "updated": "2026-12-25",
+    "seconds": 57.076
   }
 }
