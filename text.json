@@ -1,0 +1,138 @@
+{
+ "parts": [
+  {
+   "name": "part-0",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.100157",
+     "Bombay Port Trust- Papers on Indian Granites",
+     "1905",
+     95
+    ],
+    [
+     "bombay",
+     "india.history.resource.100539",
+     "Architecture of Beejapoor, an Ancient Mahometan Capital in the Bombay Presidency",
+     "1866",
+     192
+    ],
+    [
+     "bombay",
+     "india.history.resource.100547",
+     "Statistical Atlas of the Bombay Presidency, 3rd ed.; prepared and revised under Sec. 8 (g) of the Famine Relief Code 1904",
+     "1925",
+     296
+    ],
+    [
+     "bombay",
+     "india.history.resource.100661",
+     "Papers Relative to the Revision of the Assessment of the Indapoor Talooka in the Poona Collectorate (Selections from the Records of the Bombay Government, No. CVII.- New Series)",
+     "1868",
+     224
+    ],
+    [
+     "bombay",
+     "india.history.resource.100665",
+     "Annual Progress Reports of the Executive Engineers in the Southern, Central and Northern Provinces of the Bombay Presidency in 1856-57 (Selection from the Records of the Bombay Government, No. XLVL.- New Series)",
+     "1857",
+     374
+    ],
+    [
+     "bombay",
+     "india.history.resource.100666",
+     "Forest Reports of the Bombay Presidency for the Years 1849-50-1855-56",
+     "1857",
+     362
+    ],
+    [
+     "bombay",
+     "india.history.resource.100668",
+     "General Report on the Organization, Method, Agency, andc. employed for Enumeration and Compilation, Part I. (Census of Bombay Presidency taken on 21st February 1872)",
+     "1875",
+     254
+    ],
+    [
+     "bombay",
+     "india.history.resource.100669",
+     "General Report on the Organization, Method, Agency, andc. employed for Enumeration and Compilation, Part I. (Census of Bombay Presidency taken on 21st February 1872)",
+     "1875",
+     256
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-1",
+   "volumes": [
+    [
+     "frUS",
+     "frus1861",
+     "Message of the President of the United States to the Two Houses of Congress , 1861, At the Commencement of the Second Session of the Thirty-seventh Congress",
+     "1861",
+     312
+    ],
+    [
+     "frUS",
+     "frus1862",
+     "Papers Relating to Foreign Affairs , 1862, Accompanying the Annual Message of the President to the Third Session Thirty-seventh Congress",
+     "1862",
+     720
+    ],
+    [
+     "frUS",
+     "frus1863p1",
+     "Papers Relating to Foreign Affairs , 1863, Part I, Accompanying the Annual Message of the President to the First Session Thirty-eighth Congress",
+     "1863",
+     695
+    ],
+    [
+     "frUS",
+     "frus1863p2",
+     "Papers Relating to Foreign Affairs , 1863, Part II, Accompanying the Annual Message of the President to the First Session Thirty-eighth Congress",
+     "1863",
+     641
+    ],
+    [
+     "frUS",
+     "frus1864p1",
+     "Papers Relating to Foreign Affairs , 1864, Part I, Accompanying the Annual Message of the President to the Second Session Thirty-eighth Congress",
+     "1864",
+     398
+    ],
+    [
+     "frUS",
+     "frus1958-60v12",
+     "Foreign Relations of the United States , 1958–1960, Volume XII, Near East Region; Iraq; Iran; Arabian Peninsula",
+     "1958",
+     374
+    ],
+    [
+     "frUS",
+     "frus1964-68v21",
+     "Foreign Relations of the United States , 1964–1968, Volume XXI, Near East Region; Arabian Peninsula",
+     "1964",
+     480
+    ],
+    [
+     "frUS",
+     "frus1969-76v24",
+     "Foreign Relations of the United States , 1969–1976, Volume XXIV, Middle East Region and Arabian Peninsula, 1969–1972; Jordan, September 1970",
+     "1969",
+     334
+    ],
+    [
+     "frUS",
+     "frus1977-80v18",
+     "Foreign Relations of the United States , 1977–1980, Volume XVIII, Middle East Region; Arabian Peninsula",
+     "1977",
+     300
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  }
+ ],
+ "checked": {}
+}
