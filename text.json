@@ -17163,6 +17163,1553 @@
    ],
    "updated": "2026-12-25",
    "shards": 128
+  },
+  {
+   "name": "part-60",
+   "volumes": [
+    [
+     "bombay",
+     "india.history.resource.36291",
+     "Government of Bombay Report on the Working of the Development Department for the Year Ending 31st March 1929",
+     "1929",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.36292",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1922-23(Except.1923-24, 1927-28)",
+     "1923",
+     62
+    ],
+    [
+     "bombay",
+     "india.history.resource.36293",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1925-26",
+     "1927",
+     54
+    ],
+    [
+     "bombay",
+     "india.history.resource.36294",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1926-27",
+     "1928",
+     15
+    ],
+    [
+     "bombay",
+     "india.history.resource.36295",
+     "Annual Report on the Department of Industries Bombay Presidency for the Year 1928-29",
+     "1929",
+     17
+    ],
+    [
+     "bombay",
+     "india.history.resource.36940",
+     "Selections from the Records of the Bombay Government, No.CXV.-New Series, An Historical Account of the Belgaum District in the Bombay Presidency",
+     "1870",
+     103
+    ],
+    [
+     "bombay",
+     "india.history.resource.383",
+     "Statistical Account of Junagadh: Being the Junaghadh Contribution to the Kathiawar Portion of the Bombay Gazetteer",
+     "1884",
+     177
+    ],
+    [
+     "bombay",
+     "india.history.resource.40457",
+     "(i) Minute of Proceedings of the Bombay Association Established 26th August, 1852 (ii) Petition to Parliament from the Members of the Bombay Association and Other Native Inhabitants of the Bombay Presidency, Relative to the Britis",
+     "1852",
+     506
+    ],
+    [
+     "bombay",
+     "india.history.resource.40462",
+     "Reports of civil causes adjudged by the Court of Sudur Udalut, for the Presidency of Bombay ;between the years A.D. 1800 and A.D.1824;Divided into Two Parts, the cases in the first being selected from the decisions of the court in",
+     "1825",
+     532
+    ],
+    [
+     "bombay",
+     "india.history.resource.40463",
+     "Reports of civil causes adjudged by the Court of Sudur Adawlut, for the Presidency of Bombay ;between the years A.D. 1800 and A.D.1824;Divided into Two Parts, the cases in the first being selected from the decisions of the court i",
+     "1863",
+     832
+    ],
+    [
+     "bombay",
+     "india.history.resource.40464",
+     "Report on Art-Crafts of the Bombay Presidency",
+     "1932",
+     202
+    ],
+    [
+     "bombay",
+     "india.history.resource.40546",
+     "The Bombay Almanack and Book of Direction for 1859,Being the Third after Bissextile or Leap-Year",
+     "1859",
+     976
+    ],
+    [
+     "bombay",
+     "india.history.resource.40547",
+     "The Bombay Almanack and Book of Direction for 1861,Being the Third after Bissextile or Leap-Year",
+     "1861",
+     936
+    ],
+    [
+     "bombay",
+     "india.history.resource.40550",
+     "The Bombay Almanack and Book of Direction for 1864,Being the Third after Bissextile or Leap-Year",
+     "1864",
+     952
+    ],
+    [
+     "bombay",
+     "india.history.resource.40551",
+     "The Bombay Calendar and General Directory for the Year 1848 Containing European and Native Calendar and Almanac Bombay Civil,Army, and Navy Lists Corrected up to 1st January 1848 with the Laws, Regulations,Notifications, andc andc",
+     "1848",
+     974
+    ],
+    [
+     "bombay",
+     "india.history.resource.40553",
+     "Bombay Calender and general Directory for the year 1858",
+     "1858",
+     859
+    ],
+    [
+     "bombay",
+     "india.history.resource.40646",
+     "Report on Past Famines in the Bombay Presidency: with the Resolution of Government Thereon",
+     "1868",
+     274
+    ],
+    [
+     "bombay",
+     "india.history.resource.40966",
+     "Gazetteer of the Bombay Presidency Vol. (XXVII)",
+     "1904",
+     424
+    ],
+    [
+     "bombay",
+     "india.history.resource.41048",
+     "Gazetteer of the Bombay Presidency - Thana Vol. Xiii, Part II",
+     "1882",
+     362
+    ],
+    [
+     "bombay",
+     "india.history.resource.41186",
+     "On Hinduism, and the Principal Hindu Deities Worshipped in the Bombay Presidency",
+     "1855",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.41582",
+     "Annual Report of the Department of Agriculture, Bombay Presidency for the Year 1911-1912",
+     "1912",
+     83
+    ],
+    [
+     "bombay",
+     "india.history.resource.41583",
+     "Government of Bombay Finance Department Budget of the Government of Bombay for 1925-26",
+     "1924",
+     258
+    ],
+    [
+     "bombay",
+     "india.history.resource.41584",
+     "Land Revenue Administration Report of the Bombay Presidency Including Sind for the Year 1923-24",
+     "1923",
+     135
+    ],
+    [
+     "bombay",
+     "india.history.resource.41585",
+     "Land Revenue Administration Report of the Bombay Presidency Including Sind for the Year 1924-25",
+     "1923",
+     139
+    ],
+    [
+     "bombay",
+     "india.history.resource.41586",
+     "Land Revenue Administration Report of the Bombay Presidency Including Sind for the Year 1925-26",
+     "1923",
+     152
+    ],
+    [
+     "bombay",
+     "india.history.resource.41587",
+     "Land Revenue Administration Report of the Bombay Presidency Including Sind for the Year 1926-27",
+     "1923",
+     153
+    ],
+    [
+     "bombay",
+     "india.history.resource.41588",
+     "Land Revenue Administration Report of the Bombay Presidency Including Sind for the Year 1927-28",
+     "1923",
+     134
+    ],
+    [
+     "bombay",
+     "india.history.resource.41589",
+     "Land Revenue Administration Report of the Bombay Presidency Including Sind for the Year 1928-29",
+     "1923",
+     130
+    ],
+    [
+     "bombay",
+     "india.history.resource.41590",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1907-1908",
+     "1909",
+     145
+    ],
+    [
+     "bombay",
+     "india.history.resource.41591",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1908-1909",
+     "1909",
+     147
+    ],
+    [
+     "bombay",
+     "india.history.resource.41592",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1909-1910",
+     "1909",
+     147
+    ],
+    [
+     "bombay",
+     "india.history.resource.41593",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1910-1911",
+     "1909",
+     191
+    ],
+    [
+     "bombay",
+     "india.history.resource.41594",
+     "Government of Bombay Finance Department Budget of the Government of Bombay for 1926-27",
+     "1924",
+     309
+    ],
+    [
+     "bombay",
+     "india.history.resource.41595",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1911-1912",
+     "1909",
+     191
+    ],
+    [
+     "bombay",
+     "india.history.resource.41596",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1912-1913",
+     "1909",
+     45
+    ],
+    [
+     "bombay",
+     "india.history.resource.41597",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1914-1915",
+     "1909",
+     45
+    ],
+    [
+     "bombay",
+     "india.history.resource.41598",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1926-1927",
+     "1928",
+     49
+    ],
+    [
+     "bombay",
+     "india.history.resource.41599",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1927-1928",
+     "1928",
+     55
+    ],
+    [
+     "bombay",
+     "india.history.resource.41600",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1928-1929",
+     "1928",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41601",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1929-1930",
+     "1928",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41602",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1930-1931",
+     "1928",
+     65
+    ],
+    [
+     "bombay",
+     "india.history.resource.41603",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1931-1932",
+     "1928",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41604",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1932-1933",
+     "1928",
+     72
+    ],
+    [
+     "bombay",
+     "india.history.resource.41606",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1933-1934",
+     "1928",
+     48
+    ],
+    [
+     "bombay",
+     "india.history.resource.41607",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1934-1935",
+     "1928",
+     68
+    ],
+    [
+     "bombay",
+     "india.history.resource.41608",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1935-1936",
+     "1928",
+     56
+    ],
+    [
+     "bombay",
+     "india.history.resource.41609",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Presidency Including Sind for the Year 1936-1937",
+     "1928",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.41610",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Province for the Year 1937-38",
+     "1937",
+     52
+    ],
+    [
+     "bombay",
+     "india.history.resource.41611",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Province for the Year 1938-39",
+     "1937",
+     78
+    ],
+    [
+     "bombay",
+     "india.history.resource.41612",
+     "Resolution Reviewing the Reports on the Administration of the Local Boards in the Bombay Province for the Year 1939-40",
+     "1937",
+     60
+    ],
+    [
+     "bombay",
+     "india.history.resource.41614",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1895",
+     "1895",
+     33
+    ],
+    [
+     "bombay",
+     "india.history.resource.41615",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1896",
+     "1895",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41617",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1897",
+     "1895",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41618",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1898",
+     "1895",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41619",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1899",
+     "1895",
+     38
+    ],
+    [
+     "bombay",
+     "india.history.resource.41620",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1900",
+     "1895",
+     25
+    ],
+    [
+     "bombay",
+     "india.history.resource.41621",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1901",
+     "1895",
+     19
+    ],
+    [
+     "bombay",
+     "india.history.resource.41622",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1902",
+     "1895",
+     27
+    ],
+    [
+     "bombay",
+     "india.history.resource.41623",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1903",
+     "1895",
+     29
+    ],
+    [
+     "bombay",
+     "india.history.resource.41624",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1904",
+     "1895",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41625",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1903-05",
+     "1895",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.41626",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1906",
+     "1895",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41628",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1907",
+     "1895",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.41629",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1906-1908",
+     "1895",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.41630",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1909",
+     "1910",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.41631",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1910",
+     "1910",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.41632",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1909-1911",
+     "1910",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.41633",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1912",
+     "1910",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41634",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1913",
+     "1910",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41635",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1912-1914",
+     "1910",
+     36
+    ],
+    [
+     "bombay",
+     "india.history.resource.41636",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1915",
+     "1910",
+     31
+    ],
+    [
+     "bombay",
+     "india.history.resource.41637",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1916",
+     "1910",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41638",
+     "Government of Bombay Finance Department Budget of the Government of Bombay for 1930-31",
+     "1930",
+     312
+    ],
+    [
+     "bombay",
+     "india.history.resource.41639",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1915-1917",
+     "1910",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41640",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1918",
+     "1910",
+     30
+    ],
+    [
+     "bombay",
+     "india.history.resource.41641",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1918-1920",
+     "1910",
+     36
+    ],
+    [
+     "bombay",
+     "india.history.resource.41642",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1921",
+     "1910",
+     34
+    ],
+    [
+     "bombay",
+     "india.history.resource.41643",
+     "Report of the Lunatic Asylums Under the Government of Bombay for the Year 1922",
+     "1910",
+     34
+    ],
+    [
+     "bombay",
+     "india.history.resource.41644",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1921-23",
+     "1922",
+     61
+    ],
+    [
+     "bombay",
+     "india.history.resource.41645",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1924",
+     "1922",
+     62
+    ],
+    [
+     "bombay",
+     "india.history.resource.41646",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1925",
+     "1922",
+     61
+    ],
+    [
+     "bombay",
+     "india.history.resource.41647",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1926",
+     "1922",
+     64
+    ],
+    [
+     "bombay",
+     "india.history.resource.41648",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1927",
+     "1922",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.41649",
+     "Government of Bombay Finance Department Budget of the Government of Bombay for 1931-32",
+     "1930",
+     557
+    ],
+    [
+     "bombay",
+     "india.history.resource.41650",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1928",
+     "1922",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.41651",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1929",
+     "1922",
+     78
+    ],
+    [
+     "bombay",
+     "india.history.resource.41652",
+     "Triennial Report on the Mental Hospitals in the Bombay Presidency for the Year 1930",
+     "1922",
+     71
+    ],
+    [
+     "bombay",
+     "india.history.resource.41653",
+     "Annual Report on Mental Hospitals in the Bombay Presidency for the Year 1931",
+     "1932",
+     74
+    ],
+    [
+     "bombay",
+     "india.history.resource.41654",
+     "Annual Report on Mental Hospitals in the Bombay Presidency for the Year 1932",
+     "1932",
+     73
+    ],
+    [
+     "bombay",
+     "india.history.resource.41655",
+     "Annual Report on Mental Hospitals in the Bombay Presidency for the Year 1933",
+     "1932",
+     75
+    ],
+    [
+     "bombay",
+     "india.history.resource.41656",
+     "Annual Report on Mental Hospitals in the Bombay Presidency for the Year 1934",
+     "1932",
+     71
+    ],
+    [
+     "bombay",
+     "india.history.resource.41657",
+     "Annual Report on Mental Hospitals in the Bombay Presidency for the Year 1935",
+     "1932",
+     51
+    ],
+    [
+     "bombay",
+     "india.history.resource.41658",
+     "Annual Report on Mental Hospitals in the Bombay Presidency for the Year 1936",
+     "1932",
+     49
+    ],
+    [
+     "bombay",
+     "india.history.resource.41659",
+     "Annual Report on Mental Hospitals in the Bombay Presidency for the Year 1937",
+     "1932",
+     47
+    ],
+    [
+     "bombay",
+     "india.history.resource.41660",
+     "Government of Bombay Finance Department Final Issue Budget of the Government of Bombay for 1933-34",
+     "1933",
+     242
+    ],
+    [
+     "bombay",
+     "india.history.resource.41661",
+     "Annual Report on Mental Hospitals in the Bombay Presidency 1938",
+     "1939",
+     47
+    ],
+    [
+     "bombay",
+     "india.history.resource.41662",
+     "Annual Report on Mental Hospitals in the Bombay Presidency 1939",
+     "1939",
+     47
+    ],
+    [
+     "bombay",
+     "india.history.resource.41663",
+     "Annual Report on Mental Hospitals in the Bombay Presidency 1940",
+     "1939",
+     47
+    ],
+    [
+     "bombay",
+     "india.history.resource.41664",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1926",
+     "1927",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41665",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1927",
+     "1927",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41666",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1928",
+     "1927",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41667",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1929",
+     "1927",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41668",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1930",
+     "1927",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41669",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1931",
+     "1927",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41670",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1932",
+     "1927",
+     25
+    ],
+    [
+     "bombay",
+     "india.history.resource.41671",
+     "Government of Bombay Finance Department Final Issue Budget of the Government of Bombay for 1934-35",
+     "1933",
+     263
+    ],
+    [
+     "bombay",
+     "india.history.resource.41672",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1933",
+     "1927",
+     26
+    ],
+    [
+     "bombay",
+     "india.history.resource.41673",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1934",
+     "1927",
+     24
+    ],
+    [
+     "bombay",
+     "india.history.resource.41674",
+     "Report on the Administration of Minors’ Estates in the Bombay Presidency for the Year Ending 31st July 1935",
+     "1927",
+     21
+    ],
+    [
+     "bombay",
+     "india.history.resource.41675",
+     "Annual Report on the Administration of the Motor Vehicles Acts in the Province of Bombay Excluding the City of Bombay for the Year 1936-37",
+     "1938",
+     21
+    ],
+    [
+     "bombay",
+     "india.history.resource.41676",
+     "Annual Report on the Administration of the Motor Vehicles Acts in the Province of Bombay Excluding the City of Bombay for the Year 1937-38",
+     "1938",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41677",
+     "Annual Report on the Administration of the Motor Vehicles Acts in the Province of Bombay Excluding the City of Bombay for the Year 1938-39",
+     "1938",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.41678",
+     "Annual Report on the Administration of the Motor Vehicles Acts in the Province of Bombay Excluding the City of Bombay for the Year 1939-40",
+     "1938",
+     46
+    ],
+    [
+     "bombay",
+     "india.history.resource.41679",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind 1919-20",
+     "1920",
+     200
+    ],
+    [
+     "bombay",
+     "india.history.resource.41680",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind 1920-21",
+     "1920",
+     191
+    ],
+    [
+     "bombay",
+     "india.history.resource.41681",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind 1921-22",
+     "1920",
+     193
+    ],
+    [
+     "bombay",
+     "india.history.resource.41682",
+     "Government of Bombay Finance Department Final Issue Budget of the Government of Bombay for 1935-36",
+     "1933",
+     231
+    ],
+    [
+     "bombay",
+     "india.history.resource.41683",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind 1922-23",
+     "1920",
+     196
+    ],
+    [
+     "bombay",
+     "india.history.resource.41684",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind 1923-24",
+     "1920",
+     191
+    ],
+    [
+     "bombay",
+     "india.history.resource.41685",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind 1924-25",
+     "1920",
+     325
+    ],
+    [
+     "bombay",
+     "india.history.resource.41686",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1926-27",
+     "1928",
+     136
+    ],
+    [
+     "bombay",
+     "india.history.resource.41687",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1927-28",
+     "1928",
+     144
+    ],
+    [
+     "bombay",
+     "india.history.resource.41688",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1928-29",
+     "1928",
+     144
+    ],
+    [
+     "bombay",
+     "india.history.resource.41689",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1929-30",
+     "1928",
+     147
+    ],
+    [
+     "bombay",
+     "india.history.resource.41690",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1930-31",
+     "1928",
+     155
+    ],
+    [
+     "bombay",
+     "india.history.resource.41691",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1931-32",
+     "1928",
+     155
+    ],
+    [
+     "bombay",
+     "india.history.resource.41692",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1932-33",
+     "1934",
+     150
+    ],
+    [
+     "bombay",
+     "india.history.resource.41693",
+     "Annual Report of the Department of Agriculture, Bombay Presidency for the Year 1912-1913",
+     "1912",
+     79
+    ],
+    [
+     "bombay",
+     "india.history.resource.41695",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1933-34",
+     "1934",
+     164
+    ],
+    [
+     "bombay",
+     "india.history.resource.41696",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1934-35",
+     "1934",
+     164
+    ],
+    [
+     "bombay",
+     "india.history.resource.41697",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1935-36",
+     "1934",
+     164
+    ],
+    [
+     "bombay",
+     "india.history.resource.41698",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Bombay Presidency Including Sind for the Year 1936-37",
+     "1934",
+     127
+    ],
+    [
+     "bombay",
+     "india.history.resource.41699",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Province of Bombay for the Year 1937-38",
+     "1939",
+     133
+    ],
+    [
+     "bombay",
+     "india.history.resource.41700",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Province of Bombay for the Year 1938-39",
+     "1939",
+     153
+    ],
+    [
+     "bombay",
+     "india.history.resource.41701",
+     "Resolution Reviewing the Reports on Municipal Taxation and Expenditure in the Province of Bombay for the Year 1939-40",
+     "1939",
+     157
+    ],
+    [
+     "bombay",
+     "india.history.resource.41702",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1883-84",
+     "1885",
+     35
+    ],
+    [
+     "bombay",
+     "india.history.resource.41703",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1884-85",
+     "1885",
+     41
+    ],
+    [
+     "bombay",
+     "india.history.resource.41704",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1885-86",
+     "1885",
+     34
+    ],
+    [
+     "bombay",
+     "india.history.resource.41706",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1886-87",
+     "1885",
+     41
+    ],
+    [
+     "bombay",
+     "india.history.resource.41707",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1887-88",
+     "1885",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.41708",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1889-90",
+     "1885",
+     45
+    ],
+    [
+     "bombay",
+     "india.history.resource.41709",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1890-91",
+     "1885",
+     35
+    ],
+    [
+     "bombay",
+     "india.history.resource.41710",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1891-92",
+     "1885",
+     35
+    ],
+    [
+     "bombay",
+     "india.history.resource.41711",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1892-93",
+     "1885",
+     31
+    ],
+    [
+     "bombay",
+     "india.history.resource.41712",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1893-94",
+     "1885",
+     35
+    ],
+    [
+     "bombay",
+     "india.history.resource.41713",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1897-98",
+     "1899",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41714",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1898-99",
+     "1899",
+     32
+    ],
+    [
+     "bombay",
+     "india.history.resource.41715",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1900-1901",
+     "1899",
+     28
+    ],
+    [
+     "bombay",
+     "india.history.resource.41717",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1901-1902",
+     "1899",
+     22
+    ],
+    [
+     "bombay",
+     "india.history.resource.41718",
+     "Report on the Administration of the Opium Department of the Bombay Presidency for the Revenue Year 1903-1904",
+     "1899",
+     13
+    ],
+    [
+     "bombay",
+     "india.history.resource.41719",
+     "Annual Report on the Police In the Town and Island of Bombay for 1884",
+     "1885",
+     37
+    ],
+    [
+     "bombay",
+     "india.history.resource.41720",
+     "Annual Report on the Police In the Town and Island of Bombay for 1885",
+     "1885",
+     31
+    ],
+    [
+     "bombay",
+     "india.history.resource.41721",
+     "Annual Report on the Police In the Town and Island of Bombay for 1886",
+     "1885",
+     36
+    ],
+    [
+     "bombay",
+     "india.history.resource.41722",
+     "Annual Report on the Police In the Town and Island of Bombay for 1887",
+     "1885",
+     42
+    ],
+    [
+     "bombay",
+     "india.history.resource.41723",
+     "Annual Report on the Police In the Town and Island of Bombay for 1889",
+     "1885",
+     39
+    ],
+    [
+     "bombay",
+     "india.history.resource.41724",
+     "Annual Report on the Police In the Town and Island of Bombay for 1890",
+     "1885",
+     38
+    ],
+    [
+     "bombay",
+     "india.history.resource.41725",
+     "Annual Report on the Police In the Town and Island of Bombay for 1891",
+     "1885",
+     38
+    ],
+    [
+     "bombay",
+     "india.history.resource.41726",
+     "Annual Report on the Police In the Town and Island of Bombay for 1892",
+     "1885",
+     39
+    ],
+    [
+     "bombay",
+     "india.history.resource.41728",
+     "Annual Report on the Police In the Town and Island of Bombay for 1893",
+     "1885",
+     47
+    ],
+    [
+     "bombay",
+     "india.history.resource.41729",
+     "Annual Report on the Police In the Town and Island of Bombay for 1894",
+     "1895",
+     37
+    ],
+    [
+     "bombay",
+     "india.history.resource.41730",
+     "Annual Report on the Police In the Town and Island of Bombay for 1895",
+     "1895",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.41731",
+     "Annual Report on the Police In the Town and Island of Bombay for 1896",
+     "1895",
+     29
+    ],
+    [
+     "bombay",
+     "india.history.resource.41732",
+     "Annual Report on the Police In the Town and Island of Bombay for 1897",
+     "1895",
+     47
+    ],
+    [
+     "bombay",
+     "india.history.resource.41733",
+     "Annual Report on the Police In the Town and Island of Bombay for 1898",
+     "1895",
+     43
+    ],
+    [
+     "bombay",
+     "india.history.resource.41734",
+     "Annual Report on the Police In the Town and Island of Bombay for 1899",
+     "1895",
+     59
+    ],
+    [
+     "bombay",
+     "india.history.resource.41735",
+     "Annual Report on the Police In the Town and Island of Bombay for 1900",
+     "1895",
+     54
+    ],
+    [
+     "bombay",
+     "india.history.resource.41736",
+     "Annual Report on the Police In the Town and Island of Bombay for 1901",
+     "1895",
+     51
+    ],
+    [
+     "bombay",
+     "india.history.resource.41737",
+     "Annual Report on the Police In the Town and Island of Bombay for 1902",
+     "1895",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41738",
+     "Government of Bombay Final Issue Civil Budget Estimate Provincial for the Year 1932-33",
+     "1932",
+     347
+    ],
+    [
+     "bombay",
+     "india.history.resource.41739",
+     "Annual Report on the Police In the Town and Island of Bombay for 1903",
+     "1895",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41740",
+     "Annual Report on the Police In the Town and Island of Bombay for 1905",
+     "1906",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41741",
+     "Annual Report on the Police In the Town and Island of Bombay for 1906",
+     "1906",
+     36
+    ],
+    [
+     "bombay",
+     "india.history.resource.41742",
+     "Annual Report on the Police In the Town and Island of Bombay for 1907",
+     "1906",
+     39
+    ],
+    [
+     "bombay",
+     "india.history.resource.41743",
+     "Annual Report on the Police In the Town and Island of Bombay for 1908",
+     "1906",
+     42
+    ],
+    [
+     "bombay",
+     "india.history.resource.41744",
+     "Annual Report on the Police In the Town and Island of Bombay for 1909",
+     "1906",
+     40
+    ],
+    [
+     "bombay",
+     "india.history.resource.41745",
+     "Annual Report on the Police In the Town and Island of Bombay for 1910",
+     "1906",
+     48
+    ],
+    [
+     "bombay",
+     "india.history.resource.41746",
+     "Annual Report on the Police In the Town and Island of Bombay for 1911",
+     "1906",
+     41
+    ],
+    [
+     "bombay",
+     "india.history.resource.41747",
+     "Annual Report on the Police In the Town and Island of Bombay for 1912",
+     "1906",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.41748",
+     "Annual Report on the Police In the Town and Island of Bombay for 1913",
+     "1906",
+     46
+    ],
+    [
+     "bombay",
+     "india.history.resource.41749",
+     "Government of Bombay Final Issue Civil Budget Estimate Provincial for the Year 1933-34",
+     "1932",
+     301
+    ],
+    [
+     "bombay",
+     "india.history.resource.41750",
+     "Annual Report on the Police In the Town and Island of Bombay for 1914",
+     "1906",
+     52
+    ],
+    [
+     "bombay",
+     "india.history.resource.41751",
+     "Annual Report on the Police In the Town and Island of Bombay for 1915",
+     "1906",
+     56
+    ],
+    [
+     "bombay",
+     "india.history.resource.41752",
+     "Annual Report of the Police on the City of Bombay for the Year 1918",
+     "1919",
+     50
+    ],
+    [
+     "bombay",
+     "india.history.resource.41753",
+     "Annual Report of the Police on the City of Bombay for the Year 1919",
+     "1919",
+     51
+    ],
+    [
+     "bombay",
+     "india.history.resource.41754",
+     "Annual Report of the Police on the City of Bombay for the Year 1920",
+     "1919",
+     52
+    ],
+    [
+     "bombay",
+     "india.history.resource.41755",
+     "Annual Report of the Police on the City of Bombay for the Year 1921",
+     "1919",
+     53
+    ],
+    [
+     "bombay",
+     "india.history.resource.41756",
+     "Annual Report on the police of the City of Bombay for the Year 1922",
+     "1923",
+     77
+    ],
+    [
+     "bombay",
+     "india.history.resource.41758",
+     "Annual Report on the police of the City of Bombay for the Year 1924",
+     "1923",
+     76
+    ],
+    [
+     "bombay",
+     "india.history.resource.41759",
+     "Annual Report on the police of the City of Bombay for the Year 1925",
+     "1923",
+     80
+    ],
+    [
+     "bombay",
+     "india.history.resource.41760",
+     "Government of Bombay Prelimanary Issue Civil Budget Estimate Provincial for the Year 1934-35",
+     "1934",
+     321
+    ],
+    [
+     "bombay",
+     "india.history.resource.41762",
+     "Annual Report on the police of the City of Bombay for the Year 1927",
+     "1923",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.41764",
+     "Annual Report on the police of the City of Bombay for the Year 1929",
+     "1923",
+     90
+    ],
+    [
+     "bombay",
+     "india.history.resource.41771",
+     "Government of Bombay Prelimanary Issue Civil Budget Estimate Provincial for the Year 1935-36",
+     "1934",
+     322
+    ],
+    [
+     "bombay",
+     "india.history.resource.41773",
+     "Annual Report on the police of the City of Bombay for the Year 1938",
+     "1939",
+     91
+    ],
+    [
+     "bombay",
+     "india.history.resource.41774",
+     "Annual Report on the police of the City of Bombay for the Year 1939",
+     "1939",
+     92
+    ],
+    [
+     "bombay",
+     "india.history.resource.41775",
+     "Annual Report on the police of the City of Bombay for the Year 1940",
+     "1939",
+     104
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
+  },
+  {
+   "name": "part-61",
+   "volumes": [
+    [
+     "jcbportugalbrazil",
+     "achandoseprohibi00port",
+     "Achando-se prohibida geralmente nestes meus reinos de Portugal, e do Algarve, e seus dominios, a entrada, baldeacão, reexpostacão, e despacho de vinhos, aguas-ardentes, licôres, vinagres, : e outras bebidas espirituosas preparadas",
+     "1825",
+     6
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-21954",
+     "害蟲防除法講義要項",
+     "1944",
+     49
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761076836121",
+     "边缘人语",
+     "2004",
+     292
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4AESUP125RES18680098",
+     "Revue de musique sacrée ancienne et moderne. Neuvième année.",
+     "1868",
+     104
+    ],
+    [
+     "lshtmlibrary",
+     "b21351521",
+     "Manual of tropical medicine [electronic resource]",
+     "1913",
+     1820
+    ],
+    [
+     "edinburghcitylibraries",
+     "underimmediatepa19011902prin",
+     "Under the immediate patronage of E.P.W. redford esq….Post Office Edinburgh and Leith directory 1901-1902",
+     "1901",
+     1304
+    ],
+    [
+     "kksu-ramtek-lib",
+     "AcQd_m-840-vaidya-vallabh-of-nathu-shastri-yashvanth-joshi-kavikulguru-kalidas-sanskr",
+     "M 840 Vaidya Vallabh Of Nathu Shastri Yashvanth Joshi Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     19
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "6136BhaktiVinodDevanagariDevotion",
+     "6136 Bhakti Vinod Devanagari Devotion",
+     "",
+     1585
+    ],
+    [
+     "bplarchindex",
+     "drawer-004-architect-bl-bru",
+     "Drawer 004 Architect BL BRU",
+     "",
+     1239
+    ],
+    [
+     "nlmpublications",
+     "0030702.nlm.nih.gov",
+     "Card catalogs : keys to the Library's collection",
+     "1956",
+     24
+    ],
+    [
+     "jcbargentina",
+     "actadelpueblodea00buen",
+     "Acta del pueblo de Areco. En el Fortin de San Claudio de Areco à trece dias del mes de febrero de mil ochocientos veinte. : Los vecinos del pueblo, y de la campaña reunidos en la fortaleza, por citacion del alcalde interino, .",
+     "1820",
+     10
+    ],
+    [
+     "jcbperu",
+     "actuacionesliter00univ",
+     "Actuaciones literarias de la vacuna en la Real Universidad de San Marcos de Lima",
+     "1807",
+     58
+    ],
+    [
+     "jcbhaiti",
+     "adieuxdelassembl00pein",
+     "Adieux de l'Assemblée générale de la partie françoise de Saint-Domingue a ses constituans, et réponse d'un constituant aux constitués. Par l'auteur des J'ai vu d'un habitant du Cap.",
+     "1790",
+     10
+    ],
+    [
+     "jcbchile",
+     "actaenlaciudadde00sant",
+     "Acta. En la Ciudad de Santiago de Chile á trece dias del mes de noviembre de mil ochocientos veintinueve años reunidos en junta extraordinaria de guerra los SS. gefes del ejército .",
+     "1829",
+     4
+    ],
+    [
+     "jcbcolombia",
+     "apelacionalpuebl00sant",
+     "Apelacion al pueblo colombiano, y a los demas pueblos de América",
+     "1827",
+     54
+    ],
+    [
+     "jcburuguay",
+     "diariodelviageex00vian",
+     "Diario del viage explorador de las corbetas españolas \"Descubierta\" y \"Atrevida,\" en los años de 1789 á 1794, : llevado por el teniente de navio D. Francisco Javier de Viana, y ofrecido para su publicacion, en su original inédito,",
+     "1849",
+     372
+    ],
+    [
+     "jcbvenezuela",
+     "donpablomorillot00mori",
+     "Don Pablo Morillo, teniente general de los reales exercitos, general en xefe del Expediccionario Pacificador de la Costa Firrme. &c. : En virtud de las facultades .",
+     "1816",
+     2
+    ],
+    [
+     "jcbecuador",
+     "discursoelocuent00garc",
+     "Discurso elocuente pronunciado en la renovacion del Tribunal de la Real Audiencia de la muy noble ciudad de Quito, : el dia 7. de enero del año de 1780.",
+     "1780",
+     22
+    ],
+    [
+     "jcbpuertorico",
+     "dantonioignaciod00cort_0",
+     "D. Antonio Ignacio de Cortabarria, caballero pensionado de la Real y distinguida Orden española de Carlos III., ministro togado del Real y Supremo Consejo de Castilla, y comisionado regio para la pacificacion general de las provin",
+     "1811",
+     76
+    ],
+    [
+     "jcbfrench",
+     "abrgchronologiqu00barr",
+     "Abrégé chronologique ou histoire des découvertes faites par les Européens dans les différentes parties du monde, : extrait des relations les plus exactes & des voyageurs les plus veridiques,",
+     "1766",
+     464
+    ],
+    [
+     "jcbindigenous",
+     "accountofcountri01dobb",
+     "An account of the countries adjoining to Hudson's Bay, in the north-west part of America: : containing a description of their lakes and rivers, the nature of the soil and climates, and their methods of commerce, &c. shewing the be",
+     "1744",
+     230
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "alkashfsrralarf00kadi",
+     "al-Kashf ʻan Āsrār al-Ḥarf",
+     "1606",
+     320
+    ],
+    [
+     "mss-muslim-world",
+     "bv_049",
+     "Subḥat al-abrār. سبحت الابرار",
+     "1529",
+     168
+    ]
+   ],
+   "updated": "2026-12-25",
+   "shards": 128
   }
  ],
  "checked": {
@@ -17307,6 +18854,11 @@
   "caras-y-caretas-n-3-22-octubre-1898": 1798226943,
   "0e707176-1e98-4ba5-a37c-df4c174df358": 1798226943,
   "caras-y-caretas-n-4-29-octubre-1898": 1798226943,
-  "1454c8dc-fa4b-4f23-8cfd-a5c206ccc1e8": 1798226943
+  "1454c8dc-fa4b-4f23-8cfd-a5c206ccc1e8": 1798226943,
+  "india.history.resource.41613": 1795722578,
+  "india.history.resource.41757": 1798228178,
+  "india.history.resource.41761": 1798228178,
+  "india.history.resource.41763": 1798228178,
+  "603_gmandukya-upanishad-gita-press-bad-binded-jangamwadi-math-collection_": 1798228178
  }
 }
