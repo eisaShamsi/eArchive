@@ -1,7 +1,7 @@
 {
- "through": 1798241597,
+ "through": 1798241718,
  "heads": {
-  "catalogues": "a677df9e2f81df2a1d5f6c336373ce56e2269187",
+  "catalogues": "6c7f520b90c80b24ee9be4d4aec7bf9f0ffb1213",
   "country-index": "1d706f8772b57b3a0a42b8036b3d745c71ffb6f3",
   "text-index": "c8e111aeb64b09a81c5b23d051dde252b6f91ff6"
  },
@@ -479,6 +479,12 @@
    1798240672,
    {
     "BL": 39997
+   }
+  ],
+  [
+   1798241690,
+   {
+    "BL": 39993
    }
   ]
  ]
