@@ -1,3 +1,5 @@
+import { broadcastGroups, broadcastLink, broadcastMeta } from "./broadcast.js";
+import broadcasts from "./broadcasts.json" with { type: "json" };
 import collections from "./collections.json" with { type: "json" };
 import { specialties } from "./specialties.js";
 import { pace } from "./pace.js";
@@ -142,6 +144,13 @@ function rows(data, world) {
         engine ? "live" : "link",
       );
   }
+  const feed = data.broadcasts || broadcasts;
+  for (const [id, g] of broadcastGroups) {
+    add(g.name, new URL(broadcastLink(id), location.href).href, g.info, {
+      count: feed.counts[id],
+      updated: feed.updated,
+    });
+  }
   for (const [id, meta] of Object.entries(data.globalDocs)) {
     const [name, url, info] = providers[id.slice(0, 2)] || [];
     if (!name) continue;
@@ -285,7 +294,7 @@ export function setupIndexing() {
           }
         }),
       );
-      display(data);
+      display({ ...data, broadcasts: await broadcastMeta() });
       $("#freshness").textContent = failed
         ? "تعذّر تحديث بعض البيانات. تظهر آخر نسخة مرفقة عند توفرها."
         : "آخر تحقق " +

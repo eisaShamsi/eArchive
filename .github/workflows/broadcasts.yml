@@ -1,0 +1,29 @@
+name: Refresh broadcast indexes
+on:
+  schedule:
+    - cron: '41 0 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archival-index
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh station directories and programme metadata
+        run: |
+          git fetch --depth=1 origin catalogues
+          git worktree add --detach ../data FETCH_HEAD
+          python3 update_broadcasts.py ../data/broadcasts
+          cd ../data
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add broadcasts
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh broadcast directories and episode links"
+            git push origin HEAD:catalogues
+          fi

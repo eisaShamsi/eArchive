@@ -79,16 +79,19 @@ header {
 .top {
   height: 88px;
 }
-#brand {
+#brand,
+.aboutBrand {
   font: 700 26px/1.25 Amiri;
   gap: 8px;
 }
-#brand svg {
+#brand svg,
+.aboutBrand svg {
   width: 52px;
   height: 52px;
   color: var(--gold);
 }
-#brand small {
+#brand small,
+.aboutBrand small {
   display: block;
   letter-spacing: 3px;
   color: var(--gold);
@@ -764,7 +767,15 @@ dialog time {
   font-family: "Vazirmatn Variable", sans-serif;
 }
 [data-font="default"]
-  :is(#brand, #brand small, h1, .paper, .fallback, .about h3) {
+  :is(
+    #brand,
+    #brand small,
+    .aboutBrand small,
+    h1,
+    .paper,
+    .fallback,
+    .about h3
+  ) {
   font-family: Dubai, "Vazirmatn Variable", sans-serif;
 }
 [data-font="amiri"] body {
@@ -974,12 +985,27 @@ html[data-temporary] footer:before {
 .about img {
   border-radius: 14px;
 }
-.about h3 {
-  display: block;
-  font:
-    bold 2rem Georgia,
-    serif;
-  margin: 5px 0 24px;
+.about .aboutBrand {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b3932;
+  color: #fffbef;
+  --gold: #e8bd75;
+  padding: 11px 22px;
+  max-width: 100%;
+  margin: 0 auto 22px;
+  border-radius: 12px;
+  font-size: clamp(21px, 6.6vw, 26px);
+}
+.aboutBrand span {
+  white-space: nowrap;
+}
+.aboutBrand small {
+  direction: ltr;
+}
+.aboutBrand svg {
+  width: clamp(38px, 13vw, 52px);
 }
 /* The flag is fixed artwork, independent of UI and accessibility palettes. */
 .about .uae {

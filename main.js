@@ -1,3 +1,4 @@
+import { broadcastRequests } from "./broadcast.js";
 import { suggestions } from "./specialties.js";
 import { mediaExamples } from "./media.js";
 import { setupTargets, planFor, targetNames } from "./targets.js";
@@ -530,9 +531,11 @@ async function online(previous, append = false) {
             supports(e.kind, scope, work),
         )
         .flatMap((e) =>
-          (e.kind === "apple" ? storefronts.slice(0, batchSize) : [""]).map(
-            (country, index) => ({ ...e, country, index, page: 1 }),
-          ),
+          e.kind === "broadcast"
+            ? broadcastRequests(e, scope, plan?.get("broadcast"))
+            : (e.kind === "apple" ? storefronts.slice(0, batchSize) : [""]).map(
+                (country, index) => ({ ...e, country, index, page: 1 }),
+              ),
         );
   if (!q) return;
   if (!navigator.onLine && !previous)
@@ -570,7 +573,9 @@ async function online(previous, append = false) {
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
     const timeout = setTimeout(
       () => request.abort(),
-      ["gulfText", "blIndex", "guides"].includes(engine.kind) ? 35000 : 12000,
+      ["gulfText", "blIndex", "guides", "broadcast"].includes(engine.kind)
+        ? 35000
+        : 12000,
     );
     try {
       const data = await search(
@@ -979,7 +984,7 @@ function about() {
   dialog.setAttribute("aria-labelledby", "aboutTitle");
   dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
  <section class="about">
- <img src="./icon-192.png?v=quill03" alt="" width="62" height="62"><h3 dir="ltr">eArchive</h3>
+ <h3 class="aboutBrand" dir="rtl">${$("#brand").innerHTML}</h3>
  <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
  <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b></p>
  </section>`;

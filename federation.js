@@ -1,3 +1,4 @@
+import { broadcastSearch } from "./broadcast.js";
 import { specialties } from "./specialties.js";
 import { translation } from "./media.js";
 import { globalText, globalRecord } from "./global.js";
@@ -6,6 +7,7 @@ import { matches } from "./advanced.js";
 import stats from "./index-stats.json" with { type: "json" };
 import { expanded, extra } from "./catalogues.js";
 export const federation = {
+  broadcast: "فهارس البث · البرامج والمحطات",
   ...extra,
   globalDocs: "وثائق الدول · الأمم المتحدة والدساتير والبنك الدولي",
   international: "مجموعات الأرشيفات العالمية",
@@ -18,6 +20,7 @@ export const federation = {
   openalex: "OpenAlex · المستودعات العلمية",
 };
 export const localKinds = [
+  "broadcast",
   "agda",
   "british",
   "holdings",
@@ -308,6 +311,8 @@ async function request(kind, path, params, signal) {
 export async function federatedSearch(engine, text, signal, options) {
   const { scope, page } = options;
   const { kind } = engine;
+  if (kind === "broadcast")
+    return broadcastSearch(engine, text, signal, options, fold);
   if (Object.hasOwn(extra, kind))
     return expanded(engine, text, signal, options, fold, aliases, manuscript);
   const lang = /\p{Script=Arabic}/u.test(text) ? "ar" : "en";

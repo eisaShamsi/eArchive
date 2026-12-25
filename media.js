@@ -22,8 +22,8 @@ export const mediaExamples = {
   photograph: ["دبي", "أبوظبي", "القمر"],
   video: ["الإمارات", "الفضاء", "Apollo"],
   audio: ["زايد بن سلطان", "التاريخ الشفوي", "مقابلة"],
-  radio: ["BBC", "القاهرة", "London"],
-  television: ["Dubai", "BBC", "CNN"],
+  radio: ["دبي آي", "BBC", "القاهرة"],
+  television: ["إشحفان", "زمن طناف", "BBC"],
 };
 const english = new Map(
   Object.entries({

@@ -65,6 +65,8 @@ export function supports(kind, scope, work) {
     return true;
   if (scope === "all" || kind === "json") return true;
   if (Object.hasOwn(mediaEngines, kind)) return mediaSupports(kind, scope);
+  if (kind === "broadcast")
+    return ["records", "television", "radio", "video", "audio"].includes(scope);
   if (kind === "agda")
     return ["records", "photograph", "video", "audio"].includes(scope);
   if (kind === "globalDocs") return ["records", "report"].includes(scope);

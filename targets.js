@@ -1,3 +1,4 @@
+import { broadcastGroups, broadcastSupports } from "./broadcast.js";
 import collections from "./collections.json" with { type: "json" };
 import { specialties } from "./specialties.js";
 import { countrySources } from "./global.js";
@@ -14,7 +15,7 @@ const grouped = {
   blIndex: ["blIndex", "british"],
   bombay: ["bombay", "guides"],
 };
-const targets = new Map(countrySources);
+const targets = new Map([...countrySources, ...broadcastGroups]);
 for (const [name, url, , , , kind, code] of archives) {
   if (!kind) continue;
   const key =
@@ -83,6 +84,9 @@ export function setupTargets(enabled) {
     const eligible = (k) =>
       enabled(k) &&
       supports(k, scope(), "") &&
+      (k !== "broadcast" ||
+        !plan ||
+        [...plan.get(k)].some((id) => broadcastSupports(id, scope()))) &&
       (k !== "international" ||
         !Object.hasOwn(specialties, scope()) ||
         !plan ||
@@ -96,6 +100,7 @@ export function setupTargets(enabled) {
       : data.archives?.some(
             (id) =>
               !targets.get(id).kinds.some(eligible) ||
+              (broadcastGroups.has(id) && !broadcastSupports(id, scope())) ||
               (collections[id] &&
                 Object.hasOwn(specialties, scope()) &&
                 collections[id][2] !== scope()) ||
