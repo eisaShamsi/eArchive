@@ -2766,6 +2766,1693 @@
    ],
    "updated": "2026-12-26",
    "shards": 1
+  },
+  {
+   "name": "part-local-30",
+   "volumes": [
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2014-06-sharjah",
+     "Al Nawras - June-July 2014 - Issue 55 (Sharjah edition)",
+     "2014",
+     132
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2015-06-sharjah",
+     "Al Nawras - June-July 2015 (Sharjah edition)",
+     "2015",
+     132
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2015-11-morocco",
+     "Nawras - November 2015 (Morocco edition)",
+     "2015",
+     100
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1969LebanonArabic",
+     "Al-Anwar , 1969, Lebanon, Arabic",
+     "1969",
+     8
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1970LebanonArabic",
+     "Al-Anwar , 1970, Lebanon, Arabic",
+     "1970",
+     12
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1971LebanonArabic",
+     "Al-Anwar , 1971, Lebanon, Arabic",
+     "1971",
+     12
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1964EgyptArabic",
+     "Al-Ahram , 1964, Egypt, Arabic",
+     "1964",
+     14
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1965EgyptArabic",
+     "Al-Ahram , 1965, Egypt, Arabic",
+     "1965",
+     16
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1966EgyptArabic",
+     "Al-Ahram , 1966, Egypt, Arabic",
+     "1966",
+     18
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1976JordanEnglish",
+     "Jordan Times , 1976, Jordan, English",
+     "1976",
+     6
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1977JordanEnglish",
+     "Jordan Times , 1977, Jordan, English",
+     "1977",
+     6
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1978JordanEnglish",
+     "Jordan Times , 1978, Jordan, English",
+     "1978",
+     6
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_135_March1987_4971",
+     "٥ مارس [5 March] العدد [Number]: ١٣٥ [135] [مارس ١٩٨٧] [March 1987]",
+     "1987",
+     24
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_136_April1987_3402",
+     "٥ مارس [5 March] العدد [Number]: ١٣٦ [136] [أبريل ١٩٨٧] [April 1987]",
+     "1987",
+     16
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_137_June1987_8169",
+     "٥ مارس [5 March] العدد [Number]: ١٣٧ [137] [يونيو ١٩٨٧] [June 1987]",
+     "1987",
+     9
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_010_0484_v2",
+     "هفته‌نامه نسیم جنوب، سال دهم، شماره ۴۸۴، ۳۰ دی ۱۳۸۶",
+     "2008",
+     8
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_010_0485_v2",
+     "هفته‌نامه نسیم جنوب، سال دهم، شماره ۴۸۵، ۷ بهمن ۱۳۸۶",
+     "2008",
+     8
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_010_0486_v2",
+     "هفته‌نامه نسیم جنوب، سال دهم، شماره ۴۸۶، ۱۴ بهمن ۱۳۸۶",
+     "2008",
+     8
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-170",
+     "Msafiri - December 2021-January 2022 - Issue 170",
+     "2021",
+     94
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-171",
+     "Msafiri - February-March 2022 - Issue 171",
+     "2022",
+     92
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-172",
+     "Msafiri - April-May 2022 - Issue 172",
+     "2022",
+     94
+    ],
+    [
+     "thejapanmagazine",
+     "japan-illustrated-magazine-1917.10-v6.15",
+     "Japan: An Illustrated Magazine of Oriental Travel 1917.10 v6.15",
+     "1917",
+     104
+    ],
+    [
+     "thejapanmagazine",
+     "japan-illustrated-magazine-1917.12-v6.17",
+     "Japan: An Illustrated Magazine of Oriental Travel 1917.12 v6.17",
+     "1917",
+     126
+    ],
+    [
+     "thejapanmagazine",
+     "japan-illustrated-magazine-1920-1921-v11.1-3-5-13-15",
+     "Japan: An Illustrated Magazine of Oriental Travel 1920-1921 v11.1-3 5 13-15",
+     "1921",
+     534
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665842_mpeg21",
+     "Nieuwe Surinaamsche courant 17-06-1837",
+     "1837",
+     2
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665843_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 18-06-1837",
+     "1837",
+     2
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665844_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 19-06-1837",
+     "1837",
+     2
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331914_mpeg21",
+     "De Curaçaosche courant 03-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331915_mpeg21",
+     "De Curaçaosche courant 10-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331916_mpeg21",
+     "De Curaçaosche courant 17-01-1846",
+     "1846",
+     4
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
+  },
+  {
+   "name": "part-local-31",
+   "volumes": [
+    [
+     "press-nauru-gov-nr",
+     "NR121877",
+     "Nauru Bulletin — Issue 1, 2020/205",
+     "2020",
+     6,
+     "https://www.nauru.gov.nr/media/121877/nauru_bulletin__01_28jan2020__205_.pdf",
+     "publisher",
+     "eng",
+     "2020-01-28"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR137219",
+     "Nauru Bulletin — Issue 2, 2020/206",
+     "2020",
+     11,
+     "https://www.nauru.gov.nr/media/137219/nauru_bulletin__02_12feb2020__206_.pdf",
+     "publisher",
+     "eng",
+     "2020-02-12"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR121881",
+     "Nauru Bulletin — Issue 3, 2020/207",
+     "2020",
+     6,
+     "https://www.nauru.gov.nr/media/121881/nauru_bulletin__03_27feb2020__207_.pdf",
+     "publisher",
+     "eng",
+     "2020-02-27"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR121885",
+     "Nauru Bulletin — Issue 4, 2020/208",
+     "2020",
+     13,
+     "https://www.nauru.gov.nr/media/121885/nauru_bulletin__04_24mar2020__208_.pdf",
+     "publisher",
+     "eng",
+     "2020-03-24"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR122776",
+     "Nauru Bulletin — Issue 5, 2020/209",
+     "2020",
+     5,
+     "https://www.nauru.gov.nr/media/122776/nauru_bulletin__05_8apr2020__209_.pdf",
+     "publisher",
+     "eng",
+     "2020-04-08"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR122914",
+     "Nauru Bulletin — Issue 6, 2020/210",
+     "2020",
+     7,
+     "https://www.nauru.gov.nr/media/122914/nauru_bulletin__06_21apr2020__210_.pdf",
+     "publisher",
+     "eng",
+     "2020-04-21"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR123629",
+     "Nauru Bulletin — Issue 7, 2020/211",
+     "2020",
+     6,
+     "https://www.nauru.gov.nr/media/123629/nauru_bulletin__07_06may2020__211_.pdf",
+     "publisher",
+     "eng",
+     "2020-05-06"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR124275",
+     "Nauru Bulletin — Issue 8, 2020/212",
+     "2020",
+     8,
+     "https://www.nauru.gov.nr/media/124275/nauru_bulletin__08_20may2020__212_.pdf",
+     "publisher",
+     "eng",
+     "2020-05-20"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR124828",
+     "Nauru Bulletin — Issue 9, 2020/213",
+     "2020",
+     8,
+     "https://www.nauru.gov.nr/media/124828/nauru_bulletin__09_29may2020__213_.pdf",
+     "publisher",
+     "eng",
+     "2020-05-29"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR130165",
+     "Nauru Bulletin — Issue 10, 2020/214",
+     "2020",
+     9,
+     "https://www.nauru.gov.nr/media/130165/nauru_bulletin__10_18jun2020__214_.pdf",
+     "publisher",
+     "eng",
+     "2020-06-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR130399",
+     "Nauru Bulletin — Issue 11, 2020/215",
+     "2020",
+     14,
+     "https://www.nauru.gov.nr/media/130399/nauru_bulletin__11_26jun2020__215_.pdf",
+     "publisher",
+     "eng",
+     "2020-06-26"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR131296",
+     "Nauru Bulletin — Issue 12, 2020/216",
+     "2020",
+     7,
+     "https://www.nauru.gov.nr/media/131296/nauru_bulletin__12_10jul2020__216_.pdf",
+     "publisher",
+     "eng",
+     "2020-07-10"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR132144",
+     "Nauru Bulletin — Issue 13, 2020/217",
+     "2020",
+     5,
+     "https://www.nauru.gov.nr/media/132144/nauru_bulletin__13_24jul2020__217_.pdf",
+     "publisher",
+     "eng",
+     "2020-07-24"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR132773",
+     "Nauru Bulletin — Issue 14, 2020/218",
+     "2020",
+     7,
+     "https://www.nauru.gov.nr/media/132773/nauru_bulletin__14_11aug2020__218_.pdf",
+     "publisher",
+     "eng",
+     "2020-08-11"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR133046",
+     "Nauru Bulletin — Issue 15, 2020/219",
+     "2020",
+     4,
+     "https://www.nauru.gov.nr/media/133046/nauru_bulletin__15_26aug2020__219_.pdf",
+     "publisher",
+     "eng",
+     "2020-08-26"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR133158",
+     "Nauru Bulletin — Issue 16, 2020/220",
+     "2020",
+     5,
+     "https://www.nauru.gov.nr/media/133158/nauru_bulletin__16_11sep2020__220_.pdf",
+     "publisher",
+     "eng",
+     "2020-09-11"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR135025",
+     "Nauru Bulletin — Issue 17, 2020/221",
+     "2020",
+     8,
+     "https://www.nauru.gov.nr/media/135025/nauru_bulletin__17_13oct2020__221_.pdf",
+     "publisher",
+     "eng",
+     "2020-10-13"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR135033",
+     "Nauru Bulletin — Issue 18, 2020/222",
+     "2020",
+     7,
+     "https://www.nauru.gov.nr/media/135033/nauru_bulletin__18_28oct2020__222_.pdf",
+     "publisher",
+     "eng",
+     "2020-10-28"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR135041",
+     "Nauru Bulletin — Issue 19, 2020/223",
+     "2020",
+     14,
+     "https://www.nauru.gov.nr/media/135041/nauru_bulletin__19_30nov2020__223_.pdf",
+     "publisher",
+     "eng",
+     "2020-11-30"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR137227",
+     "Nauru Bulletin — Issue 20, 2020/224",
+     "2020",
+     8,
+     "https://www.nauru.gov.nr/media/137227/nauru_bulletin__20_18dec2020__224_.pdf",
+     "publisher",
+     "eng",
+     "2020-12-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR137231",
+     "Nauru Bulletin — Issue 21, 2020/225",
+     "2020",
+     5,
+     "https://www.nauru.gov.nr/media/137231/nauru_bulletin__21_31dec2020__225_.pdf",
+     "publisher",
+     "eng",
+     "2020-12-31"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR145034",
+     "Nauru Bulletin — Issue 1, 2021/226",
+     "2021",
+     19,
+     "https://www.nauru.gov.nr/media/145034/nauru_bulletin__01_29mar2021__226_.pdf",
+     "publisher",
+     "eng",
+     "2021-03-29"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR146552",
+     "Nauru Bulletin — Issue 3, 2021/228",
+     "2021",
+     17,
+     "https://www.nauru.gov.nr/media/146552/nauru_bulletin__03_9jul2021__228_.pdf",
+     "publisher",
+     "eng",
+     "2021-07-09"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR145713",
+     "Nauru Bulletin — Issue 2, 2021/227",
+     "2021",
+     19,
+     "https://www.nauru.gov.nr/media/145713/nauru_bulletin__02_25may2021__227_.pdf",
+     "publisher",
+     "eng",
+     "2021-05-25"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR146696",
+     "Nauru Bulletin — Issue 4, 2021/229",
+     "2021",
+     11,
+     "https://www.nauru.gov.nr/media/146696/nauru_bulletin__04__21jul2021__229__special_edn_wwii_memorial.pdf",
+     "publisher",
+     "eng",
+     "2021-07-21"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR146886",
+     "Nauru Bulletin — Issue 5, 2021/230",
+     "2021",
+     11,
+     "https://www.nauru.gov.nr/media/146886/nauru_bulletin__05_20august2021__230_.pdf",
+     "publisher",
+     "eng",
+     "2021-08-20"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR151490",
+     "Nauru Bulletin — Issue 6, 2021/231",
+     "2021",
+     13,
+     "https://www.nauru.gov.nr/media/151490/nauru_bulletin__06_2nov2021__231_.pdf",
+     "publisher",
+     "eng",
+     "2021-11-02"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR151758",
+     "Nauru Bulletin — Issue 7, 2021/232",
+     "2021",
+     23,
+     "https://www.nauru.gov.nr/media/151758/nauru_bulletin__07_24nov2021__232_.pdf",
+     "publisher",
+     "eng",
+     "2021-11-24"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR151860",
+     "Nauru Bulletin — Issue 8, 2021/233",
+     "2021",
+     7,
+     "https://www.nauru.gov.nr/media/151860/nauru_bulletin__08_7dec2021__223_.pdf",
+     "publisher",
+     "eng",
+     "2021-12-07"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR152106",
+     "Nauru Bulletin — Issue 9, 2021/234",
+     "2021",
+     9,
+     "https://www.nauru.gov.nr/media/152106/nauru_bulletin__09_23dec2021__234_.pdf",
+     "publisher",
+     "eng",
+     "2021-12-23"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR153159",
+     "Nauru Bulletin — Issue 1, 2022/235",
+     "2022",
+     12,
+     "https://www.nauru.gov.nr/media/153159/nauru_bulletin__01_4march2022__235_.pdf",
+     "publisher",
+     "eng",
+     "2022-03-04"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR153167",
+     "Nauru Bulletin — Issue 2, 2022/236",
+     "2022",
+     9,
+     "https://www.nauru.gov.nr/media/153167/nauru_bulletin__02_7mar2022__236__specialedition-congratultory-messages__1_.pdf",
+     "publisher",
+     "eng",
+     "2022-03-07"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR153307",
+     "Nauru Bulletin — Issue 3, 2022/237",
+     "2022",
+     4,
+     "https://www.nauru.gov.nr/media/153307/nauru_bulletin__03_18mar2022__237_.pdf",
+     "publisher",
+     "eng",
+     "2022-03-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR154017",
+     "Nauru Bulletin — Issue 4, 2022/238",
+     "2022",
+     6,
+     "https://www.nauru.gov.nr/media/154017/nauru_bulletin__04_14apr2022__238_.pdf",
+     "publisher",
+     "eng",
+     "2022-04-14"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR154025",
+     "Nauru Bulletin — Issue 5, 2022/239",
+     "2022",
+     5,
+     "https://www.nauru.gov.nr/media/154025/nauru_bulletin__05_13may2022__239_.pdf",
+     "publisher",
+     "eng",
+     "2022-05-13"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR154109",
+     "Nauru Bulletin — Issue 6, 2022/240",
+     "2022",
+     9,
+     "https://www.nauru.gov.nr/media/154109/nauru_bulletin__6_15jun2022__240_.pdf",
+     "publisher",
+     "eng",
+     "2022-06-15"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR155717",
+     "Nauru Bulletin — Issue 7, 2022/241",
+     "2022",
+     4,
+     "https://www.nauru.gov.nr/media/155717/nauru_bulletin__07_10aug2022__241_.pdf",
+     "publisher",
+     "eng",
+     "2022-08-10"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR190817",
+     "Nauru Bulletin — Issue 8, 2022/242",
+     "2022",
+     7,
+     "https://www.nauru.gov.nr/media/190817/nauru_bulletin__08_21sep2022__242__specialedition-queenelizabethii.pdf",
+     "publisher",
+     "eng",
+     "2022-09-21"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR190825",
+     "Nauru Bulletin — Issue 9, 2022/243",
+     "2022",
+     9,
+     "https://www.nauru.gov.nr/media/190825/nauru_bulletin__09_7oct2022__243_.pdf",
+     "publisher",
+     "eng",
+     "2022-10-07"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR190833",
+     "Nauru Bulletin — Issue 10, 2022/244",
+     "2022",
+     3,
+     "https://www.nauru.gov.nr/media/190833/nauru_bulletin__10_21oct2022__244__specialedition-hammerderoburt-100yrs.pdf",
+     "publisher",
+     "eng",
+     "2022-10-21"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR190841",
+     "Nauru Bulletin — Issue 11, 2022/245",
+     "2022",
+     5,
+     "https://www.nauru.gov.nr/media/190841/nauru_bulletin__11_3nov2022__245_.pdf",
+     "publisher",
+     "eng",
+     "2022-11-03"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR190849",
+     "Nauru Bulletin — Issue 12, 2022/246",
+     "2022",
+     3,
+     "https://www.nauru.gov.nr/media/190849/nauru_bulletin__12_18nov2022__246_.pdf",
+     "publisher",
+     "eng",
+     "2022-11-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR190857",
+     "Nauru Bulletin — Issue 13, 2022/247",
+     "2022",
+     5,
+     "https://www.nauru.gov.nr/media/190857/nauru_bulletin__13_9dec2022__247_.pdf",
+     "publisher",
+     "eng",
+     "2022-12-09"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR191653",
+     "Nauru Bulletin — Issue 14, 2022/248",
+     "2022",
+     5,
+     "https://www.nauru.gov.nr/media/191653/nauru_bulletin__14_16dec2022__248__specialedition-taiwanstatevisit.pdf",
+     "publisher",
+     "eng",
+     "2022-12-16"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR191753",
+     "Nauru Bulletin — Issue 15, 2022/249",
+     "2022",
+     6,
+     "https://www.nauru.gov.nr/media/191753/nauru_bulletin__15_23dec2021__249_.pdf",
+     "publisher",
+     "eng",
+     "2022-12-23"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR191997",
+     "Nauru Bulletin — Issue 1, 2023/250",
+     "2023",
+     9,
+     "https://www.nauru.gov.nr/media/191997/nauru_bulletin__01_7feb2023__250_.pdf",
+     "publisher",
+     "eng",
+     "2023-02-07"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR192259",
+     "Nauru Bulletin — Issue 2, 2023/251",
+     "2023",
+     5,
+     "https://www.nauru.gov.nr/media/192259/nauru_bulletin__02_21feb2023__251___1_.pdf",
+     "publisher",
+     "eng",
+     "2023-02-21"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR192339",
+     "Nauru Bulletin — Issue 3, 2023/252",
+     "2023",
+     4,
+     "https://www.nauru.gov.nr/media/192339/nauru_bulletin__03_3march2023__252_.pdf",
+     "publisher",
+     "eng",
+     "2023-03-03"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR192730",
+     "Nauru Bulletin — Issue 4, 2023/253",
+     "2023",
+     5,
+     "https://www.nauru.gov.nr/media/192730/nauru_bulletin__04_17mar2023__253_.pdf",
+     "publisher",
+     "eng",
+     "2023-03-17"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR192738",
+     "Nauru Bulletin — Issue 5, 2023/254",
+     "2023",
+     4,
+     "https://www.nauru.gov.nr/media/192738/nauru_bulletin__5_14apr2023__254_.pdf",
+     "publisher",
+     "eng",
+     "2023-04-14"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR193150",
+     "Nauru Bulletin — Issue 6, 2023/255",
+     "2023",
+     4,
+     "https://www.nauru.gov.nr/media/193150/nauru_bulletin__06_4may2023__255___1_.pdf",
+     "publisher",
+     "eng",
+     "2023-05-04"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR193314",
+     "Nauru Bulletin — Issue 7, 2023/256",
+     "2023",
+     3,
+     "https://www.nauru.gov.nr/media/193314/nauru_bulletin__07_15may2023__256_.pdf",
+     "publisher",
+     "eng",
+     "2023-05-15"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR194377",
+     "Nauru Bulletin — Issue 9, 2023/258",
+     "2023",
+     10,
+     "https://www.nauru.gov.nr/media/194377/nauru_bulletin__09_11july2023__258_.pdf",
+     "publisher",
+     "eng",
+     "2023-07-11"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR194385",
+     "Nauru Bulletin — Issue 10, 2023/259",
+     "2023",
+     5,
+     "https://www.nauru.gov.nr/media/194385/nauru_bulletin__10_25jul2023__259_.pdf",
+     "publisher",
+     "eng",
+     "2023-07-25"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR194393",
+     "Nauru Bulletin — Issue 11, 2023/260",
+     "2023",
+     7,
+     "https://www.nauru.gov.nr/media/194393/nauru_bulletin__11_8aug2023__260_.pdf",
+     "publisher",
+     "eng",
+     "2023-08-08"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR194401",
+     "Nauru Bulletin — Issue 12, 2023/261",
+     "2023",
+     6,
+     "https://www.nauru.gov.nr/media/194401/nauru_bulletin__12_18aug2023__261_.pdf",
+     "publisher",
+     "eng",
+     "2023-08-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR194409",
+     "Nauru Bulletin — Issue 13, 2023/262",
+     "2023",
+     6,
+     "https://www.nauru.gov.nr/media/194409/nauru_bulletin__13_8sept2023__262_.pdf",
+     "publisher",
+     "eng",
+     "2023-09-08"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR194417",
+     "Nauru Bulletin — Issue 14, 2023/263",
+     "2023",
+     9,
+     "https://www.nauru.gov.nr/media/194417/nauru_bulletin__14_6oct2023__263_.pdf",
+     "publisher",
+     "eng",
+     "2023-10-06"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201573",
+     "Nauru Bulletin — Issue 9, 2024/274",
+     "2024",
+     10,
+     "https://www.nauru.gov.nr/media/201573/nauru_bulletin__09_07june2024__274_.pdf",
+     "publisher",
+     "eng",
+     "2024-06-07"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201581",
+     "Nauru Bulletin — Issue 10, 2024/275",
+     "2024",
+     9,
+     "https://www.nauru.gov.nr/media/201581/nauru_bulletin__10__24_june_2024__275_.pdf.pdf",
+     "publisher",
+     "eng",
+     "2024-06-24"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201611",
+     "Nauru Bulletin — Issue 11, 2024/276",
+     "2024",
+     12,
+     "https://www.nauru.gov.nr/media/201611/nauru_bulletin__11_8jul2024__276___1_.pdf",
+     "publisher",
+     "eng",
+     "2024-07-08"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201623",
+     "Nauru Bulletin — Issue 12, 2024/277",
+     "2024",
+     7,
+     "https://www.nauru.gov.nr/media/201623/nauru_bulletin__12_-_23_july_2024__277_.pdf.pdf",
+     "publisher",
+     "eng",
+     "2024-07-23"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201893",
+     "Nauru Bulletin — Issue 13, 2024/278",
+     "2024",
+     6,
+     "https://www.nauru.gov.nr/media/201893/nauru_bulletin__13_5aug2024__278_.pdf",
+     "publisher",
+     "eng",
+     "2024-08-05"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201905",
+     "Nauru Bulletin — Issue 14, 2024/279",
+     "2024",
+     9,
+     "https://www.nauru.gov.nr/media/201905/nauru_bulletin__14_16oct2024__279_.pdf",
+     "publisher",
+     "eng",
+     "2024-10-16"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201917",
+     "Nauru Bulletin — Issue 15, 2024/280",
+     "2024",
+     19,
+     "https://www.nauru.gov.nr/media/201917/nauru_bulletin__15_28oct2024__280_.pdf",
+     "publisher",
+     "eng",
+     "2024-10-28"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201929",
+     "Nauru Bulletin — Issue 16, 2024/281",
+     "2024",
+     11,
+     "https://www.nauru.gov.nr/media/201929/nauru_bulletin__16_08nov2024__281_.pdf",
+     "publisher",
+     "eng",
+     "2024-11-08"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR201937",
+     "Nauru Bulletin — Issue 17, 2024/282",
+     "2024",
+     11,
+     "https://www.nauru.gov.nr/media/201937/nauru_bulletin__17_22nov2024__282_.pdf",
+     "publisher",
+     "eng",
+     "2024-11-22"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR202145",
+     "Nauru Bulletin — Issue 18, 2024/283",
+     "2024",
+     17,
+     "https://www.nauru.gov.nr/media/202145/nauru_bulletin__18_27_dec2024__283_.pdf",
+     "publisher",
+     "eng",
+     "2024-12-27"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR202272",
+     "Nauru Bulletin — Issue 1, 2025/284",
+     "2025",
+     13,
+     "https://www.nauru.gov.nr/media/202272/nauru_bulletin__1_10_jan2025__284_.pdf",
+     "publisher",
+     "eng",
+     "2025-01-10"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR202314",
+     "Nauru Bulletin — Issue 2, 2025/285",
+     "2025",
+     11,
+     "https://www.nauru.gov.nr/media/202314/nauru_bulletin__2_7_feb2025__285_.pdf",
+     "publisher",
+     "eng",
+     "2025-02-07"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR202432",
+     "Nauru Bulletin — Issue 3, 2025/286",
+     "2025",
+     14,
+     "https://www.nauru.gov.nr/media/202432/nauru_bulletin__3_14feb2025__286__special_edn.pdf",
+     "publisher",
+     "eng",
+     "2025-02-14"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR203352",
+     "Nauru Bulletin — Issue 4, 2025/287",
+     "2025",
+     13,
+     "https://www.nauru.gov.nr/media/203352/nauru_bulletin__4_5mar2025__287_.pdf",
+     "publisher",
+     "eng",
+     "2025-03-05"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR204209",
+     "Nauru Bulletin — Issue 5, 2025/288",
+     "2025",
+     14,
+     "https://www.nauru.gov.nr/media/204209/nauru_bulletin__5_27_mar2025__288_.pdf",
+     "publisher",
+     "eng",
+     "2025-03-27"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR204459",
+     "Nauru Bulletin — Issue 6, 2025/289",
+     "2025",
+     18,
+     "https://www.nauru.gov.nr/media/204459/nauru_bulletin__6_24_apr2025__289_.pdf",
+     "publisher",
+     "eng",
+     "2025-04-24"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR204795",
+     "Nauru Bulletin — Issue 7, 2025/290",
+     "2025",
+     8,
+     "https://www.nauru.gov.nr/media/204795/nauru_bulletin__7_9may2025__290_.pdf",
+     "publisher",
+     "eng",
+     "2025-05-09"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR205165",
+     "Nauru Bulletin — Issue 8, 2025/291",
+     "2025",
+     16,
+     "https://www.nauru.gov.nr/media/205165/nauru_bulletin__8_23_may2025__291_.pdf",
+     "publisher",
+     "eng",
+     "2025-05-29"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR205173",
+     "Nauru Bulletin — Issue 9, 2025/292",
+     "2025",
+     10,
+     "https://www.nauru.gov.nr/media/205173/nauru_bulletin__9_13_june2025__292_.pdf",
+     "publisher",
+     "eng",
+     "2025-06-13"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR206019",
+     "Nauru Bulletin — Issue 10, 2025/293",
+     "2025",
+     13,
+     "https://www.nauru.gov.nr/media/206019/nauru_bulletin__10_18july2025__293_.pdf",
+     "publisher",
+     "eng",
+     "2025-07-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR206664",
+     "Nauru Bulletin — Issue 11, 2025/294",
+     "2025",
+     13,
+     "https://www.nauru.gov.nr/media/206664/nauru_bulletin__11_1aug2025__294_.pdf",
+     "publisher",
+     "eng",
+     "2025-08-01"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR206876",
+     "Nauru Bulletin — Issue 12, 2025/295",
+     "2025",
+     4,
+     "https://www.nauru.gov.nr/media/206876/nauru_bulletin__12_15aug2025__295_.pdf",
+     "publisher",
+     "eng",
+     "2025-08-15"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR209166",
+     "Nauru Bulletin — Issue 13, 2025/296",
+     "2025",
+     8,
+     "https://www.nauru.gov.nr/media/209166/nauru_bulletin__13_3sep2025__296_.pdf",
+     "publisher",
+     "eng",
+     "2025-09-03"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR209174",
+     "Nauru Bulletin — Issue 14, 2025/297",
+     "2025",
+     12,
+     "https://www.nauru.gov.nr/media/209174/nauru_bulletin__14_18sep2025__297_.pdf",
+     "publisher",
+     "eng",
+     "2025-09-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR209182",
+     "Nauru Bulletin — Issue 15, 2025/298",
+     "2025",
+     13,
+     "https://www.nauru.gov.nr/media/209182/nauru_bulletin__15_10oct2025__298_.pdf",
+     "publisher",
+     "eng",
+     "2025-10-10"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR209190",
+     "Nauru Bulletin — Issue 16, 2025/299",
+     "2025",
+     15,
+     "https://www.nauru.gov.nr/media/209190/nauru_bulletin__16_4nov2025__299_.pdf",
+     "publisher",
+     "eng",
+     "2025-11-04"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR209770",
+     "Nauru Bulletin — Issue 17, 2025/300",
+     "2025",
+     7,
+     "https://www.nauru.gov.nr/media/209770/nauru_bulletin__17_18nov2025__300_.pdf",
+     "publisher",
+     "eng",
+     "2025-11-18"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR209778",
+     "Nauru Bulletin — Issue 18, 2025/301",
+     "2025",
+     6,
+     "https://www.nauru.gov.nr/media/209778/nauru_bulletin__18_5dec2025__301_.pdf",
+     "publisher",
+     "eng",
+     "2025-12-05"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR209942",
+     "Nauru Bulletin — Issue 19, 2025/302",
+     "2025",
+     6,
+     "https://www.nauru.gov.nr/media/209942/nauru_bulletin__19_22dec2025__302_.pdf",
+     "publisher",
+     "eng",
+     "2025-12-22"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR218540",
+     "Nauru Bulletin — Issue 1, 2026/303",
+     "2026",
+     12,
+     "https://www.nauru.gov.nr/media/218540/nauru_bulletin__1_9jan2025__303_.pdf",
+     "publisher",
+     "eng",
+     "2026-01-09"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR218910",
+     "Nauru Bulletin — Issue 2, 2026/304",
+     "2026",
+     6,
+     "https://www.nauru.gov.nr/media/218910/nauru_bulletin__2_27jan2026__304_.pdf",
+     "publisher",
+     "eng",
+     "2026-01-27"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR219280",
+     "Nauru Bulletin — Issue 3, 2026/305",
+     "2026",
+     12,
+     "https://www.nauru.gov.nr/media/219280/nauru_bulletin__3_16feb2026__305_.pdf",
+     "publisher",
+     "eng",
+     "2026-02-16"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR219934",
+     "Nauru Bulletin — Issue 4, 2026/306",
+     "2026",
+     5,
+     "https://www.nauru.gov.nr/media/219934/nauru_bulletin__4_2mar2026__306_.pdf",
+     "publisher",
+     "eng",
+     "2026-03-03"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR220148",
+     "Nauru Bulletin — Issue 5, 2026/307",
+     "2026",
+     6,
+     "https://www.nauru.gov.nr/media/220148/nauru_bulletin__5_13mar2026__307__special_edition_he_ludwig_scotty.pdf",
+     "publisher",
+     "eng",
+     "2026-03-13"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR220276",
+     "Nauru Bulletin — Issue 6, 2026/308",
+     "2026",
+     10,
+     "https://www.nauru.gov.nr/media/220276/nauru_bulletin__6_31mar2026__308_.pdf",
+     "publisher",
+     "eng",
+     "2026-03-31"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR220466",
+     "Nauru Bulletin — Issue 7, 2026/309",
+     "2026",
+     10,
+     "https://www.nauru.gov.nr/media/220466/nauru_bulletin__7_20apr2026__309_.pdf",
+     "publisher",
+     "eng",
+     "2026-04-20"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR220968",
+     "Nauru Bulletin — Issue 9, 2026/311",
+     "2026",
+     10,
+     "https://www.nauru.gov.nr/media/220968/nauru_bulletin__9_28may2026__311_.pdf",
+     "publisher",
+     "eng",
+     "2026-05-28"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR221152",
+     "Naoero Bulletin — Issue 10, 2026/312",
+     "2026",
+     7,
+     "https://www.nauru.gov.nr/media/221152/naoero_bulletin__10_9june2026__312_.pdf",
+     "publisher",
+     "eng",
+     "2026-06-09"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR221278",
+     "Naoero Bulletin — Issue 11, 2026/313",
+     "2026",
+     9,
+     "https://www.nauru.gov.nr/media/221278/naoero_bulletin__11_19june2026__313_.pdf",
+     "publisher",
+     "eng",
+     "2026-06-19"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR221932",
+     "Naoero Bulletin — Issue 12, 2026/314",
+     "2026",
+     5,
+     "https://www.nauru.gov.nr/media/221932/naoero_bulletin__12_3july2026__314_.pdf",
+     "publisher",
+     "eng",
+     "2026-07-03"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR221940",
+     "Naoero Bulletin — Issue 13, 2026/315",
+     "2026",
+     6,
+     "https://www.nauru.gov.nr/media/221940/naoero_bulletin__13_17july2026__315_.pdf",
+     "publisher",
+     "eng",
+     "2026-07-17"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR223120",
+     "Naoero Bulletin — Issue 14, 2026/316",
+     "2026",
+     11,
+     "https://www.nauru.gov.nr/media/223120/naoero_bulletin__14_14aug2026__316_.pdf",
+     "publisher",
+     "eng",
+     "2026-08-14"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR223864",
+     "Naoero Bulletin — Issue 15, 2026/317",
+     "2026",
+     20,
+     "https://www.nauru.gov.nr/media/223864/naoero_bulletin__15_17sep2026__317_.pdf",
+     "publisher",
+     "eng",
+     "2026-09-17"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR224268",
+     "Naoero Bulletin — Issue 16, 2026/318",
+     "2026",
+     11,
+     "https://www.nauru.gov.nr/media/224268/nauru_bulletin__16_12oct2026__318_.pdf",
+     "publisher",
+     "eng",
+     "2026-10-12"
+    ],
+    [
+     "press-nauru-gov-nr",
+     "NR325688",
+     "Naoero Bulletin — Issue 18, 2026/320",
+     "2026",
+     9,
+     "https://www.nauru.gov.nr/media/325688/naoero_bulletin__18_6nov2026__320_.pdf",
+     "publisher",
+     "eng",
+     "2026-11-06"
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
+  },
+  {
+   "name": "part-local-32",
+   "volumes": [
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1906-06-09",
+     "Egyptian Gazette (1906-06-09)",
+     "1906",
+     8
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1984-07-13",
+     "Al Fajr – Jerusalem Palestinian Weekly: July 13, 1984 (no. 219)",
+     "1984",
+     15
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2012-07-en",
+     "Wings of Oman - July 2012",
+     "2012",
+     63
+    ],
+    [
+     "japan-times",
+     "japan-times-1914-05-26",
+     "The Japan Times 1914.05.26",
+     "1914",
+     8
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes19071108",
+     "Victoria Daily Times (1907-11-08)",
+     "1907",
+     12
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-06-15_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1798-06-15, 1 edition",
+     "1798",
+     4
+    ],
+    [
+     "nz-beekeeping",
+     "1922_07_nzbkpr",
+     "NZ Beekeeper magazine - July 1922",
+     "1922",
+     48
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19180424_2544",
+     "Diario de Valencia 1918-04-24",
+     "1918",
+     4
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1879_00238",
+     "Diario de Pernambuco 1879 00238",
+     "1879",
+     8
+    ],
+    [
+     "journal-bbra",
+     "jasb-volume-24-for-1915",
+     "Journal of the Bombay Branch of the Royal Asiatic Society, 24 - Issue 69",
+     "1915",
+     327
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1880.06.22",
+     "North China Herald 1880.06.22",
+     "1880",
+     27
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_16_03_1918",
+     "The Sydney Morning Herald 16-03-1918",
+     "1918",
+     24
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
+  },
+  {
+   "name": "part-local-33",
+   "volumes": [
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450501N0001",
+     "La Época 18450501",
+     "1845",
+     4
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450502N0002",
+     "La Época 18450502",
+     "1845",
+     4
+    ],
+    [
+     "el-deber-user-uploads",
+     "el-deber-13218",
+     "El Deber. Edición № 13218 de 1 de enero de 2002.",
+     "2002",
+     14
+    ],
+    [
+     "el-deber-user-uploads",
+     "el-deber-20883",
+     "El Deber. Edición № 20883 de 22 de febrero de 2024.",
+     "2024",
+     24
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570731",
+     "Diario La Prensa 18570731",
+     "1857",
+     4
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570801",
+     "Diario La Prensa 18570801",
+     "1857",
+     4
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1000",
+     "The Portugal News - Issue 1000",
+     "2009",
+     56
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1001",
+     "The Portugal News - Issue 1001",
+     "2009",
+     56
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996880_mpeg21",
+     "Bataviasche courant 24-08-1816",
+     "1816",
+     4
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996881_mpeg21",
+     "Bataviasche courant 31-08-1816",
+     "1816",
+     6
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-36295-1.pdf",
+     "Газета Слонімская",
+     "",
+     4
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39367-1.pdf",
+     "Газета Слонімская, 2 (2) 1997",
+     "",
+     4
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "bmu-1987-n-n-nnnnnnn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "bmu-1988-n-n-n-nnnn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1938.03.09",
+     "華僑報 (澳門) 1938.03.09",
+     "1938",
+     4
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1938.08.12",
+     "華僑報 (澳門) 1938.08.12",
+     "1938",
+     4
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1941.07.11",
+     "大眾報 (澳門) 1941.07.11",
+     "1941",
+     4
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.04.11",
+     "大眾報 (澳門) 1942.04.11",
+     "1942",
+     2
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
+  },
+  {
+   "name": "part-local-34",
+   "volumes": [
+    [
+     "press-tuvalufisheries-tv",
+     "TV2016",
+     "Tuvalu Fisheries Department — Annual Report 2016",
+     "2016",
+     44,
+     "https://tuvalufisheries.tv/wp-content/uploads/2017/04/TFD-2016-AnnRep-FINAL-260417.pdf",
+     "publisher",
+     "eng",
+     "2016"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2017",
+     "Tuvalu Fisheries Department — Annual Report 2017",
+     "2017",
+     59,
+     "https://tuvalufisheries.tv/wp-content/uploads/2021/08/TFD-Annual-Report-2017-complete-light.pdf",
+     "publisher",
+     "eng",
+     "2017"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2018",
+     "Tuvalu Fisheries Department — Annual Report 2018",
+     "2018",
+     52,
+     "https://tuvalufisheries.tv/wp-content/uploads/2021/08/TFD-2018-AnnRep-web.pdf",
+     "publisher",
+     "eng",
+     "2018"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2019",
+     "Tuvalu Fisheries Department — Annual Report 2019",
+     "2019",
+     65,
+     "https://tuvalufisheries.tv/wp-content/uploads/2021/08/TFD-2019-AnnRep-30th-March.pdf",
+     "publisher",
+     "eng",
+     "2019"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2020",
+     "Tuvalu Fisheries Department — Annual Report 2020",
+     "2020",
+     60,
+     "https://tuvalufisheries.tv/wp-content/uploads/2021/08/TFD-ANNUAL-REPORT-2020-FINAL.pdf",
+     "publisher",
+     "eng",
+     "2020"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2021",
+     "Tuvalu Fisheries Department — Annual Report 2021",
+     "2021",
+     77,
+     "https://tuvalufisheries.tv/?sdm_process_download=1&download_id=9091",
+     "publisher",
+     "eng",
+     "2021"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2022",
+     "Tuvalu Fisheries Department — Annual Report 2022",
+     "2022",
+     69,
+     "https://tuvalufisheries.tv/wp-content/uploads/2023/08/TFD-AR-2022_final-draft14Jul2023.pdf",
+     "publisher",
+     "eng",
+     "2022"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2023",
+     "Tuvalu Fisheries Department — Annual Report 2023",
+     "2023",
+     72,
+     "https://tuvalufisheries.tv/wp-content/uploads/2024/09/TFD-AR-2023-FINAL.pdf",
+     "publisher",
+     "eng",
+     "2023"
+    ],
+    [
+     "press-tuvalufisheries-tv",
+     "TV2024",
+     "Tuvalu Fisheries Department — Annual Report 2024",
+     "2024",
+     91,
+     "https://tuvalufisheries.tv/wp-content/uploads/2025/07/TFD-Annual-Report-2024.pdf",
+     "publisher",
+     "eng",
+     "2024"
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
   }
  ]
 }

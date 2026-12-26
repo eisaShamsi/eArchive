@@ -1652,7 +1652,8 @@
    "url": "https://tuvalufisheries.tv/",
    "digital": true,
    "feed": "https://tuvalufisheries.tv/?s=celebration&feed=rss2",
-   "extraFeed": "https://tuvalufisheries.tv/?s=workshop&feed=rss2"
+   "extraFeed": "https://tuvalufisheries.tv/?s=workshop&feed=rss2",
+   "archiveText": "report"
   },
   "press-tongaindependent-com": {
    "country": "TO",
@@ -1686,10 +1687,11 @@
   },
   "press-nauru-gov-nr": {
    "country": "NR",
-   "publisher": "Nauru Bulletin",
+   "publisher": "Nauru Bulletin · Naoero Bulletin",
    "type": "magazine",
    "url": "https://www.nauru.gov.nr/",
-   "digital": true
+   "digital": true,
+   "archiveText": true
   },
   "press-issuu-com-kpressfsm": {
    "country": "FM",
@@ -1781,6 +1783,210 @@
    "country": "IT",
    "type": "newspaper",
    "url": "https://archive.org/details/gazz-uffiziale-venezia"
+  },
+  "air-arabia-inflight": {
+   "publisher": "دوريات العربية للطيران · النورس وإصدارات الرحلات",
+   "country": "AE",
+   "type": "magazine",
+   "url": "https://archive.org/details/air-arabia-inflight"
+  },
+  "al-anwar-user-uploads": {
+   "publisher": "صحيفة الأنوار اللبنانية · بيروت",
+   "country": "LB",
+   "type": "newspaper",
+   "url": "https://archive.org/details/al-anwar-user-uploads"
+  },
+  "al-ahram-user-uploads": {
+   "publisher": "صحيفة الأهرام المصرية · القاهرة",
+   "country": "EG",
+   "type": "newspaper",
+   "url": "https://archive.org/details/al-ahram-user-uploads"
+  },
+  "jordan-times-user-uploads": {
+   "publisher": "صحيفة جوردان تايمز · The Jordan Times",
+   "country": "JO",
+   "type": "newspaper",
+   "url": "https://archive.org/details/jordan-times-user-uploads"
+  },
+  "nasimjonoub-user-uploads": {
+   "publisher": "أسبوعية نسيم الجنوب · نسیم جنوب، بوشهر",
+   "country": "IR",
+   "type": "newspaper",
+   "url": "https://archive.org/details/nasimjonoub-user-uploads"
+  },
+  "kenya-airways-inflight": {
+   "publisher": "مجلة مسافيري الكينية · Msafiri",
+   "country": "KE",
+   "type": "magazine",
+   "url": "https://archive.org/details/kenya-airways-inflight"
+  },
+  "de-curacaosche-courant-user-uploads": {
+   "publisher": "صحيفة كوراساو · De Curaçaosche Courant",
+   "country": "CW",
+   "type": "newspaper",
+   "url": "https://archive.org/details/de-curacaosche-courant-user-uploads"
+  },
+  "newspaperarchive-egyptian-gazette": {
+   "publisher": "أرشيف صحيفة إيجيبشيان غازيت المصرية · The Egyptian Gazette",
+   "country": "EG",
+   "type": "newspaper",
+   "url": "https://archive.org/details/newspaperarchive-egyptian-gazette"
+  },
+  "jerusalem-dawn": {
+   "publisher": "أرشيف صحيفة الفجر المقدسية بالإنجليزية · The Jerusalem Dawn",
+   "country": "PS",
+   "type": "newspaper",
+   "url": "https://archive.org/details/jerusalem-dawn"
+  },
+  "oman-air-inflight": {
+   "publisher": "أرشيف مطبوعات الطيران العُماني ومجلة أجنحة عُمان",
+   "country": "OM",
+   "type": "magazine",
+   "url": "https://archive.org/details/oman-air-inflight"
+  },
+  "japan-times": {
+   "publisher": "أرشيف صحيفة جابان تايمز · The Japan Times",
+   "country": "JP",
+   "type": "newspaper",
+   "url": "https://archive.org/details/japan-times"
+  },
+  "victoriadailytimes": {
+   "publisher": "صحيفة فيكتوريا ديلي تايمز · كولومبيا البريطانية",
+   "country": "CA",
+   "type": "newspaper",
+   "url": "https://archive.org/details/victoriadailytimes"
+  },
+  "gazette-of-the-united-states": {
+   "publisher": "صحيفة غازيت أوف ذي يونايتد ستايتس · Gazette of the United States",
+   "country": "US",
+   "type": "newspaper",
+   "url": "https://archive.org/details/gazette-of-the-united-states"
+  },
+  "nz-beekeeping": {
+   "publisher": "دوريات ومحاضر مؤتمرات تربية النحل في نيوزيلندا",
+   "country": "NZ",
+   "type": "magazine",
+   "url": "https://archive.org/details/nz-beekeeping"
+  },
+  "DiarioDeValencia": {
+   "publisher": "صحيفة بلنسية اليومية · Diario de Valencia",
+   "country": "ES",
+   "type": "newspaper",
+   "url": "https://archive.org/details/DiarioDeValencia"
+  },
+  "diario-de-pernambuco-user-uploads": {
+   "publisher": "صحيفة دياريو دي بيرنامبوكو · البرازيل",
+   "country": "BR",
+   "type": "newspaper",
+   "url": "https://archive.org/details/diario-de-pernambuco-user-uploads"
+  },
+  "gazeta-krakowska": {
+   "publisher": "أرشيف صحيفة كراكوف · Gazeta Krakowska",
+   "country": "PL",
+   "type": "newspaper",
+   "url": "https://archive.org/details/gazeta-krakowska"
+  },
+  "gazeta-urzedowa": {
+   "publisher": "الجريدة الرسمية لإقليم أوبوتشنو · بولندا",
+   "country": "PL",
+   "type": "government",
+   "url": "https://archive.org/details/gazeta-urzedowa",
+   "digital": true
+  },
+  "diariooficialuruguay": {
+   "publisher": "الجريدة الرسمية لجمهورية أوروغواي",
+   "country": "UY",
+   "type": "government",
+   "url": "https://archive.org/details/diariooficialuruguay",
+   "digital": true
+  },
+  "java-government-gazette-user-uploads": {
+   "publisher": "جريدة حكومة جاوة · 1812–1816",
+   "country": "ID",
+   "type": "newspaper",
+   "url": "https://archive.org/details/java-government-gazette-user-uploads"
+  },
+  "mozambique-revolution-user-uploads": {
+   "publisher": "أعداد صحيفة ثورة موزمبيق · Mozambique Revolution",
+   "country": "MZ",
+   "type": "newspaper",
+   "url": "https://archive.org/details/mozambique-revolution-user-uploads"
+  },
+  "vietnam-courier": {
+   "publisher": "النشرة الأسبوعية لوكالة أنباء فيتنام · Vietnam Courier",
+   "country": "VN",
+   "type": "magazine",
+   "url": "https://archive.org/details/vietnam-courier"
+  },
+  "journal-bbra": {
+   "publisher": "مجلة فرع بومباي للجمعية الآسيوية الملكية",
+   "country": "IN",
+   "type": "magazine",
+   "url": "https://archive.org/details/journal-bbra"
+  },
+  "northchinaherald": {
+   "publisher": "أرشيف صحيفة نورث تشاينا هيرالد · شنغهاي",
+   "country": "CN",
+   "type": "newspaper",
+   "url": "https://archive.org/details/northchinaherald"
+  },
+  "The_Sydney_Morning_Herald": {
+   "publisher": "أرشيف صحيفة سيدني مورنينغ هيرالد · The Sydney Morning Herald",
+   "country": "AU",
+   "type": "newspaper",
+   "url": "https://archive.org/details/The_Sydney_Morning_Herald"
+  },
+  "gazeta-slonimskaya-user-uploads": {
+   "publisher": "صحيفة سلونيم المحلية · Газета Слонімская",
+   "country": "BY",
+   "type": "newspaper",
+   "url": "https://archive.org/details/gazeta-slonimskaya-user-uploads"
+  },
+  "bataviasche-courant-user-uploads": {
+   "publisher": "صحيفة باتافيا التاريخية · جاكرتا",
+   "country": "ID",
+   "type": "newspaper",
+   "url": "https://archive.org/details/bataviasche-courant-user-uploads"
+  },
+  "el-deber-user-uploads": {
+   "publisher": "صحيفة إل ديبير البوليفية · El Deber",
+   "country": "BO",
+   "type": "newspaper",
+   "url": "https://archive.org/details/el-deber-user-uploads"
+  },
+  "the-portugal-news-user-uploads": {
+   "publisher": "صحيفة البرتغال بالإنجليزية · The Portugal News",
+   "country": "PT",
+   "type": "newspaper",
+   "url": "https://archive.org/details/the-portugal-news-user-uploads"
+  },
+  "press-newscentralasia-net": {
+   "publisher": "News Central Asia",
+   "country": "TM",
+   "type": "newspaper",
+   "url": "https://www.newscentralasia.net/",
+   "digital": true
+  },
+  "press-ashgabat-in": {
+   "publisher": "InAshgabat",
+   "country": "TM",
+   "type": "newspaper",
+   "url": "https://ashgabat.in/",
+   "digital": true
+  },
+  "press-turkmenportal-com": {
+   "publisher": "Turkmenportal",
+   "country": "TM",
+   "type": "newspaper",
+   "url": "https://turkmenportal.com/",
+   "digital": true
+  },
+  "press-nauru-gio": {
+   "publisher": "Government Information Office",
+   "country": "NR",
+   "type": "newspaper",
+   "url": "https://www.nauru.gov.nr/",
+   "digital": true
   }
  },
  "items": [
@@ -5519,6 +5725,1007 @@
    "issue": "Gazzetta Uffiziale di Venezia 1851-01",
    "term": "venti famiglie",
    "page": 86
+  },
+  {
+   "title": "مسيرة للتوعية البيئية من القصباء إلى واجهة المجاز المائية في الشارقة",
+   "url": "https://archive.org/details/air-arabia-nawras-2014-06-sharjah/page/n47/mode/1up",
+   "date": "2014",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "air-arabia-inflight",
+   "language": "eng",
+   "issue": "Al Nawras - June-July 2014 - Issue 55 (Sharjah edition)",
+   "term": "The walk started at Al Qasba",
+   "page": 48
+  },
+  {
+   "title": "معرض رمضان في الشارقة من 25 يونيو إلى 16 يوليو 2015",
+   "url": "https://archive.org/details/air-arabia-nawras-2015-06-sharjah/page/n5/mode/1up",
+   "date": "2015",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "air-arabia-inflight",
+   "language": "eng",
+   "issue": "Al Nawras - June-July 2015 (Sharjah edition)",
+   "term": "RAMADAN FAIR",
+   "page": 6
+  },
+  {
+   "title": "أمسية زجل في قلعة بيت مري بمشاركة زغلول الدامور",
+   "url": "https://archive.org/details/AlAnwar1971LebanonArabic/page/n3/mode/1up",
+   "date": "1971-08-05",
+   "topic": "فعاليات ثقافية",
+   "source": "al-anwar-user-uploads",
+   "language": "ara",
+   "issue": "Al-Anwar , 1971, Lebanon, Arabic",
+   "term": "زغلول الدامور",
+   "page": 4
+  },
+  {
+   "title": "منح أوسمة تقديرًا للجهود المبذولة في تنفيذ مشروع المدارس في مصر",
+   "url": "https://archive.org/details/AlAhram1964EgyptArabic/page/n5/mode/1up",
+   "date": "1964-04-07",
+   "topic": "تكريم",
+   "source": "al-ahram-user-uploads",
+   "language": "ara",
+   "issue": "Al-Ahram , 1964, Egypt, Arabic",
+   "term": "تنفيذ مشروع المدارس",
+   "page": 6
+  },
+  {
+   "title": "إعلانات نعي وتعازٍ عائلية في صحيفة الأهرام",
+   "url": "https://archive.org/details/AlAhram1966EgyptArabic/page/n8/mode/1up",
+   "date": "1966-04-01",
+   "topic": "نعي",
+   "source": "al-ahram-user-uploads",
+   "language": "ara",
+   "issue": "Al-Ahram , 1966, Egypt, Arabic",
+   "term": "ينعيان بالغ الحزن",
+   "page": 9
+  },
+  {
+   "title": "افتتاح معرض كتب الفنون الجميلة في مكتبة الجامعة الأردنية",
+   "url": "https://archive.org/details/JordanTimes1978JordanEnglish/page/n1/mode/1up",
+   "date": "1978-04-01",
+   "topic": "معارض الكتب",
+   "source": "jordan-times-user-uploads",
+   "language": "eng",
+   "issue": "Jordan Times , 1978, Jordan, English",
+   "term": "exhibition of books on fine arts",
+   "page": 2
+  },
+  {
+   "title": "معرض للكتب الأردنية ينظمه مركز شباب إربد ضمن أسبوع الكتاب الوطني",
+   "url": "https://archive.org/details/JordanTimes1978JordanEnglish/page/n2/mode/1up",
+   "date": "1978-04-01",
+   "topic": "فعاليات الشباب",
+   "source": "jordan-times-user-uploads",
+   "language": "eng",
+   "issue": "Jordan Times , 1978, Jordan, English",
+   "term": "Irbid Youth Centre",
+   "page": 3
+  },
+  {
+   "title": "دعوة للمشاركة في أول مهرجان لأفلام وصور محرّم في محافظة بوشهر",
+   "url": "https://archive.org/details/nasimjonoub_010_0484_v2/page/n5/mode/1up",
+   "date": "2008-01-20",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "nasimjonoub-user-uploads",
+   "language": "fas",
+   "issue": "هفته‌نامه نسیم جنوب، سال دهم، شماره ۴۸۴، ۳۰ دی ۱۳۸۶",
+   "term": "نخستین جشنواره استانی فیلم و عکس محرم",
+   "page": 6
+  },
+  {
+   "title": "الإعلان عن الدورة الثالثة لمهرجان كيليفي للصحة والعافية في كينيا",
+   "url": "https://archive.org/details/kenya-airways-msafiri-171/page/n20/mode/1up",
+   "date": "2022",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "kenya-airways-inflight",
+   "language": "eng",
+   "issue": "Msafiri - February-March 2022 - Issue 171",
+   "term": "THE THIRD KILIFI WELLNESS FESTIVAL",
+   "page": 21
+  },
+  {
+   "title": "إعلان زواج وإعلانان عن مولود ومولودة في كوراساو",
+   "url": "https://archive.org/details/ddd_010331914_mpeg21/page/n1/mode/1up",
+   "date": "1846-01-03",
+   "topic": "زواج ومواليد",
+   "source": "de-curacaosche-courant-user-uploads",
+   "language": "nld",
+   "issue": "De Curaçaosche courant 03-01-1846",
+   "term": "GETROUWD",
+   "page": 2
+  },
+  {
+   "title": "أول حفلات الموسم الموسيقية على شرفة فندق بو ريفاج في الرمل",
+   "url": "https://archive.org/details/egyptian-gazette-1906-06-09/page/n2/mode/1up",
+   "date": "1906-06-09",
+   "topic": "فعاليات ثقافية",
+   "source": "newspaperarchive-egyptian-gazette",
+   "language": "eng",
+   "issue": "Egyptian Gazette (1906-06-09)",
+   "term": "The first concert of the season",
+   "page": 3
+  },
+  {
+   "title": "معرض الكتاب السنوي الأول في بيت ساحور إحياءً لذكرى غسان كنفاني",
+   "url": "https://archive.org/details/jerusalem-palestinian-weekly.1984-07-13/page/n2/mode/1up",
+   "date": "1984-07-13",
+   "topic": "فعاليات ثقافية",
+   "source": "jerusalem-dawn",
+   "language": "eng",
+   "issue": "Al Fajr – Jerusalem Palestinian Weekly: July 13, 1984 (no. 219)",
+   "term": "Book Fair in Beit Sahour",
+   "page": 3
+  },
+  {
+   "title": "تحضيرات مهرجان بيرزيت الثقافي بمشاركة متطوعين من الطلبة",
+   "url": "https://archive.org/details/jerusalem-palestinian-weekly.1984-07-13/page/n6/mode/1up",
+   "date": "1984-07-13",
+   "topic": "فعاليات ثقافية",
+   "source": "jerusalem-dawn",
+   "language": "eng",
+   "issue": "Al Fajr – Jerusalem Palestinian Weekly: July 13, 1984 (no. 219)",
+   "term": "Bir Zeit 84 Festival",
+   "page": 7
+  },
+  {
+   "title": "مهرجان صلالة السياحي واستقبال الزوار في موسم الخريف",
+   "url": "https://archive.org/details/oman-air-wings-of-oman-2012-07-en/page/n6/mode/1up",
+   "date": "2012-07",
+   "topic": "فعاليات ثقافية",
+   "source": "oman-air-inflight",
+   "language": "eng",
+   "issue": "Wings of Oman - July 2012",
+   "term": "Salalah Tourism Festival",
+   "page": 7
+  },
+  {
+   "title": "مراسم تشييع الإمبراطورة الأرملة في اليابان",
+   "url": "https://archive.org/details/japan-times-1914-05-26/page/n0/mode/1up",
+   "date": "1914-05-26",
+   "topic": "نعي",
+   "source": "japan-times",
+   "language": "eng",
+   "issue": "The Japan Times 1914.05.26",
+   "term": "ceremony for Her Majesty the late Empress",
+   "page": 1
+  },
+  {
+   "title": "لجنة سيدات دار الأيتام تجمع التبرعات لمعرض مكتبة كارنيغي في فيكتوريا",
+   "url": "https://archive.org/details/victoriadailytimes19071108/page/n4/mode/1up",
+   "date": "1907-11-08",
+   "topic": "مبادرات خيرية",
+   "source": "victoriadailytimes",
+   "language": "eng",
+   "issue": "Victoria Daily Times (1907-11-08)",
+   "term": "Orphanage are very busy",
+   "page": 5
+  },
+  {
+   "title": "دعوة الجمعية الزراعية في كولومبيا البريطانية لاجتماعها السنوي وانتخاب مسؤوليها",
+   "url": "https://archive.org/details/victoriadailytimes19071108/page/n6/mode/1up",
+   "date": "1907-11-08",
+   "topic": "أنشطة الجمعيات",
+   "source": "victoriadailytimes",
+   "language": "eng",
+   "issue": "Victoria Daily Times (1907-11-08)",
+   "term": "British Columbia Agricultural Association",
+   "page": 7
+  },
+  {
+   "title": "أمسية قراءات وإلقاء شعري وغناء في فيلادلفيا",
+   "url": "https://archive.org/details/per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-06-15_1/page/n1/mode/1up",
+   "date": "1798-06-15",
+   "topic": "فعاليات ثقافية",
+   "source": "gazette-of-the-united-states",
+   "language": "eng",
+   "issue": "Gazette of the United States, & Philadelphia daily advertiser. - 1798-06-15, 1 edition",
+   "term": "RECITATIONS Serious and Comic",
+   "page": 2
+  },
+  {
+   "title": "وفود المؤتمر السنوي التاسع لمربّي النحل في دنيدن",
+   "url": "https://archive.org/details/1922_07_nzbkpr/page/n0/mode/1up",
+   "date": "1922-07-01",
+   "topic": "أنشطة الجمعيات",
+   "source": "nz-beekeeping",
+   "language": "eng",
+   "issue": "NZ Beekeeper magazine - July 1922",
+   "term": "Ninth Annual Conference at Dunedin",
+   "page": 1
+  },
+  {
+   "title": "الاجتماع السنوي لتعاونية منتجي العسل في نيوزيلندا",
+   "url": "https://archive.org/details/1922_07_nzbkpr/page/n3/mode/1up",
+   "date": "1922-07-01",
+   "topic": "أنشطة الجمعيات",
+   "source": "nz-beekeeping",
+   "language": "eng",
+   "issue": "NZ Beekeeper magazine - July 1922",
+   "term": "Annual Meeting of the N.Z. Co-op",
+   "page": 4
+  },
+  {
+   "title": "دعوة عائلية لحضور قداديس الذكرى السنوية الأولى للوفاة في بلنسية",
+   "url": "https://archive.org/details/DiarioDeValencia_19180424_2544/page/n1/mode/1up",
+   "date": "1918-04-24",
+   "topic": "نعي",
+   "source": "DiarioDeValencia",
+   "language": "spa",
+   "issue": "Diario de Valencia 1918-04-24",
+   "term": "primer aniversario de su fallecimiento",
+   "page": 2
+  },
+  {
+   "title": "جمعية التجارة تدعو إلى الإغلاق وجمع تبرعات للمراسم الجنائزية",
+   "url": "https://archive.org/details/DiarioDePernambuco_PE_1879_00238/page/n0/mode/1up",
+   "date": "1879-10",
+   "topic": "نعي",
+   "source": "diario-de-pernambuco-user-uploads",
+   "language": "por",
+   "issue": "Diario de Pernambuco 1879 00238",
+   "term": "promove uma subscripção para fazer celebrar",
+   "page": 1
+  },
+  {
+   "title": "إشعار لحاملي تذاكر الأوبرا في مسرح سانتا إيزابيل في ريسيفي",
+   "url": "https://archive.org/details/DiarioDePernambuco_PE_1879_00238/page/n3/mode/1up",
+   "date": "1879-10",
+   "topic": "فعاليات ثقافية",
+   "source": "diario-de-pernambuco-user-uploads",
+   "language": "por",
+   "issue": "Diario de Pernambuco 1879 00238",
+   "term": "Theatro Santa Isabel",
+   "page": 4
+  },
+  {
+   "title": "احتفالات ماغدالينا وتوافد الزوار إلى المعرض المقام في الساحة",
+   "url": "https://archive.org/details/DiarioDeValencia_19110319_0002/page/n0/mode/1up",
+   "date": "1911-03-19",
+   "topic": "فعاليات ثقافية",
+   "source": "DiarioDeValencia",
+   "language": "spa",
+   "issue": "Diario de Valencia 1911-03-19",
+   "term": "fiestas de la Magdalena",
+   "page": 1
+  },
+  {
+   "title": "مناقشة شؤون المدرسة الصناعية في نوفي سونتش",
+   "url": "https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS000246_1911_001/page/n1/mode/1up",
+   "date": "1911",
+   "topic": "تعليم",
+   "source": "gazeta-krakowska",
+   "language": "pol",
+   "issue": "Gazeta Krakowska z Korespondencyą Wyborczą. 1911, nr 1",
+   "term": "szkoły przemysłowej w Nowym Sączu",
+   "page": 2
+  },
+  {
+   "title": "إدراج إعانة قدرها 1500 زلوتي للمدرسة التعاونية في بشيسوخا",
+   "url": "https://archive.org/details/bc.wbp.lodz.pl.Gazeta_Urzedowa1928a_48183/page/n7/mode/1up",
+   "date": "1928-11-01",
+   "topic": "تعليم",
+   "source": "gazeta-urzedowa",
+   "language": "pol",
+   "issue": "Gazeta Urzędowa Wydziału Powiatowego Sejmiku Opoczyńskiego. 1928-11-01 R. 9 no 1",
+   "term": "szkoły spółdzielczej w Przysusze",
+   "page": 8
+  },
+  {
+   "title": "مقترح طباعة كتيب يوثّق استقبال الوفد الأرجنتيني في احتفالات أوروغواي الوطنية",
+   "url": "https://archive.org/details/DiarioOficialUruguay_19050914/page/n3/mode/1up",
+   "date": "1905-09-14",
+   "topic": "احتفالات وطنية",
+   "source": "diariooficialuruguay",
+   "language": "spa",
+   "issue": "Diario Oficial Uruguay 1905-09-14",
+   "term": "motivo de los festejos patrios",
+   "page": 4
+  },
+  {
+   "title": "قائمة الوفيات والمدفونين في المقبرة الجديدة المنشورة في جريدة جاوة",
+   "url": "https://archive.org/details/ddd_010247528_mpeg21/page/n7/mode/1up",
+   "date": "1812-02-29",
+   "topic": "نعي",
+   "source": "java-government-gazette-user-uploads",
+   "language": "nld",
+   "issue": "Java government gazette 29-02-1812",
+   "term": "Naam Lyst der overledene",
+   "page": 8
+  },
+  {
+   "title": "استمرار الدراسة في موزمبيق مع نقص المعلّمين والمواد التعليمية",
+   "url": "https://archive.org/details/Mozambique_Revolution_23_January-February1966_4399/page/n4/mode/1up",
+   "date": "1966-01",
+   "topic": "تعليم",
+   "source": "mozambique-revolution-user-uploads",
+   "language": "eng",
+   "issue": "Mozambique Revolution Number: 23 [January - February 1966]",
+   "term": "lack of material and teachers",
+   "page": 5
+  },
+  {
+   "title": "أعداد التلاميذ والمعلمين في مدارس مقاطعة بينه فوك عام 1973",
+   "url": "https://archive.org/details/1974-07-vietnam-courier/page/n5/mode/1up",
+   "date": "1974-07",
+   "topic": "تعليم",
+   "source": "vietnam-courier",
+   "language": "eng",
+   "issue": "July 1974 Vietnam Courier North Vietnamese Newspaper",
+   "term": "134 classes with nearly 4,000 pupils",
+   "page": 6
+  },
+  {
+   "title": "افتتاح كليات لتدريب المعلمين ودراسة الطب في شمال فيتنام",
+   "url": "https://archive.org/details/1974-02-vietnam-courier/page/n23/mode/1up",
+   "date": "1974-02",
+   "topic": "تعليم",
+   "source": "vietnam-courier",
+   "language": "eng",
+   "issue": "February 1974 Vietnam Courier North Vietnamese Newspaper",
+   "term": "Viet Bac Medical Faculty",
+   "page": 24
+  },
+  {
+   "title": "عرض بحث عن نقش فارسي في ثانا أمام فرع بومباي للجمعية الآسيوية في 18 مارس 1915",
+   "url": "https://archive.org/details/jasb-volume-24-for-1915/page/n0/mode/1up",
+   "date": "1915",
+   "topic": "فعاليات ثقافية",
+   "source": "journal-bbra",
+   "language": "eng",
+   "issue": "Journal of the Bombay Branch of the Royal Asiatic Society, 24 - Issue 69",
+   "term": "A Persian Inscription of the Mogal times",
+   "page": 1
+  },
+  {
+   "title": "انطلاق خمسة قوارب في سباق نادي شنغهاي للإبحار",
+   "url": "https://archive.org/details/north-china-herald-1880.06.22/page/n17/mode/1up",
+   "date": "1880-06-22",
+   "topic": "أنشطة رياضية",
+   "source": "northchinaherald",
+   "language": "eng",
+   "issue": "North China Herald 1880.06.22",
+   "term": "eight boats entered for the yacht race",
+   "page": 18
+  },
+  {
+   "title": "الإعلان عن الاحتفال بعيد القديس باتريك في تشيرش هيل بسيدني",
+   "url": "https://archive.org/details/The_Sydney_Morning_Herald_16_03_1918/page/n6/mode/1up",
+   "date": "1918-03-16",
+   "topic": "احتفالات محلية",
+   "source": "The_Sydney_Morning_Herald",
+   "language": "eng",
+   "issue": "The Sydney Morning Herald 16-03-1918",
+   "term": "Patrick s Church Hill",
+   "page": 7
+  },
+  {
+   "title": "مفكرة الإسكندرية لحفلات الموسيقى والأوبريت والأنشطة الرياضية",
+   "url": "https://archive.org/details/egyptian-gazette-1906-06-09/page/n3/mode/1up",
+   "date": "1906-06-09",
+   "topic": "فعاليات ثقافية",
+   "source": "newspaperarchive-egyptian-gazette",
+   "language": "eng",
+   "issue": "Egyptian Gazette (1906-06-09)",
+   "term": "Calendar of Coming Events Alexandria",
+   "page": 4
+  },
+  {
+   "title": "معرض التسوق المصاحب لمهرجان صلالة السياحي ومشاركة المؤسسات المحلية",
+   "url": "https://archive.org/details/oman-air-wings-of-oman-2012-07-en/page/n20/mode/1up",
+   "date": "2012-07",
+   "topic": "احتفالات محلية",
+   "source": "oman-air-inflight",
+   "language": "eng",
+   "issue": "Wings of Oman - July 2012",
+   "term": "Shopping Fair held alongside",
+   "page": 21
+  },
+  {
+   "title": "ترشيح العدّاءة شنونة الحبسي لتمثيل عُمان في سباق 200 متر بأولمبياد لندن",
+   "url": "https://archive.org/details/oman-air-wings-of-oman-2012-07-en/page/n31/mode/1up",
+   "date": "2012-07",
+   "topic": "أنشطة رياضية",
+   "source": "oman-air-inflight",
+   "language": "eng",
+   "issue": "Wings of Oman - July 2012",
+   "term": "Shnoona al Habsi",
+   "page": 32
+  },
+  {
+   "title": "الاتحاد العُماني لكرة القدم يعلن شراكة مع الطيران العُماني لدعم المنتخب",
+   "url": "https://archive.org/details/oman-air-wings-of-oman-2012-07-en/page/n55/mode/1up",
+   "date": "2012-07",
+   "topic": "أنشطة الجمعيات",
+   "source": "oman-air-inflight",
+   "language": "eng",
+   "issue": "Wings of Oman - July 2012",
+   "term": "Oman Football Association",
+   "page": 56
+  },
+  {
+   "title": "ترقّب مباراة كرة القدم بين فريق الحامية وفريق بايز في وورك بوينت",
+   "url": "https://archive.org/details/victoriadailytimes19071108/page/n5/mode/1up",
+   "date": "1907-11-08",
+   "topic": "أنشطة رياضية",
+   "source": "victoriadailytimes",
+   "language": "eng",
+   "issue": "Victoria Daily Times (1907-11-08)",
+   "term": "one played at Work Point",
+   "page": 6
+  },
+  {
+   "title": "محاضرة ختامية عن الأزياء والترف في دار بيتانيا",
+   "url": "https://archive.org/details/DiarioDeValencia_19180424_2544/page/n0/mode/1up",
+   "date": "1918-04-24",
+   "topic": "فعاليات ثقافية",
+   "source": "DiarioDeValencia",
+   "language": "spa",
+   "issue": "Diario de Valencia 1918-04-24",
+   "term": "La moda y el lujo",
+   "page": 1
+  },
+  {
+   "title": "تأثير ارتفاع المياه في احتفالات مهرجان قوارب التنين في هونام",
+   "url": "https://archive.org/details/north-china-herald-1880.06.22/page/n8/mode/1up",
+   "date": "1880-06-22",
+   "topic": "احتفالات محلية",
+   "source": "northchinaherald",
+   "language": "eng",
+   "issue": "North China Herald 1880.06.22",
+   "term": "boat festival and crowds",
+   "page": 9
+  },
+  {
+   "title": "أهالي قرية لوك ديين يشاركون في بناء مدرسة ابتدائية",
+   "url": "https://archive.org/details/1974-07-vietnam-courier/page/n9/mode/1up",
+   "date": "1974-07",
+   "topic": "تعليم",
+   "source": "vietnam-courier",
+   "language": "eng",
+   "issue": "July 1974 Vietnam Courier North Vietnamese Newspaper",
+   "term": "old carpenters busy with their work",
+   "page": 10
+  },
+  {
+   "title": "شهادة عن استقبال السنة الجديدة في سجن تان هييب بفيتنام",
+   "url": "https://archive.org/details/1974-02-vietnam-courier/page/n10/mode/1up",
+   "date": "1974-02",
+   "topic": "احتفالات محلية",
+   "source": "vietnam-courier",
+   "language": "eng",
+   "issue": "February 1974 Vietnam Courier North Vietnamese Newspaper",
+   "term": "celebrated the coming of the New Year",
+   "page": 11
+  },
+  {
+   "title": "عرض ساخر من كتابة الطلاب وأدائهم في احتفالات تيت بسجن تان هييب",
+   "url": "https://archive.org/details/1974-02-vietnam-courier/page/n11/mode/1up",
+   "date": "1974-02",
+   "topic": "فعاليات ثقافية",
+   "source": "vietnam-courier",
+   "language": "eng",
+   "issue": "February 1974 Vietnam Courier North Vietnamese Newspaper",
+   "term": "written and performed by the students",
+   "page": 12
+  },
+  {
+   "title": "تهانٍ عائلية بأعياد الميلاد في صحيفة سلونيم المحلية",
+   "url": "https://archive.org/details/kamunikat-36295-1.pdf/page/n2/mode/1up",
+   "date": "1997-04-24",
+   "topic": "تهانٍ ومناسبات عائلية",
+   "source": "gazeta-slonimskaya-user-uploads",
+   "language": "bel",
+   "issue": "Газета Слонімская",
+   "term": "Віншуем цябе з днём нараджэння",
+   "page": 3
+  },
+  {
+   "title": "أسرتان في سلونيم تحتفلان باليوبيل الذهبي للزواج",
+   "url": "https://archive.org/details/kamunikat-36295-1.pdf/page/n3/mode/1up",
+   "date": "1997-04-24",
+   "topic": "زواج ومناسبات عائلية",
+   "source": "gazeta-slonimskaya-user-uploads",
+   "language": "bel",
+   "issue": "Газета Слонімская",
+   "term": "святкавалі свае залатыя юбілеі",
+   "page": 4
+  },
+  {
+   "title": "صحيفة سلونيم تحتفي ببلوغ الشاعر البيلاروسي أناتول إيفرس الخامسة والثمانين",
+   "url": "https://archive.org/details/kamunikat-39367-1.pdf/page/n1/mode/1up",
+   "date": "1997-05-15",
+   "topic": "تكريم",
+   "source": "gazeta-slonimskaya-user-uploads",
+   "language": "bel",
+   "issue": "Газета Слонімская, 2 (2) 1997",
+   "term": "спаўняецца 85 гадоў",
+   "page": 2
+  },
+  {
+   "title": "إعلانات ولادة في صحيفة باتافيا الهولندية في جاوة",
+   "url": "https://archive.org/details/ddd_010996880_mpeg21/page/n3/mode/1up",
+   "date": "1816-08-24",
+   "topic": "مواليد",
+   "source": "bataviasche-courant-user-uploads",
+   "language": "nld",
+   "issue": "Bataviasche courant 24-08-1816",
+   "term": "welgeschapen zoon",
+   "page": 4
+  },
+  {
+   "title": "تقاليد رقصة الوداع في ختام كرنفال أورورو البوليفي",
+   "url": "https://archive.org/details/el-deber-20883/page/n18/mode/1up",
+   "date": "2024-02-22",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "el-deber-user-uploads",
+   "language": "spa",
+   "issue": "El Deber. Edición № 20883 de 22 de febrero de 2024.",
+   "term": "Carnaval de Oruro",
+   "page": 19
+  },
+  {
+   "title": "دعوة إلى ورشة كتابة إبداعية في أرماساو دي بيرا",
+   "url": "https://archive.org/details/The_Portugal_News-1000/page/n9/mode/1up",
+   "date": "2009-03-07",
+   "topic": "فعاليات ثقافية",
+   "source": "the-portugal-news-user-uploads",
+   "language": "eng",
+   "issue": "The Portugal News - Issue 1000",
+   "term": "Writing Workshop",
+   "page": 10
+  },
+  {
+   "title": "مسيرة سنوية لدعم ملجأ بامبو للحيوانات في البرتغال",
+   "url": "https://archive.org/details/The_Portugal_News-1000/page/n15/mode/1up",
+   "date": "2009-03-07",
+   "topic": "مبادرات خيرية",
+   "source": "the-portugal-news-user-uploads",
+   "language": "eng",
+   "issue": "The Portugal News - Issue 1000",
+   "term": "annual charity walk",
+   "page": 16
+  },
+  {
+   "title": "برنامج مهرجان سوغيا الموسيقي بمشاركة أوركسترا بورتو الوطنية",
+   "url": "https://archive.org/details/The_Portugal_News-1000/page/n37/mode/1up",
+   "date": "2009-03-07",
+   "topic": "فعاليات ثقافية",
+   "source": "the-portugal-news-user-uploads",
+   "language": "eng",
+   "issue": "The Portugal News - Issue 1000",
+   "term": "Orquestra Nacional do Porto",
+   "page": 38
+  },
+  {
+   "title": "حفل خيري في سيلفش يجمع 320 يورو لجمعية كاستيلو دي سونيوس",
+   "url": "https://archive.org/details/The_Portugal_News-1001/page/n10/mode/1up",
+   "date": "2009-03-14",
+   "topic": "تبرعات",
+   "source": "the-portugal-news-user-uploads",
+   "language": "eng",
+   "issue": "The Portugal News - Issue 1001",
+   "term": "donated to the Castelo de Sonhos",
+   "page": 11
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Nauru celebrates world radio day",
+   "url": "https://www.nauru.gov.nr/media/121881/nauru_bulletin__03_27feb2020__207_.pdf#page=6",
+   "date": "2020-02-27",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 3, 2020/207",
+   "page": 6
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Cadets teaches discipline",
+   "url": "https://www.nauru.gov.nr/media/132773/nauru_bulletin__14_11aug2020__218_.pdf#page=7",
+   "date": "2020-08-11",
+   "topic": "تعليم",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 14, 2020/218",
+   "page": 7
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Law books launched",
+   "url": "https://www.nauru.gov.nr/media/151758/nauru_bulletin__07_24nov2021__232_.pdf#page=19",
+   "date": "2021-11-24",
+   "topic": "إصدارات كتب",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 7, 2021/232",
+   "page": 19
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "President hosts Christmas banquet",
+   "url": "https://www.nauru.gov.nr/media/152106/nauru_bulletin__09_23dec2021__234_.pdf#page=1",
+   "date": "2021-12-23",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 9, 2021/234",
+   "page": 1
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "94 graduate from NSS, Tomiki tops QCE rankings",
+   "url": "https://www.nauru.gov.nr/media/152106/nauru_bulletin__09_23dec2021__234_.pdf#page=9",
+   "date": "2021-12-23",
+   "topic": "تخرّج",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 9, 2021/234",
+   "page": 9
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "#breakthebias on international women’s day",
+   "url": "https://www.nauru.gov.nr/media/153307/nauru_bulletin__03_18mar2022__237_.pdf#page=4",
+   "date": "2022-03-18",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 3, 2022/237",
+   "page": 4
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Queen’s platinum jubilee celebration",
+   "url": "https://www.nauru.gov.nr/media/154109/nauru_bulletin__6_15jun2022__240_.pdf#page=1",
+   "date": "2022-06-15",
+   "topic": "احتفالات",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 6, 2022/240",
+   "page": 1
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Youth parliament training, beneficial",
+   "url": "https://www.nauru.gov.nr/media/190857/nauru_bulletin__13_9dec2022__247_.pdf#page=3",
+   "date": "2022-12-09",
+   "topic": "تدريب الشباب",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 13, 2022/247",
+   "page": 3
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Nauru celebrates Independence Day",
+   "url": "https://www.nauru.gov.nr/media/191997/nauru_bulletin__01_7feb2023__250_.pdf#page=1",
+   "date": "2023-02-07",
+   "topic": "مناسبات وطنية",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 1, 2023/250",
+   "page": 1
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Nauru HGI plan wins new urbanism merit award",
+   "url": "https://www.nauru.gov.nr/media/194377/nauru_bulletin__09_11july2023__258_.pdf#page=7",
+   "date": "2023-07-11",
+   "topic": "تكريم",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 9, 2023/258",
+   "page": 7
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Trainee teachers pursue courses",
+   "url": "https://www.nauru.gov.nr/media/194393/nauru_bulletin__11_8aug2023__260_.pdf#page=7",
+   "date": "2023-08-08",
+   "topic": "تعليم",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 11, 2023/260",
+   "page": 7
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Nauru commemorates 109th Anzac day",
+   "url": "https://www.nauru.gov.nr/government-information-office/naoero-bulletin/naoero-bulletin-2024/nauru-bulletin-7/nauru-commemorates-109th-anzac-day.aspx",
+   "date": "2024-05-03",
+   "topic": "مناسبات وطنية",
+   "language": "eng"
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "710 graduate from FNU-certified Alternative Pathways Program",
+   "url": "https://www.nauru.gov.nr/government-information-office/naoero-bulletin/naoero-bulletin-2024/nauru-bulletin-7/710-graduate-from-fnu-certified-alternative-pathways-program.aspx",
+   "date": "2024-05-03",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "NORI supports educational initiatives",
+   "url": "https://www.nauru.gov.nr/government-information-office/naoero-bulletin/naoero-bulletin-2024/nauru-bulletin-7/nori-supports-educational-initiatives.aspx",
+   "date": "2024-05-03",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Thirty students awarded secondary scholarships",
+   "url": "https://www.nauru.gov.nr/media/201917/nauru_bulletin__15_28oct2024__280_.pdf#page=19",
+   "date": "2024-10-28",
+   "topic": "منح دراسية",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 15, 2024/280",
+   "page": 19
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Brazil donates specialised medicine",
+   "url": "https://www.nauru.gov.nr/media/205173/nauru_bulletin__9_13_june2025__292_.pdf#page=7",
+   "date": "2025-06-13",
+   "topic": "تبرعات",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 9, 2025/292",
+   "page": 7
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Naoero museum builds collection of German photos",
+   "url": "https://www.nauru.gov.nr/media/209190/nauru_bulletin__16_4nov2025__299_.pdf#page=8",
+   "date": "2025-11-04",
+   "topic": "متاحف",
+   "language": "eng",
+   "issue": "Nauru Bulletin — Issue 16, 2025/299",
+   "page": 8
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Government announces teacher incentive during USP ceremony",
+   "url": "https://www.nauru.gov.nr/media/223864/naoero_bulletin__15_17sep2026__317_.pdf#page=17",
+   "date": "2026-09-17",
+   "topic": "تعليم",
+   "language": "eng",
+   "issue": "Naoero Bulletin — Issue 15, 2026/317",
+   "page": 17
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "UNDP donates lawbooks covering wide ranging legal subjects",
+   "url": "https://www.nauru.gov.nr/media/224268/nauru_bulletin__16_12oct2026__318_.pdf#page=7",
+   "date": "2026-10-12",
+   "topic": "تبرعات",
+   "language": "eng",
+   "issue": "Naoero Bulletin — Issue 16, 2026/318",
+   "page": 7
+  },
+  {
+   "source": "press-nauru-gov-nr",
+   "title": "Top achieving students recognised for semester one work",
+   "url": "https://www.nauru.gov.nr/media/325688/naoero_bulletin__18_6nov2026__320_.pdf#page=3",
+   "date": "2026-11-06",
+   "topic": "تكريم",
+   "language": "eng",
+   "issue": "Naoero Bulletin — Issue 18, 2026/320",
+   "page": 3
+  },
+  {
+   "source": "press-newscentralasia-net",
+   "title": "National Day of Kazakhstan celebrated in Ashgabat",
+   "url": "https://www.newscentralasia.net/2016/12/19/national-day-of-kazakhstan-celebrated-in-ashgabat/",
+   "date": "2016-12-19",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-newscentralasia-net",
+   "title": "Ashgabat 2017 – When Games are more than just Sports",
+   "url": "https://www.newscentralasia.net/2017/08/12/ashgabat-2017-when-games-are-more-than-just-sports/",
+   "date": "2017-08-12",
+   "topic": "رياضة مجتمعية",
+   "language": "eng"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Ýaş alymlaryň sylaglandyryş dabarasy bir sagat giç başlady",
+   "url": "https://ashgabat.in/2019/06/12/yas-alymlaryn-sylaglandyrys-dabarasy-bir-sagat-gic-baslady/",
+   "date": "2019-06-12",
+   "topic": "تكريم",
+   "language": "tuk"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Teatra gitmediler, teatryň özi geldi",
+   "url": "https://ashgabat.in/2019/06/21/teatra-gitmediler-teatryn-ozi-geldi/",
+   "date": "2019-06-21",
+   "topic": "مسرح",
+   "language": "tuk"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Aşgabatda medeniýet hepdeligine badalga berildi",
+   "url": "https://ashgabat.in/2019/06/26/asgabatda-medeniyet-hepdeligine-badalga-berildi/",
+   "date": "2019-06-26",
+   "topic": "فعاليات ثقافية",
+   "language": "tuk"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Çagalar doňdurma önümçilik kärhanasyny gezip gördüler",
+   "url": "https://ashgabat.in/2019/07/31/cagalar-erteki-karhanasyny-gezip-gordi/",
+   "date": "2019-07-31",
+   "topic": "زيارات مدرسية",
+   "language": "tuk"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Mekdep bazarlary açyldy",
+   "url": "https://ashgabat.in/2019/08/01/mekdep-bazarlary-acyldy/",
+   "date": "2019-08-01",
+   "topic": "تعليم",
+   "language": "tuk"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "В Ашхабаде стартует проект для молодых предпринимателей",
+   "url": "https://ashgabat.in/2021/06/10/v-ashhabade-startuet-proekt-dlya-molodyh-predprinimatelej/",
+   "date": "2021-06-10",
+   "topic": "مبادرات شبابية",
+   "language": "rus"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Молодёжная конференция по климату в Туркменистане",
+   "url": "https://ashgabat.in/2021/10/08/molodyozhnaya-konferenciya-po-klimatu-v-turkmenistane/",
+   "date": "2021-10-08",
+   "topic": "مبادرات بيئية",
+   "language": "rus"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "В Ашхабаде состоялся конкурс в честь Дня ООН",
+   "url": "https://ashgabat.in/2021/10/22/v-ashhabade-sostoyalsya-konkurs-v-chest-dnya-oon/",
+   "date": "2021-10-22",
+   "topic": "مسابقات",
+   "language": "rus"
+  },
+  {
+   "source": "press-turkmenportal-com",
+   "title": "In Ashgabat, the Festa della Musica will be held in honor of the 80th anniversary of the proclamation of the Italian Republic Day",
+   "url": "https://turkmenportal.com/en/posters/30491-in-ashgabat-the-festa-della-musica-will-be-held-in-honor-of-the-80th-anniversary-of-the-proclamation-of-the-italian-republic-day",
+   "date": "2026-05-26",
+   "topic": "حفلات موسيقية",
+   "language": "eng"
+  },
+  {
+   "source": "press-turkmenportal-com",
+   "title": "The concert “Eastern Stories” will take place in Ashgabat",
+   "url": "https://turkmenportal.com/en/posters/30493-the-concert-eastern-stories-will-take-place-in-ashgabat",
+   "date": "2026-06-09",
+   "topic": "حفلات موسيقية",
+   "language": "eng"
+  },
+  {
+   "source": "press-turkmenportal-com",
+   "title": "A Concert Titled “The New Year Code: From Bach to Tariverdiev. Nostalgia for a Miracle” to Be Held in Ashgabat",
+   "url": "https://turkmenportal.com/en/posters/30518-a-concert-titled-the-new-year-code-from-bach-to-tariverdiev-nostalgia-for-a-miracle-to-be-held-in-ashgabat",
+   "date": "2026-11-18",
+   "topic": "حفلات موسيقية",
+   "language": "eng"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Bitaraplyk sergisinde tut agajynyň gabygyndan taýýarlanan kagyz görkezildi",
+   "url": "https://ashgabat.in/2026/12/12/bitaraplyk-sergisinde-tut-agajynyn-gabygyndan-tayyarlanan-kagyz-gorkezildi/",
+   "date": "2026-12-12",
+   "topic": "معارض",
+   "language": "tuk"
+  },
+  {
+   "source": "press-turkmenportal-com",
+   "title": "Photo report: Lights were switched on at Turkmenistan’s main New Year tree on December 15",
+   "url": "https://turkmenportal.com/en/media/107730-photo-report-lights-were-switched-on-at-turkmenistans-main-new-year-tree-on-december-15",
+   "date": "2026-12-16",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Ýaşlaryň jemgyýetçilik işjeňligi dürli ugurlarda başarnyklaryny ýüze çykarmaga ýardam berýär",
+   "url": "https://ashgabat.in/2026/12/25/yaslaryn-jemgyyetcilik-isjenligi-durli-ugurlarda-basarnyklaryny-yuze-cykarmaga-yardam-beryar/",
+   "date": "2026-12-25",
+   "topic": "مشاركة الشباب",
+   "language": "tuk"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Türkmen okuwçysynyň eseri Parižde «Iň gowy peýzaž» baýragyna mynasyp boldy",
+   "url": "https://ashgabat.in/2026/12/25/turkmen-okuwcysynyn-eseri-parizde-in-gowy-peyzaz-bayragyna-mynasyp-boldy/",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "tuk"
+  },
+  {
+   "source": "press-ashgabat-in",
+   "title": "Türkmen ýaşlary halkara howa gün tertibiniň kemala gelmegine goşant goşýarlar",
+   "url": "https://ashgabat.in/2026/12/25/turkmen-yaslary-halkara-howa-gun-tertibinin-kemala-gelmegine-gosant-gosyarlar/",
+   "date": "2026-12-25",
+   "topic": "مبادرات بيئية",
+   "language": "tuk"
+  },
+  {
+   "source": "press-newscentralasia-net",
+   "title": "450 Roses for a Greener and More Beautiful Ashgabat",
+   "url": "https://www.newscentralasia.net/2026/12/25/450-roses-for-a-greener-and-more-beautiful-ashgabat/",
+   "date": "2026-12-25",
+   "topic": "مبادرات بيئية",
+   "language": "eng"
+  },
+  {
+   "source": "press-newscentralasia-net",
+   "title": "New Year Celebration Brings Joy and Festive Spirit to 150 Children in Ashgabat",
+   "url": "https://www.newscentralasia.net/2026/12/26/new-year-celebration-brings-joy-and-festive-spirit-to-150-children-in-ashgabat/",
+   "date": "2026-12-26",
+   "topic": "فعاليات للأطفال",
+   "language": "eng"
+  },
+  {
+   "source": "press-newscentralasia-net",
+   "title": "Israeli Embassy in Ashgabat Celebrates Hanukkah, Highlighting Unity and Cultural Exchange",
+   "url": "https://www.newscentralasia.net/2026/12/26/israeli-embassy-in-ashgabat-celebrates-hanukkah-highlighting-unity-and-cultural-exchange/",
+   "date": "2026-12-26",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-tuvalufisheries-tv",
+   "title": "Lecture on Gender Perspective on Women in Fisheries",
+   "url": "https://tuvalufisheries.tv/2016/09/16/lecture-on-gender-perspective-on-women-in-fisheries/",
+   "date": "2016-09-16",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-tuvalufisheries-tv",
+   "title": "Local Fishermen Trained on new Fishing Techniques",
+   "url": "https://tuvalufisheries.tv/2017/12/07/local-fishermen-trained-on-new-fishing-techniques/",
+   "date": "2017-12-07",
+   "topic": "تدريب مهني",
+   "language": "eng"
+  },
+  {
+   "source": "press-tuvalufisheries-tv",
+   "title": "Refresher training for Funafuti Fishermen: New fishing techniques",
+   "url": "https://tuvalufisheries.tv/2020/02/19/refresher-training-for-funafuti-fishermen-new-fishing-techniques/",
+   "date": "2020-02-19",
+   "topic": "تدريب مهني",
+   "language": "eng"
+  },
+  {
+   "source": "press-tuvalufisheries-tv",
+   "title": "Celebrating World Tuna Day in Tuvalu: Tuna, Our Hope & Pride",
+   "url": "https://tuvalufisheries.tv/2020/05/02/celebrating-world-tuna-day-in-tuvalu-tuna-our-hope-pride/",
+   "date": "2020-05-02",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-tuvalufisheries-tv",
+   "title": "Tuvalu Fisheries goes further with National Observer Programme train the trainer.",
+   "url": "https://tuvalufisheries.tv/2020/11/04/tuvalu-fisheries-goes-further-with-national-observer-programme-train-the-trainer/",
+   "date": "2020-11-04",
+   "topic": "تدريب مهني",
+   "language": "eng"
+  },
+  {
+   "source": "press-tuvalufisheries-tv",
+   "title": "Launching of the first new paddling canoe at Fisheries",
+   "url": "https://tuvalufisheries.tv/2021/07/27/launching-of-the-first-new-paddling-canoe-at-fisheries/",
+   "date": "2021-07-27",
+   "topic": "تراث محلي",
+   "language": "eng"
+  },
+  {
+   "source": "press-nauru-gio",
+   "title": "Republic of Nauru Sports Minister announces free Australian flights for 2019 AFL champions",
+   "url": "https://www.nauru.gov.nr/government-information-office/media-release/republic-of-nauru-sports-minister-announces-free-australian-flights-for-2019-afl-champions.aspx",
+   "date": "2019-09-24",
+   "topic": "رياضة مجتمعية",
+   "language": "eng"
   }
  ]
 }

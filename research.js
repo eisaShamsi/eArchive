@@ -65,8 +65,11 @@ export function supports(kind, scope, work) {
     return ["all", "community", "newspaper", "magazine", "journal"].includes(
       scope,
     );
-  if (scope === "community") return false;
-  if (kind === "fulltext" && ["newspaper", "magazine"].includes(scope))
+  if (scope === "community") return kind === "fulltext";
+  if (
+    kind === "fulltext" &&
+    ["newspaper", "magazine", "report"].includes(scope)
+  )
     return true;
   if (kind === "wayback") return scope === "webhistory";
   if (

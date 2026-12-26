@@ -382,7 +382,7 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
           return [part.volumes[v], pos];
         });
       } catch (e) {
-        if (signal.aborted) throw e;
+        if (signal?.aborted) throw e;
         missing++;
         return [];
       }
@@ -395,7 +395,10 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
   const docs = new Map();
   const rows = await mapLimit(
     hits.slice(0, 30),
-    async ([[source, key, title, year, , file, mode], pos]) => {
+    async ([
+      [source, key, title, year, , file, mode, language, dateRange],
+      pos,
+    ]) => {
       if (!/^[\w.-]+$/.test(key)) throw Error("invalid key");
       if (laws) {
         return {
@@ -431,6 +434,46 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
             encodeURIComponent(id),
         };
       }
+      if (mode === "publisher") {
+        const outlet = outlets[source];
+        const target = new URL(file);
+        if (
+          !outlet?.archiveText ||
+          target.protocol !== "https:" ||
+          target.username ||
+          target.password ||
+          target.origin !== new URL(outlet.url).origin ||
+          !(
+            /\.pdf$/i.test(target.pathname) ||
+            (target.pathname === "/" &&
+              /^\?sdm_process_download=1&download_id=\d+$/.test(target.search))
+          )
+        )
+          throw Error("invalid publisher PDF");
+        const report = outlet.archiveText === "report";
+        target.hash = "page=" + (pos + 1);
+        return {
+          title: "صفحة " + (pos + 1) + " · " + title,
+          year,
+          language,
+          dateRange,
+          publisher: outlet.publisher,
+          category: report
+            ? "صفحة من تقرير"
+            : outlet.digital
+              ? "صفحة من نشرة محلية"
+              : "صفحة من عدد صحفي",
+          format: report
+            ? "report"
+            : outlet.digital
+              ? "community"
+              : outlet.type,
+          source: outlet.publisher,
+          summary:
+            "وردت كلمات البحث في الصفحة نفسها من ملف الناشر. يبدأ ترقيم الصفحات من غلاف الملف.",
+          url: target.href,
+        };
+      }
       const material = outlets[source]?.type || collections[source]?.[2];
       const press = ["newspaper", "magazine"].includes(material)
         ? material
@@ -448,12 +491,19 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
               ? "خريطة"
               : mode === "plans"
                 ? "رسم هندسي"
-                : press === "newspaper"
-                  ? "صفحة من صحيفة"
-                  : press
-                    ? "صفحة من مجلة"
-                    : "صفحة من مجلد",
-        format: mode === "map" ? "maps" : press || undefined,
+                : material === "report"
+                  ? "صفحة من تقرير"
+                  : press === "newspaper"
+                    ? "صفحة من صحيفة"
+                    : press
+                      ? "صفحة من مجلة"
+                      : "صفحة من مجلد",
+        format:
+          mode === "map"
+            ? "maps"
+            : material === "report"
+              ? "report"
+              : press || undefined,
         source:
           (collections[source]?.[0] ||
             outlets[source]?.publisher ||
@@ -553,18 +603,49 @@ export async function expanded(
     );
   if (kind === "fulltext") {
     let allowed = filters.allowed;
-    if (scope === "newspaper" || scope === "magazine") {
+    const community = scope === "community";
+    if (community || ["newspaper", "magazine", "report"].includes(scope)) {
       allowed = new Set(
         [
           ...Object.keys(collections),
           ...Object.keys(outlets).filter((id) => outlets[id].archiveText),
-        ].filter(
-          (id) =>
-            (collections[id]?.[2] === scope || outlets[id]?.type === scope) &&
-            (!filters.allowed || filters.allowed.has(id)),
-        ),
+        ].filter((id) => {
+          const outlet = outlets[id];
+          const type =
+            collections[id]?.[2] ||
+            (outlet?.archiveText === "report" ? "report" : outlet?.type);
+          const country = collections[id]?.[1] || outlet?.country;
+          return (
+            (community
+              ? ["newspaper", "magazine"].includes(type) ||
+                outlet?.archiveText === true
+              : type === scope && (!outlet?.digital || scope === "report")) &&
+            (!filters.allowed || filters.allowed.has(id)) &&
+            (!filters.countries?.length ||
+              filters.countries.includes(country)) &&
+            (!filters.archives?.length || filters.archives.includes(id))
+          );
+        }),
       );
       if (!allowed.size) return { rows: [] };
+    }
+    if (community) {
+      // A heading alone means browse selected stories. Only an explicit
+      // search should also retrieve unclassified matches in historical pages.
+      const phrase = fold(text)
+        .replace(/^اخبار المجتمع(?: |$)/, "")
+        .replace(/^(?:في|عن|من) /, "")
+        .trim();
+      if (!phrase) return { rows: [] };
+      const result = await fullText(
+        cursor,
+        termGroups(phrase),
+        signal,
+        allowed,
+      );
+      for (const row of result.rows)
+        row.category = "تطابق نصّي · " + row.category;
+      return result;
     }
     return fullText(cursor, termGroups(fold(text), alt), signal, allowed);
   }

@@ -4568,6 +4568,120 @@
       "count": 215,
       "total": 215,
       "updated": "2026-12-26"
+    },
+    "air-arabia-inflight": {
+      "count": 62,
+      "total": 62,
+      "updated": "2026-12-26",
+      "seconds": 1.6944
+    },
+    "al-anwar-user-uploads": {
+      "count": 20,
+      "total": 20,
+      "updated": "2026-12-26",
+      "seconds": 1.313
+    },
+    "al-ahram-user-uploads": {
+      "count": 33,
+      "total": 33,
+      "updated": "2026-12-26",
+      "seconds": 1.4863
+    },
+    "jordan-times-user-uploads": {
+      "count": 24,
+      "total": 24,
+      "updated": "2026-12-26",
+      "seconds": 1.4292
+    },
+    "5-march-user-uploads": {
+      "count": 25,
+      "total": 25,
+      "updated": "2026-12-26",
+      "seconds": 1.411
+    },
+    "nasimjonoub-user-uploads": {
+      "count": 464,
+      "total": 464,
+      "updated": "2026-12-26",
+      "seconds": 2.1229
+    },
+    "kenya-airways-inflight": {
+      "count": 38,
+      "total": 38,
+      "updated": "2026-12-26",
+      "seconds": 1.6058
+    },
+    "thejapanmagazine": {
+      "count": 27,
+      "total": 27,
+      "updated": "2026-12-26",
+      "seconds": 1.6065
+    },
+    "surinaamsche-courant-newspaper": {
+      "count": 11395,
+      "total": 11395,
+      "updated": "2026-12-26",
+      "seconds": 12.6276
+    },
+    "de-curacaosche-courant-user-uploads": {
+      "count": 1983,
+      "total": 1983,
+      "updated": "2026-12-26",
+      "seconds": 1.83
+    },
+    "La_Epoca_Bolivia": {
+      "count": 591,
+      "total": 591,
+      "updated": "2026-12-26",
+      "seconds": 1.6872
+    },
+    "el-deber-user-uploads": {
+      "count": 178,
+      "total": 178,
+      "updated": "2026-12-26",
+      "seconds": 1.9708
+    },
+    "la-prensa": {
+      "count": 14781,
+      "total": 14781,
+      "updated": "2026-12-26",
+      "seconds": 19.331
+    },
+    "the-portugal-news-user-uploads": {
+      "count": 180,
+      "total": 180,
+      "updated": "2026-12-26",
+      "seconds": 1.8546
+    },
+    "bataviasche-courant-user-uploads": {
+      "count": 613,
+      "total": 613,
+      "updated": "2026-12-26",
+      "seconds": 1.9725
+    },
+    "gazeta-slonimskaya-user-uploads": {
+      "count": 367,
+      "total": 367,
+      "updated": "2026-12-26",
+      "seconds": 3.0025
+    },
+    "buryaad-unen-user-uploads": {
+      "count": 28,
+      "total": 28,
+      "updated": "2026-12-26",
+      "seconds": 1.4423
+    },
+    "huaqiaobao-macao-archive": {
+      "count": 2583,
+      "total": 2583,
+      "updated": "2026-12-26",
+      "seconds": 3.8784
+    },
+    "dazhongbao-macao-archive": {
+      "count": 2014,
+      "total": 2014,
+      "updated": "2026-12-26",
+      "seconds": 3.1481
     }
   },
   "text": {
@@ -36142,6 +36256,923 @@
         ],
         "updated": "2026-12-26",
         "shards": 128
+      },
+      {
+        "name": "part-105",
+        "volumes": [
+          [
+            "booksbylanguage_chinese",
+            "0-2024-6-14",
+            "",
+            "2024",
+            2
+          ],
+          [
+            "dulhom",
+            "allgemeineanatom01henl",
+            "",
+            "1841",
+            1108
+          ],
+          [
+            "carletonlibrary",
+            "alternateroutesc16alte",
+            "",
+            "2000",
+            104
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-2_20211111",
+            "",
+            "1906",
+            80
+          ],
+          [
+            "dulutl",
+            "adventuresofs00beri",
+            "",
+            "1800",
+            238
+          ],
+          [
+            "scottishchurchhistorysociety",
+            "rschsv010p2currie",
+            "",
+            "1950",
+            16
+          ],
+          [
+            "pacifica",
+            "aprifolio69kpfkrich",
+            "",
+            "1960",
+            32
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-acts_202309",
+            "",
+            "2022",
+            25
+          ],
+          [
+            "fieldmuseumlibrary-texts",
+            "alassioitsflora00vinc",
+            "",
+            "1892",
+            190
+          ],
+          [
+            "johnmkellyrare",
+            "accorddelascienc00deve",
+            "",
+            "1889",
+            547
+          ],
+          [
+            "fanfulla",
+            "bncr-to-00184052-1872-09-images",
+            "",
+            "1872",
+            116
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-beatitudes_202307",
+            "",
+            "2015",
+            11
+          ],
+          [
+            "nationalunionofwomenteachers",
+            "ucl_uwtd104_009",
+            "",
+            "1923",
+            4
+          ],
+          [
+            "ns-reports",
+            "ns-reports_fbis-afr-95-008",
+            "",
+            "1995",
+            20
+          ],
+          [
+            "lbiarchives",
+            "adolfkurreincoll1351unse",
+            "",
+            "",
+            48
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-david_202501",
+            "",
+            "2025",
+            39
+          ],
+          [
+            "irishhistory",
+            "annalsoffaminein00nich_0",
+            "",
+            "1851",
+            346
+          ],
+          [
+            "americanmuseumnaturalhistory",
+            "4tharchboldexpe00vand",
+            "",
+            "1953",
+            94
+          ],
+          [
+            "smithsonian",
+            "1970festivalofam00fest",
+            "",
+            "1970",
+            54
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-f_20240922",
+            "",
+            "",
+            107
+          ],
+          [
+            "bplill",
+            "50thanniversaryo00rous",
+            "",
+            "1866",
+            78
+          ],
+          [
+            "museumofcomparativezoology",
+            "abhandlungenausd67376natu",
+            "",
+            "1846",
+            216
+          ],
+          [
+            "toronto_public_library",
+            "1916canadianfarm00torouoft",
+            "",
+            "1916",
+            336
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-lamentation_202310",
+            "",
+            "2021",
+            25
+          ],
+          [
+            "canadianpamphlets",
+            "3rdcanadianmount00cana",
+            "",
+            "1915",
+            16
+          ],
+          [
+            "universityofglasgow",
+            "b21449302",
+            "",
+            "1848",
+            310
+          ],
+          [
+            "ubclibrary",
+            "abcofbeeculturec00root",
+            "",
+            "1884",
+            432
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-romans_202311",
+            "",
+            "2023",
+            24
+          ],
+          [
+            "darwin-online",
+            "darwin-online_1809_Philosophie_A965.2",
+            "",
+            "1809",
+            482
+          ],
+          [
+            "uconn_libraries",
+            "a_bibliography_of_skating_00_lond",
+            "",
+            "1898",
+            150
+          ],
+          [
+            "lincolncollection",
+            "1864election1864linc_0",
+            "",
+            "1863",
+            56
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-ruth_202403",
+            "",
+            "2024",
+            23
+          ],
+          [
+            "fbis-reports-middle-east-africa",
+            "micro_IA1176908_0009",
+            "",
+            "1978",
+            39
+          ],
+          [
+            "fbis-reports-near-east-south-asia",
+            "micro_IA1176909_1195",
+            "",
+            "1987",
+            60
+          ],
+          [
+            "arabicislamicbookscollection",
+            "adela-ala-wajud-allah",
+            "",
+            "",
+            44
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-samuel_202405",
+            "",
+            "2024",
+            34
+          ],
+          [
+            "jcbmexicoincunables",
+            "artemexicana00rinc",
+            "",
+            "1595",
+            214
+          ],
+          [
+            "loc-congressional-research-service",
+            "crs-94-953.49",
+            "",
+            "2016",
+            30
+          ],
+          [
+            "Australian_Womens_Weekly",
+            "The_Australian_Womens_Weekly_01_01_1949",
+            "",
+            "1949",
+            36
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0-song_202311",
+            "",
+            "2021",
+            24
+          ],
+          [
+            "oman-air-inflight",
+            "oman-air-duty-free-2013-issue-7",
+            "",
+            "2013",
+            106
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0.45-mta",
+            "",
+            "",
+            142
+          ],
+          [
+            "booksbylanguage_chinese",
+            "00-joshua_20230925",
+            "",
+            "2022",
+            31
+          ],
+          [
+            "booksbylanguage_chinese",
+            "00-judges_202310",
+            "",
+            "2023",
+            21
+          ],
+          [
+            "booksbylanguage_chinese",
+            "00-minor-prophets-intro_202401",
+            "",
+            "2020",
+            23
+          ],
+          [
+            "statelibrarypennsylvania",
+            "10commandmentsof00nati",
+            "",
+            "",
+            2
+          ],
+          [
+            "indian-muslim-library",
+            "bombay-islam",
+            "",
+            "2011",
+            345
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0000-00007",
+            "",
+            "",
+            257
+          ],
+          [
+            "bplscerex",
+            "womans-era-2.1",
+            "",
+            "1895",
+            20
+          ],
+          [
+            "booksbylanguage_chinese",
+            "00000329",
+            "",
+            "",
+            11
+          ],
+          [
+            "revista-caras-y-caretas-argentina",
+            "Caras_y_Caretas_Buenos_Aires_1898-10-22_N_3",
+            "",
+            "1898",
+            24
+          ],
+          [
+            "unroralhistory",
+            "BadtMilton",
+            "",
+            "1965",
+            59
+          ],
+          [
+            "japaneserarebooks",
+            "bankokujinbutsuz02nish",
+            "",
+            "1720",
+            50
+          ],
+          [
+            "booksbylanguage_chinese",
+            "0000AVO20100507FRTVBS56Health2020HouseholdCleaning-ClothingMaintenance-BlogMater",
+            "",
+            "",
+            2
+          ],
+          [
+            "royalasiaticsociety",
+            "rasburmese19",
+            "",
+            "1794",
+            198
+          ],
+          [
+            "sarl-news",
+            "hamnetnews_20010902",
+            "",
+            "2001",
+            4
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
+      },
+      {
+        "name": "part-106",
+        "volumes": [
+          [
+            "booksbylanguage_arabic",
+            "20140324_20140324_1542",
+            "",
+            "",
+            128
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1825_00001",
+            "",
+            "1825",
+            4
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1849-07-images",
+            "",
+            "1849",
+            103
+          ],
+          [
+            "romania-crestina-user-uploads",
+            "romania-crestina-anul-i-nr.-1-24-martie-1935",
+            "",
+            "",
+            4
+          ],
+          [
+            "booksbylanguage_arabic",
+            "20140324_20140324_1554",
+            "",
+            "",
+            128
+          ],
+          [
+            "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+            "ddd_010244492_mpeg21",
+            "",
+            "1811",
+            2
+          ],
+          [
+            "journal-de-la-haye-user-uploads",
+            "ddd_010093126_mpeg21",
+            "",
+            "1840",
+            4
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1849-08-images",
+            "",
+            "1849",
+            107
+          ],
+          [
+            "booksbylanguage_arabic",
+            "20140324_20140324_1600",
+            "",
+            "",
+            158
+          ],
+          [
+            "romania-crestina-user-uploads",
+            "romania-crestina-anul-i-nr.-10-1-august-1935",
+            "",
+            "",
+            4
+          ],
+          [
+            "journal-de-la-haye-user-uploads",
+            "ddd_010094084_mpeg21",
+            "",
+            "1830",
+            4
+          ],
+          [
+            "archivos-del-terror-de-uruguay",
+            "archivos-del-terror-de-uruguay_sid-berruti_rollo100-comunicados-de-prensa-de-las-ffcc-1973-1979",
+            "",
+            "1979",
+            736
+          ],
+          [
+            "booksbylanguage_arabic",
+            "20140324_20140324_1605",
+            "",
+            "",
+            228
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1825_00043",
+            "",
+            "1825",
+            4
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1849-09-images",
+            "",
+            "1849",
+            92
+          ],
+          [
+            "romania-crestina-user-uploads",
+            "romania-crestina-anul-i-nr.-11-15-august-1935",
+            "",
+            "",
+            4
+          ],
+          [
+            "booksbylanguage_arabic",
+            "20140324_20140324_1613",
+            "",
+            "",
+            284
+          ],
+          [
+            "journal-de-la-haye-user-uploads",
+            "ddd_010096551_mpeg21",
+            "",
+            "1838",
+            4
+          ],
+          [
+            "archivos-del-terror-de-uruguay",
+            "archivos-del-terror-de-uruguay_sid-berruti_rollo101-Fichas-Union-de-Juventudes-Comunistas",
+            "",
+            "",
+            2040
+          ],
+          [
+            "gazz-uffiziale-venezia",
+            "GUV1851-03",
+            "",
+            "1851",
+            143
+          ],
+          [
+            "booksbylanguage_arabic",
+            "20140324_20140324_2016",
+            "",
+            "",
+            181
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1826_00044",
+            "",
+            "1826",
+            4
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1849-10-images",
+            "",
+            "1849",
+            121
+          ],
+          [
+            "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+            "ddd_010244495_mpeg21",
+            "",
+            "1811",
+            2
+          ],
+          [
+            "booksbylanguage_arabic",
+            "20140325_20140325",
+            "",
+            "",
+            36
+          ],
+          [
+            "journal-de-la-haye-user-uploads",
+            "ddd_010256618_mpeg21",
+            "",
+            "1842",
+            4
+          ],
+          [
+            "archivos-del-terror-de-uruguay",
+            "archivos-del-terror-de-uruguay_sid-berruti_rollo101r-Fichas-Union-de-Juventudes-Comunistas",
+            "",
+            "",
+            2140
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1827_00025",
+            "",
+            "1827",
+            4
+          ],
+          [
+            "booksbylanguage_arabic",
+            "20140326_20140326_1413",
+            "",
+            "",
+            430
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1849-11-images",
+            "",
+            "1849",
+            106
+          ],
+          [
+            "gazz-uffiziale-venezia",
+            "GUV1851-05",
+            "",
+            "1851",
+            150
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1827_00026",
+            "",
+            "1827",
+            4
+          ],
+          [
+            "booksbylanguage_arabic",
+            "201403_201403",
+            "",
+            "",
+            36
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1849-12-images",
+            "",
+            "1849",
+            113
+          ],
+          [
+            "romania-crestina-user-uploads",
+            "romania-crestina-anul-i-nr.-14-1-oct.-1935",
+            "",
+            "",
+            4
+          ],
+          [
+            "archivos-del-terror-de-uruguay",
+            "archivos-del-terror-de-uruguay_sid-berruti_rollo103-Fichas-Union-de-Juventudes-Comunistas",
+            "",
+            "",
+            3151
+          ],
+          [
+            "gazeta-urzedowa",
+            "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85518025",
+            "",
+            "1836",
+            4
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1827_00027",
+            "",
+            "1827",
+            4
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1850-01-images",
+            "",
+            "1850",
+            110
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
+      },
+      {
+        "name": "part-107",
+        "volumes": [
+          [
+            "booksbylanguage_persian",
+            "20230131",
+            "",
+            "",
+            24
+          ],
+          [
+            "gazeta-urzedowa",
+            "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85522580",
+            "",
+            "1837",
+            8
+          ],
+          [
+            "gazz-uffiziale-venezia",
+            "GUV1851-07",
+            "",
+            "1851",
+            156
+          ],
+          [
+            "journal-de-la-haye-user-uploads",
+            "ddd_010256621_mpeg21",
+            "",
+            "1842",
+            4
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230131_20230131_1154",
+            "",
+            "",
+            613
+          ],
+          [
+            "gazeta-urzedowa",
+            "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85524347",
+            "",
+            "1838",
+            6
+          ],
+          [
+            "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+            "ddd_010244499_mpeg21",
+            "",
+            "1811",
+            2
+          ],
+          [
+            "gazz-uffiziale-venezia",
+            "GUV1851-08",
+            "",
+            "1851",
+            144
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230131_20230131_1427",
+            "",
+            "",
+            403
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1827_00028",
+            "",
+            "1827",
+            4
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1850-02-images",
+            "",
+            "1850",
+            105
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230131_20230131_1456",
+            "",
+            "",
+            249
+          ],
+          [
+            "gazeta-urzedowa",
+            "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85525525",
+            "",
+            "1839",
+            8
+          ],
+          [
+            "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+            "ddd_010244500_mpeg21",
+            "",
+            "1811",
+            2
+          ],
+          [
+            "gazz-uffiziale-venezia",
+            "GUV1851-09",
+            "",
+            "1851",
+            142
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230201_20230201_1426",
+            "",
+            "",
+            416
+          ],
+          [
+            "romania-crestina-user-uploads",
+            "romania-crestina-anul-i-nr.-17-27-octombrie-1935",
+            "",
+            "",
+            4
+          ],
+          [
+            "journal-de-la-haye-user-uploads",
+            "ddd_010256623_mpeg21",
+            "",
+            "1842",
+            4
+          ],
+          [
+            "archivos-del-terror-de-uruguay",
+            "archivos-del-terror-de-uruguay_sid-berruti_rollo1063-Fichero-DptoII-DGID-n-810931a811850",
+            "",
+            "",
+            2582
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230201_20230201_2006",
+            "",
+            "",
+            643
+          ],
+          [
+            "diario-de-pernambuco-user-uploads",
+            "DiarioDePernambuco_PE_1827_00029",
+            "",
+            "1827",
+            4
+          ],
+          [
+            "giornale-di-roma",
+            "giornale-di-roma-1850-03-images",
+            "",
+            "1850",
+            111
+          ],
+          [
+            "gazeta-urzedowa",
+            "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85526789",
+            "",
+            "1840",
+            6
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230202_202302",
+            "",
+            "",
+            306
+          ],
+          [
+            "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+            "ddd_010244501_mpeg21",
+            "",
+            "1811",
+            2
+          ],
+          [
+            "gazz-uffiziale-venezia",
+            "GUV1851-10",
+            "",
+            "1851",
+            153
+          ],
+          [
+            "romania-crestina-user-uploads",
+            "romania-crestina-anul-i-nr.-18-3-noiembrie-1935",
+            "",
+            "",
+            4
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230202_20230202_1450",
+            "",
+            "",
+            1067
+          ],
+          [
+            "journal-de-la-haye-user-uploads",
+            "ddd_010256624_mpeg21",
+            "",
+            "1842",
+            4
+          ],
+          [
+            "archivos-del-terror-de-uruguay",
+            "archivos-del-terror-de-uruguay_sid-berruti_rollo1064-Fichero-DptoII-DGID-n-811851a812950",
+            "",
+            "",
+            2542
+          ],
+          [
+            "bplmanuscriptcatalog",
+            "ms-106.-stow-to-svenska",
+            "",
+            "",
+            2168
+          ],
+          [
+            "booksbylanguage_persian",
+            "20230203_20230203_1210",
+            "",
+            "",
+            472
+          ],
+          [
+            "pub_foreign-relations-of-the-united-states",
+            "foreignrelations0000unit_m9l8",
+            "",
+            "1861",
+            960
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
       }
     ],
     "checked": {}
@@ -36210,9 +37241,9 @@
         "excludedAds": 0
       },
       "wellcomelibrary": {
-        "done": false,
+        "done": true,
         "total": 192578,
-        "count": 120000,
+        "count": 192579,
         "updated": "2026-12-26",
         "excludedAds": 0
       },
@@ -36233,7 +37264,7 @@
       "booksbylanguage_arabic": {
         "done": false,
         "total": 591360,
-        "count": 279919,
+        "count": 339916,
         "updated": "2026-12-26",
         "excludedAds": 15
       },
@@ -36272,7 +37303,7 @@
       "medicalheritagelibrary": {
         "done": false,
         "total": 372230,
-        "count": 30000,
+        "count": 90000,
         "updated": "2026-12-26",
         "excludedAds": 0
       },
@@ -36319,9 +37350,9 @@
         "excludedAds": 0
       },
       "booksbylanguage_spanish": {
-        "done": false,
+        "done": true,
         "total": 110118,
-        "count": 60000,
+        "count": 110118,
         "updated": "2026-12-26",
         "excludedAds": 0
       },
@@ -36335,28 +37366,28 @@
       "booksbylanguage_german": {
         "done": false,
         "total": 247149,
-        "count": 40000,
+        "count": 100000,
         "updated": "2026-12-26",
         "excludedAds": 0
       },
       "booksbylanguage_russian": {
-        "done": false,
+        "done": true,
         "total": 82185,
-        "count": 20000,
+        "count": 82184,
         "updated": "2026-12-26",
         "excludedAds": 0
       },
       "booksbylanguage_portuguese": {
-        "done": false,
+        "done": true,
         "total": 33045,
-        "count": 9999,
+        "count": 33044,
         "updated": "2026-12-26",
         "excludedAds": 0
       },
       "booksbylanguage_italian": {
-        "done": false,
+        "done": true,
         "total": 26831,
-        "count": 10000,
+        "count": 26835,
         "updated": "2026-12-26",
         "excludedAds": 0
       },

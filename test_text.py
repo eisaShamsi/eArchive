@@ -27,3 +27,19 @@ class PublicOcr(unittest.TestCase):
             result, fetch = self.retrieve('test_djvu.xml', **options)
             self.assertIsNone(result)
             self.assertEqual(fetch.call_count, 1)
+
+
+class PressRotation(unittest.TestCase):
+    def test_reserve_slots_across_countries_without_losing_books(self):
+        from collections import Counter
+        from update_text import press_rotation
+        config = {"a": ["Daily", "DE", "newspaper"],
+                  "b": ["Weekly", "DE", "magazine"],
+                  "c": ["Monthly", "GH", "magazine"],
+                  "d": ["Paper", "LK", "newspaper"],
+                  "e": ["Library", "ZA"]}
+        queue = [(s, i, "Title", 1900) for i, s in enumerate("eeeeeeeeaabcd")]
+        ordered = press_rotation(queue, config, Counter(a=4, d=2), slots=3)
+        self.assertEqual([row[0] for row in ordered[:9:3]], ["c", "d", "a"])
+        self.assertCountEqual(queue, ordered)
+        self.assertEqual(press_rotation(queue[:3], config, Counter()), queue[:3])

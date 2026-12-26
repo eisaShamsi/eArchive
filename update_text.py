@@ -7,7 +7,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from itertools import zip_longest, chain
+from itertools import zip_longest, chain, islice
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
@@ -81,6 +81,38 @@ def international(coverage=None, snapshot=None):
         yield from (item for item in row if item)
 
 
+def press_rotation(queue, config, coverage, slots=18):
+    """Reserve part of the international batch for underserved press archives.
+
+    The input already interleaves titles within each country. Preserve that
+    order, drawing one issue per country per round, with no duplicate jobs.
+    """
+    countries = Counter()
+    sources = {}
+    for source, entry in config.items():
+        if len(entry) > 2 and entry[2] in ('newspaper', 'magazine'):
+            sources[source] = entry[1]
+            countries[entry[1]] += coverage[source]
+    grouped = defaultdict(list)
+    for row in queue:
+        country = sources.get(row[0])
+        if country and len(grouped[country]) < slots:
+            grouped[country].append(row)
+    order = sorted(grouped, key=countries.get)
+    turns = zip_longest(*(grouped[c] for c in order))
+    first = list(islice((row for turn in turns for row in turn if row), slots))
+    if not first:
+        return queue
+    selected = {row[1] for row in first}
+    others = iter(row for row in queue if row[1] not in selected)
+    result = []
+    for row in first:
+        result.append(row)
+        result.extend(islice(others, 2))
+    result.extend(others)
+    return result
+
+
 def library_candidates():
     """Rotate through published library row blocks without fetching entire catalogues."""
     root = "https://raw.githubusercontent.com/eisaShamsi/eArchive/library-index/"
@@ -131,6 +163,7 @@ def run(out, data, cache=None, include_libraries=False):
     now=int(time.time())
     queues=defaultdict(list)
     coverage = Counter(v[0] for part in meta['parts'] for v in part['volumes'])
+    coverage.update(v[0] for p in local['parts'] for v in p['volumes'])
     cached_keys = {p.stem for p in cache.glob('*.xml')} if cache else None
     snapshot = data/'international-v2.bin'
     for source,key,title,year in chain(candidates(data), international(coverage, snapshot if snapshot.exists() else None)):
@@ -140,6 +173,10 @@ def run(out, data, cache=None, include_libraries=False):
         known.add(key)
         group = source if source in ('frUS', 'bombay') else 'international'
         queues[group].append((source,key,title,year))
+    if not cache and queues.get("international"):
+        queues["international"] = press_rotation(
+            queues["international"], json.loads(Path("collections.json").read_text()), coverage,
+            slots=6 if queues.get("bombay") else 18)
     if not cache and include_libraries:
         # Leave three slots in four for the smaller collections in the rotation.
         upcoming = []

@@ -395,7 +395,12 @@ export function setupIndexing() {
   }
   function display(data) {
     list = rows(data, world);
-    renderCoverage($("#pressCoverage"), data.press || bundledPress);
+    renderCoverage(
+      $("#pressCoverage"),
+      data.press || bundledPress,
+      data.collections,
+      textParts(data.text.parts),
+    );
     const cards = [
       ["المصادر والمجموعات", list.length],
       ["لها سجلات مفهرسة", list.filter((r) => r.count != null).length],

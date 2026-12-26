@@ -62,7 +62,15 @@ for (const [id, { country: code, publisher: name }] of Object.entries(
         : ["community"],
     });
 }
-const pressCountries = new Set(Object.values(outlets).map((o) => o.country));
+const pressArchives = new Set([
+  ...Object.keys(outlets),
+  ...Object.keys(collections).filter((k) =>
+    ["newspaper", "magazine"].includes(collections[k][2]),
+  ),
+]);
+const pressCountries = new Set(
+  [...pressArchives].map((id) => targets.get(id)?.code),
+);
 const countries = new Map(
   [...targets.values()]
     .filter((t) => t.code)
@@ -133,6 +141,7 @@ export function setupTargets(enabled) {
       : data.archives?.some(
             (id) =>
               !targets.get(id).kinds.some(eligible) ||
+              (scope() === "community" && !pressArchives.has(id)) ||
               (broadcastGroups.has(id) && !broadcastSupports(id, scope())) ||
               (collections[id] &&
                 Object.hasOwn(specialties, scope()) &&
@@ -148,7 +157,7 @@ export function setupTargets(enabled) {
     note.textContent =
       error ||
       (scope() === "community"
-        ? "اختر بلد صدور الصحيفة أو المجلة. يشمل البحث الأخبار والصفحات الصحفية المفهرسة فقط."
+        ? "اختر بلد صدور الصحيفة أو المجلة. أدخل اسمًا أو عبارة للبحث في الأخبار ونصوص الصفحات التاريخية المتاحة."
         : "") ||
       "تحدّد الدولة مقرّ الأرشيف، أو بلد الوفد أو الدستور أو موضوع الوثائق في المجموعات الدولية. يشمل البحث جميع المصادر المدمجة المفعّلة المطابقة عند ترك الأرشيفات فارغة.";
     return error;
@@ -184,7 +193,7 @@ export function setupTargets(enabled) {
           scope() === "community" &&
           !set.has(id) &&
           (key === "archives"
-            ? !Object.hasOwn(outlets, id)
+            ? !pressArchives.has(id)
             : !pressCountries.has(id))
         )
           continue;

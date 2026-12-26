@@ -1,3 +1,4 @@
+import collections from "./collections.json" with { type: "json" };
 import { outlets } from "./community.js";
 import { esc } from "./sources.js";
 import globalDocs from "./globalDocs.json" with { type: "json" };
@@ -37,7 +38,49 @@ export function coverage(items) {
   };
 }
 
-export function renderCoverage(panel, press) {
+// A catalogue row can describe a whole volume. Keep it separate from
+// OCR-supported files and from the editorial selection of clippings.
+export function pressInventory(stats, parts) {
+  const byCountry = new Map();
+  const get = (code) => {
+    if (!byCountry.has(code)) byCountry.set(code, { records: 0, texts: 0 });
+    return byCountry.get(code);
+  };
+  const press = new Map();
+  for (const [source, [, country, kind]] of Object.entries(collections)) {
+    if (!["newspaper", "magazine"].includes(kind)) continue;
+    press.set(source, country);
+    get(country).records += stats[source]?.count || 0;
+  }
+  const seen = new Set();
+  for (const part of parts) {
+    for (const row of part.volumes) {
+      if (!row) continue;
+      const [source, id, , , pages] = row;
+      const outlet = outlets[source];
+      const country =
+        press.get(source) || (outlet?.archiveText === true && outlet.country);
+      if (!country || !pages || seen.has(id)) continue;
+      seen.add(id);
+      const totals = get(country);
+      // Standalone editions are absent from the collection manifests.
+      if (!press.has(source)) totals.records++;
+      totals.texts++;
+    }
+  }
+  return byCountry;
+}
+
+export function renderCoverage(panel, press, stats = {}, parts = []) {
+  const inventory = pressInventory(stats, parts);
+  const withText = reference.filter((id) => inventory.get(id)?.texts).length;
+  const fmt = (n) => n.toLocaleString("en-US");
+  let records = 0,
+    texts = 0;
+  for (const item of inventory.values()) {
+    records += item.records;
+    texts += item.texts;
+  }
   const { countries, missing, total, covered } = coverage(press.items);
   const ordered = [...countries.keys()].sort((a, b) =>
     regions.of(a).localeCompare(regions.of(b), "ar"),
@@ -68,6 +111,15 @@ export function renderCoverage(panel, press) {
     " · منها صفحات تاريخية " +
     sum((c) => c.pages) +
     "</p>" +
+    "<p>الأعداد والمجلدات الصحفية والنشرات · " +
+    fmt(records) +
+    " سجلًا في الفهارس · " +
+    fmt(texts) +
+    " ملفًا بنص قابل للبحث. تتوفر نصوص من " +
+    withText +
+    " من " +
+    total +
+    " دولة. قد يضم السجل أكثر من عدد، وقد تخلو بعض الصفحات من نص مقروء. ابحث بالاسم أو العبارة داخل أخبار المجتمع للعثور على الصفحات المطابقة.</p>" +
     (onlyNews.length
       ? "<p>تغطية بنشرات أو مصادر إخبارية أخرى فقط (" +
         onlyNews.length +
@@ -96,6 +148,7 @@ export function renderCoverage(panel, press) {
     ordered
       .map((code) => {
         const c = countries.get(code);
+        const stock = inventory.get(code);
         const params = new URLSearchParams({
           scope: "community",
           countries: code,
@@ -115,6 +168,13 @@ export function renderCoverage(panel, press) {
           (c.digital.size ? " · مصادر أخرى " + c.digital.size : "") +
           " · صفحات تاريخية " +
           c.pages +
+          "</small><small>" +
+          (stock?.records
+            ? "سجلات الأعداد والمجلدات " +
+              fmt(stock.records) +
+              " · ملفات بنص " +
+              fmt(stock.texts)
+            : "لم تُفهرس أعداد كاملة بعد") +
           "</small></li>"
         );
       })
