@@ -32487,6 +32487,496 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-108",
+   "volumes": [
+    [
+     "americana",
+     "20212MSDBxx84EndUserSyste",
+     "End-User Systems Implementation Approaches that Work",
+     "1984",
+     92
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39503-1.pdf",
+     "Газета Слонімская, 3 (3) 1997",
+     "",
+     7
+    ],
+    [
+     "el-deber-user-uploads",
+     "el-deber-21036",
+     "El Deber. Edición № 21036 de 20 de agosto de 2024.",
+     "2024",
+     16
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1002",
+     "The Portugal News - Issue 1002",
+     "2009",
+     56
+    ],
+    [
+     "americana",
+     "20213MSDBxx84FutureSkills",
+     "Future Skills Requirements for Software Development",
+     "1984",
+     100
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "bmu-1989-n-n-nnnnnnnnn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996882_mpeg21",
+     "Bataviasche courant 07-09-1816",
+     "1816",
+     6
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.07.21",
+     "大眾報 (澳門) 1942.07.21",
+     "1942",
+     2
+    ],
+    [
+     "americana",
+     "20215MSDBxx84InformationS",
+     "Information Systems Directions 1984",
+     "1984",
+     190
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2015-11-sharjah",
+     "Nawras - November 2015 (Sharjah edition)",
+     "2015",
+     100
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450505N0004",
+     "La Época 18450505",
+     "1845",
+     4
+    ],
+    [
+     "el-deber-user-uploads",
+     "el-deber-alasita-2024",
+     "El Deber - Alasita 2024",
+     "2024",
+     32
+    ],
+    [
+     "americana",
+     "20216MSDBxx84InformationS",
+     "Information Systems Implications of IBM Software Strategies",
+     "1984",
+     158
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1972LebanonArabic",
+     "Al-Anwar , 1972, Lebanon, Arabic",
+     "",
+     14
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570804",
+     "Diario La Prensa 18570804",
+     "1857",
+     4
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1003",
+     "The Portugal News - Issue 1003",
+     "2009",
+     56
+    ],
+    [
+     "americana",
+     "20217MSDBxx84IntegratedSo",
+     "Integrated Software Systems: Experience and Outlook",
+     "1984",
+     96
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1979JordanEnglish",
+     "Jordan Times , 1979, Jordan, English",
+     "",
+     8
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996883_mpeg21",
+     "Bataviasche courant 14-09-1816",
+     "1816",
+     8
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39504-1.pdf",
+     "Газета Слонімская, 4 (4) 1997",
+     "",
+     8
+    ],
+    [
+     "americana",
+     "20218MSDBxx84IntegratedSy",
+     "Integrated Systems and Corporate Planning",
+     "1984",
+     160
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_138_July1987_9063",
+     "٥ مارس [5 March] العدد [Number]: ١٣٨ [138] [يوليو ١٩٨٧] [July 1987]",
+     "",
+     16
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "bmu-1990-n-n-nnnnnnnn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1939.12.11",
+     "華僑報 (澳門) 1939.12.11",
+     "1939",
+     2
+    ],
+    [
+     "americana",
+     "20219MSDBxx84LANCBXTrends",
+     "LAN/CBX Trends: Decision Processes for Users",
+     "1984",
+     184
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_010_0487_v2",
+     "هفته‌نامه نسیم جنوب، سال دهم، شماره ۴۸۷، ۲۱ بهمن ۱۳۸۶",
+     "2008",
+     8
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.08.05",
+     "大眾報 (澳門) 1942.08.05",
+     "1942",
+     2
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1967EgyptArabic",
+     "Al-Ahram , 1967, Egypt, Arabic",
+     "",
+     12
+    ],
+    [
+     "americana",
+     "2021NAC123LR",
+     "Auction 123",
+     "2021",
+     162
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-173",
+     "Msafiri - June-July 2022 - Issue 173",
+     "2022",
+     82
+    ],
+    [
+     "thejapanmagazine",
+     "japan-illustrated-magazine-1920.8-v9.12",
+     "Japan: An Illustrated Magazine of Oriental Travel 1920.8 v9.12",
+     "1920",
+     80
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450506N0005",
+     "La Época 18450506",
+     "1845",
+     4
+    ],
+    [
+     "americana",
+     "2021NAC124new",
+     "Auction 124",
+     "2021",
+     152
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665845_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 20-06-1837",
+     "1837",
+     2
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19315",
+     "El Deber. Edición Nº 19315 de 2 de diciembre de 2018.",
+     "2018",
+     32
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570805",
+     "Diario La Prensa 18570805",
+     "1857",
+     4
+    ],
+    [
+     "americana",
+     "2021NAC125LRv2",
+     "Auction 125",
+     "2021",
+     308
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331917_mpeg21",
+     "De Curaçaosche courant 24-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1004",
+     "The Portugal News - Issue 1004",
+     "2009",
+     56
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996884_mpeg21",
+     "Bataviasche courant 21-09-1816",
+     "1816",
+     8
+    ],
+    [
+     "americana",
+     "2021NAC2021SpringSaleLR1",
+     "Spring Auction 2021",
+     "2021",
+     112
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450503N0003",
+     "La Época 18450503",
+     "1845",
+     4
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39505-1.pdf",
+     "Газета Слонімская, 5 (5) 1997",
+     "",
+     4
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "brr-u-1970-nn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "americana",
+     "2021Prattonia",
+     "Prattonia (2021)",
+     "2021",
+     208
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1938.12.11",
+     "華僑報 (澳門) 1938.12.11",
+     "1938",
+     4
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1940.02.16",
+     "華僑報 (澳門) 1940.02.16",
+     "1940",
+     4
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.08.06",
+     "大眾報 (澳門) 1942.08.06",
+     "1942",
+     2
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570803",
+     "Diario La Prensa 18570803",
+     "1857",
+     4
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2016-04-morocco",
+     "Nawras - April 2016 (Morocco edition)",
+     "2016",
+     92
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1973LebanonArabic",
+     "Al-Anwar , 1973, Lebanon, Arabic",
+     "",
+     14
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.20",
+     "民報 1945.10.20",
+     "1945",
+     2
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1968EgyptArabic",
+     "Al-Ahram , 1968, Egypt, Arabic",
+     "",
+     10
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1980JordanEnglish",
+     "Jordan Times , 1980, Jordan, English",
+     "",
+     6
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol102no3to4septembertodecember1973",
+     "Philippine Journal of Science",
+     "1973",
+     59
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_139_August1987_7225",
+     "٥ مارس [5 March] العدد [Number]: ١٣٩ [139] [أغسطس ١٩٨٧] [August 1987]",
+     "",
+     16
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_010_0488_v2",
+     "هفته‌نامه نسیم جنوب، سال دهم، شماره ۴۸۸، ۲۸ بهمن ۱۳۸۶",
+     "2008",
+     8
+    ],
+    [
+     "americana",
+     "2021_01_FT-991A_web",
+     "Yaesu 2021 01 FT-991A web",
+     "",
+     4
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_32_December1967-January1968_3022",
+     "Mozambique Revolution Number: 32 [December1967 - January 1968]",
+     "",
+     19
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-174",
+     "Msafiri - August-September 2022 - Issue 174",
+     "2022",
+     84
+    ],
+    [
+     "thejapanmagazine",
+     "japan-illustrated-magazine-1922-v11.4-9-11-12",
+     "Japan: An Illustrated Magazine of Oriental Travel 1922 v11.4-9 11-12",
+     "1922",
+     592
+    ],
+    [
+     "americana",
+     "2021_01_FTDX101_web",
+     "Yaesu 2021 01 FTDX101 web",
+     "",
+     13
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-02-06",
+     "Vietnam Courier: February 6, 1967 (no. 96)",
+     "1967",
+     5
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665846_mpeg21",
+     "Nieuwe Surinaamsche courant 21-06-1837",
+     "1837",
+     2
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331918_mpeg21",
+     "De Curaçaosche courant 31-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "americana",
+     "2021_20220728",
+     "The Reflector: Livin' on a Prayer (2021)",
+     "2021",
+     88
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19270902",
+     "China Mail 1927-09-02",
+     "1927",
+     14
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450507N0006",
+     "La Época 18450507",
+     "1845",
+     2
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19317",
+     "El Deber. Edición Nº 19317 de 4 de diciembre de 2018.",
+     "2018",
+     24
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -32742,6 +33232,9 @@
   "McGillLibrary-103419-272": 1798277339,
   "0021-copilaria": 1798277339,
   "201403_20140312": 1798278587,
-  "ddd_010256622_mpeg21": 1798279931
+  "ddd_010256622_mpeg21": 1798279931,
+  "2021WRUWBaseballShirt": 1798280977,
+  "2021WRUWCatT-shirt": 1798280977,
+  "2021WRUWHeadphonesT-shirt": 1798280977
  }
 }
