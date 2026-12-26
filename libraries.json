@@ -151,6 +151,46 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 22.13
+  },
+  {
+   "name": "set-19",
+   "source": "booksbylanguage_arabic",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 87.05
+  },
+  {
+   "name": "set-20",
+   "source": "cornell",
+   "count": 16461,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 37.22
+  },
+  {
+   "name": "set-21",
+   "source": "bostonpubliclibrary",
+   "count": 20152,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 67.82
+  },
+  {
+   "name": "set-22",
+   "source": "booksbylanguage_urdu",
+   "count": 36072,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 102.2
+  },
+  {
+   "name": "set-23",
+   "source": "booksbylanguage_arabic",
+   "count": 59998,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 71.72
   }
  ],
  "sources": {
@@ -190,11 +230,12 @@
    "updated": "2026-12-26"
   },
   "cornell": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImN1MzE5MjQwMzI0OTg3NzAifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 76461,
-   "count": 60000,
-   "updated": "2026-12-26"
+   "count": 76461,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   },
   "biodiversity": {
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDMxMzYwNjAxIn1d",
@@ -204,11 +245,12 @@
    "updated": "2026-12-26"
   },
   "bostonpubliclibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InBob25vZ3JhbW1vbnRobDE4OTJ1bnNlXzQifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 80152,
-   "count": 60000,
-   "updated": "2026-12-26"
+   "count": 80152,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   },
   "wellcomelibrary": {
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyOTE5NjU1MyJ9XQ==",
@@ -232,10 +274,10 @@
    "updated": "2026-12-26"
   },
   "booksbylanguage_arabic": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjIwMjAxMTEwXzIwMjAxMTEwIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjM1LTJfMjAyNjA4MjUifV0=",
    "done": false,
    "total": 591360,
-   "count": 59938,
+   "count": 179936,
    "updated": "2026-12-26",
    "excludedAds": 15
   },
@@ -261,11 +303,12 @@
    "updated": "2026-12-26"
   },
   "booksbylanguage_urdu": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRhcnMtZS1hc2xhYWYifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 96072,
-   "count": 59999,
-   "updated": "2026-12-26"
+   "count": 96071,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   },
   "universallibrary": {
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjA2MDYzMDE4LmNuIn1d",
