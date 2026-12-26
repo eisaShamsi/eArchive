@@ -39,6 +39,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 35.82
+  },
+  {
+   "name": "set-5",
+   "source": "cornell",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 101.51
   }
  ],
  "sources": {
@@ -76,7 +84,14 @@
    "total": 19927,
    "count": 19927,
    "updated": "2026-12-26"
+  },
+  "cornell": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImN1MzE5MjQwMzI0OTg3NzAifV0=",
+   "done": false,
+   "total": 76461,
+   "count": 60000,
+   "updated": "2026-12-26"
   }
  },
- "turn": 5
+ "turn": 6
 }
