@@ -23533,6 +23533,181 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-77",
+   "volumes": [
+    [
+     "muslim-world-manuscripts",
+     "ldpd_13604101_000",
+     "[Treatise on composing letters]",
+     "1775",
+     78
+    ],
+    [
+     "bplmedmss",
+     "lapassiondenotre00fier",
+     "Hours of the Passion : in verse",
+     "1470",
+     50
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0006",
+     "micro_IABDRC0001_0006",
+     "1913",
+     241
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_0333_d_0858",
+     "sakala niti katha nidhanamulu",
+     "",
+     27
+    ],
+    [
+     "Bali",
+     "adigama-02",
+     "Adigama 02",
+     "",
+     73
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "brief-happiness-the-correspondence-of-theo-van-gogh-and-jo-bonger_1999",
+     "Brief happiness : the correspondence of Theo van Gogh and Jo Bonger",
+     "1999",
+     332
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-000924201-19362",
+     "La voix, sa culture physiologique; théorie nouvelle de la phonation",
+     "1907",
+     341
+    ],
+    [
+     "kingscollegelondon",
+     "b21291780",
+     "A letter to Thomas Thomson, Esq. M.P. [electronic resource] : containing considerations on the necessity of proper places being provided by the legislature for the reception of all insane persons and on some of the abuses which ha",
+     "1815",
+     106
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis06unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     274
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00005",
+     "Maîtres de conférences et fonctionnaires.1868 -1869",
+     "",
+     267
+    ],
+    [
+     "nationalarchivesboston",
+     "1435richarddoyly00usci",
+     "1435. Richard D'Oyly Carte -v- John Clark, USCC-MA, Oct 1880 Equity",
+     "1880",
+     68
+    ],
+    [
+     "newjerseymaps",
+     "newjerseyofficialmap1961",
+     "New Jersey Official Map (1961)",
+     "1961",
+     18
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1014818",
+     "Edison Patent 1014818",
+     "1902",
+     9
+    ],
+    [
+     "britishpatents",
+     "britishpatents1824unse",
+     "British Patents",
+     "1824",
+     16
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-05-29-01",
+     "Government Gazette British Columbia - Part II Regulations (May 29, 1958)",
+     "1958",
+     31
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1903onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1903",
+     "1905",
+     280
+    ],
+    [
+     "wwi-pamphlets",
+     "aftertwoyears00unse",
+     "After two years.",
+     "",
+     64
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-AMIGOE-1944-06-06",
+     "Amigoe di Curacao (6 juni 1944; D-Day)",
+     "1944",
+     4
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofandrew1906andr_0",
+     "[Journal of the Andrew Hicks (Bark), out of San Francisco, Calif., mastered by Charles S. Church on a whaling voyage, 1908 Mar 20-1908 Aug 5]",
+     "1908",
+     70
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "125newsmallhomes00hunt",
+     "125 new small homes",
+     "1936",
+     132
+    ],
+    [
+     "slmtradecatalogues",
+     "Adams4200",
+     "Estimates for the outfit of kitchens / Adams and Son",
+     "1860",
+     12
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti07stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1932",
+     "1932",
+     484
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturals00unit",
+     "Agricultural statistics",
+     "1959",
+     632
+    ],
+    [
+     "harwooddiaries",
+     "harwooddiaries1918hira_0",
+     "Harwood Diaries",
+     "",
+     658
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
