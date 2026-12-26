@@ -1145,5 +1145,80 @@
     "count": 42,
     "total": 42,
     "updated": "2026-12-26"
+  },
+  "The_Sydney_Morning_Herald": {
+    "count": 23856,
+    "total": 23856,
+    "seconds": 56.43,
+    "updated": "2026-12-26"
+  },
+  "japan-times": {
+    "count": 16249,
+    "total": 16249,
+    "seconds": 37.157,
+    "updated": "2026-12-26"
+  },
+  "hongkongdaily": {
+    "count": 2878,
+    "total": 2878,
+    "seconds": 11.248,
+    "updated": "2026-12-26"
+  },
+  "india-cabsec": {
+    "count": 1403,
+    "total": 1403,
+    "seconds": 4.278,
+    "updated": "2026-12-26"
+  },
+  "nz-beekeeping": {
+    "count": 966,
+    "total": 966,
+    "seconds": 2.537,
+    "updated": "2026-12-26"
+  },
+  "diariooficialuruguay": {
+    "count": 31820,
+    "total": 31820,
+    "updated": "2026-12-26"
+  },
+  "swedishnationalmuseums": {
+    "count": 687,
+    "total": 687,
+    "updated": "2026-12-26"
+  },
+  "institute-of-slavic-studies": {
+    "count": 580,
+    "total": 580,
+    "updated": "2026-12-26"
+  },
+  "historiaeducacionpuertorico": {
+    "count": 1660,
+    "total": 1660,
+    "updated": "2026-12-26"
+  },
+  "cubainstituteofhistory": {
+    "count": 68,
+    "total": 68,
+    "updated": "2026-12-26"
+  },
+  "jcbbolivia": {
+    "count": 10,
+    "total": 10,
+    "updated": "2026-12-26"
+  },
+  "corriere-della-somalia": {
+    "count": 558,
+    "total": 558,
+    "updated": "2026-12-26"
+  },
+  "africaintermennonitemission": {
+    "count": 72,
+    "total": 72,
+    "updated": "2026-12-26"
+  },
+  "sarl-news": {
+    "count": 2046,
+    "total": 2046,
+    "updated": "2026-12-26"
   }
 }
