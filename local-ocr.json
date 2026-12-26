@@ -4453,6 +4453,496 @@
    ],
    "updated": "2026-12-26",
    "shards": 16
+  },
+  {
+   "name": "part-local-35",
+   "volumes": [
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.08e",
+     "朝鮮日報 1920.06.08e",
+     "1920",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.09e",
+     "朝鮮日報 1920.06.09e",
+     "1920",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.10e",
+     "朝鮮日報 1920.06.10e",
+     "1920",
+     4
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_001",
+     "Gazeta Lwowska. 1811, nr 1",
+     "1811",
+     24
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_002",
+     "Gazeta Lwowska. 1811, nr 2",
+     "1811",
+     28
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_003",
+     "Gazeta Lwowska. 1811, nr 3",
+     "1811",
+     28
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.04.30",
+     "申報 1872.04.30",
+     "1872",
+     4
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.02",
+     "申報 1872.05.02",
+     "1872",
+     4
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.04",
+     "申報 1872.05.04",
+     "1872",
+     4
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n1",
+     "La République française n°1",
+     "1848",
+     1
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n10",
+     "La République française n°10",
+     "1848",
+     4
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n11",
+     "La République française n°11",
+     "1848",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19190227",
+     "Delia Times (1919-02-27)",
+     "1919",
+     8
+    ],
+    [
+     "deliatimes",
+     "DET_19190814",
+     "Delia Times (1919-08-14)",
+     "1919",
+     8
+    ],
+    [
+     "deliatimes",
+     "DET_19190821",
+     "Delia Times (1919-08-21)",
+     "1919",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110708_metro_br_metro-curitiba",
+     "Metro Brazil - Metro Curitiba - 2011-07-08",
+     "2011",
+     16
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110711_metro_br_metro-abc",
+     "Metro Brazil - Metro ABC - 2011-07-11",
+     "2011",
+     16
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110711_metro_br_metro-campinas",
+     "Metro Brazil - Metro Campinas - 2011-07-11",
+     "2011",
+     16
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-01-07-2026",
+     "Star of Mysore Newspaper All Editions 01-07-2026",
+     "2026",
+     16
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-02-07-2026",
+     "Star of Mysore Newspaper All Editions 02-07-2026",
+     "2026",
+     12
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-03-07-2026",
+     "Star of Mysore Newspaper All Editions 03-07-2026",
+     "2026",
+     12
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.1-2015",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.1, 2015 (709)",
+     "2015",
+     23
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.1-2017_202507",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.1, 2016 (721)",
+     "2017",
+     23
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.10-2016",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.10, 2016 (729)",
+     "2016",
+     23
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-01-ar",
+     "Atlas News - No. 1 - September 2004 - Arabic edition",
+     "2004",
+     4
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-02",
+     "Atlas News - No. 2 - October 2004",
+     "2004",
+     4
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-03-ar",
+     "Atlas News - No. 3 - October 2004 - Arabic edition",
+     "2004",
+     4
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-2023-12",
+     "Alyssa - Winter 2023/24",
+     "2023",
+     64
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-2024-03",
+     "Alyssa - Spring 2024",
+     "2024",
+     64
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-2024-06",
+     "Alyssa - Summer 2024",
+     "2024",
+     68
+    ],
+    [
+     "newsletter-jamaican-historical-society-bulletin",
+     "jamaican-historical-society-bulletin-vol-1",
+     "Jamaican Historical Society Bulletin, Volume 1",
+     "1956",
+     97
+    ],
+    [
+     "newsletter-jamaican-historical-society-bulletin",
+     "jamaican-historical-society-bulletin-vol-10",
+     "Jamaican Historical Society Bulletin, Volume 10",
+     "1997",
+     250
+    ],
+    [
+     "newsletter-jamaican-historical-society-bulletin",
+     "jamaican-historical-society-bulletin-vol-11",
+     "Jamaican Historical Society Bulletin, Volume 11",
+     "2005",
+     492
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-01",
+     "Twiga - April-June 2019 - Issue 01",
+     "2019",
+     76
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-02",
+     "Twiga - July-September 2019 - Issue 02",
+     "2019",
+     76
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-03",
+     "Twiga - October-December 2019 - Issue 03",
+     "2019",
+     72
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2021-01",
+     "Nkwazi - January-February 2021 - Issue 49",
+     "2021",
+     76
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2021-05",
+     "Nkwazi - May-June 2021 - Issue 51",
+     "2021",
+     76
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2021-07",
+     "Nkwazi - July-August 2021 - Issue 52",
+     "2021",
+     76
+    ],
+    [
+     "africa-world-airlines-inflight",
+     "africa-world-airlines-flyafrica-01",
+     "FLYafrica - June-August 2018 - Issue 1",
+     "2018",
+     52
+    ],
+    [
+     "africa-world-airlines-inflight",
+     "africa-world-airlines-flyafrica-02",
+     "FLYafrica - October-December 2018 - Issue 2",
+     "2018",
+     52
+    ],
+    [
+     "africa-world-airlines-inflight",
+     "africa-world-airlines-flyafrica-03",
+     "FLYafrica - February-April 2019 - Issue 3",
+     "2019",
+     52
+    ],
+    [
+     "biman-bangladesh-airlines-inflight",
+     "biman-bihanga-2013-09",
+     "Bihanga - September-October 2013 - Vol. 1 No. 1",
+     "2013",
+     76
+    ],
+    [
+     "biman-bangladesh-airlines-inflight",
+     "biman-bihanga-2013-11",
+     "Bihanga - November-December 2013 - Vol. 1 No. 2",
+     "2013",
+     85
+    ],
+    [
+     "biman-bangladesh-airlines-inflight",
+     "biman-bihanga-2014-01",
+     "Bihanga - January-February 2014 - Vol. 1 No. 3",
+     "2014",
+     84
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-133",
+     "Austral - May-June 2019 - No. 133",
+     "2019",
+     108
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-135",
+     "Austral - September-October 2019 - No. 135",
+     "2019",
+     100
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-136",
+     "Austral - November-December 2019 - No. 136",
+     "2019",
+     108
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD-31",
+     "Crónicas de la Diversidad N.º 31 – Febrero 2023 – Los expedientes M(aricas)",
+     "",
+     29
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD00",
+     "Revista Crónicas de la Diversidad N.º 00 – Marzo 2019",
+     "",
+     8
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD01",
+     "Crónicas de la Diversidad – Periódico N.º 01 – Abril 2019",
+     "",
+     12
+    ],
+    [
+     "insurgencia-pmt",
+     "1973-revista-01",
+     "1973 - Insurgencia Popular 1 - Año I - Marzo",
+     "1973",
+     16
+    ],
+    [
+     "insurgencia-pmt",
+     "1973-revista-02",
+     "1973 - Insurgencia Popular 2 - Año I - Marzo",
+     "1973",
+     16
+    ],
+    [
+     "insurgencia-pmt",
+     "1973-revista-03_202111",
+     "1973 - Insurgencia Popular 3 - Año I - Abril",
+     "1973",
+     16
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2011-09",
+     "Caribbean Beat - September/October 2011 - No. 111",
+     "2011",
+     84
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2011-11",
+     "Caribbean Beat - November/December 2011",
+     "2011",
+     100
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2012-01",
+     "Caribbean Beat - January/February 2012 - No. 113",
+     "2012",
+     100
+    ],
+    [
+     "newsletter-bulletin-de-l-institut-d-egypte",
+     "BIE-10-1927-1928",
+     "Vol 10: Bulletin de l'Institut d'Egypte (1927-1928)",
+     "1929",
+     95
+    ],
+    [
+     "newsletter-bulletin-de-l-institut-d-egypte",
+     "BIE-11-1928-1929",
+     "Vol 11: Bulletin de l'Institut d'Egypte (1928-1929)",
+     "1930",
+     98
+    ],
+    [
+     "newsletter-bulletin-de-l-institut-d-egypte",
+     "BIE-12-1929-1930",
+     "Vol 12: Bulletin de l'Institut d'Egypte (1929-1930)",
+     "1930",
+     102
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2005-01",
+     "Sinorama 光華 - January 2005 - Vol. 30 No. 1",
+     "2005",
+     119
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2005-02",
+     "Sinorama 光華 - February 2005 - Vol. 30 No. 2",
+     "2005",
+     119
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2005-03",
+     "Sinorama 光華 - March 2005 - Vol. 30 No. 3",
+     "2005",
+     115
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2018-q2",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q2 2018",
+     "2018",
+     11
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2018-q3",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q3 2018",
+     "2018",
+     9
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1971JordanArabic",
+     "Al-Rai , 1971, Jordan, Arabic",
+     "",
+     10
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1972JordanArabic",
+     "Al-Rai , 1972, Jordan, Arabic",
+     "",
+     10
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1971LebanonArabic",
+     "Annahar , 1971, Lebanon, Arabic",
+     "",
+     10
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1972LebanonArabic",
+     "Annahar , 1972, Lebanon, Arabic",
+     "",
+     12
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
   }
  ]
 }

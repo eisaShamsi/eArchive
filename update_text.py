@@ -14,6 +14,9 @@ from xml.etree import ElementTree as ET
 from update_catalogues import clean, fetch, pack, today, words
 
 SHARDS = 128
+# One scheduled international batch, when Bombay has no pending volumes.
+# Keep the per-run deadline even when public OCR files arrive quickly.
+INTERNATIONAL_BATCH = (144, 700_000_000)  # volume attempts, soft XML byte cap
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 TEI = '{http://www.tei-c.org/ns/1.0}'
 
@@ -134,10 +137,12 @@ def library_candidates():
 
 
 def pending_downloads(rows, cache, group, deadline):
-    # Overlap network waits, keeping the same one-second spacing and bounded queue.
-    width = 3 if group == 'bombay' and not cache else 1
+    # Let small issues download while parsing a book. Never submit more than
+    # three IA jobs ahead, and space starts even when several finish together.
+    width = 3 if not cache and group in ('bombay', 'international') else 1
     with ThreadPoolExecutor(max_workers=width) as pool:
         pending = {}
+        next_start = time.monotonic() + 1
         for i, row in enumerate(rows):
             for j in range(i, min(i+width, len(rows))):
                 if j in pending:
@@ -148,8 +153,17 @@ def pending_downloads(rows, cache, group, deadline):
                 if cache:
                     pending[j] = pool.submit((cache/(key+'.xml')).read_bytes)
                 else:
-                    time.sleep(1)
+                    if next_start >= deadline:
+                        break  # Still consume jobs that fit before the cutoff.
+                    wait = next_start - time.monotonic()
+                    if wait > 0:
+                        time.sleep(wait)
+                    if time.monotonic() >= deadline:
+                        return
                     pending[j] = pool.submit(download, key, group == 'frUS')
+                    next_start = time.monotonic() + 1
+            if i not in pending:
+                return
             yield row, pending.pop(i)
 
 
@@ -173,10 +187,16 @@ def run(out, data, cache=None, include_libraries=False):
         known.add(key)
         group = source if source in ('frUS', 'bombay') else 'international'
         queues[group].append((source,key,title,year))
+    # Preserve the smaller import and Bombay co-scheduling budgets. Scale
+    # newspaper and library opportunities together in the online rotation.
+    international_batch = (72, 350_000_000) if cache else INTERNATIONAL_BATCH
+    if queues.get('bombay'):
+        international_batch = (24, 350_000_000)
+    share = international_batch[0] // 4
     if not cache and queues.get("international"):
         queues["international"] = press_rotation(
             queues["international"], json.loads(Path("collections.json").read_text()), coverage,
-            slots=6 if queues.get("bombay") else 18)
+            slots=share)
     if not cache and include_libraries:
         # Leave three slots in four for the smaller collections in the rotation.
         upcoming = []
@@ -186,12 +206,14 @@ def run(out, data, cache=None, include_libraries=False):
                 continue
             known.add(key)
             upcoming.append(row)
-            if len(upcoming) == 18:
+            if len(upcoming) == share:
                 break
         if upcoming:
             queue = queues["international"]
             for i, row in enumerate(upcoming):
                 queue.insert(4*i, row)
+    budgets = {'bombay': (200, 950_000_000), 'frUS': (60, 350_000_000),
+               'international': international_batch}
     failed=[]
     for group,queue in queues.items():
         errors = 0
@@ -199,9 +221,7 @@ def run(out, data, cache=None, include_libraries=False):
         buckets=[defaultdict(list) for _ in range(SHARDS)]
         volumes=[]
         size=0
-        # Use idle capacity for other collections after the Bombay queue drains.
-        limit = 200 if group == 'bombay' else 60 if group == 'frUS' else (24 if queues.get('bombay') else 72)
-        cap = 950000000 if group == 'bombay' else 350000000
+        limit, cap = budgets[group]
         for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline):
             if time.monotonic()>deadline or size>cap: break
             try:

@@ -1987,6 +1987,115 @@
    "type": "newspaper",
    "url": "https://www.nauru.gov.nr/",
    "digital": true
+  },
+  "press-lanouvelletribune-info": {
+   "country": "BJ",
+   "publisher": "La Nouvelle Tribune",
+   "type": "newspaper",
+   "url": "https://lanouvelletribune.info/"
+  },
+  "press-comoresinfos-net": {
+   "country": "KM",
+   "publisher": "Comores Infos",
+   "type": "newspaper",
+   "url": "https://www.comoresinfos.net/"
+  },
+  "press-sarajevotimes-com": {
+   "country": "BA",
+   "publisher": "Sarajevo Times",
+   "type": "newspaper",
+   "url": "https://sarajevotimes.com/"
+  },
+  "press-bx1-be": {
+   "country": "BE",
+   "publisher": "BX1",
+   "type": "newspaper",
+   "url": "https://bx1.be/"
+  },
+  "press-finlandtoday-fi": {
+   "country": "FI",
+   "publisher": "Finland Today",
+   "type": "newspaper",
+   "url": "https://finlandtoday.fi/"
+  },
+  "press-samoaglobalnews-com": {
+   "country": "WS",
+   "publisher": "Samoa Global News",
+   "type": "newspaper",
+   "url": "https://samoaglobalnews.com/"
+  },
+  "press-newsinenglish-no": {
+   "country": "NO",
+   "publisher": "News in English",
+   "type": "newspaper",
+   "url": "https://www.newsinenglish.no/"
+  },
+  "press-elperiodic-ad": {
+   "country": "AD",
+   "publisher": "El Periòdic d’Andorra",
+   "type": "newspaper",
+   "url": "https://elperiodic.ad/"
+  },
+  "press-taqadoumy-net": {
+   "country": "MR",
+   "publisher": "تقدمي",
+   "type": "newspaper",
+   "url": "https://www.taqadoumy.net/"
+  },
+  "press-elmercurio-com-ec": {
+   "country": "EC",
+   "publisher": "El Mercurio",
+   "type": "newspaper",
+   "url": "https://elmercurio.com.ec/"
+  },
+  "press-criterio-hn": {
+   "country": "HN",
+   "publisher": "Criterio",
+   "type": "newspaper",
+   "url": "https://criterio.hn/"
+  },
+  "press-radiondekeluka-org": {
+   "country": "CF",
+   "publisher": "Radio Ndeke Luka",
+   "type": "newspaper",
+   "url": "https://www.radiondekeluka.org/"
+  },
+  "press-abidjantv-net": {
+   "country": "CI",
+   "publisher": "AbidjanTV",
+   "type": "newspaper",
+   "url": "https://abidjantv.net/"
+  },
+  "press-novynarnia-com": {
+   "country": "UA",
+   "publisher": "Новинарня",
+   "type": "newspaper",
+   "url": "https://novynarnia.com/"
+  },
+  "press-novamakedonija-com-mk": {
+   "country": "MK",
+   "publisher": "Нова Македонија",
+   "type": "newspaper",
+   "url": "https://novamakedonija.com.mk/"
+  },
+  "press-eldia-com-do": {
+   "country": "DO",
+   "publisher": "El Día",
+   "type": "newspaper",
+   "url": "https://eldia.com.do/"
+  },
+  "press-amigoe-cw": {
+   "publisher": "Amigoe di Curaçao",
+   "country": "CW",
+   "type": "newspaper",
+   "url": "https://archive.org/details/amigoe"
+  },
+  "press-ennaharonline-com": {
+   "country": "DZ",
+   "publisher": "النهار أونلاين",
+   "type": "newspaper",
+   "url": "https://www.ennaharonline.com/",
+   "feed": "https://www.ennaharonline.com/feed/"
   }
  },
  "items": [
@@ -6725,6 +6834,964 @@
    "url": "https://www.nauru.gov.nr/government-information-office/media-release/republic-of-nauru-sports-minister-announces-free-australian-flights-for-2019-afl-champions.aspx",
    "date": "2019-09-24",
    "topic": "رياضة مجتمعية",
+   "language": "eng"
+  },
+  {
+   "source": "press-grapevine-is",
+   "title": "Dark Music Days 2018: A Glimmer In The Darkness",
+   "url": "https://grapevine.is/music/2018/01/05/dark-music-days-2018-a-glimmer-in-the-darkness/",
+   "date": "2018-01-05",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-antiguaobserver-com",
+   "title": "Independence Art Exhibition at the airport",
+   "url": "https://antiguaobserver.com/independence-art-exhibition-at-the-airport/",
+   "date": "2018-10-30",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-jonesbahamas-com",
+   "title": "YOUTH MINISTRY TO STAGE FESTIVAL FOR THE FAMILY",
+   "url": "https://jonesbahamas.com/youth-ministry-to-stage-festival-for-the-family/",
+   "date": "2018-02-22",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-nowgrenada-com",
+   "title": "Division of Culture: Grenada Festival of The Arts",
+   "url": "https://nowgrenada.com/2018/10/division-of-culture-grenada-festival-of-the-arts/",
+   "date": "2018-10-30",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-thestkittsnevisobserver-com",
+   "title": "Island Xpressions president hosts inaugural song festival",
+   "url": "https://www.thestkittsnevisobserver.com/island-xpressions-president-hosts-inaugural-song-festival/",
+   "date": "2018-05-25",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-correiokianda-info",
+   "title": "Mbanza Congo ganha “FestiCongo”. Festival sobre a cultura dos povos do antigo Reino do Congo",
+   "url": "https://correiokianda.info/mbanza-congo-ganha-festicongo-festival-cultura-dos-povos-do-antigo-reino-do-congo/",
+   "date": "2018-01-04",
+   "topic": "مهرجانات",
+   "language": "por"
+  },
+  {
+   "source": "press-burkina24-com",
+   "title": "Festival Feu de Bois : Réflexion sur « Les choses et les Êtres »",
+   "url": "https://burkina24.com/2018/11/03/festival-feu-de-bois-reflexion-sur-les-choses-et-les-etres/",
+   "date": "2018-11-03",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-sundayexpress-co-ls",
+   "title": "Home Coming Festival on the cards",
+   "url": "https://sundayexpress.co.ls/?p=24375",
+   "date": "2018-09-11",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lepaystchad-com",
+   "title": "N’Djaména prêt pour accueillir le Festmode",
+   "url": "https://www.lepaystchad.com/n-djamena-pret-pour-accueillir-le-festmode/",
+   "date": "2018-10-20",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-tiranatimes-com",
+   "title": "Music Film Tirana Festival makes debut under Albania-Austria Cultural Year",
+   "url": "https://www.tiranatimes.com/music-film-tirana-festival-makes-debut-under-albania-austria-cultural-year/",
+   "date": "2018-09-13",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-praguemorning-cz",
+   "title": "November 17: Festival of Freedom Around Prague",
+   "url": "https://praguemorning.cz/november-17-festival-of-freedom-around-prague-ghkmuqakpl/",
+   "date": "2018-11-13",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-monacolife-net",
+   "title": "The Monte-Carlo Spring Arts Festival presents its 2019 programming",
+   "url": "https://monacolife.net/the-monte-carlo-spring-arts-festival-presents-its-2019-programming/",
+   "date": "2018-10-03",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lenews-ch",
+   "title": "Vevey’s three-day street circus starts this Friday",
+   "url": "https://lenews.ch/2018/08/21/veveys-three-day-street-circus-starts-this-friday/",
+   "date": "2018-08-21",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-moldova-org",
+   "title": "Cele mai de succes filme românești, la a patra ediție a ZFR Chişinău",
+   "url": "https://www.moldova.org/cele-mai-de-succes-filme-romanesti-la-patra-editie-zfr-chisinau/",
+   "date": "2018-09-25",
+   "topic": "مهرجانات",
+   "language": "ron"
+  },
+  {
+   "source": "press-prishtinainsight-com",
+   "title": "Qendra Multimedia hosts Kosovo’s first theater showcase",
+   "url": "https://prishtinainsight.com/qendra-multimedia-hosts-kosovos-first-theater-showcase/",
+   "date": "2018-10-19",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-vanuatuindependent-com",
+   "title": "Fest’Napuan Happening in October",
+   "url": "https://www.vanuatuindependent.com/2018/08/09/festnapuan-happening-october/",
+   "date": "2018-08-09",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-cluj24-ro",
+   "title": "Festivalul de Filosofie Cluj: „Ni s-a urât cu libertatea?” Mircea Miclea și Mihaela Miroiu, despre frică și algoritmi",
+   "url": "https://cluj24.ro/festivalul-de-filosofie-cluj-ni-s-a-urat-cu-libertatea-mircea-miclea-si-mihaela-miroiu-despre-frica-si-algoritmi-307628.html",
+   "date": "2026-10-16",
+   "topic": "مهرجانات",
+   "language": "ron"
+  },
+  {
+   "source": "press-lanouvelletribune-info",
+   "title": "9e Festival du nouvel an chinois au Bénin",
+   "url": "https://lanouvelletribune.info/2018/02/9e-festival-nouvel-an-chinois-benin/",
+   "date": "2018-02-07",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-comoresinfos-net",
+   "title": "Azali a ouvert le 4ème Festival des Arts Contemporains",
+   "url": "https://www.comoresinfos.net/azali-a-ouvert-le-4eme-festival-des-arts-contemporains/",
+   "date": "2018-10-18",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-sarajevotimes-com",
+   "title": "Cakes Festival delighted Visitors in Mostar",
+   "url": "https://sarajevotimes.com/cakes-festival-delighted-visitors-in-mostar/",
+   "date": "2018-12-23",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-bx1-be",
+   "title": "La cinquième édition du “Brussels Jazz Festival” aura lieu du 10 au 19 janvier 2019",
+   "url": "https://bx1.be/categories/news/cinquieme-edition-brussels-jazz-festival-aura-lieu-10-19-janvier-2019/",
+   "date": "2018-12-02",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-finlandtoday-fi",
+   "title": "Tuska Metal Festival Draws 34,000 People – VIEW THE HIGHLIGHTS",
+   "url": "https://finlandtoday.fi/tuska-metal-festival-draws-34000-people-view-the-highlights/",
+   "date": "2018-07-01",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-samoaglobalnews-com",
+   "title": "A G’DAY AUSSIE WELCOME TO SAMOANA JAZZ AND ARTS FESTIVAL 2018",
+   "url": "https://samoaglobalnews.com/a-gday-aussie-welcome-to-samoana-jazz-and-arts-festival-2018/",
+   "date": "2018-11-09",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-grapevine-is",
+   "title": "Scotch On Ice Festival: Fighting Winter Blues One Laugh At A Time",
+   "url": "https://grapevine.is/icelandic-culture/2018/02/05/scotch-on-ice-festival-fighting-winter-blues-one-laugh-at-a-time/",
+   "date": "2018-02-05",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-antiguaobserver-com",
+   "title": "Local Playwright continues to excel",
+   "url": "https://antiguaobserver.com/local-playwright-continues-to-excel/",
+   "date": "2018-10-30",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-nowgrenada-com",
+   "title": "Grenada Arts Council — Energising local creatives",
+   "url": "https://nowgrenada.com/2018/11/grenada-arts-council-energising-local-creatives/",
+   "date": "2018-11-12",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-correiokianda-info",
+   "title": "Carnaval anima marginal de Luanda e conta com Presidente da República na plateia",
+   "url": "https://correiokianda.info/carnaval-anima-marginal-luanda-conta-presidente-da-republica-na-plateia/",
+   "date": "2018-02-13",
+   "topic": "فعاليات ثقافية",
+   "language": "por"
+  },
+  {
+   "source": "press-thegazette-news",
+   "title": "Sereetsi & the Natives head to Ake Arts and Book Festival",
+   "url": "https://www.thegazette.news/lifestyle/sereetsi-the-natives-head-to-ake-arts-and-book-festival/",
+   "date": "2018-10-18",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-vox-cg",
+   "title": "Une foire culturo-artisanale se tient à Brazzaville",
+   "url": "https://www.vox.cg/une-foire-culturo-artisanale-se-tient-a-brazzaville/",
+   "date": "2018-06-12",
+   "topic": "فعاليات ثقافية",
+   "language": "fra"
+  },
+  {
+   "source": "press-ethiopianbusinessreview-net",
+   "title": "Fighting Discrimination Against Disability Through Dance",
+   "url": "https://ethiopianbusinessreview.net/fighting-discrimination-against-disability-through-dance/",
+   "date": "2018-06-16",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-guineenews-org",
+   "title": "FAR 2018 à Labé : Les comédiens guinéens et ivoiriens émerveillent le public",
+   "url": "https://guineenews.org/2018/04/08/far-2018-a-labe-les-comediens-guineens-et-ivoiriens-emerveillent-le-public/",
+   "date": "2018-04-08",
+   "topic": "فعاليات ثقافية",
+   "language": "fra"
+  },
+  {
+   "source": "press-ahoraeg-com",
+   "title": "Día de la Música: Osa Osa Ecoro resalta la importancia de los artistas para la cohesión social y proyección internacional de Guinea Ecuatorial",
+   "url": "https://ahoraeg.com/cultura/2026/06/20/dia-de-la-musica-osa-osa-ecoro-resalta-la-importancia-de-los-artistas-para-la-cohesion-social-y-proyeccion-internacional-de-guinea-ecuatorial/",
+   "date": "2026-06-20",
+   "topic": "فعاليات ثقافية",
+   "language": "spa"
+  },
+  {
+   "source": "press-nyasatimes-com",
+   "title": "Zambian Afro-Jazz artist to perform in Malawi December 8, to record with Faith Mussa",
+   "url": "https://www.nyasatimes.com/zambian-afro-jazz-artist-to-perform-in-malawi-december-8-to-record-with-faith-mussa/",
+   "date": "2018-11-07",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-tiranatimes-com",
+   "title": "Metrofest to host second edition of Albanian dramaturgy",
+   "url": "https://www.tiranatimes.com/metrofest-to-host-second-edition-of-albanian-dramaturgy/",
+   "date": "2018-10-05",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-estonianworld-com",
+   "title": "The Tartu Writer in Residency programme helps foreign and Estonian writers meet",
+   "url": "https://estonianworld.com/culture/tartu-writer-in-residency-programme-helps-foreign-and-estonian-writers-meet/",
+   "date": "2018-10-04",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-monacolife-net",
+   "title": "Festive lighting installations underway in Monaco",
+   "url": "https://monacolife.net/festive-lighting-installations-underway-in-monaco/",
+   "date": "2018-10-03",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-prishtinainsight-com",
+   "title": "Roma culture in the limelight: Rolling Film Festival",
+   "url": "https://prishtinainsight.com/roma-culture-in-the-limelight-rolling-film-festival-mag/",
+   "date": "2018-11-12",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-lie-zeit-li",
+   "title": "Zum 250-Jahr-Jubiläum der Pfarrei Triesenberg",
+   "url": "https://www.lie-zeit.li/2018/12/zum-250-jahr-jubilaeum-der-pfarrei-triesenberg/",
+   "date": "2018-12-09",
+   "topic": "فعاليات ثقافية",
+   "language": "deu"
+  },
+  {
+   "source": "press-lanouvelletribune-info",
+   "title": "Fip 2018 : Le Centre Akanga fait vivre la littérature au village du festival",
+   "url": "https://lanouvelletribune.info/2018/01/fip-2018-centre-akanga-fait-vivre-litterature-village-festival/",
+   "date": "2018-01-15",
+   "topic": "فعاليات ثقافية",
+   "language": "fra"
+  },
+  {
+   "source": "press-newsinenglish-no",
+   "title": "Pride celebrations run all week",
+   "url": "https://www.newsinenglish.no/2018/06/25/pride-celebrations-run-all-week/",
+   "date": "2018-06-25",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-elperiodic-ad",
+   "title": "Menys públic als concerts d’estiu d’Escaldes per la pluja",
+   "url": "https://elperiodic.ad/cultura/menys-public-als-concerts-destiu-descaldes-per-la-pluja/",
+   "date": "2018-09-13",
+   "topic": "فعاليات ثقافية",
+   "language": "cat"
+  },
+  {
+   "source": "press-kaieteurnewsonline-com",
+   "title": "T&T football official donates balls for GFF/Exxonmobil International Futsal Tournament",
+   "url": "https://kaieteurnewsonline.com/2018/12/19/tt-football-official-donates-balls-for-gff-exxonmobil-international-futsal-tournament/",
+   "date": "2018-12-19",
+   "topic": "تبرعات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lenews-ch",
+   "title": "Paddling for cancer – dragon boat racing on Lac de Joux this Sunday",
+   "url": "https://lenews.ch/2018/08/31/paddling-for-cancer-dragon-boat-racing-on-lac-de-joux-this-sunday/",
+   "date": "2018-08-31",
+   "topic": "تبرعات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lesahel-org",
+   "title": "Lancement de la saison sportive 2018-2019 de la Fédération Nigérienne de Rugby : La saison s’annonce très animée, selon le président de la FENIRUGBY",
+   "url": "https://www.lesahel.org/lancement-de-la-saison-sportive-2018-2019-de-la-federation-nigerienne-de-rugby-la-saison-sannonce-tres-animee-selon-le-president-de-la-fenirugby/",
+   "date": "2018-10-08",
+   "topic": "رياضة مجتمعية",
+   "language": "fra"
+  },
+  {
+   "source": "press-lie-zeit-li",
+   "title": "Gut besuchte Eislaufkurse auf dem Eisplatz in Vaduz",
+   "url": "https://www.lie-zeit.li/2018/12/gut-besuchte-eislaufkurse-auf-dem-eisplatz-in-vaduz/",
+   "date": "2018-12-07",
+   "topic": "رياضة مجتمعية",
+   "language": "deu"
+  },
+  {
+   "source": "press-odemocratagb-com",
+   "title": "Figura da Semana: ATCHO EXPRESS RECEBE MENÇÃO HONROSA NO FESTIN’2018",
+   "url": "https://www.odemocratagb.com/?p=16200",
+   "date": "2018-03-17",
+   "topic": "تكريم",
+   "language": "por"
+  },
+  {
+   "source": "press-nyasatimes-com",
+   "title": "Fredokiss gets award from Catholic University: Malawi hip-hop star honoured as ‘most influential youth’",
+   "url": "https://www.nyasatimes.com/fredokiss-gets-award-from-catholic-university-malawi-hip-hop-star-honoured-as-most-influential-youth/",
+   "date": "2018-11-12",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-taqadoumy-net",
+   "title": "رئاسة الجمهورية تكرم صحفي موريتاني بارز صورته",
+   "url": "https://taqadoumy.net/2018/07/13/%d8%b1%d8%a6%d8%a7%d8%b3%d8%a9-%d8%a7%d9%84%d8%ac%d9%85%d9%87%d9%88%d8%b1%d9%8a%d8%a9-%d8%aa%d9%83%d8%b1%d9%85-%d8%b5%d8%ad%d9%81%d9%8a-%d9%85%d9%88%d8%b1%d9%8a%d8%aa%d8%a7%d9%86%d9%8a-%d8%a8%d8%a7/",
+   "date": "2018-07-13",
+   "topic": "تكريم",
+   "language": "ara"
+  },
+  {
+   "source": "press-sarajevotimes-com",
+   "title": "Sarajevo Film Festival gives 3000 Euros worth Grants for Research Stories",
+   "url": "https://sarajevotimes.com/sarajevo-film-festival-gives-3000-euros-worth-grants-for-research-stories/",
+   "date": "2018-12-17",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-grapevine-is",
+   "title": "Music For Dark Days",
+   "url": "https://grapevine.is/music/2015/01/27/music-for-dark-days/",
+   "date": "2015-01-27",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-jonesbahamas-com",
+   "title": "Venue Changed For Junkanoo Summer Festival And Goombay",
+   "url": "https://jonesbahamas.com/venue-changed-for-junkanoo-summer-festival-and-goombay/",
+   "date": "2015-06-25",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lapagina-com-sv",
+   "title": "Población disfruta de actividades navideñas con seguridad gracias al Plan Control Territorial",
+   "url": "https://lapagina.com.sv/nacionales/poblacion-disfruta-de-actividades-navidenas-con-seguridad-gracias-al-plan-control-territorial/",
+   "date": "2022-12-13",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-burkina24-com",
+   "title": "2e édition du Festival Leelal Sahel : Trois jours pour valoriser la culture sahélienne",
+   "url": "https://burkina24.com/2015/07/21/2e-edition-du-festival-leelal-sahel-trois-jours-pour-valoriser-la-culture-sahelienne/",
+   "date": "2015-07-21",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-thegazette-news",
+   "title": "Waar Was Jy Kwaito fest billed for month end",
+   "url": "https://www.thegazette.news/uncategorized/waar-was-jy-kwaito-fest-billed-for-month-end/",
+   "date": "2015-10-29",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lepotentiel-cd",
+   "title": "Goma: Patrick Muyaya salue le nouveau narratif de la RDC soutenu au festival Amani",
+   "url": "https://lepotentiel.cd/2022/02/09/goma-patrick-muyaya-salue-le-nouveau-narratif-de-la-rdc-soutenu-au-festival-amani/",
+   "date": "2022-02-09",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-lanation-dj",
+   "title": "« La femme du fossoyeur » diffusé en avant-première à l’IFD",
+   "url": "https://www.lanation.dj/la-femme-du-fossoyeur-diffuse-en-avant-premiere-a-lifd/",
+   "date": "2022-03-28",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-ghanaiantimes-com-gh",
+   "title": "Indian community in Ghana mark biggest cultural festival",
+   "url": "https://ghanaiantimes.com.gh/indian-community-in-ghana-mark-biggest-cultural-festival/",
+   "date": "2022-12-03",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lesahel-org",
+   "title": "Cure salée 2022 : Le grand rassemblement pastoral à Ingall",
+   "url": "https://www.lesahel.org/cure-salee-2022-le-grand-rassemblement-pastoral-a-ingall/",
+   "date": "2022-10-21",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-thecalabashnewspaper-com",
+   "title": "Climate Change Sierra Leone Reggae Festival VOL 2 at Attouga Stadium",
+   "url": "https://thecalabashnewspaper.com/archives/29871",
+   "date": "2022-11-09",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-epiruspost-gr",
+   "title": "Η Άρτα χτίζει το Φεστιβάλ Γαστρονομίας",
+   "url": "https://www.epiruspost.gr/i-arta-chtizei-to-festival-gastronomia/",
+   "date": "2022-11-29",
+   "topic": "مهرجانات",
+   "language": "ell"
+  },
+  {
+   "source": "press-maliactu-net",
+   "title": "Patrimoine vivant et ancrage coutumier à Sikasso : le Festival International Triangle du Balafon puise dans l’histoire du Kénédougou pour célébrer sa dixième édition",
+   "url": "https://maliactu.net/patrimoine-vivant-et-ancrage-coutumier-a-sikasso-le-festival-international-triangle-du-balafon-puise-dans-lhistoire-du-kenedougou-pour-celebrer-sa-dixieme-edition/",
+   "date": "2026-12-11",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-swazidailynews-com",
+   "title": "Swazi Plaza Nights, Kiddies Carnival set for end of September",
+   "url": "https://swazidailynews.com/10789/entertainment/swazi-plaza-nights-kiddies-carnival-set-for-end-of-september/",
+   "date": "2026-09-15",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lusakatimes-com",
+   "title": "Lusaka cultural festival promotes inclusion-Kalusa",
+   "url": "https://www.lusakatimes.com/2026/06/20/lusaka-cultural-festival-promotes-inclusion-kalusa/",
+   "date": "2026-06-20",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-jonesbahamas-com",
+   "title": "Bahamas Roadmasters Partners With HITS to Host Marathon",
+   "url": "https://jonesbahamas.com/bahamas-roadmasters-partners-with-hits-to-host-marathon/",
+   "date": "2015-05-20",
+   "topic": "رياضة مجتمعية",
+   "language": "eng"
+  },
+  {
+   "source": "press-kaieteurnewsonline-com",
+   "title": "Diamond Mineral Water Hockey Festival…Seven matches scheduled for today",
+   "url": "https://kaieteurnewsonline.com/2015/11/27/diamond-mineral-water-hockey-festival-seven-matches-scheduled-for-today/",
+   "date": "2015-11-27",
+   "topic": "رياضة مجتمعية",
+   "language": "eng"
+  },
+  {
+   "source": "press-dwtonline-com",
+   "title": "WK-assistent-arbiter Zachari Zeegelaar feestelijk verwelkomd op Zanderij",
+   "url": "https://dwtonline.com/wk-assistent-arbiter-zachari-zeegelaar-feestelijk-verwelkomd-op-zanderij/",
+   "date": "2022-12-20",
+   "topic": "رياضة مجتمعية",
+   "language": "nld"
+  },
+  {
+   "source": "press-nowgrenada-com",
+   "title": "19-Year Old Wins Chocolate Challenge",
+   "url": "https://nowgrenada.com/2015/10/19-year-old-wins-chocolate-challenge/",
+   "date": "2015-10-20",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-alsudaninews-com",
+   "title": "الصحفي السوداني محمد أمين يفوز بجائزة (مارتن أدلر) العالمية الرفيعة في مجال الصّحافة المُستقلّة",
+   "url": "https://alsudaninews.com/?p=162538",
+   "date": "2022-11-17",
+   "topic": "تكريم",
+   "language": "ara"
+  },
+  {
+   "source": "press-tiranatimes-com",
+   "title": "Albanian soprano wins Marie Kraja festival",
+   "url": "https://www.tiranatimes.com/albanian-soprano-wins-marie-kraja-festival/",
+   "date": "2015-11-06",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-moldova-org",
+   "title": "Muzicanții și dansatorii moldoveni au fost premiați la Festivalul Internațional de Folclor din Iași",
+   "url": "https://www.moldova.org/muzicantii-si-dansatorii-moldoveni-au-fost-premiati-la-festivalul-international-de-folclor-din-iasi/",
+   "date": "2015-09-03",
+   "topic": "تكريم",
+   "language": "ron"
+  },
+  {
+   "source": "press-fr-journalducameroun-com",
+   "title": "Gastronomie : la cuisine camerounaise cherche preneurs",
+   "url": "https://fr.journalducameroun.com/gastronomie-la-cuisine-camerounaise-cherche-preneurs/",
+   "date": "2022-01-25",
+   "topic": "تراث ثقافي",
+   "language": "fra"
+  },
+  {
+   "source": "press-epiruspost-gr",
+   "title": "Στην άυλη παγκόσμια κληρονομιά το πανηγύρι του Συρράκου",
+   "url": "https://www.epiruspost.gr/stin-ayli-pagkosmia-klironomia-to-pan/",
+   "date": "2022-12-01",
+   "topic": "تراث ثقافي",
+   "language": "ell"
+  },
+  {
+   "source": "press-lusakatimes-com",
+   "title": "Kazanga traditional ceremony preparations progress in Kaoma District",
+   "url": "https://www.lusakatimes.com/2026/06/18/kazanga-traditional-ceremony-preparations-progress-in-kaoma-district/",
+   "date": "2026-06-18",
+   "topic": "تراث ثقافي",
+   "language": "eng"
+  },
+  {
+   "source": "press-ghanaiantimes-com-gh",
+   "title": "Titans of Africa,UG Basic School partner to celebrate 75th anniversary",
+   "url": "https://ghanaiantimes.com.gh/titans-of-africaug-basic-school-partner-to-celebrate-75th-anniversary/",
+   "date": "2022-12-03",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-lie-zeit-li",
+   "title": "Nationaler Zukunftstag: Mädchen und Jungs in untypischen Rollen",
+   "url": "https://www.lie-zeit.li/2015/10/nationaler-zukunftstag-maedchen-und-jungs-in-untypischen-rollen/",
+   "date": "2015-10-05",
+   "topic": "تعليم",
+   "language": "deu"
+  },
+  {
+   "source": "press-sundayexpress-co-ls",
+   "title": "Lerotholi Polytechnic marks 120 years of excellence",
+   "url": "https://sundayexpress.co.ls/?p=34655",
+   "date": "2025-05-18",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-sundayexpress-co-ls",
+   "title": "300 graduate from Botho University",
+   "url": "https://sundayexpress.co.ls/?p=31058",
+   "date": "2024-04-20",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-icilome-com",
+   "title": "Togo- Littérature : « La Poétesse de Dieu » de David Kpelly vient de paraître",
+   "url": "https://icilome.com/2022/03/togo-litterature-la-poetesse-de-dieu-de-david-kpelly-vient-de-paraitre/",
+   "date": "2022-03-17",
+   "topic": "إصدارات كتب",
+   "language": "fra"
+  },
+  {
+   "source": "press-ethiopianbusinessreview-net",
+   "title": "Circus Gradually Takes Off in Ethiopia",
+   "url": "https://ethiopianbusinessreview.net/circus-gradually-takes-off-in-ethiopia/",
+   "date": "2015-12-15",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-estonianworld-com",
+   "title": "Veljo Tormis, one of the choral music greats, celebrates 85th birthday",
+   "url": "https://estonianworld.com/culture/veljo-tormis-the-choral-music-giant-celebrates-85th-birthday/",
+   "date": "2015-08-07",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-icilome-com",
+   "title": "Togo-Kokou Ekouagou au Palais de Lomé",
+   "url": "https://icilome.com/2022/02/togo-kokou-ekouagou-au-palais-de-lome/",
+   "date": "2022-02-18",
+   "topic": "فعاليات ثقافية",
+   "language": "fra"
+  },
+  {
+   "source": "press-lemauricien-com",
+   "title": "AMBIANCE DES FÊTES — L’esprit de Noël réchauffe les cœurs",
+   "url": "https://www.lemauricien.com/actualites/societe/ambiance-des-fetes-lesprit-de-noel-rechauffe-les-coeurs/726314/",
+   "date": "2026-12-22",
+   "topic": "احتفالات",
+   "language": "fra"
+  },
+  {
+   "source": "press-croatiaweek-com",
+   "title": "How Croatians traditionally celebrated Christmas: Customs and traditions from across the country",
+   "url": "https://www.croatiaweek.com/croatian-christmas-traditions-2/",
+   "date": "2026-12-24",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-tahiti-infos-com",
+   "title": "Noël à l’hôpital de Taravao : la parole aux soignants",
+   "url": "https://www.tahiti-infos.com/Noel-a-l-hopital-de-Taravao-la-parole-aux-soignants_a240555.html",
+   "date": "2026-12-23",
+   "topic": "احتفالات",
+   "language": "fra"
+  },
+  {
+   "source": "press-24chasa-bg",
+   "title": "Видинският владика Пахомий отслужи тържествена литургия в храма „Свети Дух\" в Монтана",
+   "url": "https://www.24chasa.bg/bulgaria/article/24163081",
+   "date": "2026-12-26",
+   "topic": "احتفالات",
+   "language": "bul"
+  },
+  {
+   "source": "press-searchlight-vc",
+   "title": "NTRC donates electronic devices to Sunshine School for Children with Special Need",
+   "url": "https://www.searchlight.vc/press-release/2026/09/22/ntrc-donates-electronic-devices-sunshine-school-children-special-need/",
+   "date": "2026-09-22",
+   "topic": "تبرعات",
+   "language": "eng"
+  },
+  {
+   "source": "press-gabonmediatime-com",
+   "title": "Gabon : le Festival culturel Massango prévu du 8 au 9 août 2026 !",
+   "url": "https://gabonmediatime.com/gabon-le-festival-culturel-massango-prevu-du-8-au-9-aout-2026/",
+   "date": "2026-04-23",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-gabonmediatime-com",
+   "title": "Festival Japanim Gabon : la 3e édition prévue du 10 au 12 juillet !",
+   "url": "https://gabonmediatime.com/festival-japanim-gabon-la-3e-edition-prevue-du-10-au-12-juillet/",
+   "date": "2026-05-22",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-jornaltropical-st",
+   "title": "Festival Artes à Solta em Coimbra traz cultura de São Tomé",
+   "url": "https://www.jornaltropical.st/festival-artes-a-solta-em-coimbra-traz-cultura-de-sao-tome/",
+   "date": "2026-11-04",
+   "topic": "مهرجانات",
+   "language": "por"
+  },
+  {
+   "source": "press-kaunaspilnas-lt",
+   "title": "Festivalyje „Kaunas Jazz“ į sceną žengs legendinis džiazo bosistas Johnas Patitucci",
+   "url": "https://kaunaspilnas.lt/straipsniai/festivalyje-kaunas-jazz-i-scena-zengs-legendinis-dziazo-bosistas-johnas-patitucci",
+   "date": "2026-12-22",
+   "topic": "مهرجانات",
+   "language": "lit"
+  },
+  {
+   "source": "press-libyaobserver-ly",
+   "title": "Libyan embassy wins best pavilion award at Washington exhibition",
+   "url": "https://libyaobserver.ly/culture/libyan-embassy-wins-best-pavilion-award-washington-exhibition",
+   "date": "2026-12-10",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-thecitizen-co-tz",
+   "title": "Shalulile, Diarra, Gueye lead league’s individual awards race",
+   "url": "https://www.thecitizen.co.tz/tanzania/sports/football/shalulile-diarra-gueye-lead-league-s-individual-awards-race-11260296",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-lnc-nc",
+   "title": "Le Congrès rend hommage à Maurice Ponga, devant sa famille et son clan",
+   "url": "https://www.lnc.nc/article/le-congres-rend-hommage-a-maurice-ponga-devant-sa-famille-et-son-clan",
+   "date": "2026-12-22",
+   "topic": "تكريم",
+   "language": "fra"
+  },
+  {
+   "source": "press-heraldonline-co-zw",
+   "title": "Minister Ncube spreads Christmas cheer to Midlands workers, elderly",
+   "url": "https://www.heraldonline.co.zw/minister-ncube-spreads-christmas-cheer-to-midlands-workers-elderly/",
+   "date": "2026-12-25",
+   "topic": "فعاليات",
+   "language": "eng"
+  },
+  {
+   "source": "press-marshallislandsjournal-com",
+   "title": "WAM graduates biggest group",
+   "url": "https://marshallislandsjournal.com/wam-graduates-biggest-group/",
+   "date": "2025-11-27",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-marshallislandsjournal-com",
+   "title": "Coop’s first graduates",
+   "url": "https://marshallislandsjournal.com/coops-first-graduates/",
+   "date": "2026-05-15",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-serbianmonitor-com",
+   "title": "Elections called for the new University of Belgrade rector",
+   "url": "https://www.serbianmonitor.com/en/elections-called-for-new-the-university-of-belgrade-rector/",
+   "date": "2026-12-24",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-l-iz-de",
+   "title": "Sieg vor über 1.000 Zuschauern zum Jahresabschluss? HC Leipzig empfängt Sport-Union Neckarsulm",
+   "url": "https://www.l-iz.de/melder/sportmelder/2026/12/sieg-vor-ueber-1-000-zuschauern-zum-jahresabschluss-hc-leipzig-empfaengt-sport-union-neckarsulm-682457",
+   "date": "2026-12-24",
+   "topic": "رياضة",
+   "language": "deu"
+  },
+  {
+   "source": "press-elmercurio-com-ec",
+   "title": "Baños celebra su tradición gastronómica con el Empanada Fest",
+   "url": "https://elmercurio.com.ec/cuenca/2026/12/12/empanadas-viento-banos-cuenca/",
+   "date": "2026-12-12",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-elmercurio-com-ec",
+   "title": "En Cuenca se enciende la Navidad",
+   "url": "https://elmercurio.com.ec/cuenca/2026/12/14/cuenca-enciende-navidad-eventos/",
+   "date": "2026-12-14",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-criterio-hn",
+   "title": "Diputado nacionalista pide la creación del Festival Nacional del Aguacate",
+   "url": "https://criterio.hn/diputado-nacionalista-pide-la-creacion-del-festival-nacional-del-aguacate/",
+   "date": "2018-08-24",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-radiondekeluka-org",
+   "title": "RCA : Les artistes retenus pour le festival en Lituanie confrontés à des difficultés financières",
+   "url": "https://www.radiondekeluka.org/32319-rca-les-artistes-retenus-pour-le-festival-en-lituanie-confrontes-a-des-difficultes-financieres",
+   "date": "2018-09-10",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-abidjantv-net",
+   "title": "Bongouanou: Voici le récapitulatif de la toute première édition du « Festival International Yekangoha du Moronou »",
+   "url": "https://abidjantv.net/art-et-culture/bongouanou-voici-le-recapitulatif-de-la-toute-premiere-edition-du-festival-international-yekangoha-du-moronou/",
+   "date": "2018-12-30",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-novynarnia-com",
+   "title": "Як пройшов фестиваль “Історія:UA”: від гри про УПА до вражаючого світлового шоу. ВІДЕО",
+   "url": "https://novynarnia.com/2018/10/14/istoria-ua-fest/",
+   "date": "2018-10-14",
+   "topic": "مهرجانات",
+   "language": "ukr"
+  },
+  {
+   "source": "press-novynarnia-com",
+   "title": "Фестиваль “Віртуози фолку” в Києві збирає всіх шанувальників народної музики",
+   "url": "https://novynarnia.com/2018/11/03/festival-virtuozi-folku-u-kiyevi-zbiraye-vsih-shanuvalnikiv-narodnoyi/",
+   "date": "2018-11-03",
+   "topic": "مهرجانات",
+   "language": "ukr"
+  },
+  {
+   "source": "press-novamakedonija-com-mk",
+   "title": "Отворен 21. Скопје филм фестивал",
+   "url": "https://novamakedonija.com.mk/zivot/kultura/%d0%be%d1%82%d0%b2%d0%be%d1%80%d0%b5%d0%bd-21-%d1%81%d0%ba%d0%be%d0%bf%d1%98%d0%b5-%d1%84%d0%b8%d0%bb%d0%bc-%d1%84%d0%b5%d1%81%d1%82%d0%b8%d0%b2%d0%b0%d0%bb/",
+   "date": "2018-04-19",
+   "topic": "مهرجانات",
+   "language": "mkd"
+  },
+  {
+   "source": "press-novamakedonija-com-mk",
+   "title": "Добрата музика е достапна за сите на „Skopje Street Music Festival 2018“",
+   "url": "https://novamakedonija.com.mk/zivot/magazin/%d0%b4%d0%be%d0%b1%d1%80%d0%b0%d1%82%d0%b0-%d0%bc%d1%83%d0%b7%d0%b8%d0%ba%d0%b0-%d0%b5-%d0%b4%d0%be%d1%81%d1%82%d0%b0%d0%bf%d0%bd%d0%b0-%d0%b7%d0%b0-%d1%81%d0%b8%d1%82%d0%b5-%d0%bd%d0%b0-skop/",
+   "date": "2018-06-22",
+   "topic": "مهرجانات",
+   "language": "mkd"
+  },
+  {
+   "source": "press-abidjantv-net",
+   "title": "Abidjan: Hébergeur officiel des feux d’artifice du 31 décembre, bouquet final du festival.",
+   "url": "https://abidjantv.net/art-et-culture/abidjan-hebergeur-officiel-des-feux-dartifice-du-31-decembre-bouquet-final-du-festival/",
+   "date": "2018-12-30",
+   "topic": "فعاليات",
+   "language": "fra"
+  },
+  {
+   "source": "press-vijesti-me",
+   "title": "Umjetnost otiska i kultura kontinuiteta: Treće izdanje Internacionalne izložbe grafike malog formata - Crna Gora 2026.",
+   "url": "https://www.vijesti.me/vijesti/kultura/843377/umjetnost-otiska-i-kultura-kontinuiteta-trece-izdanje-internacionalne-izlozbe-grafike-malog-formata-crna-gora-2026",
+   "date": "2026-12-26",
+   "topic": "فعاليات",
+   "language": "srp"
+  },
+  {
+   "source": "press-eldia-com-do",
+   "title": "Nueve cortometrajes del cortometrajes 90 Segundos para Incluir, son premiados",
+   "url": "https://eldia.com.do/nueve-cortometrajes-del-festival-90-segundos-para-incluir-son-premiados/",
+   "date": "2026-12-16",
+   "topic": "تكريم",
+   "language": "spa"
+  },
+  {
+   "title": "Lions Club donates spectacles to residents of two elderly homes",
+   "url": "https://nation.sc/articles/33730/lions-club-donates-spectacles-to-residents-of-two-elderly-homes",
+   "source": "press-nation-sc",
+   "date": "2026-12-26",
+   "topic": "تبرعات",
+   "language": "eng"
+  },
+  {
+   "title": "Christmas sermons call for faith, love, and generosity",
+   "url": "https://nation.sc/articles/33738/christmas-sermons-call-forfaith-love-and-generosity",
+   "source": "press-nation-sc",
+   "date": "2026-12-26",
+   "topic": "مناسبات دينية",
+   "language": "eng"
+  },
+  {
+   "title": "Arzobispo Ulloa pide una Navidad de esperanza y solidaridad en medio de las dificultades que enfrenta Panamá",
+   "url": "https://www.panamaamerica.com.pa/sociedad/arzobispo-ulloa-pide-una-navidad-de-esperanza-y-solidaridad-en-medio-de-las-dificultades-que-enfrenta-panama-1283862",
+   "source": "press-panamaamerica-com-pa",
+   "date": "2026-12-24",
+   "topic": "تكافل",
+   "language": "spa"
+  },
+  {
+   "title": "Scholarship gap grounds student’s pilot dream",
+   "url": "https://www.fijitimes.com.fj/scholarship-gap-grounds-students-pilot-dream/",
+   "source": "press-fijitimes-com-fj",
+   "date": "2026-12-23",
+   "topic": "منح دراسية",
+   "language": "eng"
+  },
+  {
+   "source": "press-amigoe-cw",
+   "title": "إعلان استئناف الدراسة في كوراساو يوم الاثنين 7 يناير",
+   "url": "https://archive.org/details/AMIGOE-1884-01-05/page/n2/mode/1up",
+   "date": "1884-01-05",
+   "topic": "تعليم",
+   "language": "nld",
+   "issue": "Amigoe di Curacao (5 Januari 1884)",
+   "term": "School",
+   "page": 3
+  },
+  {
+   "source": "press-fijitimes-com-fj",
+   "title": "أول خرّيج دكتوراه في كلية المحيط الهادئ اللاهوتية بمناسبة يوبيلها الذهبي",
+   "url": "https://archive.org/details/ptcfijitimesadvertisingsupplementapril2015_201908/page/n1/mode/1up",
+   "date": "2015-04-24",
+   "topic": "تخرّج",
+   "language": "eng",
+   "issue": "The Fiji Times · Pacific Theological College advertising supplement",
+   "page": 2,
+   "term": "graduate"
+  },
+  {
+   "source": "press-ennaharonline-com",
+   "url": "https://www.ennaharonline.com/%d8%a7%d9%86%d8%b7%d9%84%d8%a7%d9%82-%d8%a7%d9%84%d8%a8%d8%b7%d9%88%d9%84%d8%a9-%d8%a7%d9%84%d9%88%d8%b7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%b4%d8%aa%d9%88%d9%8a%d8%a9-%d9%84%d9%84%d8%b3%d8%a8%d8%a7/",
+   "date": "2026-12-26",
+   "title": "انطلاق البطولة الوطنية الشتوية للسباحة",
+   "topic": "رياضة مجتمعية",
+   "language": "ara"
+  },
+  {
+   "source": "press-luxtimes-lu",
+   "url": "https://www.luxtimes.lu/luxembourg/christmas-on-the-maternity-ward-how-a-midwife-spends-the-holidays/166615913.html",
+   "date": "2026-12-25",
+   "title": "Christmas on the maternity ward: how a midwife spends the holidays",
+   "topic": "مناسبات اجتماعية",
+   "language": "eng"
+  },
+  {
+   "source": "press-independent-co-ug",
+   "url": "https://www.independent.co.ug/from-conversation-to-community-connie-nankya-to-host-inaugural-womens-fireplace-for-healing-connection-and-transformation/",
+   "date": "2026-12-16",
+   "title": "From Conversation to Community: Connie Nankya to host inaugural Women’s Fireplace for Healing, Connection and Transformation",
+   "topic": "لقاءات مجتمعية",
    "language": "eng"
   }
  ]
