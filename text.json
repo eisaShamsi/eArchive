@@ -25353,26 +25353,289 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-89",
+   "volumes": [
+    [
+     "bombay",
+     "1880GazetteerOfBombayPresidencyVol12Khandesh353D",
+     "BK 0353 -Gazetteer of Bombay Presidency -Vol 12 -Khandesh",
+     "1880",
+     654
+    ],
+    [
+     "bombay",
+     "1880GazetteerOfBombayPresidencyVol5KutchPalanpurAndMahikantha346D",
+     "BK 0346 -Gazetteer of Bombay Presidency -Vol 5 -Kutch, Palanpur and Mahikantha",
+     "1880",
+     498
+    ],
+    [
+     "bombay",
+     "1880GazetteerOfTheBombayPresidency185D",
+     "BK 0185 -Gazetteer of the Bombay Presidency -Vol V -Cutch (Kutch), Palanpur and Mahikantha",
+     "1880",
+     480
+    ],
+    [
+     "bombay",
+     "1882GazetteerOfBombayPresidencyThanaVol13348D",
+     "BK 0348 -Gazetteer of Bombay Presidency -Thana -Vol 13",
+     "1882",
+     784
+    ],
+    [
+     "bombay",
+     "1884GazetteerByBombayPresidencyVol8Kathiawar349D",
+     "BK 0349 -Gazetteer By Bombay Presidency -Vol 8 -Kathiawad",
+     "1884",
+     758
+    ],
+    [
+     "bombay",
+     "1886GazetteerOfTheBombayPresidencyVol24Kolhapur351D",
+     "BK 0351 -Gazetteer of the Bombay Presidency -Vol 24 -Kolhapur",
+     "1886",
+     447
+    ],
+    [
+     "bombay",
+     "1896GazetteerOfTheBombayPresidencyVol1Part1HistoryOfGujarat354D",
+     "BK 0354 -Gazetteer of the Bombay Presidency -Vol 1 Part 1 -History of Gujarat",
+     "1896",
+     635
+    ],
+    [
+     "bombay",
+     "1899GazetteerOfTheBombayPresidencyVol9Part2MusalmansParsis355D",
+     "BK 0355 -Gazetteer of the Bombay Presidency -Vol 9 Part 2 -Musalmans & Parsis",
+     "1899",
+     318
+    ],
+    [
+     "bombay",
+     "1899MuslimParsiOfGujaratGazetteerOfBombayPresidency108SelectPagesOnlyCleanD",
+     "BK 0108 -Muslim & Parsi of Gujarat -Gazetteer of Bombay Presidency -Vol IX -Part II -Relevant Pages",
+     "1899",
+     40
+    ],
+    [
+     "bombay",
+     "1901GazetteerOfTheBombayPresidencyVol9Part1Hindus358D",
+     "BK 0358 -Gazetteer of the Bombay Presidency -Vol 9 -Part 1 -Hindus",
+     "1901",
+     644
+    ],
+    [
+     "bombay",
+     "1904GazetteerOfBombayPresidencyVol27GeneralIndexFrom1873To1901359D",
+     "BK 0359 -Gazetteer of Bombay Presidency -Vol 27 -General Index from 1873 to 1901",
+     "1904",
+     428
+    ],
+    [
+     "bombay",
+     "bk1269",
+     "BK 1269 -Handbook of the Bombay Presidency",
+     "1881",
+     499
+    ],
+    [
+     "bombay",
+     "bk1282",
+     "BK 1282 -Bombay Presidency Gazetteer Volume 7 Baroda",
+     "1883",
+     656
+    ],
+    [
+     "bombay",
+     "bk1283",
+     "BK 1283 -Revised Lists of Antiquarian Remains in the Bombay Presidency",
+     "1885",
+     459
+    ],
+    [
+     "bombay",
+     "bk595",
+     "BK 0595 -Lists of the Antiquarian Remains in the Bombay Presidency -ASI",
+     "1885",
+     363
+    ],
+    [
+     "bombay",
+     "bk986",
+     "BK 0986 -Gazetteer of Bombay Presidency Vol IV Ahmedabad",
+     "1879",
+     380
+    ],
+    [
+     "bombay",
+     "bk992",
+     "BK 0992 -Gujarat SarvaSangrah (Gazetteer of Bombay Presidency Vol IV Ahmedabad in Gujarati)",
+     "1887",
+     556
+    ],
+    [
+     "bombay",
+     "dli.ernet.11430",
+     "Gazetteer Of The Bombay Presidency Vol-xxiii (1884)",
+     "1884",
+     711
+    ],
+    [
+     "bombay",
+     "dli.ernet.11517",
+     "Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol-i (1909)",
+     "1909",
+     622
+    ],
+    [
+     "bombay",
+     "dli.ernet.15017",
+     "Gazetteer Of The Bombay Presidency Vol-xxiii (1884)",
+     "1884",
+     711
+    ],
+    [
+     "bombay",
+     "dli.ernet.15104",
+     "Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol-i (1909)",
+     "1909",
+     622
+    ],
+    [
+     "bombay",
+     "dli.ernet.15105",
+     "Imperial Gazetteer Of India Provincial Series Bombay Presidency Vol-ii (1909)",
+     "1909",
+     695
+    ],
+    [
+     "bombay",
+     "dli.ernet.236316",
+     "Notes On Criminal Classes In The Bombay Presidency (1908)",
+     "1908",
+     387
+    ],
+    [
+     "bombay",
+     "dli.ernet.735",
+     "Notes on Criminal Classes in the Bombay Presidency (1908)",
+     "1908",
+     387
+    ],
+    [
+     "bombay",
+     "dli.ministry.11653",
+     "Criminal classes in the Bombay Presidency",
+     "1908",
+     394
+    ],
+    [
+     "bombay",
+     "evidencetakenint031903mbp",
+     "Evidence Taken In The Bombay Presidency Vol II",
+     "1927",
+     763
+    ],
+    [
+     "bombay",
+     "government-art-examination-notification-no.-951-and-no.-952.-the-bombay-governme_202504",
+     "Government Art Examination Notification No. 951 And No. 952. The Bombay Government Gazette, Part II, 1953",
+     "1953",
+     1
+    ],
+    [
+     "bombay",
+     "history-of-gujarat-gazetteer-of-bombay-presidency-1896",
+     "History of Gujarat (Gazetteer of Bombay Presidency 1896)",
+     "1896",
+     610
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.109796",
+     "Gazetteer Of The Bombay Presidency Vol. 18, Part. 3",
+     "1885",
+     510
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.72112",
+     "Index To The Selections From The Bombay Secretariat Vol I",
+     "1899",
+     122
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.98632",
+     "Gazetteer Of The Bombay Presidency Vol. 1, Part. 1",
+     "1896",
+     644
+    ],
+    [
+     "bombay",
+     "india.history.resource.106518",
+     "Bombay Presidency Branch of the Imperial Indian Relief Fund- Report and List of Subscribers, August 18, 1914 to December 31, 1915",
+     "1916",
+     367
+    ],
+    [
+     "bombay",
+     "india.history.resource.107507",
+     "Historical Geographical and Statistical Memoirs on the Province of Kattywar and on the Districts of Babriawar and Okhamundul (Selections from the Records of the Bombay Government, No. XXXVII.- New Series)",
+     "1856",
+     579
+    ],
+    [
+     "bombay",
+     "india.history.resource.109580",
+     "Papers relating to the Alleged Corruption of Officers of the Bombay Government",
+     "",
+     1599
+    ],
+    [
+     "bombay",
+     "india.history.resource.41613",
+     "Annual Administration and Progress Report on the Lunatic Asylums in the Bombay Presidency for the Year 1894",
+     "1895",
+     34
+    ],
+    [
+     "bombay",
+     "JkSL_parasara-dharma-samhita-parasara-smriti-vol-2-part-2-by-vaman-shastri-1906-bomba",
+     "Parasara Dharma Samhita ( Parasara Smriti) Vol 2 Part 2 By Vaman Shastri 1906 Bombay Government Central Book Depot",
+     "",
+     748
+    ],
+    [
+     "bombay",
+     "kathiawad-gujarat-bombay-gazetteer-1884-vol.-8",
+     "Kathiawad (Gujarat)",
+     "1884",
+     735
+    ],
+    [
+     "bombay",
+     "reportonadminis03statgoog",
+     "Report on the administration of the Bombay Presidency",
+     "1877",
+     771
+    ],
+    [
+     "bombay",
+     "sindh-under-bombay-presidency-aamir-mugheri-1",
+     "ABDULLAH HAROON IN BOMBAY LEGISLATIVE COUNCIL BY AAMIR MUGHERI",
+     "2023",
+     57
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
-  "1880GazetteerOfBombayPresidencyVol12Khandesh353D": 1798191905,
-  "1880GazetteerOfBombayPresidencyVol5KutchPalanpurAndMahikantha346D": 1798191905,
-  "1880GazetteerOfTheBombayPresidency185D": 1798191905,
-  "1882GazetteerOfBombayPresidencyThanaVol13348D": 1798191905,
-  "1884GazetteerByBombayPresidencyVol8Kathiawar349D": 1798191905,
-  "1886GazetteerOfTheBombayPresidencyVol24Kolhapur351D": 1798191905,
-  "1896GazetteerOfTheBombayPresidencyVol1Part1HistoryOfGujarat354D": 1798191905,
-  "1899GazetteerOfTheBombayPresidencyVol9Part2MusalmansParsis355D": 1798191905,
-  "1899MuslimParsiOfGujaratGazetteerOfBombayPresidency108SelectPagesOnlyCleanD": 1798191905,
-  "1901GazetteerOfTheBombayPresidencyVol9Part1Hindus358D": 1798191905,
-  "1904GazetteerOfBombayPresidencyVol27GeneralIndexFrom1873To1901359D": 1798191905,
-  "bk1269": 1798193685,
-  "bk1282": 1798193685,
-  "bk1283": 1798193685,
-  "bk595": 1798193685,
-  "bk986": 1798193685,
-  "bk992": 1798193685,
   "BombayGovernmentGazettePartV": 1798197203,
   "bombaypresidency0000hold": 1798197203,
   "1853-city-of-belleville-assessment-roll-coleman-ward": 1798200373,
@@ -25385,13 +25648,6 @@
   "2015.507633.-the-navayats-text": 1798202407,
   "48.-goudin-to-great-britain-war-office": 1798202407,
   "matsunami-0585a340-5f5d-7697-099d-80c46b9a82ea": 1798204418,
-  "dli.ernet.11430": 1798205986,
-  "dli.ernet.11517": 1798205986,
-  "dli.ernet.15017": 1798205986,
-  "dli.ernet.15104": 1798205986,
-  "dli.ernet.15105": 1798205986,
-  "dli.ernet.236316": 1798205986,
-  "dli.ernet.735": 1798205986,
   "dli.ministry.08143": 1798205986,
   "00-a.-i.-kuprin-nuvele-1957": 1798205986,
   "car_000289": 1798205986,
@@ -25400,7 +25656,6 @@
   "dli.ministry.10381": 1798208035,
   "dli.ministry.11538": 1798208035,
   "dli.ministry.11540": 1798208035,
-  "dli.ministry.11653": 1795702435,
   "dli.ministry.12652": 1798208035,
   "koten-00e1f95d-5bd4-0b85-403e-b0eb6cd422d4": 1798208035,
   "10.Psalter": 1798208035,
@@ -25413,22 +25668,18 @@
   "dli.ministry.18397": 1798209580,
   "dli.ministry.21451": 1798209580,
   "dli.ministry.21467": 1798209580,
-  "evidencetakenint031903mbp": 1795703980,
   "matsunami-08d8d249-a40a-6830-9929-541e6b3d5bae": 1798209580,
-  "government-art-examination-notification-no.-951-and-no.-952.-the-bombay-governme_202504": 1798211569,
   "frus1977-80v09": 1798211569,
   "1852-colleccao-das-leis-do-provincia-do-amazonas-tomo-1-parte-1": 1798211569,
   "10.-guido-melis-due-modelli-di-amministrazione-tra-liberalismo-e-fascismo": 1798211569,
   "00-a.-s.-puschin-boris-godunov-1953": 1798211569,
   "car_000290": 1798211569,
-  "history-of-gujarat-gazetteer-of-bombay-presidency-1896": 1798213185,
   "historyofgujartg54652gut": 1798213185,
   "frus-history": 1795707585,
   "koten-01466091-970c-4f8a-2e36-bfb0e88733c8": 1798213185,
   "11.Bible": 1798213185,
   "20220820_20220820_1034": 1798213185,
   "womans-era-1.2": 1798213185,
-  "in.ernet.dli.2015.109796": 1795710691,
   "matsunami-09c5b887-6418-673f-1252-392a47e61313": 1798216291,
   "car_000291": 1798216291,
   "1853-colecao-das-leis-da-provincia-do-amazonas-tomo-2-parte-1": 1798216291,
@@ -25437,16 +25688,11 @@
   "20260702_20260702_1410": 1798217021,
   "McGillLibrary-103412-265": 1798217021,
   "in.ernet.dli.2015.55989": 1798218014,
-  "in.ernet.dli.2015.72112": 1795712414,
-  "in.ernet.dli.2015.98632": 1795712414,
-  "india.history.resource.106518": 1795713123,
-  "india.history.resource.107507": 1795713123,
   "10PersianManuscriptj": 1798218723,
   "ms-108.865-72-combinepdf": 1798218723,
   "bdrc-W1FEMC010716": 1798218723,
   "populationsc18000001unit": 1798218723,
   "log0019_dispact": 1798218723,
-  "india.history.resource.109580": 1798219764,
   "adabalmuridinfia00unse": 1795714164,
   "asakusaokurabkat01": 1798219764,
   "micro_IA40242818_0006": 1798219764,
@@ -25498,7 +25744,6 @@
   "0e707176-1e98-4ba5-a37c-df4c174df358": 1798226943,
   "caras-y-caretas-n-4-29-octubre-1898": 1798226943,
   "1454c8dc-fa4b-4f23-8cfd-a5c206ccc1e8": 1798226943,
-  "india.history.resource.41613": 1795722578,
   "india.history.resource.41757": 1798228178,
   "india.history.resource.41761": 1798228178,
   "india.history.resource.41763": 1798228178,
@@ -25506,14 +25751,10 @@
   "india.history.resource.41807": 1798229612,
   "india.history.resource.92411": 1798230666,
   "india.history.resource.92536": 1798230666,
-  "JkSL_parasara-dharma-samhita-parasara-smriti-vol-2-part-2-by-vaman-shastri-1906-bomba": 1798230666,
-  "kathiawad-gujarat-bombay-gazetteer-1884-vol.-8": 1798230666,
   "lbg.582.16.tal.6004": 1798230666,
   "peasantsimperial0000char": 1798230666,
-  "reportonadminis03statgoog": 1795725066,
   "ReportOnTheAdministrationOfTheBombayPresidencyForTheYear191920": 1798230666,
   "ruralcreditinwes0000cata": 1798231789,
-  "sindh-under-bombay-presidency-aamir-mugheri-1": 1798231789,
   "sirgeorgearthurb0000shaw": 1798231789,
   "sourcematerialfo0000bomb": 1798231789,
   "sourcematerialfo3pt1bomb": 1798231789,
