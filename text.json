@@ -52731,6 +52731,986 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-138",
+   "volumes": [
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1904_n017_jan",
+     "La belga sonorilo - Numero 017, Januaro (1904)",
+     "",
+     16
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00014",
+     "Registre des professeurs. 1879 -1880",
+     "",
+     322
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsumma1945bank",
+     "Statistical summary, December 1944- November 1945",
+     "1945",
+     122
+    ],
+    [
+     "booksbylanguage_german",
+     "0-sammlung-zur-biblischen-heilung-von-krankheiten-wildehilde",
+     "Sammlung Zur Biblischen Heilung Von Krankheiten WildeHilde für Anfänger und Fortgeschrittene",
+     "",
+     1
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2018-05",
+     "Aakash Bhairab - Vol. 36, No. 6 - Jestha-Asar 2075 (May-June 2018)",
+     "2018",
+     8
+    ],
+    [
+     "cardiffuniversitycollection",
+     "arg111",
+     "Edward Thomas, March the 3rd, 23 Mar 1915",
+     "1915",
+     1
+    ],
+    [
+     "giuseppe-grosso-library",
+     "an-pugn-an-sel-capel-commedia-brillante-in-3-atti-di-v-bersezio",
+     "An pugn an sel capel.",
+     "1900",
+     54
+    ],
+    [
+     "booksbylanguage_german",
+     "0-sicherheitsbelehrung-physik-1",
+     "0 Sicherheitsbelehrung Physik 1",
+     "2026",
+     1
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2022-03",
+     "Altitude - Spring 2022",
+     "2022",
+     100
+    ],
+    [
+     "usnavalwarcollege",
+     "blueswordnavalwa00vlah",
+     "The blue sword : the Naval War College and the American mission, 1919-1941",
+     "1980",
+     232
+    ],
+    [
+     "libraryofvirginia",
+     "1939_Ceres",
+     "Mountaineer, The",
+     "1939",
+     114
+    ],
+    [
+     "booksbylanguage_german",
+     "0.-werte-mitburger-29.11.2020",
+     "0. Werte Mitbürger 29.11.2020",
+     "",
+     4
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2018-05",
+     "Prime - May 2018",
+     "2018",
+     124
+    ],
+    [
+     "toronto_public_library",
+     "5thregimentroyal00chamuoft",
+     "The 5th regiment : Royal Scots of Canada Highlanders : a regimental history",
+     "1904",
+     142
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-rbsc_isl_arabic-calligraphy_006-19408",
+     "[Qur'an]",
+     "1620",
+     2
+    ],
+    [
+     "booksbylanguage_german",
+     "00-429-buchhausen-der-verduner-altar-ocr-i_202109",
+     "00 429 Buchhausen, Der Verduner Altar OCR I",
+     "",
+     79
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-solomons-68",
+     "Solomons - Issue 68 (2015)",
+     "2015",
+     56
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0008",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 58, 24 March 1978",
+     "1978",
+     57
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.assembly.111.3_111__1954__vol_X__no_2",
+     "Assembly Proceedings: Official Report: West Bengal Legislative Assembly 1954 X 2",
+     "1954",
+     688
+    ],
+    [
+     "booksbylanguage_german",
+     "00-bucher-dp-till-eule",
+     "00 Bücher DP Till Eule",
+     "",
+     1
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no30",
+     "Lachyn No. 30 (April 2022)",
+     "2022",
+     43
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1884-04-05",
+     "Amigoe di Curacao (5 April 1884)",
+     "1884",
+     4
+    ],
+    [
+     "africanlibraries",
+     "acrosswildestafr01land",
+     "Across widest Africa : an account of the country and people of eastern, central and western Africa as seen during a twelve months' journey from Djibuti to Cape Verde",
+     "1907",
+     552
+    ],
+    [
+     "booksbylanguage_german",
+     "00-ziegler-1934-untersuchungen-zur-zur-septuaginta-des-buches-isaias",
+     "Untersuchungen zur Septuaginta des Buches Isaias",
+     "1934",
+     228
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2022-08",
+     "Uzbekistan Airways Inflight Magazine - August 2022 - No. 4",
+     "2022",
+     36
+    ],
+    [
+     "dulturk",
+     "anadoluinklabmca0001me",
+     "Anadolu inklab : mücahedat-i milliye hatrat, 1335-1339",
+     "1921",
+     94
+    ],
+    [
+     "osulotbc",
+     "assommuvar008800",
+     "Assommuvar",
+     "1923",
+     464
+    ],
+    [
+     "booksbylanguage_german",
+     "000-katalog-russisch-japanischer-krieg",
+     "Der Russisch-Japanische Krieg 1904/05 im Spiegel deutscher Bilderbogen",
+     "2005",
+     121
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2024-01",
+     "Tengri - January-February 2024 - No. 107",
+     "2024",
+     77
+    ],
+    [
+     "libraryofcongress_southasia",
+     "briefvocabularyi00ward",
+     "Brief vocabulary in English and Assamese, with rudimentary exercises ... By Mrs. S. R. Ward",
+     "1864",
+     128
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno6102hash",
+     "Kitāb-i haftah, no. 61-64",
+     "1963",
+     840
+    ],
+    [
+     "booksbylanguage_german",
+     "000-vortrag-die-evolutionsluge-joachim-zillmer-mysterien-zyklus-till-eule",
+     "Vortrag Die Evolutionslüge Joachim Zillmer Mysterien Zyklus Till Eule + Schlammflutvideo+schnelle Gesteinsbildung",
+     "",
+     5
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-island-skies-2026-02",
+     "Island Skies - 2026 - Issue 02",
+     "2026",
+     35
+    ],
+    [
+     "jcbportugalbrazil",
+     "alvarcomforadele00port",
+     "Alvará com força de ley sobre as assignaturas, e emolumentos, que os desembargadores de aggravos, e mais ministros das relações da Bahia, e Rio de Janeiro. : De 22 Novembro de 1754",
+     "1754",
+     6
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-24811",
+     "蝗蟲編",
+     "1911",
+     89
+    ],
+    [
+     "booksbylanguage_german",
+     "000000270234",
+     "ENERGIEFORSCHUNGSPROGRAMME WASSERSTOFF UND BRENNSTOFFZELLEN FÜR DIE JAHRE 2008-2011",
+     "2007",
+     35
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-safar-flyer-33",
+     "Safar Flyer Newsletter - No. 33 - Summer 2009",
+     "2009",
+     2
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761076858315",
+     "港九街道圖 : 包括港九新界旅遊勝地 / 製圖 鄺英才 ; 主編 何偉陸.",
+     "1971",
+     140
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4AESUP2020RES_1854",
+     "Revue des beaux-Arts : tribune des artistes. Vingt-quatrième année. Tome cinquième.",
+     "1854",
+     403
+    ],
+    [
+     "booksbylanguage_german",
+     "00000125_202605",
+     "Der Sprachführer für Eisenbahner (englisch)",
+     "1948",
+     44
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-la-gazelle-2013-01",
+     "La Gazelle - January-March 2013 - No. 51",
+     "2013",
+     140
+    ],
+    [
+     "kksu-ramtek-lib",
+     "AfPI_m-38-devalaya-gram-mahatmya-kavikulguru-kalidas-sanskrit-university-ramtek-collection_202201",
+     "M 38 Devalaya Gram Mahatmya Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     142
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "AmaruShatakaWithTikaGyananandaKaladhar560GhaAlm3Shlf4DevanagariKavya",
+     "Amaru Shataka With Tika Gyanananda Kaladhar 560 Gha Alm 3 Shlf 4 Devanagari Kavya",
+     "",
+     22
+    ],
+    [
+     "booksbylanguage_german",
+     "00000273bsb",
+     "Baierisches Kuenstler-Lexikon. 1: 1, Von A bis O : (mit dem Bildnisse Ihrer Majestät der Königin von Bayern)",
+     "1810",
+     266
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2024-q2",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q2 2024",
+     "2024",
+     39
+    ],
+    [
+     "bplarchindex",
+     "drawer-015-architect-na-paz",
+     "Drawer 015 Architect NA PAZ",
+     "",
+     936
+    ],
+    [
+     "nlmpublications",
+     "0036177.nlm.nih.gov",
+     "Conrad Gesner : physician, scholar, scientist, 1516-1565 : a quatercentenary exhibit held November-December 1965",
+     "1965",
+     32
+    ],
+    [
+     "booksbylanguage_german",
+     "00000274bsb",
+     "Baierisches Kuenstler-Lexikon. 2: 2, Von P. bis Z.",
+     "1810",
+     282
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.07.04e",
+     "朝鮮日報 1920.07.04e",
+     "1920",
+     4
+    ],
+    [
+     "jcbargentina",
+     "alcancelalegacio00unkn",
+     "Alcance a la legacion española. : La precipitacion con que VV.SS. partieron de este puerto me ha privado del gusto que habria tenido en presentarles los impresos que se acaban de recibir de Chile, .",
+     "1820",
+     2
+    ],
+    [
+     "jcbperu",
+     "alegacionenderec00vega",
+     "Alegacion en derecho en fauor de los catedraticos de teologia, y canones de la Real Vniuersidad desta ciudad de los Reyes del Piru: : para que siendo preuendados en la Santa Iglesia Metropolitana della; deuan gozar enteramente de ",
+     "1623",
+     34
+    ],
+    [
+     "booksbylanguage_german",
+     "00000279bsb",
+     "Baierisches Musik-Lexikon: Mit dem Bildnisse Ihrer Excellenz der Frau Gräfin von Montgelas ec.",
+     "1811",
+     450
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-25",
+     "Twiga - April-June 2025 - Issue 25",
+     "2025",
+     76
+    ],
+    [
+     "jcbhaiti",
+     "adressedelassemb00asse",
+     "Adresse de l'Assemblée provinciale du Nord de Saint-Domingue à ses commettans",
+     "1791",
+     8
+    ],
+    [
+     "jcbchile",
+     "almanakuordenaci00brom",
+     "Almanak, u Ordenacion del año de 1828 (que es bisiesto) y decimo-nono de nuestra libertad politica. : Presidelo la importantisima esplicacion de las indulgencias consecuente a la promesa hecha el año 25, de ilustrar sucesivamente ",
+     "1827",
+     20
+    ],
+    [
+     "booksbylanguage_german",
+     "00000280",
+     "Das gelehrte Baiern oder Lexikon aller Schriftsteller, welche Baiern im achtzehnten Jahrhunderte erzeugte oder ernährte. 1",
+     "1804",
+     328
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2025-01",
+     "Nkwazi - January-February 2025 - Issue 73",
+     "2025",
+     104
+    ],
+    [
+     "jcbcolombia",
+     "donantonioamaryb00newg",
+     "Don Antonio Amar y Borbon, Arguedas y Vallejo de Santa-Cruz, caballero profeso del Orden de Santiago, Gran Cruz de la Real y distinguida Española de Carlos III. teniente general de los reales exércitos, virey, gobernador y capitan",
+     "1809",
+     6
+    ],
+    [
+     "jcburuguay",
+     "elvirreyycapitan00rode",
+     "El virrey, y capitan general de las Provincias del Rio de la Plata a los habitantes de Montevideo, y de la Banda Oriental. : Despues que un decreto de justicia cortó las antíguas relaciones con la capital, y que declaró por rebeld",
+     "1811",
+     12
+    ],
+    [
+     "booksbylanguage_german",
+     "00000281",
+     "Lexikon verstorbener baierischer Schriftsteller des achtzehenten und neunzehenten Jahrhunderts. 1,1",
+     "1824",
+     347
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-81",
+     "Austral - September-October 2010 - No. 81",
+     "2010",
+     70
+    ],
+    [
+     "jcbvenezuela",
+     "manifestoquehace00vene",
+     "Manifesto que hace al mundo la confederacion de Venezuela en la America meridional, de la razones en que ha fundado su absoluta independencia de la España, y de qualquiera otra dominacion extrangera. : Formado, y mandado publicar ",
+     "1811",
+     48
+    ],
+    [
+     "jcbpuertorico",
+     "razondelosingres00ramr",
+     "Razon de los ingresos de las administraciones y receptorias de puertos de esta isla, : segun los estados remitidos à esta intendencia por sus respectivos empleados, por fin del mes de agosto ultimo",
+     "1813",
+     2
+    ],
+    [
+     "booksbylanguage_german",
+     "00000282",
+     "Lexikon verstorbener baierischer Schriftsteller des achtzehenten und neunzehenten Jahrhunderts. 1,2",
+     "1824",
+     383
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD22",
+     "Revista Crónicas de la Diversidad N.º 22 – Febrero 2022",
+     "",
+     40
+    ],
+    [
+     "jcbfrench",
+     "abrgchronologiqu00barr_9",
+     "Abrégé chronologique ou histoire des découvertes faites par les Européens dans les différentes parties du monde, : extrait des relations les plus exactes & des voyageurs les plus veridiques,",
+     "1766",
+     452
+    ],
+    [
+     "jcbindigenous",
+     "allerneustebesch01laws",
+     "Allerneuste Beschreibung der Provintz Carolina in West-Indien. : Samt einem Reise-Journal von mehr als Tausend Meilen unter allerhand indianischen Nationen. Auch einer accuraten Land-Carte und andern Kupfer-Stichen. Aus dem englis",
+     "1712",
+     398
+    ],
+    [
+     "booksbylanguage_german",
+     "00000283",
+     "Lexikon verstorbener baierischer Schriftsteller des achtzehenten und neunzehenten Jahrhunderts. 2,1",
+     "1825",
+     273
+    ],
+    [
+     "insurgencia-pmt",
+     "1976-revista-019-020",
+     "1976 - Insurgencia Popular 19-20 - Agosto",
+     "1976",
+     16
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "ceremonialinstru00",
+     "[Ceremonial instructions for witchcraft(?) in Arabic]",
+     "1600",
+     2
+    ],
+    [
+     "mss-muslim-world",
+     "harris_030",
+     "Šḥīmō",
+     "1794",
+     630
+    ],
+    [
+     "booksbylanguage_german",
+     "00000284",
+     "Lexikon verstorbener baierischer Schriftsteller des achtzehenten und neunzehenten Jahrhunderts. 2,2",
+     "1825",
+     256
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2015-07",
+     "Caribbean Beat - July/August 2015 - No. 134",
+     "2015",
+     116
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_13892500_000",
+     "Kitāb-i Surkhāb dar ʻilm-i raml",
+     "1528",
+     152
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0015",
+     "micro_IABDRC0001_0015",
+     "",
+     58
+    ],
+    [
+     "booksbylanguage_german",
+     "00000340bsb",
+     "Allgemeines Schriftsteller- und Gelehrten-Lexicon der Provinzen Livland, Esthland und Kurland. 1",
+     "1827",
+     643
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2024-01-morocco",
+     "Nawras - January-March 2024 (Morocco edition)",
+     "2024",
+     32
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0007_d_0013",
+     "kumara puranamu brahmottara",
+     "",
+     120
+    ],
+    [
+     "Bali",
+     "agem-ageman-pamangku-sad-kahyangan",
+     "Agem Ageman Pamangku Sad Kahyangan",
+     "",
+     55
+    ],
+    [
+     "booksbylanguage_german",
+     "00000341bsb",
+     "Allgemeines Schriftsteller- und Gelehrten-Lexicon der Provinzen Livland, Esthland und Kurland. 2",
+     "1829",
+     623
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_012_0560",
+     "هفته‌نامه نسیم جنوب، سال دوازدهم، شماره ۵۶۰، ۸ شهریور ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "georges-de-feure-1868-1943",
+     "Georges De Feure 1868-1943",
+     "1993",
+     108
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-002954379-19378",
+     "Grand trio pour le pianoforte, violin et violoncelle, oeuvre 93",
+     "1826",
+     37
+    ],
+    [
+     "booksbylanguage_german",
+     "00000432bsb",
+     "Allgemeines Schriftsteller- und Gelehrten-Lexicon der Provinzen Livland, Esthland und Kurland. 5",
+     "1859",
+     357
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-198",
+     "Msafiri - August-September 2026 - Issue 198",
+     "2026",
+     84
+    ],
+    [
+     "kingscollegelondon",
+     "b21291809_0008",
+     "Histoire de la médecine [electronic resource] : depuis son origine jusqu'au dix-neuvième siècle",
+     "1815",
+     522
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis15unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     212
+    ],
+    [
+     "booksbylanguage_german",
+     "00000447bsb",
+     "Bibliotheca Livoniae historica: systematisches Verzeichniss der Quellen und Hülfsmittel zur Geschichte Estlands, Livlands und Kurlands",
+     "1878",
+     627
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665870_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 22-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "nationalarchivesboston",
+     "551lorenzohricha00usci",
+     "551., Lorenzo H Richardson et al v. Baxter B, Noyes et al, USCC, October 1876",
+     "1876",
+     188
+    ],
+    [
+     "newjerseymaps",
+     "nj-official-map-1984-1985",
+     "New Jersey Official Highway Map and Guide (New Jersey & You … Perfect Together, State of New Jersey Official Transportation Map and Guide, 1984-1985)",
+     "1984",
+     17
+    ],
+    [
+     "booksbylanguage_german",
+     "0000063_202408",
+     "Handwritten letter from Rudolf Hess to Ilse Pröhl, Landsberg Fortress, 20 August 1924 [Original]",
+     "1924",
+     7
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39529-1.pdf",
+     "Газета Слонімская, 29 (29) 1997",
+     "",
+     4
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1034002",
+     "Edison Patent 1034002",
+     "1911",
+     1
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-10-02-01",
+     "Government Gazette British Columbia - Part II Regulations (October 02, 1958)",
+     "1958",
+     56
+    ],
+    [
+     "booksbylanguage_german",
+     "00000779bsb",
+     "Ottokars österreichische Reimchronik. 1",
+     "1890",
+     851
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20021117",
+     "HAMNET Bulletin 2002-11-17",
+     "2002",
+     4
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1916onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1916",
+     "1917",
+     446
+    ],
+    [
+     "wwi-pamphlets",
+     "analysisofbritis00nati",
+     "Analysis of British wartime reports on hours of work as related to output and fatigue ...",
+     "",
+     68
+    ],
+    [
+     "booksbylanguage_german",
+     "00001054bsb",
+     "Tabvlae Chronologicae, Oder Teutsche Chronologische Tabellen: Von Anfang der Welt, Bis Auf das jetzt-lauffende Jahr, Welche nicht nur Die Kayser- und damit verknüpfte Kirchen-Historie in sich fassen, Sondern auch die, Von allen Kö",
+     "1725",
+     105
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331944_mpeg21",
+     "De Curaçaosche courant 01-08-1846",
+     "1846",
+     4
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-CARIBISCH-DENKBOEK-CURACAO",
+     "Buki pa Pensa Karibense pa 4 i 5 di mei",
+     "2021",
+     74
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofaurorab1865auro",
+     "[Journal of the Aurora (Bark), out of New Bedford, Mass., mastered by James O. Aveline on a whaling voyage, 1865 Nov 14-1870 Nov 22]",
+     "1865",
+     358
+    ],
+    [
+     "booksbylanguage_german",
+     "00001071bsb",
+     "Johann Jacob Mosers Königlich-Preusischen Geheimen Raths, der Universität zu Franckfurt an der Oder Directoris und Professoris Juris Primarii Teutsches Staats-Recht. 51",
+     "1754",
+     329
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue01311811ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     16
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "1889dumbwaitersh00edwa",
+     "1889 dumb waiters and hand elevators",
+     "1889",
+     28
+    ],
+    [
+     "slmtradecatalogues",
+     "Armstrong7380",
+     "Price list of timber, moulding, joinery, turnery, builders' supplies / Armstrong & Royse Ltd.",
+     "1932",
+     38
+    ],
+    [
+     "booksbylanguage_german",
+     "00001180bsb",
+     "Acta imperii selecta: Urkunden deutscher Könige und Kaiser mit einem Anhange von Reichssachen. 2",
+     "1870",
+     470
+    ],
+    [
+     "java-government-gazette-user-uploads",
+     "ddd_010247542_mpeg21",
+     "Java government gazette 04-07-1812",
+     "1812",
+     8
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti16stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1941",
+     "1941",
+     396
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturalstat00unad",
+     "Agricultural statistics",
+     "1981",
+     606
+    ],
+    [
+     "booksbylanguage_german",
+     "00001183bsb",
+     "Supply without Burthen; Or Escheat vice Taxation: being a Proposal For A Saving In Taxes By An Extension of the Law of Escheat: Including Strictures on the Texes On Collateral Succession, Comprized in the Budget of 7th Dec. 1795 ;",
+     "1795",
+     85
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1977-04-01",
+     "Palestine, PLO Information Bulletin: April 1, 1977 (vol. 3, no. 5)",
+     "1977",
+     19
+    ],
+    [
+     "Ila-thiell-letters",
+     "1952-01-31-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1952",
+     2
+    ],
+    [
+     "kerala-archives",
+     "1-jan-1994",
+     "Malankarasabha 1994 January",
+     "",
+     38
+    ],
+    [
+     "booksbylanguage_german",
+     "00001185bsb",
+     "Freyheit und Eigenthum, abgehandelt in acht Gesprächen über die Beschlüsse der Französischen Nationalversammlung",
+     "1790",
+     97
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.08.18",
+     "大眾報 (澳門) 1942.08.18",
+     "1942",
+     2
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1939-1940",
+     "Report of the Board of Governors and of the President of the University of Alberta 1939-1940",
+     "1940",
+     37
+    ],
+    [
+     "californiastatelibrary",
+     "alietzsan1919unse",
+     "A. Lietz Company (San Francisco, Calif.)",
+     "",
+     622
+    ],
+    [
+     "booksbylanguage_german",
+     "00001211bsb",
+     "Heinrich Meyers Geschichte der bildenden Künste bei den Griechen: von ihrem Ursprunge bis zum höchsten Flor. 1",
+     "1824",
+     369
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1898-12-17_N_11",
+     "Caras y Caretas (Buenos Aires) 11",
+     "1898",
+     24
+    ],
+    [
+     "state_library_mass",
+     "1stto12thannualr00mass",
+     "1st to 12th Annual Reports of the Trustees of the State Reform School (1847-1858)",
+     "",
+     654
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "1978-structural-investigation",
+     "Final report structural investigation 1845-1902 Capitol building Tallahassee, Florida",
+     "1978",
+     118
+    ],
+    [
+     "booksbylanguage_german",
+     "00001213bsb",
+     "Johann Matthias Schröckhs öffentlichen Lehrers der Geschichte zu Wittenberg Lehrbuch der allgemeinen Weltgeschichte zum Gebrauche bey dem ersten Unterrichte der Jugend: nebst einem Anhange der Sächsischen und Brandenburgischen Ges",
+     "1777",
+     292
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.09.25-30",
+     "Il Corriere della Somalia del 25-30 settembre 1950",
+     "1950",
+     24
+    ],
+    [
+     "landsbokasafn",
+     "AdfinningvidEine000207756v0JonReyk",
+     "Aðfinning við Eineygða Fjölnir",
+     "1839",
+     38
+    ],
+    [
+     "bulac",
+     "ARC.BLO.22",
+     "École des langues orientales. Prêt des livres. N° 3",
+     "1900",
+     463
+    ],
+    [
+     "booksbylanguage_german",
+     "00001264bsb",
+     "Force d'Europe: oder Die Merckwürdigst- und Fürnehmste Vestungen, Staette ... in Europa, in 200 Grundrissen",
+     "1726",
+     206
+    ],
+    [
+     "nz-beekeeping",
+     "1916_09_nzbkpr",
+     "NZ Beekeeper magazine - September 1916",
+     "1916",
+     20
+    ],
+    [
+     "sciencespo",
+     "2021-iepp-0021-marchal-roland",
+     "Le Soudan, sociologie politique d’un régime islamiste",
+     "2021",
+     409
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-31",
+     "«Il Popolo Trentino» - 31 luglio 1946",
+     "1946",
+     2
+    ],
+    [
+     "booksbylanguage_german",
+     "00001268bsb",
+     "Atlas Curieux oder Neuer und Compendieuser Atlas: in welchem ausser den General-Land-Charten von America, Africa, Asia und Europa, und der in letzterem gelegenen Reichen und Ländern, sehr viele Speciale von besondern Provincien un",
+     "1716",
+     218
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2007-vol5-en",
+     "Wings of Oman - Volume 5, 2007",
+     "2007",
+     32
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1234651",
+     "Guida della 17. Biennale 1930",
+     "1930",
+     153
+    ],
+    [
+     "opallibriantichi",
+     "CommediaIngratitudineOttonajoOpal",
+     "Commedia della ingratitudine (Giovan Battista Ottonajo)",
+     "1526",
+     73
+    ],
+    [
+     "booksbylanguage_german",
+     "00001271bsb",
+     "Die wahre Grund-Regle[n] Nach Welchen die Kinder Christlich sollen aufferzogen werden: Enthalten in einem Send-Schreiben, Worinnen auch die Vornehmste Grund-Sätz deß Glaubens und Christlichen Wandels aller Arth Menschen zum Behuff",
+     "1711",
+     73
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110416_0029",
+     "Diario de Valencia 1911-04-16",
+     "1911",
+     4
+    ],
+    [
+     "ocul_govinfocommunity",
+     "aerialphotograph00onta",
+     "Aerial photography & other aids to mapping",
+     "1979",
+     106
+    ],
+    [
+     "YorkUniversity",
+     "1777essayconcern03lockuoft",
+     "An essay concerning human understanding : in four books",
+     "1777",
+     392
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -53131,6 +54111,7 @@
   "11757663-r-15-c-136": 1798315999,
   "00TexteDeCandide": 1798315999,
   "00analytics": 1798315999,
-  "bertozzi-6-prot-m-famiglie-nobili": 1798315999
+  "bertozzi-6-prot-m-famiglie-nobili": 1798315999,
+  "0-52_20210312": 1798316994
  }
 }
