@@ -575,6 +575,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 86.83
+  },
+  {
+   "name": "set-72",
+   "source": "toronto",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 60.75
   }
  ],
  "sources": {
@@ -595,10 +603,10 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IklNVF8xOTU2MDMxNjAxIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik1jR2lsbExpYnJhcnktbWNnaWxsLWRhaWx5LXY4MC1uMDA4LXNlcHRlbWJlci0xNy0xOTkwLTEzMjcyIn1d",
    "done": false,
    "total": 983021,
-   "count": 159985,
+   "count": 199985,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -831,5 +839,5 @@
    "excludedAds": 0
   }
  },
- "turn": 65
+ "turn": 67
 }
