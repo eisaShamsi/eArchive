@@ -38276,6 +38276,503 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-120",
+   "volumes": [
+    [
+     "booksbylanguage_spanish",
+     "0-50-poeta-a-leopoldo-alas-clarin",
+     "0' 50 poeta",
+     "1889",
+     37
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18840626",
+     "Victoria Daily Times (1884-06-26)",
+     "1884",
+     4
+    ],
+    [
+     "swedishnationalmuseums",
+     "1935.50.3Images",
+     "Hedin-samlingen, 1935.50.2001-3000, journalkort",
+     "",
+     480
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-66369-14-6",
+     "Leksykon idei wędrownych na słowiańskich Bałkanach, XVIII-XXI wiek. Tom 7. Klerykalizacja, konfesje, reformacja",
+     "2020",
+     212
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2006-vol3-en",
+     "Wings of Oman - Volume 3, 2006",
+     "2006",
+     32
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-010",
+     "Acta de la Comisión de Instrucción Primaria del Partido de Aguadilla.",
+     "1842",
+     1
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA011TercerCursoDic1949",
+     "Cuaderno UA 011 Tercer Curso Dic 1949",
+     "1949",
+     108
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-aby-18-dby-relatos-de-la-nueva-republica",
+     "Relatos de la Nueva República.",
+     "1999",
+     332
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110402_0016",
+     "Diario de Valencia 1911-04-02",
+     "1911",
+     4
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger50unse",
+     "AIMM Messenger",
+     "1983",
+     64
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-04.extraordinary-1029428",
+     "Rajasthan Gazette, 2019-04-04, Extraordinary, Part 4 (C)",
+     "2019",
+     1
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-aby-escuadron-del-infierno",
+     "Escuadrón del Infierno.",
+     "2018",
+     25
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1827_00036",
+     "Diario de Pernambuco 1827 00036",
+     "1827",
+     4
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1977-01-01",
+     "Palestine, PLO Information Bulletin: January 1, 1977 (vol. 3, no. 1)",
+     "1977",
+     51
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_1949_n010_okt",
+     "Boletín n010 (okt 1949)",
+     "1949",
+     8
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-aby-espiritu-constante",
+     "Espíritu constante.",
+     "2013",
+     13
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.27",
+     "民報 1945.10.27",
+     "1945",
+     2
+    ],
+    [
+     "jcbcuba",
+     "exerciciodelsant00prim",
+     "Exercicio del santo entierro de Christo.",
+     "1800",
+     24
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "1993-amha-selassie-proclamation-of-july-15-version-2-moa-anbessa-booklet",
+     "Amha Selassie's Proclamation of July 15, 1993 (Version 2: Moa Anbessa Booklet)",
+     "1993",
+     1
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-aby-piezas-de-repuesto",
+     "Piezas de repuesto.",
+     "1996",
+     29
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol10ano2mar1915",
+     "Philippine Journal of Science",
+     "1915",
+     77
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0881",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 11, 17 January 1978",
+     "1978",
+     20
+    ],
+    [
+     "giornale-di-roma",
+     "giornale-di-roma-1850-05-images",
+     "Giornale di Roma 1850-05",
+     "1850",
+     104
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-aislada-por-la-arena-en-tatooine",
+     "Aislada por la arena en Tatooine.",
+     "1997",
+     9
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_41_October-December1969_2161",
+     "Mozambique Revolution Number: 41 [October - December 1969]",
+     "",
+     52
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244502_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 27-02-1811",
+     "1811",
+     2
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo1065-Fichero-DptoII-DGID-n-812951a814250",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1065 - Fichero del Dpto II de la DGID nro 812951 a 814250",
+     "",
+     2508
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-chewie-y-la-nina-valiente",
+     "Chewie y la niña valiente",
+     "2018",
+     27
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-03-27",
+     "Vietnam Courier: March 27, 1967 (no. 103)",
+     "1967",
+     5
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85531417",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.12, Cz.23, № 1 (19 stycznia 1841)",
+     "1841",
+     8
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1851-11",
+     "Gazzetta Uffiziale di Venezia 1851-11",
+     "1851",
+     120
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-el-ganador-lo-pierde-todo",
+     "El ganador lo pierde todo.",
+     "2012",
+     63
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19290218",
+     "China Mail 1929-02-18",
+     "1929",
+     12
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1974EgyptArabic",
+     "Al-Ahram , 1974, Egypt, Arabic",
+     "",
+     8
+    ],
+    [
+     "thejapanmagazine",
+     "jm-1913-1914-v4",
+     "Japan Magazine 1913-1914 v4",
+     "1914",
+     814
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-el-ganador-lo-pierde-todo_202009",
+     "El ganador lo pierde todo.",
+     "2012",
+     63
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_018",
+     "Boletín Histórico del Ejército Uruguay 018",
+     "",
+     182
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450513N0011",
+     "La Época 18450513",
+     "1845",
+     4
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19322",
+     "El Deber. Edición N° 19322 de 9 de Diciembre de 2018.",
+     "2018",
+     32
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-muerte-en-los-pozos-de-esclavos-de-lorrd",
+     "Muerte en los Pozos de Esclavos de Lorrd.",
+     "2009",
+     18
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_006",
+     "Gazeta Krakowska. 1796, nr 6",
+     "1796",
+     8
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1010",
+     "The Portugal News - Issue 1010",
+     "2009",
+     56
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996890_mpeg21",
+     "Bataviasche courant 02-11-1816",
+     "1816",
+     8
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-prioridad-x",
+     "Prioridad X",
+     "1997",
+     10
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-24-15-dec.-1935",
+     "Romania Crestina Anul I, Nr. 24, 15 Dec. 1935",
+     "",
+     4
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1942.01.21",
+     "華僑報 (澳門) 1942.01.21",
+     "1942",
+     2
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.08.14",
+     "大眾報 (澳門) 1942.08.14",
+     "1942",
+     2
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-relatos-de-galaxy-guide-1-a-new-hope",
+     "Galaxy Guide 1: A New Hope: Relatos Recopilados",
+     "1989",
+     27
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2016-11-sharjah",
+     "Nawras - November 2016 (Sharjah edition)",
+     "2016",
+     51
+    ],
+    [
+     "lshtmlibrary",
+     "b21351612",
+     "The naturalist on the river Amazons [electronic resource] : a record of adventures, habits of animals, sketches of Brazilian and Indian life, and aspects of nature under the equator during eleven years of travel",
+     "1892",
+     502
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001931507-361487",
+     "隸篇 十五卷續十五卷再續十五卷 第1冊",
+     "1838",
+     67
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-sw-st-huyendo-del-imperio",
+     "Huyendo del Imperio.",
+     "1999",
+     45
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1987LebanonArabic",
+     "Al-Anwar , 1987, Lebanon, Arabic",
+     "",
+     12
+    ],
+    [
+     "nationallibraryofscotland",
+     "abstractsofproce00geol",
+     "Abstracts of the proceedings of the Geological Society of London",
+     "1952",
+     14
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0011",
+     "FBIS Daily Report: Middle East & North Africa, Tables of Contents, Vol. V No. 11, 17 January 1978",
+     "1978",
+     67
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-ultima-ronda-en-el-angulo-cero",
+     "Última ronda en el Ángulo Cero.",
+     "2015",
+     15
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1992JordanEnglish",
+     "Jordan Times , 1992, Jordan, English",
+     "",
+     8
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1197",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 113, 12 June 1987",
+     "1987",
+     59
+    ],
+    [
+     "arabicislamicbookscollection",
+     "AhmadAlmahdi",
+     "أحمد المهدي",
+     "",
+     320
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-dby-un-duro-invierno",
+     "Un duro invierno.",
+     "1995",
+     31
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_29_May1978_7966",
+     "٥ مارس [5 March] العدد [Number]: ٢٩ [29] [مايو ١٩٧٨] [May 1978]",
+     "",
+     5
+    ],
+    [
+     "jcbmexicoincunables",
+     "bullaconfirmatio00cath",
+     "Bulla confirmationis et nouae concessionis priuilegiorum omnium ordinum Mendicantium. : cum certis declarationibus decretis [et] inhibitio[n]ibus. S. D. N. D. Pij Papæ V. Motu p[ro]prio",
+     "1568",
+     34
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73935",
+     "Near East/North Africa Report No. 2002",
+     "1979",
+     194
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-disenando-la-libertad-stafford-beer",
+     "Beer, S. - Diseñando la libertad",
+     "",
+     85
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_011_0547",
+     "هفته‌نامه نسیم جنوب، سال یازدهم، شماره ۵۴۷، ۲۷ اردیبهشت ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "british-india-and-burma",
+     "1884-jusii-v13",
+     "Journal of the United Service Institution of India Volumes 13-15, 1884-87",
+     "1884",
+     1257
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1983-01-28",
+     "Al Fajr – Jerusalem Palestinian Weekly: January 28, 1983 (no. 143)",
+     "1983",
+     15
+    ],
+    [
+     "booksbylanguage_spanish",
+     "0-informe-iecah-msf-2019-2020",
+     "0 Informe IECAH MSF-E 2019 - 2020: Una Agenda Condicionada Por La Pandemia",
+     "2020",
+     120
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-186",
+     "Msafiri - August-September 2024 - Issue 186",
+     "2024",
+     84
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-11-24",
+     "The Japan Times 1865.11.24",
+     "1865",
+     4
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -38577,6 +39074,8 @@
   "fanqienovel-7136709079229008911": 1798291759,
   "fanqienovel-7136720811850730511": 1798291759,
   "fanqienovel-7136794455390030856": 1798291759,
-  "AMIGOE-1884-03-15": 1798294339
+  "AMIGOE-1884-03-15": 1798294339,
+  "0-a-proposito-de-la-batalla-de-urica-fue-zaraza-quien-mato-a-boves": 1798295352,
+  "egyptian-gazette-1897-03-27": 1795789752
  }
 }
