@@ -447,6 +447,54 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 41.24
+  },
+  {
+   "name": "set-56",
+   "source": "booksbylanguage_arabic",
+   "count": 59997,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 77.33
+  },
+  {
+   "name": "set-57",
+   "source": "booksbylanguage_spanish",
+   "count": 50118,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 130.43
+  },
+  {
+   "name": "set-58",
+   "source": "booksbylanguage_russian",
+   "count": 22185,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 70.11
+  },
+  {
+   "name": "set-59",
+   "source": "wellcomelibrary",
+   "count": 72579,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 128.95
+  },
+  {
+   "name": "set-60",
+   "source": "booksbylanguage_german",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 41.09
+  },
+  {
+   "name": "set-61",
+   "source": "medicalheritagelibrary",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 81.91
   }
  ],
  "sources": {
@@ -514,10 +562,10 @@
    "excludedAds": 0
   },
   "wellcomelibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIzMDQxNTg2eF8wMDAxIn1d",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 192578,
-   "count": 120000,
+   "count": 192579,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -538,10 +586,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_arabic": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkFBc2taYWQtMDE4MDAwMyJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVMc2hhbmRhd2lseTAwMDMifV0=",
    "done": false,
    "total": 591360,
-   "count": 279919,
+   "count": 339916,
    "updated": "2026-12-26",
    "excludedAds": 15
   },
@@ -583,10 +631,10 @@
    "excludedAds": 0
   },
   "medicalheritagelibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjM5MDAyMDEwOTE3NDM0Lm1lZC55YWxlLmVkdSJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyMTM1MTg1NSJ9XQ==",
    "done": false,
    "total": 372230,
-   "count": 30000,
+   "count": 90000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -639,10 +687,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_spanish": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImVucmlxX2NpZGNhbXBfYmRjZGNhcnZhbGhvXzE3MTMifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 110118,
-   "count": 60000,
+   "count": 110118,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -655,18 +703,18 @@
    "excludedAds": 0
   },
   "booksbylanguage_german": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjEwMjU0MzUzYnNiIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjEwNzEzNzExYnNiIn1d",
    "done": false,
    "total": 247149,
-   "count": 40000,
+   "count": 100000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
   "booksbylanguage_russian": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InBvcG92a3NnZ29maXRzZXJ5b2NoZXJraXBhcml6aDE5MzgifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 82185,
-   "count": 59999,
+   "count": 82184,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
