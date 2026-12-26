@@ -24786,6 +24786,160 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-85",
+   "volumes": [
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_007",
+     "Group Home Rule. A Reply to the NAS",
+     "1924",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-006",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     36
+    ],
+    [
+     "lbiarchives",
+     "adelejohnreganco1385unse",
+     "Adele and John Regan Collection",
+     "",
+     8
+    ],
+    [
+     "irishhistory",
+     "ancientmodernhis00marm",
+     "The ancient and modern history of the maritime ports of Ireland",
+     "1860",
+     738
+    ],
+    [
+     "usnavalwarcollege",
+     "battleforleytegu02bate",
+     "Battle for Leyte Gulf strategic and tactical analysis v.2",
+     "1955",
+     556
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "1956diarymarch200bras",
+     "1956 Diary. March 21, 1956 to February 1, 1957.",
+     "1956",
+     268
+    ],
+    [
+     "smithsonian",
+     "1968festivalofam00fest",
+     "1968 Festival of American Folklife",
+     "1968",
+     56
+    ],
+    [
+     "bplill",
+     "3melodiespourune00indy",
+     "3 melodies pour une voix avec accompagnement de piano",
+     "1870",
+     38
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungenausd03natu",
+     "Abhandlungen aus dem Gebiete der Naturwissenschaften",
+     "1846",
+     248
+    ],
+    [
+     "toronto_public_library",
+     "1914canadianfarm00torouoft",
+     "Canadian farm yearbook : a complete reference library and hand book for the farmer and stockman",
+     "1914",
+     348
+    ],
+    [
+     "canadianpamphlets",
+     "35000freehomeste00shee",
+     "35,000 free homesteads along Canadian Northern Railway",
+     "1912",
+     10
+    ],
+    [
+     "universityofglasgow",
+     "b21449284",
+     "A general, medical, and statistical history of the present condition of public charity in France : comprising a detailed account of all the establishments destined for the sick, the aged, and the infirm, for children and for lunat",
+     "1829",
+     616
+    ],
+    [
+     "ubclibrary",
+     "abbottsfarmorpra00tann",
+     "The Abbotts farm; or, Practice with science",
+     "1880",
+     288
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1804_Temple_A937",
+     "Temple",
+     "1804",
+     354
+    ],
+    [
+     "uconn_libraries",
+     "40yearmarchofrad00harb",
+     "40 year march of radio,",
+     "1943",
+     34
+    ],
+    [
+     "lincolncollection",
+     "1860lincolndebs100swin",
+     "1860--Lincoln ; Debs--1905 : a remarkable article written in 1895",
+     "1905",
+     4
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-131956-5241",
+     "[Line drawing of two lovers sharing tea]",
+     "1600",
+     2
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0007",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 7, 11 January 1978",
+     "1978",
+     55
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1193",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 109, 8 June 1987",
+     "1987",
+     61
+    ],
+    [
+     "arabicislamicbookscollection",
+     "Abdulhakim",
+     "د. عبد الحكيم البطالوي ونبوءاته",
+     "",
+     6
+    ],
+    [
+     "jcbmexicoincunables",
+     "artedelalenguame01moli",
+     "Arte de la lengua mexicana y castellana,",
+     "1571",
+     250
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -25014,6 +25168,9 @@
   "ms-103.-smith-f.-to-spalding-ph.": 1798249783,
   "0009-petre-ispirescu-zina-zinelor-1966": 1798249783,
   "1e12f0e4-e199-419d-a491-61132e8c3012": 1798252235,
-  "1890-1895-leis-decretos-e-resolucoes-tomo-1": 1798252235
+  "1890-1895-leis-decretos-e-resolucoes-tomo-1": 1798252235,
+  "nlc-892-001897085-316985": 1798256985,
+  "koten-0784f1c7-60d2-12de-050a-eb53eabc5def": 1798256985,
+  "16.Breviary": 1798256985
  }
 }
