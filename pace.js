@@ -11,6 +11,14 @@ const seed = [
   [1798147409, 164000],
 ];
 const number = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+// Reserve the endpoints for zero records and a fully matched source total.
+export function completionLabel(percent) {
+  const rounded = Number(percent.toFixed(2));
+  if (rounded === 100 && percent < 100) return ">99.99%";
+  if (rounded === 0 && percent > 0) return "<0.01%";
+  return rounded + "%";
+}
+
 export function pace(r, now = Date.now() / 1000) {
   let speed = "—",
     eta = "—";
@@ -25,6 +33,7 @@ export function pace(r, now = Date.now() / 1000) {
       (r.pages ? "صفحة" : "سجل") +
       (rate < 1 ? "/دقيقة" : "/ث");
   }
+  if (r.scanFinished && !done) return { speed, eta: "انتهى المسح" };
   if (!r.incremental || done) return { speed, eta };
   const history = r.samples || [];
   const samples = [...seed, ...history.filter((x) => x[0] > seed.at(-1)[0])];

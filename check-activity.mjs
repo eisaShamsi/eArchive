@@ -1,6 +1,16 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { measure, baseline } from "./activity.js";
+import { completionLabel, pace } from "./pace.js";
+assert.equal(completionLabel((96071 / 96072) * 100), ">99.99%");
+assert.equal(completionLabel(100), "100%");
+assert.equal(completionLabel(99.6386), "99.64%");
+assert.equal(completionLabel(0.001), "<0.01%");
+assert.equal(completionLabel(0), "0%");
+assert.equal(
+  pace({ kind: "subset", scanFinished: true, total: 96072, count: 96071 }).eta,
+  "انتهى المسح",
+);
 const through = 10 * 86400;
 const result = measure(
   {

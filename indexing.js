@@ -7,7 +7,7 @@ import { broadcastGroups, broadcastLink, broadcastMeta } from "./broadcast.js";
 import broadcasts from "./broadcasts.json" with { type: "json" };
 import collections from "./collections.json" with { type: "json" };
 import { specialties } from "./specialties.js";
-import { pace } from "./pace.js";
+import { completionLabel, pace } from "./pace.js";
 import { providers, countrySources, browseCountry } from "./global.js";
 import globalDocs from "./globalDocs.json" with { type: "json" };
 import { archives } from "./archives.js";
@@ -42,9 +42,12 @@ function rows(data, world) {
         : count === total
           ? "done"
           : count < total
-            ? "partial"
+            ? meta.done
+              ? "subset"
+              : "partial"
             : "subset";
     list.push({
+      scanFinished: meta.done,
       seconds: meta.seconds,
       pages: meta.pages,
       samples: meta.samples,
@@ -307,7 +310,7 @@ function line(r) {
   return `<tr><th scope="row">${href ? '<a rel="noopener noreferrer" target="_blank" href="' + esc(href) + '"><bdi>' + esc(r.name) + "</bdi></a>" : esc(r.name)}<small>${esc(r.info)}</small>${limits}</th>
  <td data-key="الحالة"><span class="state ${r.kind}">${labels[r.kind]}</span></td>
  <td data-key="الإجمالي">${fmt(r.total)}</td><td data-key="المفهرس">${fmt(r.count)}</td>
- <td data-key="الإنجاز">${percent === null ? "—" : '<span dir="ltr">' + Number(percent.toFixed(2)) + '%</span><progress aria-label="نسبة الإنجاز" max="100" value="' + percent + '"></progress>'}</td>
+ <td data-key="الإنجاز">${percent === null ? "—" : '<span dir="ltr">' + esc(completionLabel(percent)) + '</span><progress aria-label="نسبة الإنجاز" max="100" value="' + percent + '"></progress>'}</td>
  <td data-key="سرعة الفهرسة"><bdi>${esc(speed)}</bdi>${r.incremental && r.kind !== "done" ? "<small>الهدف اليومي 1,000,000 سجل</small>" : ""}</td>
  <td data-key="الاكتمال المتوقع"><bdi>${esc(eta)}</bdi></td>
  <td data-key="آخر تحديث"><bdi>${esc(r.updated || "—")}</bdi></td></tr>`;
