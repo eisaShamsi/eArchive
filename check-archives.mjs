@@ -58,7 +58,19 @@ try {
   await p.selectOption("#archiveCountry", "");
   assert.equal(await p.evaluate(() => document.body.scrollWidth), 360);
   await p.fill("#archiveFilter", "بومباي");
-  assert.equal(await p.locator(".archiveCard").count(), 1);
+  // Bombay also matches scholarly journals. Check the official archive and
+  // make sure unrelated institutions have been filtered out.
+  const bombay = p
+    .locator(".archiveCard")
+    .filter({ hasText: "Maharashtra State Archives" });
+  assert.equal(await bombay.count(), 1);
+  assert.equal(
+    await bombay.getByText("فتح الموقع").getAttribute("href"),
+    "https://mahaarchives.org/en/online-services/access-to-records/",
+  );
+  const names = await p.locator(".archiveCard h3").allTextContents();
+  assert.ok(names.includes("مجلة فرع بومباي للجمعية الآسيوية الملكية"));
+  assert.ok(!names.some((n) => n.includes("AGDA")));
   await p.fill("#archiveFilter", "المكتبة البريطانية");
   await p.fill("#archiveTerm", "عمان & Muscat");
   assert.equal(

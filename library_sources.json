@@ -30,5 +30,11 @@
   "booksbylanguage_portuguese": ["مجموعة الكتب باللغة البرتغالية", ""],
   "booksbylanguage_italian": ["مجموعة الكتب باللغة الإيطالية", ""],
   "booksbylanguage_japanese": ["مجموعة الكتب باللغة اليابانية", ""],
-  "booksbylanguage_chinese": ["مجموعة الكتب باللغة الصينية", ""]
+  "booksbylanguage_chinese": ["مجموعة الكتب باللغة الصينية", ""],
+  "booksbylanguage_dutch": ["مجموعة الكتب باللغة الهولندية", ""],
+  "booksbylanguage_polish": ["مجموعة الكتب باللغة البولندية", ""],
+  "booksbylanguage_vietnamese": ["مجموعة الكتب باللغة الفيتنامية", ""],
+  "booksbylanguage_tamil": ["مجموعة الكتب باللغة التاميلية", ""],
+  "booksbylanguage_indonesian": ["مجموعة الكتب باللغة الإندونيسية", ""],
+  "booksbylanguage_hebrew": ["مجموعة الكتب باللغة العبرية", ""]
 }

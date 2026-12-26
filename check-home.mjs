@@ -31,12 +31,11 @@ try {
       "#searchForm input",
       "#scope",
     ]) {
-      if (
-        !getComputedStyle(
-          document.querySelector(selector),
-        ).fontFamily.startsWith("Dubai")
-      )
-        throw Error(selector);
+      // The preceding currency face covers only three currency symbols.
+      const family = getComputedStyle(
+        document.querySelector(selector),
+      ).fontFamily.replace(/^"?Archive Currency"?,\s*/, "");
+      if (!family.startsWith("Dubai")) throw Error(selector);
     }
     await document.querySelector(".hero img").decode();
     const img = new Image();
@@ -45,6 +44,21 @@ try {
     ).backgroundImage.slice(5, -2);
     await img.decode();
   });
+  const guide = "https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.";
+  assert.equal(
+    await p
+      .getByRole("link", { name: "دليل المستخدم", exact: true })
+      .getAttribute("href"),
+    guide + "ar.md",
+  );
+  await p.click("#about");
+  assert.deepEqual(
+    await p
+      .locator('dialog .about a[href*="/docs/guide."]')
+      .evaluateAll((links) => links.map((link) => link.href)),
+    [guide + "ar.md", guide + "en.md"],
+  );
+  await p.click("#close");
   assert.equal(await p.locator(".domains button").count(), 6);
   await p.click("#showDomains");
   const extra = p.locator("#extraDomains button");

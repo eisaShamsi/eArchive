@@ -25,6 +25,11 @@ const codes = {
   ota: "ottoman العثمانية",
   hin: "hi hindi الهندية",
   dut: "nl nld dutch الهولندية",
+  pol: "pl polish البولندية",
+  vie: "vi vietnamese الفيتنامية",
+  tam: "ta tamil التاميلية",
+  ind: "id indonesian الإندونيسية",
+  heb: "he hebrew العبرية",
   swe: "sv swedish السويدية",
   fin: "fi finnish الفنلندية",
 };

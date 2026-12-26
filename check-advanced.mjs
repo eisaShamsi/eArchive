@@ -10,6 +10,17 @@ assert.ok(
   ),
 );
 assert.ok(!matches({ dateRange: "1960 - 1961" }, { to: "1959" }));
+for (const [language, name] of Object.entries({
+  dut: "Dutch",
+  pol: "Polish",
+  vie: "Vietnamese",
+  tam: "Tamil",
+  ind: "Indonesian",
+  heb: "Hebrew",
+})) {
+  assert.ok(matches({ language: name }, { language }));
+  assert.ok(!matches({ language: "English" }, { language }));
+}
 assert.notEqual(
   keyFor({ q: "x", language: "ara", scope: "all" }),
   keyFor({ q: "x", language: "eng", scope: "all" }),
@@ -54,7 +65,9 @@ try {
   assert.match(await p.innerText("#indexing tbody"), /100%/);
   await p.fill("#indexQuery", "");
   await p.selectOption("#indexMode", "link");
-  assert.equal(await p.locator("#indexing progress").count(), 0);
+  // External links have no completion percentage. The daily meter stays visible.
+  assert.equal(await p.locator("#indexing tbody progress").count(), 0);
+  assert.equal(await p.locator("#activity progress").count(), 1);
   await p.setViewportSize({ width: 1280, height: 850 });
   await p.click("#indexing [data-page]");
   await p.selectOption("#scope", "records");

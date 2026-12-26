@@ -42,17 +42,17 @@ npm ci
 npm run dev
 ```
 
-Open [localhost on port 3000](http://localhost:3000/). Keep the server running and use a second terminal for the tests. Browser tests expect Chromium at `/usr/bin/chromium` on Linux.
-
-```sh
-APP_URL=http://localhost:3000 npm test
-```
-
-Stop the development server to free port 3000. Build the static site in `dist/` and preview it at the same address.
+Open [localhost on port 3000](http://localhost:3000/). To test the production build, stop the development server to free port 3000. Build the static site and its partitioned search indexes in `dist/`, then start the preview server.
 
 ```sh
 npm run build
 npm run preview
+```
+
+Keep the preview server running and use a second terminal for the tests. Browser tests expect Chromium at `/usr/bin/chromium` on Linux.
+
+```sh
+APP_URL=http://localhost:3000 npm test
 ```
 
 ## Data branches
