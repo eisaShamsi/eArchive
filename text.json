@@ -24261,6 +24261,181 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-82",
+   "volumes": [
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno2901hash",
+     "Kitāb-i haftah, no. 29-32",
+     "1962",
+     860
+    ],
+    [
+     "jcbportugalbrazil",
+     "administracionge00peru",
+     "Administracion General de Alcabalas. Lima. Don ... ha pagado en la Tesorería general de esta Real Aduana .",
+     "2026",
+     6
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-24677",
+     "明治三十八年十二月 飼育日誌",
+     "1905",
+     21
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761076848738",
+     "歷史宣言 : 十五年的戰叫 / 編著 支聯會.",
+     "2004",
+     196
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4AESUP125RES_1864_1865",
+     "Revue de musique sacrée ancienne et moderne. Sixième année.",
+     "1864",
+     104
+    ],
+    [
+     "lshtmlibrary",
+     "b21351557",
+     "Reports of the Commission appointed by the Admiralty, the War Office, and the Civil Government of Malta for the investigation of Mediterranean fever [electronic resource]",
+     "1905",
+     992
+    ],
+    [
+     "edinburghcitylibraries",
+     "underpatronageof18291830prin",
+     "Under the patronage of Sir David Wedderburn, Bart., Postmaster-General for Scotland. The Post Office annual directory for 1829-30",
+     "1829",
+     344
+    ],
+    [
+     "kksu-ramtek-lib",
+     "ADbs_m-842-tattva-nirnay-of-naganatha-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 842 Tattva Nirnay Of Naganatha Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     14
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "AAryaSaptashatiVivaranamVishveshwar626GhaAlm3Shlf4DevanagariKavya",
+     "AArya Saptashati Vivaranam Vishveshwar 626 Gha Alm 3 Shlf 4 Devanagari Kavya",
+     "",
+     253
+    ],
+    [
+     "bplarchindex",
+     "drawer-007-architect-cop-dhi",
+     "Drawer 007 Architect COP DHI",
+     "",
+     998
+    ],
+    [
+     "nlmpublications",
+     "0030705.nlm.nih.gov",
+     "Medicine and the allied professions : sources of career information for students",
+     "1962",
+     16
+    ],
+    [
+     "jcbargentina",
+     "actamilitardelos00prov",
+     "Acta militar de los oficiales del segundo tercio civico en la noche del 1. de Julio presente",
+     "1816",
+     4
+    ],
+    [
+     "jcbperu",
+     "acusacionpronunc02mora",
+     "Acusacion pronunciada ante el Tribunal de Jurados de Lima",
+     "1833",
+     212
+    ],
+    [
+     "jcbhaiti",
+     "adresse00asse",
+     "Adresse",
+     "1791",
+     12
+    ],
+    [
+     "jcbchile",
+     "acusaciondelgobe00piei",
+     "Acusacion del gobernador de Melipilla ante la Suprema Corte de Justicia",
+     "1828",
+     6
+    ],
+    [
+     "jcbcolombia",
+     "colecciondedocum00brom",
+     "Coleccion de documentos importantes relativos a la muerte de S. E. el Libertador",
+     "1831",
+     58
+    ],
+    [
+     "jcburuguay",
+     "edictodelexcmose00rode",
+     "Edicto del excmo. señor virrey. : En virtud de un convenio del gobierno de Buenos-Ayres con esta superioridad, .",
+     "1811",
+     12
+    ],
+    [
+     "jcbvenezuela",
+     "elcongresogenera00colo_1",
+     "El Congreso General de Colombia ha venido en decretar y decreta lo siguiente. : Art. 1. Libertada por las armas de la República cualquiera provincia, ciudad ó lugar, deberán ser secuestradas y confiscadas todas las propiedádes ..",
+     "1822",
+     2
+    ],
+    [
+     "jcbecuador",
+     "loseditores00torr",
+     "Los editores",
+     "1827",
+     16
+    ],
+    [
+     "jcbpuertorico",
+     "habitantesdeesta00gonz",
+     "Habitantes de esta isla",
+     "1823",
+     2
+    ],
+    [
+     "jcbfrench",
+     "abrgchronologiqu00barr_10",
+     "Abrégé chronologique ou histoire des découvertes faites par les Européens dans les différentes parties du monde, : extrait des relations les plus exactes & des voyageurs les plus veridiques,",
+     "1766",
+     454
+    ],
+    [
+     "jcbindigenous",
+     "accountofrussian02coxe",
+     "Account of the Russian discoveries between Asia and America. : To which are added, the conquest of Siberia, and the history of the transactions and commerce between Russia and China.",
+     "1787",
+     506
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "almukhtarlilfatw00ibnb",
+     "al-Mukhtar lil Fatwa",
+     "",
+     214
+    ],
+    [
+     "mss-muslim-world",
+     "bv_055",
+     "Vaṣiyyet. وصيت",
+     "1784",
+     268
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
