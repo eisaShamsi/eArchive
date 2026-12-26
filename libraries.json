@@ -631,14 +631,118 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 76.21
+  },
+  {
+   "name": "set-79",
+   "source": "digitallibraryindia",
+   "count": 80000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 204.67
+  },
+  {
+   "name": "set-80",
+   "source": "toronto",
+   "count": 80000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 141.78
+  },
+  {
+   "name": "set-81",
+   "source": "europeanlibraries",
+   "count": 80000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 184.99
+  },
+  {
+   "name": "set-82",
+   "source": "americana",
+   "count": 80000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 134.89
+  },
+  {
+   "name": "set-83",
+   "source": "medicalheritagelibrary",
+   "count": 65000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 151.01
+  },
+  {
+   "name": "set-84",
+   "source": "fedlink",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 170.43
+  },
+  {
+   "name": "set-85",
+   "source": "biodiversity",
+   "count": 70000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 219.41
+  },
+  {
+   "name": "set-86",
+   "source": "booksbylanguage_dutch",
+   "count": 7806,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 17.75
+  },
+  {
+   "name": "set-87",
+   "source": "booksbylanguage_polish",
+   "count": 5884,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 16.51
+  },
+  {
+   "name": "set-88",
+   "source": "booksbylanguage_vietnamese",
+   "count": 8288,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 14.8
+  },
+  {
+   "name": "set-89",
+   "source": "booksbylanguage_tamil",
+   "count": 11229,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 30.32
+  },
+  {
+   "name": "set-90",
+   "source": "booksbylanguage_indonesian",
+   "count": 21960,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 48.2
+  },
+  {
+   "name": "set-91",
+   "source": "booksbylanguage_hebrew",
+   "count": 2707,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 1.79
   }
  ],
  "sources": {
   "digitallibraryindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjExNDIyOCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjI0NDkzIn1d",
    "done": false,
    "total": 577466,
-   "count": 180000,
+   "count": 260000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -651,18 +755,18 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik1jR2lsbExpYnJhcnktbWNnaWxsLWRhaWx5LXY4MC1uMDA4LXNlcHRlbWJlci0xNy0xOTkwLTEzMjcyIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImE1NTYyODI3MDBjaGFsdW9mdCJ9XQ==",
    "done": false,
    "total": 983021,
-   "count": 199985,
+   "count": 279985,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
   "europeanlibraries": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyOTcyMjg0NiJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIzMTkwODQxeCJ9XQ==",
    "done": false,
    "total": 790043,
-   "count": 200000,
+   "count": 280000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -682,10 +786,10 @@
    "excludedAds": 0
   },
   "biodiversity": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImphbWVzZ3JlaG5maWVsZDAwcmVobiJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InNjaWVudGlmaWNwcm9jZWU1MTg4Njg3cm95YSJ9XQ==",
    "done": false,
    "total": 286810,
-   "count": 185000,
+   "count": 255000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -706,18 +810,18 @@
    "excludedAds": 0
   },
   "fedlink": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFuZW1waXJpY2Fsc3R1ZHkxMDk0NTEwMzgyIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImZvcmVpZ25jcm9wc21hcms0MTh1bml0In1d",
    "done": false,
    "total": 393268,
-   "count": 200000,
+   "count": 260000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDMxMTI2NjU0In1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDMxNDA3OTA3In1d",
    "done": false,
    "total": 4169776,
-   "count": 194997,
+   "count": 274997,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -767,10 +871,10 @@
    "excludedAds": 0
   },
   "medicalheritagelibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyODg2NzQ5eCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIzMDI3MzQwNyJ9XQ==",
    "done": false,
    "total": 372230,
-   "count": 170000,
+   "count": 235000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -883,6 +987,54 @@
    "done": true,
    "total": 36627,
    "count": 36627,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_dutch": {
+   "cursor": "",
+   "done": true,
+   "total": 7806,
+   "count": 7806,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_polish": {
+   "cursor": "",
+   "done": true,
+   "total": 5884,
+   "count": 5884,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_vietnamese": {
+   "cursor": "",
+   "done": true,
+   "total": 8288,
+   "count": 8288,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_tamil": {
+   "cursor": "",
+   "done": true,
+   "total": 11229,
+   "count": 11229,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_indonesian": {
+   "cursor": "",
+   "done": true,
+   "total": 21960,
+   "count": 21960,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_hebrew": {
+   "cursor": "",
+   "done": true,
+   "total": 2707,
+   "count": 2707,
    "updated": "2026-12-26",
    "excludedAds": 0
   }
