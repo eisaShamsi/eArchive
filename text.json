@@ -24611,6 +24611,181 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-84",
+   "volumes": [
+    [
+     "cardiffuniversitycollection",
+     "arg102",
+     "Edward Thomas, March, 5 Dec 1914",
+     "1914",
+     2
+    ],
+    [
+     "kerala-archives",
+     "03prathyasakiranangal",
+     "പ്രത്യാശാകിരണങ്ങള്‍ / ഡീക്കന്‍ കെ. എ. ജോര്‍ജ്",
+     "1982",
+     92
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1931-1932",
+     "Report of the Board of Governors of the University of Alberta 1931-1932",
+     "1932",
+     56
+    ],
+    [
+     "californiastatelibrary",
+     "acmewash00unse",
+     "Acme Washing Machine Company (Columbus, Ohio)",
+     "",
+     12
+    ],
+    [
+     "state_library_mass",
+     "16thto22ndannual00mass",
+     "16th to 22nd Annual Report of Commissioners on Inland Fisheries and Game of Massachusetts (1881-87)",
+     "",
+     658
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "1960FavoriteSeafoods",
+     "Florida's Favorite Seafoods",
+     "1960",
+     64
+    ],
+    [
+     "landsbokasafn",
+     "ActaYfirrettarin000817009v0YfirReyk",
+     "Acta Yfirréttarins á Íslandi fyrir árin 1768-1772.",
+     "1801",
+     100
+    ],
+    [
+     "bulac",
+     "ARC.BLO.15",
+     "Ancien Fonds. Catalogue méthodique. Section XV. Cartes et plans",
+     "1872",
+     7
+    ],
+    [
+     "sciencespo",
+     "2020-iepp-0038-keene-jean-louis",
+     "Essays on political economy and development",
+     "2020",
+     237
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-20",
+     "«Il Popolo Trentino» - 20 luglio 1946",
+     "1946",
+     2
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1018545",
+     "De' santi fratelli martiri Felice e Fortunato protettori di Chioggia e delle loro reliquie Dissertazione di monsignor Giannagostino Gradenigo gia vescovo della medesima citta e poi di Ceneda ...",
+     "1808",
+     48
+    ],
+    [
+     "opallibriantichi",
+     "AristippiaAnonimoOpal",
+     "Comedia chiamata Aristippia (unknown author)",
+     "1524",
+     69
+    ],
+    [
+     "ocul_govinfocommunity",
+     "accesstaskforceo00cumm",
+     "Access! : Task Force on Access to Professions and Trades in Ontario",
+     "1989",
+     564
+    ],
+    [
+     "YorkUniversity",
+     "1741essayconcern01lockuoft",
+     "An essay concerning human understanding : in four books",
+     "1741",
+     418
+    ],
+    [
+     "ncsulibraries",
+     "administrationof00jone",
+     "The administration of industrial enterprises : with special reference to factory practice",
+     "1922",
+     456
+    ],
+    [
+     "bibliotecafedericianafano",
+     "21_C_VI_10_33",
+     "Storia municipale: osservazioni critiche e opinamenti sullo stemma della città di Fano, il tempio della Fortuna e la Basilica di Vitruvio",
+     "1874",
+     28
+    ],
+    [
+     "dulhom",
+     "addressesessays00lyds",
+     "Addresses and essays",
+     "1892",
+     316
+    ],
+    [
+     "carletonlibrary",
+     "alternateroutesc07alte",
+     "Alternate Routes: A Critical Review, Vol. 7, 1984",
+     "1984",
+     186
+    ],
+    [
+     "dulutl",
+     "adventuresinmoon00russ",
+     "Adventures in the moon, and other worlds",
+     "1836",
+     462
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv010p2bulloch",
+     "The Crutched Friars; Part I",
+     "1950",
+     18
+    ],
+    [
+     "pacifica",
+     "aprifolio1994kpfkrich",
+     "KPFK folio",
+     "1960",
+     8
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "agatephysicalpro08farr",
+     "Agate : physical properties and origin, archaeology and folk-lore",
+     "1927",
+     66
+    ],
+    [
+     "johnmkellyrare",
+     "abrgduvoyag02bart",
+     "Abrégé du Voyage du jeune Anacharsis en Grèce : dans le milieu du quatrième siècle avant l'ère vulgaire",
+     "1806",
+     568
+    ],
+    [
+     "fanfulla",
+     "bncr-to-00184052-1872-07-images",
+     "Fanfulla 1872-07",
+     "1872",
+     124
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
