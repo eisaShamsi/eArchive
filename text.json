@@ -31073,6 +31073,503 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-104",
+   "volumes": [
+    [
+     "booksbylanguage_urdu",
+     "0-118revised-2020b",
+     "نسب نامہ سادات بجنور",
+     "2020",
+     118
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18840618",
+     "Victoria Daily Times (1884-06-18)",
+     "1884",
+     4
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-06-23_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-06-23, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-02.extraordinary-1029418",
+     "Rajasthan Gazette, 2019-04-02, Extraordinary, Part 4 (C)",
+     "2019",
+     4
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-1_20231125",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 1",
+     "",
+     64
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1976-11-15",
+     "Palestine, PLO Information Bulletin: November 15, 1976 (vol. 2, no. 7)",
+     "1976",
+     15
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_1949_n007_jul",
+     "Boletín n007 (jul 1949)",
+     "1949",
+     8
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_007",
+     "Boletín Histórico del Ejército Uruguay 007",
+     "",
+     112
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-1_20240301",
+     "0 عقیدہ ختم نبوت اور صدر الشریعہ رحمۃ اللہ علیہ 1",
+     "",
+     21
+    ],
+    [
+     "jcbcuba",
+     "elmensageropolti00hava",
+     "El Mensagero político económico-literario de la Habana",
+     "1809",
+     18
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "1992-amha-selassie-letter-to-clinton-november-6",
+     "Amha Selassie Letter to Clinton November 6 1992",
+     "1992",
+     2
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0879",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 9, 13 January 1978",
+     "1978",
+     11
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-1_20250516_20250516_2023",
+     "0 1سيناريو الإنقاذ الفني",
+     "",
+     10
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00372",
+     "Diário de Lisboa 1921-04-16: ano 1, n.º 9",
+     "1921",
+     8
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110326_0009",
+     "Diario de Valencia 1911-03-26",
+     "1911",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS000246_1911_009",
+     "Gazeta Krakowska z Korespondencyą Wyborczą. 1911, nr 9",
+     "1911",
+     4
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-1st-urdu-qaida-1992",
+     "0 1st Urdu Qaida 1992",
+     "",
+     36
+    ],
+    [
+     "sindh-library",
+     "san2020-104",
+     "ڀڳود گيتا- جئين آهي",
+     "1987",
+     234
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "alnafiahalwarifa00",
+     "al-Nafiʻah al-warifah ʻala Mazhab al-Imam. Abu-Hanifa",
+     "1682",
+     108
+    ],
+    [
+     "mss-muslim-world",
+     "bv_067",
+     "Syriac-English dictionary.",
+     "1800",
+     450
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-2_20231125",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 2",
+     "",
+     67
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_13604137_000",
+     "Līlāvatī",
+     "1711",
+     124
+    ],
+    [
+     "bplmedmss",
+     "lesditsmoraulsde00muba",
+     "Dits des philosophes. Le mireon aux pecheurs. Le livre Griseledis. Le mireon des pecheurs",
+     "1400",
+     212
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0009",
+     "micro_IABDRC0001_0009",
+     "",
+     133
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-2_20240816",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 2",
+     "",
+     67
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b0183_d_0497",
+     "candra rekha vilasa sabdamu",
+     "",
+     297
+    ],
+    [
+     "Bali",
+     "aedan-pedalangan-pewayangan-parwa-indik-wayang-bali",
+     "Aedan Pedalangan Pewayangan Parwa Indik Wayang Bali",
+     "",
+     30
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "de-keuze-van-vincent",
+     "De Keuze Van Vincent",
+     "2003",
+     323
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-3_20231125",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 3",
+     "",
+     95
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-002599991-19373",
+     "Richard Coeur-de-Lion : opéra-comique",
+     "1885",
+     176
+    ],
+    [
+     "kingscollegelondon",
+     "b21291809_0002",
+     "Histoire de la médecine [electronic resource] : depuis son origine jusqu'au dix-neuvième siècle",
+     "1815",
+     534
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis09unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     282
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-4_20240818",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 4",
+     "",
+     62
+    ],
+    [
+     "nationalarchivesboston",
+     "20williambarrett00usci",
+     "20., William Barrett et al v. John Hall et al, USCC, May 1819",
+     "1819",
+     52
+    ],
+    [
+     "newjerseymaps",
+     "nj-official-map-1972",
+     "New Jersey Official Highway Map and Guide (Official Map and Guide, 1972)",
+     "1972",
+     19
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-5_20231125",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 5",
+     "",
+     72
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1019440",
+     "Edison Patent 1019440",
+     "1908",
+     3
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-07-10-01",
+     "Government Gazette British Columbia - Part II Regulations (July 10, 1958)",
+     "1958",
+     67
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1908onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1908",
+     "1910",
+     310
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-8_20240818_202408",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 8",
+     "",
+     99
+    ],
+    [
+     "wwi-pamphlets",
+     "americainworldwa00unse",
+     "America in the World War :\"America fore\".",
+     "",
+     20
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-BEURS-NIEUWSBERICHTEN-1944-06-06",
+     "Beurs- & Nieuwsberichten (6 juni 1944; D-Day)",
+     "1944",
+     4
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofandrewh1908andr",
+     "[Journal of the Andrew Hicks (Bark), out of New Bedford, Mass., mastered by Charles A. Chace on a whaling voyage, 1908 Oct 14-1910 Aug 21]",
+     "1908",
+     408
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-9_20231125",
+     "0مجلّہ راہِ ہدایت شمارہ نمبر 9",
+     "",
+     100
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "165usesforcornel00corn",
+     "165 uses for Cornell wood board",
+     "1920",
+     16
+    ],
+    [
+     "slmtradecatalogues",
+     "Anaglypta37682",
+     "Anaglypta : with which is incorporated the best selection in high relief designs of \"Cordelova\", \"Cameoid\", and \"Salamander\" / [Wall Paper Manufacturers Ltd]",
+     "1924",
+     256
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti10stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1935",
+     "1935",
+     492
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0-kalma-e-toheed",
+     "0 Kalma E Toheed",
+     "",
+     67
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturalsta00unij",
+     "Agricultural statistics",
+     "1962",
+     740
+    ],
+    [
+     "Ila-thiell-letters",
+     "1951-10-26-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     5
+    ],
+    [
+     "booksbylanguage_urdu",
+     "0.1_20210828",
+     "المقصد الأسني في شرح أسماء الله الحسنى للغزالي وقف الدحيان",
+     "",
+     68
+    ],
+    [
+     "cardiffuniversitycollection",
+     "arg104",
+     "Edward Thomas, The Signpost, 7 Dec 1914",
+     "1914",
+     2
+    ],
+    [
+     "kerala-archives",
+     "053-kongad-manifesto-2021udf",
+     "2021 - കോങ്ങാട് നിയോജക മണ്ഡലം - യുഡിഎഫ് പ്രകടന പത്രിക - കേരള നിയമസഭാ തിരഞ്ഞെടുപ്പ്",
+     "2021",
+     4
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1933-1934",
+     "Report of the Board of Governors and of the President of the University of Alberta 1933-34",
+     "1934",
+     34
+    ],
+    [
+     "booksbylanguage_urdu",
+     "00-1_20250319",
+     "# 00 ( 1)",
+     "2025",
+     768
+    ],
+    [
+     "californiastatelibrary",
+     "addgover00cali",
+     "Address of Governor Olson before the State Relief Commission, September 30, 1939",
+     "1939",
+     12
+    ],
+    [
+     "state_library_mass",
+     "1st2ndannualrepo00mass",
+     "1st and 2nd Annual Reports of the Trustees of the Industrial School for Boys, at Shirley (1909 and 1910)",
+     "",
+     87
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "1966FishRecipes",
+     "Florida Fish Recipes",
+     "1966",
+     19
+    ],
+    [
+     "booksbylanguage_urdu",
+     "00-2_20250319",
+     "# 00 ( 2)",
+     "2025",
+     24
+    ],
+    [
+     "landsbokasafn",
+     "ActaYfirrettarin000817011v0YfirReyk",
+     "Acta Yfirréttarins á Íslandi fyrir árin 1777-1782.",
+     "1799",
+     62
+    ],
+    [
+     "bulac",
+     "ARC.BLO.17",
+     "Ancien Fonds. Catalogue méthodique. Section XIX. Manuscrits, livres, brochures à répartir dans différentes sections du catalogue après reliure et traductions.",
+     "1872",
+     17
+    ],
+    [
+     "sciencespo",
+     "2021-iepp-0008-hassan-bilal",
+     "Procedural and functional sources of political trust in Europe",
+     "2021",
+     245
+    ],
+    [
+     "booksbylanguage_urdu",
+     "00-3_20250319",
+     "# 00 ( 3)",
+     "2025",
+     11
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-23",
+     "«Il Popolo Trentino» - 23 luglio 1946",
+     "1946",
+     2
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1020279",
+     "Orazione di Flaviano patriarca di Antiochia all'imperatore Teodosio recata in italiano da Tommaso Sandi",
+     "1827",
+     52
+    ],
+    [
+     "opallibriantichi",
+     "AsinariaPlautoOpal",
+     "Asinaria (Plauto)",
+     "1530",
+     97
+    ],
+    [
+     "booksbylanguage_urdu",
+     "00-4_20250319",
+     "# 00 ( 4)",
+     "",
+     295
+    ],
+    [
+     "ocul_govinfocommunity",
+     "adaptingtoneweco00onta",
+     "Adapting to new economic realities : a survey of Ontario business : report",
+     "1993",
+     52
+    ],
+    [
+     "YorkUniversity",
+     "1752abridgmentof00lockuoft",
+     "An Abridgment of Mr. Locke's essay concerning human understanding",
+     "1752",
+     284
+    ],
+    [
+     "ncsulibraries",
+     "advancementofsci00lank",
+     "The advancement of science. Occasional essays & addresses",
+     "1890",
+     464
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -31308,6 +31805,8 @@
   "40BUL16SEPT2001": 1798270145,
   "ddd_010482789_mpeg21": 1798271371,
   "ddd_010482790_mpeg21": 1798271371,
-  "ddd_010482791_mpeg21": 1798272946
+  "ddd_010482791_mpeg21": 1798272946,
+  "ENS01_AB_00008": 1795770802,
+  "harwooddiaries2418hira": 1795770802
  }
 }
