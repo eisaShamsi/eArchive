@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { planFor } from "./targets.js";
+import { federation } from "./federation.js";
 import { readFilters } from "./advanced.js";
 const sel = readFilters({ countries: "IN,AE,IN", archives: "agda,bombay" });
 assert.deepEqual(sel.countries, ["AE", "IN"]);
@@ -87,7 +88,19 @@ try {
     await p.locator(".recordLink").first().getAttribute("href"),
     /^https:\/\/agda.ae\//,
   );
-  assert.equal(await p.locator("#sourceFilter option").count(), 2);
+  await p.waitForSelector(".retry:enabled");
+  const agda = await p
+    .locator("#sourceFilter option")
+    .evaluateAll((options) => options.slice(1).map((option) => option.value));
+  // The catalogue and OCR are separate result filters for the same archive.
+  assert.deepEqual(
+    agda.sort(),
+    [federation.agda, federation.agda + " · نصوص النسخ الرقمية"].sort(),
+  );
+  const urls = await p
+    .locator(".recordLink")
+    .evaluateAll((links) => links.map((a) => a.href));
+  assert.ok(urls.every((href) => new URL(href).origin === "https://agda.ae"));
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

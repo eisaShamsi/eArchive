@@ -57,7 +57,7 @@ def publish(out, source, state, rows, seconds):
                                shards=SHARDS, updated=today(), seconds=round(seconds, 2)))
 
 
-def advance(out, state, source, pages):
+def advance(out, state, source, pages, *, deadline=None):
     current = state["sources"].get(source, {})
     cursor = current.get("cursor", "")
     seen = set()
@@ -71,6 +71,10 @@ def advance(out, state, source, pages):
     excluded_ads = current.get("excludedAds", 0)
     start = time.monotonic()
     for i in range(pages):
+        if deadline is not None and time.monotonic() >= deadline:
+            if not i:
+                return 0  # No response yet. Keep the previous cursor unchanged.
+            break
         try:
             items, nxt, total = page(source, cursor)
         except Exception:
@@ -121,18 +125,23 @@ def new_to_libraries(out, parts):
 
 
 def run(out, pages=12):
+    # A scheduled job has 26 minutes including checkout and publication.
+    # Leave room for the last in-flight request, indexing and pushing the files.
+    deadline = time.monotonic() + 15 * 60
     path = out/"libraries.json"
     state = json.loads(path.read_text()) if path.exists() else dict(parts=[], sources={}, turn=0)
     sources = list(SOURCES)
     saved = fresh = completed = 0
     for _ in sources:
+        if time.monotonic() >= deadline:
+            break
         key = sources[state["turn"] % len(sources)]
         state["turn"] += 1
         if state["sources"].get(key, {}).get("done"):
             continue
         try:
             needed = pages - fresh // SIZE
-            count = advance(out, state, key, needed)
+            count = advance(out, state, key, needed, deadline=deadline)
         except Exception as exc:
             print("::warning::", key, str(exc)[:140], flush=True)
             time.sleep(5)
@@ -142,9 +151,10 @@ def run(out, pages=12):
         completed += 1
         fresh += new_to_libraries(out, state["parts"]) if count else 0
         print("Published rows / new to library batches:", saved, fresh, flush=True)
-        # A nearly exhausted or overlapping source shouldn't consume the
-        # entire half-hour slot. At most one more source, with its own cursor.
-        if completed == 2 or fresh >= pages * SIZE * .85:
+        # Two partner libraries can both repeat existing holdings. Try one
+        # further source only when at least two pages of fresh IDs are missing.
+        if (completed >= 3 or fresh >= pages * SIZE * .85 or
+                (completed >= 2 and pages * SIZE - fresh < 2 * SIZE)):
             break
         time.sleep(2)
     if completed:

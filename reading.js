@@ -60,6 +60,7 @@ export function readingPlan(q, f = {}) {
   return { mode, preset, names, focus, q };
 }
 const bodySources = [
+  "gulfPages",
   "fulltext",
   "lawText",
   "guides",
@@ -112,14 +113,21 @@ export function readingEngines(engines, p, scope, enabled, plan) {
       continue;
     if (
       p.mode === "title" &&
-      ["fulltext", "lawText", "guides", "europePMC", "gulfText"].includes(
-        e.kind,
-      )
+      [
+        "gulfPages",
+        "fulltext",
+        "lawText",
+        "guides",
+        "europePMC",
+        "gulfText",
+      ].includes(e.kind)
     )
       continue;
     if (
       p.mode === "summary" &&
-      ["fulltext", "lawText", "guides", "europePMC"].includes(e.kind)
+      ["gulfPages", "fulltext", "lawText", "guides", "europePMC"].includes(
+        e.kind,
+      )
     )
       continue;
     if (
@@ -248,6 +256,8 @@ export function qualify(b, p, kind) {
         readingRank: !b.pageEvidence.includes("عروبة") ? 2 : 0,
       };
     if (b.excerpt) fields.push(["مقتطف من النص", b.excerpt, 3]);
+    if (kind === "gulfPages" && b.fullTextQuery)
+      fields.push(["تطابق في صفحة الملف", b.fullTextQuery, 4]);
     if (b.pageEvidence && (!p.phrases?.length || p.mode === "body"))
       fields.push(["كلمات في الصفحة نفسها", b.pageEvidence, 4, true]);
     if (kind === "gulfText" && b.matchedPage && b.fullTextQuery)

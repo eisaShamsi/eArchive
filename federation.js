@@ -1,3 +1,4 @@
+import baseline from "./progress.json" with { type: "json" };
 import { communitySearch } from "./community.js";
 import { fold, libraryWords, preparedRows } from "./catalogue-text.js";
 import { broadcastSearch } from "./broadcast.js";
@@ -94,12 +95,54 @@ const gulfURL = (id, lang) =>
 const cache = new Map();
 const identifiers = new Map();
 async function readIndex(kind, collection) {
+  const base =
+    "https://raw.githubusercontent.com/eisaShamsi/eArchive/" +
+    (kind === "globalDocs" ? "country-index/" : "catalogues/");
+  const packaged = () =>
+    fetch("./indices/" + kind + ".bin", { credentials: "omit" });
+  let response;
+  let useRemote = navigator.onLine;
+  if (useRemote && !collection && ["international", "ebooks"].includes(kind)) {
+    // Start loading the local vocabulary while both catalogues share one
+    // freshness check. A single selected archive already has a narrow URL.
+    const key = "collections/collections.json";
+    if (!cache.has(key))
+      cache.set(
+        key,
+        fetch(base + key, {
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          signal: AbortSignal.timeout(1000),
+        })
+          .then((r) => {
+            if (!r.ok) throw Error("manifest");
+            return r.json();
+          })
+          .finally(() => cache.delete(key)),
+      );
+    const [local, manifest] = await Promise.all([
+      packaged().catch(() => null),
+      cache.get(key).catch(() => null),
+    ]);
+    if (local?.ok) {
+      response = local;
+      useRemote = false;
+      if (manifest) {
+        const latest = manifest;
+        useRemote = Object.entries(latest || {}).some(([id, info]) => {
+          if ((kind === "ebooks") !== (id === "ebooks")) return false;
+          const old = baseline.collections[id];
+          if (!info?.count || info.updated < old?.updated) return false;
+          return !old || info.count > old.count || info.updated > old.updated;
+        });
+      }
+    }
+  }
   let data;
-  if (navigator.onLine) {
+  if (useRemote) {
     try {
       const r = await fetch(
-        "https://raw.githubusercontent.com/eisaShamsi/eArchive/" +
-          (kind === "globalDocs" ? "country-index/" : "catalogues/") +
+        base +
           (collection
             ? "collections/" + collection
             : kind === "international"
@@ -140,9 +183,7 @@ async function readIndex(kind, collection) {
     }
   }
   if (!data) {
-    const response = await fetch("./indices/" + kind + ".bin", {
-      credentials: "omit",
-    });
+    response ??= await packaged();
     if (!response.ok) throw Error("index");
     const contents = new Response(
       response.body.pipeThrough(new DecompressionStream("gzip")),

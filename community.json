@@ -2096,6 +2096,18 @@
    "type": "newspaper",
    "url": "https://www.ennaharonline.com/",
    "feed": "https://www.ennaharonline.com/feed/"
+  },
+  "press-hk-weekly": {
+   "country": "HK",
+   "publisher": "Hong Kong Weekly Press",
+   "type": "newspaper",
+   "url": "https://archive.org/details/NPWP18951211"
+  },
+  "press-hk-telegraph": {
+   "country": "HK",
+   "publisher": "Hong Kong Telegraph",
+   "type": "newspaper",
+   "url": "https://archive.org/details/hongkongdaily"
   }
  },
  "items": [
@@ -7793,6 +7805,813 @@
    "title": "From Conversation to Community: Connie Nankya to host inaugural Women’s Fireplace for Healing, Connection and Transformation",
    "topic": "لقاءات مجتمعية",
    "language": "eng"
+  },
+  {
+   "source": "press-escambray-cu",
+   "title": "Arte de vanguardia inunda a Sancti Spíritus",
+   "date": "2016-12-14",
+   "url": "https://www.escambray.cu/2016/arte-de-vanguardia-inunda-a-sancti-spiritus/",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-escambray-cu",
+   "title": "Festival del Nuevo Cine Latinoamericano entrega sus Lauros (+ premiados)",
+   "date": "2016-12-17",
+   "url": "https://www.escambray.cu/2016/festival-del-nuevo-cine-latinoamericano-entrega-sus-lauros-premiados/",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-iwacu-burundi-org",
+   "title": "Festicab 2016: la réconciliation à l’honneur",
+   "date": "2016-06-20",
+   "url": "https://www.iwacu-burundi.org/festicab-2016-la-reconciliation-a-lhonneur-2/",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-anacao-cv",
+   "title": "4ª edição Grito Rock Praia chega em Abril",
+   "date": "2016-01-11",
+   "url": "https://www.anacao.cv/noticia/2016/01/11/4a-edicao-grito-rock-praia-chega-em-abril/",
+   "topic": "مهرجانات",
+   "language": "por"
+  },
+  {
+   "source": "press-paperpaper-io",
+   "title": "Восемь детских елок, где можно потанцевать на балу в костюме рыцаря и запрограммировать робота",
+   "date": "2016-12-27",
+   "url": "https://paperpaper.io/children-new-year/",
+   "topic": "احتفالات",
+   "language": "rus"
+  },
+  {
+   "source": "press-paperpaper-io",
+   "title": "Десять новогодних вечеринок — от рок-маскарада и праздника на крыше до дискотеки с учеными и светового шоу",
+   "date": "2016-12-29",
+   "url": "https://paperpaper.io/parties2017/",
+   "topic": "احتفالات",
+   "language": "rus"
+  },
+  {
+   "source": "press-thenewdawnliberia-com",
+   "title": "G/Gedeh District Hosts New Year Feast",
+   "date": "2016-01-04",
+   "url": "https://www.thenewdawnliberia.com/g-gedeh-district-hosts-new-year-feast/",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-thenewdawnliberia-com",
+   "title": "Liberia observes World Wetlands Day",
+   "date": "2016-02-02",
+   "url": "https://www.thenewdawnliberia.com/liberia-observes-world-wetlands-day/",
+   "topic": "فعاليات محلية",
+   "language": "eng"
+  },
+  {
+   "source": "press-libertas-sm",
+   "title": "San Marino. Al Teatro Concordia 568 bambini della Scuola Elementare per ‘La Bella e la Bestia’",
+   "date": "2016-11-28",
+   "url": "https://www.libertas.sm/notizie-2016-11-28-san-marino-al-teatro-concordia-568-bambini-della-scuola-elementare-per-la-bella-e-la-bestia/",
+   "topic": "أنشطة مدرسية",
+   "language": "ita"
+  },
+  {
+   "source": "press-libertas-sm",
+   "title": "San Marino. Presentazione del volume sulla storia di Borgo Maggiore",
+   "date": "2016-12-09",
+   "url": "https://www.libertas.sm/notizie-2016-12-07-san-marino-presentazione-del-volume-borgo-maggiore/",
+   "topic": "إصدارات كتب",
+   "language": "ita"
+  },
+  {
+   "source": "press-ktpress-rw",
+   "title": "Performances Trigger Emotions and Joy at Ubumuntu Arts Festival",
+   "date": "2016-07-15",
+   "url": "https://www.ktpress.rw/2016/07/performances-trigger-emotions-and-joy-at-ubumuntu-arts-festival/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-ktpress-rw",
+   "title": "A Festive Weekend In Kigali",
+   "date": "2016-07-29",
+   "url": "https://www.ktpress.rw/2016/07/kigali-heats-up-as-festive-season-begins/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-iwacu-burundi-org",
+   "title": "Semaine du cinéma allemand à l’IFB : un orchestre philharmonique à Kinshasa",
+   "date": "2011-10-09",
+   "url": "https://www.iwacu-burundi.org/semaine-du-cinma-allemand-lifb-un-orchestre-philharmonique-kinshasa/",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-neweralive-na",
+   "title": "21st National Arts and Cultural Festival a success",
+   "date": "2016-12-12",
+   "url": "https://neweralive.na/21st-national-arts-and-cultural-festival-a-success/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-neweralive-na",
+   "title": "Festival goers impressed by cultural diversity",
+   "date": "2016-12-12",
+   "url": "https://neweralive.na/festival-goers-impressed-by-cultural-diversity/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-astanatimes-com",
+   "title": "Young Filmmakers Demonstrate Works at Saryarka Short Film Festival",
+   "date": "2016-12-22",
+   "url": "https://astanatimes.com/2016/12/young-filmmakers-demonstrate-works-at-saryarka-short-film-festival/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-laotiantimes-com",
+   "title": "VangVieng Music Festival 2 Sets Out To Make Entertainment History",
+   "date": "2016-12-21",
+   "url": "https://laotiantimes.com/2016/12/21/vangvieng-music-festival-2-sets-make-entertainment-history/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-escambray-cu",
+   "title": "Las Lunas de Invierno se apagan esta noche en Sancti Spíritus",
+   "date": "2011-12-18",
+   "url": "https://www.escambray.cu/2011/las-lunas-de-invierno-se-apagan-esta-noche-en-sancti-spiritus/",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-escambray-cu",
+   "title": "Cintas de México, Brasil y Cuba triunfan en La Habana",
+   "date": "2011-12-12",
+   "url": "https://www.escambray.cu/2011/cfestival111211/",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-elrancaguino-cl",
+   "title": "Piano de O’Higgins volverá a sonar gracias a ópera Don Giovanni",
+   "date": "2016-03-30",
+   "url": "https://www.elrancaguino.cl/2016/03/30/piano-de-ohiggins-volvera-a-sonar-gracias-a-opera-don-giovanni-2/",
+   "topic": "تراث",
+   "language": "spa"
+  },
+  {
+   "source": "press-astanatimes-com",
+   "title": "Young Kazakh Author Presents Book in London",
+   "date": "2016-12-22",
+   "url": "https://astanatimes.com/2016/12/young-kazakh-author-presents-book-in-london/",
+   "topic": "إصدارات كتب",
+   "language": "eng"
+  },
+  {
+   "source": "press-dayakdaily-com",
+   "title": "‘Highland Folk Music and Dance Festival 2018’ all set to wow visitors",
+   "date": "2018-12-05",
+   "url": "https://dayakdaily.com/highland-folk-music-and-dance-festival-2018-all-set-to-wow-visitors/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-thebhutanese-bt",
+   "title": "How the Royal Highlander Festival helped Laya in a time of poor Cordycep harvests",
+   "date": "2016-11-05",
+   "url": "https://thebhutanese.bt/how-the-royal-highlander-festival-helped-laya-in-a-time-of-poor-cordycep-harvests/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-thebhutanese-bt",
+   "title": "Gasa to host Royal Highland festival",
+   "date": "2016-10-08",
+   "url": "https://thebhutanese.bt/gasa-to-host-royal-highland-festival/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-thevoiceslu-com",
+   "title": "Talents on Display at Festival of Lights",
+   "date": "2016-12-19",
+   "url": "https://thevoiceslu.com/2016/12/talents-display-festival-lights/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-islandtimes-org",
+   "title": "Festback-Bringing the festival of Pacific Arts back to Palau",
+   "date": "2016-07-05",
+   "url": "https://islandtimes.org/festback-bringing-the-festival-of-pacific-arts-back-to-palau/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-le-republicain-fr",
+   "title": "Cheptainville : le festival l’art et les mots a commencé",
+   "date": "2016-11-11",
+   "url": "https://www.le-republicain.fr/cheptainville-festival-lart-mots-a-commence/",
+   "topic": "مهرجانات",
+   "language": "fra"
+  },
+  {
+   "source": "press-sanpedrosun-com",
+   "title": "Caye Caulker Lobster Festival: Original and Creative",
+   "date": "2016-07-07",
+   "url": "https://www.sanpedrosun.com/entertainment/2016/07/07/caye-caulker-lobster-festival-original-and-creative/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-dayakdaily-com",
+   "title": "11th Miri City Christmas parade this Saturday",
+   "date": "2018-12-04",
+   "url": "https://dayakdaily.com/11th-miri-city-christmas-parade-this-saturday/",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-islandtimes-org",
+   "title": "Japan-Palau Friendship festivities, learning and fun",
+   "date": "2016-07-01",
+   "url": "https://islandtimes.org/japan-palau-friendship-festivities-learning-and-fun/",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-lapagina-com-sv",
+   "title": "El Salvador entre los tres mejores «trajes nacionales» de Miss Universo 2018",
+   "date": "2018-12-16",
+   "url": "https://lapagina.com.sv/nacionales/el-salvador-entre-los-tres-mejores-trajes-nacionales-de-miss-universo-2018/",
+   "topic": "تراث",
+   "language": "spa"
+  },
+  {
+   "source": "press-asiaplus-news",
+   "title": "Таджикский оши-палав стал культурным нематериальным наследием человечества",
+   "date": "2016-12-02",
+   "url": "https://asiaplus.news/2016/12/02/tadzhikskij-oshi-palav-stal-kulturnym-nematerialnym-naslediem-chelovechestva/",
+   "topic": "تراث",
+   "language": "rus"
+  },
+  {
+   "source": "press-limerickpost-ie",
+   "title": "Italian film fest honours for The Clockmaker’s Dream",
+   "date": "2016-12-14",
+   "url": "https://www.limerickpost.ie/2016/12/14/italian-film-fest-honours-clockmakers-dream/",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-islandtimes-org",
+   "title": "Recent donations in support of the 2016 PCC Thanksgiving Endowment Fundraiser",
+   "date": "2016-10-31",
+   "url": "https://islandtimes.org/recent-donations-in-support-of-the-2016-pcc-thanksgiving-endowment-fundraiser/",
+   "topic": "تبرعات",
+   "language": "eng"
+  },
+  {
+   "source": "press-sanpedrosun-com",
+   "title": "National Song Competition kicks off September Celebrations!",
+   "date": "2016-08-17",
+   "url": "https://www.sanpedrosun.com/arts-culture/2016/08/17/national-song-competition-kicks-off-september-celebrations/",
+   "topic": "مسابقات فنية",
+   "language": "eng"
+  },
+  {
+   "source": "press-guildford-dragon-com",
+   "title": "Guildford Amateur Theatre Association Launches Week Of Entertainment",
+   "date": "2016-11-21",
+   "url": "https://guildford-dragon.com/guildford-amateur-theatre-association-launchs-week-entertainment/",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-guildford-dragon-com",
+   "title": "Notice: Guildburys Theatre Company Goes On The Razzle At The Electric",
+   "date": "2016-11-09",
+   "url": "https://guildford-dragon.com/notice-guildburys-theatre-company-goes-razzle-electric/",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-le-republicain-fr",
+   "title": "La harpe dans tous ses états en vallée de Chevreuse",
+   "date": "2016-11-16",
+   "url": "https://www.le-republicain.fr/harpe-etats-vallee-de-chevreuse/",
+   "topic": "فعاليات ثقافية",
+   "language": "fra"
+  },
+  {
+   "source": "press-elrancaguino-cl",
+   "title": "Hoy con entrada liberada: Cuarteto Surkos ofrecerá concierto en homenaje a Mozart",
+   "date": "2016-03-16",
+   "url": "https://www.elrancaguino.cl/2016/03/16/hoy-con-entrada-liberada-cuarteto-surkos-ofrecera-concierto-en-homenaje-a-mozart/",
+   "topic": "فعاليات ثقافية",
+   "language": "spa"
+  },
+  {
+   "source": "press-thecalabashnewspaper-com",
+   "title": "Sierra Leone News: Yamakai Action for Children Holds Annual Graduation",
+   "date": "2019-07-16",
+   "url": "https://thecalabashnewspaper.com/archives/3894",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-lanation-dj",
+   "title": "Remise de diplômes à la première promotion de l’ISCAE : La Première dame honore de sa présence la cérémonie",
+   "date": "2019-12-22",
+   "url": "https://www.lanation.dj/remise-de-diplomes-a-la-premiere-promotion-de-liscae-la-premiere-dame-honore-de-sa-presence-la-ceremonie/",
+   "topic": "تخرّج",
+   "language": "fra"
+  },
+  {
+   "source": "press-sanpedrosun-com",
+   "title": "San Pedro Junior College Graduates 20",
+   "date": "2012-07-12",
+   "url": "https://www.sanpedrosun.com/education/2012/07/12/san-pedro-junior-college-graduates-20/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-sanpedrosun-com",
+   "title": "Primary School Graduations 2012",
+   "date": "2012-06-28",
+   "url": "https://www.sanpedrosun.com/education/2012/06/28/primary-school-graduations-2012/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-sanpedrosun-com",
+   "title": "San Pedro High School Graduation 2012",
+   "date": "2012-06-18",
+   "url": "https://www.sanpedrosun.com/education/2012/06/18/san-pedro-high-school-graduation-2012/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-thebhutanese-bt",
+   "title": "A convocation scarf to boost significance of TVET graduates",
+   "date": "2012-10-31",
+   "url": "https://thebhutanese.bt/a-convocation-scarf-to-boost-significance-of-tvet-graduates/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-lanation-dj",
+   "title": "Ecole d’excellence : une sortie éducative de découverte et d’observation à Ali-Sabieh",
+   "date": "2019-12-31",
+   "url": "https://www.lanation.dj/ecole-dexcellence-une-sortie-educative-de-decouverte-et-dobservation-a-ali-sabieh/",
+   "topic": "تعليم",
+   "language": "fra"
+  },
+  {
+   "source": "press-thecalabashnewspaper-com",
+   "title": "Guma Lectures Students on STEM",
+   "date": "2019-05-12",
+   "url": "https://thecalabashnewspaper.com/archives/2530",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-eldiario-com-co",
+   "title": "Los nuevos colegios para Pereira sí serían una realidad",
+   "date": "2019-12-30",
+   "url": "https://www.eldiario.com.co/noticias/risaralda/pereira/los-nuevos-colegios-para-pereira-si-serian-una-realidad/",
+   "topic": "تعليم",
+   "language": "spa"
+  },
+  {
+   "source": "press-thecalabashnewspaper-com",
+   "title": "Over 170 Orientate At Limkokwing University Sierra Leone",
+   "date": "2019-08-24",
+   "url": "https://thecalabashnewspaper.com/archives/4926",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-iwacu-burundi-org",
+   "title": "Lycée Cibitoke : enfin de l’eau !, 29 ans après",
+   "date": "2012-12-02",
+   "url": "https://www.iwacu-burundi.org/lyce-cibitoke-enfin-de-leau-29-ans-aprs/",
+   "topic": "تعليم",
+   "language": "fra"
+  },
+  {
+   "source": "press-sanpedrosun-com",
+   "title": "Education Day held at Banana Belt",
+   "date": "2012-09-25",
+   "url": "https://www.sanpedrosun.com/education/2012/09/25/education-day-held-at-banana-belt/",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-limerickpost-ie",
+   "title": "A decade of psychology at Mary I",
+   "date": "2012-11-05",
+   "url": "https://www.limerickpost.ie/2012/11/05/a-decade-of-psychology-at-mary-i/",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-thebhutanese-bt",
+   "title": "First Bhutanese student to win gold medal at Indian Law College",
+   "date": "2012-10-17",
+   "url": "https://thebhutanese.bt/first-bhutanese-student-to-win-gold-medal-at-indian-law-college/",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-asiaplus-news",
+   "title": "Фильм таджикского режиссера завоевал три премии на американском фестивале",
+   "date": "2011-06-28",
+   "url": "https://asiaplus.news/2011/06/28/film-tadzhikskogo-rezhissera-zavoeval-tri-premii-na-amerikanskom-festivale/",
+   "topic": "تكريم",
+   "language": "rus"
+  },
+  {
+   "source": "press-alsudaninews-com",
+   "title": "ببيت التراث في الخرطوم تدشين كتاب “السودان المُعَاد روايته”",
+   "date": "2019-12-21",
+   "url": "https://alsudaninews.com/?p=50889",
+   "topic": "إصدارات كتب",
+   "language": "ara"
+  },
+  {
+   "source": "press-diarioahora-pe",
+   "title": "Alistan 23° Festival de la Orquídea 2018:",
+   "date": "2018-10-24",
+   "url": "https://diarioahora.pe/san-martin/moyobamba/alistan-23-festival-de-la-orquidea-2018/",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-diarioahora-pe",
+   "title": "Hoy se inaugura “Festival del Café”:",
+   "date": "2018-08-24",
+   "url": "https://diarioahora.pe/san-martin/moyobamba/hoy-se-inaugura-festival-del-cafe/",
+   "topic": "مهرجانات",
+   "language": "spa"
+  },
+  {
+   "source": "press-theislandsun-com-sb",
+   "title": "Ijo Maringi Festival 2018 opens in traditional marvel",
+   "date": "2018-10-15",
+   "url": "https://theislandsun.com.sb/ijo-maringi-festival-2018-opens-in-traditional-marvel/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-breakingbelizenews-com",
+   "title": "Belize to host international yoga festival this month",
+   "date": "2016-12-08",
+   "url": "https://www.breakingbelizenews.com/2016/12/08/belize-host-international-yoga-festival-month/",
+   "topic": "مهرجانات",
+   "language": "eng"
+  },
+  {
+   "source": "press-elrancaguino-cl",
+   "title": "Coro de Profesores ofrecerá un Concierto de Navidad: hoy",
+   "date": "2011-12-22",
+   "url": "https://www.elrancaguino.cl/2011/12/22/coro-de-profesores-ofrecera-un-concierto-de-navidad-hoy/",
+   "topic": "فعاليات موسيقية",
+   "language": "spa"
+  },
+  {
+   "source": "press-diarioahora-pe",
+   "title": "Loreto disputa premio nacional teatro escolar:",
+   "date": "2018-11-08",
+   "url": "https://diarioahora.pe/loreto/iquitos/loreto-disputa-premio-nacional-teatro-escolar/",
+   "topic": "أنشطة مدرسية",
+   "language": "spa"
+  },
+  {
+   "source": "press-theislandsun-com-sb",
+   "title": "$101k for St Joseph’s Moli Parish Harvest Festival",
+   "date": "2018-11-13",
+   "url": "https://theislandsun.com.sb/101k-for-st-josephs-moli-parish-harvest-festival/",
+   "topic": "تبرعات",
+   "language": "eng"
+  },
+  {
+   "source": "press-theislandsun-com-sb",
+   "title": "West Gizo celebrates culture and history with environmental theme",
+   "date": "2018-10-12",
+   "url": "https://theislandsun.com.sb/west-gizo-celebrates-culture-and-history-with-environmental-theme/",
+   "topic": "تراث",
+   "language": "eng"
+  },
+  {
+   "source": "press-escambray-cu",
+   "title": "Cultura espirituana de fiesta",
+   "date": "2012-12-22",
+   "url": "https://www.escambray.cu/2012/cultura-espirituana-de-fiesta/",
+   "topic": "احتفالات",
+   "language": "spa"
+  },
+  {
+   "source": "press-lapagina-com-sv",
+   "title": "Félix Ulloa confía que Banda “El Salvador Grande como Su Gente” pondrá en alto al país en el Desfile de Las Rosas",
+   "date": "2019-12-26",
+   "url": "https://lapagina.com.sv/nacionales/felix-ulloa-confia-que-banda-el-salvador-grande-como-su-gente-pondra-en-alto-al-pais-en-el-desfile-de-las-rosas/",
+   "topic": "فعاليات ثقافية",
+   "language": "spa"
+  },
+  {
+   "source": "press-neweralive-na",
+   "title": "WAD Students Shine at Eenhana Graduation",
+   "date": "2008-07-02",
+   "url": "https://neweralive.na/wad-students-shine-ateenhana-graduation/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-neweralive-na",
+   "title": "IOL Students Graduate in Hundreds",
+   "date": "2008-06-09",
+   "url": "https://neweralive.na/iol-students-graduate-in-hundreds/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-neweralive-na",
+   "title": "Scores Graduate in Vocational Studies",
+   "date": "2008-05-19",
+   "url": "https://neweralive.na/scores-graduate-in-vocational-studies/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-sanpedrosun-com",
+   "title": "Benque Police Graduation",
+   "date": "2008-12-08",
+   "url": "https://www.sanpedrosun.com/community-and-society/2008/12/08/benque-police-graduation/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-elrancaguino-cl",
+   "title": "Este verano Con entretenidas noches veraniegas, Olivar celebra su semana",
+   "date": "2012-02-02",
+   "url": "https://www.elrancaguino.cl/2012/02/02/este-verano-con-entretenidas-noches-veraniegas-olivar-celebra-su-semana/",
+   "topic": "احتفالات",
+   "language": "spa"
+  },
+  {
+   "source": "press-limerickpost-ie",
+   "title": "1st birthday for Irish Food Bloggers Association",
+   "date": "2011-11-22",
+   "url": "https://www.limerickpost.ie/2011/11/22/1st-birthday-for-irish-food-bloggers-association/",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-limerickpost-ie",
+   "title": "Tenor and soprano for ‘A Viennese Christmas’",
+   "date": "2011-12-15",
+   "url": "https://www.limerickpost.ie/2011/12/15/tenor-and-soprano-for-a-viennese-christmas/",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-guildford-dragon-com",
+   "title": "Town is Gripped by Olympic Torch Relay",
+   "date": "2012-07-21",
+   "url": "https://guildford-dragon.com/town-comes-to-a-delightful-standstill-gripped-by-olympic-torch-relay/",
+   "topic": "رياضة مجتمعية",
+   "language": "eng"
+  },
+  {
+   "source": "press-thenewdawnliberia-com",
+   "title": "Church Empowers 8 Inmates in Bong County",
+   "date": "2012-07-24",
+   "url": "https://www.thenewdawnliberia.com/church-empowers-8-inmates-in-bong-county/",
+   "topic": "تضامن اجتماعي",
+   "language": "eng"
+  },
+  {
+   "source": "press-diarioahora-pe",
+   "title": "Niños de la IE. N° 65309 tendrán nuevas aulas donde recibir sus clases",
+   "date": "2019-12-20",
+   "url": "https://diarioahora.pe/ucayali/pucallpa/ninos-de-la-ie-n-65309-tendran-nuevas-aulas-donde-recibir-sus-clases/",
+   "topic": "توسعة مدارس",
+   "language": "spa"
+  },
+  {
+   "source": "press-diarioahora-pe",
+   "title": "Jovita Vásquez sustentó su tesis de maestría en Shipibo",
+   "date": "2019-12-20",
+   "url": "https://diarioahora.pe/ucayali/pucallpa/jovita-vasquez-sustento-su-tesis-de-maestria-en-shipibo/",
+   "topic": "تعليم",
+   "language": "spa"
+  },
+  {
+   "source": "press-dayakdaily-com",
+   "title": "Tiong Chiong Kian named Best Science Stream Student of SMK Pending",
+   "date": "2019-11-01",
+   "url": "https://dayakdaily.com/tiong-chiong-kian-named-best-science-stream-student-of-smk-pending/",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-astanatimes-com",
+   "title": "Three People from Kazakhstan Win at Central Asian Literature Festival in London",
+   "date": "2013-11-26",
+   "url": "https://astanatimes.com/2013/11/three-people-kazakhstan-win-central-asian-literature-festival-london/",
+   "topic": "تكريم",
+   "language": "eng"
+  },
+  {
+   "source": "press-dayakdaily-com",
+   "title": "314 receive scrolls at Swinburne Sarawak graduation ceremony",
+   "date": "2019-10-22",
+   "url": "https://dayakdaily.com/314-receive-scrolls-at-swinburne-sarawak-graduation-ceremony/",
+   "topic": "تخرّج",
+   "language": "eng"
+  },
+  {
+   "source": "press-astanatimes-com",
+   "title": "Benefit Poetry Reading Draws Kazakh and US Writers",
+   "date": "2013-12-09",
+   "url": "https://astanatimes.com/2013/12/benefit-poetry-reading-draws-kazakh-us-writers/",
+   "topic": "فعاليات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-libertas-sm",
+   "title": "San Marino. Chiuso Festival Internazionale di Teatro Calanchi, 9^ edizione",
+   "date": "2011-10-26",
+   "url": "https://www.libertas.sm/san-marino-chiuso-festival-internazionale-di-teatro-calanchi-9-edizione/",
+   "topic": "فعاليات ثقافية",
+   "language": "ita"
+  },
+  {
+   "source": "press-parentsafrica-com",
+   "title": "OSBORNE MACHARIA Photography with a purpose",
+   "date": "2016-04-26",
+   "url": "https://parentsafrica.com/osborne-macharia-photography-with-a-purpose/",
+   "topic": "شخصيات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-parentsafrica-com",
+   "title": "HELLEN MTAWALI Ambassador of African Music",
+   "date": "2016-02-03",
+   "url": "https://parentsafrica.com/hellen-mtawali-ambassador-of-african-music/",
+   "topic": "شخصيات ثقافية",
+   "language": "eng"
+  },
+  {
+   "source": "press-libertas-sm",
+   "title": "Nuova scuola a Falciano",
+   "date": "2006-10-01",
+   "url": "https://www.libertas.sm/nuova-scuola-a-falciano/",
+   "topic": "تعليم",
+   "language": "ita"
+  },
+  {
+   "source": "press-neweralive-na",
+   "title": "Arts Education to Be Pushed in Schools",
+   "date": "2006-12-15",
+   "url": "https://neweralive.na/arts-education-to-be-pushed-in-schools/",
+   "topic": "تعليم",
+   "language": "eng"
+  },
+  {
+   "source": "press-neweralive-na",
+   "title": "A Township Christmas Miracle",
+   "date": "2006-12-22",
+   "url": "https://neweralive.na/a-township-christmas-miracle/",
+   "topic": "احتفالات",
+   "language": "eng"
+  },
+  {
+   "source": "press-hk-weekly",
+   "title": "أمسية موسيقية لأعضاء نادي المدينة في هونغ كونغ",
+   "date": "1895-12-11",
+   "url": "https://archive.org/details/NPWP18951211/page/n15/mode/1up",
+   "topic": "فعاليات موسيقية",
+   "language": "eng",
+   "issue": "Hong Kong Weekly Press 1895-12-11",
+   "page": 16,
+   "term": "City Club"
+  },
+  {
+   "source": "press-hk-telegraph",
+   "title": "استعدادات لمعرض تنظّمه جمعية نسائية ورابطة للأطفال في هونغ كونغ يتضمن عروض خيال الظل",
+   "date": "1927-09-30",
+   "url": "https://archive.org/details/NPTG19270930/page/n3/mode/1up",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "issue": "Hong Kong Telegraph 1927-09-30",
+   "page": 4,
+   "term": "shadow play"
+  },
+  {
+   "source": "press-hk-telegraph",
+   "title": "حفل زفاف في كنيسة سانت أندرو في هونغ كونغ",
+   "date": "1934-04-23",
+   "url": "https://archive.org/details/NPTG19340423/page/n4/mode/1up",
+   "topic": "زواج",
+   "language": "eng",
+   "issue": "Hong Kong Telegraph 1934-04-23",
+   "page": 5,
+   "term": "Wedding Bells"
+  },
+  {
+   "source": "press-hk-telegraph",
+   "title": "برنامج بث الحفل الموسيقي في الاستوديو الصيني",
+   "date": "1933-07-31",
+   "url": "https://archive.org/details/NPTG19330731/page/n6/mode/1up",
+   "topic": "فعاليات موسيقية",
+   "language": "eng",
+   "issue": "Hong Kong Telegraph 1933-07-31",
+   "page": 7,
+   "term": "Studio Concert"
+  },
+  {
+   "source": "vietnam-courier",
+   "title": "تخرّج الدفعة الأولى من كلية الطب في فرع تاي بينه",
+   "date": "1970-12-21",
+   "url": "https://archive.org/details/vietnam-courier.1970-12-21/page/n4/mode/1up",
+   "topic": "تخرّج",
+   "language": "eng",
+   "issue": "Vietnam Courier: December 21, 1970 (no. 300)",
+   "page": 5,
+   "term": "Thai Binh"
+  },
+  {
+   "source": "press-albayan-ae",
+   "title": "تفعيل برنامج «وطني الإمارات» في المركز الثقافي بأم القيوين",
+   "url": "https://www.albayan.ae/across-the-uae/2009-02-18-1.406880",
+   "date": "2009-02-18",
+   "topic": "تطوع وزراعة القرم في المدفق، أم القيوين",
+   "language": "ara"
+  },
+  {
+   "source": "press-albayan-ae",
+   "title": "يوم مفتوح لطلبة المدارس لتنظيف البيئة البحرية",
+   "url": "https://www.albayan.ae/across-the-uae/2009-05-04-1.430493",
+   "date": "2009-05-04",
+   "topic": "أنشطة مدرسية لتنظيف الشاطئ في مدفق، أم القيوين",
+   "language": "ara"
+  },
+  {
+   "source": "press-albayan-ae",
+   "title": "بلدية أم القيوين: شاطئ المدفق نظيف وخال من التلوث",
+   "url": "https://www.albayan.ae/across-the-uae/news-and-reports/2019-10-15-1.3674859",
+   "date": "2019-10-15",
+   "topic": "بيئة شاطئ المدفق في الراعفة، أم القيوين",
+   "language": "ara"
+  },
+  {
+   "source": "press-albayan-ae",
+   "title": "في بطحا آل علي..«البوش» من سلالة مصيحان .. و«الهوش» يفرز الأشخر",
+   "url": "https://www.albayan.ae/five-senses/culture/2017-12-27-1.3142970",
+   "date": "2017-12-27",
+   "topic": "تراث بطحا آل علي ومياه المدفق، أم القيوين",
+   "language": "ara"
+  },
+  {
+   "source": "press-albayan-ae",
+   "title": "راشد المعلا يشهد إطلاق مشروع محطة معالجة النفايات بأم القيوين",
+   "url": "https://www.albayan.ae/across-the-uae/news-and-reports/2019-10-08-1.3668811",
+   "date": "2019-10-08",
+   "topic": "خدمات بيئية في المدفق، أم القيوين",
+   "language": "ara"
+  },
+  {
+   "source": "press-albayan-ae",
+   "title": "فتح جسر المدفق بين الشارقة ورأس الخيمة",
+   "url": "https://www.albayan.ae/across-the-uae/2002-08-29-1.1347821",
+   "date": "2002-08-29",
+   "topic": "افتتاح جسر المدفق",
+   "language": "ara"
+  },
+  {
+   "source": "press-albayan-ae",
+   "title": "حسين البشر.. عشق السيارات دفعه لتجارتها",
+   "url": "https://www.albayan.ae/across-the-uae/news-and-reports/2013-08-31-1.1950616",
+   "date": "2013-08-31",
+   "topic": "سير محلية ومزارع المدفق في رأس الخيمة",
+   "language": "ara"
+  },
+  {
+   "source": "press-alkhaleej-ae",
+   "title": "إماراتي يزرع البطيخ التايلندي صيفاً ويرويه بالمياه الجوفية",
+   "url": "https://www.alkhaleej.ae/2023-07-26/إماراتي-يزرع-البطيخ-التايلندي-صيفاً-ويرويه-بالمياه-الجوفية/محطات/منوعات",
+   "date": "2023-07-26",
+   "topic": "زراعة محلية في المدفق، رأس الخيمة",
+   "language": "ara"
   }
  ]
 }

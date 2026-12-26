@@ -1,3 +1,4 @@
+import { placeFor } from "./places.js";
 import { language2 } from "./advanced.js";
 import { translation } from "./media.js";
 import { parseIntent } from "./search-intent.js";
@@ -213,6 +214,11 @@ export function decompose(q) {
 }
 export async function discover(q, language, signal) {
   const info = decompose(q);
+  if (!info.focus) {
+    const local = await placeFor(info.subject);
+    if (local?.aliases.length)
+      return { subject: info.subject, ...local, focus: [], phrases: [], pairs: [] };
+  }
   const preferred = language2(language);
   const lookup = async (term) => {
     if (!term || !usable(term) || !navigator.onLine) return { labels: {} };

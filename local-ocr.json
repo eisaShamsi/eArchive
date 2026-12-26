@@ -4943,6 +4943,321 @@
    ],
    "updated": "2026-12-26",
    "shards": 16
+  },
+  {
+   "name": "part-local-36",
+   "volumes": [
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937070101",
+     "North China Daily News - 1937-07-01",
+     "1937",
+     18
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937070201",
+     "North China Daily News - 1937-07-02",
+     "1937",
+     18
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_001",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 1",
+     "1894",
+     6
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_005",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 5",
+     "1894",
+     4
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.01",
+     "臺灣日日新報 1932.01.01",
+     "1932",
+     24
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.02",
+     "臺灣日日新報 1932.01.02",
+     "1932",
+     1
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-02",
+     "20 Minutes Edition France 2012-01-02",
+     "2012",
+     16
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-03",
+     "20 Minutes Edition France 2012-01-03",
+     "2012",
+     16
+    ],
+    [
+     "the-japan-weekly-mail-user-uploads",
+     "jwm-bound-1870",
+     "The Japan Weekly Mail 1870",
+     "1870",
+     384
+    ],
+    [
+     "the-japan-weekly-mail-user-uploads",
+     "jwm-bound-1871-1873-Fragments",
+     "The Japan Weekly Mail 1871-1873 Fragments",
+     "1873",
+     698
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00002",
+     "Il Popolo Romano 1890 00002",
+     "1890",
+     4
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00003",
+     "Il Popolo Romano 1890 00003",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "amsterdamse-courant-01-10-1803",
+     "Amsterdamse courant 01-10-1803",
+     "1803",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247077_mpeg21",
+     "Amsterdamse courant 01-01-1811",
+     "1811",
+     6
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172585_mpeg21",
+     "Vriesche courant 17-06-1806",
+     "1806",
+     2
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172586_mpeg21",
+     "Vriesche courant 19-06-1806",
+     "1806",
+     2
+    ],
+    [
+     "la-jornada",
+     "la-jornada-1",
+     "La Jornada. Edición № 1 de 10 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "la-jornada",
+     "la-jornada-10",
+     "La Jornada. Edición № 10 de 22 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1902_n001_sep",
+     "La belga sonorilo - Numero 001, Septembro (1902)",
+     "",
+     18
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1902_n002_okt",
+     "La belga sonorilo - Numero 002, Oktobro (1902)",
+     "",
+     16
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2015-08",
+     "Aakash Bhairab - Vol. 33, No. 7 - Shrawan-Bhadra 2072 (August-September 2015)",
+     "2015",
+     8
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2015-10",
+     "Aakash Bhairab - Vol. 34, No. 2 - Asoj-Kartik 2072 (October-November 2015)",
+     "2015",
+     8
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2022-07",
+     "Inzozi - July-August 2022",
+     "2022",
+     92
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2022-09",
+     "Inzozi - September-November 2022",
+     "2022",
+     92
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2016-12",
+     "Prime - December 2016",
+     "2016",
+     120
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-01",
+     "Prime - January 2017",
+     "2017",
+     116
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-1",
+     "Fulcrum - Edition 1 - November 2020",
+     "2020",
+     68
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-10",
+     "Fulcrum - Edition 10 - October 2023",
+     "2023",
+     68
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-83",
+     "flysolomons - Issue 83 (2022)",
+     "2022",
+     27
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-84",
+     "flysolomons - Issue 84 (2023)",
+     "2023",
+     27
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no1",
+     "Lachyn No. 1 (November 2012)",
+     "2012",
+     58
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no10",
+     "Lachyn No. 10 (June 2015)",
+     "2015",
+     58
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2015-3",
+     "Uzbekistan Airways Inflight Magazine - No. 3, 2015",
+     "2015",
+     148
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2015-4",
+     "Uzbekistan Airways Inflight Magazine - No. 4, 2015",
+     "2015",
+     146
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2021-01",
+     "Tengri - January-February 2021 - No. 89",
+     "2021",
+     72
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2021-03",
+     "Tengri - March-April 2021 - No. 90",
+     "2021",
+     72
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-airways-magazine-2013",
+     "Trans Maldivian Airways magazine - Issue 01 / 2013",
+     "2013",
+     56
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2014-01",
+     "Inflight Magazine - 2014 - Issue 01",
+     "2014",
+     31
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2018-01",
+     "Altitude - January-February 2018",
+     "2018",
+     100
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2018-03",
+     "Altitude - March-April 2018",
+     "2018",
+     100
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1972JordanArabic",
+     "Akhbar Al-Usbo , 1972, Jordan, Arabic",
+     "",
+     16
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1973JordanArabic",
+     "Akhbar Al-Usbo , 1973, Jordan, Arabic",
+     "",
+     16
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1920JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1920, Jordan, Arabic",
+     "",
+     4
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1921JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1921, Jordan, Arabic",
+     "",
+     4
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
   }
  ]
 }

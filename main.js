@@ -1,3 +1,4 @@
+import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { discover } from "./discovery.js";
 import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
 import { classifyFile } from "./file-media.js";
@@ -338,7 +339,7 @@ function showMeaning() {
     line("الموضوع", [meaning.subject]) +
     line("المحور", meaning.focus) +
     line("التسميات البديلة", meaning.aliases) +
-    `<div><small>${meaning.manual ? "اختياراتك" : meaning.ambiguous ? "الاسم ملتبس، فاحتفظنا بصيغته الأصلية" : meaning.failed ? "تعذّر جلب بعض التسميات. استُخدمت الصيغ المتاحة." : meaning.entity ? `<a href="https://www.wikidata.org/wiki/${esc(meaning.entity)}" target="_blank" rel="noopener">ويكي بيانات ↗</a>` : meaning.aliases.length ? "تسميات من الفهرس" : "لم نجد تسميات بديلة مؤكدة"}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>`;
+    `<div><small>${meaning.manual ? "اختياراتك" : meaning.ambiguous ? "الاسم ملتبس، فاحتفظنا بصيغته الأصلية" : meaning.failed ? "تعذّر جلب بعض التسميات. استُخدمت الصيغ المتاحة." : meaning.place && /^\d+$/.test(meaning.place) ? `تسميات محلية وأرشيفية · <a href="https://www.geonames.org/${meaning.place}/" target="_blank" rel="noopener noreferrer">GeoNames ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>` : meaning.entity ? `<a href="https://www.wikidata.org/wiki/${esc(meaning.entity)}" target="_blank" rel="noopener">ويكي بيانات ↗</a>` : meaning.aliases.length ? "تسميات من الفهرس" : "لم نجد تسميات بديلة مؤكدة"}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>`;
 }
 function applyMeaning(info) {
   meaning = info;
@@ -371,6 +372,7 @@ function applyMeaning(info) {
       };
     intent = {
       ...base,
+      place: info.place,
       subject: info.subject,
       names: [...new Set([...base.names, ...names.map(foldIntent)])],
     };
@@ -591,6 +593,20 @@ async function online(previous, append = false) {
         );
   if (!q) return;
   const requestPlan = reading;
+  // A saved page is searchable even if the live catalogue is unavailable.
+  // Derive access from the enabled providers after applying archive filters.
+  if (!append && ["all", "records"].includes(scope)) {
+    const providers = engines
+      .filter((e) => ["agda", "qdl"].includes(e.kind))
+      .map((e) => e.kind);
+    if (providers.length)
+      engines.unshift({
+        kind: "gulfPages",
+        name: "نصوص صفحات الخليج المفهرسة",
+        providers,
+        page: 1,
+      });
+  }
   if (!append)
     engines = readingEngines(
       engines,
@@ -612,7 +628,9 @@ async function online(previous, append = false) {
       "datacite",
     ];
     engines = engines.flatMap((e) =>
-      extra.includes(e.kind) || plan?.has(e.kind)
+      extra.includes(e.kind) ||
+      plan?.has(e.kind) ||
+      (meaning.place && ["gulfText", "qdl", "agda", "british"].includes(e.kind))
         ? [
             e,
             ...meaning.aliases
@@ -629,6 +647,7 @@ async function online(previous, append = false) {
   if (!navigator.onLine && !previous)
     engines = engines.filter(
       (e) =>
+        e.kind === "gulfPages" ||
         localKinds.includes(e.kind) ||
         ["reading", "bibliography"].includes(e.kind),
     );
@@ -656,7 +675,37 @@ async function online(previous, append = false) {
   const rows = loaded,
     failed = [];
   updating = true;
-  message = "جارٍ البحث في المكتبات والمتاجر…";
+  message = "جارٍ البحث في الفهارس والمصادر المفعّلة…";
+  const accept = (items, kind) =>
+    requestPlan
+      ? items.map((b) => qualify(b, requestPlan, kind)).filter(Boolean)
+      : intent
+        ? items.filter((b) => Number.isFinite(intentRank(b, intent)))
+        : items;
+  // Display verified excerpts before the first network round trip. Replace
+  // them with the positional results for the same files once loaded.
+  const local =
+    !previous && !append && engines.find((e) => e.kind === "gulfPages");
+  const names = requestPlan?.names || intent?.names || [query];
+  let immediate = local
+    ? accept(
+        searchPages(local.providers, names, { ...advanced, language }).items,
+        local.kind,
+      )
+    : [];
+  if (immediate.length) web = merge(immediate);
+  // Do not rebuild the entire result grid for every empty provider reply.
+  // Group near-simultaneous arrivals, and discard queued draws on navigation.
+  let pendingRender;
+  const drawResults = () => {
+    pendingRender = undefined;
+    if (run.signal.aborted) return;
+    if (requestPlan) rows.sort((a, b) => a.readingRank - b.readingRank);
+    web = merge([...immediate, ...rows]).sort(
+      (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
+    );
+    if (!previous && updating) render();
+  };
   const requests = engines.map(async (engine) => {
     if (engine.kind === "apple") {
       const index = engine.index + batchSize;
@@ -681,23 +730,33 @@ async function online(previous, append = false) {
         : 12000,
     );
     try {
-      const data = ["reading", "bibliography"].includes(engine.kind)
-        ? await readLocal(engine.kind, requestPlan, scope, request.signal)
-        : await search(
-            engine,
-            engine.lookup || query,
-            request.signal,
-            engine.kind === "google" ? localStorage.getItem("books-key") : "",
-            {
-              scope,
-              work,
-              language,
-              ...advanced,
-              allowed: plan?.get(engine.kind),
-              page: engine.page,
-              country: engine.country,
-            },
-          );
+      const data =
+        engine.kind === "gulfPages"
+          ? await indexedPages(
+              engine.providers,
+              names,
+              { ...advanced, language },
+              request.signal,
+            )
+          : ["reading", "bibliography"].includes(engine.kind)
+            ? await readLocal(engine.kind, requestPlan, scope, request.signal)
+            : await search(
+                engine,
+                engine.lookup || query,
+                request.signal,
+                engine.kind === "google"
+                  ? localStorage.getItem("books-key")
+                  : "",
+                {
+                  scope,
+                  work,
+                  language,
+                  ...advanced,
+                  allowed: plan?.get(engine.kind),
+                  page: engine.page,
+                  country: engine.country,
+                },
+              );
       if (run.signal.aborted) return;
       if (data.more)
         nextPages.push({
@@ -705,25 +764,18 @@ async function online(previous, append = false) {
           cursor: data.cursor,
           page: engine.page + 1,
         });
-      const accepted = requestPlan
-        ? data.items
-            .map((b) => qualify(b, requestPlan, engine.kind))
-            .filter(Boolean)
-        : intent
-          ? data.items.filter((b) => Number.isFinite(intentRank(b, intent)))
-          : data.items;
+      const accepted = accept(data.items, engine.kind);
+      if (engine.kind === "gulfPages") immediate = [];
       archiveStatus.set(
         requestLabel,
         (accepted.length
           ? accepted.length + " نتيجة"
           : "لا نتائج في هذه الصفحة") + (data.note ? " · " + data.note : ""),
       );
-      rows.push(...accepted);
-      if (requestPlan) rows.sort((a, b) => a.readingRank - b.readingRank);
-      web = merge(rows).sort(
-        (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
-      );
-      if (!previous) render();
+      if (accepted.length) {
+        rows.push(...accepted);
+        pendingRender ??= setTimeout(drawResults, 100);
+      }
     } catch (error) {
       if (run.signal.aborted) return;
       archiveStatus.set(requestLabel, "تعذّر البحث");
@@ -748,6 +800,10 @@ async function online(previous, append = false) {
   await Promise.all(requests);
   if (run.signal.aborted) return;
   updating = false;
+  if (pendingRender !== undefined) {
+    clearTimeout(pendingRender);
+    drawResults();
+  }
   if (dialog.open && current) detail(current);
   const keep = previous && failed.length === engines.length;
   if (!keep) snapshot = null;
@@ -759,7 +815,11 @@ async function online(previous, append = false) {
   if (!keep && (language || Object.keys(advanced).length))
     message += " قبل التصفية النهائية";
   if (nextPages.length) message += " · تتوفر صفحات أو أسواق أخرى";
-  if (failed.length) message += " · تعذّر الاتصال بـ " + failed.join("، ");
+  if (failed.length)
+    message +=
+      failed.length > 3
+        ? " · تعذّر فحص بعض المصادر. راجع نطاق البحث وحالة المصادر."
+        : " · تعذّر الاتصال بـ " + [...new Set(failed)].join("، ");
   render();
   if (!keep && (previous || rememberWhenDone)) {
     if (
@@ -1115,12 +1175,26 @@ function render() {
   results = list;
   if (sourceFilter && !usedOnly)
     list = list.filter((b) => b.refs?.some((r) => r[0] === sourceFilter));
+  const searching = page === "نتائج البحث" && updating;
+  const partial = [...archiveStatus.values()].some((status) =>
+    status.includes("تعذّر"),
+  );
+  const passages = list.reduce(
+    (n, item) => n + (item.passages?.length || 0),
+    0,
+  );
+  const fileCount = list.filter((item) => item.passages?.length).length;
+  if (page === "نتائج البحث" && passages)
+    $("#online").insertAdjacentHTML(
+      "afterbegin",
+      `<p class="hitSummary"><b>الصفحات المطابقة (${passages})</b> · الملفات (${fileCount}) · افتح التفاصيل للانتقال إلى مواضع المطابقة.</p>`,
+    );
   $("main h2").innerHTML = home
     ? icon("sparkles") + "مختارات الأرشيف"
     : (usedOnly ? "كتب مستعملة" : page) +
-      " <small>(" +
-      list.length +
-      ")</small>";
+      (searching && !list.length
+        ? " <small>جارٍ البحث…</small>"
+        : " <small>(" + list.length + ")</small>");
   $("#controls").innerHTML = home
     ? `<button data-step="-1" aria-label="السابق">${icon("arrow-right")}</button><button data-step="1" aria-label="التالي">${icon("arrow-left")}</button>`
     : `<select aria-label="ترتيب النتائج"><option value="">الترتيب الافتراضي</option><option value="low">الأقل سعرًا</option><option value="high">الأعلى سعرًا</option><option value="name">العنوان</option></select>`;
@@ -1152,15 +1226,25 @@ function render() {
   grid.innerHTML =
     list
       .map(
-        (b) => `<article>
+        (b) => `<article${b.passages ? ' class="archivalHit"' : ""}>
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
- <strong>${esc(b.title)}</strong>${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
+ <strong dir="auto">${esc(b.title)}</strong>${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
  <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
  </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
       .join("") ||
-    `<div class="empty">${message.startsWith("جار") ? "يرجى الانتظار…" : page === "المحفوظات" ? "لم تحفظ أي عنوان بعد." : "لم نجد نتائج مطابقة. جرّب عنوانًا آخر أو اسم المؤلف."}<button data-page="الرئيسة">العودة للرئيسة</button></div>`;
+    `<div class="empty">${
+      searching
+        ? "ما زال البحث جارياً. ستظهر النتائج عند وصولها."
+        : page === "المحفوظات"
+          ? "لم تحفظ أي عنوان بعد."
+          : sourceFilter || usedOnly || language || Object.keys(advanced).length
+            ? "لا توجد نتائج ضمن التصفية الحالية. جرّب توسيع النطاق أو مراجعة اللغة والتاريخ والمصدر."
+            : partial || !navigator.onLine
+              ? "لم يظهر تطابق في المصادر المتاحة. لم يكتمل فحص جميع المصادر. راجع حالة المصادر أو حدّث النتائج."
+              : "لم يظهر تطابق في الصفحات التي فُحصت. جرّب تعديل الموضوع والتسميات أو جلب المزيد إن توفر."
+    }<button data-page="الرئيسة">العودة للرئيسة</button></div>`;
   icons();
 }
 function about() {
@@ -1283,9 +1367,9 @@ function detail(b) {
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
- ${b.excerpt ? `<p dir="auto">${esc(b.excerpt)}</p>` : ""}
+ ${b.passages ? pageLinks(b.passages) : b.excerpt ? `<p dir="auto">${esc(b.excerpt)}</p>` : ""}
  ${b.summary ? `<p dir="auto">${esc(b.summary)}</p>` : ""}
- ${b.matchedPage ? `<p>أول صفحة مطابقة بحسب الفهرس · ${b.matchedPage}</p>` : ""}
+ ${b.matchedPage && !b.passages ? `<p>أول صفحة مطابقة بحسب الفهرس · ${b.matchedPage}</p>` : ""}
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "روابط المصادر"}</h3>
  ${isBook ? `<button id="compareTitle" ${comparisonRun ? "disabled" : ""}>بحث عن جميع النسخ والأسعار</button><p role="status">${esc(comparisonStatus || (updating ? "جارٍ البحث في المصادر…" : ""))}</p>` : ""}
  ${blocks}

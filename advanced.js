@@ -30,7 +30,19 @@ const codes = {
   tam: "ta tamil التاميلية",
   ind: "id indonesian الإندونيسية",
   heb: "he hebrew العبرية",
-  swe: "sv swedish السويدية",
+  mal: "ml malayalam മലയാളം المالايالامية الماليالامية",
+  may: "ms msa malay melayu الملايو الماليزية",
+  tha: "th thai ไทย ภาษาไทย التايلاندية",
+  mar: "mr marathi मराठी الماراثية",
+  san: "sa sanskrit संस्कृत संस्कृतम् السنسكريتية",
+  nep: "ne nepali नेपाली النيبالية",
+  pan: "pa punjabi panjabi ਪੰਜਾਬੀ پنجابی البنجابية",
+  tel: "te telugu తెలుగు التيلوغوية",
+  afr: "af afrikaans الأفريقانية الأفريكانية",
+  amh: "am amharic አማርኛ الأمهرية",
+  gre: "el ell greek ελληνικά اليونانية",
+  rum: "ro ron romanian română الرومانية",
+  swe: "sv swedish svenska السويدية",
   fin: "fi finnish الفنلندية",
 };
 const languageCodes = new Map(
@@ -38,8 +50,10 @@ const languageCodes = new Map(
     [key, ...names.split(" ")].map((alias) => [fold(alias), key]),
   ),
 );
-export const language2 = (c) =>
-  codes[c]?.split(" ")[0].length === 2 ? codes[c].split(" ")[0] : "";
+export const language2 = (c) => {
+  const short = codes[languageCodes.get(fold(c))]?.split(" ")[0];
+  return short?.length === 2 ? short : "";
+};
 export const ranges = {
   title: "العناوين فقط",
   summary: "الأوصاف والملخصات فقط",
@@ -89,7 +103,8 @@ export function matches(b, { language, from, to, author, publisher, title }) {
     const keys = fold(b.language)
       .split(/[^\p{L}]+/u)
       .map((x) => languageCodes.get(x) || x);
-    if (!keys.includes(languageCodes.get(language) || language)) return false;
+    const requested = fold(language);
+    if (!keys.includes(languageCodes.get(requested) || requested)) return false;
   }
   if (from || to) {
     const value = b.year || b.dateRange;

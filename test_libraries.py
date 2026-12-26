@@ -76,3 +76,43 @@ class LibraryBatches(unittest.TestCase):
             self.assertEqual(state["turn"], 3)
             self.assertEqual(state["sources"]["c"]["cursor"], "next")
             self.assertEqual([p["source"] for p in state["parts"]], ["a", "b", "c"])
+
+    @patch("update_libraries.SOURCES", {"a": [], "b": [], "c": [], "d": []})
+    @patch("update_libraries.SIZE", 2)
+    @patch("update_libraries.time.sleep")
+    @patch("update_libraries.page")
+    def test_overlap_in_two_libraries_reaches_third_and_stops(self, page, _):
+        def batch(key):
+            return ([{"identifier": key, "title": "Sharjah"}], "", 1)
+        page.side_effect = [batch("same"), batch("same"), batch("new")]
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            self.assertEqual(run(out, 3), 3)
+            state = json.loads((out/"libraries.json").read_text())
+            self.assertEqual([p["source"] for p in state["parts"]], ["a", "b", "c"])
+            self.assertEqual(state["turn"], 3)
+            self.assertEqual(page.call_count, 3)
+            ids = set()
+            for part in state["parts"]:
+                with gzip.open(out/part["name"]/"ids.bin") as f:
+                    ids.update(json.load(f))
+            self.assertEqual(ids, {"same", "new"})
+
+    @patch("update_libraries.time.sleep")
+    @patch("update_libraries.page")
+    def test_deadline_checkpoints_last_received_page(self, page, _):
+        clock = [0]
+        def receive(*args):
+            clock[0] = 15
+            return ([{"identifier": "one", "title": "Sharjah"}], "resume", 7)
+        page.side_effect = receive
+        state = {"parts": [], "sources": {}}
+        with tempfile.TemporaryDirectory() as root, patch(
+                "update_libraries.time.monotonic", side_effect=lambda: clock[0]):
+            out = Path(root)
+            self.assertEqual(advance(out, state, "a", 4, deadline=10), 1)
+            self.assertEqual(advance(out, state, "a", 4, deadline=10), 0)
+            page.assert_called_once_with("a", "")
+            self.assertFalse(state["sources"]["a"]["done"])
+            self.assertEqual(state["sources"]["a"]["cursor"], "resume")
+            self.assertEqual(state["parts"][0]["count"], 1)

@@ -36,5 +36,19 @@
   "booksbylanguage_vietnamese": ["مجموعة الكتب باللغة الفيتنامية", ""],
   "booksbylanguage_tamil": ["مجموعة الكتب باللغة التاميلية", ""],
   "booksbylanguage_indonesian": ["مجموعة الكتب باللغة الإندونيسية", ""],
-  "booksbylanguage_hebrew": ["مجموعة الكتب باللغة العبرية", ""]
+  "booksbylanguage_hebrew": ["مجموعة الكتب باللغة العبرية", ""],
+  "booksbylanguage_malayalam": ["مجموعة الكتب باللغة المالايالامية", ""],
+  "booksbylanguage_malay": ["مجموعة الكتب بلغة الملايو", ""],
+  "booksbylanguage_thai": ["مجموعة الكتب باللغة التايلاندية", ""],
+  "booksbylanguage_marathi": ["مجموعة الكتب باللغة الماراثية", ""],
+  "booksbylanguage_sanskrit": ["مجموعة الكتب باللغة السنسكريتية", ""],
+  "booksbylanguage_nepali": ["مجموعة الكتب باللغة النيبالية", ""],
+  "booksbylanguage_punjabi": ["مجموعة الكتب باللغة البنجابية", ""],
+  "booksbylanguage_telugu": ["مجموعة الكتب باللغة التيلوغوية", ""],
+  "booksbylanguage_english": ["مجموعة الكتب باللغة الإنجليزية", ""],
+  "booksbylanguage_afrikaans": ["مجموعة الكتب باللغة الأفريقانية", ""],
+  "booksbylanguage_amharic": ["مجموعة الكتب باللغة الأمهرية", ""],
+  "booksbylanguage_greek": ["مجموعة الكتب باللغة اليونانية", ""],
+  "booksbylanguage_romanian": ["مجموعة الكتب باللغة الرومانية", ""],
+  "booksbylanguage_swedish": ["مجموعة الكتب باللغة السويدية", ""]
 }

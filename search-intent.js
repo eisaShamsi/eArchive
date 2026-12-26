@@ -138,6 +138,7 @@ export function intentRank(b, intent) {
   const fields = [
     title,
     b.alternate,
+    b.excerpt,
     b.summary,
     b.category,
     b.author,
@@ -158,7 +159,7 @@ export function intentRank(b, intent) {
     const inTitle = includesPhrase(title, name);
     if (
       !inTitle &&
-      !(intent.phrase
+      !(intent.phrase || intent.place
         ? fields.some((field) => includesPhrase(field, name))
         : tokens(name).every((t) => contains(all, t)))
     )

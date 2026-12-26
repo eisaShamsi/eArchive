@@ -2239,3 +2239,55 @@ h1 {
 #pressCoverage small {
   display: block;
 }
+
+.pageHits ol {
+  padding: 0;
+  list-style: none;
+}
+.pageHits li {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.pageHits li p {
+  margin-block: 0.5rem 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.resultQuote {
+  display: block;
+  margin-block: 0.5rem;
+  font-size: 0.95rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.hitSummary {
+  border-inline-start: 3px solid var(--gold);
+  padding-inline-start: 0.8rem;
+}
+#meaning small a,
+.pageHits a {
+  display: inline;
+  padding: 0;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#grid .archivalHit .item strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+#grid .archivalHit small {
+  white-space: normal;
+  line-height: 1.6;
+}
+#grid .archivalHit .shelf {
+  height: 136px;
+}
+#grid .archivalHit .materialMark {
+  height: 104px;
+}
