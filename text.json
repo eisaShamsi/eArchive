@@ -24051,6 +24051,55 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-80",
+   "volumes": [
+    [
+     "japaneserarebooks",
+     "bakemonozukushie01",
+     "Bakemonozukushie (Book Version)",
+     "",
+     10
+    ],
+    [
+     "pub_foreign-relations-of-the-united-states",
+     "foreignrelations0000unit_c6p2",
+     "Foreign relations of the United States",
+     "1861",
+     1364
+    ],
+    [
+     "californiastatearchives",
+     "car_000296",
+     "CA State Photographic Album 2",
+     "1930",
+     254
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "BSG_2006_01_001_F20_29",
+     "Rapport sur le service de la Réserve. 1930.",
+     "",
+     20
+    ],
+    [
+     "palmleafmanuscripts",
+     "rasburmese16",
+     "Suttasaṅgahanissya",
+     "1774",
+     382
+    ],
+    [
+     "wcw_ap",
+     "WCWdb_2362",
+     "[Fort McMurray]",
+     "1974",
+     3
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -24259,6 +24308,24 @@
   "ms-102.-siam-to-smith-ezra-c.": 1798242597,
   "0002-ion-luca-caragiale-o-scrisoare-pierduta-1971": 1798242597,
   "accountofpowdert00stou": 1798242597,
-  "koten-06582fd8-23f9-121f-7314-1fbb0dc1438b": 1798248549
+  "koten-06582fd8-23f9-121f-7314-1fbb0dc1438b": 1798248549,
+  "15.Missal": 1798249783,
+  "16TibetanBuddhistManuscriptp": 1798249783,
+  "ms-232": 1798249783,
+  "bdrc-W1FEMC020031": 1798249783,
+  "matsunami-2dc15943-4526-6d80-39c4-f9cd7e2f93fd": 1798249783,
+  "populationsc18000007unit": 1798249783,
+  "log1096_perseverance": 1798249783,
+  "1855-city-of-belleville-assessment-roll-baldwin-ward": 1798249783,
+  "micro_IA40242818_0012": 1798249783,
+  "caras-y-caretas-n-7-19-noviembre-1898": 1798249783,
+  "anthem-south-asian-studies-gyanendra-pandey-the-ascendancy-of-the-congress-in-ut": 1798249783,
+  "womans-era-1.6": 1798249783,
+  "106.-judei-de-urbe.-roma-e-i-suoi-ebrei": 1798249783,
+  "007harvardclassicstext_437_X": 1798249783,
+  "ArleyCharlotte": 1798249783,
+  "McGillLibrary-103416-269": 1798249783,
+  "ms-103.-smith-f.-to-spalding-ph.": 1798249783,
+  "0009-petre-ispirescu-zina-zinelor-1966": 1798249783
  }
 }
