@@ -959,6 +959,22 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 74.72
+  },
+  {
+   "name": "set-120",
+   "source": "medicalheritagelibrary",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 116.3
+  },
+  {
+   "name": "set-121",
+   "source": "booksbylanguage_german",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 50.82
   }
  ],
  "sources": {
@@ -1095,10 +1111,10 @@
    "excludedAds": 0
   },
   "medicalheritagelibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIzMDc0NTcwNiJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIzMzQ4ODA1OF8wMDAyIn1d",
    "done": false,
    "total": 372230,
-   "count": 265000,
+   "count": 305000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -1167,10 +1183,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_german": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjExNzE1NzA3YnNiIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImNyaW1ldGgtaW5jLi1nZWdlbnNlaXRpZ2UtaGlsZmUtZ2VtZWluZ3V0ZXItdW5kLWRpZS1yZXZvbHV0aW9uIn1d",
    "done": false,
    "total": 247149,
-   "count": 180000,
+   "count": 220000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -1375,5 +1391,5 @@
    "excludedAds": 0
   }
  },
- "turn": 115
+ "turn": 131
 }
