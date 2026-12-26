@@ -34482,6 +34482,517 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-112",
+   "volumes": [
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43252",
+     "ＫからＱまで",
+     "2004",
+     21
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2016-07-sharjah",
+     "Nawras - July 2016 (Sharjah edition)",
+     "2016",
+     47
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0010",
+     "micro_IABDRC0001_0010",
+     "",
+     84
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0002_d_0004",
+     "uttara ramayanamu",
+     "",
+     313
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43253",
+     "石油ランプ",
+     "2004",
+     16
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1979LebanonArabic",
+     "Al-Anwar , 1979, Lebanon, Arabic",
+     "",
+     16
+    ],
+    [
+     "Bali",
+     "agama-01",
+     "Agama 01",
+     "",
+     56
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "edouard-manet-impressies-van-de-zee",
+     "Edouard Manet. Impressies Van De Zee",
+     "2004",
+     82
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43254",
+     "戦争と気象学",
+     "2006",
+     11
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1986JordanEnglish",
+     "Jordan Times , 1986, Jordan, English",
+     "",
+     8
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-002706288-19382",
+     "Answer to the Country gentleman's Letter to a member of Parliament, with a review of the characters of the Dukes of Norfolk, Portland, and Northumberland",
+     "1789",
+     80
+    ],
+    [
+     "kingscollegelondon",
+     "b21291809_0003",
+     "Histoire de la médecine [electronic resource] : depuis son origine jusqu'au dix-neuvième siècle",
+     "1815",
+     440
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43255",
+     "千人針",
+     "2004",
+     11
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_16-17_April-May1977_3607",
+     "٥ مارس [5 March] العدد [Number]: ١٦-١٧ [16-17] [أبريل-مايو ١٩٧٧] [April-May 1977]",
+     "",
+     38
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis10unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     196
+    ],
+    [
+     "nationalarchivesboston",
+     "37frederickemers00usci",
+     "37. Frederick Emerson -v- Charles Davies et al, USCC-MA, Oct 1845",
+     "1845",
+     191
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43256",
+     "チューインガム",
+     "2004",
+     22
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_011_0534_v2",
+     "هفته‌نامه نسیم جنوب، سال یازدهم، شماره ۵۳۴، ۶ بهمن ۱۳۸۷",
+     "2009",
+     1
+    ],
+    [
+     "newjerseymaps",
+     "nj-official-map-1974",
+     "New Jersey Official Highway Map and Guide (New Jersey 1974 Official Map and Guide)",
+     "1974",
+     20
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1019441",
+     "Edison Patent 1019441",
+     "1910",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43257",
+     "徒然草の鑑賞",
+     "2005",
+     29
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-180",
+     "Msafiri - August-September 2023 - Issue 180",
+     "2023",
+     84
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-07-24-01",
+     "Government Gazette British Columbia - Part II Regulations (July 24, 1958)",
+     "1958",
+     44
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1909onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1909",
+     "1911",
+     336
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43258",
+     "マーカス・ショーとレビュー式教育",
+     "2005",
+     38
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665852_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 10-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "wwi-pamphlets",
+     "americanalliedid00insher",
+     "American and allied ideals:an appeal to those who are neither hot nor cold,by Stuart P. Sherman, professor of English in the University of Illinois. Issued by the Committee on Public Information, Washington, D. C.",
+     "",
+     24
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-BOLETINCOMERCIAL-1944-06-06",
+     "Boletin Comercial - Handelsblad (6 juni 1944; D-Day)",
+     "1944",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43259",
+     "マルコポロから",
+     "2004",
+     16
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331925_mpeg21",
+     "De Curaçaosche courant 21-03-1846",
+     "1846",
+     4
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofannmari1837annm",
+     "[Journal of the Ann Maria (Brig), out of Fall River, Mass., mastered by Frederick A. Brownell and kept by Ebenezer Slocum on a whaling voyage, 1837 Dec 8-1838 Jul 26]",
+     "1837",
+     72
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "1760womenhelpedc00mont",
+     "1760 women helped create Wards 1940 wallpapers",
+     "1940",
+     162
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43260",
+     "流言蜚語",
+     "2004",
+     12
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110328_0011",
+     "Diario de Valencia 1911-03-28",
+     "1911",
+     4
+    ],
+    [
+     "slmtradecatalogues",
+     "Anaglypta54012",
+     "The anaglypta decoration in relief : special designs, modern English style / by Geo. C. Haite, R.B. A., President of the Society of Designers; and some designs by other well-known designers",
+     "1900",
+     70
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti11stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1936",
+     "1936",
+     492
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43267",
+     "カントと現代の科学",
+     "2007",
+     47
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1827_00031",
+     "Diario de Pernambuco 1827 00031",
+     "1827",
+     4
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturalsta00unit",
+     "Agricultural statistics",
+     "1937",
+     488
+    ],
+    [
+     "Ila-thiell-letters",
+     "1951-11-11-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     3
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43270",
+     "貞操問答",
+     "2007",
+     978
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.22",
+     "民報 1945.10.22",
+     "1945",
+     2
+    ],
+    [
+     "cardiffuniversitycollection",
+     "arg105",
+     "Edward Thomas, Interval, Dec 1914",
+     "1914",
+     2
+    ],
+    [
+     "kerala-archives",
+     "05janathakaludeprakasam",
+     "ജനതകളുടെ പ്രകാശം / ഫാ. ഡോ. കെ. എം. ജോര്‍ജ്",
+     "1985",
+     99
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43277",
+     "映画雑感（６［＃「６」はローマ数字、1-13-26］）",
+     "2005",
+     20
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol103no2jun1974",
+     "Philippine Journal of Science",
+     "1974",
+     81
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1934-1935",
+     "Report of the Board of Governors and of the President of the University of Alberta 1934-35",
+     "1935",
+     42
+    ],
+    [
+     "californiastatelibrary",
+     "addrer00cali",
+     "Addresses delivered by Honorable Culbert L. Olson, Governor of California, Dr. Robert G. Sproul, President, University of California, and Dr. Langley Porter, Dean Emeritus, Medical School, University of California : on the occasio",
+     "1941",
+     30
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43278",
+     "映画雑感（５［＃「５」はローマ数字、1-13-25］）",
+     "2005",
+     12
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_35_June-September1968_6857",
+     "Mozambique Revolution Number: 35 [June - September 1968]",
+     "",
+     24
+    ],
+    [
+     "state_library_mass",
+     "1st2ndannualrepo00mass_0",
+     "1st and 2nd Annual Reports of the Board of Registration of Nurses (1910 and 1911)",
+     "",
+     86
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "1967floridastatefairtampa",
+     "1967 Florida state fair: Tampa February 7-18, 1967.",
+     "1967",
+     7
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43279",
+     "教育映画について",
+     "2007",
+     21
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-02-20",
+     "Vietnam Courier: February 20, 1967 (no. 98)",
+     "1967",
+     5
+    ],
+    [
+     "landsbokasafn",
+     "ActaYfirrettarin000817012v0YfirReyk",
+     "Acta Yfirréttarins á Íslandi fyrir árin 1783-1791.",
+     "1798",
+     54
+    ],
+    [
+     "bulac",
+     "ARC.BLO.18",
+     "Catalogue des livres et manuscrits japonais conservés dans la Bibliothèque de l'Ecole spéciale des langues orientales. I. Catalogue suivant l'ordre des entrées.",
+     "1868",
+     23
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43280",
+     "津田青楓君の画と南画の芸術的価値",
+     "2006",
+     48
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19271114",
+     "China Mail 1927-11-14",
+     "1927",
+     14
+    ],
+    [
+     "sciencespo",
+     "2021-iepp-0011-abdel-sater-rita",
+     "Essays on the application of behavioural insights to environmental policy",
+     "2021",
+     207
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-24",
+     "«Il Popolo Trentino» - 24 luglio 1946",
+     "1946",
+     2
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43281",
+     "帝展を見ざるの記",
+     "2006",
+     34
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_010",
+     "Boletín Histórico del Ejército Uruguay 010",
+     "",
+     152
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1020345",
+     "Il secondo tomo dell'opere di m. Giulio Camillo Delminio",
+     "1560",
+     228
+    ],
+    [
+     "opallibriantichi",
+     "CassariaAriostoOpal",
+     "Cassaria (Lodovico Ariosto)",
+     "1526",
+     61
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43282",
+     "中村彝氏の追憶",
+     "2006",
+     11
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_001",
+     "Gazeta Krakowska. 1796, nr 1",
+     "1796",
+     8
+    ],
+    [
+     "ocul_govinfocommunity",
+     "adjustmenttoinfl00patt",
+     "Adjustment to inflation",
+     "1974",
+     56
+    ],
+    [
+     "YorkUniversity",
+     "1753essayconce01lockuoft",
+     "An essay concerning human understanding : in four books",
+     "1753",
+     458
+    ],
+    [
+     "booksbylanguage_japanese",
+     "aozorabunko_43283",
+     "二科会その他",
+     "2006",
+     14
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-2-4-aprilie-1935",
+     "Romania Crestina Anul I, Nr. 2, 4 Aprilie 1935",
+     "",
+     4
+    ],
+    [
+     "ncsulibraries",
+     "adventuresofnatu00mill",
+     "The adventures of a nature guide",
+     "1920",
+     330
+    ],
+    [
+     "dulhom",
+     "americanbirds00finl",
+     "American birds :",
+     "1907",
+     276
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
