@@ -80,7 +80,8 @@
    "publisher": "هسبريس",
    "country": "MA",
    "type": "newspaper",
-   "url": "https://www.hespress.com/"
+   "url": "https://www.hespress.com/",
+   "feed": "https://www.hespress.com/feed"
   },
   "press-annahar-com": {
    "publisher": "النهار",
@@ -400,6 +401,1386 @@
    "country": "HT",
    "type": "newspaper",
    "url": "https://archive.org/details/haitiliberte"
+  },
+  "press-antiguaobserver-com": {
+   "country": "AG",
+   "publisher": "Daily Observer",
+   "type": "newspaper",
+   "url": "https://antiguaobserver.com/",
+   "feed": "https://antiguaobserver.com/feed/"
+  },
+  "press-jonesbahamas-com": {
+   "country": "BS",
+   "publisher": "The Bahama Journal",
+   "type": "newspaper",
+   "url": "https://jonesbahamas.com/",
+   "feed": "https://jonesbahamas.com/feed/"
+  },
+  "press-escambray-cu": {
+   "country": "CU",
+   "publisher": "Escambray",
+   "type": "newspaper",
+   "url": "https://www.escambray.cu/",
+   "feed": "https://www.escambray.cu/feed/"
+  },
+  "press-nowgrenada-com": {
+   "country": "GD",
+   "publisher": "NOW Grenada",
+   "type": "newspaper",
+   "url": "https://nowgrenada.com/"
+  },
+  "press-thestkittsnevisobserver-com": {
+   "country": "KN",
+   "publisher": "The St Kitts Nevis Observer",
+   "type": "newspaper",
+   "url": "https://www.thestkittsnevisobserver.com/"
+  },
+  "press-eldia-com-bo": {
+   "country": "BO",
+   "publisher": "El Día",
+   "type": "newspaper",
+   "url": "https://eldia.com.bo/"
+  },
+  "press-prensalibre-com": {
+   "country": "GT",
+   "publisher": "Prensa Libre",
+   "type": "newspaper",
+   "url": "https://www.prensalibre.com/",
+   "feed": "https://www.prensalibre.com/feed/"
+  },
+  "press-thevoiceslu-com": {
+   "country": "LC",
+   "publisher": "The Voice",
+   "type": "newspaper",
+   "url": "https://thevoiceslu.com/"
+  },
+  "press-diarioahora-pe": {
+   "country": "PE",
+   "publisher": "Diario Ahora",
+   "type": "newspaper",
+   "url": "https://diarioahora.pe/"
+  },
+  "press-breakingbelizenews-com": {
+   "country": "BZ",
+   "publisher": "Breaking Belize News",
+   "type": "newspaper",
+   "url": "https://www.breakingbelizenews.com/"
+  },
+  "press-elnacional-com-do": {
+   "country": "DO",
+   "publisher": "El Nacional",
+   "type": "newspaper",
+   "url": "https://elnacional.com.do/"
+  },
+  "press-eluniverso-com": {
+   "country": "EC",
+   "publisher": "El Universo",
+   "type": "newspaper",
+   "url": "https://www.eluniverso.com/"
+  },
+  "press-el19digital-com": {
+   "country": "NI",
+   "publisher": "El 19 Digital",
+   "type": "newspaper",
+   "url": "https://www.el19digital.com/"
+  },
+  "press-searchlight-vc": {
+   "country": "VC",
+   "publisher": "Searchlight",
+   "type": "newspaper",
+   "url": "https://www.searchlight.vc/",
+   "feed": "https://www.searchlight.vc/feed/"
+  },
+  "press-lapagina-com-sv": {
+   "country": "SV",
+   "publisher": "La Página",
+   "type": "newspaper",
+   "url": "https://lapagina.com.sv/",
+   "feed": "https://lapagina.com.sv/feed/"
+  },
+  "press-kaieteurnewsonline-com": {
+   "country": "GY",
+   "publisher": "Kaieteur News",
+   "type": "newspaper",
+   "url": "https://kaieteurnewsonline.com/",
+   "feed": "https://kaieteurnewsonline.com/feed/"
+  },
+  "press-elheraldo-hn": {
+   "country": "HN",
+   "publisher": "El Heraldo",
+   "type": "newspaper",
+   "url": "https://www.elheraldo.hn/"
+  },
+  "press-hoy-com-py": {
+   "country": "PY",
+   "publisher": "Hoy",
+   "type": "newspaper",
+   "url": "https://www.hoy.com.py/"
+  },
+  "press-dwtonline-com": {
+   "country": "SR",
+   "publisher": "De Ware Tijd",
+   "type": "newspaper",
+   "url": "https://dwtonline.com/",
+   "feed": "https://dwtonline.com/feed/"
+  },
+  "press-sanpedrosun-com": {
+   "country": "BZ",
+   "publisher": "The San Pedro Sun",
+   "type": "newspaper",
+   "url": "https://www.sanpedrosun.com/",
+   "feed": "https://www.sanpedrosun.com/feed/"
+  },
+  "press-elrancaguino-cl": {
+   "country": "CL",
+   "publisher": "El Rancagüino",
+   "type": "newspaper",
+   "url": "https://www.elrancaguino.cl/"
+  },
+  "press-diarioextra-com": {
+   "country": "CR",
+   "publisher": "Diario Extra",
+   "type": "newspaper",
+   "url": "https://www.diarioextra.com/",
+   "feed": "https://www.diarioextra.com/feed/"
+  },
+  "press-elmundo-cr": {
+   "country": "CR",
+   "publisher": "El Mundo",
+   "type": "newspaper",
+   "url": "https://elmundo.cr/"
+  },
+  "press-panamaamerica-com-pa": {
+   "country": "PA",
+   "publisher": "Panamá América",
+   "type": "newspaper",
+   "url": "https://www.panamaamerica.com.pa/"
+  },
+  "press-correiokianda-info": {
+   "country": "AO",
+   "publisher": "Correio da Kianda",
+   "type": "newspaper",
+   "url": "https://correiokianda.info/",
+   "feed": "https://correiokianda.info/feed/"
+  },
+  "press-burkina24-com": {
+   "country": "BF",
+   "publisher": "Burkina24",
+   "type": "newspaper",
+   "url": "https://burkina24.com/",
+   "feed": "https://burkina24.com/feed/"
+  },
+  "press-lerenouveau-bi": {
+   "country": "BI",
+   "publisher": "Le Renouveau",
+   "type": "newspaper",
+   "url": "https://lerenouveau.bi/",
+   "feed": "https://lerenouveau.bi/feed/"
+  },
+  "press-iwacu-burundi-org": {
+   "country": "BI",
+   "publisher": "Iwacu",
+   "type": "newspaper",
+   "url": "https://www.iwacu-burundi.org/",
+   "feed": "https://www.iwacu-burundi.org/feed/"
+  },
+  "press-lanation-bj": {
+   "country": "BJ",
+   "publisher": "La Nation",
+   "type": "newspaper",
+   "url": "https://lanation.bj/"
+  },
+  "press-thegazette-news": {
+   "country": "BW",
+   "publisher": "The Botswana Gazette",
+   "type": "newspaper",
+   "url": "https://www.thegazette.news/",
+   "feed": "https://www.thegazette.news/feed/"
+  },
+  "press-lepotentiel-cd": {
+   "country": "CD",
+   "publisher": "Le Potentiel",
+   "type": "newspaper",
+   "url": "https://lepotentiel.cd/",
+   "feed": "https://lepotentiel.cd/feed/"
+  },
+  "press-corbeaunews-centrafrique-org": {
+   "country": "CF",
+   "publisher": "Corbeau News Centrafrique",
+   "type": "newspaper",
+   "url": "https://corbeaunews-centrafrique.org/",
+   "feed": "https://corbeaunews-centrafrique.org/feed/"
+  },
+  "press-vox-cg": {
+   "country": "CG",
+   "publisher": "Vox Congo",
+   "type": "newspaper",
+   "url": "https://www.vox.cg/",
+   "feed": "https://www.vox.cg/feed/"
+  },
+  "press-fratmat-info": {
+   "country": "CI",
+   "publisher": "Fraternité Matin",
+   "type": "newspaper",
+   "url": "https://www.fratmat.info/"
+  },
+  "press-fr-journalducameroun-com": {
+   "country": "CM",
+   "publisher": "Journal du Cameroun",
+   "type": "newspaper",
+   "url": "https://fr.journalducameroun.com/",
+   "feed": "https://fr.journalducameroun.com/feed/"
+  },
+  "press-expressodasilhas-cv": {
+   "country": "CV",
+   "publisher": "Expresso das Ilhas",
+   "type": "newspaper",
+   "url": "https://expressodasilhas.cv/",
+   "feed": "https://expressodasilhas.cv/rss"
+  },
+  "press-anacao-cv": {
+   "country": "CV",
+   "publisher": "A Nação",
+   "type": "newspaper",
+   "url": "https://www.anacao.cv/",
+   "feed": "https://www.anacao.cv/feed/"
+  },
+  "press-lanation-dj": {
+   "country": "DJ",
+   "publisher": "La Nation",
+   "type": "newspaper",
+   "url": "https://www.lanation.dj/",
+   "feed": "https://www.lanation.dj/feed/"
+  },
+  "press-echoroukonline-com": {
+   "country": "DZ",
+   "publisher": "الشروق",
+   "type": "newspaper",
+   "url": "https://www.echoroukonline.com/",
+   "feed": "https://www.echoroukonline.com/feed"
+  },
+  "press-dailynewsegypt-com": {
+   "country": "EG",
+   "publisher": "Daily News Egypt",
+   "type": "newspaper",
+   "url": "https://dailynewsegypt.com/",
+   "feed": "https://dailynewsegypt.com/feed/"
+  },
+  "press-shabait-com": {
+   "country": "ER",
+   "publisher": "Shabait · Eritrea Profile",
+   "type": "newspaper",
+   "url": "https://shabait.com/",
+   "digital": true,
+   "feed": "https://shabait.com/feed/"
+  },
+  "press-ethiopianbusinessreview-net": {
+   "country": "ET",
+   "publisher": "Ethiopian Business Review",
+   "type": "magazine",
+   "url": "https://ethiopianbusinessreview.net/",
+   "feed": "https://ethiopianbusinessreview.net/feed/"
+  },
+  "press-gabonmediatime-com": {
+   "country": "GA",
+   "publisher": "Gabon Media Time",
+   "type": "newspaper",
+   "url": "https://gabonmediatime.com/",
+   "feed": "https://gabonmediatime.com/feed/"
+  },
+  "press-ghanaiantimes-com-gh": {
+   "country": "GH",
+   "publisher": "Ghanaian Times",
+   "type": "newspaper",
+   "url": "https://ghanaiantimes.com.gh/",
+   "feed": "https://ghanaiantimes.com.gh/feed/"
+  },
+  "press-thepoint-gm": {
+   "country": "GM",
+   "publisher": "The Point",
+   "type": "newspaper",
+   "url": "https://thepoint.gm/"
+  },
+  "press-guineenews-org": {
+   "country": "GN",
+   "publisher": "Guinée News",
+   "type": "newspaper",
+   "url": "https://guineenews.org/",
+   "feed": "https://guineenews.org/feed/"
+  },
+  "press-ahoraeg-com": {
+   "country": "GQ",
+   "publisher": "Ahora EG",
+   "type": "newspaper",
+   "url": "https://ahoraeg.com/",
+   "feed": "https://ahoraeg.com/feed/"
+  },
+  "press-odemocratagb-com": {
+   "country": "GW",
+   "publisher": "O Democrata",
+   "type": "newspaper",
+   "url": "https://www.odemocratagb.com/",
+   "feed": "https://www.odemocratagb.com/?s=festival&feed=rss2"
+  },
+  "press-educationnews-co-ke": {
+   "country": "KE",
+   "publisher": "Education News",
+   "type": "newspaper",
+   "url": "https://educationnews.co.ke/"
+  },
+  "press-lagazettedescomores-com": {
+   "country": "KM",
+   "publisher": "La Gazette des Comores",
+   "type": "newspaper",
+   "url": "https://lagazettedescomores.com/"
+  },
+  "press-thenewdawnliberia-com": {
+   "country": "LR",
+   "publisher": "The New Dawn",
+   "type": "newspaper",
+   "url": "https://www.thenewdawnliberia.com/",
+   "feed": "https://www.thenewdawnliberia.com/feed/"
+  },
+  "press-sundayexpress-co-ls": {
+   "country": "LS",
+   "publisher": "Sunday Express",
+   "type": "newspaper",
+   "url": "https://sundayexpress.co.ls/",
+   "feed": "https://sundayexpress.co.ls/?s=graduation&feed=rss2"
+  },
+  "press-libyaobserver-ly": {
+   "country": "LY",
+   "publisher": "The Libya Observer",
+   "type": "newspaper",
+   "url": "https://libyaobserver.ly/"
+  },
+  "press-midi-madagasikara-mg": {
+   "country": "MG",
+   "publisher": "Midi Madagasikara",
+   "type": "newspaper",
+   "url": "https://midi-madagasikara.mg/",
+   "feed": "https://midi-madagasikara.mg/feed/"
+  },
+  "press-maliactu-net": {
+   "country": "ML",
+   "publisher": "Mali Actu",
+   "type": "newspaper",
+   "url": "https://maliactu.net/",
+   "feed": "https://maliactu.net/feed/"
+  },
+  "press-essahraa-net": {
+   "country": "MR",
+   "publisher": "الصحراء",
+   "type": "newspaper",
+   "url": "https://www.essahraa.net/"
+  },
+  "press-nyasatimes-com": {
+   "country": "MW",
+   "publisher": "Malawi Nyasa Times",
+   "type": "newspaper",
+   "url": "https://www.nyasatimes.com/",
+   "feed": "https://www.nyasatimes.com/feed/"
+  },
+  "press-jornalnoticias-co-mz": {
+   "country": "MZ",
+   "publisher": "Jornal Notícias",
+   "type": "newspaper",
+   "url": "https://www.jornalnoticias.co.mz/",
+   "feed": "https://www.jornalnoticias.co.mz/feed/"
+  },
+  "press-neweralive-na": {
+   "country": "NA",
+   "publisher": "New Era",
+   "type": "newspaper",
+   "url": "https://neweralive.na/",
+   "feed": "https://neweralive.na/feed/"
+  },
+  "press-lesahel-org": {
+   "country": "NE",
+   "publisher": "Le Sahel",
+   "type": "newspaper",
+   "url": "https://www.lesahel.org/",
+   "feed": "https://www.lesahel.org/feed/"
+  },
+  "press-guardian-ng": {
+   "country": "NG",
+   "publisher": "The Guardian Nigeria",
+   "type": "newspaper",
+   "url": "https://guardian.ng/"
+  },
+  "press-ktpress-rw": {
+   "country": "RW",
+   "publisher": "KT Press",
+   "type": "newspaper",
+   "url": "https://www.ktpress.rw/",
+   "digital": true,
+   "feed": "https://www.ktpress.rw/feed/"
+  },
+  "press-nation-sc": {
+   "country": "SC",
+   "publisher": "Seychelles Nation",
+   "type": "newspaper",
+   "url": "https://nation.sc/"
+  },
+  "press-alsudaninews-com": {
+   "country": "SD",
+   "publisher": "السوداني",
+   "type": "newspaper",
+   "url": "https://alsudaninews.com/",
+   "feed": "https://www.alsudaninews.com/?s=%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86&feed=rss2"
+  },
+  "press-thecalabashnewspaper-com": {
+   "country": "SL",
+   "publisher": "The Calabash Newspaper",
+   "type": "newspaper",
+   "url": "https://thecalabashnewspaper.com/",
+   "feed": "https://thecalabashnewspaper.com/feed"
+  },
+  "press-lesoleil-sn": {
+   "country": "SN",
+   "publisher": "Le Soleil",
+   "type": "newspaper",
+   "url": "https://lesoleil.sn/",
+   "feed": "https://lesoleil.sn/feed/"
+  },
+  "press-somaliguardian-com": {
+   "country": "SO",
+   "publisher": "Somali Guardian",
+   "type": "newspaper",
+   "url": "https://www.somaliguardian.com/",
+   "feed": "https://www.somaliguardian.com/feed/"
+  },
+  "press-thedawn-com-ss": {
+   "country": "SS",
+   "publisher": "The Dawn",
+   "type": "newspaper",
+   "url": "https://thedawn.com.ss/",
+   "feed": "https://thedawn.com.ss/?s=graduation&feed=rss2"
+  },
+  "press-jornaltropical-st": {
+   "country": "ST",
+   "publisher": "Jornal Tropical",
+   "type": "newspaper",
+   "url": "https://www.jornaltropical.st/",
+   "feed": "https://www.jornaltropical.st/feed/"
+  },
+  "press-swazidailynews-com": {
+   "country": "SZ",
+   "publisher": "Eswatini Daily News",
+   "type": "newspaper",
+   "url": "https://swazidailynews.com/",
+   "feed": "https://swazidailynews.com/feed/"
+  },
+  "press-lepaystchad-com": {
+   "country": "TD",
+   "publisher": "Le Pays",
+   "type": "newspaper",
+   "url": "https://www.lepaystchad.com/",
+   "feed": "https://www.lepaystchad.com/feed/"
+  },
+  "press-icilome-com": {
+   "country": "TG",
+   "publisher": "Ici Lomé",
+   "type": "newspaper",
+   "url": "https://icilome.com/",
+   "feed": "https://icilome.com/feed/"
+  },
+  "press-lapresse-tn": {
+   "country": "TN",
+   "publisher": "La Presse de Tunisie",
+   "type": "newspaper",
+   "url": "https://www.lapresse.tn/",
+   "feed": "https://www.lapresse.tn/feed/"
+  },
+  "press-thecitizen-co-tz": {
+   "country": "TZ",
+   "publisher": "The Citizen",
+   "type": "newspaper",
+   "url": "https://www.thecitizen.co.tz/"
+  },
+  "press-independent-co-ug": {
+   "country": "UG",
+   "publisher": "The Independent Uganda",
+   "type": "newspaper",
+   "url": "https://www.independent.co.ug/",
+   "feed": "https://www.independent.co.ug/feed/"
+  },
+  "press-citizen-co-za-national": {
+   "country": "ZA",
+   "publisher": "The Citizen",
+   "type": "newspaper",
+   "url": "https://www.citizen.co.za/",
+   "feed": "https://www.citizen.co.za/feed/"
+  },
+  "press-lusakatimes-com": {
+   "country": "ZM",
+   "publisher": "Lusaka Times",
+   "type": "newspaper",
+   "url": "https://www.lusakatimes.com/",
+   "feed": "https://www.lusakatimes.com/feed/"
+  },
+  "press-heraldonline-co-zw": {
+   "country": "ZW",
+   "publisher": "The Herald",
+   "type": "newspaper",
+   "url": "https://www.heraldonline.co.zw/",
+   "feed": "https://www.heraldonline.co.zw/feed/"
+  },
+  "press-tiranatimes-com": {
+   "country": "AL",
+   "publisher": "Tirana Times",
+   "type": "newspaper",
+   "url": "https://www.tiranatimes.com/",
+   "feed": "https://www.tiranatimes.com/feed/"
+  },
+  "press-minsknews-by": {
+   "country": "BY",
+   "publisher": "Минск-новости",
+   "type": "newspaper",
+   "url": "https://minsknews.by/",
+   "feed": "https://minsknews.by/feed/"
+  },
+  "press-praguemorning-cz": {
+   "country": "CZ",
+   "publisher": "Prague Morning",
+   "type": "newspaper",
+   "url": "https://praguemorning.cz/",
+   "feed": "https://praguemorning.cz/feed/"
+  },
+  "press-estonianworld-com": {
+   "country": "EE",
+   "publisher": "Estonian World",
+   "type": "magazine",
+   "url": "https://estonianworld.com/",
+   "feed": "https://estonianworld.com/feed/"
+  },
+  "press-monacolife-net": {
+   "country": "MC",
+   "publisher": "Monaco Life",
+   "type": "magazine",
+   "url": "https://monacolife.net/",
+   "feed": "https://monacolife.net/feed/"
+  },
+  "press-thehagueonline-com": {
+   "country": "NL",
+   "publisher": "The Hague Online",
+   "type": "newspaper",
+   "url": "https://thehagueonline.com/",
+   "feed": "https://thehagueonline.com/feed/"
+  },
+  "press-spectator-sme-sk": {
+   "country": "SK",
+   "publisher": "The Slovak Spectator",
+   "type": "newspaper",
+   "url": "https://spectator.sme.sk/",
+   "feed": "https://spectator.sme.sk/rss"
+  },
+  "press-libertas-sm": {
+   "country": "SM",
+   "publisher": "Libertas",
+   "type": "newspaper",
+   "url": "https://www.libertas.sm/",
+   "feed": "https://www.libertas.sm/feed/"
+  },
+  "press-marshallislandsjournal-com": {
+   "country": "MH",
+   "publisher": "The Marshall Islands Journal",
+   "type": "newspaper",
+   "url": "https://marshallislandsjournal.com/",
+   "feed": "https://marshallislandsjournal.com/feed/"
+  },
+  "press-islandtimes-org": {
+   "country": "PW",
+   "publisher": "Island Times",
+   "type": "newspaper",
+   "url": "https://islandtimes.org/",
+   "feed": "https://islandtimes.org/feed/"
+  },
+  "press-theislandsun-com-sb": {
+   "country": "SB",
+   "publisher": "Island Sun",
+   "type": "newspaper",
+   "url": "https://theislandsun.com.sb/",
+   "feed": "https://theislandsun.com.sb/feed/"
+  },
+  "press-cookislandsnews-com": {
+   "country": "CK",
+   "publisher": "Cook Islands News",
+   "type": "newspaper",
+   "url": "https://www.cookislandsnews.com/",
+   "feed": "https://www.cookislandsnews.com/feed/"
+  },
+  "press-lnc-nc": {
+   "country": "NC",
+   "publisher": "Les Nouvelles Calédoniennes",
+   "type": "newspaper",
+   "url": "https://www.lnc.nc/",
+   "feed": "https://www.lnc.nc/rss.xml"
+  },
+  "press-tahiti-infos-com": {
+   "country": "PF",
+   "publisher": "Tahiti Infos",
+   "type": "newspaper",
+   "url": "https://www.tahiti-infos.com/",
+   "feed": "https://www.tahiti-infos.com/xml/syndication.rss"
+  },
+  "press-24chasa-bg": {
+   "country": "BG",
+   "publisher": "24 часа",
+   "type": "newspaper",
+   "url": "https://www.24chasa.bg/",
+   "feed": "https://www.24chasa.bg/rss"
+  },
+  "press-lenews-ch": {
+   "country": "CH",
+   "publisher": "Le News",
+   "type": "newspaper",
+   "url": "https://lenews.ch/",
+   "feed": "https://lenews.ch/feed/"
+  },
+  "press-moldova-org": {
+   "country": "MD",
+   "publisher": "Moldova.org",
+   "type": "magazine",
+   "url": "https://www.moldova.org/",
+   "feed": "https://www.moldova.org/feed/"
+  },
+  "press-timesofmalta-com": {
+   "country": "MT",
+   "publisher": "Times of Malta",
+   "type": "newspaper",
+   "url": "https://timesofmalta.com/",
+   "feed": "https://rss.timesofmalta.com/"
+  },
+  "press-croatiaweek-com": {
+   "country": "HR",
+   "publisher": "Croatia Week",
+   "type": "magazine",
+   "url": "https://www.croatiaweek.com/",
+   "feed": "https://www.croatiaweek.com/feed/"
+  },
+  "press-luxtimes-lu": {
+   "country": "LU",
+   "publisher": "Luxembourg Times",
+   "type": "newspaper",
+   "url": "https://www.luxtimes.lu/",
+   "feed": "https://www.luxtimes.lu/rss/"
+  },
+  "press-prishtinainsight-com": {
+   "country": "XK",
+   "publisher": "Prishtina Insight",
+   "type": "magazine",
+   "url": "https://prishtinainsight.com/",
+   "feed": "https://prishtinainsight.com/feed/"
+  },
+  "press-kleinezeitung-at": {
+   "country": "AT",
+   "publisher": "Kleine Zeitung",
+   "type": "newspaper",
+   "url": "https://www.kleinezeitung.at/",
+   "feed": "https://www.kleinezeitung.at/rss/news"
+  },
+  "press-kaunaspilnas-lt": {
+   "country": "LT",
+   "publisher": "Kaunas pilnas kultūros",
+   "type": "magazine",
+   "url": "https://kaunaspilnas.lt/",
+   "feed": "https://kaunaspilnas.lt/feed/"
+  },
+  "press-zz-lv": {
+   "country": "LV",
+   "publisher": "Zemgales Ziņas",
+   "type": "newspaper",
+   "url": "https://zz.lv/",
+   "feed": "https://zz.lv/feed/"
+  },
+  "press-delo-si": {
+   "country": "SI",
+   "publisher": "Delo",
+   "type": "newspaper",
+   "url": "https://www.delo.si/",
+   "feed": "https://www.delo.si/rss"
+  },
+  "press-ljubljanatimes-com": {
+   "country": "SI",
+   "publisher": "Ljubljana Times",
+   "type": "newspaper",
+   "url": "https://ljubljanatimes.com/",
+   "feed": "https://ljubljanatimes.com/feed/"
+  },
+  "press-vanuatuindependent-com": {
+   "country": "VU",
+   "publisher": "Vanuatu Independent",
+   "type": "newspaper",
+   "url": "https://www.vanuatuindependent.com/",
+   "feed": "https://www.vanuatuindependent.com/feed/"
+  },
+  "press-avaz-ba": {
+   "country": "BA",
+   "publisher": "Dnevni avaz",
+   "type": "newspaper",
+   "url": "https://avaz.ba/",
+   "feed": "https://avaz.ba/rss"
+  },
+  "press-l-iz-de": {
+   "country": "DE",
+   "publisher": "Leipziger Zeitung",
+   "type": "newspaper",
+   "url": "https://www.l-iz.de/",
+   "feed": "https://www.l-iz.de/feed"
+  },
+  "press-lie-zeit-li": {
+   "country": "LI",
+   "publisher": "lie:zeit",
+   "type": "magazine",
+   "url": "https://www.lie-zeit.li/",
+   "feed": "https://www.lie-zeit.li/feed/"
+  },
+  "press-bt-no": {
+   "country": "NO",
+   "publisher": "Bergens Tidende",
+   "type": "newspaper",
+   "url": "https://www.bt.no/",
+   "feed": "https://www.bt.no/rss"
+  },
+  "press-portal-lviv-ua": {
+   "country": "UA",
+   "publisher": "Львівський портал",
+   "type": "newspaper",
+   "url": "https://portal.lviv.ua/",
+   "feed": "https://portal.lviv.ua/feed"
+  },
+  "press-slobodenpecat-mk": {
+   "country": "MK",
+   "publisher": "Слободен печат",
+   "type": "newspaper",
+   "url": "https://www.slobodenpecat.mk/",
+   "feed": "https://www.slobodenpecat.mk/category/vesti/skopje/feed/"
+  },
+  "press-epiruspost-gr": {
+   "country": "GR",
+   "publisher": "Epiruspost",
+   "type": "newspaper",
+   "url": "https://www.epiruspost.gr/",
+   "feed": "https://www.epiruspost.gr/feed/"
+  },
+  "press-mitti-se": {
+   "country": "SE",
+   "publisher": "Mitt i",
+   "type": "newspaper",
+   "url": "https://www.mitti.se/",
+   "feed": "https://www.mitti.se/rss"
+  },
+  "press-bondia-ad": {
+   "country": "AD",
+   "publisher": "BonDia",
+   "type": "newspaper",
+   "url": "https://www.bondia.ad/",
+   "feed": "https://www.bondia.ad/rss.xml"
+  },
+  "press-thebulletin-be": {
+   "country": "BE",
+   "publisher": "The Bulletin",
+   "type": "magazine",
+   "url": "https://www.thebulletin.be/",
+   "feed": "https://www.thebulletin.be/rss.xml"
+  },
+  "press-krakowexpats-pl": {
+   "country": "PL",
+   "publisher": "Kraków Expats Directory",
+   "type": "magazine",
+   "url": "https://krakowexpats.pl/"
+  },
+  "press-cluj24-ro": {
+   "country": "RO",
+   "publisher": "Cluj24",
+   "type": "newspaper",
+   "url": "https://cluj24.ro/",
+   "feed": "https://cluj24.ro/feed"
+  },
+  "press-serbianmonitor-com": {
+   "country": "RS",
+   "publisher": "Serbian Monitor",
+   "type": "newspaper",
+   "url": "https://www.serbianmonitor.com/",
+   "feed": "https://www.serbianmonitor.com/en/feed/"
+  },
+  "press-vijesti-me": {
+   "country": "ME",
+   "publisher": "Vijesti",
+   "type": "newspaper",
+   "url": "https://www.vijesti.me/",
+   "feed": "https://www.vijesti.me/rss"
+  },
+  "press-mvariety-com": {
+   "country": "MP",
+   "publisher": "Marianas Variety",
+   "type": "newspaper",
+   "url": "https://www.mvariety.com/",
+   "feed": "https://www.mvariety.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc"
+  },
+  "press-fijitimes-com-fj": {
+   "country": "FJ",
+   "publisher": "The Fiji Times",
+   "type": "newspaper",
+   "url": "https://www.fijitimes.com.fj/"
+  },
+  "press-paperpaper-io": {
+   "country": "RU",
+   "publisher": "Бумага",
+   "type": "newspaper",
+   "url": "https://paperpaper.io/",
+   "feed": "https://paperpaper.io/feed/"
+  },
+  "press-moskvichmag-ru": {
+   "country": "RU",
+   "publisher": "Москвич Mag",
+   "type": "magazine",
+   "url": "https://moskvichmag.ru/",
+   "feed": "https://moskvichmag.ru/feed/"
+  },
+  "press-dailynewshungary-com": {
+   "country": "HU",
+   "publisher": "Daily News Hungary",
+   "type": "newspaper",
+   "url": "https://dailynewshungary.com/",
+   "feed": "https://dailynewshungary.com/tag/christmas/feed/"
+  },
+  "press-thelocal-dk": {
+   "country": "DK",
+   "publisher": "The Local Denmark",
+   "type": "newspaper",
+   "url": "https://www.thelocal.dk/"
+  },
+  "press-osservatoreromano-va": {
+   "country": "VA",
+   "publisher": "L’Osservatore Romano",
+   "type": "newspaper",
+   "url": "https://www.osservatoreromano.va/"
+  },
+  "press-hbl-fi": {
+   "country": "FI",
+   "publisher": "Hufvudstadsbladet",
+   "type": "newspaper",
+   "url": "https://www.hbl.fi/"
+  },
+  "press-samoaobserver-ws": {
+   "country": "WS",
+   "publisher": "Samoa Observer",
+   "type": "newspaper",
+   "url": "https://www.samoaobserver.ws/"
+  },
+  "press-etilaatroz-com": {
+   "country": "AF",
+   "publisher": "Etilaat Roz",
+   "type": "newspaper",
+   "url": "https://www.etilaatroz.com/",
+   "feed": "https://www.etilaatroz.com/feed/"
+  },
+  "press-8am-media": {
+   "country": "AF",
+   "publisher": "Hasht-e Subh Daily",
+   "type": "newspaper",
+   "url": "https://8am.media/",
+   "feed": "https://8am.media/eng/feed/"
+  },
+  "press-kabulnow-com": {
+   "country": "AF",
+   "publisher": "KabulNow",
+   "type": "newspaper",
+   "url": "https://kabulnow.com/",
+   "feed": "https://kabulnow.com/feed/"
+  },
+  "press-news-am": {
+   "country": "AM",
+   "publisher": "Armenia News",
+   "type": "newspaper",
+   "url": "https://news.am/",
+   "digital": true,
+   "feed": "https://news.am/en/rss"
+  },
+  "press-armenpress-am": {
+   "country": "AM",
+   "publisher": "Armenpress",
+   "type": "newspaper",
+   "url": "https://armenpress.am/",
+   "digital": true
+  },
+  "press-azernews-az": {
+   "country": "AZ",
+   "publisher": "AzerNews",
+   "type": "newspaper",
+   "url": "https://www.azernews.az/"
+  },
+  "press-dhakatribune-com": {
+   "country": "BD",
+   "publisher": "Dhaka Tribune",
+   "type": "newspaper",
+   "url": "https://www.dhakatribune.com/",
+   "feed": "https://www.dhakatribune.com/feed/"
+  },
+  "press-tbsnews-net": {
+   "country": "BD",
+   "publisher": "The Business Standard",
+   "type": "newspaper",
+   "url": "https://www.tbsnews.net/"
+  },
+  "press-thescoop-co": {
+   "country": "BN",
+   "publisher": "The Scoop",
+   "type": "magazine",
+   "url": "https://thescoop.co/",
+   "feed": "https://thescoop.co/feed/"
+  },
+  "press-businessbhutan-bt": {
+   "country": "BT",
+   "publisher": "Business Bhutan",
+   "type": "newspaper",
+   "url": "https://businessbhutan.bt/",
+   "feed": "https://businessbhutan.bt/feed/"
+  },
+  "press-kuenselonline-com": {
+   "country": "BT",
+   "publisher": "Kuensel",
+   "type": "newspaper",
+   "url": "https://kuenselonline.com/"
+  },
+  "press-thebhutanese-bt": {
+   "country": "BT",
+   "publisher": "The Bhutanese",
+   "type": "newspaper",
+   "url": "https://thebhutanese.bt/",
+   "feed": "https://thebhutanese.bt/feed/"
+  },
+  "press-globaltimes-cn": {
+   "country": "CN",
+   "publisher": "Global Times",
+   "type": "newspaper",
+   "url": "https://www.globaltimes.cn/"
+  },
+  "press-cyprus-mail-com": {
+   "country": "CY",
+   "publisher": "Cyprus Mail",
+   "type": "newspaper",
+   "url": "https://cyprus-mail.com/"
+  },
+  "press-georgiatoday-ge": {
+   "country": "GE",
+   "publisher": "Georgia Today",
+   "type": "newspaper",
+   "url": "https://georgiatoday.ge/"
+  },
+  "press-hongkongfp-com": {
+   "country": "HK",
+   "publisher": "Hong Kong Free Press",
+   "type": "newspaper",
+   "url": "https://hongkongfp.com/",
+   "feed": "https://hongkongfp.com/feed/"
+  },
+  "press-jpost-com": {
+   "country": "IL",
+   "publisher": "The Jerusalem Post",
+   "type": "newspaper",
+   "url": "https://www.jpost.com/"
+  },
+  "press-rudaw-net": {
+   "country": "IQ",
+   "publisher": "Rudaw",
+   "type": "newspaper",
+   "url": "https://www.rudaw.net/",
+   "digital": true
+  },
+  "press-alsabaah-iq": {
+   "country": "IQ",
+   "publisher": "الصباح",
+   "type": "newspaper",
+   "url": "https://alsabaah.iq/",
+   "feed": "https://alsabaah.iq/rss.xml"
+  },
+  "press-archive-ir": {
+   "country": "IR",
+   "publisher": "Tehran Times",
+   "type": "newspaper",
+   "url": "https://archive.org/details/tehran-times-october-2-2022",
+   "archiveText": true
+  },
+  "press-mainichi-jp": {
+   "country": "JP",
+   "publisher": "The Mainichi",
+   "type": "newspaper",
+   "url": "https://mainichi.jp/"
+  },
+  "press-akipress-com": {
+   "country": "KG",
+   "publisher": "AKIpress",
+   "type": "newspaper",
+   "url": "https://akipress.com/",
+   "digital": true
+  },
+  "press-phnompenhpost-com": {
+   "country": "KH",
+   "publisher": "The Phnom Penh Post",
+   "type": "newspaper",
+   "url": "https://phnompenhpost.com/",
+   "feed": "https://phnompenhpost.com/feed/"
+  },
+  "press-archive-kp": {
+   "country": "KP",
+   "publisher": "The Pyongyang Times",
+   "type": "newspaper",
+   "url": "https://archive.org/details/pyongyang_times_2019.04.27",
+   "archiveText": true
+  },
+  "press-koreaherald-com": {
+   "country": "KR",
+   "publisher": "The Korea Herald",
+   "type": "newspaper",
+   "url": "https://www.koreaherald.com/",
+   "feed": "https://www.koreaherald.com/rss/newsAll"
+  },
+  "press-koreatimes-co-kr": {
+   "country": "KR",
+   "publisher": "The Korea Times",
+   "type": "newspaper",
+   "url": "https://www.koreatimes.co.kr/"
+  },
+  "press-astanatimes-com": {
+   "country": "KZ",
+   "publisher": "The Astana Times",
+   "type": "newspaper",
+   "url": "https://astanatimes.com/",
+   "feed": "https://astanatimes.com/feed/"
+  },
+  "press-pasaxon-org-la": {
+   "country": "LA",
+   "publisher": "Pasaxon",
+   "type": "newspaper",
+   "url": "https://pasaxon.org.la/",
+   "digital": true
+  },
+  "press-laotiantimes-com": {
+   "country": "LA",
+   "publisher": "The Laotian Times",
+   "type": "newspaper",
+   "url": "https://laotiantimes.com/",
+   "feed": "https://laotiantimes.com/feed/"
+  },
+  "press-dailynews-lk": {
+   "country": "LK",
+   "publisher": "Daily News",
+   "type": "newspaper",
+   "url": "https://dailynews.lk/",
+   "feed": "https://dailynews.lk/feed/"
+  },
+  "press-gnlm-com-mm": {
+   "country": "MM",
+   "publisher": "Global New Light of Myanmar",
+   "type": "newspaper",
+   "url": "https://www.gnlm.com.mm/",
+   "feed": "https://www.gnlm.com.mm/feed/"
+  },
+  "press-unuudur-mn": {
+   "country": "MN",
+   "publisher": "Өнөөдөр",
+   "type": "newspaper",
+   "url": "https://www.unuudur.mn/"
+  },
+  "press-macaudailytimes-com-mo": {
+   "country": "MO",
+   "publisher": "Macau Daily Times",
+   "type": "newspaper",
+   "url": "https://macaudailytimes.com.mo/",
+   "feed": "https://macaudailytimes.com.mo/feed"
+  },
+  "press-maldivesindependent-com": {
+   "country": "MV",
+   "publisher": "Maldives Independent",
+   "type": "newspaper",
+   "url": "https://maldivesindependent.com/",
+   "feed": "https://maldivesindependent.com/api/rss"
+  },
+  "press-edition-mv": {
+   "country": "MV",
+   "publisher": "The Edition",
+   "type": "newspaper",
+   "url": "https://edition.mv/"
+  },
+  "press-kathmandupost-com": {
+   "country": "NP",
+   "publisher": "The Kathmandu Post",
+   "type": "newspaper",
+   "url": "https://kathmandupost.com/"
+  },
+  "press-manilatimes-net": {
+   "country": "PH",
+   "publisher": "The Manila Times",
+   "type": "newspaper",
+   "url": "https://www.manilatimes.net/"
+  },
+  "press-dawn-com": {
+   "country": "PK",
+   "publisher": "Dawn",
+   "type": "newspaper",
+   "url": "https://www.dawn.com/",
+   "feed": "https://www.dawn.com/feeds/home"
+  },
+  "press-felesteen-news": {
+   "country": "PS",
+   "publisher": "فلسطين",
+   "type": "newspaper",
+   "url": "https://felesteen.news/",
+   "feed": "https://felesteen.news/rss/category/all"
+  },
+  "press-thawra-sy": {
+   "country": "SY",
+   "publisher": "الثورة",
+   "type": "newspaper",
+   "url": "https://thawra.sy/",
+   "feed": "https://thawra.sy/feed/"
+  },
+  "press-bangkokpost-com": {
+   "country": "TH",
+   "publisher": "Bangkok Post",
+   "type": "newspaper",
+   "url": "https://www.bangkokpost.com/"
+  },
+  "press-asiaplus-news": {
+   "country": "TJ",
+   "publisher": "Asia-Plus",
+   "type": "newspaper",
+   "url": "https://asiaplus.news/",
+   "digital": true,
+   "feed": "https://asiaplus.news/en/feed/"
+  },
+  "press-en-tatoli-tl": {
+   "country": "TL",
+   "publisher": "Tatoli",
+   "type": "newspaper",
+   "url": "https://en.tatoli.tl/",
+   "digital": true,
+   "feed": "https://en.tatoli.tl/feed/"
+  },
+  "press-timorpost-com": {
+   "country": "TL",
+   "publisher": "Timor Post",
+   "type": "newspaper",
+   "url": "https://timorpost.com/",
+   "feed": "https://timorpost.com/feed/"
+  },
+  "press-turkmenistan-gov-tm": {
+   "country": "TM",
+   "publisher": "Turkmenistan: Golden Age",
+   "type": "newspaper",
+   "url": "https://www.turkmenistan.gov.tm/",
+   "digital": true
+  },
+  "press-hurriyetdailynews-com": {
+   "country": "TR",
+   "publisher": "Hürriyet Daily News",
+   "type": "newspaper",
+   "url": "https://www.hurriyetdailynews.com/",
+   "feed": "https://www.hurriyetdailynews.com/rss/artsandlife"
+  },
+  "press-taipeitimes-com": {
+   "country": "TW",
+   "publisher": "Taipei Times",
+   "type": "newspaper",
+   "url": "https://www.taipeitimes.com/"
+  },
+  "press-uzdaily-uz": {
+   "country": "UZ",
+   "publisher": "The Uzbekistan Daily",
+   "type": "newspaper",
+   "url": "https://www.uzdaily.uz/",
+   "feed": "https://www.uzdaily.uz/en/rss/"
+  },
+  "press-vietnamnews-vn": {
+   "country": "VN",
+   "publisher": "Viet Nam News",
+   "type": "newspaper",
+   "url": "https://vietnamnews.vn/"
+  },
+  "press-e-vnexpress-net": {
+   "country": "VN",
+   "publisher": "VnExpress International",
+   "type": "newspaper",
+   "url": "https://e.vnexpress.net/"
+  },
+  "press-adngad-net": {
+   "country": "YE",
+   "publisher": "عدن الغد",
+   "type": "newspaper",
+   "url": "https://www.adngad.net/",
+   "feed": "https://www.adngad.net/feed"
+  },
+  "press-barbadostoday-bb": {
+   "country": "BB",
+   "publisher": "Barbados Today",
+   "type": "newspaper",
+   "url": "https://barbadostoday.bb/",
+   "feed": "https://barbadostoday.bb/feed/"
+  },
+  "press-guardian-co-tt": {
+   "country": "TT",
+   "publisher": "Trinidad and Tobago Guardian",
+   "type": "newspaper",
+   "url": "https://www.guardian.co.tt/"
+  },
+  "press-ciudadccs-info": {
+   "country": "VE",
+   "publisher": "Ciudad Caracas",
+   "type": "newspaper",
+   "url": "https://ciudadccs.info/"
+  },
+  "press-dominicanewsonline-com": {
+   "country": "DM",
+   "publisher": "Dominica News Online",
+   "type": "newspaper",
+   "url": "https://dominicanewsonline.com/"
+  },
+  "press-news-pngfacts-com": {
+   "country": "PG",
+   "publisher": "Papua New Guinea Today",
+   "type": "newspaper",
+   "url": "https://news.pngfacts.com/",
+   "feed": "https://news.pngfacts.com/feeds/posts/default?alt=rss"
+  },
+  "press-tuvalufisheries-tv": {
+   "country": "TV",
+   "publisher": "Tuvalu Fisheries Department · نشرة مصايد توفالو",
+   "type": "magazine",
+   "url": "https://tuvalufisheries.tv/",
+   "digital": true,
+   "feed": "https://tuvalufisheries.tv/?s=celebration&feed=rss2",
+   "extraFeed": "https://tuvalufisheries.tv/?s=workshop&feed=rss2"
+  },
+  "press-tongaindependent-com": {
+   "country": "TO",
+   "publisher": "Tonga Independent News",
+   "type": "newspaper",
+   "url": "https://tongaindependent.com/",
+   "feed": "https://tongaindependent.com/feed/"
+  },
+  "press-archive-ki": {
+   "country": "KI",
+   "publisher": "Te Uekera",
+   "type": "newspaper",
+   "url": "https://archive.org/details/uekera-20240913",
+   "archiveText": true
+  },
+  "press-pohnpeistate-gov-fm": {
+   "country": "FM",
+   "publisher": "Pohnpei State News",
+   "type": "magazine",
+   "url": "https://pohnpeistate.gov.fm/",
+   "digital": true,
+   "feed": "https://pohnpeistate.gov.fm/feed/"
+  },
+  "press-gov-fm": {
+   "country": "FM",
+   "publisher": "FSM Information Services",
+   "type": "magazine",
+   "url": "https://gov.fm/",
+   "digital": true,
+   "feed": "https://gov.fm/feed/"
+  },
+  "press-nauru-gov-nr": {
+   "country": "NR",
+   "publisher": "Nauru Bulletin",
+   "type": "magazine",
+   "url": "https://www.nauru.gov.nr/",
+   "digital": true
+  },
+  "press-issuu-com-kpressfsm": {
+   "country": "FM",
+   "publisher": "The Kaselehlie Press",
+   "type": "newspaper",
+   "url": "https://issuu.com/kpressfsm"
+  },
+  "press-newtimes-co-rw": {
+   "country": "RW",
+   "publisher": "The New Times",
+   "type": "newspaper",
+   "url": "https://www.newtimes.co.rw/",
+   "feed": "https://www.newtimes.co.rw/rssFeed/14"
+  },
+  "press-parentsafrica-com": {
+   "country": "KE",
+   "publisher": "Parents Africa",
+   "type": "magazine",
+   "url": "https://parentsafrica.com/",
+   "feed": "https://parentsafrica.com/feed/"
+  },
+  "press-bona-co-za": {
+   "country": "ZA",
+   "publisher": "BONA",
+   "type": "magazine",
+   "url": "https://www.bona.co.za/",
+   "feed": "https://www.bona.co.za/feed/"
+  },
+  "press-thisdaystyle-ng": {
+   "country": "NG",
+   "publisher": "THISDAY Style",
+   "type": "magazine",
+   "url": "https://thisdaystyle.ng/",
+   "feed": "https://www.thisdaystyle.ng/feed/"
+  },
+  "press-archive-er": {
+   "country": "ER",
+   "publisher": "Eritrea Profile",
+   "type": "newspaper",
+   "url": "https://archive.org/details/c-s-h-n-murthy-eritrea-profile-2004-yodit-magic-paint-brush"
+  },
+  "press-aravot-am": {
+   "country": "AM",
+   "publisher": "Aravot",
+   "type": "newspaper",
+   "url": "https://www.aravot.am/",
+   "feed": "https://www.aravot.am/feed/"
+  },
+  "press-narodnaya-tj": {
+   "country": "TJ",
+   "publisher": "Народная газета",
+   "type": "newspaper",
+   "url": "https://narodnaya.tj/",
+   "feed": "https://narodnaya.tj/feed/"
+  },
+  "press-vb-kg": {
+   "country": "KG",
+   "publisher": "Вечерний Бишкек",
+   "type": "newspaper",
+   "url": "https://www.vb.kg/"
+  },
+  "press-kutbilim-kg": {
+   "country": "KG",
+   "publisher": "Кут Билим",
+   "type": "newspaper",
+   "url": "https://kutbilim.kg/"
+  },
+  "press-hetq-am": {
+   "country": "AM",
+   "publisher": "Hetq",
+   "type": "newspaper",
+   "url": "https://hetq.am/",
+   "feed": "https://hetq.am/en/rss"
+  },
+  "gazette-d-utrecht-utrechtsche-courant-user-uploads": {
+   "publisher": "صحيفة أوترخت · Gazette d’Utrecht",
+   "country": "NL",
+   "type": "newspaper",
+   "url": "https://archive.org/details/gazette-d-utrecht-utrechtsche-courant-user-uploads"
+  },
+  "journal-de-la-haye-user-uploads": {
+   "publisher": "صحيفة لاهاي · Journal de La Haye",
+   "country": "NL",
+   "type": "newspaper",
+   "url": "https://archive.org/details/journal-de-la-haye-user-uploads"
+  },
+  "gazz-uffiziale-venezia": {
+   "publisher": "جريدة البندقية الرسمية · إيطاليا",
+   "country": "IT",
+   "type": "newspaper",
+   "url": "https://archive.org/details/gazz-uffiziale-venezia"
   }
  },
  "items": [
@@ -1628,6 +3009,2516 @@
    "language": "spa",
    "url": "https://imparcialoaxaca.mx/los-municipios/convocan-en-huajolotitlan-a-participar-en-bodas-colectivas/",
    "automatic": true
+  },
+  {
+   "title": "Diabetes Association honours Governor General",
+   "url": "https://antiguaobserver.com/diabetes-association-honours-governor-general/",
+   "date": "2026-12-23",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-antiguaobserver-com"
+  },
+  {
+   "title": "PRIME MINISTER CONGRATULATES NATIONAL HONOURS RECIPIENTS",
+   "url": "https://jonesbahamas.com/prime-minister-congratulates-national-honours-recipients/",
+   "date": "2026-10-16",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-jonesbahamas-com"
+  },
+  {
+   "title": "Reconocen a deportistas de Fomento entre los mejores del 2026 en Cuba (+fotos)",
+   "url": "https://www.escambray.cu/2026/reconocen-a-deportistas-de-fomento-entre-los-mejores-del-2026/",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "spa",
+   "source": "press-escambray-cu"
+  },
+  {
+   "title": "PBC wins Festival of the Arts inaugural challenge trophy",
+   "url": "https://nowgrenada.com/2026/12/presentation-brothers-college-wins-inaugural-challenge-trophy/",
+   "date": "2026-12-18",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-nowgrenada-com"
+  },
+  {
+   "title": "Ministry of Health Recognises Record 55 Mothers for Breastfeeding",
+   "url": "https://www.thestkittsnevisobserver.com/ministry-of-health-recognises-record-55-mothers-for-breastfeeding/",
+   "date": "2026-10-19",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-thestkittsnevisobserver-com"
+  },
+  {
+   "title": "La FAB continúa brindando apoyo a las familias afectadas por las inundaciones en el norte paceño",
+   "url": "https://eldia.com.bo/2026-12-25/pais/la-fab-continua-brindando-apoyo-a-las-familias-afectadas-por-las-inundaciones-en-el-norte-paceno.html",
+   "date": "2024-05-03",
+   "topic": "مبادرات مجتمعية",
+   "language": "spa",
+   "source": "press-eldia-com-bo"
+  },
+  {
+   "title": "Voluntarios de La Iglesia de Jesucristo realizan jornada de limpieza en el Cementerio General",
+   "url": "https://www.prensalibre.com/c-studio/voluntarios-de-la-iglesia-de-jesucristo-realizan-jornada-de-limpieza-en-el-cementerio-general/",
+   "date": "2026-12-23",
+   "topic": "تطوع ومبادرات مجتمعية",
+   "language": "spa",
+   "source": "press-prensalibre-com"
+  },
+  {
+   "title": "Gros Islet Red Cross Celebrates and Recognises the Commitment of Its Volunteers",
+   "url": "https://thevoiceslu.com/2026/12/gros-islet-red-cross-celebrates-and-recognises-the-commitment-of-its-volunteers/",
+   "date": "2026-12-12",
+   "topic": "تطوع ومبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-thevoiceslu-com"
+  },
+  {
+   "title": "Massy Foundation Announces First Five Community Projects in Saint Lucia",
+   "url": "https://thevoiceslu.com/2026/12/massy-foundation-announces-first-five-community-projects-in-saint-lucia/",
+   "date": "2026-12-19",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-thevoiceslu-com"
+  },
+  {
+   "title": "JÓVENES VOLUNTARIOS DE UTP CONTRIBUYEN AL MEJORAMIENTO DE ESPACIOS COMUNITARIOS",
+   "url": "https://diarioahora.pe/ucayali/jovenes-voluntarios-de-utp-contribuyen-al-mejoramiento-de-espacios-comunitarios/",
+   "date": "2026-12-22",
+   "topic": "تطوع ومبادرات مجتمعية",
+   "language": "spa",
+   "source": "press-diarioahora-pe"
+  },
+  {
+   "title": "VOLUNTARIOS DE LA UTP PROMUEVEN UNA ALIMENTACIÓN NUTRITIVA EN LA INFANCIA",
+   "url": "https://diarioahora.pe/ucayali/voluntarios-de-la-utp-promueven-una-alimentacion-nutritiva-en-la-infancia/",
+   "date": "2026-12-23",
+   "topic": "تطوع ومبادرات مجتمعية",
+   "language": "spa",
+   "source": "press-diarioahora-pe"
+  },
+  {
+   "title": "VOLUNTARIOS UTP PARTICIPAN EN JORNADA AMBIENTAL QUE REUNIÓ MÁS DE 500 KILOS DE MATERIAL RECICLABLE EN PUCALLPA",
+   "url": "https://diarioahora.pe/ucayali/voluntarios-utp-participan-en-jornada-ambiental-que-reunio-mas-de-500-kilos-de-material-reciclable-en-pucallpa/",
+   "date": "2026-12-18",
+   "topic": "تطوع ومبادرات مجتمعية",
+   "language": "spa",
+   "source": "press-diarioahora-pe"
+  },
+  {
+   "title": "Belizean basketball talent shines as three players earn full tuition scholarships in Mexico",
+   "url": "https://www.breakingbelizenews.com/2026/12/18/belizean-basketball-talent-shines-as-three-players-earn-full-tuition-scholarships-in-mexico/",
+   "date": "2026-12-18",
+   "topic": "منح دراسية",
+   "language": "eng",
+   "source": "press-breakingbelizenews-com"
+  },
+  {
+   "title": "Trinidad celebrará el aniversario 513 de su fundación sin perder sus esencias",
+   "url": "https://www.escambray.cu/2026/trinidad-celebrara-el-aniversario-513-de-su-fundacion-sin-perder-sus-esencias/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-escambray-cu"
+  },
+  {
+   "title": "¿Te quedaste hoy en la capital por Navidad y no sabes qué hacer? Mira estas opciones en familia",
+   "url": "https://elnacional.com.do/nacionales/publicar-te-quedaste-hoy-capital-navidad-mira-opciones-familia_589659.html",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-elnacional-com-do"
+  },
+  {
+   "title": "Devotos del Divino Niño caminaron hasta su santuario en Durán en una peregrinación declarada Patrimonio de la Región Andina",
+   "url": "https://www.eluniverso.com/comunidad/guayaquil/devotos-del-divino-nino-caminaron-hasta-su-santuario-en-duran-en-una-peregrinacion-declarada-patrimonio-de-la-region-andina-nota/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-eluniverso-com"
+  },
+  {
+   "title": "Pastorela y cuentacuentos: actividades navideñas gratuitas de este fin de semana en el Cerrito del Carmen",
+   "url": "https://www.prensalibre.com/vida/escenario/pastorela-y-cuentacuentos-actividades-navidenas-gratuitas-de-este-fin-de-semana-en-el-cerrito-del-carmen/",
+   "date": "2026-12-18",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-prensalibre-com"
+  },
+  {
+   "title": "Familias de Bilwi celebran la Navidad en las playas",
+   "url": "https://www.el19digital.com/articulos/ver/185715-familias-de-bilwi-celebran-la-navidad-en-las-playas",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-el19digital-com"
+  },
+  {
+   "title": "Granada celebra la Navidad con alegre carnaval de carrozas y un concierto",
+   "url": "https://www.el19digital.com/el19tv/ver/20060-granada-celebra-la-navidad-con-alegre-carnaval-de-carrozas-y-un-concierto",
+   "date": "2026-12-21",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-el19digital-com"
+  },
+  {
+   "title": "Niñez del Caribe Norte celebra la Navidad en Paz y Amor",
+   "url": "https://www.el19digital.com/articulos/ver/185716-ninez-del-caribe-norte-celebra-la-navidad-en-paz-y-amor",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-el19digital-com"
+  },
+  {
+   "title": "West St George Secondary School celebrates 22 years",
+   "url": "https://www.searchlight.vc/press-release/2026/09/28/west-st-george-secondary-school-celebrates-22-years/",
+   "date": "2026-09-28",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-searchlight-vc"
+  },
+  {
+   "title": "Familias de Santiago Nonualco en La Paz reciben apoyo navideño",
+   "url": "https://lapagina.com.sv/nacionales/familias-de-santiago-nonualco-en-la-paz-reciben-apoyo-navideno/",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "spa",
+   "source": "press-lapagina-com-sv"
+  },
+  {
+   "title": "Jason Momoa y Adria Arjona entregan juguetes a niños de Escuintla en vísperas de la Navidad",
+   "url": "https://www.prensalibre.com/vida/escenario/jason-momoa-y-adria-arjona-entregan-juguetes-a-ninos-de-escuintla-en-visperas-de-la-navidad/",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "spa",
+   "source": "press-prensalibre-com"
+  },
+  {
+   "title": "Massy Foundation spreads Christmas cheer to five elderly care homes",
+   "url": "https://kaieteurnewsonline.com/2026/12/25/massy-foundation-spreads-christmas-cheer-to-five-elderly-care-homes/",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-kaieteurnewsonline-com"
+  },
+  {
+   "title": "Las diez campañas solidarias de EL HERALDO en 2026",
+   "url": "https://www.elheraldo.hn/fotogalerias/honduras/las-diez-campanas-solidarias-heraldo-2026-historia-ayuda-deporte-PA32984748",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "spa",
+   "source": "press-elheraldo-hn"
+  },
+  {
+   "title": "Salvation Army and KFC Spread Holiday Cheer to Over 300 Children",
+   "url": "https://thevoiceslu.com/2026/12/salvation-army-and-kfc-spread-holiday-cheer-to-over-300-children/",
+   "date": "2026-12-23",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-thevoiceslu-com"
+  },
+  {
+   "title": "Refugio “Patitas Mojadas” en Limpio pide ayuda urgente",
+   "url": "https://www.hoy.com.py/nacionales/2026/12/25/refugio-patitas-mojadas-en-limpio-pide-ayuda-urgente",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "language": "spa",
+   "source": "press-hoy-com-py"
+  },
+  {
+   "title": "Conquering Fest III: Concierto de metal a beneficio de afectados por la crecida del río",
+   "url": "https://www.hoy.com.py/espectaculos/musica/2026/12/25/conquering-fest-iii-concierto-de-metal-a-beneficio-de-afectados-por-la-crecida-del-rio",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "language": "spa",
+   "source": "press-hoy-com-py"
+  },
+  {
+   "title": "Kerst met minder zorgen",
+   "url": "https://dwtonline.com/kerst-met-minder-zorgen/",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "language": "nld",
+   "source": "press-dwtonline-com"
+  },
+  {
+   "title": "San Pedro Children Receive Toys and Treats Ahead of Christmas",
+   "url": "https://www.sanpedrosun.com/community-and-society/2026/12/24/san-pedro-children-receive-toys-and-treats-ahead-of-christmas/",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-sanpedrosun-com"
+  },
+  {
+   "title": "ACES Students Raise Nearly BZ$5,000 to Help Enroll 16 Out-of-School Children in San Pedro",
+   "url": "https://www.sanpedrosun.com/education/2026/12/23/aces-students-raise-500-help-enroll-out-pf-school-chilldren/",
+   "date": "2026-12-23",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-sanpedrosun-com"
+  },
+  {
+   "title": "San Pedro Lions Club Spreads Christmas Cheer Among Seniors and Children",
+   "url": "https://www.sanpedrosun.com/community-and-society/2026/12/23/san-pedro-lions-club-spreads-christmas-cheer-among-seniors-and-children/",
+   "date": "2026-12-23",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-sanpedrosun-com"
+  },
+  {
+   "title": "Fundación Cáritas de Rancagua celebró la Navidad junto a participantes de sus programas sociales",
+   "url": "https://www.elrancaguino.cl/2026/12/24/fundacion-caritas-de-rancagua-celebro-la-navidad-junto-a-participantes-de-sus-programas-sociales/",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "spa",
+   "source": "press-elrancaguino-cl"
+  },
+  {
+   "title": "Carlo & Ernie’s Runway Bar Hosts First Secret Santa Celebration for Island Families",
+   "url": "https://www.sanpedrosun.com/community-and-society/2026/12/24/carlo-ernies-runway-bar-hosts-first-secret-santa-celebration-for-island-families/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-sanpedrosun-com"
+  },
+  {
+   "title": "Colorful Floats and Marching Bands Draw Crowds to San Pedro’s Annual Christmas Parade",
+   "url": "https://www.sanpedrosun.com/community-and-society/2026/12/23/colorful-floats-and-marching-bands-draw-crowds-to-san-pedros-annual-christmas-parade/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-sanpedrosun-com"
+  },
+  {
+   "title": "Centro Vivo Navideño llenó de danza y música la Plaza Los Héroes de Rancagua",
+   "url": "https://www.elrancaguino.cl/2026/12/24/centro-vivo-navideno-lleno-de-danza-y-musica-la-plaza-los-heroes-de-rancagua/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-elrancaguino-cl"
+  },
+  {
+   "title": "San José se prepara para celebrar el Tope Nacional 2026",
+   "url": "https://www.diarioextra.com/noticia/san-jose-se-prepara-para-celebrar-el-tope-nacional-2026/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-diarioextra-com"
+  },
+  {
+   "title": "Limón celebra la magia de la Navidad con la III edición del Layt An Layf Festival",
+   "url": "https://elmundo.cr/municipales/limon-celebra-la-magia-de-la-navidad-con-la-iii-edicion-del-layt-an-layf-festival/",
+   "date": "2026-12-19",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-elmundo-cr"
+  },
+  {
+   "title": "¡Bodas de Plata de la Promoción 2001, Colegio San Agustín de Panamá!",
+   "url": "https://www.panamaamerica.com.pa/opinion/bodas-de-plata-de-la-promocion-2001-colegio-san-agustin-de-panama-1283806",
+   "date": "2026-12-23",
+   "topic": "لقاءات الخريجين",
+   "language": "spa",
+   "source": "press-panamaamerica-com-pa"
+  },
+  {
+   "title": "FestiPub 2026 distingue agências e marcas e atribui menção honrosa à Rádio Correio da Kianda",
+   "url": "https://correiokianda.info/festipub-2026-distingue-agencias-e-marcas-e-atribui-mencao-honrosa-a-radio-correio-da-kianda/",
+   "date": "2026-10-24",
+   "topic": "تكريم",
+   "language": "por",
+   "source": "press-correiokianda-info"
+  },
+  {
+   "title": "Festival international Pulaaku : La culture et la jeunesse au cœur de la cohésion sociale",
+   "url": "https://burkina24.com/2026/11/01/festival-international-pulaaku-la-culture-et-la-jeunesse-au-coeur-de-la-cohesion-sociale/",
+   "date": "2026-11-01",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-burkina24-com"
+  },
+  {
+   "title": "Clôture du 10e festival compétitif des tambourinaires burundais : Bujumbura s’adjuge les trois premières places",
+   "url": "https://lerenouveau.bi/cloture-du-10e-festival-competitif-des-tambourinaires-burundais-bujumbura-sadjuge-les-trois-premieres-places/",
+   "date": "2026-12-22",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lerenouveau-bi"
+  },
+  {
+   "title": "BuBet et YBSP s’unissent pour offrir un Noël spécial à plus de 138 enfants",
+   "url": "https://www.iwacu-burundi.org/bubet-et-ybsp-sunissent-pour-offrir-un-noel-special-a-plus-de-138-enfants/",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "fra",
+   "source": "press-iwacu-burundi-org"
+  },
+  {
+   "title": "Tournoi ouest-africain de Little League de baseball : les jeunes All Stars béninois vice-champions",
+   "url": "https://lanation.bj/sports/tournoi-ouest-africain-de-little-league-de-baseball-les-jeunes-all-stars-beninois-vice-champions",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lanation-bj"
+  },
+  {
+   "title": "UB to Honour Three Leaders",
+   "url": "https://www.thegazette.news/news/ub-to-honour-three-leaders/",
+   "date": "2026-10-22",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-thegazette-news"
+  },
+  {
+   "title": "À l’INA, « Les Revenants » ouvre la voie au Festival Ngoma de Kisangani",
+   "url": "https://lepotentiel.cd/2026/09/16/a-lina-les-revenants-ouvre-la-voie-au-festival-ngoma-de-kisangani/",
+   "date": "2026-09-16",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lepotentiel-cd"
+  },
+  {
+   "title": "L’ISCA célèbre les 250 ans des États-Unis avec les étudiants de l’Université de Bangui",
+   "url": "https://corbeaunews-centrafrique.org/lisca-celebre-les-250-ans-des-etats-unis-avec-les-etudiants-de-luniversite-de-bangui/",
+   "date": "2026-04-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-corbeaunews-centrafrique-org"
+  },
+  {
+   "title": "10ème édition du festival de la sape célébrée à Madingou",
+   "url": "https://www.vox.cg/10eme-edition-du-festival-de-la-sape-celebree-a-madingou/",
+   "date": "2026-08-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-vox-cg"
+  },
+  {
+   "title": "Presse : Fraternité Matin célèbre ses 62 ans d'existence",
+   "url": "https://www.fratmat.info/article/2647110/flash-info/presse-fraternite-matin-celebre-ses-62-ans-dexistence",
+   "date": "2026-12-09",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-fratmat-info"
+  },
+  {
+   "title": "La gastronomie italienne célèbre ses saveurs au Cameroun",
+   "url": "https://fr.journalducameroun.com/la-gastronomie-italienne-celebre-ses-saveurs-au-cameroun/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-fr-journalducameroun-com"
+  },
+  {
+   "title": "Rua de Lisboa acolhe três dias de festas",
+   "url": "https://expressodasilhas.cv/cultura/2026/12/24/rua-de-lisboa-acolhe-tres-dias-de-festas/106104",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "por",
+   "source": "press-expressodasilhas-cv"
+  },
+  {
+   "title": "Praia: Gala final do concurso de música inter-liceus “Zero VBG” acontece este sábado na Assembleia Nacional",
+   "url": "https://www.anacao.cv/noticia/2026/11/25/praia-gala-final-do-concurso-de-musica-inter-liceus-zero-vbg-acontece-este-sabado-na-assembleia-nacional/",
+   "date": "2026-11-25",
+   "topic": "أنشطة مدرسية",
+   "language": "por",
+   "source": "press-anacao-cv"
+  },
+  {
+   "title": "Djibouti Beach Festival : La plage du Héron, trois jours au rythme de la jeunesse et de la culture",
+   "url": "https://www.lanation.dj/djibouti-beach-festival-la-plage-du-heron-trois-jours-au-rythme-de-la-jeunesse-et-de-la-culture/",
+   "date": "2026-11-08",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lanation-dj"
+  },
+  {
+   "title": "رزيق يشرف على افتتاح معرض للمنتجات الموجّهة للتصدير بغرداية",
+   "url": "https://www.echoroukonline.com/%d8%b1%d8%b2%d9%8a%d9%82-%d9%8a%d8%b4%d8%b1%d9%81-%d8%b9%d9%84%d9%89-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d9%85%d8%b9%d8%b1%d8%b6-%d9%84%d9%84%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d9%85",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "ara",
+   "source": "press-echoroukonline-com"
+  },
+  {
+   "title": "US embassy supports Coptic Youth English Language Summer Camp, celebrates graduation of 220 students",
+   "url": "https://dailynewsegypt.com/2026/08/09/us-embassy-supports-coptic-youth-english-language-summer-camp-celebrates-graduation-of-220-students/",
+   "date": "2026-08-09",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-dailynewsegypt-com"
+  },
+  {
+   "title": "Cultural and sports activities in Gash Barka Region",
+   "url": "https://shabait.com/2026/12/21/cultural-and-sports-activities-in-gash-barka-region/",
+   "date": "2026-12-21",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-shabait-com"
+  },
+  {
+   "title": "Asmara Technical School graduates 136 students",
+   "url": "https://shabait.com/2026/07/06/asmara-technical-school-graduates-136-students/",
+   "date": "2026-07-06",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-shabait-com"
+  },
+  {
+   "title": "Coop Bank’s ‘Project 20 for 20’ Mobilizes Thousands for Community Change",
+   "url": "https://ethiopianbusinessreview.net/coop-banks-project-20-for-20-mobilizes-thousands-for-community-change/",
+   "date": "2025-03-09",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-ethiopianbusinessreview-net"
+  },
+  {
+   "title": "Festival Culturel de Bitam : ouverture en beauté de la 5e édition !",
+   "url": "https://gabonmediatime.com/festival-culturel-de-bitam-ouverture-en-beaute-de-la-5e-edition/",
+   "date": "2026-08-16",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-gabonmediatime-com"
+  },
+  {
+   "title": "GCTU graduates 2,409 students at 37th Congregation",
+   "url": "https://ghanaiantimes.com.gh/gctu-graduates-2409-students-at-37th-congregation/",
+   "date": "2026-12-23",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-ghanaiantimes-com-gh"
+  },
+  {
+   "title": "YMCA urges hospitality graduates to turn skills into businesses",
+   "url": "https://thepoint.gm/africa/gambia/national-news/ymca-urges-hospitality-graduates-to-turn-skills-into-businesses",
+   "date": "2026-12-24",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-thepoint-gm"
+  },
+  {
+   "title": "Insight celebrates 255 graduates, gov’t boosts TVET support",
+   "url": "https://thepoint.gm/africa/gambia/national-news/insight-celebrates-255-graduates-govt-boosts-tvet-support",
+   "date": "2026-12-23",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-thepoint-gm"
+  },
+  {
+   "title": "ARPT Cyber Challenge 2026 : l’équipe 0x224 remporte le premier prix, une femme doublement récompensée",
+   "url": "https://guineenews.org/2026/12/17/arpt-cyber-challenge-2026-lequipe-0x224-remporte-le-premier-prix-une-femme-doublement-recompensee/",
+   "date": "2026-12-17",
+   "topic": "تكريم",
+   "language": "fra",
+   "source": "press-guineenews-org"
+  },
+  {
+   "title": "El misterio llega a su fin: se revela el Muni Festival 2026 en su octava edición",
+   "url": "https://ahoraeg.com/economia/empresa/2026/10/05/el-misterio-llega-a-su-fin-se-revela-el-muni-festival-2026-en-su-octava-edicion/",
+   "date": "2026-10-05",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "spa",
+   "source": "press-ahoraeg-com"
+  },
+  {
+   "title": "Figura de semana: BANDA SUPER MAMA DJOMBO HOMENAGEADA AOS 55 ANOS",
+   "url": "https://www.odemocratagb.com/?p=55879",
+   "date": "2026-02-01",
+   "topic": "تكريم",
+   "language": "por",
+   "source": "press-odemocratagb-com"
+  },
+  {
+   "title": "West Pokot dancers share their heritage at Nakuru festival",
+   "url": "https://educationnews.co.ke/news/west-pokot-dancers-share-their-heritage-at-nakuru-festival",
+   "date": "2026-12-14",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-educationnews-co-ke"
+  },
+  {
+   "title": "Karatina’s Ndima Kanini Academy celebrates top marks in 2026 KJSEA",
+   "url": "https://educationnews.co.ke/news/karatinas-ndima-kanini-academy-celebrates-top-marks-in-2026-kjsea",
+   "date": "2026-12-09",
+   "topic": "أنشطة مدرسية",
+   "language": "eng",
+   "source": "press-educationnews-co-ke"
+  },
+  {
+   "title": "Projet Ngamna Ntchida- Mohéli 22 jeunes formés pour mieux affronter le marché de l’emploi",
+   "url": "https://lagazettedescomores.com/société/projet-ngamna-ntchida-mohéli-22-jeunes-formés-pour-mieux-affronter-le-marché-de-l’emploi-.html",
+   "date": "2026-12-25",
+   "topic": "أنشطة مدرسية",
+   "language": "fra",
+   "source": "press-lagazettedescomores-com"
+  },
+  {
+   "title": "ECO Technical Institute Graduates 127 Students",
+   "url": "https://www.thenewdawnliberia.com/eco-technical-institute-graduates-127-students/",
+   "date": "2026-11-23",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-thenewdawnliberia-com"
+  },
+  {
+   "title": "Tubman University Graduates 255, Receives 15 Laptops",
+   "url": "https://www.thenewdawnliberia.com/tubman-university-graduates-255-receives-15-laptops/",
+   "date": "2026-11-24",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-thenewdawnliberia-com"
+  },
+  {
+   "title": "Her Majesty urges Machabeng graduates to lead with excellence",
+   "url": "https://sundayexpress.co.ls/?p=36019",
+   "date": "2026-05-26",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-sundayexpress-co-ls"
+  },
+  {
+   "title": "Qatari Embassy Celebrates National Day in Tripoli",
+   "url": "https://libyaobserver.ly/news/qatari-embassy-celebrates-national-day-tripoli",
+   "date": "2026-12-14",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-libyaobserver-ly"
+  },
+  {
+   "title": "مهرجان \"أقدم قفطان\"",
+   "url": "https://www.hespress.com/%d9%85%d9%87%d8%b1%d8%ac%d8%a7%d9%86-%d8%a3%d9%82%d8%af%d9%85-%d9%82%d9%81%d8%b7%d8%a7%d9%86-1861602.html",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "ara",
+   "source": "press-hespress-com"
+  },
+  {
+   "title": "Parvis Analakely : Jejy Music Orchestra and Choir fait résonner l’esprit de Noël",
+   "url": "https://midi-madagasikara.mg/parvis-analakely-jejy-music-orchestra-and-choir-fait-resonner-lesprit-de-noel/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-midi-madagasikara-mg"
+  },
+  {
+   "title": "Bougouni : le festival Didadi vise plus de 40 000 festivaliers en janvier 2027",
+   "url": "https://maliactu.net/stories/story-bougouni-le-festival-didadi-vise-plus-de-40-000-festivaliers-du-8-au-17-janvier-2027/",
+   "date": "2026-12-12",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-maliactu-net"
+  },
+  {
+   "title": "بمشاركة أساتذة من خارج البلاد.. مدرسة الدكتوراه بلعيون تنظم تكوينات في ثلاث وحدات بحثية",
+   "url": "https://www.essahraa.net/node/59096",
+   "date": "2026-12-22",
+   "topic": "أنشطة مدرسية",
+   "language": "ara",
+   "source": "press-essahraa-net"
+  },
+  {
+   "title": "Mubas Choir to hold concert to raise funds for instruments",
+   "url": "https://www.nyasatimes.com/mubas-choir-to-hold-concert-to-raise-funds-for-instruments/",
+   "date": "2026-10-07",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-nyasatimes-com"
+  },
+  {
+   "title": "Festival da Praia de Xai-Xai celebra talentos de Gaza",
+   "url": "https://www.jornalnoticias.co.mz/recreio-e-divulgacao/festival-da-praia-de-xai-xai-celebra-talentos-de-gaza/",
+   "date": "2026-12-13",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "por",
+   "source": "press-jornalnoticias-co-mz"
+  },
+  {
+   "title": "Escola Secundária de Boane recebe novos equipamentos",
+   "url": "https://www.jornalnoticias.co.mz/destaque/escola-secundaria-de-boane-recebe-novos-equipamentos/",
+   "date": "2026-07-07",
+   "topic": "أنشطة مدرسية",
+   "language": "por",
+   "source": "press-jornalnoticias-co-mz"
+  },
+  {
+   "title": "Epukiro ECD centres host joint graduation",
+   "url": "https://neweralive.na/epukiro-ecd-centres-host-joint-graduation/",
+   "date": "2026-12-15",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-neweralive-na"
+  },
+  {
+   "title": "Windhoek Jazz Festival hailed as a success",
+   "url": "https://neweralive.na/windhoek-jazz-festival-hailed-as-a-success/",
+   "date": "2026-11-16",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-neweralive-na"
+  },
+  {
+   "title": "Les hostilités du Sabre National Kokowa Zinder 2026 sont lancées à l’arène Langa Langa : Sur les 80 lutteurs, 40 passent pour la 2e journée dont Issaka Issaka, Abba Ibrahim, Aibo Hassan et Zakirou Zakari",
+   "url": "https://www.lesahel.org/les-hostilites-du-sabre-national-kokowa-zinder-2026-sont-lancees-a-larene-langa-langa-sur-les-80-lutteurs-40-passent-pour-la-2e-journee-dont-issaka-issaka-abba-ibrahim-aibo-hassan-e/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lesahel-org"
+  },
+  {
+   "title": "Nigerian scholar Adeoya Abimibayo becomes first African to win Japan’s Nakasone Yasuhiro Award",
+   "url": "https://guardian.ng/features/nigerian-scholar-adeoya-abimibayo-becomes-first-african-to-win-japans-nakasone-yasuhiro-award/",
+   "date": "2026-11-28",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-guardian-ng"
+  },
+  {
+   "title": "Education Must Go Beyond Personal Success, Kepler College Graduates Told",
+   "url": "https://www.ktpress.rw/2026/11/education-must-go-beyond-personal-success-kepler-college-graduates-told/",
+   "date": "2026-11-21",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-ktpress-rw"
+  },
+  {
+   "title": "‘Give a Child a Gift’ initiative wraps up 2026 in Anse Etoile",
+   "url": "https://nation.sc/articles/33735/-give-a-child-a-gift-initiative-wraps-up-2026-in-anse-etoile",
+   "date": "2026-12-26",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-nation-sc"
+  },
+  {
+   "title": "وزير الإعلام ممثل والي الخرطوم يفتتح مهرجان (الموردة) لتخليد ذكرى شهداء الكرامة",
+   "url": "https://alsudaninews.com/?p=202103",
+   "date": "2026-04-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "ara",
+   "source": "press-alsudaninews-com"
+  },
+  {
+   "title": "WARDSU Graduates 30 Young Women After Month-Long Skills Training",
+   "url": "https://thecalabashnewspaper.com/archives/64246",
+   "date": "2026-09-11",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-thecalabashnewspaper-com"
+  },
+  {
+   "title": "Messe de la nativité à la cathédrale de Dakar : une nuit de ferveur, de communion et d’espérance",
+   "url": "https://lesoleil.sn/actualites/societe-fait-divers/messe-de-la-nativite-a-la-cathedrale-de-dakar-une-nuit-de-ferveur-de-communion-et-desperance/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lesoleil-sn"
+  },
+  {
+   "title": "Natation : le médaillé olympique français Yohann Ndoye Brouard encadre 20 jeunes nageurs sénégalais",
+   "url": "https://lesoleil.sn/actualites/sports/natation-le-medaille-olympique-francais-yohann-ndoye-brouard-encadre-20-jeunes-nageurs-senegalais/",
+   "date": "2026-12-25",
+   "topic": "أنشطة مدرسية",
+   "language": "fra",
+   "source": "press-lesoleil-sn"
+  },
+  {
+   "title": "Somalia’s President Donates Salaries For Two Months to Drought Relief",
+   "url": "https://www.somaliguardian.com/news/somalia-news/somalias-president-donates-salaries-for-two-months-to-drought-relief/",
+   "date": "2021-11-27",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-somaliguardian-com"
+  },
+  {
+   "title": "Yambio Health Institute Graduates 233 Professionals to Strengthen Healthcare Services",
+   "url": "https://thedawn.com.ss/?p=1679",
+   "date": "2026-12-14",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-thedawn-com-ss"
+  },
+  {
+   "title": "Over 80 Trainees Graduate from Vocational Skills Programme in Juba",
+   "url": "https://thedawn.com.ss/?p=397",
+   "date": "2026-09-17",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-thedawn-com-ss"
+  },
+  {
+   "title": "MOVE promove 31.ª Edição da Feira do Empreendedor na Praça da Independência de São Tomé",
+   "url": "https://www.jornaltropical.st/move-promove-31-a-edicao-da-feira-do-empreendedor-na-praca-da-independencia-de-sao-tome/",
+   "date": "2026-12-09",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "por",
+   "source": "press-jornaltropical-st"
+  },
+  {
+   "title": "1,014 graduates for Limkokwing University 12th Graduation Ceremony",
+   "url": "https://swazidailynews.com/5414/eswatini-daily-news/1014-graduates-for-limkokwing-university-12th-graduation-ceremony/",
+   "date": "2025-11-07",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-swazidailynews-com"
+  },
+  {
+   "title": "Le Festival culturel Mayo-Kebbi et Tandjilé ouvre sa première édition à N’Djamena.",
+   "url": "https://www.lepaystchad.com/le-festival-culturel-mayo-kebbi-et-tandjile-ouvre-sa-premiere-edition-a-ndjamena/",
+   "date": "2026-11-06",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lepaystchad-com"
+  },
+  {
+   "title": "Démarrage de la 8e Édition du Festival International du Film du Togo",
+   "url": "https://icilome.com/2024/08/demarrage-de-la-8e-edition-du-festival-international-du-film-du-togo/",
+   "date": "2024-08-03",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-icilome-com"
+  },
+  {
+   "title": "12e Festival national de musique pour enfants à Bouhjar : Ali Riahi à l’honneur",
+   "url": "https://www.lapresse.tn/2026/12/24/12e-festival-national-de-musique-pour-enfants-a-bouhjar-ali-riahi-a-lhonneur/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lapresse-tn"
+  },
+  {
+   "title": "Béja: 135 élèves participent au premier festival national des arts scéniques dans les écoles primaires",
+   "url": "https://www.lapresse.tn/2026/12/19/beja-135-eleves-participent-au-premier-festival-national-des-arts-sceniques-dans-les-ecoles-primaires/",
+   "date": "2026-12-19",
+   "topic": "أنشطة مدرسية",
+   "language": "fra",
+   "source": "press-lapresse-tn"
+  },
+  {
+   "title": "Tanzania records rise in Standard Four pass rate as 1.34 million students advance",
+   "url": "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-records-rise-in-standard-four-pass-rate-as-1-34-million-students-advance-11258682",
+   "date": "2026-12-23",
+   "topic": "أنشطة مدرسية",
+   "language": "eng",
+   "source": "press-thecitizen-co-tz"
+  },
+  {
+   "title": "Rotary–dfcu partnership strengthens community healthcare in Kiruddu community",
+   "url": "https://www.independent.co.ug/rotary-dfcu-partnership-strengthens-community-healthcare-in-kiruddu-community/",
+   "date": "2026-12-17",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-independent-co-ug"
+  },
+  {
+   "title": "100th Comrades Marathon to go ahead as ASA and CMA seek common ground",
+   "url": "https://www.citizen.co.za/sport/100th-comrades-marathon-go-ahead-asa-and-cma-seek-common-ground/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-citizen-co-za-national"
+  },
+  {
+   "title": "Best Care Institute holds second graduation ceremony",
+   "url": "https://www.lusakatimes.com/2026/11/18/best-care-institute-holds-second-graduation-ceremony/",
+   "date": "2026-11-18",
+   "topic": "تخرج",
+   "language": "eng",
+   "source": "press-lusakatimes-com"
+  },
+  {
+   "title": "Kwekwe lights up for Christmas",
+   "url": "https://www.heraldonline.co.zw/kwekwe-lights-up-for-christmas/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-heraldonline-co-zw"
+  },
+  {
+   "title": "Saudi ambassador announces Arabic language institute in Tirana as Albania marks World Arabic Language Day",
+   "url": "https://www.tiranatimes.com/saudi-ambassador-announces-arabic-language-institute-in-tirana-as-albania-marks-world-arabic-language-day/",
+   "date": "2026-12-17",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-tiranatimes-com"
+  },
+  {
+   "title": "Рождество с белорусским колоритом: минчане собрались на праздничный концерт у Дворца спорта",
+   "url": "https://minsknews.by/rozhdestvo-s-belorusskim-koloritom-minchane-sobralis-na-prazdnichnyj-konczert-u-dvorcza-sporta/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "rus",
+   "source": "press-minsknews-by"
+  },
+  {
+   "title": "Free New Year’s Eve Concert to Take Place in Old Town Square",
+   "url": "https://praguemorning.cz/free-new-years-eve-concert-prague/",
+   "date": "2026-12-19",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-praguemorning-cz"
+  },
+  {
+   "title": "Christmas traditions in Estonia",
+   "url": "https://estonianworld.com/life/christmas-customs-estonia/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-estonianworld-com"
+  },
+  {
+   "title": "Les Concerts de la Voûte: How a Monaco church became an intimate chamber music hub",
+   "url": "https://monacolife.net/les-concerts-de-la-voute-monaco-church-chamber-music/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-monacolife-net"
+  },
+  {
+   "title": "Royal Winter in The Hague: Christmas performances, seaside festivities and winter days out",
+   "url": "https://thehagueonline.com/royal-winter-in-the-hague-christmas-performances-seaside-festivities-and-winter-days-out/?utm_source=rss&utm_medium=rss&utm_campaign=royal-winter-in-the-hague-christmas-performances-seaside-festivities-and-winter-days-out",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-thehagueonline-com"
+  },
+  {
+   "title": "Celebrate New Year in The Hague: Hofvijver countdown, coastal bonfires and New Year’s Day swim",
+   "url": "https://thehagueonline.com/celebrate-new-year-in-the-hague-hofvijver-countdown-coastal-bonfires-and-new-years-day-swim/?utm_source=rss&utm_medium=rss&utm_campaign=celebrate-new-year-in-the-hague-hofvijver-countdown-coastal-bonfires-and-new-years-day-swim",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-thehagueonline-com"
+  },
+  {
+   "title": "In a Slovak town, Christmas is still made by hand",
+   "url": "https://spectator.sme.sk/culture-and-lifestyle/c/in-a-slovak-town-christmas-is-still-made-by-hand?utm_source=rss&utm_medium=feed&utm_campaign=spectator-rss",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-spectator-sme-sk"
+  },
+  {
+   "title": "Natale delle Meraviglie, dal 24 dicembre al 6 gennaio spettacoli e attrazioni nel centro storico",
+   "url": "https://www.libertas.sm/natale-delle-meraviglie-dal-24-dicembre-al-6-gennaio-spettacoli-e-attrazioni-nel-centro-storico/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "ita",
+   "source": "press-libertas-sm"
+  },
+  {
+   "title": "Christmas spirit on high",
+   "url": "https://marshallislandsjournal.com/christmas-spirit-on-high/",
+   "date": "2026-12-17",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-marshallislandsjournal-com"
+  },
+  {
+   "title": "Kuabes Sailing Day Celebrates Palau’s Sailing Traditions, Youth and Drug-Free Living",
+   "url": "https://islandtimes.org/kuabes-sailing-day-celebrates-palaus-sailing-traditions-youth-and-drug-free-living/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-islandtimes-org"
+  },
+  {
+   "title": "Holiday Cheer Rolls Through With 2026 Ekei Parade",
+   "url": "https://islandtimes.org/holiday-cheer-rolls-through-with-2026-ekei-parade/",
+   "date": "2026-12-22",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-islandtimes-org"
+  },
+  {
+   "title": "Fuo’o highlights community bonding and unity Christmas sports",
+   "url": "https://theislandsun.com.sb/fuoo-highlights-community-bonding-and-unity-christmas-sports/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-theislandsun-com-sb"
+  },
+  {
+   "title": "Boxing Day tournament offers fun, family and a pathway into touch",
+   "url": "https://www.cookislandsnews.com/internal/sport/touch-rugby/boxing-day-tournament-offers-fun-family-and-a-pathway-into-touch/?utm_source=rss&utm_medium=rss&utm_campaign=boxing-day-tournament-offers-fun-family-and-a-pathway-into-touch",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-cookislandsnews-com"
+  },
+  {
+   "title": "Families embrace diverse traditions for Christmas celebrations",
+   "url": "https://www.cookislandsnews.com/features/weekend/families-embrace-diverse-traditions-for-christmas-celebrations/?utm_source=rss&utm_medium=rss&utm_campaign=families-embrace-diverse-traditions-for-christmas-celebrations",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-cookislandsnews-com"
+  },
+  {
+   "title": "Les animations de Noël entre le 21 et le 25 décembre",
+   "url": "https://www.lnc.nc/article/les-animations-de-noel-entre-le-21-et-le-25-decembre",
+   "date": "2026-12-20",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-lnc-nc"
+  },
+  {
+   "title": "Une belle surprise pour Noël",
+   "url": "https://www.tahiti-infos.com/Une-belle-surprise-pour-Noel_a240565.html",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "fra",
+   "source": "press-tahiti-infos-com"
+  },
+  {
+   "title": "Над 2 милиона евро достигнаха даренията за „Българската Коледа”",
+   "url": "https://www.24chasa.bg/bulgaria/article/24161575",
+   "date": "2026-12-26",
+   "topic": "دعم خيري وتبرعات",
+   "language": "bul",
+   "source": "press-24chasa-bg"
+  },
+  {
+   "title": "Guy Parmelin’s cap fetches 7,000 francs for charity",
+   "url": "https://lenews.ch/2026/12/24/guy-parmelins-cap-fetches-7000-francs-for-charity/",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-lenews-ch"
+  },
+  {
+   "title": "De 12 ani, alături de CCF Moldova: Victoriabank susține dreptul fiecărui copil de a crește în familie",
+   "url": "https://www.moldova.org/de-12-ani-alaturi-de-ccf-moldova-victoriabank-sustine-dreptul-fiecarui-copil-de-a-creste-in-familie/",
+   "date": "2026-12-21",
+   "topic": "دعم خيري وتبرعات",
+   "language": "ron",
+   "source": "press-moldova-org"
+  },
+  {
+   "title": "L-Istrina returns today with new venue and earlier start",
+   "url": "https://timesofmalta.com/article/istrina-charity-tv-telethon-returns-2026-31-edition.1139074",
+   "date": "2026-12-26",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-timesofmalta-com"
+  },
+  {
+   "title": "Tiro con l’arco, la Federazione sammarinese dona il ricavato della cena natalizia alla Fondazione Centro Anch’io",
+   "url": "https://www.libertas.sm/tiro-con-larco-la-federazione-sammarinese-dona-il-ricavato-della-cena-natalizia-alla-fondazione-centro-anchio/",
+   "date": "2026-12-23",
+   "topic": "دعم خيري وتبرعات",
+   "language": "ita",
+   "source": "press-libertas-sm"
+  },
+  {
+   "title": "Croatian cities serve thousands of free fish meals on Christmas Eve",
+   "url": "https://www.croatiaweek.com/croatia-christmas-eve-free-fish-meals-2026/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-croatiaweek-com"
+  },
+  {
+   "title": "Noël de la Rue marks 45 years of ensuring no-one is forgotten at Christmas in Luxembourg",
+   "url": "https://www.luxtimes.lu/luxembourg/noel-de-la-rue-marks-45-years-of-ensuring-no-one-is-forgotten-at-christmas-in-luxembourg/166692514.html",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-luxtimes-lu"
+  },
+  {
+   "title": "Record number attend Caritas Christmas lunch",
+   "url": "https://timesofmalta.com/article/record-number-people-attend-caritas-christmas-lunch.1139069",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-timesofmalta-com"
+  },
+  {
+   "title": "A Christmas surprise in Mokroluh proves Santa has some very helpful assistants",
+   "url": "https://spectator.sme.sk/culture-and-lifestyle/c/a-christmas-surprise-in-mokroluh-proves-santa-has-some-very-helpful-assistants?utm_source=rss&utm_medium=feed&utm_campaign=spectator-rss",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-spectator-sme-sk"
+  },
+  {
+   "title": "Mataruka Sunday school shares Christmas cheer with hospital children",
+   "url": "https://theislandsun.com.sb/mataruka-sunday-school-shares-christmas-cheer-with-hospital-children/",
+   "date": "2026-12-23",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-theislandsun-com-sb"
+  },
+  {
+   "title": "Kallxo.com Journalist Awarded for Reporting on Child Protection",
+   "url": "https://prishtinainsight.com/kallxo-com-journalist-awarded-for-reporting-on-child-protection/",
+   "date": "2026-12-23",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-prishtinainsight-com"
+  },
+  {
+   "title": "Three Young Palauan Filmmakers Win Prizes in UAE-Backed Competition",
+   "url": "https://islandtimes.org/three-young-palauan-filmmakers-win-prizes-in-uae-backed-competition/",
+   "date": "2026-12-24",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-islandtimes-org"
+  },
+  {
+   "title": "BCBP honors two retiring officers at Christmas luncheon",
+   "url": "https://islandtimes.org/bcbp-honors-two-retiring-officers-at-christmas-luncheon/",
+   "date": "2026-12-24",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-islandtimes-org"
+  },
+  {
+   "title": "Tanz, Musik und beste Stimmung beim Landjugendball in Brückl",
+   "url": "https://www.kleinezeitung.at/artikel/41577499/tanz-musik-und-beste-stimmung-beim-landjugendball-in-brueckl",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "deu",
+   "source": "press-kleinezeitung-at"
+  },
+  {
+   "title": "„Kalėdos visiems“: šventinis nemokamas koncertas Kauno katedroje",
+   "url": "https://kaunaspilnas.lt/kaledos-visiems-sventinis-nemokamas-koncertas-kauno-katedroje/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "lit",
+   "source": "press-kaunaspilnas-lt"
+  },
+  {
+   "title": "Ziemassvētku dievkalpojumi un koncerti paredzēti vairākās Dobeles novada baznīcās",
+   "url": "https://zz.lv/kultura-un-izklaide/ziemassvetku-dievkalpojumi-un-koncerti-paredzeti-vairakas-dobeles-novada-baznicas/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "lav",
+   "source": "press-zz-lv"
+  },
+  {
+   "title": "Na god svetega Štefana po Sloveniji tradicionalni blagoslovi konj",
+   "url": "https://www.delo.si/novice/slovenija/na-god-svetega-stefana-po-sloveniji-tradicionalni-blagoslovi-konj",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "slv",
+   "source": "press-delo-si"
+  },
+  {
+   "title": "Kaj početi ta vikend v Ljubljani: od koncertov do koče dedka Mraza",
+   "url": "https://ljubljanatimes.com/kaj-poceti-ta-vikend-v-ljubljani-od-koncertov-do-koce-dedka-mraza/",
+   "date": "2026-12-18",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-ljubljanatimes-com"
+  },
+  {
+   "title": "Vanuatu PIEFEST Showcases Pacific Science, Fun, and Technology",
+   "url": "https://www.vanuatuindependent.com/2026/04/22/vanuatu-piefest-showcases-pacific-science-fun-and-technology/",
+   "date": "2026-04-22",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-vanuatuindependent-com"
+  },
+  {
+   "title": "Sajfer obradovao skoro 100 djece u Domu Bjelave: Nije im samo donio paketiće, s mališanima proveo gotovo dva sata",
+   "url": "https://avaz.ba/showbiz/jet-set/1098138/sajfer-obradovao-skoro-100-djece-u-domu-bjelave-nije-im-samo-donio-paketice-s-malisanima-proveo-gotovo-dva-sata",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية",
+   "language": "bos",
+   "source": "press-avaz-ba"
+  },
+  {
+   "title": "Zeit für eine richtige Debatte: Bürgerbegehren „Leipzig Böllerfrei“ offiziell gestartet",
+   "url": "https://www.l-iz.de/politik/engagement/2026/12/zeit-fuer-eine-richtige-debatte-buergerbegehren-leipzig-boellerfrei-offiziell-gestartet-682209",
+   "date": "2026-12-23",
+   "topic": "مبادرات مجتمعية",
+   "language": "deu",
+   "source": "press-l-iz-de"
+  },
+  {
+   "title": "Danke und Wünsche der Special Olympics Liechtenstein",
+   "url": "https://www.lie-zeit.li/2026/12/danke-und-wuensche-der-special-olympics-liechtenstein/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية",
+   "language": "deu",
+   "source": "press-lie-zeit-li"
+  },
+  {
+   "title": "Jelgavā topošajām māmiņām piedāvās bezmaksas vingrošanas nodarbības",
+   "url": "https://zz.lv/vietejas-zinas/jelgava-toposajam-maminam-piedavas-bezmaksas-vingrosanas-nodarbibas/",
+   "date": "2026-12-18",
+   "topic": "مبادرات مجتمعية",
+   "language": "lav",
+   "source": "press-zz-lv"
+  },
+  {
+   "title": "71-åringen er frivillig klasse­venn: – Ville ut av huset og være en del av samfunnet igjen",
+   "url": "https://www.bt.no/innenriks/i/Qrxk0A/frivillige-seniorer-bidrar-med-50-milliarder-kroner-i-norge?utm_medium=rss",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "language": "nor",
+   "source": "press-bt-no"
+  },
+  {
+   "title": "У Львові на Святвечір і Різдво накрили спільні столи для бездомних і людей у потребі",
+   "url": "https://portal.lviv.ua/news/2026/12/25/u-lvovi-na-sviatvechir-i-rizdvo-nakryly-spilni-stoly-dlia-bezdomnykh-i-liudej-u-potrebi",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية",
+   "language": "ukr",
+   "source": "press-portal-lviv-ua"
+  },
+  {
+   "title": "Кампања на „Лајка“ — кој сака, може да земе куче од стационарот за празниците и да му подари три дена љубов и грижа",
+   "url": "https://www.slobodenpecat.mk/kampanja-na-lajka-koj-saka-mozhe-da-zeme-kuche-od-stacionarot-za-praznicite-i-da-mu-podari-tri-dena-ljubov-i-grizha/",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية",
+   "language": "mkd",
+   "source": "press-slobodenpecat-mk"
+  },
+  {
+   "title": "Κράτησε την ανωνυμία του και προσέφερε βοήθεια σε οικογένειες της Παραμυθιάς",
+   "url": "https://www.epiruspost.gr/kratise-tin-anonymia-toy-kai-prosefer/",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "language": "ell",
+   "source": "press-epiruspost-gr"
+  },
+  {
+   "title": "Lista: Föreningarna som får hundratusentals i julklapp",
+   "url": "https://www.mitti.se/stockholm/lista-foreningarna-som-far-hundratusentals-i-julklapp/",
+   "date": "2026-12-24",
+   "topic": "دعم خيري وتبرعات",
+   "language": "swe",
+   "source": "press-mitti-se"
+  },
+  {
+   "title": "Influencern samlade in nära 1 500 julklappar till kvinnojourer – på några veckor",
+   "url": "https://www.mitti.se/stockholm/vallentuna/influencern-samlade-in-nara-1-500-julklappar-till-kvinnojourer-pa-nagra-veckor/",
+   "date": "2026-12-23",
+   "topic": "دعم خيري وتبرعات",
+   "language": "swe",
+   "source": "press-mitti-se"
+  },
+  {
+   "title": "Mürztaler Ehrenamtliche mit „Meilenstein“ für Jugendarbeit geehrt",
+   "url": "https://www.kleinezeitung.at/artikel/41549734/muerztaler-ehrenamtliche-mit-meilenstein-fuer-jugendarbeit-geehrt",
+   "date": "2026-12-26",
+   "topic": "تكريم",
+   "language": "deu",
+   "source": "press-kleinezeitung-at"
+  },
+  {
+   "title": "'Els Pastorets' tornen a casa",
+   "url": "https://www.bondia.ad/opinio/els-pastorets-tornen-a-casa",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "cat",
+   "source": "press-bondia-ad"
+  },
+  {
+   "title": "What’s on this fortnight: 24 December to 7 January",
+   "url": "https://www.thebulletin.be/whats-fortnight-24-december-7-january",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-thebulletin-be"
+  },
+  {
+   "title": "Kraków Celtic Festival 2026 – this weekend!",
+   "url": "https://krakowexpats.pl/krakow-celtic-festival/kcf-2026/",
+   "date": "2026-09-02",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-krakowexpats-pl"
+  },
+  {
+   "title": "Crăciun ca odinioară, într-o comună din Cluj. Junii Mărișelului duc mai departe o tradiție inclusă în patrimoniul UNESCO",
+   "url": "https://cluj24.ro/craciun-ca-odinioara-intr-o-comuna-din-cluj-junii-mariselului-duc-mai-departe-o-traditie-inclusa-in-patrimoniul-unesco-315322.html",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "ron",
+   "source": "press-cluj24-ro"
+  },
+  {
+   "title": "The famous musical that entered the Guinness World Records returns to Belgrade",
+   "url": "https://www.serbianmonitor.com/en/the-famous-musical-that-entered-the-guinness-world-records-returns-to-belgrade/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-serbianmonitor-com"
+  },
+  {
+   "title": "Piperi traže 26 kilometara asfalta: Građani uputili inicijativu gradskim vlastima, podržala ih četiri odbornika",
+   "url": "https://www.vijesti.me/vijesti/drustvo/843313/piperi-traze-26-kilometara-asfalta-gradjani-uputili-inicijativu-gradskim-vlastima-podrzala-ih-cetiri-odbornika",
+   "date": "2026-12-26",
+   "topic": "مبادرات مجتمعية",
+   "language": "srp",
+   "source": "press-vijesti-me"
+  },
+  {
+   "title": "Annual Passport to Services outreach event set for April 26",
+   "url": "https://www.mvariety.com/news/annual-passport-to-services-outreach-event-set-for-april-26/article_ec7bf961-1610-50a9-afa1-4feef5b0bdff.html",
+   "date": "2024-04-14",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-mvariety-com"
+  },
+  {
+   "title": "Santa Soledad Parish spearheads Thanksgiving and Christmas food drive",
+   "url": "https://www.mvariety.com/news/local/santa-soledad-parish-spearheads-thanksgiving-and-christmas-food-drive/article_29133b6a-b7ff-51a0-a83d-1547b8b64165.html",
+   "date": "2025-11-18",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-mvariety-com"
+  },
+  {
+   "title": "Home for Christmas after a decade: Vici reunites with family",
+   "url": "https://www.fijitimes.com.fj/home-for-christmas-after-a-decade-vici-reunites-with-family/",
+   "date": "2026-12-25",
+   "topic": "فعاليات أسرية",
+   "language": "eng",
+   "source": "press-fijitimes-com-fj"
+  },
+  {
+   "title": "Ель зажгли в Кронштадте",
+   "url": "https://paperpaper.io/papernews/2026/12/25/el-zazhgli-v-kronshtadte/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "rus",
+   "source": "press-paperpaper-io"
+  },
+  {
+   "title": "Полтонны салата: завтра на ВДНХ будут ставить рекорд Москвы по приготовлению оливье",
+   "url": "https://moskvichmag.ru/gorod/poltonny-salata-zavtra-na-vdnh-budut-stavit-rekord-moskvy-po-prigotovleniyu-olive/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "rus",
+   "source": "press-moskvichmag-ru"
+  },
+  {
+   "title": "Diplomats’ spouses join forces with Hungarian charity to bring Christmas joy to 300 children",
+   "url": "https://dailynewshungary.com/diplomats-spouses-charity-christmas-children/",
+   "date": "2026-12-09",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-dailynewshungary-com"
+  },
+  {
+   "title": "Budapest’s Santa Trolleybus returns this week – bring a shoebox gift for children in need!",
+   "url": "https://dailynewshungary.com/budapest-santa-trolleybus-returns-shoebox-gift/",
+   "date": "2026-12-03",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-dailynewshungary-com"
+  },
+  {
+   "title": "Budapest to turn red as record 5,300 Santa-clad runners take over city centre this Sunday",
+   "url": "https://dailynewshungary.com/budapest-turns-red-santa-runners/",
+   "date": "2026-11-30",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-dailynewshungary-com"
+  },
+  {
+   "title": "Speeches and winter swimming: What's on the agenda in Denmark next week",
+   "url": "https://www.thelocal.dk/20261226/speeches-and-winter-swimming-whats-on-the-agenda-in-denmark-next-week",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-thelocal-dk"
+  },
+  {
+   "title": "Surviving Danish Christmas: The 'pakkeleg' Christmas game",
+   "url": "https://www.thelocal.dk/20261123/surviving-danish-christmas-the-pakkeleg-christmas-game",
+   "date": "2026-11-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-thelocal-dk"
+  },
+  {
+   "title": "Sull’esempio di Maria Messa in San Pietro per i dipendenti vaticani",
+   "url": "https://www.osservatoreromano.va/it/news/2026-12/quo-291/sull-esempio-di-maria.html",
+   "date": "2026-12-22",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "ita",
+   "source": "press-osservatoreromano-va"
+  },
+  {
+   "title": "Julfreden har utlysts – Stubb på Hurstis julfest",
+   "url": "https://www.hbl.fi/finland/julfreden-har-utlysts-stubb-pa-hurstis-julfest/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "swe",
+   "source": "press-hbl-fi"
+  },
+  {
+   "title": "One woman, a pair of clippers brings Christmas cheer to Mapuifagalele elders",
+   "url": "https://www.samoaobserver.ws/category/samoa/123764",
+   "date": "2026-12-26",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-samoaobserver-ws"
+  },
+  {
+   "title": "‘Today, We Are All One Family’ Pope Leo XIV Has Lunch with the Poor",
+   "url": "https://www.osservatoreromano.va/en/news/2026-12/ing-012/today-we-are-all-one-family.html",
+   "date": "2026-12-04",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-osservatoreromano-va"
+  },
+  {
+   "title": "مدرسه شش میلیون دالری اوزبیکستان در بلخ افتتاح شد",
+   "url": "https://www.etilaatroz.com/268456/a-six-million-dollar-madrasa-from-uzbekistan-has-been-inaugurated-in-balkh/",
+   "date": "2026-12-25",
+   "topic": "تعليم",
+   "language": "fas",
+   "source": "press-etilaatroz-com"
+  },
+  {
+   "title": "When Education Becomes a Distant Dream for Girls",
+   "url": "https://8am.media/eng/when-education-becomes-a-distant-dream-for-girls/",
+   "date": "2026-12-19",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-8am-media"
+  },
+  {
+   "title": "Afghan Students Left in Limbo as Pakistan Scholarship Placements Remain Unconfirmed",
+   "url": "https://kabulnow.com/2026/12/afghan-students-left-in-limbo-as-pakistan-scholarship-placements-remain-unconfirmed/",
+   "date": "2026-12-25",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-kabulnow-com"
+  },
+  {
+   "title": "Yeremyan Academy hosts the President of Casa College and KASA High School from Cyprus",
+   "url": "https://news.am/en/news/843446",
+   "date": "2024-09-20",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-news-am"
+  },
+  {
+   "title": "Manuscript donation ceremony at the Matenadaran",
+   "url": "https://armenpress.am/en/article/1269335",
+   "date": "2026-12-25",
+   "topic": "مبادرات خيرية",
+   "language": "eng",
+   "source": "press-armenpress-am"
+  },
+  {
+   "title": "“Christmas at the Cupiello House”: The return of Sos Sargsyan’s landmark production",
+   "url": "https://armenpress.am/en/article/1269261",
+   "date": "2026-12-25",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-armenpress-am"
+  },
+  {
+   "title": "Baku Marionette Theatre holds charity performance of ‘Leyli and Majnun’ [PHOTOS]",
+   "url": "https://www.azernews.az/culture/269876.html",
+   "date": "2026-12-25",
+   "topic": "مبادرات خيرية",
+   "language": "eng",
+   "source": "press-azernews-az"
+  },
+  {
+   "title": "Azerbaijan's global community highlights national unity under President Ilham Aliyev [PHOTOS]",
+   "url": "https://www.azernews.az/nation/269861.html",
+   "date": "2026-12-24",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-azernews-az"
+  },
+  {
+   "title": "31 athletes, sports organisers receive National Sports Awards",
+   "url": "https://www.dhakatribune.com/bangladesh/event/428617/31-athletes-sports-organisers-receive-national",
+   "date": "2026-12-26",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-dhakatribune-com"
+  },
+  {
+   "title": "Around the town: Christmas events happening in Dhaka",
+   "url": "https://www.tbsnews.net/splash/around-town-christmas-events-happening-dhaka-1642351",
+   "date": "2026-12-24",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-tbsnews-net"
+  },
+  {
+   "title": "Six years, 21 drafts earn hip-hop poet top book prize",
+   "url": "https://thescoop.co/2026/08/06/six-years-21-drafts-earn-hip-hop-poet-top-book-prize/",
+   "date": "2026-08-06",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-thescoop-co"
+  },
+  {
+   "title": "More than 1.3 tonnes of waste cleared from Kampong Ayer by volunteers",
+   "url": "https://thescoop.co/2024/11/10/more-than-1-3-tonnes-of-waste-cleared-from-kampong-ayer-by-volunteers/",
+   "date": "2024-11-10",
+   "topic": "تطوع",
+   "language": "eng",
+   "source": "press-thescoop-co"
+  },
+  {
+   "title": "Heavyweight charm: Sumo legend Hakuho Sho steps into the ring in Brunei",
+   "url": "https://thescoop.co/2026/11/25/heavyweight-charm-sumo-legend-hakuho-sho-steps-into-the-ring-in-brunei/",
+   "date": "2026-11-25",
+   "topic": "رياضة مجتمعية",
+   "language": "eng",
+   "source": "press-thescoop-co"
+  },
+  {
+   "title": "EU Cultural Day: A celebration of music, culture and community",
+   "url": "https://thescoop.co/2025/07/01/eu-cultural-day-a-celebration-of-music-culture-and-community/",
+   "date": "2025-07-01",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-thescoop-co"
+  },
+  {
+   "title": "Young Climate Advocate Urges Local Action and Youth Engagement in Combating Climate Change",
+   "url": "https://businessbhutan.bt/young-climate-advocate-urges-local-action-and-youth-engagement-in-combating-climate-change/",
+   "date": "2026-04-12",
+   "topic": "تطوع",
+   "language": "eng",
+   "source": "press-businessbhutan-bt"
+  },
+  {
+   "title": "School sports instructors seek fair recognition and remuneration",
+   "url": "https://kuenselonline.com/news/school-sports-instructors-seek-fair-recognition-and-remuneration",
+   "date": "2026-12-16",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-kuenselonline-com"
+  },
+  {
+   "title": "Absence of printed textbooks creates challenges for students, teachers and parents",
+   "url": "https://thebhutanese.bt/absence-of-printed-textbooks-creates-challenges-for-students-teachers-and-parents/",
+   "date": "2026-12-19",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-thebhutanese-bt"
+  },
+  {
+   "title": "Young artisan keeps family tradition of iron painting in E China's Anhui",
+   "url": "https://www.globaltimes.cn/page/202612/1376878.shtml",
+   "date": "2026-12-25",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-globaltimes-cn"
+  },
+  {
+   "title": "Two Sichuan women walk 1,880 km in 99 days to watch flag-raising ceremony in Beijing",
+   "url": "https://www.globaltimes.cn/page/202612/1376908.shtml",
+   "date": "2026-12-25",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-globaltimes-cn"
+  },
+  {
+   "title": "‘Lidl Christmas Days’ event once again welcomes crowds, bringing smiles, sharing festive spirit",
+   "url": "https://cyprus-mail.com/2026/12/23/lidl-christmas-days-event-once-again-welcomes-crowds-bringing-smiles-sharing-festive-spirit",
+   "date": "2026-12-23",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-cyprus-mail-com"
+  },
+  {
+   "title": "Festive opening ceremony in Meneou for McDonald’s™ 24th restaurant in Cyprus",
+   "url": "https://cyprus-mail.com/2026/12/23/festive-opening-ceremony-in-meneou-for-mcdonalds-24th-restaurant-in-cyprus",
+   "date": "2026-12-23",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-cyprus-mail-com"
+  },
+  {
+   "title": "Winners of the Saba 2026 Literary Awards announced",
+   "url": "https://georgiatoday.ge/winners-of-the-saba-2026-literary-awards-announced/",
+   "date": "2026-12-24",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-georgiatoday-ge"
+  },
+  {
+   "title": "Christmas and New Year in Georgia: Where to go and what to see this festive season",
+   "url": "https://georgiatoday.ge/christmas-and-new-year-in-georgia-where-to-go-and-what-to-see-this-festive-season/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-georgiatoday-ge"
+  },
+  {
+   "title": "Hong Kong’s Sikh temple lit in blue for ‘Day of Liberation’ festival",
+   "url": "https://hongkongfp.com/2026/11/14/hong-kongs-sikh-temple-lit-in-blue-for-day-of-liberation-festival/",
+   "date": "2026-11-14",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-hongkongfp-com"
+  },
+  {
+   "title": "Culinary art: Hong Kong artist Steven Tang brings local signature dishes to life",
+   "url": "https://hongkongfp.com/2025/10/26/culinary-art-hong-kong-artist-steven-tang-brings-local-signature-dishes-to-life/",
+   "date": "2025-10-26",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-hongkongfp-com"
+  },
+  {
+   "title": "Michaela Berku on volunteering, MDA, and saving lives through service",
+   "url": "https://www.jpost.com/mdaheroes/article-847694",
+   "date": "2025-03-26",
+   "topic": "تطوع",
+   "language": "eng",
+   "source": "press-jpost-com"
+  },
+  {
+   "title": "Jerusalem's Santa sends Christmas message as Israel prepares for influx of Christian tourists",
+   "url": "https://www.jpost.com/christianworld/article-918999",
+   "date": "2026-12-22",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-jpost-com"
+  },
+  {
+   "title": "Thousands attend Halabja Pomegranate Festival",
+   "url": "https://www.rudaw.net/english/categories/multimedia/1079955/thousands-attend-halabja-pomegranate-festival",
+   "date": "2026-10-30",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-rudaw-net"
+  },
+  {
+   "title": "Kurdistan’s Zakho city hosts festival honoring iconic Kurdish attire",
+   "url": "https://www.rudaw.net/english/categories/kurdistan/1077915/kurdistan-s-zakho-city-hosts-festival-honoring-iconic-kurdish-attire",
+   "date": "2026-06-12",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-rudaw-net"
+  },
+  {
+   "title": "النجف تحتفي بذكرى ولادة الإمام علي (ع)",
+   "url": "https://alsabaah.iq/143787-.html",
+   "date": "2026-12-23",
+   "topic": "فعاليات مجتمعية",
+   "language": "ara",
+   "source": "press-alsabaah-iq"
+  },
+  {
+   "title": "Young sports talents Olympiad held",
+   "url": "https://archive.org/details/tehran-times-october-2-2022/page/n0/mode/1up",
+   "date": "2022-10-02",
+   "topic": "رياضة مجتمعية",
+   "language": "eng",
+   "source": "press-archive-ir",
+   "issue": "Tehran Times · 2022-10-02",
+   "page": 1
+  },
+  {
+   "title": "Niavaran Cultural Center to stage Burton Bumgarner’s fast-paced farce “No Body Like Jimmy”",
+   "url": "https://archive.org/details/httpswww.tehrantimes.comnews522008exploring-iran-s-christian-past-a-journe/page/n0/mode/1up",
+   "date": "2025-12-24",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-archive-ir",
+   "issue": "Tehran Times · 2025-12-24",
+   "page": 1
+  },
+  {
+   "title": "AI changing how students in Japan choose employers",
+   "url": "https://mainichi.jp/english/articles/20261223/p2a/00m/0bu/062000c",
+   "date": "2026-12-25",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-mainichi-jp"
+  },
+  {
+   "title": "Fujiwo Ishimoto Design Museum opens in west Japan, celebrating artist's creative legacy",
+   "url": "https://mainichi.jp/english/articles/20261223/p2a/00m/0et/038000c",
+   "date": "2026-12-23",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-mainichi-jp"
+  },
+  {
+   "title": "Bishkek museum presents exhibition exploring everyday objects and family traditions",
+   "url": "https://akipress.com/news:938682:Bishkek_museum_presents_exhibition_exploring_everyday_objects_and_family_traditions/",
+   "date": "2026-12-25",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-akipress-com"
+  },
+  {
+   "title": "'The Trace of Time - The Power of Art' exhibition opens in Bishkek",
+   "url": "https://akipress.com/news:938639:_The_Trace_of_Time_-_The_Power_of_Art__exhibition_opens_in_Bishkek/",
+   "date": "2026-12-25",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-akipress-com"
+  },
+  {
+   "title": "Discover Japan Through Cinema at the 12th Japanese Film Festival in Cambodia",
+   "url": "https://phnompenhpost.com/lifestyle/arts-culture/discover-japan-through-cinema-at-the-12th-japanese-film-festival-in-cambodia/",
+   "date": "2026-12-15",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-phnompenhpost-com"
+  },
+  {
+   "title": "Kampong Thom riverside festival brings climate issues into focus through art",
+   "url": "https://phnompenhpost.com/lifestyle/arts-culture/kampong-thom-riverside-festival-brings-climate-issues-into-focus-through-art/",
+   "date": "2026-11-05",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-phnompenhpost-com"
+  },
+  {
+   "title": "Health workers meet to compete in annual event",
+   "url": "https://archive.org/details/pyongyang_times_2019.04.27/page/n5/mode/1up",
+   "date": "2019-04-27",
+   "topic": "رياضة مجتمعية",
+   "language": "eng",
+   "source": "press-archive-kp",
+   "issue": "The Pyongyang Times · 2019-04-27",
+   "page": 6
+  },
+  {
+   "title": "Judoists successful at Asia-Pacific championships",
+   "url": "https://archive.org/details/pyongyang_times_2019.04.27/page/n6/mode/1up",
+   "date": "2019-04-27",
+   "topic": "إنجازات رياضية",
+   "language": "eng",
+   "source": "press-archive-kp",
+   "issue": "The Pyongyang Times · 2019-04-27",
+   "page": 7
+  },
+  {
+   "title": "Myeongdong Cathedral marks Christmas with solemn Mass",
+   "url": "https://www.koreaherald.com/article/10980342",
+   "date": "2026-12-25",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-koreaherald-com"
+  },
+  {
+   "title": "4th grader donates Global Korea Awards prize money to children in need",
+   "url": "https://www.koreatimes.co.kr/lifestyle/people-events/20261222/4th-grader-donates-global-korea-awards-prize-money-to-children-in-need",
+   "date": "2026-12-22",
+   "topic": "مبادرات خيرية",
+   "language": "eng",
+   "source": "press-koreatimes-co-kr"
+  },
+  {
+   "title": "Rybakina, Shaidorov Among Winners of Kazakhstan’s 2026 Sports Awards",
+   "url": "https://astanatimes.com/2026/12/rybakina-shaidorov-among-winners-of-kazakhstans-2026-sports-awards/",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-astanatimes-com"
+  },
+  {
+   "title": "Kazakhstan Celebrates 125th Anniversary of Abiken Bekturov, Pioneer of Chemical Science",
+   "url": "https://astanatimes.com/2026/12/kazakhstan-celebrates-125th-anniversary-of-abiken-bekturov-pioneer-of-chemical-science/",
+   "date": "2026-12-25",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-astanatimes-com"
+  },
+  {
+   "title": "ເບສະຫວັນເອັຟຊີU10 ຍາດໄດ້ຮອງຊະນະເລີດລາຍການAsian Youth Champions Cup 2026",
+   "url": "https://pasaxon.org.la/besavanefxiu10-nyatdaihongxanaleutlaykanasian-youth-champions-cup-2026-21769.html",
+   "date": "2026-12-07",
+   "topic": "رياضة مجتمعية",
+   "language": "lao",
+   "source": "press-pasaxon-org-la"
+  },
+  {
+   "title": "Lao, Thai Textile Traditions Meet in Dress at Bangkok Exhibition",
+   "url": "https://laotiantimes.com/2026/11/06/lao-thai-textile-traditions-meet-in-dress-at-bangkok-exhibition/",
+   "date": "2026-11-06",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-laotiantimes-com"
+  },
+  {
+   "title": "50 Lady Ridgeway Hospital staff honoured at Suwa Abhiman Awards 2026",
+   "url": "https://dailynews.lk/2026/12/26/local/1059340/50-lady-ridgeway-hospital-staff-honoured-at-suwa-abhiman-awards-2026/",
+   "date": "2026-12-26",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-dailynews-lk"
+  },
+  {
+   "title": "LB Finance celebrates Children’s Day with community initiatives at Gampola and Dolosbage",
+   "url": "https://dailynews.lk/2026/12/24/business/1058960/lb-finance-celebrates-childrens-day-with-community-initiatives-at-gampola-and-dolosbage/",
+   "date": "2026-12-23",
+   "topic": "مبادرات خيرية",
+   "language": "eng",
+   "source": "press-dailynews-lk"
+  },
+  {
+   "title": "Myanmar students win medals at Beijing robotics competition",
+   "url": "https://www.gnlm.com.mm/myanmar-students-win-medals-at-beijing-robotics-competition/",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-gnlm-com-mm"
+  },
+  {
+   "title": "Yangon Heritage Walking Street Festival Comes Alive",
+   "url": "https://www.gnlm.com.mm/yangon-heritage-walking-street-festival-comes-alive/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-gnlm-com-mm"
+  },
+  {
+   "title": "Улаанбаатар дахь Русский Домд Кремлийн сүлд модны наадам боллоо",
+   "url": "https://www.unuudur.mn/a/285499",
+   "date": "2026-12-20",
+   "topic": "مهرجانات",
+   "language": "mon",
+   "source": "press-unuudur-mn"
+  },
+  {
+   "title": "Олон улсын спортын баяр",
+   "url": "https://www.unuudur.mn/a/285496",
+   "date": "2026-12-19",
+   "topic": "رياضة مجتمعية",
+   "language": "mon",
+   "source": "press-unuudur-mn"
+  },
+  {
+   "title": "Where to go and what to do in Macau this Christmas",
+   "url": "https://macaudailytimes.com.mo/where-to-go-and-what-to-do-in-macau-this-christmas.html",
+   "date": "2026-12-24",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-macaudailytimes-com-mo"
+  },
+  {
+   "title": "MGTO targets Hong Kong international schools to expand educational tourism market",
+   "url": "https://macaudailytimes.com.mo/mgto-targets-hong-kong-international-schools-to-expand-educational-tourism-market.html",
+   "date": "2026-12-24",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-macaudailytimes-com-mo"
+  },
+  {
+   "title": "'I don't think there is a best cup': meet the Maldives AeroPress champion",
+   "url": "https://maldivesindependent.com/qa/i-dont-think-there-is-a-best-cup-meet-the-maldives-aeropress-champion-4497",
+   "date": "2026-12-01",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-maldivesindependent-com"
+  },
+  {
+   "title": "700 from Thulhaadhoo to Meedhoo to celebrate Unity Day",
+   "url": "https://edition.mv/news/56886?ref=home-latest",
+   "date": "2026-12-25",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-edition-mv"
+  },
+  {
+   "title": "When love wore a traditional Newar mask",
+   "url": "https://kathmandupost.com/art-culture/2026/12/26/when-love-wore-a-traditional-newar-mask",
+   "date": "2026-12-26",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-kathmandupost-com"
+  },
+  {
+   "title": "Australian PM Albanese dons Dhaka topi to celebrate Nepal Festival in Sydney",
+   "url": "https://kathmandupost.com/nepali-diaspora/2026/11/07/australian-pm-albanese-dons-dhaka-topi-to-celebrate-nepal-festival-in-sydney",
+   "date": "2026-11-07",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-kathmandupost-com"
+  },
+  {
+   "title": "DepEd, Khan Academy honor top schools and teachers for digital learning push",
+   "url": "https://www.manilatimes.net/2026/12/26/tmt-newswire/deped-khan-academy-honor-top-schools-and-teachers-for-digital-learning-push/2497463",
+   "date": "2026-12-26",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-manilatimes-net"
+  },
+  {
+   "title": "UST Paskuhan concert draws over 40,000",
+   "url": "https://www.manilatimes.net/2026/12/24/campus-press/ust-paskuhan-concert-draws-over-40000/2497164",
+   "date": "2026-12-24",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-manilatimes-net"
+  },
+  {
+   "title": "Students display AI projects, creative models at Chitral expo",
+   "url": "https://www.dawn.com/news/2053765/students-display-ai-projects-creative-models-at-chitral-expo",
+   "date": "2026-12-26",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-dawn-com"
+  },
+  {
+   "title": "Azad Kashmir PM, president join Christian community to celebrate Christmas",
+   "url": "https://www.dawn.com/news/2053786/azad-kashmir-pm-president-join-christian-community-to-celebrate-christmas",
+   "date": "2026-12-26",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-dawn-com"
+  },
+  {
+   "title": "شباب رفح يكرّم الكابيتانو إيهاب أبو جزر بوسام \"نجمة الزعيم\" في القاهرة",
+   "url": "https://felesteen.news/post/192620/%D8%B4%D8%A8%D8%A7%D8%A8-%D8%B1%D9%81%D8%AD-%D9%8A%D9%83%D8%B1%D9%85-%D8%A7%D9%84%D9%83%D8%A7%D8%A8%D9%8A%D8%AA%D8%A7%D9%86%D9%88-%D8%A5%D9%8A%D9%87%D8%A7%D8%A8-%D8%A3%D8%A8%D9%88-%D8%AC%D8%B2%D8%B1-%D8%A8%D9%88%D8%B3%D8%A7%D9%85-%D9%86%D8%AC%D9%85%D8%A9-%D8%A7%D9%84%D8%B2%D8%B9%D9%8A%D9%85-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D9%87",
+   "date": "2026-12-20",
+   "topic": "تكريم",
+   "language": "ara",
+   "source": "press-felesteen-news"
+  },
+  {
+   "title": "فلسطيني يحصد المركز الثالث في مسابقة البرلمان العربي للقرآن الكريم",
+   "url": "https://felesteen.news/post/192942/%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A-%D9%8A%D8%AD%D8%B5%D8%AF-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%81%D9%8A-%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D9%84%D9%84%D9%82%D8%B1%D8%A2%D9%86-%D8%A7%D9%84%D9%83%D8%B1%D9%8A",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "ara",
+   "source": "press-felesteen-news"
+  },
+  {
+   "title": "“التعليم العالي” تبحث حل ملف خريجي المعاهد التقانية في حلب وإدلب",
+   "url": "https://thawra.sy/local/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%AD%D9%84-%D9%85%D9%84%D9%81-%D8%AE%D8%B1%D9%8A%D8%AC%D9%8A-%D8%A7%D9%84%D9%85%D8%B9/",
+   "date": "2026-12-26",
+   "topic": "تعليم",
+   "language": "ara",
+   "source": "press-thawra-sy"
+  },
+  {
+   "title": "الحفلات الفنية في دمشق.. تكاليف التنظيم وفرص الاستمرار",
+   "url": "https://thawra.sy/local/%D8%A7%D9%84%D8%AD%D9%81%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%85%D8%B4%D9%82/",
+   "date": "2026-12-24",
+   "topic": "فعاليات ثقافية",
+   "language": "ara",
+   "source": "press-thawra-sy"
+  },
+  {
+   "title": "Thai Sisters Win Gold at World Invention Olympics 2026 in Korea",
+   "url": "https://www.bangkokpost.com/thailand/people/3293954/thai-sisters-win-gold-at-world-invention-olympics-2026-in-korea",
+   "date": "2026-07-31",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-bangkokpost-com"
+  },
+  {
+   "title": "Nature, culture, art coalesce for 'Planet Earth III Live In Concert'",
+   "url": "https://www.bangkokpost.com/life/arts-and-entertainment/3378792/nature-culture-art-coalesce-for-planet-earth-iii-live-in-concert",
+   "date": "2026-12-26",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-bangkokpost-com"
+  },
+  {
+   "title": "Vaccine for People Foundation joins hands with health partners to drive Pneumonia prevention",
+   "url": "https://www.bangkokpost.com/thailand/pr/3378567/vaccine-for-people-foundation-joins-hands-with-health-partners-to-drive-pneumonia-prevention",
+   "date": "2026-12-25",
+   "topic": "صحة مجتمعية",
+   "language": "eng",
+   "source": "press-bangkokpost-com"
+  },
+  {
+   "title": "From classrooms to careers of the future: How STEM education is developing in Tajikistan",
+   "url": "https://asiaplus.news/en/2026/12/25/from-school-desk-to-careers-of-the-future-how-stem-education-is-developing-in-tajikistan/",
+   "date": "2026-12-25",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-asiaplus-news"
+  },
+  {
+   "title": "SELOLA City donates 1 million somoni to Salihin Charitable Foundation",
+   "url": "https://asiaplus.news/en/2026/12/22/selola-city-donates-1-million-somoni-to-the-salihin-charitable-foundation/",
+   "date": "2026-12-22",
+   "topic": "مبادرات خيرية",
+   "language": "eng",
+   "source": "press-asiaplus-news"
+  },
+  {
+   "title": "Australia announces 100 vocational training scholarships for Timorese students",
+   "url": "https://en.tatoli.tl/2026/12/16/australia-announces-100-vocational-training-scholarships-for-timorese-students/14/",
+   "date": "2026-12-16",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-en-tatoli-tl"
+  },
+  {
+   "title": "PR Horta Abertura Festivál Ai-horis no Ligadu Dala-Lima Iha Largo",
+   "url": "https://timorpost.com/nasional/tp-70663/pr-horta-abertura-festival-ai-horis-no-ligadu-dala-lima-iha-largo/",
+   "date": "2026-12-20",
+   "topic": "مهرجانات",
+   "language": "tet",
+   "source": "press-timorpost-com"
+  },
+  {
+   "title": "Kalbuadi Lay Fahe Parasel Natal Ba Prizioneiru Sira Iha Bekora, Asoko Asiste Hosi Portaun Kotuk",
+   "url": "https://timorpost.com/nasional/tp-70697/kalbuadi-lay-fahe-parasel-natal-ba-prizioneiru-sira-iha-bekora-asoko-asiste-hosi-portaun-kotuk/",
+   "date": "2026-12-21",
+   "topic": "مبادرات خيرية",
+   "language": "tet",
+   "source": "press-timorpost-com"
+  },
+  {
+   "title": "Teachers from the Turkmen state agricultural university named after S.A. Nyyazov have prepared a new textbook for students at Turkmen universities",
+   "url": "https://www.turkmenistan.gov.tm/en/post/113624/teachers-from-the-turkmen-state-agricultural-university-named-after-sa-nyyazov-have-prepared-a-new-textbook-for-students-at-turkmen-universities",
+   "date": "2026-12-24",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-turkmenistan-gov-tm"
+  },
+  {
+   "title": "Ashgabat kindergarten No. 117 was awarded the Grand Prix of the state contest",
+   "url": "https://www.turkmenistan.gov.tm/en/habar/113618/ashgabat-kindergarten-no-117-was-awarded-the-grand-prix-of-the-state-contest",
+   "date": "2026-12-24",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-turkmenistan-gov-tm"
+  },
+  {
+   "title": "New Year's gift from the theatre to children",
+   "url": "https://www.turkmenistan.gov.tm/en/habar/113560/new-years-gift-from-the-theatre-to-children",
+   "date": "2026-12-22",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-turkmenistan-gov-tm"
+  },
+  {
+   "title": "Eskişehir pairs historic streets with contemporary art",
+   "url": "https://www.hurriyetdailynews.com/eskisehir-pairs-historic-streets-with-contemporary-art-230976",
+   "date": "2026-12-24",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-hurriyetdailynews-com"
+  },
+  {
+   "title": "Türkiye’s diplomatic history showcased at Ankara exhibition",
+   "url": "https://www.hurriyetdailynews.com/turkiyes-diplomatic-history-showcased-at-ankara-exhibition-230924",
+   "date": "2026-12-24",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-hurriyetdailynews-com"
+  },
+  {
+   "title": "The Taipei 101 Run Up",
+   "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/06/16/2003859211",
+   "date": "2026-06-16",
+   "topic": "رياضة مجتمعية",
+   "language": "eng",
+   "source": "press-taipeitimes-com"
+  },
+  {
+   "title": "Free health checks for migrant workers",
+   "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/06/16/2003859210",
+   "date": "2026-06-16",
+   "topic": "صحة مجتمعية",
+   "language": "eng",
+   "source": "press-taipeitimes-com"
+  },
+  {
+   "title": "Sindarov's Family and Coaches Receive State Awards",
+   "url": "https://www.uzdaily.uz/en/sindarovs-family-and-coaches-receive-state-awards/",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-uzdaily-uz"
+  },
+  {
+   "title": "Tashkent to host third Romanian film festival in December",
+   "url": "https://www.uzdaily.uz/en/tashkent-to-host-third-romanian-film-festival-in-december/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-uzdaily-uz"
+  },
+  {
+   "title": "Phú Thọ links heritage preservation with community livelihoods",
+   "url": "https://vietnamnews.vn/society/1806792/phu-tho-links-heritage-preservation-with-community-livelihoods.html",
+   "date": "2026-12-17",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-vietnamnews-vn"
+  },
+  {
+   "title": "Artist explores changing landscapes in new exhibition",
+   "url": "https://vietnamnews.vn/life-style/1807326/artist-explores-changing-landscapes-in-new-exhibition.html",
+   "date": "2026-12-25",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-vietnamnews-vn"
+  },
+  {
+   "title": "Da Nang hamlet gets its first permanent school",
+   "url": "https://e.vnexpress.net/news/news/da-nang-hamlet-gets-its-first-permanent-school-5160508.html",
+   "date": "2026-12-26",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-e-vnexpress-net"
+  },
+  {
+   "title": "مؤسسة شباب أبين.. من مبادرة نزوح في 2011 إلى مؤسسة تنموية تحصد شهادة الجودة الدولية",
+   "url": "https://www.adngad.net/news/910656",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "ara",
+   "source": "press-adngad-net"
+  },
+  {
+   "title": "بمناسبة الذكرى العشرين لتأسيسها.. فرقة البندر للمسرح تكرّم الكوميدي عبدالله مبروك بالقرع (زبيو)",
+   "url": "https://www.adngad.net/news/910631",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "ara",
+   "source": "press-adngad-net"
+  },
+  {
+   "title": "Retired HC Judge H.P. Sandesh felicitated",
+   "url": "https://starofmysore.com/retired-hc-judge-h-p-sandesh-felicitated/",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-starofmysore-com"
+  },
+  {
+   "title": "Grand Hanuma Jayanti at Hunsur",
+   "url": "https://starofmysore.com/grand-hanuma-jayanti-at-hunsur/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات",
+   "language": "eng",
+   "source": "press-starofmysore-com"
+  },
+  {
+   "title": "'Celebrate the gloriously imperfect human mind’: Tan Cheng Bock shares Fareed Zakaria’s message to graduates",
+   "url": "https://theindependent.sg/celebrate-the-gloriously-imperfect-human-mind-tan-cheng-bock-shares-fareed-zakaria-s-message-to-graduates",
+   "date": "2026-12-24",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-theindependent-sg"
+  },
+  {
+   "title": "ORARI Lokal Mataram Sukses Gelar Lomba Setup Emergency Antenna",
+   "url": "https://radarlombok.co.id/orari-lokal-mataram-sukses-gelar-lomba-setup-emergency-antenna.html",
+   "date": "2026-12-25",
+   "topic": "فعاليات مجتمعية",
+   "language": "ind",
+   "source": "press-radarlombok-co-id"
+  },
+  {
+   "title": "ICBL donates $50 000 to support five charities",
+   "url": "https://barbadostoday.bb/2025/12/05/icbl-donates-50-000-to-support-five-charities/",
+   "date": "2025-12-05",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-barbadostoday-bb"
+  },
+  {
+   "title": "NY school donates instruments to high schools in cultural exchange",
+   "url": "https://barbadostoday.bb/2026/05/28/ny-school-donates-instruments-to-high-schools-in-cultural-exchange/",
+   "date": "2026-05-28",
+   "topic": "أنشطة مدرسية",
+   "language": "eng",
+   "source": "press-barbadostoday-bb"
+  },
+  {
+   "title": "Blessed Ann Marie takes top honours at Christmas interhouse competition",
+   "url": "https://www.guardian.co.tt/article/blessed-ann-marie-takes-top-honours-at-christmas-interhouse-competition-6.2.2737503.ca8c823d3d",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-guardian-co-tt"
+  },
+  {
+   "title": "Homegrown Christmas traditions inspire ornament collection",
+   "url": "https://www.guardian.co.tt/article/homegrown-christmas-traditions-inspire-ornament-collection-6.2.2737748.12b1a5c893",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-guardian-co-tt"
+  },
+  {
+   "title": "Protección Civil visitó 14 escuelas en prevención ante las lluvias",
+   "url": "https://ciudadccs.info/publicacion/52182-proteccion-civil-visito-14-escuelas-en-prevencion-ante-las-lluvias",
+   "date": "2026-10-18",
+   "topic": "أنشطة مدرسية",
+   "language": "spa",
+   "source": "press-ciudadccs-info"
+  },
+  {
+   "title": "GDC entrega cancha deportiva Tamanaquito totalmente recuperada",
+   "url": "https://ciudadccs.info/publicacion/55198-gdc-entrega-cancha-deportiva-tamanaquito-totalmente-recuperada",
+   "date": "2026-12-14",
+   "topic": "مبادرات مجتمعية",
+   "language": "spa",
+   "source": "press-ciudadccs-info"
+  },
+  {
+   "title": "XV Ecofestival de la Papa Nativa honra a mujeres campesinas",
+   "url": "https://ciudadccs.info/publicacion/55388-xv-ecofestival-de-la-papa-nativa-honra-a-mujeres-campesinas",
+   "date": "2026-12-18",
+   "topic": "تكريم",
+   "language": "spa",
+   "source": "press-ciudadccs-info"
+  },
+  {
+   "title": "RUBIS donates $4,000 to support swimming development in Dominica",
+   "url": "https://dominicanewsonline.com/news/homepage/homepage-carousel/rubis-donates-4000-to-support-swimming-development-in-dominica/",
+   "date": "2026-12-23",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-dominicanewsonline-com"
+  },
+  {
+   "title": "Kalinago Manioc Festival among seven Caribbean projects receiving over US$200,000 in CDB grants",
+   "url": "https://dominicanewsonline.com/news/homepage/homepage-carousel/kalinago-manioc-festival-among-seven-caribbean-projects-receiving-over-us200000-in-cdb-grants/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-dominicanewsonline-com"
+  },
+  {
+   "title": "Harris Paints brings Christmas cheer to two Kalinago community spaces",
+   "url": "https://dominicanewsonline.com/news/homepage/homepage-carousel/harris-paints-brings-christmas-cheer-to-two-kalinago-community-spaces/",
+   "date": "2026-12-23",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-dominicanewsonline-com"
+  },
+  {
+   "title": "PNG Education Department Honours 25 Retiring Officers After Decades of Service",
+   "url": "https://news.pngfacts.com/2026/11/png-education-department-honours-25.html",
+   "date": "2026-11-19",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-news-pngfacts-com"
+  },
+  {
+   "title": "Australian Couple Donates Medical Supplies to PNG Catholic Health Facilities",
+   "url": "https://news.pngfacts.com/2026/11/australian-couple-donates-medical.html",
+   "date": "2026-11-16",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-news-pngfacts-com"
+  },
+  {
+   "title": "Save our ocean and beat plastic pollution!",
+   "url": "https://tuvalufisheries.tv/2018/06/11/save-our-ocean-and-beat-plastic-pollution/",
+   "date": "2018-06-11",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-tuvalufisheries-tv"
+  },
+  {
+   "title": "Capacity development on Fish Aggregating Devices (FADs) for the Lofeagai community",
+   "url": "https://tuvalufisheries.tv/2022/02/23/capacity-development-on-fish-aggregating-devices-fads-for-the-lofeagai-community/",
+   "date": "2022-02-23",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-tuvalufisheries-tv"
+  },
+  {
+   "title": "Haʻapai Community Celebrates Opening of New Multi-Purpose Hall",
+   "url": "https://tongaindependent.com/ha%ca%bbapai-community-celebrates-opening-of-new-multi-purpose-hall/",
+   "date": "2025-10-28",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "eng",
+   "source": "press-tongaindependent-com"
+  },
+  {
+   "title": "Youth in Union Brings Hope and Opportunity to Tonga’s Young Rugby Players",
+   "url": "https://tongaindependent.com/youth-in-union-brings-hope-and-opportunity-to-tongas-young-rugby-players/",
+   "date": "2025-10-13",
+   "topic": "مبادرات مجتمعية",
+   "language": "eng",
+   "source": "press-tongaindependent-com"
+  },
+  {
+   "title": "Master Craftsman of Lalava Receives Honorary Doctorate from Massey University",
+   "url": "https://tongaindependent.com/master-craftsman-of-lalava-receives-honorary-doctorate-from-massey-university/",
+   "date": "2025-04-19",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-tongaindependent-com"
+  },
+  {
+   "title": "$15,000 ibukia 150 te Roronrikirake",
+   "url": "https://archive.org/details/uekera-20240913/page/n2/mode/1up",
+   "date": "2024-09-13",
+   "topic": "تدريب الشباب",
+   "language": "gil",
+   "source": "press-archive-ki",
+   "issue": "Te Uekera · 2024-09-13",
+   "page": 3
+  },
+  {
+   "title": "“Kabanea am tamaroa n tebona te Kabwaia,” - Tebwarerei Teakai",
+   "url": "https://archive.org/details/uekera-20240913/page/n5/mode/1up",
+   "date": "2024-09-13",
+   "topic": "تخرّج",
+   "language": "gil",
+   "source": "press-archive-ki",
+   "issue": "Te Uekera · 2024-09-13",
+   "page": 6
+  },
+  {
+   "title": "Evolution: Torres Strait Masks",
+   "url": "https://archive.org/details/uekera-20240913/page/n7/mode/1up",
+   "date": "2024-09-13",
+   "topic": "فعاليات ثقافية",
+   "language": "eng",
+   "source": "press-archive-ki",
+   "issue": "Te Uekera · 2024-09-13",
+   "page": 8
+  },
+  {
+   "title": "Four New Members Sworn In to the Pohnpei Sports Commission",
+   "url": "https://pohnpeistate.gov.fm/four-new-members-sworn-in-to-the-pohnpei-sports-commission/",
+   "date": "2026-08-10",
+   "topic": "رياضة مجتمعية",
+   "language": "eng",
+   "source": "press-pohnpeistate-gov-fm"
+  },
+  {
+   "title": "FSM National Government Hands Over New Power Generators To Pohnpei, Strengthening Electricity Reliability",
+   "url": "https://gov.fm/fsm-national-government-hands-over-new-power-generators-to-pohnpei-strengthening-electricity-reliability/",
+   "date": "2026-12-11",
+   "topic": "خدمات مجتمعية",
+   "language": "eng",
+   "source": "press-gov-fm"
+  },
+  {
+   "title": "Commemorative service",
+   "url": "https://www.nauru.gov.nr/media/218910/nauru_bulletin__2_27jan2026__304_.pdf#page=1",
+   "date": "2026-01-27",
+   "topic": "فعاليات مجتمعية",
+   "language": "eng",
+   "source": "press-nauru-gov-nr",
+   "issue": "Nauru Bulletin · 2026-01-27",
+   "page": 1
+  },
+  {
+   "title": "Government-funded redzone house handover",
+   "url": "https://www.nauru.gov.nr/media/218910/nauru_bulletin__2_27jan2026__304_.pdf#page=6",
+   "date": "2026-01-27",
+   "topic": "إسكان مجتمعي",
+   "language": "eng",
+   "source": "press-nauru-gov-nr",
+   "issue": "Nauru Bulletin · 2026-01-27",
+   "page": 6
+  },
+  {
+   "title": "Ambassador Johnson attends ribbon-cutting ceremony for renovated facilities at Kolonia Elementary School",
+   "url": "https://issuu.com/kpressfsm/docs/kpress_vol25_iss_19_10_-_sep_25",
+   "date": "2025-09-10",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-issuu-com-kpressfsm",
+   "wholeIssue": true
+  },
+  {
+   "title": "Groundbreaking ceremony for Palikir Elementary School and gymnasium marks milestone for education in Pohnpei",
+   "url": "https://issuu.com/kpressfsm/docs/kpress_vol25_iss_18_-_27_aug_25",
+   "date": "2025-08-27",
+   "topic": "تعليم",
+   "language": "eng",
+   "source": "press-issuu-com-kpressfsm",
+   "wholeIssue": true
+  },
+  {
+   "title": "From books to iPads, student volunteer leaves gift of learning",
+   "url": "https://issuu.com/kpressfsm/docs/kpress_vol25_iss_17_-_13_aug_25",
+   "date": "2025-08-13",
+   "topic": "تطوّع",
+   "language": "eng",
+   "source": "press-issuu-com-kpressfsm",
+   "wholeIssue": true
+  },
+  {
+   "title": "PICTORIAL: Thousands flock to Kigali’s public spaces for Christmas celebrations",
+   "url": "https://www.newtimes.co.rw/article/41500/in-pictures/pictorial-thousands-flock-to-kigalis-public-spaces-for-christmas-celebrations",
+   "date": "2026-12-26",
+   "topic": "مناسبات واحتفالات محلية",
+   "language": "eng",
+   "source": "press-newtimes-co-rw"
+  },
+  {
+   "title": "KJSEA Candidates To Receive Grade 10 Senior School Placements On December 20",
+   "url": "https://parentsafrica.com/kjsea-candidates-to-receive-grade-10-senior-school-placements-on-december-20/",
+   "date": "2026-12-18",
+   "topic": "أخبار المدارس",
+   "language": "eng",
+   "source": "press-parentsafrica-com"
+  },
+  {
+   "title": "WATCH: Rassie Erasmus brings Springbok fans together for heartwarming Christmas walk",
+   "url": "https://www.bona.co.za/entertainment/watch-rassie-erasmus-brings-springbok-fans-together-for-heartwarming-christmas-walk/",
+   "date": "2026-12-25",
+   "topic": "مناسبات واحتفالات محلية",
+   "language": "eng",
+   "source": "press-bona-co-za"
+  },
+  {
+   "title": "Sharon Onyinyechi Anyanwu Crowned 46th Miss Nigeria After Lagos Finale",
+   "url": "https://thisdaystyle.ng/sharon-onyinyechi-anyanwu-crowned-46th-miss-nigeria-after-lagos-finale/",
+   "date": "2026-12-16",
+   "topic": "جوائز وفعاليات محلية",
+   "language": "eng",
+   "source": "press-thisdaystyle-ng"
+  },
+  {
+   "title": "Yodit’s Magic Paint brush",
+   "url": "https://archive.org/details/c-s-h-n-murthy-eritrea-profile-2004-yodit-magic-paint-brush",
+   "date": "2004",
+   "topic": "فنانون محليون وفنون تعليمية",
+   "language": "eng",
+   "source": "press-archive-er",
+   "issue": "Eritrea Profile · 2004",
+   "page": 1
+  },
+  {
+   "title": "Բեմում երեխաներն էին՝ ներկայացնելու «Հավատա ամանորյա հրաշքին» խորագրով տոնական բեմադրությունը, որին ներկա էր նախարար Արփինե Սարգսյանը",
+   "url": "https://www.aravot.am/2026/12/26/1602838/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "hye",
+   "source": "press-aravot-am"
+  },
+  {
+   "title": "В Таджикистане отметили День энергетиков",
+   "url": "https://narodnaya.tj/2026/12/23/v-tadzhikistane-otmetili-den-jenergetikov/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "rus",
+   "source": "press-narodnaya-tj"
+  },
+  {
+   "title": "Новый год — праздник улыбок детей",
+   "url": "https://narodnaya.tj/2026/12/22/novyj-god-prazdnik-ulybok-detej/",
+   "date": "2026-12-22",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "rus",
+   "source": "press-narodnaya-tj"
+  },
+  {
+   "title": "В Бишкеке и Оше стартовал трехдневный фестиваль мяса \"Согум фест\"",
+   "url": "https://www.vb.kg/doc/464383_v_bishkeke_i_oshe_startoval_trehdnevnyy_festival_miasa_sogym_fest.html",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "rus",
+   "source": "press-vb-kg"
+  },
+  {
+   "title": "“УБАКТЫҢАРДЫ ТЕЛЕФОН ОЮНДАРЫНА КОРОТПОЙ, ОКУУГА АРНАГЫЛА” А.КАСЫМАЛИЕВ БАЛДАРДЫ КУТТУКТАДЫ",
+   "url": "https://kutbilim.kg/news/inner/ubakty-ardy-telefon-oyundaryna-korotpoy-okuuga-arnagyla-a-kasymaliev-baldardy-kuttuktady/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "language": "kir",
+   "source": "press-kutbilim-kg"
+  },
+  {
+   "title": "Hetq Wins Four Awards at ‘Tvapatum 2026’ Journalism Competition",
+   "url": "https://hetq.am/en/article/186331",
+   "date": "2026-12-16",
+   "topic": "تكريم",
+   "language": "eng",
+   "source": "press-hetq-am"
+  },
+  {
+   "title": "АДЫЛБЕК КАСЫМАЛИЕВ МЫКТЫ ОКУУЧУЛАРГА СЫЙЛЫК ТАПШЫРДЫ",
+   "url": "https://kutbilim.kg/news/inner/adylbek-kasymaliev-mykty-okuuchularga-syylyk-tapshyrdy/",
+   "date": "2026-12-24",
+   "topic": "تكريم",
+   "language": "kir",
+   "source": "press-kutbilim-kg"
+  },
+  {
+   "title": "Armenia Wine Company and the Armenian Red Cross Launch a New Year Charity Initiative",
+   "url": "https://hetq.am/en/article/186424",
+   "date": "2026-12-20",
+   "topic": "دعم خيري وتبرعات",
+   "language": "eng",
+   "source": "press-hetq-am"
+  },
+  {
+   "title": "Сотрудники ГНС порадовали детей новогодними подарками",
+   "url": "https://www.vb.kg/doc/464357_sotrydniki_gns_poradovali_detey_novogodnimi_podarkami.html",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "language": "rus",
+   "source": "press-vb-kg"
+  },
+  {
+   "title": "Когда сказка приходит сама. В Бишкеке подарили детям новогоднее чудо",
+   "url": "https://www.vb.kg/doc/464338_kogda_skazka_prihodit_sama._v_bishkeke_podarili_detiam_novogodnee_chydo.html",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "language": "rus",
+   "source": "press-vb-kg"
+  },
+  {
+   "title": "نعي عائلي في صحيفة أوترخت في 15 فبراير 1811",
+   "url": "https://archive.org/details/ddd_010244497_mpeg21/page/n1/mode/1up",
+   "date": "1811-02-15",
+   "topic": "نعي",
+   "source": "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+   "language": "nld",
+   "issue": "Gazette d'Utrecht = Utrechtsche courant 15-02-1811",
+   "term": "Heden Overleed onze waarde Tante",
+   "page": 2
+  },
+  {
+   "title": "إعلانات مواليد وإعلان عن اعتزام الزواج في صحيفة أوترخت",
+   "url": "https://archive.org/details/ddd_010244498_mpeg21/page/n1/mode/1up",
+   "date": "1811-02-18",
+   "topic": "مواليد وخطوبة",
+   "source": "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+   "language": "nld",
+   "issue": "Gazette d'Utrecht = Utrechtsche courant 18-02-1811",
+   "term": "Heden beviel mijne geliefde Huisvrouw",
+   "page": 2
+  },
+  {
+   "title": "إعلان عن حفل عازف الكمان هنري فيوتان في قاعة ديليجنتيا في لاهاي",
+   "url": "https://archive.org/details/ddd_010256620_mpeg21/page/n2/mode/1up",
+   "date": "1842-01-03",
+   "topic": "فعاليات ثقافية",
+   "source": "journal-de-la-haye-user-uploads",
+   "language": "fra",
+   "issue": "Journal de La Haye 03-01-1842",
+   "term": "grand concert vocal et instrumental",
+   "page": 3
+  },
+  {
+   "title": "تخصيص ثلاثة آلاف ليرة من غرامة لمساعدة فقراء البندقية",
+   "url": "https://archive.org/details/GUV1851-01/page/n6/mode/1up",
+   "date": "1851",
+   "topic": "مبادرات خيرية",
+   "source": "gazz-uffiziale-venezia",
+   "language": "ita",
+   "issue": "Gazzetta Uffiziale di Venezia 1851-01",
+   "term": "ai poveri di questa città",
+   "page": 7
+  },
+  {
+   "title": "وصية لمساعدة عشرين أسرة في سانتا فوسكا وتمويل أربعة مقاعد في معهد مانين بالبندقية",
+   "url": "https://archive.org/details/GUV1851-01/page/n85/mode/1up",
+   "date": "1851",
+   "topic": "مبادرات خيرية",
+   "source": "gazz-uffiziale-venezia",
+   "language": "ita",
+   "issue": "Gazzetta Uffiziale di Venezia 1851-01",
+   "term": "venti famiglie",
+   "page": 86
   }
  ]
 }

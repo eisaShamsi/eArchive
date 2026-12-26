@@ -226,5 +226,13 @@
   "diario-de-lisboa":["صحيفة لشبونة اليومية · Diário de Lisboa","PT","newspaper"],
   "DiarioDeValencia":["صحيفة بلنسية اليومية · Diario de Valencia","ES","newspaper"],
   "gazeta-krakowska":["أرشيف صحيفة كراكوف · Gazeta Krakowska","PL","newspaper"],
+  "diario-de-pernambuco-user-uploads":["صحيفة دياريو دي بيرنامبوكو · البرازيل","BR","newspaper"],
+  "giornale-di-roma":["صحيفة روما · Giornale di Roma","IT","newspaper"],
+  "romania-crestina-user-uploads":["دورية رومانيا المسيحية · România Creștină","RO","magazine"],
+  "gazette-d-utrecht-utrechtsche-courant-user-uploads":["صحيفة أوترخت · Gazette d’Utrecht","NL","newspaper"],
+  "journal-de-la-haye-user-uploads":["صحيفة لاهاي · Journal de La Haye","NL","newspaper"],
+  "archivos-del-terror-de-uruguay":["وثائق أرشيف بيروتي · أوروغواي","UY"],
+  "gazeta-urzedowa":["الجريدة الرسمية لإقليم أوبوتشنو · بولندا","PL","government"],
+  "gazz-uffiziale-venezia":["جريدة البندقية الرسمية · إيطاليا","IT","government"],
   "ebooks":["مشروع غوتنبرغ · Project Gutenberg","US","ebook","catalogue"]
 }

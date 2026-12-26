@@ -4,17 +4,21 @@ import { fold } from "./search-intent.js";
 
 export const outlets = catalogue.outlets;
 const regions = new Intl.DisplayNames(["ar"], { type: "region" });
+const english = new Intl.DisplayNames(["en"], { type: "region" });
 const feedURL =
   "https://raw.githubusercontent.com/eisaShamsi/eArchive/text-index/community.bin";
 const topics = [
   "أعراس عرس أفراح زواج زفاف خطوبة عرسان عريس wedding weddings casamento casamentos enlaces bodas",
-  "تخرج تخريج خريجين خريجي خريجات graduation graduates",
+  "تخرج تخريج خريجين خريجي خريجات خريجون graduation graduates graduación diplomation",
+  "منح منحة بعثات scholarship scholarships bourses becas",
+  "تكافل تضامن solidaria solidarité solidariedade",
+  "متبرعين متبرعون donors",
   "مدارس مدرسية مدرسة مدرسي تعليم تلاميذ school schools",
   "تكريم جوائز جائزة مكرمين awards award homenaje",
   "تطوع متطوعين تطوعية متطوعون volunteers volunteering",
   "عزاء وفاة وفيات وفياتهم نعي جنازة funeral funerals obituary",
   "فعاليات مهرجان مهرجانات احتفالات أعياد مناسبات أنشطة festival festivals",
-  "تبرعات تبرع خيري خيرية تبرعات fundraising charity donations",
+  "تبرعات تبرع خيري خيرية fundraising charity donations donation caridad beneficencia",
 ];
 const token = (word) => word.replace(/^(?:وال|بال|ال)(?=[ء-ي]{3})/u, "");
 const variants = new Map();
@@ -60,6 +64,7 @@ export async function pressItems(signal) {
         continue;
       const url = new URL(a.url);
       if (
+        !url.port &&
         url.protocol === "https:" &&
         !url.username &&
         !url.password &&
@@ -80,6 +85,7 @@ export async function pressItems(signal) {
       items: [...items.values()],
       at: Date.now(),
       checked: data.checked,
+      sources: data.sources,
     };
     return fresh;
   } catch (e) {
@@ -108,7 +114,7 @@ export function pressMatches(items, query, options) {
       (options.countries?.length && !options.countries.includes(o.country)) ||
       (options.archives?.length && !options.archives.includes(a.source)) ||
       (["newspaper", "magazine"].includes(options.scope) &&
-        options.scope !== o.type)
+        (o.digital || options.scope !== o.type))
     )
       continue;
     const place = regions.of(o.country);
@@ -118,6 +124,7 @@ export function pressMatches(items, query, options) {
       a.date,
       a.term,
       place,
+      english.of(o.country),
       o.publisher,
       a.issue,
     ]
@@ -139,15 +146,15 @@ export function pressMatches(items, query, options) {
       source: o.publisher + " · " + place,
       category: "أخبار المجتمع · " + a.topic,
       author: a.date.length === 10 ? a.date : a.issue,
-      format: o.type,
+      format: o.digital ? "community" : o.type,
       language: a.language,
       url: a.url,
       summary: a.issue
         ? "وصف للخبر في العدد «" +
           a.issue +
-          "». تظهر عبارة «" +
-          a.term +
-          "» في صورة الصفحة " +
+          "». " +
+          (a.term ? "تظهر عبارة «" + a.term + "» في " : "") +
+          "صورة الصفحة " +
           a.page +
           "."
         : "نُشر في " +
@@ -156,6 +163,7 @@ export function pressMatches(items, query, options) {
           place +
           " · " +
           a.date +
+          (a.wholeIssue ? " · الرابط يفتح العدد الكامل" : "") +
           (a.automatic ? " · تصنيف آلي من عنوان الخبر" : ""),
     };
     if (matches(row, options)) rows.push(row);

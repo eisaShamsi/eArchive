@@ -73,7 +73,11 @@ for (const [key, o] of Object.entries(outlets)) {
         o.url,
         ar.of(o.country),
         "أخبار المجتمع · " +
-          (o.type === "newspaper" ? "صحيفة محلية" : "مجلة محلية") +
+          (o.digital
+            ? "مصدر إخباري محلي"
+            : o.type === "newspaper"
+              ? "صحيفة محلية"
+              : "مجلة محلية") +
           " · عناوين مختارة وروابط الأخبار الأصلية",
         null,
         "community",

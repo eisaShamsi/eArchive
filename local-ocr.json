@@ -2542,6 +2542,230 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-local-27",
+   "volumes": [
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1825_00041",
+     "Diario de Pernambuco 1825 00041",
+     "1825",
+     4
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-12-1-sept.-1935",
+     "Romania Crestina Anul I, Nr. 12, 1 Sept. 1935",
+     "",
+     4
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-13-15-sept.-1935",
+     "Romania Crestina Anul I, Nr. 13, 15 Sept. 1935",
+     "",
+     4
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-15-10-octombrie-1935",
+     "Romania Crestina Anul I, Nr. 15, 10 Octombrie 1935",
+     "",
+     4
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-16-17-oct.-1935",
+     "Romania Crestina Anul I, Nr. 16, 17 Oct. 1935",
+     "",
+     4
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244493_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 06-02-1811",
+     "1811",
+     2
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244494_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 08-02-1811",
+     "1811",
+     2
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244496_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 13-02-1811",
+     "1811",
+     2
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244497_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 15-02-1811",
+     "1811",
+     2
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244498_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 18-02-1811",
+     "1811",
+     2
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010256619_mpeg21",
+     "Journal de La Haye 02-01-1842",
+     "1842",
+     4
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010256620_mpeg21",
+     "Journal de La Haye 03-01-1842",
+     "1842",
+     4
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo099-Memorandums-1974-1981-pei-1981-1982",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 099 - Memorandums 1974-1981 - Partes especiales de informacion 1981-1982",
+     "1982",
+     2052
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo102-Fichas-Union-de-Juventudes-Comunistas",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 102 - Fichas Union de Juventudes Comunistas",
+     "",
+     3426
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo1060-Informantes-DptoIII-DGID-mar-set-1991-Arch-BXX",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1060 - Informantes del Dpto III DGID marzo-setiembre 1991 - Archivo BXX",
+     "1991",
+     673
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo1062-Fichero-DptoII-DGID-n-810001a810930",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1062 - Fichero del Dpto II de la DGID nro 810001 a 810930",
+     "",
+     2547
+    ],
+    [
+     "gazeta-urzedowa",
+     "bc.wbp.lodz.pl.Gazeta_Urzedowa1928a_48183",
+     "Gazeta Urzędowa Wydziału Powiatowego Sejmiku Opoczyńskiego. 1928-11-01 R. 9 no 1",
+     "1928",
+     16
+    ],
+    [
+     "gazeta-urzedowa",
+     "bc.wbp.lodz.pl.Gazeta_Urzedowa_Sejmiku_Brzezinskiego1920nr41_PRa_51317",
+     "Gazeta Urzędowa Sejmiku Brzezińskiego. 1920-06-19 R. 2 no 41",
+     "1920",
+     4
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85513333",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.4, Cz.7, № 1 (18 stycznia 1833)",
+     "1833",
+     8
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85515174",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. Spis celniejszych artykułów, zawartych w częściach IX i X Tygodnika Petersburskiego na rok 1834",
+     "1834",
+     10
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85515899",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.6, Cz.11, № 1 (16 stycznia 1835)",
+     "1835",
+     8
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1851-01",
+     "Gazzetta Uffiziale di Venezia 1851-01",
+     "1851",
+     129
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1851-02",
+     "Gazzetta Uffiziale di Venezia 1851-02",
+     "1851",
+     122
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1851-04",
+     "Gazzetta Uffiziale di Venezia 1851-04",
+     "1851",
+     145
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1851-06",
+     "Gazzetta Uffiziale di Venezia 1851-06",
+     "1851",
+     135
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 16
+  },
+  {
+   "name": "part-local-28",
+   "volumes": [
+    [
+     "press-archive-kp",
+     "pyongyang_times_2019.04.27",
+     "The Pyongyang Times — 2019-04-27",
+     "2019",
+     7
+    ],
+    [
+     "press-archive-ir",
+     "httpswww.tehrantimes.comnews522008exploring-iran-s-christian-past-a-journe",
+     "Tehran Times — 2025-12-24 (Culture page)",
+     "2025",
+     1
+    ],
+    [
+     "press-archive-ir",
+     "tehran-times-october-2-2022",
+     "Tehran Times — 2022-10-02",
+     "2022",
+     8
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 1
+  },
+  {
+   "name": "part-local-29",
+   "volumes": [
+    [
+     "press-archive-ki",
+     "uekera-20240913",
+     "Te Uekera — 2024-09-13",
+     "2024",
+     14
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 1
   }
  ]
 }

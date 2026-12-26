@@ -1,3 +1,4 @@
+import { renderCoverage } from "./press-coverage.js";
 import { outlets, communityURL, pressItems } from "./community.js";
 import bundledPress from "./community.json" with { type: "json" };
 import access from "./bombay-access.json" with { type: "json" };
@@ -179,6 +180,7 @@ function rows(data, world) {
     grouped.get(a.source).push(a);
   }
   for (const [id, items] of grouped) {
+    const check = data.press?.sources?.[id];
     const o = outlets[id];
     if (!o) continue;
     add(
@@ -186,13 +188,21 @@ function rows(data, world) {
       new URL(communityURL(id), location.href).href,
       regions.of(o.country) +
         " · أخبار منتقاة من " +
-        (o.type === "magazine" ? "مجلة" : "صحيفة") +
-        (o.feed || o.section ? " · تحديث من الناشر" : ""),
+        (o.digital
+          ? "مصدر إخباري محلي"
+          : o.type === "magazine"
+            ? "مجلة"
+            : "صحيفة") +
+        (check
+          ? check.ok
+            ? " · قُرئت خلاصة الناشر"
+            : " · تعذّر التحديث الأخير"
+          : o.feed || o.section
+            ? " · تحديث دوري"
+            : ""),
       {
         count: items.length,
-        updated:
-          ((o.feed || o.section) && data.press?.checked?.slice(0, 10)) ||
-          bundledPress.updated,
+        updated: check?.lastSuccess?.slice(0, 10) || bundledPress.updated,
       },
     );
   }
@@ -246,12 +256,15 @@ function rows(data, world) {
     ...[...textSources]
       .filter(
         (id) =>
-          Object.hasOwn(collections, id) || Object.hasOwn(librarySources, id),
+          Object.hasOwn(collections, id) ||
+          Object.hasOwn(librarySources, id) ||
+          outlets[id]?.archiveText,
       )
       .map((id) => [
         id,
-        (collections[id] || librarySources[id])[0] + " · نصوص المجلدات",
-        "https://archive.org/details/" + id,
+        (outlets[id]?.publisher || (collections[id] || librarySources[id])[0]) +
+          " · نصوص المجلدات",
+        outlets[id]?.url || "https://archive.org/details/" + id,
         "صفحة مصوّرة",
       ]),
     [
@@ -347,6 +360,7 @@ export function setupIndexing() {
  <details class="paceHelp"><summary>كيف تُحسب السرعة وموعد الاكتمال؟</summary><p>لفهرس المكتبة البريطانية نحسب صافي السجلات المضافة خلال آخر 24 ساعة حسب الدفعات المنشورة. لا نحتسب إعادة نشر العدد نفسه زيادةً. التاريخ تقريبي بتوقيت الإمارات. يتوقف التقدير بعد يوم دون قياس جديد. لبقية الفهارس تظهر سرعة معالجة آخر دفعة مقاسة بالثانية أو الدقيقة. يشمل الاكتمال النطاق الموضّح فقط. لا نُقدّر موعدًا عند غياب الإجمالي أو عدم وجود فهرسة متدرّجة. قد تتكرر السجلات بين إجمالي المصدر ومجموعات الدول.</p></details>
  <section id="activity" aria-live="polite">جارٍ جلب حصيلة الفهرسة…</section>
  <div id="metrics"></div>
+ <details id="pressCoverage" class="paceHelp"><summary>تغطية أخبار المجتمع</summary><div></div></details>
  <div class="indexTools"><label>اسم المصدر أو البلد<input type="search" id="indexQuery" placeholder="المكتبة البريطانية، بومباي، الهند…"></label>
  <label>حالة المصدر<select id="indexMode"><option value="">كل الحالات</option>${Object.entries(
    labels,
@@ -381,6 +395,7 @@ export function setupIndexing() {
   }
   function display(data) {
     list = rows(data, world);
+    renderCoverage($("#pressCoverage"), data.press || bundledPress);
     const cards = [
       ["المصادر والمجموعات", list.length],
       ["لها سجلات مفهرسة", list.filter((r) => r.count != null).length],

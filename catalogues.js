@@ -1,3 +1,4 @@
+import { outlets } from "./community.js";
 import { serviceAd } from "./service-ads.js";
 import librarySources from "./library_sources.json" with { type: "json" };
 import { textParts } from "./local-ocr.js";
@@ -430,8 +431,9 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
             encodeURIComponent(id),
         };
       }
-      const press = ["newspaper", "magazine"].includes(collections[source]?.[2])
-        ? collections[source][2]
+      const material = outlets[source]?.type || collections[source]?.[2];
+      const press = ["newspaper", "magazine"].includes(material)
+        ? material
         : "";
       return {
         title:
@@ -454,6 +456,7 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
         format: mode === "map" ? "maps" : press || undefined,
         source:
           (collections[source]?.[0] ||
+            outlets[source]?.publisher ||
             partners[source] ||
             (source === "bombay" ? "بومباي" : "أرشيف الإنترنت")) +
           " · نصوص النسخ الرقمية",
@@ -552,9 +555,12 @@ export async function expanded(
     let allowed = filters.allowed;
     if (scope === "newspaper" || scope === "magazine") {
       allowed = new Set(
-        Object.keys(collections).filter(
+        [
+          ...Object.keys(collections),
+          ...Object.keys(outlets).filter((id) => outlets[id].archiveText),
+        ].filter(
           (id) =>
-            collections[id][2] === scope &&
+            (collections[id]?.[2] === scope || outlets[id]?.type === scope) &&
             (!filters.allowed || filters.allowed.has(id)),
         ),
       );

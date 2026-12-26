@@ -53,7 +53,14 @@ for (const [id, { country: code, publisher: name }] of Object.entries(
   outlets,
 )) {
   if (targets.has(id)) targets.get(id).kinds.push("community");
-  else targets.set(id, { name, code, kinds: ["community"] });
+  else
+    targets.set(id, {
+      name,
+      code,
+      kinds: outlets[id].archiveText
+        ? ["community", "fulltext"]
+        : ["community"],
+    });
 }
 const pressCountries = new Set(Object.values(outlets).map((o) => o.country));
 const countries = new Map(

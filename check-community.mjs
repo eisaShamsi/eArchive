@@ -84,3 +84,40 @@ console.log(
   Object.keys(outlets).length,
   "outlets",
 );
+
+const { coverage } = await import("./press-coverage.js");
+const summary = coverage(catalogue.items);
+assert.equal(summary.total, 195);
+assert.equal(summary.covered + summary.missing.length, 195);
+assert.equal(coverage([]).covered, 0);
+assert.equal(
+  coverage([catalogue.items[0], catalogue.items[0]]).countries.get(
+    outlets[catalogue.items[0].source].country,
+  ).count,
+  1,
+);
+for (const [country, stats] of summary.countries) {
+  const results = find("أخبار المجتمع", { countries: [country] });
+  assert.equal(results.length, stats.count);
+  assert.ok(results.every((row) => !row.summary.includes("undefined")));
+}
+assert.ok(
+  find("تخرج", { countries: ["KI"] }).some((a) =>
+    a.url.endsWith("uekera-20240913/page/n5/mode/1up"),
+  ),
+);
+assert.ok(
+  find("نعي", { countries: ["NL"], from: "1811", to: "1811" }).some((a) =>
+    a.url.includes("010244497"),
+  ),
+);
+assert.ok(
+  planFor({ countries: ["IR"] })
+    .get("fulltext")
+    .has("press-archive-ir"),
+);
+console.log(
+  "Country coverage and historical page links verified",
+  summary.covered,
+  summary.missing,
+);

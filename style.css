@@ -2217,3 +2217,25 @@ h1 {
 .limitedCopies li + li {
   margin-block-start: .55rem;
 }
+#pressCoverage {
+  border: 1px solid var(--line);
+  background: var(--panel, white);
+  padding: 14px 18px;
+  border-radius: 14px;
+}
+#pressCoverage ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+  max-height: 55vh;
+  overflow: auto;
+}
+#pressCoverage li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+#pressCoverage small {
+  display: block;
+}
