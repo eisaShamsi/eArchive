@@ -1467,5 +1467,149 @@
     "total": 2014,
     "updated": "2026-12-26",
     "seconds": 3.1481
+  },
+  "chosun-ilbo-archive": {
+    "count": 10301,
+    "total": 10301,
+    "updated": "2026-12-26",
+    "seconds": 15.5679
+  },
+  "gazetalwowska": {
+    "count": 31822,
+    "total": 31822,
+    "updated": "2026-12-26",
+    "seconds": 94.7272
+  },
+  "shenbao-archive": {
+    "count": 26986,
+    "total": 26986,
+    "updated": "2026-12-26",
+    "seconds": 46.8925
+  },
+  "la-republique-francaise-user-uploads": {
+    "count": 28,
+    "total": 28,
+    "updated": "2026-12-26",
+    "seconds": 1.3361
+  },
+  "deliatimes": {
+    "count": 1695,
+    "total": 1695,
+    "updated": "2026-12-26",
+    "seconds": 2.4889
+  },
+  "metro-brazil-newspaper": {
+    "count": 5177,
+    "total": 5177,
+    "updated": "2026-12-26",
+    "seconds": 6.6908
+  },
+  "star-of-mysore-newspaper-all-editions-user-uploads": {
+    "count": 44,
+    "total": 44,
+    "updated": "2026-12-26",
+    "seconds": 1.5636
+  },
+  "pictorial-korea": {
+    "count": 20,
+    "total": 20,
+    "updated": "2026-12-26",
+    "seconds": 1.3481
+  },
+  "royal-air-maroc-inflight": {
+    "count": 28,
+    "total": 28,
+    "updated": "2026-12-26",
+    "seconds": 1.5166
+  },
+  "tunisair-inflight": {
+    "count": 55,
+    "total": 55,
+    "updated": "2026-12-26",
+    "seconds": 1.6601
+  },
+  "newsletter-jamaican-historical-society-bulletin": {
+    "count": 12,
+    "total": 12,
+    "updated": "2026-12-26",
+    "seconds": 1.4443
+  },
+  "air-tanzania-inflight": {
+    "count": 30,
+    "total": 30,
+    "updated": "2026-12-26",
+    "seconds": 1.5775
+  },
+  "proflight-zambia-inflight": {
+    "count": 34,
+    "total": 34,
+    "updated": "2026-12-26",
+    "seconds": 1.8078
+  },
+  "africa-world-airlines-inflight": {
+    "count": 14,
+    "total": 14,
+    "updated": "2026-12-26",
+    "seconds": 1.4828
+  },
+  "biman-bangladesh-airlines-inflight": {
+    "count": 10,
+    "total": 10,
+    "updated": "2026-12-26",
+    "seconds": 1.3893
+  },
+  "taag-angola-airlines-inflight": {
+    "count": 33,
+    "total": 33,
+    "updated": "2026-12-26",
+    "seconds": 1.5618
+  },
+  "cronicas-de-la-diversidad": {
+    "count": 53,
+    "total": 53,
+    "updated": "2026-12-26",
+    "seconds": 1.5588
+  },
+  "insurgencia-pmt": {
+    "count": 124,
+    "total": 124,
+    "updated": "2026-12-26",
+    "seconds": 1.5718
+  },
+  "caribbean-airlines-inflight": {
+    "count": 81,
+    "total": 81,
+    "updated": "2026-12-26",
+    "seconds": 1.4997
+  },
+  "newsletter-bulletin-de-l-institut-d-egypte": {
+    "count": 35,
+    "total": 35,
+    "updated": "2026-12-26",
+    "seconds": 1.3936
+  },
+  "taiwan-panorama": {
+    "count": 262,
+    "total": 262,
+    "updated": "2026-12-26",
+    "seconds": 1.5529
+  },
+  "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin": {
+    "count": 27,
+    "total": 27,
+    "updated": "2026-12-26",
+    "seconds": 1.4491
+  },
+  "al-rai-user-uploads": {
+    "count": 29,
+    "total": 29,
+    "updated": "2026-12-26",
+    "seconds": 1.4379
+  },
+  "annahar-user-uploads": {
+    "count": 23,
+    "total": 23,
+    "updated": "2026-12-26",
+    "seconds": 1.4895
   }
 }
