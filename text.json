@@ -40642,6 +40642,1014 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-125",
+   "volumes": [
+    [
+     "booksbylanguage_bengali",
+     "0004_20230919",
+     "অমর চিত্রকথা কমিক্স",
+     "",
+     36
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2018-q4",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q4 2018",
+     "2018",
+     10
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1973JordanArabic",
+     "Al-Rai , 1973, Jordan, Arabic",
+     "",
+     10
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1973LebanonArabic",
+     "Annahar , 1973, Lebanon, Arabic",
+     "",
+     12
+    ],
+    [
+     "booksbylanguage_bengali",
+     "001-dhongsho-pahar-bde-books.-com",
+     "[ 01] Dhongsho Pahar",
+     "",
+     81
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.13e",
+     "朝鮮日報 1920.06.13e",
+     "1920",
+     3
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2019-q1",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q1 2019",
+     "2019",
+     10
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1974JordanArabic",
+     "Al-Rai , 1974, Jordan, Arabic",
+     "",
+     8
+    ],
+    [
+     "booksbylanguage_bengali",
+     "001.index",
+     "001.index",
+     "2024",
+     37
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_004",
+     "Gazeta Lwowska. 1811, nr 4",
+     "1811",
+     24
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1974LebanonArabic",
+     "Annahar , 1974, Lebanon, Arabic",
+     "",
+     14
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.06",
+     "申報 1872.05.06",
+     "1872",
+     4
+    ],
+    [
+     "booksbylanguage_bengali",
+     "001_20191224",
+     "001",
+     "2019",
+     49
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n12",
+     "La République française n°12",
+     "1848",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19190828",
+     "Delia Times (1919-08-28)",
+     "1919",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110711_metro_br_metro-curitiba",
+     "Metro Brazil - Metro Curitiba - 2011-07-11",
+     "2011",
+     16
+    ],
+    [
+     "booksbylanguage_bengali",
+     "001_20250224_20250224_1420",
+     "001 ডেটা সায়েন্সের ভূমিকা",
+     "2025",
+     4
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.10-2017",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.10, 2017 (741)",
+     "2017",
+     23
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-04-07-2026",
+     "Star of Mysore Newspaper All Editions 04-07-2026",
+     "2026",
+     16
+    ],
+    [
+     "newsletter-bulletin-de-l-institut-d-egypte",
+     "BIE-13-1930-1931",
+     "Vol 13: Bulletin de l'Institut d'Egypte (1930-1931)",
+     "1931",
+     89
+    ],
+    [
+     "booksbylanguage_bengali",
+     "002-statistics_20250225",
+     "002 Statistics এর ভূমিকা (পর্ব ১)",
+     "2025",
+     15
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-04",
+     "Atlas News - No. 4 - November 2004",
+     "2004",
+     4
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2005-04",
+     "Sinorama 光華 - April 2005 - Vol. 30 No. 4",
+     "2005",
+     127
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2019-q2",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q2 2019",
+     "2019",
+     10
+    ],
+    [
+     "booksbylanguage_bengali",
+     "002.surah-al-fatiha-surah-al-baqarah",
+     "002. Surah Al Fatiha & Surah Al Baqara",
+     "2024",
+     203
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-2024-09",
+     "Alyssa - Autumn 2024",
+     "2024",
+     64
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1975JordanArabic",
+     "Al-Rai , 1975, Jordan, Arabic",
+     "",
+     10
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1975LebanonArabic",
+     "Annahar , 1975, Lebanon, Arabic",
+     "",
+     14
+    ],
+    [
+     "booksbylanguage_bengali",
+     "004.surah-an-nisa",
+     "004.surah An Nisa",
+     "2024",
+     131
+    ],
+    [
+     "newsletter-jamaican-historical-society-bulletin",
+     "jamaican-historical-society-bulletin-vol-12",
+     "Jamaican Historical Society Bulletin, Volume 12",
+     "2012",
+     166
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.15e",
+     "朝鮮日報 1920.06.15e",
+     "1920",
+     4
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_005",
+     "Gazeta Lwowska. 1811, nr 5",
+     "1811",
+     20
+    ],
+    [
+     "booksbylanguage_bengali",
+     "005.surah-al-maidah",
+     "005.surah Al Maidah",
+     "2024",
+     94
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-04",
+     "Twiga - January-March 2020 - Issue 04",
+     "2020",
+     68
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.07",
+     "申報 1872.05.07",
+     "1872",
+     4
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n13",
+     "La République française n°13",
+     "1848",
+     4
+    ],
+    [
+     "booksbylanguage_bengali",
+     "006.surah-al-an-am",
+     "006. Surah Al An Am",
+     "2024",
+     95
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2021-09",
+     "Nkwazi - September-October 2021 - Issue 53",
+     "2021",
+     76
+    ],
+    [
+     "deliatimes",
+     "DET_19190904",
+     "Delia Times (1919-09-04)",
+     "1919",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110711_metro_br_metro-rio",
+     "Metro Brazil - Metro Rio de Janeiro - 2011-07-11",
+     "2011",
+     15
+    ],
+    [
+     "booksbylanguage_bengali",
+     "007.-surah-al-aaraf",
+     "007. Surah Al Aaraf",
+     "2024",
+     144
+    ],
+    [
+     "africa-world-airlines-inflight",
+     "africa-world-airlines-flyafrica-04",
+     "FLYafrica - May-July 2019 - Issue 4",
+     "2019",
+     52
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-05-07-2026",
+     "Star of Mysore Newspaper All Editions 05-07-2026",
+     "2026",
+     12
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.11-2016",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.11, 2016 (730)",
+     "2016",
+     23
+    ],
+    [
+     "booksbylanguage_bengali",
+     "008-islamer-ojana-oddhay-part-08.-golap-mahmud",
+     "008 Islamer Ojana Oddhay Part 08. Golap Mahmud",
+     "2024",
+     568
+    ],
+    [
+     "biman-bangladesh-airlines-inflight",
+     "biman-bihanga-2014-03",
+     "Bihanga - March-April 2014 - Vol. 1 No. 4",
+     "2014",
+     84
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-05-ar",
+     "Atlas News - No. 5 - November 2004 - Arabic edition",
+     "2004",
+     4
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-2025-09",
+     "Alyssa - Autumn 2025",
+     "2025",
+     66
+    ],
+    [
+     "booksbylanguage_bengali",
+     "008.-surah-anfal",
+     "008. Surah Anfal",
+     "2024",
+     56
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-137",
+     "Austral - January-February 2020 - No. 137",
+     "2020",
+     100
+    ],
+    [
+     "newsletter-jamaican-historical-society-bulletin",
+     "jamaican-historical-society-bulletin-vol-2",
+     "Jamaican Historical Society Bulletin, Volume 2",
+     "1960",
+     65
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-05",
+     "Twiga - April-June 2020 - Issue 05",
+     "2020",
+     68
+    ],
+    [
+     "booksbylanguage_bengali",
+     "009.surah-at-taubah",
+     "009. Surah At Taubah",
+     "2024",
+     103
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD02",
+     "Revista Crónicas de la Diversidad N.º 02 – Mayo 2019",
+     "",
+     12
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2021-11",
+     "Nkwazi - November-December 2021 - Issue 54",
+     "2021",
+     76
+    ],
+    [
+     "africa-world-airlines-inflight",
+     "africa-world-airlines-flyafrica-05",
+     "FLYafrica - August-October 2019 - Issue 5",
+     "2019",
+     52
+    ],
+    [
+     "booksbylanguage_bengali",
+     "01-by",
+     "পায়ের তলায় সর্ষে 01",
+     "",
+     583
+    ],
+    [
+     "insurgencia-pmt",
+     "1973-revista-04",
+     "1973 - Insurgencia Popular 4 - Año I - Mayo",
+     "1973",
+     16
+    ],
+    [
+     "biman-bangladesh-airlines-inflight",
+     "biman-bihanga-2014-05",
+     "Bihanga - May-June 2014 - Vol. 1 No. 5",
+     "2014",
+     84
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-138",
+     "Austral - March-April 2020 - No. 138",
+     "2020",
+     92
+    ],
+    [
+     "booksbylanguage_bengali",
+     "01-tazkiyar-proyojoniota.",
+     "01 Tazkiyar Proyojoniota.",
+     "",
+     13
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2012-03",
+     "Caribbean Beat - March/April 2012 - No. 114",
+     "2012",
+     84
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD03",
+     "Revista Crónicas de la Diversidad N.º 03 – Junio 2019",
+     "",
+     12
+    ],
+    [
+     "insurgencia-pmt",
+     "1973-revista-05-",
+     "1973 - Insurgencia Popular 5 - Año I - Junio",
+     "1973",
+     16
+    ],
+    [
+     "booksbylanguage_bengali",
+     "01.-dr-manas-jana",
+     "উপন্যাস ‘বাঁধনহারা’: নজরুলের প্রজ্বলিত আত্মদীপ",
+     "2025",
+     6
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2006-vol6-en",
+     "Wings of Oman - Volume 6, 2006",
+     "2006",
+     31
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2012-05",
+     "Caribbean Beat - May/June 2012 - No. 115",
+     "2012",
+     84
+    ],
+    [
+     "newsletter-bulletin-de-l-institut-d-egypte",
+     "BIE-14-1931-1932",
+     "Vol 14: Bulletin de l'Institut d'Egypte (1931-1932)",
+     "1932",
+     199
+    ],
+    [
+     "booksbylanguage_bengali",
+     "01.-swami-vivekananda-pramathanath-vol-1",
+     "01. Swami Vivekananda ( Pramathanath) Vol 1",
+     "",
+     196
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110405_0019",
+     "Diario de Valencia 1911-04-05",
+     "1911",
+     3
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2005-05",
+     "Sinorama 光華 - May 2005 - Vol. 30 No. 5",
+     "2005",
+     127
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2019-q3",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q3 2019",
+     "2019",
+     11
+    ],
+    [
+     "booksbylanguage_bengali",
+     "01.03.2013",
+     "01.03.2013",
+     "",
+     12
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol10ano5sep1915",
+     "Philippine Journal of Science",
+     "1915",
+     59
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1976JordanArabic",
+     "Al-Rai , 1976, Jordan, Arabic",
+     "",
+     14
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1976LebanonArabic",
+     "Annahar , 1976, Lebanon, Arabic",
+     "",
+     4
+    ],
+    [
+     "booksbylanguage_bengali",
+     "01.tawheeder-dak-january-february-1985",
+     "01.tawheeder Dak January February 1985",
+     "",
+     40
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_44_July-September1970_1728",
+     "Mozambique Revolution Number: 44 [July - September 1970]",
+     "",
+     26
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.16e",
+     "朝鮮日報 1920.06.16e",
+     "1920",
+     4
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_006",
+     "Gazeta Lwowska. 1811, nr 6",
+     "1811",
+     24
+    ],
+    [
+     "booksbylanguage_bengali",
+     "01.tazkiyamojlisheruddessho.edited",
+     "তাযকিয়া মজলিসের উদ্দেশ্য - মাওলানা সালেহ মাহমুদ হাফিজাহুল্লাহ",
+     "",
+     11
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-04-17",
+     "Vietnam Courier: April 17, 1967 (no. 106)",
+     "1967",
+     5
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.08",
+     "申報 1872.05.08",
+     "1872",
+     4
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n14",
+     "La République française n°14",
+     "1848",
+     4
+    ],
+    [
+     "booksbylanguage_bengali",
+     "010-rfs",
+     "RIG VEDA SAMHITA SRI ANIRBAN",
+     "",
+     270
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19290514",
+     "China Mail 1929-05-14",
+     "1929",
+     12
+    ],
+    [
+     "deliatimes",
+     "DET_19190911",
+     "Delia Times (1919-09-11)",
+     "1919",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110711_metro_br_metro-santos",
+     "Metro Brazil - Metro Santos - 2011-07-11",
+     "2011",
+     16
+    ],
+    [
+     "booksbylanguage_bengali",
+     "010.RanaSabdhan",
+     "010. Rana Sabdhan",
+     "",
+     105
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_021",
+     "Boletín Histórico del Ejército Uruguay 021",
+     "",
+     256
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-06-07-2026",
+     "Star of Mysore Newspaper All Editions 06-07-2026",
+     "2026",
+     11
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.11-2017",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.11, 2017 (742)",
+     "2017",
+     24
+    ],
+    [
+     "booksbylanguage_bengali",
+     "010.surah-yunus",
+     "010. Surah Yunus",
+     "2024",
+     71
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_009",
+     "Gazeta Krakowska. 1796, nr 9",
+     "1796",
+     8
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-06",
+     "Atlas News - No. 6 - December 2004",
+     "2004",
+     4
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-2025-12",
+     "Alyssa - Winter 2025/26",
+     "2025",
+     58
+    ],
+    [
+     "booksbylanguage_bengali",
+     "011.surah-hud",
+     "011. Surah Hud",
+     "2024",
+     65
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-4-28-aprilie-1935",
+     "Romania Crestina Anul I, Nr. 4, 28 Aprilie 1935",
+     "",
+     4
+    ],
+    [
+     "newsletter-jamaican-historical-society-bulletin",
+     "jamaican-historical-society-bulletin-vol-3",
+     "Jamaican Historical Society Bulletin, Volume 3",
+     "1964",
+     59
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-06",
+     "Twiga - July-September 2020 - Issue 06",
+     "2020",
+     68
+    ],
+    [
+     "booksbylanguage_bengali",
+     "012.-surah-yusuf",
+     "012. Surah Yusuf",
+     "2024",
+     72
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2018-10-morocco",
+     "Nawras - October 2018 (Morocco edition)",
+     "2018",
+     51
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2022-01",
+     "Nkwazi - January-February 2022 - Issue 55",
+     "2022",
+     76
+    ],
+    [
+     "africa-world-airlines-inflight",
+     "africa-world-airlines-flyafrica-06",
+     "FLYafrica - November 2019-January 2020 - Issue 6",
+     "2019",
+     52
+    ],
+    [
+     "booksbylanguage_bengali",
+     "0125_20201212",
+     "0125",
+     "",
+     3
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_44_August1979_2260",
+     "٥ مارس [5 March] العدد [Number]: ٤٤ [44] [أغسطس ١٩٧٩] [August 1979]",
+     "",
+     9
+    ],
+    [
+     "biman-bangladesh-airlines-inflight",
+     "biman-bihanga-2014-07",
+     "Bihanga - July-August 2014 - Vol. 1 No. 6",
+     "2014",
+     84
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-140",
+     "Austral - August-September 2020 - No. 140",
+     "2020",
+     84
+    ],
+    [
+     "booksbylanguage_bengali",
+     "0126_20201212",
+     "0126",
+     "",
+     7
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_012_0542_v2",
+     "هفته‌نامه نسیم جنوب، سال دوازدهم، شماره ۵۴۲، ۲۳ فروردین ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD04",
+     "Revista Crónicas de la Diversidad N.º 04 – Febrero 2020",
+     "",
+     14
+    ],
+    [
+     "insurgencia-pmt",
+     "1973-revista-06",
+     "1973 - Insurgencia Popular 6 - Año I - Julio",
+     "1973",
+     15
+    ],
+    [
+     "booksbylanguage_bengali",
+     "0127_20201212",
+     "0127",
+     "",
+     2
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-189",
+     "Msafiri - February-March 2025 - Issue 189",
+     "2025",
+     84
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2012-07",
+     "Caribbean Beat - July/August 2012 - No. 116",
+     "2012",
+     108
+    ],
+    [
+     "booksbylanguage_bengali",
+     "0128_20201212",
+     "0128",
+     "",
+     8
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665861_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 16-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2005-06",
+     "Sinorama 光華 - June 2005 - Vol. 30 No. 6",
+     "2005",
+     127
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2019-q4",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q4 2019",
+     "2019",
+     9
+    ],
+    [
+     "booksbylanguage_bengali",
+     "0129_20201212",
+     "0129",
+     "",
+     14
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39520-1.pdf",
+     "Газета Слонімская, 20 (20) 1997",
+     "",
+     8
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1977JordanArabic",
+     "Al-Rai , 1977, Jordan, Arabic",
+     "",
+     12
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1977LebanonArabic",
+     "Annahar , 1977, Lebanon, Arabic",
+     "",
+     10
+    ],
+    [
+     "booksbylanguage_bengali",
+     "013.-surah-ar-ra-d",
+     "013. Surah Ar Ra'ad",
+     "2024",
+     31
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "buu-u-1963-nn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.17e",
+     "朝鮮日報 1920.06.17e",
+     "1920",
+     4
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_007",
+     "Gazeta Lwowska. 1811, nr 7",
+     "1811",
+     24
+    ],
+    [
+     "booksbylanguage_bengali",
+     "014.-surah-ibrahim",
+     "014. Surah Ibrahim",
+     "2024",
+     29
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20020519",
+     "HAMNET Bulletin 2002-05-19",
+     "2002",
+     4
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.09",
+     "申報 1872.05.09",
+     "1872",
+     4
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n15",
+     "La République française n°15",
+     "1848",
+     4
+    ],
+    [
+     "booksbylanguage_bengali",
+     "015.-surah-al-hijr",
+     "015. Surah Al Hijr",
+     "2024",
+     26
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331935_mpeg21",
+     "De Curaçaosche courant 30-05-1846",
+     "1846",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19190925",
+     "Delia Times (1919-09-25)",
+     "1919",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110711_metro_br_metro-sao-paulo",
+     "Metro Brazil - Metro Sao Paulo - 2011-07-11",
+     "2011",
+     20
+    ],
+    [
+     "booksbylanguage_bengali",
+     "016.surah-an-nahl",
+     "016. Surah An Nahl",
+     "2024",
+     68
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570814",
+     "Diario La Prensa 18570814",
+     "1857",
+     4
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-07-07-2026",
+     "Star of Mysore Newspaper All Editions 07-07-2026",
+     "2026",
+     11
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.11-2024",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.11, 2024",
+     "2024",
+     41
+    ],
+    [
+     "booksbylanguage_bengali",
+     "017.surah-boni-israel",
+     "017. Surah Bani Israel",
+     "2024",
+     80
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.07.31",
+     "Il Corriere della Somalia del 31 luglio 1950",
+     "1950",
+     4
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-07-ar",
+     "Atlas News - No. 7 - January 2005 - Arabic edition",
+     "2005",
+     4
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-2026-03",
+     "Alyssa - Spring 2026",
+     "2026",
+     60
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -40963,6 +41971,7 @@
   "0023-universitatile-mele": 1798296564,
   "11152032-0100": 1798296564,
   "micro_IA41152805_0199": 1798297901,
-  "McGillLibrary-rbsc_isl_arabic-calligraphy_003-19405": 1798300215
+  "McGillLibrary-rbsc_isl_arabic-calligraphy_003-19405": 1798300215,
+  "BIE-15-1932-1933": 1798302429
  }
 }
