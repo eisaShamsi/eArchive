@@ -143,6 +143,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 21.1
+  },
+  {
+   "name": "set-18",
+   "source": "smithsonian",
+   "count": 12862,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 22.13
   }
  ],
  "sources": {
@@ -273,7 +281,15 @@
    "count": 30000,
    "updated": "2026-12-26",
    "excludedAds": 0
+  },
+  "smithsonian": {
+   "cursor": "",
+   "done": true,
+   "total": 12862,
+   "count": 12862,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   }
  },
- "turn": 13
+ "turn": 14
 }
