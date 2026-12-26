@@ -35476,6 +35476,510 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-114",
+   "volumes": [
+    [
+     "booksbylanguage_spanish",
+     "libro-infantil-jazmin",
+     "Libro Infantil Jasmín",
+     "2001",
+     10
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1827_00032",
+     "Diario de Pernambuco 1827 00032",
+     "1827",
+     5
+    ],
+    [
+     "dnipro-region-library",
+     "1889_20200512",
+     "Памятная Книжка И Адресъ Календаръ Екатеринославской Губерніи На 1889 Годъ",
+     "",
+     892
+    ],
+    [
+     "papuanewguineahumanrightslibrary",
+     "a_grand_deceit-world_bank_in_png",
+     "A grand deceit: the world bank's claims of good governance in Papua New Guinea",
+     "",
+     62
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-infantil-proyecto-lince-rojo-2",
+     "Historias de nuestro vecino peludo",
+     "2021",
+     26
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.23",
+     "民報 1945.10.23",
+     "1945",
+     2
+    ],
+    [
+     "polishpdbooks",
+     "bibliotekacyfrowa.eu.51875",
+     "W Brazylii : Notatki z podróży. Tom 2",
+     "1892",
+     229
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1884-03-08",
+     "Amigoe di Curacao (8 Maart 1884)",
+     "1884",
+     6
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-ingreso-utn-frba-modulo-b-2025",
+     "Libro Ingreso UTN FRBA Modulo B 2025",
+     "",
+     231
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol103no3sep1974",
+     "Philippine Journal of Science",
+     "1974",
+     49
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1000065",
+     "Concession to students passing out of Agricultural Schools / കാര്‍ഷിക സ്കൂളുകളില്‍ വിജയിച്ച വിദ്യാര്‍ത്ഥികള്‍ക്കുള്ള ഇളവ്",
+     "1933",
+     2
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_a20050016",
+     "Parlamento Uruguay Versión Taquigráfica 0016 de 2005",
+     "2005",
+     7
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-inteligencia-artificial-070a8f5a",
+     "Libro INTELIGENCIA ARTIFICIAL",
+     "",
+     232
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_36_October-December1968_8325",
+     "Mozambique Revolution Number: 36 [October - December 1968]",
+     "",
+     26
+    ],
+    [
+     "ufpancan",
+     "annual28cana",
+     "Annual report of the Canal Zone Plant Introduction Gardens",
+     "",
+     48
+    ],
+    [
+     "geologia-del-ecuador",
+     "1943-sauer-memoria-explicativa-mapa-geologico-quito-sp",
+     "1943 SAUER MEMORIA EXPLICATIVA MAPA GEOLOGICO QUITO SP",
+     "1943",
+     4
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-inventario-biologico-argentino-bauni-bertonatti-giacchino-2021",
+     "Libro Inventario Biológico Argentino (vertebrados)",
+     "2021",
+     537
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-02-27",
+     "Vietnam Courier: February 27, 1967 (no. 99)",
+     "1967",
+     5
+    ],
+    [
+     "jcbguatemala",
+     "artedelalenguame00flor_0",
+     "Arte de la lengua metropolitana del reyno Cakchiquel, o Guatemalico, : con un parallelo de las lenguas metropolitana de los reynos Kiche, Cakchiquel, y Q,utuhil, que hoy integran el reyno de Guatemala.",
+     "1753",
+     450
+    ],
+    [
+     "archivos-de-cuba",
+     "archivos-de-cuba-011",
+     "Report of Our Mission in Cuba, October 1874 – October 1877 (pamphlet)",
+     "",
+     8
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-isabel-la-catolica-y-america",
+     "Libro Isabel La Catolica Y America",
+     "",
+     351
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19271115",
+     "China Mail 1927-11-15",
+     "1927",
+     12
+    ],
+    [
+     "jprs-reports-mongolia",
+     "jprs-report_jprs-76562",
+     "Mongolia Report No. 325",
+     "1980",
+     63
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.107",
+     "Allocation of Business Rules, 1961: Amendment No. 107 (Order dated 14,/02/1975)",
+     "1975",
+     8
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-jose-emilio-pacheco.-de-algun-tiempo-a-esta-parte",
+     "LIBRO José Emilio Pacheco. De Algun Tiempo A Esta Parte",
+     "2014",
+     258
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_011-012",
+     "Boletín Histórico del Ejército Uruguay 011-012",
+     "",
+     132
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050923",
+     "Diario Oficial Uruguay 1905-09-23",
+     "1905",
+     16
+    ],
+    [
+     "swedishnationalmuseums",
+     "1935.50.2Images",
+     "Hedin-samlingen, 1935.50.1001-2000, journalkort",
+     "",
+     766
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-karmy",
+     "Música y Trabajo. Organizaciones gremiales de músicos en Chile, 1893-1940",
+     "2021",
+     242
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_002",
+     "Gazeta Krakowska. 1796, nr 2",
+     "1796",
+     8
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-66369-00-9",
+     "Czarny romantyzm we współczesnej literaturze popularnej. Wybrane zagadnienia",
+     "2020",
+     258
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-009_202311",
+     "Acta de la Comisión de Instrucción Primaria del Partido de Aguadilla.",
+     "1842",
+     1
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-kruif-paul-de-cazadores-de-microbios-espanol",
+     "Libro ( Kruif, Paul De ) Cazadores De Microbios ( Español )",
+     "1926",
+     122
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-20-17-noiembrie-1935",
+     "Romania Crestina Anul I, Nr. 20, 17 Noiembrie 1935",
+     "",
+     4
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA010CursoDeVeranoNov1949",
+     "Cuaderno UA 010 Curso De Verano Nov 1949",
+     "1949",
+     64
+    ],
+    [
+     "jcbbolivia",
+     "pidenlasuspencio00unkn",
+     "Piden la suspencion del Código mineral por las razanes [sic] que se espresan; : igualmente la sancion de un decreto, por el que se obligue á los azogueros á la deduccion de un real en cada marco de plata, para subvenir á sus misma",
+     "1835",
+     28
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-ciencia-de-la-logica-eli-de-gortari",
+     "LIBRO LA CIENCIA DE LA LÓGICA ELI DE GORTARI",
+     "1950",
+     174
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2016-09-sharjah",
+     "Nawras - September 2016 (Sharjah edition)",
+     "2016",
+     51
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger49unse",
+     "AIMM Messenger",
+     "1981",
+     88
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-02.extraordinary-1029419",
+     "Rajasthan Gazette, 2019-04-02, Extraordinary, Part 4 (C)",
+     "2019",
+     28
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-diversificacio-n-curricular-en-el-a-rea-de-arte-y-cultura-2",
+     "LIBRO LA DIVERSIFICACIÓ N CURRICULAR EN EL Á REA DE ARTE Y CULTURA ( 2)",
+     "2025",
+     93
+    ],
+    [
+     "al-anwar-user-uploads",
+     "AlAnwar1981LebanonArabic",
+     "Al-Anwar , 1981, Lebanon, Arabic",
+     "",
+     14
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1976-12-01",
+     "Palestine, PLO Information Bulletin: December 1, 1976 (vol. 2, no. 8)",
+     "1976",
+     11
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_1949_n008-009_sep",
+     "Boletín n008-009 (sep 1949)",
+     "1949",
+     12
+    ],
+    [
+     "jordan-times-user-uploads",
+     "JordanTimes1988JordanEnglish",
+     "Jordan Times , 1988, Jordan, English",
+     "",
+     8
+    ],
+    [
+     "jcbcuba",
+     "enlaurgeteyperen00cuba",
+     "En la urgete y perentoria necesidad de socorrer con auxilios estraordinarios á la comandancia general de esta apostadero, para la pronta composicion de los buques de guerre, destinados á la proteccion de nuestras costas y de nuest",
+     "1822",
+     4
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "1993-amha-selassie-proclamation-of-july-15-version-1",
+     "Amha Selassie's Proclamation of July 15, 1993 (Version 1: Crown Council Website)",
+     "1993",
+     2
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-hija-del-piraguero-fundo-ortiz-matos",
+     "Libro La Hija Del Piraguero",
+     "",
+     34
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_22_October1977_6569",
+     "٥ مارس [5 March] العدد [Number]: ٢٢ [22] [أكتوبر ١٩٧٧] [October 1977]",
+     "",
+     5
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0880",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 10, 16 January 1978",
+     "1978",
+     24
+    ],
+    [
+     "giornale-di-roma",
+     "giornale-di-roma-1850-04-images",
+     "Giornale di Roma 1850-04",
+     "1850",
+     110
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-ia-en-el-discurso-cientifico-ramon-azocar-2026",
+     "Libro LA IA En El Discurso Científico Ramón Azócar 2026",
+     "2026",
+     139
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_011_0543_v2",
+     "هفته‌نامه نسیم جنوب، سال یازدهم، شماره ۵۴۳، ۳۰ فروردین ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1973EgyptArabic",
+     "Al-Ahram , 1973, Egypt, Arabic",
+     "",
+     8
+    ],
+    [
+     "thejapanmagazine",
+     "jm-1912-1913-v3",
+     "Japan Magazine 1912-1913 v3",
+     "1913",
+     1170
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-revolucion-blockchain-y-los-criptoactivos-en-el-derecho-penal-economico",
+     "Libro La Revolución Blockchain Y Los Criptoactivos En El Derecho Penal Económico Adrean Sierra Compressed",
+     "2026",
+     1
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-182",
+     "Msafiri - December 2023-January 2024 - Issue 182",
+     "2023",
+     84
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570811",
+     "Diario La Prensa 18570811",
+     "1857",
+     4
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1009",
+     "The Portugal News - Issue 1009",
+     "2009",
+     55
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-taza-de-cafe-que-nunca-llego-2",
+     "Libro La Taza De Café Que Nunca Llego ( 2)",
+     "2025",
+     99
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665854_mpeg21",
+     "Nieuwe Surinaamsche courant 12-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "lshtmlibrary",
+     "b21351600",
+     "The prevention of malaria",
+     "1910",
+     768
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001926755-402954",
+     "拜經樓藏書題跋記 五卷，附錄一卷 第1冊",
+     "1847",
+     96
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-tortulenta",
+     "Libro La Tortulenta",
+     "2000",
+     30
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39513-1.pdf",
+     "Газета Слонімская",
+     "",
+     4
+    ],
+    [
+     "nationallibraryofscotland",
+     "abstractsfrommet00grea",
+     "Abstracts from the meteorological observations taken at the stations of the Royal Engineers in the year 1853-4 : with a brief discussion of some of the results and notes on meteorological subjects",
+     "1855",
+     144
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0010",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 10, 16 January 1978",
+     "1978",
+     63
+    ],
+    [
+     "booksbylanguage_spanish",
+     "libro-la-tutela-judicial-efectiva-como-garantia-procesal-constitucional-en-el-ecuador-adrean-sierra",
+     "Libro La Tutela Judicial Efectiva Como Garantía Procesal Constitucional En El Ecuador Adrean Sierra",
+     "2026",
+     1
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "burr--u-1980-nnnn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1196",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 112, 11 June 1987",
+     "1987",
+     48
+    ],
+    [
+     "arabicislamicbookscollection",
+     "AhleBaitNabi",
+     "المكانة العظيمة لأهل بيت النبي صلى الله عليه وسلم",
+     "",
+     12
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -35742,6 +36246,7 @@
   "0013_20241226": 1798287398,
   "003._20240203": 1798287398,
   "008_20220309": 1798287398,
-  "008_20231109_202311": 1798287398
+  "008_20231109_202311": 1798287398,
+  "libro-la-doctrina-de-seguridad-de-nacion-en-venezuela": 1795782694
  }
 }
