@@ -47,6 +47,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 101.51
+  },
+  {
+   "name": "set-6",
+   "source": "biodiversity",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 58.98
   }
  ],
  "sources": {
@@ -91,7 +99,14 @@
    "total": 76461,
    "count": 60000,
    "updated": "2026-12-26"
+  },
+  "biodiversity": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDMxMzYwNjAxIn1d",
+   "done": false,
+   "total": 286810,
+   "count": 60000,
+   "updated": "2026-12-26"
   }
  },
- "turn": 6
+ "turn": 7
 }
