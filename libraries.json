@@ -775,14 +775,150 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 109.65
+  },
+  {
+   "name": "set-97",
+   "source": "booksbylanguage_arabic",
+   "count": 131345,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 463.08
+  },
+  {
+   "name": "set-98",
+   "source": "digitallibraryindia",
+   "count": 95000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 284.1
+  },
+  {
+   "name": "set-99",
+   "source": "toronto",
+   "count": 89999,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 251.32
+  },
+  {
+   "name": "set-100",
+   "source": "booksbylanguage_malayalam",
+   "count": 3506,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 2.28
+  },
+  {
+   "name": "set-101",
+   "source": "booksbylanguage_malay",
+   "count": 2217,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 2.23
+  },
+  {
+   "name": "set-102",
+   "source": "booksbylanguage_thai",
+   "count": 1748,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 1.57
+  },
+  {
+   "name": "set-103",
+   "source": "booksbylanguage_marathi",
+   "count": 1152,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 1.97
+  },
+  {
+   "name": "set-104",
+   "source": "booksbylanguage_sanskrit",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 19.68
+  },
+  {
+   "name": "set-105",
+   "source": "booksbylanguage_nepali",
+   "count": 1319,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 1.16
+  },
+  {
+   "name": "set-106",
+   "source": "booksbylanguage_punjabi",
+   "count": 378,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 0.81
+  },
+  {
+   "name": "set-107",
+   "source": "booksbylanguage_telugu",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 14.9
+  },
+  {
+   "name": "set-108",
+   "source": "booksbylanguage_english",
+   "count": 604,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 1.55
+  },
+  {
+   "name": "set-109",
+   "source": "booksbylanguage_afrikaans",
+   "count": 331,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 0.81
+  },
+  {
+   "name": "set-110",
+   "source": "booksbylanguage_amharic",
+   "count": 191,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 0.62
+  },
+  {
+   "name": "set-111",
+   "source": "booksbylanguage_greek",
+   "count": 4019,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 2.15
+  },
+  {
+   "name": "set-112",
+   "source": "booksbylanguage_romanian",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 15.0
+  },
+  {
+   "name": "set-113",
+   "source": "booksbylanguage_swedish",
+   "count": 3308,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 3.17
   }
  ],
  "sources": {
   "digitallibraryindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjI0NDkzIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjM0OTk1MSJ9XQ==",
    "done": false,
    "total": 577466,
-   "count": 260000,
+   "count": 355000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -795,10 +931,10 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImE1NTYyODI3MDBjaGFsdW9mdCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImNpaG1fMTQyMjAifV0=",
    "done": false,
    "total": 983021,
-   "count": 279985,
+   "count": 369984,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -866,12 +1002,12 @@
    "excludedAds": 0
   },
   "booksbylanguage_arabic": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImVsc2hhbmRhd2lseTE0NTQifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 591360,
-   "count": 459066,
+   "count": 590411,
    "updated": "2026-12-26",
-   "excludedAds": 16
+   "excludedAds": 18
   },
   "booksbylanguage_persian": {
    "cursor": "",
@@ -1075,6 +1211,118 @@
    "done": true,
    "total": 2707,
    "count": 2707,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_malayalam": {
+   "cursor": "",
+   "done": true,
+   "total": 3506,
+   "count": 3506,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_malay": {
+   "cursor": "",
+   "done": true,
+   "total": 2217,
+   "count": 2217,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_thai": {
+   "cursor": "",
+   "done": true,
+   "total": 1748,
+   "count": 1748,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_marathi": {
+   "cursor": "",
+   "done": true,
+   "total": 1152,
+   "count": 1152,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_sanskrit": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IlNoYXJhZGFBbG1hbmFjNTAzNzE5NjE2MlZpamVzaHdhclBhbmNoYW5nIn1d",
+   "done": false,
+   "total": 23633,
+   "count": 10000,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_nepali": {
+   "cursor": "",
+   "done": true,
+   "total": 1319,
+   "count": 1319,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_punjabi": {
+   "cursor": "",
+   "done": true,
+   "total": 378,
+   "count": 378,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_telugu": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImNiZWNlYzYzZjllZjU2OWMwMWU2YzYwNmU1MzBkMDY0YWE1OWFiNGUifV0=",
+   "done": false,
+   "total": 14521,
+   "count": 10000,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_english": {
+   "cursor": "",
+   "done": true,
+   "total": 604,
+   "count": 604,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_afrikaans": {
+   "cursor": "",
+   "done": true,
+   "total": 331,
+   "count": 331,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_amharic": {
+   "cursor": "",
+   "done": true,
+   "total": 191,
+   "count": 191,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_greek": {
+   "cursor": "",
+   "done": true,
+   "total": 4019,
+   "count": 4019,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_romanian": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJyYWVzY3UtaW9uLWNsYXNpY2lzbXVsLWluLXRlYXRydSJ9XQ==",
+   "done": false,
+   "total": 50600,
+   "count": 10000,
+   "updated": "2026-12-26",
+   "excludedAds": 0
+  },
+  "booksbylanguage_swedish": {
+   "cursor": "",
+   "done": true,
+   "total": 3308,
+   "count": 3308,
    "updated": "2026-12-26",
    "excludedAds": 0
   }
