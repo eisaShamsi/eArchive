@@ -1076,5 +1076,74 @@
     "count": 22452,
     "total": 22452,
     "updated": "2026-12-26"
+  },
+  "journal-bbra": {
+    "count": 135,
+    "total": 135,
+    "seconds": 1.401,
+    "updated": "2026-12-26"
+  },
+  "jerusalem-dawn": {
+    "count": 163,
+    "total": 163,
+    "seconds": 1.421,
+    "updated": "2026-12-26"
+  },
+  "newspaperarchive-egyptian-gazette": {
+    "count": 1017,
+    "total": 1017,
+    "seconds": 1.687,
+    "updated": "2026-12-26"
+  },
+  "keralalegislature": {
+    "count": 31692,
+    "total": 31692,
+    "seconds": 74.923,
+    "updated": "2026-12-26"
+  },
+  "parlamento-uruguay": {
+    "count": 19608,
+    "total": 19608,
+    "updated": "2026-12-26"
+  },
+  "ufpancan": {
+    "count": 542,
+    "total": 542,
+    "updated": "2026-12-26"
+  },
+  "geologia-del-ecuador": {
+    "count": 60,
+    "total": 60,
+    "updated": "2026-12-26"
+  },
+  "jcbguatemala": {
+    "count": 240,
+    "total": 240,
+    "updated": "2026-12-26"
+  },
+  "haitiliberte": {
+    "count": 52,
+    "total": 52,
+    "updated": "2026-12-26"
+  },
+  "archivos-de-cuba": {
+    "count": 94,
+    "total": 94,
+    "updated": "2026-12-26"
+  },
+  "northchinaherald": {
+    "count": 3811,
+    "total": 3811,
+    "updated": "2026-12-26"
+  },
+  "java-bode-user-uploads": {
+    "count": 923,
+    "total": 923,
+    "updated": "2026-12-26"
+  },
+  "jprs-reports-mongolia": {
+    "count": 42,
+    "total": 42,
+    "updated": "2026-12-26"
   }
 }
