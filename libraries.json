@@ -1015,6 +1015,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 129.81
+  },
+  {
+   "name": "set-127",
+   "source": "europeanlibraries",
+   "count": 39998,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 116.9
   }
  ],
  "sources": {
@@ -1043,10 +1051,10 @@
    "excludedAds": 0
   },
   "europeanlibraries": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJ1Yl9nYl8wM1NDVDRZTkw2MEMifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJ1Yl9nYl84TG1uV29TMHh6WUMifV0=",
    "done": false,
    "total": 790043,
-   "count": 320000,
+   "count": 359998,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -1431,5 +1439,5 @@
    "excludedAds": 0
   }
  },
- "turn": 159
+ "turn": 160
 }
