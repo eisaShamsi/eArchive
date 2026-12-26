@@ -42651,6 +42651,1000 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-127",
+   "volumes": [
+    [
+     "booksbylanguage_russian",
+     "1983_20250616",
+     "Книга воспоминаний (1983)",
+     "1983",
+     662
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-12",
+     "Atlas News - No. 12 - July 2005",
+     "2005",
+     4
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1651",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 191-212, October 1979",
+     "1979",
+     68
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue0123181ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     8
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250624",
+     "Заянчковский И. Памятники Животным, 1983",
+     "",
+     161
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-46",
+     "Alyssa - Winter 2018/19 - No. 46",
+     "2018",
+     64
+    ],
+    [
+     "jpn-brochures",
+     "05a-4201050b-32914f-8ca-26c-50fe-13624",
+     "遥かなる米蘭古城と西域南道の旅【8日間】",
+     "2024",
+     2
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bechuanaland-protectorate-rep-1953",
+     "Bechuanaland Protectorate Report 1953; 1954; 1955; 1956",
+     "1957",
+     439
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250706",
+     "Джухангиров А., Кузьмищев В. Энциклопедический Словарь Юного Земледельца, 1983",
+     "",
+     373
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2021-q3",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q3 2021",
+     "2021",
+     17
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_IV_1",
+     "Constituent Assembly of Pakistan Debates - Vol IV - No. 1",
+     "1949",
+     17
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-118",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     35
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250716",
+     "Русские мужики рассказывают (1983)",
+     "1983",
+     317
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.23e",
+     "朝鮮日報 1920.06.23e",
+     "1920",
+     4
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.10345",
+     "General Budget Estimate Of India For The Year 1884-85",
+     "1885",
+     492
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250812",
+     "Дорога на эшафот (1983)",
+     "1983",
+     129
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_013",
+     "Gazeta Lwowska. 1811, nr 13",
+     "1811",
+     24
+    ],
+    [
+     "saiab",
+     "smithiana2200sout_0",
+     "Smithiana: Revision of the gurnard fish subgenus Otohime(Triglidae Pterygotrigla). Volume 2. June 2003.",
+     "2003",
+     24
+    ],
+    [
+     "starr",
+     "akhakkwebomkwon401asam",
+     "Akhak kwebom : kwon 4-9",
+     "1610",
+     140
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250826",
+     "Мороз Иванович - 1983",
+     "1983",
+     20
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n21",
+     "La République française n°21",
+     "1848",
+     4
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "22-marzo-il-1848-08_202306",
+     "22 Marzo (Il) 1848-08",
+     "1848",
+     8
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_bolivia_procesos_de_cambio",
+     "Bolivia: procesos de cambio",
+     "2013",
+     206
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250826_202508",
+     "Птичий рынок - 1983",
+     "1983",
+     20
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.4-2016",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.4, 2016 (724)",
+     "2016",
+     23
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_128_T3_1904_v._2",
+     "John Long's journal, 1768-1782",
+     "1904",
+     348
+    ],
+    [
+     "govph",
+     "ExecutiveOrdersNos.1101-1916",
+     "1916 Executive Orders",
+     "1917",
+     198
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250908",
+     "Поклоняющиеся звёздам: По следам исчезнувших перуанских государств",
+     "1983",
+     222
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-14",
+     "Twiga - July-September 2022 - Issue 14",
+     "2022",
+     68
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jprs-jst-86-010",
+     "Japan Report Science and Technology",
+     "1986",
+     49
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.1991.202201032205171107",
+     "Gujarat Gazette, 1991, Extraordinary, Part -V Extra",
+     "1991",
+     227
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20250922",
+     "Кожевников Вадим Михайлович. Щит и меч",
+     "1983",
+     864
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2023-03",
+     "Nkwazi - March-April 2023 - Issue 62",
+     "2023",
+     84
+    ],
+    [
+     "java-government-gazette-user-uploads",
+     "ddd_010247539_mpeg21",
+     "Java government gazette 13-06-1812",
+     "1812",
+     4
+    ],
+    [
+     "library-of-nepal",
+     "2015.32145.-notes-of-nepal",
+     "2015.32145. Notes Of Nepal",
+     "",
+     231
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20251017",
+     "Воспоминания о Рубцове (1983)",
+     "1983",
+     328
+    ],
+    [
+     "africa-world-airlines-inflight",
+     "africa-world-airlines-flyafrica-13",
+     "FLYafrica - March-May 2022 - Issue 13",
+     "2022",
+     48
+    ],
+    [
+     "dnipro-region-library",
+     "1901no1",
+     "Пчела. Орган Екатеринославскаго Общества Пчеловодства. Январь 1901 Года № 1 Год Второй",
+     "",
+     38
+    ],
+    [
+     "papuanewguineahumanrightslibrary",
+     "AIReportViolenceAgainstWomen",
+     "Amnesty International Briefing to the CEDAW Committee and Update",
+     "2009",
+     11
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20251017_202510",
+     "За Москвой-рекой : А. Н. Островский. Страницы жизни (1983)",
+     "1983",
+     194
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-154",
+     "Austral - December 2022-January 2023 - No. 154",
+     "2022",
+     84
+    ],
+    [
+     "polishpdbooks",
+     "bibliotekacyfrowa.eu.52280",
+     "Opanowanie materii czyli książka o zdobyczach polskiej nauku w dziedzinie chemii i fizyki, astronomii i geofizyki, o polskich wynalazakach i inżynieriach oraz o polskich pionierach lotnictwa",
+     "1937",
+     193
+    ],
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1899-03-25",
+     "Egyptian Gazette (1899-03-25)",
+     "1899",
+     6
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20251217_202512",
+     "О. Савватий (дорогами детства) (1983)",
+     "1983",
+     184
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD11",
+     "Revista Crónicas de la Diversidad N.º 11 – Setiembre 2020",
+     "",
+     18
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1000076",
+     "Appointment of a Lady Doctor in the District HospitalChanganacherry / ചങ്ങനാശ്ശേരിയിലെ ജില്ലാ ആശുപത്രിയിലെ വനിതാ ഡോക്ടര്‍മാരുടെ നിയമനം",
+     "1933",
+     1
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_a20050023",
+     "Parlamento Uruguay Versión Taquigráfica 0023 de 2005",
+     "2005",
+     19
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20251230",
+     "Избранные произведения (1983)",
+     "1983",
+     451
+    ],
+    [
+     "insurgencia-pmt",
+     "1974-revista-12",
+     "1974 - Insurgencia Popular 12 - Año I - Febrero",
+     "1974",
+     16
+    ],
+    [
+     "ufpancan",
+     "annual40cana",
+     "Annual Report of the Canal Zone Experiment Gardens, for the fiscal year",
+     "",
+     56
+    ],
+    [
+     "geologia-del-ecuador",
+     "1955-1958-sauer-boletin-informaciones-cientificas-ecuador-sp",
+     "1955 1959 SAUER BOLETIN INFORMACIONES CIENTIFICAS ECUADOR SP",
+     "",
+     4
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20260320",
+     "Н. Л. Аринина - Уроки Прекрасного (1983)",
+     "1983",
+     132
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2013-09",
+     "Caribbean Beat - September/October 2013 - No. 123",
+     "2013",
+     100
+    ],
+    [
+     "jcbguatemala",
+     "avisolajuntadego00soci",
+     "Aviso[.] La junta de gobierno de la Sociedad de Amigos del Estado de Guatemala no ha olvidado .",
+     "1831",
+     12
+    ],
+    [
+     "archivos-de-cuba",
+     "archivos-de-cuba-013",
+     "Portrait of the Rev. Edward Kenney (inscribed carte-de-visite)",
+     "",
+     1
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20260804",
+     "Четвертков Конденсаторы Справочник 1983",
+     "1983",
+     577
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1898-11-19_N_7",
+     "Caras y Caretas (Buenos Aires) 7",
+     "1898",
+     24
+    ],
+    [
+     "jprs-reports-mongolia",
+     "jprs-report_jprs-78281",
+     "Mongolia Report No. 327 Tenth Peoples Great Hural Electoral Districts",
+     "1981",
+     30
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.109",
+     "Allocation of Business Rules, 1961: Amendment No. 109 (Order dated 19/05/1975)",
+     "1975",
+     4
+    ],
+    [
+     "booksbylanguage_russian",
+     "1983_20260919",
+     "Курбатова Элдвигатели Сельхоз 1983",
+     "1983",
+     60
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.08.1-5",
+     "Il Corriere della Somalia del 1-5 agosto 1950",
+     "1950",
+     22
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050926",
+     "Diario Oficial Uruguay 1905-09-26",
+     "1905",
+     16
+    ],
+    [
+     "swedishnationalmuseums",
+     "1935.50.4Images",
+     "Hedin-samlingen, 1935.50.3001-3399, journalkort",
+     "",
+     395
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984--.pdf",
+     "Алексей Лебедев, Дмитрий Рымарев - [1984] - Их оружие - кинокамера",
+     "1984",
+     283
+    ],
+    [
+     "nz-beekeeping",
+     "1916_01_nzbkpr",
+     "NZ Beekeeper magazine - January 1916",
+     "1916",
+     20
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-66369-15-3",
+     "Leksykon idei wędrownych na słowiańskich Bałkanach, XVIII-XXI wiek. Tom 8. Kapitalizm, ojczyzna, polityka",
+     "2020",
+     223
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-011",
+     "Acta de la Comisión de Instrucción Primaria del Partido de Aguadilla.",
+     "1842",
+     1
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-05",
+     "Радио 1984 (№1-12)",
+     "1984",
+     72
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2007-vol1-en",
+     "Wings of Oman - Volume 1, 2007",
+     "2007",
+     32
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA012TercerCursoEne1950",
+     "Cuaderno UA 012 Tercer Curso Ene 1950",
+     "1950",
+     68
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger51unse",
+     "AIMM Messenger",
+     "1984",
+     72
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-202435051007",
+     "Тихомиров В. Да услышат меня земля и небо. Из ведийской поэзии (1984)",
+     "1984",
+     273
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110407_0021",
+     "Diario de Valencia 1911-04-07",
+     "1911",
+     4
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-05.extraordinary-1029432",
+     "Rajasthan Gazette, 2019-04-05, Extraordinary, Part 7 (A)",
+     "2019",
+     2
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1977-01-30",
+     "Palestine, PLO Information Bulletin: January 30(?), 1977 (vol. 3, no. 2)",
+     "1977",
+     21
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-20250812508",
+     "Василюк Ф.Е. Психология переживания (1984)",
+     "1984",
+     79
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol10dno1jan1915",
+     "Philippine Journal of Science",
+     "1915",
+     94
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_1949_n011_nov",
+     "Boletín n011 (nov 1949)",
+     "1949",
+     8
+    ],
+    [
+     "jcbcuba",
+     "graciaconcedidap00cuba",
+     "Gracia concedida por S.M. á los habitantes de esta isla para la introduccion de caballos frisones de ambos sexôs, : desde las provincias del Norte de América. En Real orden de 9 de junio de 1798",
+     "1799",
+     24
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-2025248850823",
+     "Зограф Г. Классическая драма древней Индии (1984)",
+     "1984",
+     339
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_46_January-April1971_3520",
+     "Mozambique Revolution Number: 46 [January - April 1971]",
+     "",
+     28
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "1993-amha-selassie-proclamation-of-july-15-version-in-english",
+     "Amha Selassie's Proclamation of the Crown Council on July 15, 1993 (English)",
+     "1993",
+     1
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0882",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 12, 18 January 1978",
+     "1978",
+     20
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-20253607-719",
+     "Полюхов С.М. Скорая доврачебная помощь. Справочник фельдшера (1984)",
+     "1984",
+     216
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-05-01",
+     "Vietnam Courier: May 1, 1967 (no. 108)",
+     "1967",
+     5
+    ],
+    [
+     "giornale-di-roma",
+     "giornale-di-roma-1850-06-images",
+     "Giornale di Roma 1850-06",
+     "1850",
+     103
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244503_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 01-03-1811",
+     "1811",
+     2
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-20253750724",
+     "Митропольский Ю.А. Системы эволюционных уравнений с периодическими и усл.-пер. коэффицентами (1984)",
+     "1984",
+     213
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2017.04.26",
+     "Haïti Liberté 10.42 (2017 avr 26 - mai 2)",
+     "",
+     20
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo1066-Fichero-DptoII-DGID-n-814251a815350",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1066 - Fichero del Dpto II de la DGID nro 814251 a 815350",
+     "",
+     2582
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85532766",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.13, Cz.25, № 1 (18 stycznia 1842)",
+     "1842",
+     8
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-2026543-70320",
+     "Панов М.В. Энциклопедический словарь юного филолога (1984)",
+     "1984",
+     356
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19290913",
+     "China Mail 1929-09-13",
+     "1929",
+     12
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1851-12",
+     "Gazzetta Uffiziale di Venezia 1851-12",
+     "1851",
+     128
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1975EgyptArabic",
+     "Al-Ahram , 1975, Egypt, Arabic",
+     "",
+     12
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-315520250814",
+     "Алиханова Ю.М. Литература древнего Востока. Иран, Индия, Китай (тексты) (1984)",
+     "1984",
+     356
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_023-024",
+     "Boletín Histórico del Ejército Uruguay 023-024",
+     "",
+     132
+    ],
+    [
+     "thejapanmagazine",
+     "jm-1914-1915-v5",
+     "Japan Magazine 1914-1915 v5",
+     "1915",
+     788
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450514N0012",
+     "La Época 18450514",
+     "1845",
+     4
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-423620251005",
+     "Кишковский А.Н. Дифференциальная рентгенодиагностика в гастроэнтерологии (1984)",
+     "1984",
+     281
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_011",
+     "Gazeta Krakowska. 1796, nr 11",
+     "1796",
+     8
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19323",
+     "El Deber. Edición N° 19323 de 10 de Diciembre de 2018.",
+     "2018",
+     20
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1011",
+     "The Portugal News - Issue 1011",
+     "2009",
+     56
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-dyn-membr",
+     "The hydrodynamic permeability of the dynamic membranes, stabilized by the repulsion of double layers",
+     "1984",
+     6
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-6-1-iunie-1935",
+     "Romania Crestina Anul I, Nr. 6, 1 Iunie 1935",
+     "",
+     4
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996891_mpeg21",
+     "Bataviasche courant 09-11-1816",
+     "1816",
+     8
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1942.01.22",
+     "華僑報 (澳門) 1942.01.22",
+     "1942",
+     2
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-fix-diff",
+     "Effect of fixed charges of the resin on ion diffusion coefficient. Fixed degree of swelling",
+     "1984",
+     9
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2018-11-sharjah",
+     "Nawras - November 2018 (Sharjah edition)",
+     "2018",
+     51
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.08.15",
+     "大眾報 (澳門) 1942.08.15",
+     "1942",
+     2
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1982JordanArabic",
+     "Al-Rai , 1982, Jordan, Arabic",
+     "",
+     24
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-no-02",
+     "Искусство Кино 1984 № 02",
+     "",
+     400
+    ],
+    [
+     "5-march-user-uploads",
+     "5_March_48_December1979_6933",
+     "٥ مارس [5 March] العدد [Number]: ٤٨ [48] [ديسمبر ١٩٧٩] [December 1979]",
+     "",
+     13
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1986LebanonArabic",
+     "Annahar , 1986, Lebanon, Arabic",
+     "",
+     12
+    ],
+    [
+     "lshtmlibrary",
+     "b21351636",
+     "[Midwifery regulations etc.] [electronic resource]",
+     "1911",
+     222
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984-turkmen-encyclopedia",
+     "Туркменская Советская Социалистическая Республика (Turkmen Soviet Socialist Republic)",
+     "1984",
+     657
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_012_0551",
+     "هفته‌نامه نسیم جنوب، سال دوازدهم، شماره ۵۵۱، ۲ تیر ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001931507-361488",
+     "隸篇 十五卷續十五卷再續十五卷 第2冊",
+     "1838",
+     74
+    ],
+    [
+     "nationallibraryofscotland",
+     "abstractsofproce01geol",
+     "Abstracts of the proceedings of the Geological Society of London",
+     "1952",
+     18
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984.-ebook-2016",
+     "Современники о Ф. И. Тютчеве (1984)",
+     "1984",
+     164
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-191",
+     "Msafiri - June-July 2025 - Issue 191",
+     "2025",
+     84
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0012",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 12, 18 January 1978",
+     "1978",
+     63
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1198",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 114, 15 June 1987",
+     "1987",
+     61
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984._202211",
+     "Андрей Платонов: Очерки жизни и творчества (1984)",
+     "1984",
+     226
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665863_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 18-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "arabicislamicbookscollection",
+     "AhmadAlMasihMaud",
+     "احمد المسیح الموعود - سید زين العابدين",
+     "",
+     61
+    ],
+    [
+     "jcbmexicoincunables",
+     "bullasdndpiidivi00cath",
+     "Bulla S.D.N.D. Pii Divina Providentia papae quarti super confirmatione oecumeniic [sic] generalis concilii Tridentini",
+     "1564",
+     34
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984236-0260528",
+     "Мансуров Х.Х. Авиценна о некоторых болезнях органов пищеварения и правильном питании (1980)",
+     "1980",
+     53
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39522-1.pdf",
+     "Газета Слонімская, 22 (22) 1997",
+     "",
+     4
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73961",
+     "Near East/North Africa Report No. 2003",
+     "1979",
+     131
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984423644-423-2021",
+     "Оруэлл Дж. 1984. Скотный двор (2021)",
+     "2021",
+     197
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "buu-unen-1965-nnnn",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1983-02-04",
+     "Al Fajr – Jerusalem Palestinian Weekly: February 4, 1983 (no. 144)",
+     "1983",
+     19
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-12-01",
+     "The Japan Times 1865.12.01",
+     "1865",
+     7
+    ],
+    [
+     "booksbylanguage_russian",
+     "1984GeorgeOrwellBILINGUALENGRUS",
+     "1984 (Билингва)",
+     "1949",
+     277
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20020701",
+     "HAMNET Bulletin 2002-07-01",
+     "2002",
+     4
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-06-26_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-06-26, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "sindh-library",
+     "san2020-107",
+     "سنڌ جا بر، بحر ۽ پهاڙ",
+     "1997",
+     429
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331937_mpeg21",
+     "De Curaçaosche courant 13-06-1846",
+     "1846",
+     4
+    ],
+    [
+     "canadianpamphlets",
+     "abnormalfeatures00walk",
+     "Abnormal features of American banking.",
+     "1908",
+     28
+    ],
+    [
+     "universityofglasgow",
+     "b21449338",
+     "A list of the fellows, members, extra-licentiates and licentiates of the Royal College of Physicians of London [electronic resource]",
+     "1869",
+     82
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -42975,6 +43969,9 @@
   "McGillLibrary-rbsc_isl_arabic-calligraphy_003-19405": 1798300215,
   "BIE-15-1932-1933": 1798302429,
   "BIE-19-1936-1937": 1798302887,
-  "BIE-20-1937-1938": 1798302887
+  "BIE-20-1937-1938": 1798302887,
+  "westbengallegislature.assembly.109.3_109__1954__vol_IX__no_2": 1795798204,
+  "1893-tombs-kistna": 1798303804,
+  "1984_20200906_202009": 1798303804
  }
 }
