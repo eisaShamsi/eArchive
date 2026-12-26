@@ -191,6 +191,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 71.72
+  },
+  {
+   "name": "set-24",
+   "source": "otheritemsfromnls",
+   "count": 3,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 0.14
   }
  ],
  "sources": {
@@ -332,7 +340,15 @@
    "count": 12862,
    "updated": "2026-12-26",
    "excludedAds": 0
+  },
+  "otheritemsfromnls": {
+   "cursor": "",
+   "done": true,
+   "total": 3,
+   "count": 3,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   }
  },
- "turn": 14
+ "turn": 15
 }
