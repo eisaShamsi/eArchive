@@ -48251,6 +48251,958 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-133",
+   "volumes": [
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2018-11",
+     "Altitude - November-December 2018",
+     "2018",
+     100
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1977JordanArabic",
+     "Akhbar Al-Usbo , 1977, Jordan, Arabic",
+     "",
+     20
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1929JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1929, Jordan, Arabic",
+     "",
+     7
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "0001234BuddhismAndLanguageCabezonJoseIgnacio",
+     "0001234 Buddhism And Language Cabezon Jose Ignacio",
+     "",
+     311
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n007_mar",
+     "La belga sonorilo - Numero 007, Marto (1903)",
+     "",
+     16
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2019-01",
+     "Altitude - January-February 2019",
+     "2019",
+     106
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "0001234LinguisticApproachToBuddhistThoughtSasakiMLBD",
+     "0001234 Linguistic Approach To Buddhist Thought Sasaki MLBD",
+     "",
+     200
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2016-07",
+     "Aakash Bhairab - Vol. 35, No. 1 - Shrawan-Bhadra 2073 (July-August 2016)",
+     "2016",
+     8
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1978JordanArabic",
+     "Akhbar Al-Usbo , 1978, Jordan, Arabic",
+     "",
+     24
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1930JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1930, Jordan, Arabic",
+     "",
+     9
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "001MahabhashyaI",
+     "001 Mahabhashya I",
+     "1992",
+     660
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2023-12",
+     "Inzozi - December 2023-February 2024",
+     "2023",
+     92
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937070801",
+     "North China Daily News - 1937-07-08",
+     "1937",
+     18
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.07",
+     "臺灣日日新報 1932.01.07",
+     "1932",
+     12
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-06",
+     "Prime - June 2017",
+     "2017",
+     120
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00008",
+     "Il Popolo Romano 1890 00008",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247082_mpeg21",
+     "Amsterdamse courant 12-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "002BodhisattvaDoctrineInBuddhistSanskritLiterature1932HARDAYALMLBD",
+     "002 Bodhisattva Doctrine In Buddhist Sanskrit Literature 1932 HAR DAYAL MLBD",
+     "",
+     410
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-16",
+     "Fulcrum - Edition 16 - July 2025",
+     "2025",
+     68
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172591_mpeg21",
+     "Vriesche courant 01-07-1806",
+     "1806",
+     2
+    ],
+    [
+     "la-jornada",
+     "la-jornada-15",
+     "La Jornada. Edición № 15 de 28 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "01-alphabetchart",
+     "01 Alphabetchart",
+     "",
+     1
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-89",
+     "flysolomons - Issue 89 (2024)",
+     "2024",
+     27
+    ],
+    [
+     "the-japan-weekly-mail-user-uploads",
+     "jwm-bound-1879.1-4",
+     "The Japan Weekly Mail 1879.1-4",
+     "1879",
+     553
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2019-03",
+     "Altitude - March-April 2019",
+     "2019",
+     100
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no15",
+     "Lachyn No. 15 (December 2016)",
+     "2016",
+     46
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1979JordanArabic",
+     "Akhbar Al-Usbo , 1979, Jordan, Arabic",
+     "",
+     24
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1931JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1931, Jordan, Arabic",
+     "",
+     9
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "018.SriSvacchandaTantra1ParamhansaMishra",
+     "018. Sri Svacchanda Tantra 1 Paramhansa Mishra",
+     "",
+     440
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2017-1",
+     "Uzbekistan Airways Inflight Magazine - No. 1, 2017",
+     "2017",
+     148
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937071601",
+     "North China Daily News - 1937-07-16",
+     "1937",
+     17
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_014",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 14",
+     "1894",
+     4
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "019.SriSvacchandaTantra2ParamhansaMishra",
+     "019. Sri Svacchanda Tantra 2 Paramhansa Mishra",
+     "",
+     425
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2022-01",
+     "Tengri - January-February 2022 - No. 95",
+     "2022",
+     78
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.08",
+     "臺灣日日新報 1932.01.08",
+     "1932",
+     12
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-11",
+     "20 Minutes Edition France 2012-01-11",
+     "2012",
+     24
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2017-02",
+     "Inflight Magazine - 2017 - Issue 02",
+     "2017",
+     68
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00009",
+     "Il Popolo Romano 1890 00009",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247083_mpeg21",
+     "Amsterdamse courant 15-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "01BhaginiNiveditaMuktiprana",
+     "01.Bhagini Nivedita (Muktiprana)",
+     "",
+     503
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-19",
+     "Atlas News - No. 19 - March 2006",
+     "2006",
+     2
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172592_mpeg21",
+     "Vriesche courant 03-07-1806",
+     "1806",
+     2
+    ],
+    [
+     "la-jornada",
+     "la-jornada-16",
+     "La Jornada. Edición № 16 de 29 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "01WonhyoWeb",
+     "01 Wonhyo Web",
+     "",
+     370
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-hamila-duty-free-2023-01",
+     "HAMILA Duty Free - January 2023",
+     "2023",
+     60
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n008_apr",
+     "La belga sonorilo - Numero 008, Aprilo (1903)",
+     "",
+     12
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2016-09",
+     "Aakash Bhairab - Vol. 35, No. 2 - Ashwin-Kartik 2073 (September-October 2016)",
+     "2016",
+     8
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "01_20200222",
+     "Shiksha शिक्षा",
+     "",
+     10
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2023-q1",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q1 2023",
+     "2023",
+     23
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2024-03",
+     "Inzozi - March-May 2024",
+     "2024",
+     92
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-07",
+     "Prime - July 2017",
+     "2017",
+     120
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "01_20200313_20200313_1916",
+     "Samveda Prapathaka",
+     "",
+     22
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.29e",
+     "朝鮮日報 1920.06.29e",
+     "1920",
+     4
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-17",
+     "Fulcrum - Edition 17 - October 2025",
+     "2025",
+     68
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-90",
+     "flysolomons - Issue 90 (2024)",
+     "2024",
+     27
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "01bhakkarudd2018",
+     "01bhakkarudd 2018",
+     "",
+     2
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.9-2017",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.9, 2017 (740)",
+     "2017",
+     23
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no16",
+     "Lachyn No. 16 (March 2017)",
+     "2017",
+     42
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2017-2",
+     "Uzbekistan Airways Inflight Magazine - No. 2, 2017",
+     "2017",
+     148
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "01shreemadbhagawatamahapuranammobole20732ndbychiranjibikhatiwada",
+     "01 Shreemad Bhagavad Mahapuranam by ck",
+     "2019",
+     1821
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-20",
+     "Twiga - January-March 2024 - Issue 20",
+     "2024",
+     68
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2022-03",
+     "Tengri - March-April 2022 - No. 96",
+     "2022",
+     79
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2018-01",
+     "Inflight Magazine - 2018 - Issue 01",
+     "2018",
+     35
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02.EncycReligEthics.v2.ArtBun.Hastings.Selbie.1910.1",
+     "02. Encyc Relig Ethics.v 2. Art Bun. Hastings. Selbie. 1910.[ 1]",
+     "",
+     933
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2024-03",
+     "Nkwazi - March-April 2024 - Issue 68",
+     "2024",
+     108
+    ],
+    [
+     "the-japan-weekly-mail-user-uploads",
+     "jwm-bound-1879.5-8",
+     "The Japan Weekly Mail 1879.5-8",
+     "1879",
+     630
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2019-05",
+     "Altitude - May-June 2019",
+     "2019",
+     124
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "020.SriSvacchandaTantra3ParamhansaMishra",
+     "020. Sri Svacchanda Tantra 3 Paramhansa Mishra",
+     "",
+     478
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-166",
+     "Austral - December 2024-January 2025 - No. 166",
+     "2024",
+     108
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1980JordanArabic",
+     "Akhbar Al-Usbo , 1980, Jordan, Arabic",
+     "",
+     24
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1932JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1932, Jordan, Arabic",
+     "",
+     19
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "0200305_2117",
+     "चाणक्यसूत्राणि",
+     "",
+     692
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD17",
+     "Crónicas de la Diversidad N.º 17 – Mayo 2021 – De tritones y princesas",
+     "",
+     52
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937071701",
+     "North China Daily News - 1937-07-17",
+     "1937",
+     18
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_015",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 15",
+     "1894",
+     4
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02003_20200305_1910",
+     "Atharvaveda 1",
+     "",
+     829
+    ],
+    [
+     "insurgencia-pmt",
+     "1976-revista-012",
+     "1976 - Insurgencia Popular 12 - Abril",
+     "1976",
+     8
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.09",
+     "臺灣日日新報 1932.01.09",
+     "1932",
+     16
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-12",
+     "20 Minutes Edition France 2012-01-12",
+     "2012",
+     16
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02003_20200305_1927",
+     "Atharvaveda 2",
+     "",
+     752
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2014-09",
+     "Caribbean Beat - September/October 2014 - No. 129",
+     "2014",
+     100
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00010",
+     "Il Popolo Romano 1890 00010",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247084_mpeg21",
+     "Amsterdamse courant 17-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "021.SriSvacchandaTantra4ParamhansaMishra",
+     "021. Sri Svacchanda Tantra 4 Paramhansa Mishra",
+     "",
+     512
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_013",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 13",
+     "1894",
+     4
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172593_mpeg21",
+     "Vriesche courant 05-07-1806",
+     "1806",
+     4
+    ],
+    [
+     "la-jornada",
+     "la-jornada-17",
+     "La Jornada. Edición № 17 de 30 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "022.SriSvacchandaTantra5ParamhansaMishra",
+     "022. Sri Svacchanda Tantra 5 Paramhansa Mishra",
+     "",
+     328
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-10",
+     "20 Minutes Edition France 2012-01-10",
+     "2012",
+     16
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n009_maj",
+     "La belga sonorilo - Numero 009, Majo (1903)",
+     "",
+     16
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2016-11",
+     "Aakash Bhairab - Vol. 35, No. 3 - Mangsir-Poush 2073 (November-December 2016)",
+     "2016",
+     8
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "023.SvachchandaTantraIRadheshyamChaturvedi",
+     "023. Svachchanda Tantra I Radheshyam Chaturvedi",
+     "",
+     399
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110412_0026",
+     "Diario de Valencia 1911-04-12",
+     "1911",
+     4
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2024-06",
+     "Inzozi - June-August 2024",
+     "2024",
+     92
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-08",
+     "Prime - August 2017",
+     "2017",
+     120
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "024.SvachchandaTantraIIRadheshyamChaturvedi",
+     "024. Svachchanda Tantra II Radheshyam Chaturvedi",
+     "",
+     511
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol10dno6nov1915",
+     "Philippine Journal of Science",
+     "1915",
+     105
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-18",
+     "Fulcrum - Edition 18 - January 2026",
+     "2026",
+     68
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-91",
+     "flysolomons - Issue 91 (2024)",
+     "2024",
+     31
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "025.PratyabhijnaHridayam1",
+     "025. Pratyabhijna Hridayam 1",
+     "",
+     178
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_51_April-June1972_8472",
+     "Mozambique Revolution Number: 51 [April - June 1972]",
+     "",
+     32
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no17",
+     "Lachyn No. 17 (June 2017)",
+     "2017",
+     48
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2017-3",
+     "Uzbekistan Airways Inflight Magazine - No. 3, 2017",
+     "2017",
+     147
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "026.PratyabhijnaHridayam2",
+     "026. Pratyabhijna Hridayam 2",
+     "",
+     154
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-06-05",
+     "Vietnam Courier: June 5, 1967 (no. 113)",
+     "1967",
+     5
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2022-07",
+     "Tengri - July-August 2022 - No. 98",
+     "2022",
+     77
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2018-02",
+     "Inflight Magazine - 2018 - Issue 02",
+     "2018",
+     33
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "027.PratyabhijnaHridayam3",
+     "027. Pratyabhijna Hridayam 3",
+     "",
+     108
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2018.12.19",
+     "Haïti Liberté 12.24 (2018 déc 19-25)",
+     "",
+     20
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2019-07",
+     "Altitude - July-August 2019",
+     "2019",
+     67
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "028.PratyabhijnaHridayaVishalPrasadTripathi",
+     "028. Pratyabhijna Hridaya Vishal Prasad Tripathi",
+     "",
+     178
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19300509",
+     "China Mail 1930-05-09",
+     "1930",
+     12
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1981JordanArabic",
+     "Akhbar Al-Usbo , 1981, Jordan, Arabic",
+     "",
+     24
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1933JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1933, Jordan, Arabic",
+     "",
+     28
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "029.IshwarPratyabhijnaVimarshiniAcharyaKrishnanandaSagar",
+     "029. Ishwar Pratyabhijna Vimarshini Acharya Krishnananda Sagar",
+     "",
+     343
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_033",
+     "Boletín Histórico del Ejército Uruguay 033",
+     "",
+     108
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937071801",
+     "North China Daily News - 1937-07-18",
+     "1937",
+     34
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_016",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 16",
+     "1894",
+     4
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02BharathiyadharsenerhitihasVol1",
+     "02.Bharathiya dharsener hitihas Vol 1",
+     "17",
+     353
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_017",
+     "Gazeta Krakowska. 1796, nr 17",
+     "1796",
+     8
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.10",
+     "臺灣日日新報 1932.01.10",
+     "1932",
+     12
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-13",
+     "20 Minutes Edition France 2012-01-13",
+     "2012",
+     16
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02BharathiyadharsenerhitihasVol2",
+     "02.Bharathiya dharsener hitihas Vol 2",
+     "2024",
+     628
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-ii-nr.-27-6-ianuarie-1936",
+     "Romania Crestina Anul II, Nr. 27, 6 Ianuarie 1936",
+     "",
+     4
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00011",
+     "Il Popolo Romano 1890 00011",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247085_mpeg21",
+     "Amsterdamse courant 19-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02BuddherJibanOBani",
+     "02.Buddher Jiban O Bani",
+     "",
+     167
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2023-11-sharjah",
+     "Nawras - November 2023 (Sharjah edition)",
+     "2023",
+     57
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172594_mpeg21",
+     "Vriesche courant 08-07-1806",
+     "1806",
+     2
+    ],
+    [
+     "la-jornada",
+     "la-jornada-18",
+     "La Jornada. Edición № 18 de 31 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02ChinulWeb",
+     "02 Chinul Web",
+     "",
+     478
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_012_0558",
+     "هفته‌نامه نسیم جنوب، سال دوازدهم، شماره ۵۵۸، ۲۵ مرداد ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n010_jun",
+     "La belga sonorilo - Numero 010, Junio (1903)",
+     "",
+     12
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2017-01",
+     "Aakash Bhairab - Vol. 35, No. 4 - Magh-Falgun 2073 (January-February 2017)",
+     "2017",
+     8
+    ],
+    [
+     "booksbylanguage_sanskrit",
+     "02SriChaitanyabhagavat",
+     "02.Sri Chaitanyabhagavat (full)",
+     "",
+     1355
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -48624,6 +49576,12 @@
   "jwm-bound-1874": 1798309782,
   "jwm-bound-1875": 1798309782,
   "jwm-bound-1876": 1798309782,
-  "jwm-bound-1877": 1798309782
+  "jwm-bound-1877": 1798309782,
+  "00000003_201711": 1798310979,
+  "jwm-bound-1878": 1798310979,
+  "002.17032019Sesi1SyarhAlManzhumahAlLamiyyahNazhm14": 1798310979,
+  "01.EncyReligEthics.v1.AArt.Hastings.Selbie.1908.1": 1798310979,
+  "01AvyayeeBhavaCompounds": 1798310979,
+  "jwm-bound-1879.9-12": 1795805379
  }
 }
