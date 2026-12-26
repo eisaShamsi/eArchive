@@ -219,7 +219,29 @@ function rows(data, world) {
     const volumes = parts
       .flatMap((p) => p.volumes)
       .filter(([id]) => id === key);
-    if (volumes.length)
+    if (key === "bombay" && Array.isArray(b.relatedIds)) {
+      const pages = new Map(volumes.map(([, id, , , n]) => [id, n]));
+      for (const [id, guide] of Object.entries(data.guides))
+        pages.set(id, guide.pages);
+      const indexed = [...new Set(b.relatedIds)].filter((id) => pages.has(id));
+      add(
+        "بومباي · النصوص داخل المجلدات والأدلة",
+        url,
+        fmt(indexed.reduce((sum, id) => sum + pages.get(id), 0)) +
+          " صفحة مصوّرة معالجة · تُحسب كل نسخة مرتبطة مرّة واحدة إذا أمكن البحث داخلها، وقد تخلو بعض الصفحات من النص.",
+        {
+          count: indexed.length,
+          total: b.relatedIds.length,
+          updated: [
+            parts.at(-1)?.updated,
+            ...Object.values(data.guides).map((g) => g.updated),
+          ]
+            .filter(Boolean)
+            .sort()
+            .at(-1),
+        },
+      );
+    } else if (volumes.length)
       add(
         label,
         url,

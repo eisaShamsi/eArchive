@@ -190,6 +190,15 @@ const spellings = new Map(
   ].flatMap((group) => group.map((word) => [word, group])),
 );
 const textBase = base.replace("/catalogues/", "/text-index/");
+// Most IA scans use the page reader. Some have only a PDF or numbered text files.
+function pageLink(key, pos, file) {
+  const base = "https://archive.org/download/" + key + "/";
+  if (typeof file === "string" && /^[\w. -]+\.pdf$/i.test(file))
+    return base + encodeURIComponent(file) + "#page=" + (pos + 1);
+  if (file === "TXT/OOOO" || file === "TXT/0000")
+    return base + file + String(pos + 1).padStart(4, "0") + ".txt";
+  return "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up";
+}
 async function fullText(cursor, query, signal, allowed, laws = false) {
   const root = laws
     ? base.replace("/catalogues/", "/country-index/")
@@ -272,7 +281,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
   const docs = new Map();
   const rows = await mapLimit(
     hits.slice(0, 30),
-    async ([[source, key, title, year], pos]) => {
+    async ([[source, key, title, year, , file], pos]) => {
       if (!/^[\w.-]+$/.test(key)) throw Error("invalid key");
       if (laws) {
         return {
@@ -309,7 +318,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
         };
       }
       return {
-        title: "صورة " + (pos + 1) + " · " + title,
+        title: (file ? "صفحة " : "صورة ") + (pos + 1) + " · " + title,
         year,
         category: "صفحة من مجلد",
         source:
@@ -318,8 +327,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
           " · نصوص النسخ الرقمية",
         summary:
           "تطابق في النص المستخرج آليًا من الصورة. تحقّق من الأصل لاحتمال وجود أخطاء في القراءة أو اختلاف ترقيم الصفحات.",
-        url:
-          "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up",
+        url: pageLink(key, pos, file),
       };
     },
   );

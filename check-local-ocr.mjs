@@ -69,3 +69,35 @@ for (const [source, word, key] of [
   );
   assert.ok(result.rows.some((row) => row.url.includes(key)));
 }
+for (const [source, word, link] of [
+  [
+    "jprs-reports-near-east-north-africa",
+    "dubai abu dhabi",
+    "details/jprs-report_jprs-81769/page/n37/mode/1up",
+  ],
+  ["bombay", "karachi badin", "download/dli.ministry.08910/SR241.pdf#page=2"],
+  ["bombay", "gokak dharwar", "download/dli.ministry.21467/SR138.pdf#page=2"],
+  [
+    "bombay",
+    "historical summary protection",
+    "download/ReportOnTheAdministrationOfTheBombayPresidencyForTheYear191920/TXT/00000005.txt",
+  ],
+  [
+    "bombay",
+    "gazette impetus objects",
+    "download/BombayGovernmentGazettePartV/TXT/OOOO0005.txt",
+  ],
+]) {
+  const result = await expanded(
+    { kind: "fulltext" },
+    word,
+    new AbortController().signal,
+    { allowed: new Set([source]) },
+    (s) => s,
+    new Map(),
+  );
+  assert.ok(
+    result.rows.some((r) => r.url === "https://archive.org/" + link),
+    word,
+  );
+}

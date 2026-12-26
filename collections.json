@@ -155,5 +155,12 @@
   "revista-caras-y-caretas-argentina":["مجلة كاراس إي كاريتاس الأرجنتينية","AR","magazine"],
   "persian-literature-gems":["مجموعة الأدب الفارسي",""],
   "jpn-brochures":["كتيبات السفر اليابانية","JP"],
+  "jprs-reports-near-east-north-africa":["ترجمات وتقارير الشرق الأدنى وشمال إفريقيا · JPRS","US","report"],
+  "colonial-office-gb-publications":["منشورات وزارة المستعمرات البريطانية","GB","government"],
+  "pakistan-first-constituent-assembly-debates":["محاضر مناقشات الجمعية التأسيسية الأولى لباكستان","PK","government"],
+  "british-india-and-burma":["وثائق وتاريخ الهند البريطانية وبورما","IN"],
+  "jprs-reports-sub-saharan-africa":["ترجمات وتقارير إفريقيا جنوب الصحراء · JPRS","US","report"],
+  "philippinejournalscience":["المجلة الفلبينية للعلوم · Philippine Journal of Science","PH","magazine"],
+  "fbis-reports-east-europe":["تقارير رصد الإذاعات الأجنبية · أوروبا الشرقية FBIS","US","report"],
   "ebooks":["مشروع غوتنبرغ · Project Gutenberg","US","ebook","catalogue"]
 }

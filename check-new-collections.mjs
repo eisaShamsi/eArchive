@@ -46,3 +46,21 @@ assert.ok(
 const news = await lookup("newspaper", "minbao");
 assert.ok(news.length && news.every((b) => b.format === "newspaper"));
 console.log(books[0].url, news[0].url);
+for (const [scope, query, key] of [
+  ["government", "Constituent Assembly of Pakistan Debates", "CAPD_I_1"],
+  ["magazine", "Philippine Journal of Science", "pjs00317683index1971to1975"],
+  [
+    "report",
+    "Translations on Near East and North Africa 1806",
+    "jprs-report_jprs-71287",
+  ],
+]) {
+  const records = await lookup(scope, query);
+  assert.ok(
+    records.some(
+      (r) =>
+        r.format === scope && r.url === "https://archive.org/details/" + key,
+    ),
+    key,
+  );
+}

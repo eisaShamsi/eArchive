@@ -559,7 +559,171 @@
    ],
    "updated": "2026-12-25",
    "shards": 32
+  },
+  {
+   "name": "part-local-7",
+   "volumes": [
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-71287",
+     "Translations on Near East and North Africa No. 1806",
+     "1978",
+     166
+    ],
+    [
+     "colonial-office-gb-publications",
+     "accounts-papers-1851-vol15-h.-lords",
+     "Accounts and Papers 1851 [British Parliament] Volume 15. House of Lords. State Correspondence for multiple countries including Borneo (5 items)",
+     "1851",
+     605
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_I_1",
+     "Constituent Assembly of Pakistan Debates - Vol I - No. 1",
+     "1947",
+     12
+    ],
+    [
+     "british-india-and-burma",
+     "0-title-navvies",
+     "Navvies to the Fourteenth Army [A transcription, 1947, Assam India]",
+     "1947",
+     1
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_bis-afr-93-125",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1993",
+     35
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683index1971to1975",
+     "Philippine Journal of Science",
+     "1980",
+     50
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176901_0065",
+     "FBIS Daily Report: East Europe, No. 051, 15 March 1990",
+     "1990",
+     79
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73812",
+     "Near East/North Africa Report No. 1992",
+     "1979",
+     113
+    ],
+    [
+     "colonial-office-gb-publications",
+     "acctislandantigua",
+     "A brief account of the island of Antigua, together with the customs and manners of its inhabitants, as well white as black ... In letters to a friend. Written in the years 1786, 1787, 1788 [1789]",
+     "1789",
+     100
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_I_2",
+     "Constituent Assembly of Pakistan Debates - Vol I - No. 2",
+     "1947",
+     27
+    ],
+    [
+     "british-india-and-burma",
+     "102ndregimentfootraikes",
+     "Services of the 102nd Regiment of Foot (Royal Madras Fusiliers), from 1842 to the present time, being a sequel to the “Services of the Madras European Regiment, by a Staff Officer,” etc [1867, British Army]",
+     "1867",
+     81
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afk-89-139",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     34
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683monographno16dec1985",
+     "Philippine Journal of Science",
+     "1985",
+     143
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176901_0066",
+     "FBIS Daily Report: East Europe, No. 051, 15 March 1990",
+     "1990",
+     79
+    ],
+    [
+     "british-india-and-burma",
+     "103rd-royalbombayfusiliers",
+     "Historical Records of the 103rd Royal Bombay Fusiliers [c 1875. Previously 1st Bombay (European) Fusiliers]",
+     "1876",
+     129
+    ],
+    [
+     "british-india-and-burma",
+     "24colouredviewsindiantroopship",
+     "24 coloured views of H.M. Indian Troop-Ship to Bombay & back [1885]",
+     "1885",
+     17
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-81769",
+     "Near East/North Africa Report Status of Women in Persian Gulf Countries No. 2620",
+     "1982",
+     91
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-8",
+   "volumes": [
+    [
+     "bombay",
+     "BombayGovernmentGazettePartV",
+     "BOMBAY GOVERNMENT GAZETTE PART-V",
+     "1957",
+     893,
+     "TXT/OOOO"
+    ],
+    [
+     "bombay",
+     "dli.ministry.08910",
+     "A.D. dettlrment of Badin taluba",
+     "1886",
+     30,
+     "SR241.pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.21467",
+     "Report on the revision settlement of the old Gokak taluka of the Belgaum collectorate, 1880-81",
+     "1881",
+     30,
+     "SR138.pdf"
+    ],
+    [
+     "bombay",
+     "ReportOnTheAdministrationOfTheBombayPresidencyForTheYear191920",
+     "REPORT ON THE ADMINISTRATION OF THE BOMBAY PRESIDENCY FOR THE YEAR 1919-20",
+     "1921",
+     191,
+     "TXT/0000"
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
- ],
- "checked": {}
+ ]
 }

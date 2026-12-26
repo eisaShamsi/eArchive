@@ -84,7 +84,7 @@ def india(out, cache):
     pack(out/'bombay.bin', rows)
     return dict(official=len(official), related=len(seen), updated=today(),
                 officialSeconds=round(official_seconds,4), relatedSeconds=round(time.monotonic()-started,4),
-                relatedTotal=data['numFound'])
+                relatedTotal=data['numFound'], relatedIds=sorted(seen))
 
 
 def today():
@@ -192,4 +192,4 @@ if __name__ == '__main__':
     if args.source != 'bombay':
         info['british'] = catalogue(args.path,info.get('british',{}),args.pages,args.cache)
     target.write_text(json.dumps(info,indent=2)+'\n')
-    print(info)
+    print("Updated", args.source, "in", target)

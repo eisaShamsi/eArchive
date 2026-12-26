@@ -44,12 +44,14 @@ def download(key, diplomatic):
     if diplomatic:
         return fetch('https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/'+key+'.xml',binary=True)
     meta = json.loads(fetch('https://archive.org/metadata/'+key))
-    if meta['metadata'].get('access-restricted-item') in (True, 'true'):
+    if str(meta['metadata'].get('access-restricted-item')).lower() == 'true':
         return None
-    file = next((f for f in meta['files'] if f['name'].endswith('_djvu.xml') and not f.get('private')), None)
-    if not file or not re.fullmatch(r'[\w. -]+',file['name']) or int(file['size'])>90000000:
+    # A filename can include punctuation. Keep it a single encoded path segment.
+    file = next((f for f in meta['files'] if not f.get('private')
+                 and re.fullmatch(r'[^/\\\x00-\x1f\x7f]+_djvu\.xml', f['name'], re.I)), None)
+    if not file or not 0 < int(file['size']) <= 90000000:
         return None
-    xml = fetch('https://archive.org/download/'+key+'/'+quote(file['name']),binary=True)
+    xml = fetch('https://archive.org/download/'+key+'/'+quote(file['name'], safe=''),binary=True)
     if len(xml)!=int(file['size']):
         raise ValueError('short OCR')
     return xml
@@ -65,11 +67,11 @@ def candidates(data):
             yield source,key,title,year
 
 
-def international(coverage=None):
+def international(coverage=None, snapshot=None):
     # Interleave collections so one large library cannot stall the others.
     groups = defaultdict(list)
     config = json.loads(Path("collections.json").read_text())
-    for source,key,title,_,year,*_ in unpack(Path("public/indices/international.bin")):
+    for source,key,title,_,year,*_ in unpack(snapshot or Path("public/indices/international.bin")):
         if source in config and (len(config[source]) < 4 or config[source][3] == "texts"):
             groups[source].append((source,key,title,year))
     # Give unrepresented collections a turn before the per-run cap is reached.
@@ -109,9 +111,11 @@ def run(out, data, cache=None):
     now=int(time.time())
     queues=defaultdict(list)
     coverage = Counter(v[0] for part in meta['parts'] for v in part['volumes'])
-    for source,key,title,year in chain(candidates(data), international(coverage)):
+    cached_keys = {p.stem for p in cache.glob('*.xml')} if cache else None
+    snapshot = data/'international-v2.bin'
+    for source,key,title,year in chain(candidates(data), international(coverage, snapshot if snapshot.exists() else None)):
         if not re.fullmatch(r'[\w.-]+',key) or key in known: continue
-        if cache and not (cache/(key+'.xml')).exists(): continue
+        if cached_keys is not None and key not in cached_keys: continue
         if meta['checked'].get(key,0)>now-30*86400: continue
         known.add(key)
         group = source if source in ('frUS', 'bombay') else 'international'
@@ -123,7 +127,8 @@ def run(out, data, cache=None):
         buckets=[defaultdict(list) for _ in range(SHARDS)]
         volumes=[]
         size=0
-        limit = 200 if group == 'bombay' else 60 if group == 'frUS' else 24
+        # Use idle capacity for other collections after the Bombay queue drains.
+        limit = 200 if group == 'bombay' else 60 if group == 'frUS' else (24 if queues.get('bombay') else 72)
         cap = 950000000 if group == 'bombay' else 350000000
         for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline):
             if time.monotonic()>deadline or size>cap: break

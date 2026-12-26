@@ -18,12 +18,17 @@ jobs:
         with:
           ref: text-index
           path: text-data
-      - name: Load current Bombay volume list
+      - name: Load current Bombay and international volume lists
         run: |
           mkdir lists
           for file in guides.json bombay.bin; do
             curl -fsSL --retry 3 "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/$file" -o "lists/$file"
           done
+          if curl -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/international-v2.bin" -o lists/latest.gz && gzip -t lists/latest.gz; then
+            mv lists/latest.gz lists/international-v2.bin
+          else
+            echo "::warning::Using packaged international list"
+          fi
       - name: Index available pages and diplomatic documents
         run: python3 update_text.py text-data lists
       - name: Publish token indexes and coverage
