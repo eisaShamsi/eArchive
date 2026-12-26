@@ -423,6 +423,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 98.94
+  },
+  {
+   "name": "set-53",
+   "source": "booksbylanguage_russian",
+   "count": 39999,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 69.26
   }
  ],
  "sources": {
@@ -639,10 +647,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_russian": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjMtMTk4MiJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InBvcG92a3NnZ29maXRzZXJ5b2NoZXJraXBhcml6aDE5MzgifV0=",
    "done": false,
    "total": 82185,
-   "count": 20000,
+   "count": 59999,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -679,5 +687,5 @@
    "excludedAds": 0
   }
  },
- "turn": 27
+ "turn": 28
 }
