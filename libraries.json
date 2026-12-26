@@ -351,6 +351,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 66.59
+  },
+  {
+   "name": "set-44",
+   "source": "booksbylanguage_spanish",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 66.15
   }
  ],
  "sources": {
@@ -540,10 +548,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_spanish": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkZvbGxldG9fY2l0YXNCYWt1bmluWUxhc0FydGVzIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImVucmlxX2NpZGNhbXBfYmRjZGNhcnZhbGhvXzE3MTMifV0=",
    "done": false,
    "total": 110118,
-   "count": 20000,
+   "count": 60000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -604,5 +612,5 @@
    "excludedAds": 0
   }
  },
- "turn": 21
+ "turn": 25
 }
