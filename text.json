@@ -26950,6 +26950,174 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-95",
+   "volumes": [
+    [
+     "toronto",
+     "31761116536343",
+     "PROCEEDINGS OF CANADA PARLIAMENT SENATE STANDING COMMITTEE ON BANKING, TRADE AND COMMERCE",
+     "",
+     618
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_arquitecturas_emergentes_en_el_alto_el_fenomeno_estetico_como_integracion_cultural",
+     "Arquitecturas emergentes en El Alto : el fenómeno estético como integración cultural",
+     "2010",
+     196
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_124_S8_L7_1925",
+     "Geographia Americae; with an account of the Delaware Indians, based on surveys and notes made in 1654-1656",
+     "1925",
+     568
+    ],
+    [
+     "govph",
+     "ExecutiveOrderNos.4494-1927",
+     "Executive Order Nos. 44-94 (1927)",
+     "1927",
+     98
+    ],
+    [
+     "toronto",
+     "31761116536350",
+     "PROCEEDINGS OF CANADA PARLIAMENT SENATE STANDING COMMITTEE ON BANKING, TRADE AND COMMERCE",
+     "",
+     584
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jprs-js1-88-001",
+     "Science and Technology Japan",
+     "1988",
+     91
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_autonomias_indigenas_construccion_de_nacion_y_fortalecimiento_del_estado",
+     "Autonomías indígenas, construcción de nación y fortalecimiento del Estado : estudios de caso en las regiones Norte de Potosí, guaraní del Isoso y kallawaya",
+     "2008",
+     220
+    ],
+    [
+     "toronto",
+     "31761116536368",
+     "PROCEEDINGS OF CANADA PARLIAMENT SENATE STANDING COMMITTEE ON BANKING, TRADE AND COMMERCE",
+     "",
+     608
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_125_T8_1897",
+     "Across the sub-Arctic of Canada : a journey of 3,200 miles by canoe and snowshoe through the barren lands",
+     "1897",
+     316
+    ],
+    [
+     "govph",
+     "ExecutiveOrderNos.95148-1928",
+     "Executive Order Nos. 95-148 (1928)",
+     "1928",
+     100
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jprs-jst-86-001",
+     "Japan Report Science and Technology",
+     "1986",
+     60
+    ],
+    [
+     "toronto",
+     "31761116536376",
+     "PROCEEDINGS OF CANADA PARLIAMENT SENATE STANDING COMMITTEE ON BANKING, TRADE AND COMMERCE",
+     "",
+     528
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.1019",
+     "Report On Wards And Attached Estates In The Lower Provinces For The Year 1874-75",
+     "1876",
+     291
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.assembly.105.3_105__1953__vol_VIII",
+     "Assembly Proceedings: Official Report: West Bengal Legislative Assembly 1953 VIII",
+     "1953",
+     735
+    ],
+    [
+     "saiab",
+     "smithiana1200sout_0",
+     "Smithiana: A review of the Cardinalfisches (Perciformes: Apogonidae) of the Red Sea. Volume 1. January 2003.",
+     "2003",
+     60
+    ],
+    [
+     "toronto",
+     "31761116536384",
+     "PROCEEDINGS OF CANADA PARLIAMENT SENATE STANDING COMMITTEE ON BANKING, TRADE AND COMMERCE",
+     "",
+     556
+    ],
+    [
+     "starr",
+     "ajongyugokwon18018800",
+     "Ajong yugo : kwon 1-8",
+     "1796",
+     151
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "22-marzo-il-1848-05_202306",
+     "22 Marzo (Il) 1848-05",
+     "1848",
+     148
+    ],
+    [
+     "toronto",
+     "31761116536392",
+     "PROCEEDINGS OF CANADA PARLIAMENT SENATE STANDING COMMITTEE ON BANKING, TRADE AND COMMERCE",
+     "",
+     650
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_beneficiado_en_seco_de_la_quinua_proyecto_de_prefactibilidad_para_el_beneficio_en_seco_de_quinu",
+     "Beneficiado en seco de la quinua : proyecto de prefactibilidad para el beneficiado en seco de quinua con un lecho tipo surtidor",
+     "2011",
+     171
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_128.3_L6_T5_1809",
+     "The travels of Capts. Lewis and Clarke from St. Louis, by way of the Missouri and Columbia rivers, to the Pacific ocean : performed in the years...",
+     "1809",
+     336
+    ],
+    [
+     "govph",
+     "ExecutiveOrderNos171-1922",
+     "1922 Executive Orders",
+     "1923",
+     124
+    ],
+    [
+     "toronto",
+     "31761116536400",
+     "PROCEEDINGS OF CANADA PARLIAMENT SENATE STANDING COMMITTEE ON BANKING, TRADE AND COMMERCE",
+     "",
+     722
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -27171,6 +27339,8 @@
   "00000037": 1798264244,
   "1-lawrence-reconstruction-0001": 1798264244,
   "1-myers-impeachment-0001": 1798264244,
-  "1-wright-justice-all-men-0001": 1798264244
+  "1-wright-justice-all-men-0001": 1798264244,
+  "10157106-0016": 1798266567,
+  "10543560-0006": 1798266567
  }
 }
