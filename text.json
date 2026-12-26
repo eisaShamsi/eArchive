@@ -24436,6 +24436,181 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-83",
+   "volumes": [
+    [
+     "muslim-world-manuscripts",
+     "ldpd_13604121_000",
+     "Badīʻ al-ḥisāb",
+     "1851",
+     164
+    ],
+    [
+     "bplmedmss",
+     "lasfera00dati",
+     "[La sfera]",
+     "1484",
+     60
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0007",
+     "micro_IABDRC0001_0007",
+     "",
+     731
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_0385_d_0972",
+     "balabhagavatamu",
+     "",
+     148
+    ],
+    [
+     "Bali",
+     "adigama-03",
+     "Adigama 03",
+     "",
+     18
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "cherie_202012",
+     "Chérie",
+     "1884",
+     384
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-001101317-19369",
+     "Miss Helyett : opérette en trois actes",
+     "1890",
+     175
+    ],
+    [
+     "kingscollegelondon",
+     "b21291792",
+     "First report from the Committee on the State of Madhouses [electronic resource]",
+     "1815",
+     16
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis07unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     264
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00006",
+     "Maîtres de conférences et fonctionnaires.1869 -1871",
+     "",
+     260
+    ],
+    [
+     "nationalarchivesboston",
+     "1933williamhkenn00usci",
+     "1933. William H. Kennedy et al. -v- John M. Tammany, Jr., USCC-MA, Oct 1887 Equity",
+     "1887",
+     152
+    ],
+    [
+     "newjerseymaps",
+     "nj-east-coast-greenway",
+     "New Jersey East Coast Greenway Multi-Use Trail Guide",
+     "2008",
+     38
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1016874",
+     "Edison Patent 1016874",
+     "1911",
+     4
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-06-12-01",
+     "Government Gazette British Columbia - Part II Regulations (June 12, 1958)",
+     "1958",
+     18
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1904onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1904",
+     "1906",
+     272
+    ],
+    [
+     "wwi-pamphlets",
+     "agreementbetween00ingrea",
+     "Agreement between the British and Ottoman governments respecting prisoners of war and civilians ...",
+     "",
+     16
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-ARUBAPOST-1944-06-06",
+     "Aruba Post (June 6, 1944; D-Day)",
+     "1944",
+     1
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofandrew1908andr_0",
+     "[Journal of the Andrew Hicks (Bark), out of New Bedford, Mass., mastered by Charles Albert Chace on a whaling voyage, 1908 Oct 14-1910 Aug 21]",
+     "1908",
+     78
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "125pacifichomesr00paci",
+     "125 Pacific homes ready-cut : California's choicest designs",
+     "1923",
+     164
+    ],
+    [
+     "slmtradecatalogues",
+     "AHM1136",
+     "Standard price list 7/46 of building trade commodities : metropolitan area of Sydney and district of Wollongong / issued by authority of The Associated Hardware Manufacturers of N.S.W. Limited",
+     "1946",
+     160
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti08stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1933",
+     "1933",
+     488
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturalsat00unit",
+     "Agricultural statistics",
+     "1939",
+     596
+    ],
+    [
+     "harwooddiaries",
+     "harwooddiaries2018hira",
+     "Harwood Diaries",
+     "",
+     560
+    ],
+    [
+     "Ila-thiell-letters",
+     "1951-10-09-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     5
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
