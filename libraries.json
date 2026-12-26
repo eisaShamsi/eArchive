@@ -375,6 +375,54 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 14.37
+  },
+  {
+   "name": "set-47",
+   "source": "booksbylanguage_arabic",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 98.16
+  },
+  {
+   "name": "set-48",
+   "source": "library_of_congress",
+   "count": 46478,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 141.66
+  },
+  {
+   "name": "set-49",
+   "source": "universallibrary",
+   "count": 59404,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 93.72
+  },
+  {
+   "name": "set-50",
+   "source": "booksbylanguage_chinese",
+   "count": 31627,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 57.83
+  },
+  {
+   "name": "set-51",
+   "source": "wellcomelibrary",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 119.78
+  },
+  {
+   "name": "set-52",
+   "source": "fedlink",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 98.94
   }
  ],
  "sources": {
@@ -387,10 +435,10 @@
    "excludedAds": 0
   },
   "library_of_congress": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InJhbmRtY25hbGx5Y29zd2UwMHdhZGUifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 166478,
-   "count": 120000,
+   "count": 166478,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -442,18 +490,20 @@
    "excludedAds": 0
   },
   "wellcomelibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyOTE5NjU1MyJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIzMDQxNTg2eF8wMDAxIn1d",
    "done": false,
    "total": 192578,
-   "count": 60000,
-   "updated": "2026-12-26"
+   "count": 120000,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   },
   "fedlink": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDMxMDUwNzcwMDAzIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDMxMzQ2ODUxIn1d",
    "done": false,
    "total": 393268,
-   "count": 60000,
-   "updated": "2026-12-26"
+   "count": 120000,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   },
   "americana": {
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkJBUlNfQW50ZW5uYV8yMDIwLTAyIn1d",
@@ -464,10 +514,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_arabic": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkFBbGV4YW5kcmluYS0wMzIxMDUifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkFBc2taYWQtMDE4MDAwMyJ9XQ==",
    "done": false,
    "total": 591360,
-   "count": 219919,
+   "count": 279919,
    "updated": "2026-12-26",
    "excludedAds": 15
   },
@@ -501,11 +551,12 @@
    "excludedAds": 0
   },
   "universallibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjA2MDYzMDE4LmNuIn1d",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 119425,
-   "count": 60000,
-   "updated": "2026-12-26"
+   "count": 119404,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   },
   "medicalheritagelibrary": {
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjM5MDAyMDEwOTE3NDM0Lm1lZC55YWxlLmVkdSJ9XQ==",
@@ -620,10 +671,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_chinese": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjNfMjAyNDA5MjRfMjAyNDA5MjQifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 36627,
-   "count": 5000,
+   "count": 36627,
    "updated": "2026-12-26",
    "excludedAds": 0
   }
