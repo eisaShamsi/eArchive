@@ -62251,6 +62251,1021 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-148",
+   "volumes": [
+    [
+     "booksbylanguage_arabic",
+     "waq4893",
+     "waq4893",
+     "",
+     368
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1904_n027_nov",
+     "La belga sonorilo - Numero 027, Novembro (1904)",
+     "",
+     15
+    ],
+    [
+     "carletonlibrary",
+     "alternateroutesj11alte",
+     "Alternate Routes: A Journal of Critical Social Research, Vol. 11, 1994",
+     "1994",
+     164
+    ],
+    [
+     "dulutl",
+     "allsortsconditi00besa",
+     "All sorts and conditions of men, an impossible story",
+     "1882",
+     456
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49012",
+     "waq49012",
+     "",
+     672
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2025-12",
+     "Aakash Bhairab - Vol. 45, No. 3 - Mangsir-Poush 2082 (December 2025-January 2026)",
+     "2025",
+     8
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv011p1lamb",
+     "Examination of innovations",
+     "1955",
+     24
+    ],
+    [
+     "pacifica",
+     "aprifolio79kpfkrich",
+     "KPFK folio",
+     "1960",
+     40
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49023",
+     "waq49023",
+     "",
+     598
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-solomons-79",
+     "Solomons - Issue 79 (2019)",
+     "2019",
+     55
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "anatomiephysiolo00dufo",
+     "Anatomie, physiologie et histoire naturelle des galéodes",
+     "1861",
+     138
+    ],
+    [
+     "johnmkellyrare",
+     "annalescatholiqu03pari",
+     "Annales catholiques : revue religieuse hebdomadaire de la France et de l'église",
+     "1871",
+     562
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49092",
+     "waq49092",
+     "",
+     224
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2019-03",
+     "Prime - March 2019",
+     "2019",
+     120
+    ],
+    [
+     "fanfulla",
+     "fanfulla-1878-06-images",
+     "Fanfulla 1878-06",
+     "1878",
+     111
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd1119_003",
+     "The Nationality of Married Women",
+     "1931",
+     24
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49146",
+     "waq49146",
+     "",
+     120
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no4",
+     "Lachyn No. 4 (October 2013)",
+     "2013",
+     60
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-017",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     20
+    ],
+    [
+     "lbiarchives",
+     "ahnentafeljulius1350unse",
+     "Ahnentafel Julius Sternberg",
+     "",
+     3
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49176",
+     "waq49176",
+     "",
+     142
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2024-summer",
+     "Uzbekistan Airways Inflight Magazine - Summer 2024 - No. 118",
+     "2024",
+     148
+    ],
+    [
+     "irishhistory",
+     "annalsofkingdomo05ocle_0",
+     "Annals of the kingdom of Ireland",
+     "1856",
+     636
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "abhandlungender241910knig",
+     "Abhandlungen der Mathematisch-Physikalischen Classe der Königlich Bayerischen Akademie der Wissenschaften",
+     "1832",
+     730
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49199",
+     "waq49199",
+     "",
+     104
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-la-gazelle-2015-07",
+     "La Gazelle - July-September 2015 - No. 61",
+     "2015",
+     106
+    ],
+    [
+     "smithsonian",
+     "1977environmenta00wash",
+     "1977 environmental monitoring and baseline data. Temperate studies, Rhode River, Maryland",
+     "1978",
+     294
+    ],
+    [
+     "bplill",
+     "accountoftrialon00math",
+     "An account of the trial, on 14th June, 1703, before the court of Queen's Bench, Dublin, of the Reverend Thomas Emlyn, : for a publication against the doctrine of the trinity ...",
+     "1839",
+     92
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49208",
+     "waq49208",
+     "",
+     2183
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.07.15e",
+     "朝鮮日報 1920.07.15e",
+     "1920",
+     4
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungendern31856natu",
+     "Abhandlungen der Naturforschenden Gesellschaft zu Halle",
+     "1853",
+     326
+    ],
+    [
+     "thomasfisherarabic",
+     "albahralrayiqala00unse",
+     "al-Bahr al-rayiq ala Sharh Kunuz al-daqaiq, al-juz al-thalith",
+     "",
+     1030
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49232",
+     "waq49232",
+     "",
+     62
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2026-09",
+     "Nkwazi - September-October 2026 - Issue 83",
+     "2026",
+     132
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1657",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 086-106, May 1980",
+     "1980",
+     57
+    ],
+    [
+     "jpn-brochures",
+     "10038_202402",
+     "万葉紀行あをによし奈良 おもたせ付き！～奈良（なら）ではの食を楽しむ旅～（吉野・洞川・十津川・天理・初瀬・多武峰・信貴山・法隆寺・奈良市内）",
+     "2024",
+     16
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49234",
+     "waq49234",
+     "",
+     302
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD33",
+     "Crónicas de la Diversidad N.º 33 – Abril 2023 – Lujuria poética: Gia Lujuria",
+     "",
+     74
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bermuda-blue-book-1948",
+     "Bermuda Blue Book 1948",
+     "1949",
+     285
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_IX_2",
+     "Constituent Assembly of Pakistan Debates - Vol IX - No. 2",
+     "1951",
+     35
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49266",
+     "waq49266",
+     "",
+     800
+    ],
+    [
+     "insurgencia-pmt",
+     "1976-revista-10",
+     "1976 - Insurgencia Popular 10 - Marzo",
+     "1976",
+     12
+    ],
+    [
+     "british-india-and-burma",
+     "1900-jusii-v29",
+     "Journal of the United Service Institution of India Volume 29, 1900",
+     "1900",
+     753
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-124",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     35
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49393",
+     "waq49393",
+     "",
+     565
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2017-03",
+     "Caribbean Beat - March/April 2017 - No. 144",
+     "2017",
+     100
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.1042",
+     "Review Of The Management Of Estates In The Court Of Wards, Or Under The Taluqdars Relief Act In Oudh For The Year Ending 30th September, 1884",
+     "1885",
+     179
+    ],
+    [
+     "saiab",
+     "smithiana8200sout",
+     "Smithiana: Bulletin No. 8. February 2008.",
+     "2008",
+     56
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq4941",
+     "waq4941",
+     "",
+     152
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39536-1.pdf",
+     "Газета Слонімская, 7 (36) 1998",
+     "",
+     8
+    ],
+    [
+     "starr",
+     "amhaengosasimun018800",
+     "Amhaeng osa simun",
+     "2026",
+     96
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "alba-l-1847-10_202306",
+     "Alba (L') 1847-10",
+     "1847",
+     52
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49424",
+     "waq49424",
+     "",
+     63
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20030504",
+     "HAMNET Bulletin 2003-05-04",
+     "2003",
+     5
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_catalogo_de_tesis_de_pregrado_y_postgrado_de_la_carrera_de_biologia_de_la_umsa_1982_2010",
+     "Catálogo de tesis de pregrado y postgrado de la carrera de Biología de la UMSA (1982-2010)",
+     "2010",
+     301
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_1471_C213_B8_1877",
+     "Grammaire caraibe",
+     "1877",
+     176
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49428",
+     "49428",
+     "",
+     143
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331951_mpeg21",
+     "De Curaçaosche courant 19-09-1846",
+     "1846",
+     4
+    ],
+    [
+     "govph",
+     "ExecutiveOrdersNos1109-1903",
+     "Executive Orders Nos 1-109 (1903)",
+     "1903",
+     140
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jprs-jst-86-022",
+     "Japan Report Science and Technology",
+     "1986",
+     79
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49447",
+     "waq49447",
+     "",
+     65
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1017",
+     "The Portugal News - Issue 1017",
+     "2009",
+     56
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.1991.202201041849486411",
+     "Gujarat Gazette, 1991, Ordinary, Part IV-A",
+     "1991",
+     595
+    ],
+    [
+     "library-of-nepal",
+     "2015.490175.-chronology-of",
+     "Chronology Of Nepal History",
+     "",
+     145
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49471",
+     "waq49471",
+     "",
+     137
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996897_mpeg21",
+     "Bataviasche courant 21-12-1816",
+     "1816",
+     8
+    ],
+    [
+     "dnipro-region-library",
+     "1902no4",
+     "Пчела. Орган Екатеринославскаго Общества Пчеловодства.Апрель 1902 Года № 4 Год Третий",
+     "",
+     30
+    ],
+    [
+     "papuanewguineahumanrightslibrary",
+     "Asa340022006en",
+     "Papua New Guinea: Violence Against Women: Not Inevitable, Never Acceptable!",
+     "2006",
+     100
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49493",
+     "waq49493",
+     "",
+     268
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110714_metro_br_metro-campinas",
+     "Metro Brazil - Metro Campinas - 2011-07-14",
+     "2011",
+     32
+    ],
+    [
+     "polishpdbooks",
+     "bibliotekacyfrowa.eu.59480",
+     "Informator Wybrzeża Morskiego",
+     "1926",
+     112
+    ],
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1903-11-06",
+     "Egyptian Gazette (1903-11-06)",
+     "1903",
+     6
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49526",
+     "waq49526",
+     "",
+     101
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1992LebanonArabic",
+     "Annahar , 1992, Lebanon, Arabic",
+     "",
+     16
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1000202",
+     "Office of Mahommeden Inspector of Schools. / മുഹമ്മദീയന്‍ ഇന്‍സ്പെക്ടറുടെ ഓഫീസ്",
+     "1934",
+     1
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_a20050030",
+     "Parlamento Uruguay Versión Taquigráfica 0030 de 2005",
+     "2005",
+     5
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49534",
+     "waq49534",
+     "",
+     72
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1983-03-18",
+     "Al Fajr – Jerusalem Palestinian Weekly: March 18, 1983 (no. 150)",
+     "1983",
+     19
+    ],
+    [
+     "ufpancan",
+     "annualrepo1980unit",
+     "Annual report",
+     "1980",
+     138
+    ],
+    [
+     "geologia-del-ecuador",
+     "1970-goossens-the-geology-of-ecuador",
+     "1970 GOOSSENS THE GEOLOGY OF ECUADOR",
+     "1970",
+     4
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49534waq",
+     "waq49534waq",
+     "",
+     72
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-07-03_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-07-03, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "jcbguatemala",
+     "candordelaluzete00rodr",
+     "Candor de la luz eterna, preuenido en el mas glorioso instante de la concepcion mas pura de la reyna de los angeles, y de los hombres Maria Sma. : nuestra señora, celebrado con nueue mysteriosas canciones, distribuidas en nueve di",
+     "1751",
+     36
+    ],
+    [
+     "archivos-de-cuba",
+     "archivos-de-cuba-039",
+     "Constitution of the Republic of Cuba (English translation; Guáimaro 1869)",
+     "",
+     4
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49534waq49534",
+     "49534",
+     "",
+     72
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1942.01.29",
+     "華僑報 (澳門) 1942.01.29",
+     "1942",
+     4
+    ],
+    [
+     "jprs-reports-mongolia",
+     "jprs-report_jprs-mon-84-004",
+     "Mongolia Report",
+     "1984",
+     38
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.114",
+     "Allocation of Business Rules, 1961: Amendment No. 114 (Order dated 12/03/1976)",
+     "1976",
+     16
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49540",
+     "waq49540",
+     "",
+     246
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1811_019",
+     "Gazeta Lwowska. 1811, nr 19",
+     "1811",
+     24
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19051003",
+     "DiarioOficialUruguay_19051003",
+     "1905",
+     12
+    ],
+    [
+     "swedishnationalmuseums",
+     "AmathusDII2F",
+     "Amathus DII:2f",
+     "1930",
+     46
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49545",
+     "waq49545",
+     "",
+     83
+    ],
+    [
+     "la-republique-francaise-user-uploads",
+     "republique_francaise_n28",
+     "La République française n°28",
+     "1848",
+     4
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-66369-25-2",
+     "Niekonwencjonalne historie instytucji slawistycznych",
+     "2021",
+     294
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-017_202311",
+     "Acta de la Comisión de Instrucción Primaria del Partido de Aguadilla.",
+     "1843",
+     1
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49548",
+     "waq49548",
+     "",
+     136
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570826",
+     "Diario La Prensa 18570826",
+     "1857",
+     4
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA016TercerCursoAbr1950_201804",
+     "Cuaderno UA 016 Tercer Curso Abr 1950",
+     "1950",
+     92
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger57unse_0",
+     "AIMM Messenger",
+     "1990",
+     16
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49598",
+     "waq49598",
+     "",
+     744
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.11.13-18",
+     "Il Corriere della Somalia del 13-18 novembre 1950",
+     "1950",
+     30
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-10.extraordinary-1029446",
+     "Rajasthan Gazette, 2019-04-10, Extraordinary, Part 4 (C)",
+     "2019",
+     1
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_1950_n017_maj",
+     "Boletín n017 (maj 1950)",
+     "1950",
+     12
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49604",
+     "waq49604",
+     "",
+     418
+    ],
+    [
+     "nz-beekeeping",
+     "1917_03_nzbkpr",
+     "NZ Beekeeper magazine - March 1917",
+     "1917",
+     21
+    ],
+    [
+     "jcbcuba",
+     "institucionesded01alva",
+     "Instituciones de derecho real de Castilla y de Indias.",
+     "1834",
+     214
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "crown-council-of-ethiopia-statement-1-on-may-22-1997",
+     "Crown Council Of Ethiopia Statement 1 On May 22 1997",
+     "1997",
+     1
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49607",
+     "waq49607",
+     "",
+     156
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2008-vol3-ar",
+     "Wings of Oman (Arabic edition) - Volume 3, 2008",
+     "2008",
+     40
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0888",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 18, 26 January 1978",
+     "1978",
+     20
+    ],
+    [
+     "giornale-di-roma",
+     "giornale-di-roma-1850-12-images",
+     "Giornale di Roma 1850-12",
+     "1850",
+     108
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49761",
+     "waq49761",
+     "",
+     1466
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110423_0036",
+     "Diario de Valencia 1911-04-23",
+     "1911",
+     4
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244509_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 15-03-1811",
+     "1811",
+     2
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo1072-Fichero-DptoII-DGID-n-819586a820778",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1072 - Fichero del Dpto II de la DGID nro 819586 a 820778",
+     "",
+     2600
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49826",
+     "waq49826",
+     "",
+     264
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol11bno1jan1916",
+     "Philippine Journal of Science",
+     "1916",
+     62
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85546724",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.19, Cz.37, № 1 (18 stycznia 1848)",
+     "1848",
+     10
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1852-06",
+     "Gazzetta Uffiziale di Venezia 1852-06",
+     "1852",
+     123
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49912",
+     "waq49912",
+     "",
+     264
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_61_1975_3597",
+     "Mozambique Revolution Number: 61 [1975]",
+     "",
+     32
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1984EgyptArabic",
+     "Al-Ahram , 1984, Egypt, Arabic",
+     "",
+     18
+    ],
+    [
+     "thejapanmagazine",
+     "jm-1917-1918-v8",
+     "Japan Magazine 1917-1918 v8",
+     "1918",
+     750
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49968",
+     "waq49968",
+     "",
+     498
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-07-31",
+     "Vietnam Courier: July 31, 1967 (no. 121)",
+     "1967",
+     5
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450521N0018",
+     "La Época 18450521",
+     "1845",
+     4
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19329",
+     "El Deber. Edición N° 19329 de 16 de Diciembre de 2018.",
+     "2018",
+     32
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq49993",
+     "waq49993",
+     "",
+     523
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2019.05.22",
+     "Haïti Liberté 12.46 (2019 mai 22-28)",
+     "",
+     20
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.22",
+     "申報 1872.05.22",
+     "1872",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19191218",
+     "Delia Times (1919-12-18)",
+     "1919",
+     8
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq50025",
+     "50025",
+     "",
+     47
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19310914",
+     "China Mail 1931-09-14",
+     "1931",
+     12
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-16-07-2026",
+     "Star of Mysore Newspaper All Editions 16-07-2026",
+     "2026",
+     12
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2006-06",
+     "Taiwan Panorama 台灣光華 - June 2006 - Vol. 31 No. 6",
+     "2006",
+     127
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq50055",
+     "waq50055",
+     "",
+     236
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_042",
+     "Boletín Histórico del Ejército Uruguay 042",
+     "",
+     54
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1988JordanArabic",
+     "Al-Rai , 1988, Jordan, Arabic",
+     "",
+     22
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937072601",
+     "North China Daily News - 1937-07-26",
+     "1937",
+     16
+    ],
+    [
+     "booksbylanguage_arabic",
+     "waq50062",
+     "waq50062",
+     "",
+     54
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_028",
+     "Gazeta Krakowska. 1796, nr 28",
+     "1796",
+     8
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.18",
+     "臺灣日日新報 1932.01.18",
+     "1932",
+     8
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00021",
+     "Il Popolo Romano 1890 00021",
+     "1890",
+     4
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
