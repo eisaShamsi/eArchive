@@ -101,3 +101,23 @@ for (const [source, word, link] of [
     word,
   );
 }
+for (const [source, word, page] of [
+  ["saiab", "salinity", "biologyecologyof2199whit/page/n14/"],
+  ["westbengalsecretariat", "cultivation", "wbsl.1/page/n3/"],
+  ["govph", "manila", "1911ExecutiveOrders/page/n6/"],
+  ["library_of_congress", "trucial oman", "arabiacradleofis01zwem/page/n24/"],
+  ["toronto", "bahrain gulf oman", "31761115524191/page/n12/"],
+]) {
+  const result = await expanded(
+    { kind: "fulltext" },
+    word,
+    new AbortController().signal,
+    { allowed: new Set([source]) },
+    (s) => s,
+    new Map(),
+  );
+  assert.ok(
+    result.rows.some((row) => row.url.includes(page)),
+    source,
+  );
+}

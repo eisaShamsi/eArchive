@@ -1,0 +1,17 @@
+{
+  "digitallibraryindia": ["المكتبة الرقمية الهندية", "IN"],
+  "library_of_congress": ["مكتبة الكونغرس", "US"],
+  "toronto": ["المكتبات الكندية", "CA"],
+  "europeanlibraries": ["مجموعة المكتبات الأوروبية", ""],
+  "newyorkpubliclibrary": ["مكتبة نيويورك العامة", "US"],
+  "cornell": ["مكتبة جامعة كورنيل", "US"],
+  "biodiversity": ["مكتبة تراث التنوع الحيوي", ""],
+  "bostonpubliclibrary": ["مكتبة بوسطن العامة", "US"],
+  "wellcomelibrary": ["مكتبة ويلكم", "GB"],
+  "fedlink": ["المجموعة الفيدرالية الأمريكية", "US"],
+  "americana": ["مجموعة المكتبات الأمريكية", "US"],
+  "universallibrary": ["مشروع المكتبة العالمية", ""],
+  "medicalheritagelibrary": ["مكتبة التراث الطبي", ""],
+  "smithsonian": ["مكتبات وأرشيفات سميثسونيان", "US"],
+  "otheritemsfromnls": ["مكتبة اسكتلندا الوطنية", "GB"]
+}

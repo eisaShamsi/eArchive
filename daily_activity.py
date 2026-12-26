@@ -6,7 +6,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
-from audit_day import git, link
+from audit_day import BASELINE, git, link
 
 FILES = {
     'catalogues': ['bl-*/rows-*.bin','british.bin','agda.bin','international.bin',
@@ -14,11 +14,15 @@ FILES = {
                    'broadcasts/programmes.bin','broadcasts/shahid.bin'],
     'country-index': ['globalDocs.bin'],
     'text-index': ['frus*.bin'],
+    'library-index': ['set-*/ids.bin'],
 }
 
 
 def identifiers(path, rows):
-    if path == 'collections/ebooks.bin':
+    if path.endswith('/ids.bin'):
+        for key in rows:
+            yield 'IA', key
+    elif path == 'collections/ebooks.bin':
         for row in rows:
             yield 'PG', row[0]
     elif path == 'globalDocs.bin':
@@ -68,14 +72,14 @@ def changes(ref, paths):
 
 
 def events(changes):
-    seen = set()
+    seen = defaultdict(set)
     batches = defaultdict(Counter)
     for stamp, path, blob in sorted(changes):
         rows = json.loads(gzip.decompress(subprocess.check_output(['git','cat-file','blob',blob])))
-        for identity in identifiers(path, rows):
-            if identity not in seen:
-                seen.add(identity)
-                batches[stamp][identity[0]] += 1
+        for source, key in identifiers(path, rows):
+            if key not in seen[source]:
+                seen[source].add(key)
+                batches[stamp][source] += 1
     return sorted(batches.items())
 
 
@@ -87,4 +91,4 @@ if __name__ == '__main__':
     batches = events(change for branch, ref in heads.items() for change in changes(ref,FILES[branch]))
     result = dict(through=through,heads=heads,batches=batches)
     Path(sys.argv[1]).write_text(json.dumps(result,indent=1)+'\n')
-    print(sum(sum(c.values()) for t,c in batches if through-86400<t<=through))
+    print(sum(sum(c.values()) for t,c in batches if max(BASELINE,through-86400)<t<=through))

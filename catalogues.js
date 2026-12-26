@@ -1,3 +1,4 @@
+import librarySources from "./library_sources.json" with { type: "json" };
 import { textParts } from "./local-ocr.js";
 import collections from "./collections.json" with { type: "json" };
 import { matches } from "./advanced.js";
@@ -13,23 +14,15 @@ export const extra = {
   bombay: "أرشيف بومباي · الإصدارات والنسخ الرقمية",
   nara: "الأرشيف الوطني الأمريكي · NARA",
   finna: "فنلندا · Finna",
+  libraryIndex: "الفهرس المتجدد للمكتبات الرقمية",
   partners: "مجموعات المكتبات عبر أرشيف الإنترنت",
 };
 export const partners = {
-  library_of_congress: "مكتبة الكونغرس",
-  smithsonian: "مكتبات وأرشيفات سميثسونيان",
-  digitallibraryindia: "مكتبة الهند العامة",
-  bostonpubliclibrary: "مكتبة بوسطن العامة",
-  cornell: "مكتبة جامعة كورنيل",
-  newyorkpubliclibrary: "مكتبة نيويورك العامة",
-  wellcomelibrary: "مكتبة ويلكم",
-  otheritemsfromnls: "مكتبة اسكتلندا الوطنية",
+  ...Object.fromEntries(
+    Object.entries(librarySources).map(([id, [name]]) => [id, name]),
+  ),
   nl_sweden: "مكتبة السويد الوطنية",
   "national-library-china-rare-books": "كتب نادرة من مكتبة الصين الوطنية",
-  toronto: "المكتبات الكندية",
-  medicalheritagelibrary: "مكتبة التراث الطبي",
-  biodiversity: "مكتبة تراث التنوع الحيوي",
-  fedlink: "المجموعة الفيدرالية الأمريكية",
 };
 async function get(url, signal, compressed = false) {
   const r = await fetch(url, {
@@ -56,6 +49,96 @@ async function mapLimit(items, fn) {
     }),
   );
   return out;
+}
+
+const libraryRoot = base.replace("/catalogues/", "/library-index/");
+
+// Read only the relevant token buckets, then the requested result pages.
+// Bound each round of downloads as the number of batches grows.
+async function librarySearch(cursor, query, signal, filters, manuscript) {
+  if (!cursor) {
+    const { parts } = await get(libraryRoot + "libraries.json", signal);
+    cursor = {
+      parts: parts.filter(
+        (p) =>
+          Object.hasOwn(librarySources, p.source) &&
+          (!filters.allowed || filters.allowed.has(p.source)),
+      ),
+      terms: [...new Set(query.split(" ").filter(Boolean))].sort(
+        (a, b) => b.length - a.length,
+      ),
+      hits: [],
+      next: 0,
+      offset: 0,
+    };
+  }
+  const { parts, terms } = cursor;
+  if (!terms.length) return { rows: [] };
+  let { hits, next, offset } = cursor;
+  if (offset >= hits.length) {
+    const batch = parts.slice(next, next + 20);
+    const found = await mapLimit(batch, async (part) => {
+      if (!/^set-\d+$/.test(part.name) || part.shards !== 64)
+        throw Error("library batch");
+      const files = new Map();
+      let ids;
+      for (const term of terms) {
+        const bucket =
+          Array.from(term).reduce((sum, c) => sum + c.codePointAt(0), 0) %
+          part.shards;
+        if (!files.has(bucket))
+          files.set(
+            bucket,
+            await get(
+              libraryRoot + part.name + "/w" + bucket + ".bin",
+              signal,
+              true,
+            ),
+          );
+        const data = files.get(bucket);
+        if (!Object.hasOwn(data, term)) return [];
+        if (!ids) ids = data[term];
+        else {
+          const valid = new Set(data[term]);
+          ids = ids.filter((n) => valid.has(n));
+        }
+        if (!ids.length) return [];
+      }
+      return ids.map((n) => [part, n]);
+    });
+    hits = found.flat();
+    next += batch.length;
+    offset = 0;
+  }
+  const rows = [],
+    files = new Map();
+  while (offset < hits.length && rows.length < 30) {
+    const [part, n] = hits[offset];
+    const path = libraryRoot + part.name + "/r" + Math.floor(n / 5000) + ".bin";
+    if (!files.has(path)) {
+      if (files.size === 5) break;
+      files.set(path, await get(path, signal, true));
+    }
+    offset++;
+    const [id, title, author, year, language] = files.get(path)[n % 5000];
+    if (filters.scope === "manuscript" && !manuscript.test(title)) continue;
+    if (!matches({ title, author, year, language }, filters)) continue;
+    rows.push({
+      title,
+      author,
+      year,
+      language,
+      source: partners[part.source] + " · أرشيف الإنترنت",
+      category: "نسخة رقمية",
+      url: "https://archive.org/details/" + encodeURIComponent(id),
+    });
+  }
+  return {
+    rows,
+    cursor: { parts, terms, hits, next, offset },
+    more: offset < hits.length || next < parts.length,
+    note: "دفعات الفهرس التي شملها البحث " + next + " من " + parts.length,
+  };
 }
 
 async function british(cursor, query, signal, manuscripts, filters) {
@@ -195,6 +278,8 @@ function pageLink(key, pos, file) {
   const base = "https://archive.org/download/" + key + "/";
   if (typeof file === "string" && /^[\w. -]+\.pdf$/i.test(file))
     return base + encodeURIComponent(file) + "#page=" + (pos + 1);
+  if (typeof file === "string" && /^[\w. -]+\.(?:txt|jpg)$/i.test(file))
+    return base + encodeURIComponent(file);
   if (file === "TXT/OOOO" || file === "TXT/0000")
     return base + file + String(pos + 1).padStart(4, "0") + ".txt";
   return "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up";
@@ -281,7 +366,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
   const docs = new Map();
   const rows = await mapLimit(
     hits.slice(0, 30),
-    async ([[source, key, title, year, , file], pos]) => {
+    async ([[source, key, title, year, , file, mode], pos]) => {
       if (!/^[\w.-]+$/.test(key)) throw Error("invalid key");
       if (laws) {
         return {
@@ -318,15 +403,31 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
         };
       }
       return {
-        title: (file ? "صفحة " : "صورة ") + (pos + 1) + " · " + title,
+        title:
+          mode === "volume" || mode === "map"
+            ? title
+            : (file ? "صفحة " : "صورة ") + (pos + 1) + " · " + title,
         year,
-        category: "صفحة من مجلد",
+        category:
+          mode === "volume"
+            ? "نص مجلد"
+            : mode === "map"
+              ? "خريطة"
+              : mode === "plans"
+                ? "رسم هندسي"
+                : "صفحة من مجلد",
+        format: mode === "map" ? "maps" : undefined,
         source:
           (collections[source]?.[0] ||
+            partners[source] ||
             (source === "bombay" ? "بومباي" : "أرشيف الإنترنت")) +
           " · نصوص النسخ الرقمية",
         summary:
-          "تطابق في النص المستخرج آليًا من الصورة. تحقّق من الأصل لاحتمال وجود أخطاء في القراءة أو اختلاف ترقيم الصفحات.",
+          mode === "volume"
+            ? "تطابق في النص الكامل للمجلد. الرابط يفتح الملف النصي."
+            : mode === "map" || mode === "plans"
+              ? "تطابق في التسميات المقروءة على الخريطة أو الرسم. تتوافر فهرسة جزئية للتسميات."
+              : "تطابق في النص المستخرج آليًا من الصورة. تحقّق من الأصل لاحتمال وجود أخطاء في القراءة أو اختلاف ترقيم الصفحات.",
         url: pageLink(key, pos, file),
       };
     },
@@ -409,6 +510,8 @@ export async function expanded(
   if (kind === "fulltext")
     return fullText(cursor, fold(query), signal, filters.allowed);
   if (kind === "guides") return guides(cursor, fold(query), page, signal);
+  if (kind === "libraryIndex")
+    return librarySearch(cursor, fold(query), signal, filters, manuscript);
   if (kind === "blIndex")
     return british(
       cursor,

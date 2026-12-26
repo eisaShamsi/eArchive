@@ -6,6 +6,8 @@ import json
 import subprocess
 from urllib.parse import unquote
 
+BASELINE = int(datetime(2026, 12, 25, 16, 19, 56, tzinfo=timezone.utc).timestamp())
+
 
 def git(*args):
     return subprocess.check_output(['git', *args]).decode().strip()
@@ -61,6 +63,11 @@ def records(end):
         for row in rows('broadcasts/shahid.bin'):
             if '/id-' in row[3]:
                 yield 'shahid', row[3].split('/id-')[-1]
+    libraries = snapshot('library-index', end)
+    if libraries:
+        for part in read(libraries, 'libraries.json')['parts']:
+            for key in read(libraries, part["name"]+'/ids.bin'):
+                yield 'IA', key
     if countries:
         for source, ident, *_ in read(countries, 'globalDocs.bin'):
             # A transnational property can have several country tags.
@@ -81,7 +88,7 @@ if __name__ == '__main__':
     if git('rev-parse', '--is-shallow-repository') != 'false':
         raise SystemExit('Fetch full history first')
     now = int(datetime.now(timezone.utc).timestamp())
-    old = set(records(now - 86400))
+    old = set(records(max(BASELINE, now - 86400)))
     current = set(records(now))
     added = current - old
     print('previous', len(old), 'current', len(current), 'added', len(added), 'removed', len(old-current))

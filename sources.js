@@ -185,7 +185,12 @@ export async function search(engine, query, signal, key, options) {
               ? x.publisher
               : x.dateRange,
             format:
-              x.format || (scope === "manuscript" ? "manuscript" : "records"),
+              x.format ||
+              (engine.kind === "libraryIndex" && scope === "book"
+                ? "book"
+                : scope === "manuscript"
+                  ? "manuscript"
+                  : "records"),
             source:
               engine.kind === "gulfText" ? x.source : x.source || engine.name,
           }),

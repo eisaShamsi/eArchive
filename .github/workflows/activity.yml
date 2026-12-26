@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '11,41 * * * *'
   workflow_run:
-    workflows: ["Index public full text", "Refresh archival catalogues", "Refresh international collections"]
+    workflows: ["Index public full text", "Refresh archival catalogues", "Refresh international collections", "Index library holdings"]
     types: [completed]
 permissions:
   contents: write

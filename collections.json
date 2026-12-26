@@ -162,5 +162,15 @@
   "jprs-reports-sub-saharan-africa":["ترجمات وتقارير إفريقيا جنوب الصحراء · JPRS","US","report"],
   "philippinejournalscience":["المجلة الفلبينية للعلوم · Philippine Journal of Science","PH","magazine"],
   "fbis-reports-east-europe":["تقارير رصد الإذاعات الأجنبية · أوروبا الشرقية FBIS","US","report"],
+  "westbengalsecretariat":["وثائق أمانة حكومة البنغال الغربية","IN","government"],
+  "westbengallegislature":["محاضر المجلس التشريعي للبنغال الغربية","IN","government"],
+  "statelibrarypennsylvania":["مكتبة ولاية بنسلفانيا","US"],
+  "saiab":["معهد جنوب إفريقيا للتنوع الحيوي المائي","ZA"],
+  "starr":["مكتبة ستار لدراسات شرق آسيا · جامعة كاليفورنيا في بيركلي","US"],
+  "giornali-e-periodici-ottocento":["الصحف والدوريات الإيطالية في القرن التاسع عشر","IT","newspaper"],
+  "biblioteca-pieb":["منشورات مؤسسة البحوث الاستراتيجية في بوليفيا · PIEB","BO"],
+  "indigenouslanguagesamericas":["مجموعة آير للغات الشعوب الأصلية في الأمريكتين · مكتبة نيوبيري","US"],
+  "govph":["الجريدة الرسمية لجمهورية الفلبين","PH","government"],
+  "jprs-reports-japan-st":["تقارير العلوم والتكنولوجيا في اليابان · JPRS","US","report"],
   "ebooks":["مشروع غوتنبرغ · Project Gutenberg","US","ebook","catalogue"]
 }

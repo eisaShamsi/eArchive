@@ -724,6 +724,209 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-local-9",
+   "volumes": [
+    [
+     "westbengalsecretariat",
+     "ATLASLD",
+     "STATUS OF LAND DEGRADATION IN INDIA : 2015 - 16 Atlas",
+     "2019",
+     165
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.assembly.1.3_1__1940__vol_LVIII",
+     "Assembly Proceedings: Official Report: Bengal Legislative Assembly 1940 LVIII",
+     "1940",
+     406
+    ],
+    [
+     "saiab",
+     "biologyecologyof2199whit",
+     "Biology and ecology of fishes in Southern African estuaries",
+     "1998",
+     244
+    ],
+    [
+     "starr",
+     "aarok01namk",
+     "Aarok",
+     "2025",
+     186
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "2-aprile-il-1849-04_202309",
+     "2 Aprile (Il) 1849-04",
+     "1849",
+     48
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_a_donde_vamos_progreso_en_diferentes_culturas",
+     "A dónde vamos? : progreso en diferentes culturas : memoria del foro",
+     "2004",
+     161
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_104_R5_1890",
+     "On a safe conclusion concerning the origin of the Eskimo : which can be drawn from the designation of certain objects in their language ...",
+     "1890",
+     18
+    ],
+    [
+     "govph",
+     "1911ExecutiveOrders",
+     "Executive Orders Nos. 1-86 (1911)",
+     "1911",
+     182
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jpr5-jst-94-012",
+     "Science & Technology: Japan — Industrial Standardization in Japan 1993",
+     "1994",
+     29
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.1",
+     "A Memorandum Written After A Tour Through The Tea Districts Of Eastern Bengal, In 1864-65",
+     "1866",
+     118
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.assembly.10.3_10__1938__vol_LII__no_1",
+     "Assembly Proceedings: Official Report: Bengal Legislative Assembly 1938 LII 1",
+     "1938",
+     286
+    ],
+    [
+     "saiab",
+     "fishesofsouthern00gono",
+     "Fishes of the southern ocean",
+     "1990",
+     500
+    ],
+    [
+     "starr",
+     "aarok02namk",
+     "Aarok",
+     "2025",
+     138
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "2-aprile-il-1849-05_202309",
+     "2 Aprile (Il) 1849-05",
+     "1849",
+     120
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_a_la_conquista_de_un_lote_estrategias_populares_de_acceso_a_la_tierra_urbana",
+     "A la conquista de un lote : estrategias populares de acceso a la tierra urbana",
+     "2007",
+     208
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_10_S3_1777",
+     "Recherches historiques et géographiques sur le Nouveau-monde",
+     "1777",
+     380
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jprs-73945",
+     "Japan Report JFY 1979 S & T Budget No. 74",
+     "1979",
+     86
+    ],
+    [
+     "govph",
+     "AppointmentsAndDesignations1946-1948ManuelRoxas",
+     "Messages of the President Book 5: Manuel Roxas (Volume 2)",
+     "",
+     205
+    ],
+    [
+     "statelibrarypennsylvania",
+     "1000goodbooksfor00unse",
+     "1000 good books for children : classified and graded list / prepared by National Congress of Mothers, Literature Committee. Alice M. Jordan, chairman.",
+     "",
+     40
+    ],
+    [
+     "statelibrarypennsylvania",
+     "100yearsoffreepu00penn",
+     "100 years of free public schools in Pennsylvania, 1834, 1934 / Commonwealth of Pennsylvania, Department of Public Instruction.",
+     "",
+     108
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-10",
+   "volumes": [
+    [
+     "digitallibraryindia",
+     "dli.calcutta.10108",
+     "Travels through Arabia, and other countries in the East.",
+     "",
+     448
+    ],
+    [
+     "digitallibraryindia",
+     "dli.ernet.233617",
+     "Kinship and Marriage In Early Arabia",
+     "1903",
+     350
+    ],
+    [
+     "digitallibraryindia",
+     "dli.ernet.16085",
+     "Arabia Egypt India",
+     "1879",
+     522
+    ],
+    [
+     "library_of_congress",
+     "alpsofarabia00maug",
+     "The Alps of Arabia:",
+     "1873",
+     446
+    ],
+    [
+     "library_of_congress",
+     "arabia00cond",
+     "Arabia",
+     "1833",
+     380
+    ],
+    [
+     "library_of_congress",
+     "arabiacradleofis01zwem",
+     "Arabia; the cradle of Islam;",
+     "1900",
+     510
+    ],
+    [
+     "toronto",
+     "31761115524191",
+     "CANADA'S EXPORT DEVELOPMENT PLAN FOR SAUDI ARABIA",
+     "",
+     56
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ]
 }

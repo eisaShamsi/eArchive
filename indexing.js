@@ -1,3 +1,4 @@
+import librarySources from "./library_sources.json" with { type: "json" };
 import { textParts } from "./local-ocr.js";
 import { showActivity } from "./activity.js";
 import activityBackup from "./activity.json" with { type: "json" };
@@ -136,6 +137,19 @@ function rows(data, world) {
             updated: g.updated,
           },
         );
+    } else if (engine === "partners") {
+      const key = Object.keys(librarySources).find(
+        (id) =>
+          name === librarySources[id][0] ||
+          name.startsWith(librarySources[id][0] + " ·"),
+      );
+      add(
+        name,
+        url,
+        "النصوص الرقمية في أرشيف الإنترنت · بحث مباشر وفهرسة تدريجية",
+        data.libraries.sources[key] || {},
+        "live",
+      );
     } else if (engine === "agda")
       add(name, url, "الفهرس العام المنشور · بحث حي أيضًا", data.agda);
     else
@@ -195,10 +209,13 @@ function rows(data, world) {
   );
   for (const [key, label, url, unit] of [
     ...[...textSources]
-      .filter((id) => Object.hasOwn(collections, id))
+      .filter(
+        (id) =>
+          Object.hasOwn(collections, id) || Object.hasOwn(librarySources, id),
+      )
       .map((id) => [
         id,
-        collections[id][0] + " · نصوص المجلدات",
+        (collections[id] || librarySources[id])[0] + " · نصوص المجلدات",
         "https://archive.org/details/" + id,
         "صفحة مصوّرة",
       ]),
@@ -350,11 +367,13 @@ export function setupIndexing() {
         Object.keys(data).map(async (key) => {
           try {
             const r = await fetch(
-              (key === "text"
-                ? base.replace("/catalogues/", "/text-index/")
-                : key === "globalDocs" || key === "law"
-                  ? base.replace("/catalogues/", "/country-index/")
-                  : base) +
+              (key === "libraries"
+                ? base.replace("/catalogues/", "/library-index/")
+                : key === "text"
+                  ? base.replace("/catalogues/", "/text-index/")
+                  : key === "globalDocs" || key === "law"
+                    ? base.replace("/catalogues/", "/country-index/")
+                    : base) +
                 (key === "collections" ? "collections/" : "") +
                 key +
                 ".json",

@@ -81,6 +81,26 @@ def international(coverage=None, snapshot=None):
         yield from (item for item in row if item)
 
 
+def library_candidates():
+    """Rotate through published library row blocks without fetching entire catalogues."""
+    root = "https://raw.githubusercontent.com/eisaShamsi/eArchive/library-index/"
+    try:
+        parts = json.loads(fetch(root+"libraries.json"))["parts"]
+        sources = json.loads(Path("library_sources.json").read_text())
+        if not parts:
+            return
+        block = int(time.time()) // 1200
+        part = parts[block % len(parts)]
+        if part["source"] not in sources or not re.fullmatch(r"set-\d+", part["name"]):
+            raise ValueError("Invalid library block")
+        page = (block // len(parts)) % ((part["count"] + 4999) // 5000)
+        data = fetch(root + part["name"] + f"/r{page}.bin", binary=True)
+        for key, title, _, year, _ in json.loads(gzip.decompress(data)):
+            yield part["source"], key, title, year
+    except Exception as error:
+        print("::warning::Library candidates unavailable:", str(error)[:120])
+
+
 def pending_downloads(rows, cache, group, deadline):
     # Overlap network waits, keeping the same one-second spacing and bounded queue.
     width = 3 if group == 'bombay' and not cache else 1
@@ -101,7 +121,7 @@ def pending_downloads(rows, cache, group, deadline):
             yield row, pending.pop(i)
 
 
-def run(out, data, cache=None):
+def run(out, data, cache=None, include_libraries=False):
     path=out/'text.json'
     meta=json.loads(path.read_text()) if path.exists() else {'parts':[], 'checked':{}}
     known={v[1] for part in meta['parts'] for v in part['volumes']}
@@ -120,6 +140,21 @@ def run(out, data, cache=None):
         known.add(key)
         group = source if source in ('frUS', 'bombay') else 'international'
         queues[group].append((source,key,title,year))
+    if not cache and include_libraries:
+        # Leave three slots in four for the smaller collections in the rotation.
+        upcoming = []
+        for row in library_candidates():
+            key = row[1]
+            if not re.fullmatch(r"[\w.-]+",key) or key in known or meta["checked"].get(key,0)>now-30*86400:
+                continue
+            known.add(key)
+            upcoming.append(row)
+            if len(upcoming) == 18:
+                break
+        if upcoming:
+            queue = queues["international"]
+            for i, row in enumerate(upcoming):
+                queue.insert(4*i, row)
     failed=[]
     for group,queue in queues.items():
         errors = 0
@@ -170,4 +205,4 @@ def run(out, data, cache=None):
 
 
 if __name__=='__main__':
-    run(*map(Path,sys.argv[1:]))
+    run(*(Path(p) for p in sys.argv[1:] if p != "--libraries"), include_libraries="--libraries" in sys.argv)

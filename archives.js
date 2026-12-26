@@ -1,3 +1,4 @@
+import librarySources from "./library_sources.json" with { type: "json" };
 import { specialties } from "./specialties.js";
 import collections from "./collections.json" with { type: "json" };
 import { partners } from "./catalogues.js";
@@ -486,18 +487,8 @@ export const archives = [
       "بحث جزئي في النصوص والنسخ الرقمية المتاحة ضمن هذه المجموعة.",
       null,
       "partners",
-      {
-        digitallibraryindia: "IN",
-        toronto: "CA",
-        wellcomelibrary: "GB",
-        otheritemsfromnls: "GB",
-        nl_sweden: "SE",
-        "national-library-china-rare-books": "CN",
-        smithsonian: "US",
-        bostonpubliclibrary: "US",
-        cornell: "US",
-        newyorkpubliclibrary: "US",
-        fedlink: "US",
-      }[id] || "",
+      librarySources[id]?.[1] ||
+        { nl_sweden: "SE", "national-library-china-rare-books": "CN" }[id] ||
+        "",
     ]),
 ];

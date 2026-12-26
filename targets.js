@@ -1,3 +1,4 @@
+import librarySources from "./library_sources.json" with { type: "json" };
 import { broadcastGroups, broadcastSupports } from "./broadcast.js";
 import collections from "./collections.json" with { type: "json" };
 import { specialties } from "./specialties.js";
@@ -25,7 +26,10 @@ for (const [name, url, , , , kind, code] of archives) {
     kind === "international"
       ? url.split("/").pop()
       : kind === "partners"
-        ? Object.keys(partners).find((id) => partners[id] === name)
+        ? Object.keys(partners).find(
+            (id) =>
+              partners[id] === name || name.startsWith(partners[id] + " ·"),
+          )
         : kind;
   if (!key) continue;
   targets.set(key, {
@@ -36,7 +40,9 @@ for (const [name, url, , , , kind, code] of archives) {
       collections[key] &&
       (collections[key].length < 4 || collections[key][3] === "texts")
         ? [kind, "fulltext"]
-        : grouped[kind] || [kind],
+        : kind === "partners" && librarySources[key]
+          ? [kind, "libraryIndex", "fulltext"]
+          : grouped[kind] || [kind],
   });
 }
 for (const [id, [code, name]] of Object.entries(stats.institutions)) {

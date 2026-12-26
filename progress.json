@@ -2449,6 +2449,14 @@
         [
           1798260954,
           2318100
+        ],
+        [
+          1798262189,
+          2358100
+        ],
+        [
+          1798263510,
+          2398100
         ]
       ],
       "parts": [
@@ -2899,10 +2907,24 @@
           "count": 40000,
           "shards": 128,
           "updated": "2026-12-26"
+        },
+        {
+          "start": 23182,
+          "end": 23581,
+          "count": 40000,
+          "shards": 128,
+          "updated": "2026-12-26"
+        },
+        {
+          "start": 23582,
+          "end": 23981,
+          "count": 40000,
+          "shards": 128,
+          "updated": "2026-12-26"
         }
       ],
       "total": 2431178,
-      "next": 23182,
+      "next": 23982,
       "updated": "2026-12-26"
     }
   },
@@ -4151,6 +4173,56 @@
     "fbis-reports-east-europe": {
       "count": 4582,
       "total": 4582,
+      "updated": "2026-12-26"
+    },
+    "westbengalsecretariat": {
+      "count": 3066,
+      "total": 3066,
+      "updated": "2026-12-26"
+    },
+    "westbengallegislature": {
+      "count": 597,
+      "total": 597,
+      "updated": "2026-12-26"
+    },
+    "statelibrarypennsylvania": {
+      "count": 21732,
+      "total": 21732,
+      "updated": "2026-12-26"
+    },
+    "saiab": {
+      "count": 19,
+      "total": 19,
+      "updated": "2026-12-26"
+    },
+    "starr": {
+      "count": 3820,
+      "total": 3820,
+      "updated": "2026-12-26"
+    },
+    "giornali-e-periodici-ottocento": {
+      "count": 1254,
+      "total": 1254,
+      "updated": "2026-12-26"
+    },
+    "biblioteca-pieb": {
+      "count": 255,
+      "total": 255,
+      "updated": "2026-12-26"
+    },
+    "indigenouslanguagesamericas": {
+      "count": 757,
+      "total": 757,
+      "updated": "2026-12-26"
+    },
+    "govph": {
+      "count": 251,
+      "total": 251,
+      "updated": "2026-12-26"
+    },
+    "jprs-reports-japan-st": {
+      "count": 285,
+      "total": 285,
       "updated": "2026-12-26"
     }
   },
@@ -29789,6 +29861,832 @@
         ],
         "updated": "2026-12-26",
         "shards": 128
+      },
+      {
+        "name": "part-90",
+        "volumes": [
+          [
+            "jprs-reports-near-east-north-africa",
+            "jprs-report_jprs-73817",
+            "",
+            "1979",
+            58
+          ],
+          [
+            "colonial-office-gb-publications",
+            "annual-report-sarawak-1947",
+            "",
+            "1953",
+            1129
+          ],
+          [
+            "pakistan-first-constituent-assembly-debates",
+            "CAPD_I_3",
+            "",
+            "1947",
+            17
+          ],
+          [
+            "jprs-reports-sub-saharan-africa",
+            "jprs-report_fbis-afr-89-108",
+            "",
+            "1989",
+            36
+          ],
+          [
+            "philippinejournalscience",
+            "pjs00317683v108no34sepdec1979",
+            "",
+            "1979",
+            126
+          ],
+          [
+            "fbis-reports-east-europe",
+            "micro_IA1176901_0068",
+            "",
+            "1990",
+            81
+          ],
+          [
+            "jprs-reports-near-east-north-africa",
+            "jprs-report_jprs-73825",
+            "",
+            "1979",
+            168
+          ],
+          [
+            "colonial-office-gb-publications",
+            "antigua-report-1955",
+            "",
+            "1966",
+            392
+          ],
+          [
+            "pakistan-first-constituent-assembly-debates",
+            "CAPD_I_4",
+            "",
+            "1947",
+            9
+          ],
+          [
+            "british-india-and-burma",
+            "12threportpunjablighthorse",
+            "",
+            "1906",
+            95
+          ],
+          [
+            "jprs-reports-sub-saharan-africa",
+            "jprs-report_fbis-afr-89-109",
+            "",
+            "1989",
+            36
+          ],
+          [
+            "philippinejournalscience",
+            "pjs00317683vol100no1march1971",
+            "",
+            "1971",
+            107
+          ],
+          [
+            "fbis-reports-east-europe",
+            "micro_IA1176901_0069",
+            "",
+            "1990",
+            81
+          ],
+          [
+            "jprs-reports-near-east-north-africa",
+            "jprs-report_jprs-73842",
+            "",
+            "1979",
+            142
+          ],
+          [
+            "colonial-office-gb-publications",
+            "bahamas-blue-book-1913",
+            "",
+            "1914",
+            451
+          ],
+          [
+            "pakistan-first-constituent-assembly-debates",
+            "CAPD_II_1",
+            "",
+            "1948",
+            16
+          ],
+          [
+            "british-india-and-burma",
+            "14thpunjabregyearbook1928",
+            "",
+            "1928",
+            521
+          ],
+          [
+            "jprs-reports-sub-saharan-africa",
+            "jprs-report_fbis-afr-89-110",
+            "",
+            "1989",
+            66
+          ],
+          [
+            "philippinejournalscience",
+            "pjs00317683vol100no2june1971",
+            "",
+            "1971",
+            81
+          ],
+          [
+            "fbis-reports-east-europe",
+            "micro_IA1176901_0071",
+            "",
+            "1990",
+            96
+          ],
+          [
+            "jprs-reports-near-east-north-africa",
+            "jprs-report_jprs-73856",
+            "",
+            "1979",
+            173
+          ],
+          [
+            "colonial-office-gb-publications",
+            "bahamas-blue-book-1915",
+            "",
+            "1917",
+            813
+          ],
+          [
+            "pakistan-first-constituent-assembly-debates",
+            "CAPD_II_2",
+            "",
+            "1948",
+            15
+          ],
+          [
+            "british-india-and-burma",
+            "1871-jusii-v01",
+            "",
+            "1871",
+            1273
+          ],
+          [
+            "jprs-reports-sub-saharan-africa",
+            "jprs-report_fbis-afr-89-111",
+            "",
+            "1989",
+            36
+          ],
+          [
+            "philippinejournalscience",
+            "pjs00317683vol100no3to4sepdec1971",
+            "",
+            "1971",
+            144
+          ],
+          [
+            "fbis-reports-east-europe",
+            "micro_IA1176901_0074",
+            "",
+            "1990",
+            81
+          ],
+          [
+            "jprs-reports-near-east-north-africa",
+            "jprs-report_jprs-73868",
+            "",
+            "1979",
+            227
+          ],
+          [
+            "colonial-office-gb-publications",
+            "bahamas-blue-book-1918",
+            "",
+            "1919",
+            357
+          ],
+          [
+            "pakistan-first-constituent-assembly-debates",
+            "CAPD_II_3",
+            "",
+            "1948",
+            27
+          ],
+          [
+            "british-india-and-burma",
+            "1874-jusii-v03",
+            "",
+            "1874",
+            1133
+          ],
+          [
+            "jprs-reports-sub-saharan-africa",
+            "jprs-report_fbis-afr-89-112",
+            "",
+            "1989",
+            19
+          ],
+          [
+            "philippinejournalscience",
+            "pjs00317683vol101no1to21972",
+            "",
+            "1972",
+            95
+          ],
+          [
+            "jprs-reports-near-east-north-africa",
+            "jprs-report_jprs-73897",
+            "",
+            "1979",
+            157
+          ],
+          [
+            "colonial-office-gb-publications",
+            "bahamas-blue-book-1937",
+            "",
+            "1938",
+            405
+          ],
+          [
+            "pakistan-first-constituent-assembly-debates",
+            "CAPD_II_Index",
+            "",
+            "1948",
+            8
+          ],
+          [
+            "british-india-and-burma",
+            "1877-jusii-v06",
+            "",
+            "1877",
+            871
+          ],
+          [
+            "jprs-reports-sub-saharan-africa",
+            "jprs-report_fbis-afr-89-114",
+            "",
+            "1989",
+            31
+          ],
+          [
+            "philippinejournalscience",
+            "pjs00317683vol101no3to41972",
+            "",
+            "1972",
+            86
+          ],
+          [
+            "fbis-reports-east-europe",
+            "micro_IA1176902_0001",
+            "",
+            "1978",
+            41
+          ],
+          [
+            "bplmedmss",
+            "lelivredestroisv00chri",
+            "",
+            "1405",
+            212
+          ],
+          [
+            "buddhist-sanskrit-manuscripts",
+            "micro_IABDRC0001_0008",
+            "",
+            "",
+            59
+          ],
+          [
+            "telugu-palm-leaf",
+            "tel_0397_d_982",
+            "",
+            "",
+            300
+          ],
+          [
+            "Bali",
+            "adiparwa",
+            "",
+            "",
+            47
+          ],
+          [
+            "vangoghmuseumlibrary",
+            "current-issues-in-19th-century-art",
+            "",
+            "2007",
+            212
+          ],
+          [
+            "mcgilluniversityrarebooks",
+            "McGillLibrary-002565430-19384",
+            "",
+            "1900",
+            230
+          ],
+          [
+            "kingscollegelondon",
+            "b21291809_0001",
+            "",
+            "1815",
+            550
+          ],
+          [
+            "ealmucollection",
+            "baijialeizuansis08unse",
+            "",
+            "1567",
+            250
+          ],
+          [
+            "bibliotheques-ecole-normale-superieure",
+            "ENS01_AB_00007",
+            "",
+            "",
+            140
+          ],
+          [
+            "nationalarchivesboston",
+            "2045henryhnorrin00usci",
+            "",
+            "1886",
+            90
+          ],
+          [
+            "newjerseymaps",
+            "nj-official-map-1970",
+            "",
+            "1970",
+            19
+          ],
+          [
+            "edison-patent",
+            "edisonpatent1016875",
+            "",
+            "1911",
+            4
+          ],
+          [
+            "bcgazette",
+            "bc-gazette-2-1958-06-26-01",
+            "",
+            "1958",
+            24
+          ],
+          [
+            "ontariovitalstats",
+            "provinceofonta190507onta",
+            "",
+            "1909",
+            768
+          ],
+          [
+            "wwi-pamphlets",
+            "allforgermanyorw00bark",
+            "",
+            "",
+            32
+          ],
+          [
+            "aruba-guera",
+            "BNA-DIG-ARUBIANA-1227",
+            "",
+            "1994",
+            40
+          ],
+          [
+            "newbedfordfreemaritimelogbooksandjournals",
+            "journalofandrewh1906andr",
+            "",
+            "1907",
+            144
+          ],
+          [
+            "averylibrarytradecatalogs",
+            "130mostlivable3t00eabr",
+            "",
+            "1951",
+            92
+          ],
+          [
+            "slmtradecatalogues",
+            "American46384",
+            "",
+            "1916",
+            40
+          ],
+          [
+            "canadastatsreview",
+            "canadianstatisti09stat",
+            "",
+            "1934",
+            488
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
+      },
+      {
+        "name": "part-91",
+        "volumes": [
+          [
+            "usda-agriculturalstatistics",
+            "agriculturalst00unit",
+            "",
+            "1943",
+            550
+          ],
+          [
+            "harwooddiaries",
+            "harwooddiaries2218hira",
+            "",
+            "",
+            276
+          ],
+          [
+            "Ila-thiell-letters",
+            "1951-10-13-robert-e.-weslock",
+            "",
+            "1951",
+            5
+          ],
+          [
+            "cardiffuniversitycollection",
+            "arg103",
+            "",
+            "1914",
+            2
+          ],
+          [
+            "kerala-archives",
+            "04vedasasthraveediyil",
+            "",
+            "1985",
+            152
+          ],
+          [
+            "university_of_alberta_archives",
+            "albertauniversit00univ-1932-1933",
+            "",
+            "1933",
+            36
+          ],
+          [
+            "californiastatelibrary",
+            "adbook0103sanf",
+            "",
+            "1897",
+            412
+          ],
+          [
+            "state_library_mass",
+            "17th18thannualre00mass",
+            "",
+            "",
+            446
+          ],
+          [
+            "statelibraryandarchivesofflorida",
+            "1965SmokeyBear",
+            "",
+            "1965",
+            16
+          ],
+          [
+            "landsbokasafn",
+            "ActaYfirrettarin000817010v0YfirReyk",
+            "",
+            "1800",
+            76
+          ],
+          [
+            "bulac",
+            "ARC.BLO.16",
+            "",
+            "1872",
+            23
+          ],
+          [
+            "sciencespo",
+            "2021-iepp-0003-escalante-block-elena",
+            "",
+            "2021",
+            407
+          ],
+          [
+            "biblio-fbk",
+            "BIBLIOFBK-ADIGE-1946-07-21",
+            "",
+            "1946",
+            4
+          ],
+          [
+            "biblioteca-seminario-pordenone",
+            "1020003",
+            "",
+            "1805",
+            390
+          ],
+          [
+            "opallibriantichi",
+            "ArtaserseAgostiOpal",
+            "",
+            "1714",
+            106
+          ],
+          [
+            "ocul_govinfocommunity",
+            "achievingequalit00corn",
+            "",
+            "1992",
+            300
+          ],
+          [
+            "YorkUniversity",
+            "1741essayconcern02lockuoft",
+            "",
+            "1741",
+            392
+          ],
+          [
+            "ncsulibraries",
+            "advancedbeecultu00hutc",
+            "",
+            "1891",
+            244
+          ],
+          [
+            "bibliotecafedericianafano",
+            "21_C_VI_1_025",
+            "",
+            "1929",
+            21
+          ],
+          [
+            "dulhom",
+            "addressesessayso00king",
+            "",
+            "1912",
+            242
+          ],
+          [
+            "carletonlibrary",
+            "alternateroutesc15alte",
+            "",
+            "1999",
+            132
+          ],
+          [
+            "dulutl",
+            "adventuresofabda00bign",
+            "",
+            "1729",
+            230
+          ],
+          [
+            "scottishchurchhistorysociety",
+            "rschsv010p2campbell",
+            "",
+            "1950",
+            18
+          ],
+          [
+            "pacifica",
+            "aprifolio68kpfkrich",
+            "",
+            "1960",
+            40
+          ],
+          [
+            "fieldmuseumlibrary-texts",
+            "akulivikchuknine60vans",
+            "",
+            "1970",
+            136
+          ],
+          [
+            "johnmkellyrare",
+            "accorddelarv00chap",
+            "",
+            "1790",
+            390
+          ],
+          [
+            "fanfulla",
+            "bncr-to-00184052-1872-08-images",
+            "",
+            "1872",
+            120
+          ],
+          [
+            "nationalunionofwomenteachers",
+            "ucl_uwtd104_008",
+            "",
+            "1922",
+            4
+          ],
+          [
+            "ns-reports",
+            "ns-reports_fbis-afr-95-007",
+            "",
+            "1995",
+            20
+          ],
+          [
+            "lbiarchives",
+            "adolfjandorfcoll1383unse",
+            "",
+            "",
+            52
+          ],
+          [
+            "irishhistory",
+            "annaleshiberniae00grac",
+            "",
+            "1842",
+            200
+          ],
+          [
+            "americanmuseumnaturalhistory",
+            "1964diary00vand",
+            "",
+            "1964",
+            188
+          ],
+          [
+            "smithsonian",
+            "1969festivalofam00fest",
+            "",
+            "1969",
+            22
+          ],
+          [
+            "bplill",
+            "40mlodiesaveca00schu",
+            "",
+            "1800",
+            126
+          ],
+          [
+            "museumofcomparativezoology",
+            "abhandlungenausd56673natu",
+            "",
+            "1846",
+            240
+          ],
+          [
+            "toronto_public_library",
+            "1914torontoconse00torouoft",
+            "",
+            "1914",
+            92
+          ],
+          [
+            "canadianpamphlets",
+            "36thbattalionnom00cana",
+            "",
+            "1915",
+            24
+          ],
+          [
+            "universityofglasgow",
+            "b21449296",
+            "",
+            "1861",
+            616
+          ],
+          [
+            "ubclibrary",
+            "abcofbeeculture00root",
+            "",
+            "1891",
+            380
+          ],
+          [
+            "darwin-online",
+            "darwin-online_1809_Philosophie_A965.1",
+            "",
+            "1809",
+            466
+          ],
+          [
+            "uconn_libraries",
+            "50yearsofamerica00trea",
+            "",
+            "1951",
+            248
+          ],
+          [
+            "lincolncollection",
+            "1864election1864linc",
+            "",
+            "1864",
+            20
+          ],
+          [
+            "fbis-reports-middle-east-africa",
+            "micro_IA1176908_0008",
+            "",
+            "1978",
+            59
+          ],
+          [
+            "fbis-reports-near-east-south-asia",
+            "micro_IA1176909_1194",
+            "",
+            "1987",
+            60
+          ],
+          [
+            "arabicislamicbookscollection",
+            "abnh-adam",
+            "",
+            "",
+            368
+          ],
+          [
+            "jcbmexicoincunables",
+            "arteenlenguazapo00juan",
+            "",
+            "1578",
+            276
+          ],
+          [
+            "bplscerex",
+            "womans-era-1.9",
+            "",
+            "1894",
+            24
+          ],
+          [
+            "revista-caras-y-caretas-argentina",
+            "Caras_y_Caretas_Buenos_Aires_1898-10-15_N_2",
+            "",
+            "1898",
+            23
+          ],
+          [
+            "unroralhistory",
+            "AuchoberryBernice",
+            "",
+            "1984",
+            39
+          ],
+          [
+            "japaneserarebooks",
+            "bankokujinbutsuz01nish",
+            "",
+            "1720",
+            52
+          ],
+          [
+            "biblioteca-pentru-toti",
+            "0016-alexandria.-esopia-carti-populare-1966-ccd",
+            "",
+            "1966",
+            235
+          ],
+          [
+            "bplmanuscriptcatalog",
+            "ms-105.-stebbins-to-stoughton",
+            "",
+            "",
+            2292
+          ],
+          [
+            "palmleafmanuscripts",
+            "rasburmese18",
+            "",
+            "18",
+            262
+          ],
+          [
+            "pub_foreign-relations-of-the-united-states",
+            "foreignrelations0000unit_e2g8",
+            "",
+            "1861",
+            1188
+          ],
+          [
+            "californiastatearchives",
+            "car_000299",
+            "",
+            "1930",
+            210
+          ],
+          [
+            "persian-literature-gems",
+            "250ddda3-f19f-45f4-b58d-87ec3bebd13c",
+            "",
+            "",
+            1507
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
       }
     ],
     "checked": {}
@@ -29798,5 +30696,33 @@
     "total": 240,
     "sections": 64902,
     "updated": "2026-12-25"
+  },
+  "libraries": {
+    "sources": {
+      "digitallibraryindia": {
+        "done": false,
+        "total": 577466,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "library_of_congress": {
+        "done": false,
+        "total": 166478,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "toronto": {
+        "done": false,
+        "total": 983021,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "europeanlibraries": {
+        "done": false,
+        "total": 790043,
+        "count": 60000,
+        "updated": "2026-12-26"
+      }
+    }
   }
 }

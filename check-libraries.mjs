@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import { gzipSync } from "node:zlib";
+import { search } from "./sources.js";
+import { planFor } from "./targets.js";
+import { supports } from "./research.js";
+const engine = { kind: "libraryIndex", name: "مكتبات" };
+const india = "digitallibraryindia",
+  congress = "library_of_congress";
+assert.deepEqual(
+  [...planFor({ archives: [congress] }).get(engine.kind)],
+  [congress],
+);
+assert.ok(supports(engine.kind, "records"));
+const batch = (name, source) => ({ name, source, shards: 64 });
+const parts = [batch("set-0", india), batch("set-1", congress)];
+const request = (q, options = {}, cursor) =>
+  search({ ...engine, cursor }, q, new AbortController().signal, "", {
+    scope: "records",
+    page: 1,
+    ...options,
+  });
+const accessed = [];
+const post = (text) =>
+  Array.from(text).reduce((n, c) => n + c.codePointAt(0), 0) % 64;
+const hits = Array.from({ length: 32 }, (_, i) => i);
+global.fetch = async (url) => {
+  const path = url.split("/library-index/")[1];
+  accessed.push(path);
+  if (path === "libraries.json") return Response.json({ parts });
+  if (path.endsWith("/r0.bin"))
+    return new Response(
+      gzipSync(
+        JSON.stringify(
+          hits.map((i) => [
+            "archive" + i,
+            "History of Arabia " + i,
+            "Writer",
+            String(1800 + i),
+            "eng",
+          ]),
+        ),
+      ),
+    );
+  const data = {};
+  if (path.endsWith("/w" + post("arabia") + ".bin")) data.arabia = hits;
+  if (path.endsWith("/w" + post("history") + ".bin")) data.history = hits;
+  return new Response(gzipSync(JSON.stringify(data)));
+};
+const options = { allowed: new Set([india]) };
+const page = await request("History Arabia", options);
+assert.equal(page.items.length, 30);
+assert.equal(page.more, true);
+const last = await request("History Arabia", options, page.cursor);
+assert.equal(last.items.length, 2);
+assert.equal(last.more, false);
+assert.equal(last.items[1].refs[0][1], "https://archive.org/details/archive31");
+assert.equal(
+  (await request("Arabia", { ...options, language: "ar" })).items.length,
+  0,
+);
+assert.equal(
+  (await request("Arabia", { ...options, from: 1830 })).items.length,
+  2,
+);
+assert.equal((await request("Arabia unrelated", options)).items.length, 0);
+assert(!accessed.some((path) => path.includes("set-1")));

@@ -33,7 +33,7 @@ const fonts = {
 export const prefs = {
   theme: "classic",
   currency: "AED",
-  revision: 14,
+  revision: 15,
   font: "default",
   engines: defaults.map((e) => ({ ...e })),
 };
@@ -154,10 +154,17 @@ export function valid(config) {
     engines.some((e) => e.kind === "globalDocs" && e.enabled)
   )
     engines.push({ ...defaults.find((e) => e.kind === "lawText") });
+  if (
+    !(config.revision >= 15) &&
+    engines.length < 120 &&
+    !engines.some((e) => e.kind === "libraryIndex") &&
+    engines.some((e) => e.kind === "partners" && e.enabled)
+  )
+    engines.push({ ...defaults.find((e) => e.kind === "libraryIndex") });
   return {
     theme: config.theme,
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
-    revision: 14,
+    revision: 15,
     font: config.font,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (

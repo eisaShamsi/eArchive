@@ -30,7 +30,7 @@ jobs:
             echo "::warning::Using packaged international list"
           fi
       - name: Index available pages and diplomatic documents
-        run: python3 update_text.py text-data lists
+        run: python3 update_text.py text-data lists --libraries
       - name: Publish token indexes and coverage
         working-directory: text-data
         run: |

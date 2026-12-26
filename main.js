@@ -666,9 +666,14 @@ async function online(previous, append = false) {
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
     const timeout = setTimeout(
       () => request.abort(),
-      ["gulfText", "blIndex", "guides", "fulltext", "broadcast"].includes(
-        engine.kind,
-      )
+      [
+        "gulfText",
+        "blIndex",
+        "libraryIndex",
+        "guides",
+        "fulltext",
+        "broadcast",
+      ].includes(engine.kind)
         ? 35000
         : 12000,
     );
