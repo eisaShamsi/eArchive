@@ -111,6 +111,22 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 32.0
+  },
+  {
+   "name": "set-14",
+   "source": "booksbylanguage_hindi",
+   "count": 30990,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 94.41
+  },
+  {
+   "name": "set-15",
+   "source": "booksbylanguage_urdu",
+   "count": 59999,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 66.1
   }
  ],
  "sources": {
@@ -211,6 +227,20 @@
    "done": true,
    "total": 14894,
    "count": 14894,
+   "updated": "2026-12-26"
+  },
+  "booksbylanguage_hindi": {
+   "cursor": "",
+   "done": true,
+   "total": 30990,
+   "count": 30990,
+   "updated": "2026-12-26"
+  },
+  "booksbylanguage_urdu": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRhcnMtZS1hc2xhYWYifV0=",
+   "done": false,
+   "total": 96072,
+   "count": 59999,
    "updated": "2026-12-26"
   }
  },
