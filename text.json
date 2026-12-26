@@ -26459,6 +26459,77 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-92",
+   "volumes": [
+    [
+     "bombay",
+     "dli.ministry.08143",
+     "Gazetteer of the Bombay Presidency Sholapur District (Facsimile Reproduction) Volume II Oginigally Printed in 1884",
+     "1997",
+     542,
+     "GR449.pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.10378",
+     "Bombay Presidency Indian Irrigation Commission",
+     "1902",
+     414,
+     "1887.pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.10381",
+     "Bombay settlemlent reports Indee and Hooblee talukas of the Kulladgee and Dharwar collt.",
+     "1875",
+     344,
+     "SR279.pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.11538",
+     "Correspondence regabd1ng city surveys in Gujarat, under act IV, 1868 (Bombay)",
+     "1962",
+     171,
+     "SR147.pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.15048",
+     "Jamabandi report for the Northern Division, 1883-84",
+     "1884",
+     473,
+     "SR152.pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.12652",
+     "Evidence of eitnesses from the Bombay presidency taken before the Indian famine commission 1898",
+     "1998",
+     284,
+     "1286.pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.18395",
+     "Papers relative to the revision of the rates of assessment on the expiration of the first settlement in old Hangal Taluka and the old tades Mahal of the Hubli Taluka of the Dharwar collerctorate",
+     "1881",
+     252,
+     "SR184.pdf"
+    ],
+    [
+     "bombay",
+     "in.ernet.dli.2015.55989",
+     "Cencus Of India 1921 Vol.8 Bombay Presidency Pt.2 (tables)",
+     "1922",
+     470,
+     "2015.55989.Cencus-Of-India-1921-Vol8-Bombay-Presidency-Pt2-tables.pdf"
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -26474,23 +26545,16 @@
   "2015.507633.-the-navayats-text": 1798202407,
   "48.-goudin-to-great-britain-war-office": 1798202407,
   "matsunami-0585a340-5f5d-7697-099d-80c46b9a82ea": 1798204418,
-  "dli.ministry.08143": 1798205986,
   "00-a.-i.-kuprin-nuvele-1957": 1798205986,
   "car_000289": 1798205986,
   "dli.ministry.08910": 1798208035,
-  "dli.ministry.10378": 1798208035,
-  "dli.ministry.10381": 1798208035,
-  "dli.ministry.11538": 1798208035,
   "dli.ministry.11540": 1798208035,
-  "dli.ministry.12652": 1798208035,
   "koten-00e1f95d-5bd4-0b85-403e-b0eb6cd422d4": 1798208035,
   "10.Psalter": 1798208035,
   "ms-1.-a-to-adams-john": 1798208035,
   "womans-era-1.1_202110": 1798208035,
-  "dli.ministry.15048": 1798209580,
   "dli.ministry.16227": 1798209580,
   "dli.ministry.18380": 1798209580,
-  "dli.ministry.18395": 1798209580,
   "dli.ministry.18397": 1798209580,
   "dli.ministry.21451": 1798209580,
   "dli.ministry.21467": 1798209580,
@@ -26513,7 +26577,6 @@
   "1925ThePeanut": 1798217021,
   "20260702_20260702_1410": 1798217021,
   "McGillLibrary-103412-265": 1798217021,
-  "in.ernet.dli.2015.55989": 1798218014,
   "10PersianManuscriptj": 1798218723,
   "ms-108.865-72-combinepdf": 1798218723,
   "bdrc-W1FEMC010716": 1798218723,
