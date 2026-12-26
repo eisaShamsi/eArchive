@@ -607,6 +607,22 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 93.19
+  },
+  {
+   "name": "set-76",
+   "source": "americana",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 75.74
+  },
+  {
+   "name": "set-77",
+   "source": "medicalheritagelibrary",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 91.69
   }
  ],
  "sources": {
@@ -690,10 +706,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDEwOTkxNjg4MzEzNzgwNzQyNiJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNBVDMxMTI2NjU0In1d",
    "done": false,
    "total": 4169776,
-   "count": 154997,
+   "count": 194997,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -743,10 +759,10 @@
    "excludedAds": 0
   },
   "medicalheritagelibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyMjQwNTEwMCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyODg2NzQ5eCJ9XQ==",
    "done": false,
    "total": 372230,
-   "count": 130000,
+   "count": 170000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -863,5 +879,5 @@
    "excludedAds": 0
   }
  },
- "turn": 74
+ "turn": 77
 }
