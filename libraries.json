@@ -343,15 +343,24 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 8.1
+  },
+  {
+   "name": "set-43",
+   "source": "digitallibraryindia",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 66.59
   }
  ],
  "sources": {
   "digitallibraryindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRsaS5lcm5ldC4yMzQyMzQifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRsaS5lcm5ldC40MzI4MjIifV0=",
    "done": false,
    "total": 577466,
-   "count": 60000,
-   "updated": "2026-12-26"
+   "count": 100000,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   },
   "library_of_congress": {
    "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InJhbmRtY25hbGx5Y29zd2UwMHdhZGUifV0=",
@@ -595,5 +604,5 @@
    "excludedAds": 0
   }
  },
- "turn": 16
+ "turn": 21
 }
