@@ -25010,6 +25010,174 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-87",
+   "volumes": [
+    [
+     "memoriaestatisticadobrasil",
+     "12relatriodacompa1861estr",
+     "12º Relatório Semestral da Directoria da Estrada de Ferro de D. Pedro II Lido em Sessão de 31 de Julho de 1861",
+     "1928",
+     40
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_11537664_000",
+     "[Ḥidushim ʻal ha-torah] : [kolel ʻal Rashi ṿe-Ramban]",
+     "",
+     146
+    ],
+    [
+     "fbis-reports-western-europe",
+     "micro_IA41152803_0515",
+     "Daily Report: Western Europe",
+     "1986",
+     45
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1959196201",
+     "Bibliografía Cubana 1959-1962",
+     "1968",
+     290
+    ],
+    [
+     "bplscarwm",
+     "accountoftreatyt00jone",
+     "Account of treaty talks, Franklin's inaction, Adams' threatened resignation, debts, fisheries, and Mississippi [manuscript]",
+     "1783",
+     2
+    ],
+    [
+     "kashijangamwadimath",
+     "856_Hatharva-ved-samhita-vedic-press-ajmer-1925-jangamwadi-math-collection_",
+     "Atharva Ved Samhita Vedic Press Ajmer 1925 Jangamwadi Math Collection",
+     "",
+     308
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsumma1938bank",
+     "Statistical summary 1938",
+     "1938",
+     246
+    ],
+    [
+     "giuseppe-grosso-library",
+     "ad-adelaide-cairoli-le-donne-italiane-rid",
+     "Ad Adelaide Cairoli. Le Donne Italiane.",
+     "1873",
+     413
+    ],
+    [
+     "libraryofvirginia",
+     "1934ThePeanut",
+     "Peanut, The 1934",
+     "1934",
+     48
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001918394-362652",
+     "皇清誥授光祿大夫特贈太子太保兵部尚書兼都察院右都御史兩江總督馬端敏公年譜 一卷 第2冊",
+     "1877",
+     115
+    ],
+    [
+     "nationallibraryofscotland",
+     "abhanrhaigbladha01ferg",
+     "A' Bhan-Rh aig Bl an Adhall [sic] = Prize Gaelic poems of Athol Gathering : 1844 and 1845",
+     "1845",
+     30
+    ],
+    [
+     "duke_libraries",
+     "24casehistoriesh0000gene",
+     "24 case histories : how plastics solved war problems 1946",
+     "1946",
+     72
+    ],
+    [
+     "thomasfisherarabic",
+     "al_fawaidalshans00unse",
+     "al_fawaid al-shanshuriyah fi Sharh al-manzumah al-rahabiyah",
+     "",
+     108
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1647",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 085-106, May 1979",
+     "1979",
+     61
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.18",
+     "民報 1945.10.18",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue0110181sram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     6
+    ],
+    [
+     "jpn-brochures",
+     "01504-1003",
+     "びゅう 函館・札幌 2021/10/01 - 2022/03/30",
+     "2021",
+     16
+    ],
+    [
+     "africanlibraries",
+     "abbasii00crom_0",
+     "ʻAbbās II",
+     "1915",
+     122
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104395-280",
+     "Tarih-i seyyah der beyan-i zuhur-i Afganiyan ve sebeb-i inhidam-i bina-i devlet-i Şahan-i Safeviyan",
+     "1141",
+     228
+    ],
+    [
+     "dulturk",
+     "allahinkarmmknmd0001ah",
+     "Allah' inkar mümkün müdür? yahut huzur-i fende mesalik-i küfr",
+     "1911",
+     84
+    ],
+    [
+     "osulotbc",
+     "altnmerdivenamer00unse",
+     "Altın merdiven : Amerikan'ın en meşhur çocuk kitaplarından olup İngilizce'den alınmıştır",
+     "1925",
+     124
+    ],
+    [
+     "libraryofcongress_southasia",
+     "beliefsofswamida00daya",
+     "The beliefs of Swami Dayanad Saraswati",
+     "1893",
+     12
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno3301hash",
+     "Kitāb-i haftah, no. 33-36",
+     "1962",
+     844
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -25256,6 +25424,7 @@
   "AtkinsonHarry": 1798258504,
   "McGillLibrary-103417-270": 1798258504,
   "bankokujinbutsuz00nish": 1798258504,
-  "0015-bis-cosbuc-george-cantece-de-vitejie-1969-ccd": 1798258504
+  "0015-bis-cosbuc-george-cantece-de-vitejie-1969-ccd": 1798258504,
+  "ActsAndRegulationsOnKanakaLabourQueenslandFederalAndImperial18621906": 1798259378
  }
 }
