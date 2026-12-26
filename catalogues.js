@@ -311,7 +311,10 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
   let { parts, next, hits, missing } = cursor;
   // Intersect postings within a single page or TEI document, never across volumes.
   while (hits.length < 30 && next < parts.length) {
-    const batch = parts.slice(next, next + 5);
+    // Return packaged matches before waiting for the network. The cursor keeps
+    // remote batches for "fetch more", even when the device is on a slow link.
+    let batch = parts.slice(next, next + 5);
+    if (!laws && batch[0].local) batch = batch.filter((p) => p.local);
     next += batch.length;
     const found = await mapLimit(batch, async (part) => {
       try {
@@ -360,6 +363,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
       }
     });
     hits = hits.concat(found.flat());
+    if (hits.length && batch[0].local && !parts[next]?.local) break;
   }
   if (missing && missing === parts.length)
     throw Error("text index unavailable");

@@ -144,3 +144,49 @@ for (const [word, path] of [
     word,
   );
 }
+
+// Packaged matches should arrive without waiting for the network. The next
+// request must still search the first remote shard and return its exact page.
+const packaged = global.fetch;
+let downloads = 0;
+global.fetch = async (url) => {
+  if (url.endsWith("/text.json"))
+    return Response.json({
+      parts: [
+        {
+          name: "part-90",
+          volumes: [["bombay", "remote-test", "Survey", "1900", 4]],
+          shards: 1,
+        },
+      ],
+    });
+  if (url.endsWith("/part-90/0.bin")) {
+    downloads++;
+    const data = { muscat: [[0, [1]]], bushire: [[0, [1]]], gulf: [[0, [1]]] };
+    const body = Response.json(data).body.pipeThrough(
+      new CompressionStream("gzip"),
+    );
+    return new Response(body);
+  }
+  return packaged(url);
+};
+const searchMap = (cursor) =>
+  expanded(
+    { kind: "fulltext", cursor },
+    "muscat bushire gulf",
+    new AbortController().signal,
+    { allowed: new Set(["bombay"]) },
+    (s) => s,
+    new Map(),
+  );
+const local = await searchMap();
+assert.ok(local.rows.some((r) => r.url.endsWith("TVA_TNA_MAP_00964_679.jpg")));
+assert.ok(local.more);
+assert.equal(downloads, 0);
+const more = await searchMap(local.cursor);
+assert.equal(downloads, 1);
+assert.equal(
+  more.rows[0].url,
+  "https://archive.org/details/remote-test/page/n1/mode/1up",
+);
+assert.equal(more.more, false);
