@@ -23708,6 +23708,181 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-78",
+   "volumes": [
+    [
+     "Ila-thiell-letters",
+     "1951-09-21-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     5
+    ],
+    [
+     "cardiffuniversitycollection",
+     "arg101",
+     "Edward Thomas, November Sky, 4 Dec 1914",
+     "1914",
+     2
+    ],
+    [
+     "kerala-archives",
+     "03ezhuthupusthakam1880vidwankuttyachen",
+     "വിദ്വാൻ കുട്ടിയച്ചന്റെ എഴുത്തു പുസ്തകങ്ങൾ - പുസ്തകം 3",
+     "1880",
+     288
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1930-1931",
+     "Report of the Board of Governors of the University of Alberta 1930-1931",
+     "1931",
+     56
+    ],
+    [
+     "californiastatelibrary",
+     "abnerdoble1904unse",
+     "Abner Doble Company, Tangential Water Wheels (San Francisco, Ca.)",
+     "",
+     52
+    ],
+    [
+     "state_library_mass",
+     "14th15thannualre00mass",
+     "14th and 15th Annual Reports of the Hatch Experiment Station of the Massachusetts Agricultural College (1901-1902)",
+     "",
+     388
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "1948floridacaverns",
+     "Florida Caverns : a nature-made wonderland",
+     "1948",
+     6
+    ],
+    [
+     "landsbokasafn",
+     "ActaYfirrettarin000817007v0YfirReyk",
+     "Acta Yfirréttarins á Íslandi fyrir árin 1763-1767.",
+     "1802",
+     44
+    ],
+    [
+     "bulac",
+     "ARC.BLO.14",
+     "Ancien Fonds. Catalogue méthodique. Section XII, XIII (As.) (Ta.). Section XII Dialectes de l'Inde et de l'Asie (D-as.). Section XIII Langue tamoule",
+     "1872",
+     11
+    ],
+    [
+     "sciencespo",
+     "2020-iepp-0035-yamada-eiji",
+     "Three chapters on spatial and urban economics",
+     "2020",
+     194
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-18",
+     "«Il Popolo Trentino» - 18 luglio 1946",
+     "1946",
+     2
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1018525",
+     "La giardiniera suonatrice o sia illustrazione di un antico sepolcro scoperto in Osopo",
+     "1830",
+     57
+    ],
+    [
+     "opallibriantichi",
+     "AmphitrionaPlautoOpal",
+     "Amphitriona (Plauto)",
+     "1530",
+     127
+    ],
+    [
+     "ocul_govinfocommunity",
+     "acceleratedcaree00onta",
+     "Accelerated career development and affirmative action MBR planning",
+     "1982",
+     38
+    ],
+    [
+     "YorkUniversity",
+     "1735essayconcern02lockuoft",
+     "An essay concerning human understanding : in four books",
+     "1735",
+     360
+    ],
+    [
+     "ncsulibraries",
+     "addressdelivere00jack",
+     "An address delivered before the Plymouth County Agricultural Society at their annual exhibition in the town of Bridgewater, Sept. 25, 1850",
+     "1850",
+     36
+    ],
+    [
+     "bibliotecafedericianafano",
+     "21_C_VI_10_31",
+     "La porta Giulia in Fano. Cenni storici",
+     "1878",
+     20
+    ],
+    [
+     "dulhom",
+     "additionstogener01becl",
+     "Additions to the General anatomy of Xavier Bichat /",
+     "1823",
+     342
+    ],
+    [
+     "carletonlibrary",
+     "alternateroutesc06alte",
+     "Alternate Routes: A Critical Review, Vol. 6 1983",
+     "1983",
+     152
+    ],
+    [
+     "dulutl",
+     "ad200000full",
+     "A. D. 2000",
+     "1890",
+     450
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv010p1watt",
+     "Moderator, Rax me that Bible, a note",
+     "1950",
+     4
+    ],
+    [
+     "pacifica",
+     "aprifolio1993kpfkrich",
+     "KPFK folio",
+     "1960",
+     24
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "abstractofprocee189596sout",
+     "Abstract of proceedings of the South London Entomological & Natural History Society",
+     "1885",
+     256
+    ],
+    [
+     "johnmkellyrare",
+     "abrgduvoyag01bart",
+     "Abrégé du Voyage du jeune Anacharsis en Grèce : dans le milieu du quatrième siècle avant l'ère vulgaire",
+     "1806",
+     538
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
