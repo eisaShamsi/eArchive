@@ -1,0 +1,125 @@
+"""Collect headings and canonical publisher links, never the article body."""
+import datetime as dt
+import email.utils
+import gzip
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from update_catalogues import pack
+
+RULES = {
+    "أفراح ومناسبات": r"العرس الجماعي|عرس جماعي|الأعراس الجماعية|حفل زفاف|الأفراح الجماعية|mass (?:marriage|wedding)|bodas? colectivas?|casamentos? comunitários?|mariages? collectifs?",
+    "فعاليات أسرية": r"مبادرات.{0,32}للأسرة|تنمية المجتمع.{0,35}للأسرة|المهرجان الأسري|الملتقى العائلي",
+    "تخرج": r"حفل (?:ال)?تخرج|خريجي.{0,20}جامعة|تخريج (?:دفعة|طلبة|طلاب)|graduation ceremony|ceremonia de graduación|remise de diplômes",
+    "تكريم": r"تكريم (?:الطلبة|المتفوقين|المتطوعين|الفائزين)|mayoral awards|student.{0,20}winner|élèves.{0,30}récompensés|premios? comunitarios?",
+    "أنشطة مدرسية": r"معرض مدرسي|مسابقة مدرسية|الأنشطة المدرسية|school(?:s| pupils)? (?:perform|enjoy|celebrate|brings|host)|school annual day|fête de l.école|festival escolar",
+    "دعم خيري وتبرعات": r"حملة (?:لل)?تبرع|معرض خيري|إفطار جماعي|fundraiser|fundraising feast|collecte de fonds|campanha solidária|raccolta fondi",
+    "مبادرات مجتمعية وتطوع": r"مبادرة مجتمعية|عمل تطوعي|الحملة التطوعية|مبادرة تطوعية|volunteers? (?:make|making|help|plant|host|join)|community.led conservation|action solidaire|asociaciones vecinales",
+    "مهرجانات ومناسبات محلية": r"مهرجان تراثي|مهرجان العائلة|الملتقى الأسري|community day|community choir|city celebrates|community market|winter market|concierto de navidad|concert de noël|marché artisanal|fête de quartier|local parade",
+}
+SKIP = re.compile(r"police|homicide|abuse|arrested|crash|dead|killed|missing|hospital|illness|muerte|crime|murder|violencia|وفاة|قتلى|اعتقال|مصرع|حادث|ضحايا|@", re.I)
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def records(raw, origin, source, language, today):
+    if len(raw) > 6_000_000 or b'<!DOCTYPE' in raw.upper():
+        raise ValueError("Unsupported RSS")
+    host = urllib.parse.urlsplit(origin).hostname.removeprefix("www.")
+    entries = ET.fromstring(raw.lstrip()).findall("./channel/item")
+    if not entries:
+        raise ValueError("No RSS entries")
+    for element in entries:
+        title = ' '.join(html.unescape(element.findtext("title") or "").split())
+        if not 5 <= len(title) <= 240 or SKIP.search(title):
+            continue
+        topic = next((t for t, pattern in RULES.items() if re.search(pattern, title, re.I)), None)
+        if not topic:
+            continue
+        try:
+            date = email.utils.parsedate_to_datetime(element.findtext("pubDate") or "").date()
+            u = urllib.parse.urlsplit((element.findtext("link") or "").strip())
+            if (u.scheme != "https" or u.username or u.password or u.port or not u.hostname
+                    or u.hostname.removeprefix("www.") != host or len(u.path) < 3 or date > today):
+                continue
+        except (ValueError, TypeError, OverflowError):
+            continue
+        query = urllib.parse.urlencode([(k, v) for k, v in urllib.parse.parse_qsl(u.query)
+                                      if not k.startswith("utm_") and k != "fbclid"])
+        url = u._replace(query=query, fragment="").geturl()
+        yield dict(source=source, title=title, topic=topic, date=date.isoformat(),
+                   language=language, url=url)
+
+
+def society_section(raw, source, today):
+    # Join each displayed headline only to its own dated article path.
+    text = raw.decode("utf-8").replace(r'\"', '"')
+    dates = dict(re.findall(r'"permalink":"(news/uae/society/\d+)".{0,530}?"max_publish_time":"(\d{4}-\d{2}-\d{2})T', text))
+    links = re.findall(r'<a href="/(news/uae/society/\d+)"[^>]*>([^<]+)</a>', text)
+    if not dates or not links:
+        raise ValueError("No section metadata")
+    for path, heading in links:
+        title = ' '.join(html.unescape(heading).split())
+        topic = next((key for key, rule in RULES.items() if re.search(rule, title)), None)
+        if path not in dates or not topic or SKIP.search(title) or not 5 <= len(title) <= 240:
+            continue
+        date = dt.date.fromisoformat(dates[path])
+        if date <= today:
+            yield dict(source=source, title=title, topic=topic, language="ara",
+                       date=date.isoformat(), url="https://www.albayan.ae/" + path)
+
+
+def poll(job, retry=True):
+    key, outlet, feed, language, today = job
+    try:
+        req = urllib.request.Request(feed, headers={"User-Agent": "eArchive/1.0 (+https://github.com/eisaShamsi/eArchive)"})
+        with urllib.request.build_opener(NoRedirect()).open(req, timeout=12) as response:
+            raw = response.read(6_000_001)
+        if feed == outlet.get("section") and key == "press-albayan-ae":
+            return list(society_section(raw, key, today))
+        return list(records(raw, outlet["url"], key, language, today))
+    except Exception as exc:
+        if retry:
+            time.sleep(2)
+            return poll(job, retry=False)
+        print("Feed unavailable", key, type(exc).__name__)
+        return None
+
+
+def refresh(out):
+    path = out / "community.bin"
+    snapshot = json.loads(gzip.decompress(path.read_bytes())) if path.exists() else {}
+    now = dt.datetime.now(dt.timezone.utc)
+    if snapshot.get("checked") and now - dt.datetime.fromisoformat(snapshot["checked"]) < dt.timedelta(hours=6):
+        return
+    data = json.loads(Path("community.json").read_text())
+    languages = {a["source"]: a["language"] for a in data["items"]}
+    known = {a["url"] for a in data["items"]}
+    jobs = [(key, o, o[f], languages[key], now.date()) for key, o in data["outlets"].items()
+            for f in ("feed", "extraFeed", "section") if f in o]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(poll, jobs))
+    ok = sum(r is not None for r in results)
+    if not ok:
+        raise ValueError("No feeds available, retained the published snapshot")
+    current = {a["url"]: a for a in snapshot.get("items", []) if a["url"] not in known}
+    for batch in results:
+        for item in batch or []:
+            if item["url"] not in known:
+                current[item["url"]] = item
+    print("Community feeds read", ok, "/", len(jobs), "additional headlines", len(current))
+    pack(path, dict(checked=now.isoformat(timespec="seconds"), feeds=ok, items=list(current.values())))
+
+
+if __name__ == "__main__":
+    refresh(Path(sys.argv[1]))

@@ -2017,6 +2017,531 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-local-22",
+   "volumes": [
+    [
+     "boletinoficialdelarepublicaargentina",
+     "02022016_201602",
+     "Boletín Oficial de la República Argentina 2da Sección",
+     "2016",
+     16
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "02022016Tercera",
+     "Boletín Oficial de la República Argentina 3ra Sección",
+     "2016",
+     20
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_000a",
+     "Boletín Histórico del Ejército Uruguay 000a",
+     "",
+     84
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_000b",
+     "Boletín Histórico del Ejército Uruguay 000b",
+     "",
+     48
+    ],
+    [
+     "jcbcuba",
+     "adicionaldiariod00brom",
+     "Adicion al Diario de la habana. : Lúnes 25 de setiembre de 1837",
+     "1837",
+     4
+    ],
+    [
+     "jcbcuba",
+     "arancelesgeneral00cuba",
+     "Aranceles generales para el cobro de derechos de introduccion y estraccion en todas las aduanas de los puertos habilitados de la Isla de Cuba",
+     "1824",
+     78
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "1975-asfa-wossen-to-gerald-ford",
+     "Letter from Asfa Wossen To Gerald Ford 1975",
+     "",
+     5
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "1983-asfa-wossen-foxe-appointment-letter",
+     "Crown Prince Asfa Wossen's 1983 Appointment Letter to Ascento Foxe",
+     "",
+     1
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0871",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 1, 3 January 1978",
+     "1978",
+     24
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0872",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 2, 4 January 1978",
+     "1978",
+     15
+    ],
+    [
+     "oeuvresecritesducheickmisbahouwaguebaraouelimali",
+     "bayaorpledgeofal00chei",
+     "Baya or the Pledge of Allegiance, its meaning, how is it done. Clarifications for Muslims.",
+     "",
+     44
+    ],
+    [
+     "oeuvresecritesducheickmisbahouwaguebaraouelimali",
+     "directivesonbene00chei",
+     "Directives on the benefits of reading the Quran for the deceased",
+     "1998",
+     36
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00364",
+     "Diário de Lisboa 1921-04-07: ano 1, n.º 1",
+     "1921",
+     8
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00365",
+     "Diário de Lisboa 1921-04-08: ano 1, n.º 2",
+     "1921",
+     16
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110318_0001",
+     "Diario de Valencia 1911-03-18",
+     "1911",
+     4
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110319_0002",
+     "Diario de Valencia 1911-03-19",
+     "1911",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS000246_1911_001",
+     "Gazeta Krakowska z Korespondencyą Wyborczą. 1911, nr 1",
+     "1911",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS000246_1911_002",
+     "Gazeta Krakowska z Korespondencyą Wyborczą. 1911, nr 2",
+     "1911",
+     4
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-23",
+   "volumes": [
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18840609",
+     "Victoria Daily Times (1884-06-09)",
+     "1884",
+     4
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18840610",
+     "Victoria Daily Times (1884-06-10)",
+     "1884",
+     4
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-rs21534.128",
+     "Oman: Politics, Security, and U.S. Policy (RS21534, v128, November 4, 2026)",
+     "2026",
+     15
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-rs21852.160",
+     "The United Arab Emirates (UAE): Issues for U.S. Policy (RS21852, v160, September 30, 2026)",
+     "2026",
+     19
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-06-12_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-06-12, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-06-13_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-06-13, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-02.extraordinary-1029406",
+     "Rajasthan Gazette, 2019-04-02, Extraordinary, Part 5 (D)",
+     "2019",
+     14
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-02.extraordinary-1029411",
+     "Rajasthan Gazette, 2019-04-02, Extraordinary, Part 4 (C)",
+     "2019",
+     1
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1975-04",
+     "Palestine, PLO Information Bulletin: April 1975 (vol. 1, no. 2)",
+     "1975",
+     23
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1975-07",
+     "Palestine, PLO Information Bulletin: July 1975 (vol. 1, no. 4)",
+     "1975",
+     17
+    ],
+    [
+     "sindh-library",
+     "2008_20210111",
+     "هر دل ۾ ڀٽو ڌڙڪي ٿو",
+     "2008",
+     284
+    ],
+    [
+     "sindh-library",
+     "san_0511",
+     "شاھ نامي وارا شاھ يا قديم ايران جي تاريخ",
+     "1926",
+     189
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_01_04_1939",
+     "The Australian Women's Weekly 01-04-1939",
+     "1939",
+     76
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_01_06_1940",
+     "The Australian Women's Weekly 01-06-1940",
+     "1940",
+     52
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2006-vol1-en",
+     "Wings of Oman - Volume 1, 2006",
+     "2006",
+     41
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2006-vol2-en",
+     "Wings of Oman - Volume 2, 2006",
+     "2006",
+     32
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-24",
+   "volumes": [
+    [
+     "booksbylanguage_arabic",
+     "1-2-1883",
+     "الكامل في التاريخ · ابن الأثير · الجزءان الأول والثاني",
+     "1883",
+     628
+    ],
+    [
+     "booksbylanguage_arabic",
+     "1317-1899",
+     "الفخري في الآداب السلطانية والدول الإسلامية · ابن الطقطقا",
+     "1899",
+     328
+    ],
+    [
+     "booksbylanguage_arabic",
+     "1319-1900",
+     "فتوح البلدان · البلاذري",
+     "1900",
+     500
+    ],
+    [
+     "booksbylanguage_arabic",
+     "1337-1919",
+     "الآثار الباقية عن القرون الخالية · البيروني",
+     "1919",
+     414
+    ],
+    [
+     "booksbylanguage_arabic",
+     "141243",
+     "مختصر تاريخ بغداد",
+     "1926",
+     270
+    ],
+    [
+     "booksbylanguage_arabic",
+     "1896_20210309",
+     "العقد الثمين في فضائل البلد الأمين · الحضراوي",
+     "1896",
+     108
+    ],
+    [
+     "booksbylanguage_arabic",
+     "1911_20210304",
+     "سلوك المالك في تدبير الممالك · ابن أبي الربيع",
+     "1911",
+     140
+    ],
+    [
+     "booksbylanguage_arabic",
+     "1926_20221008",
+     "أعلام العراق · محمد بهجت الأثري",
+     "1926",
+     260
+    ],
+    [
+     "booksbylanguage_arabic",
+     "2-1911",
+     "العقود اللؤلؤية في تاريخ الدولة الرسولية · الخزرجي · الجزء الأول",
+     "1911",
+     472
+    ],
+    [
+     "booksbylanguage_arabic",
+     "2-1929",
+     "ملوك العرب · أمين الريحاني · الجزء الأول",
+     "1929",
+     418
+    ],
+    [
+     "booksbylanguage_arabic",
+     "20200912_20200912_2226",
+     "قاموس الجغرافية القديمة · أحمد زكي بك",
+     "1896",
+     94
+    ],
+    [
+     "booksbylanguage_arabic",
+     "20211113_20211113_1126",
+     "معجم البلدان · ياقوت الحموي · الكتاب الرابع",
+     "1869",
+     1059
+    ],
+    [
+     "booksbylanguage_arabic",
+     "20230811_20230811_1658",
+     "تاريخ مساجد بغداد وآثارها",
+     "1927",
+     162
+    ],
+    [
+     "booksbylanguage_arabic",
+     "20240628_20240628_0643",
+     "الرحلة الحجازية · محمد لبيب البتنوني",
+     "1908",
+     472
+    ],
+    [
+     "booksbylanguage_arabic",
+     "20240812_20240812_0920",
+     "الرحلة الشامية · الأمير محمد علي",
+     "1910",
+     175
+    ],
+    [
+     "booksbylanguage_arabic",
+     "3-1924",
+     "بلوغ الأرب في معرفة أحوال العرب · محمود شكري الآلوسي · الجزء الأول",
+     "1924",
+     432
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-25",
+   "volumes": [
+    [
+     "booksbylanguage_arabic",
+     "5-1326-1908",
+     "تاريخ الأمم والملوك · الطبري · الجزء الثالث",
+     "1908",
+     584
+    ],
+    [
+     "booksbylanguage_arabic",
+     "7-8-1907",
+     "معجم البلدان · ياقوت الحموي · الجزءان الأول والثاني",
+     "1907",
+     856
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-000601",
+     "المسالك والممالك · ابن خرداذبه",
+     "1889",
+     352
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-010165",
+     "مختصر كتاب البلدان · ابن الفقيه الهمذاني",
+     "1882",
+     440
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-027870",
+     "المعمرين من العرب وطرف من أخبارهم · أبو حاتم السجستاني",
+     "1905",
+     107
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-027871",
+     "أديان العرب في الجاهلية · محمد نعمان الجارم",
+     "1923",
+     228
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-027882",
+     "كتاب الجغرافية · جمعية تأليف الكتب العربية",
+     "1911",
+     269
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-028151",
+     "منجم العمران في المستدرك على معجم البلدان · محمد أمين الخانجي · الجزء الأول",
+     "1907",
+     396
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-028572",
+     "مرآة الحرمين أو الرحلات الحجازية · إبراهيم رفعت",
+     "1925",
+     627
+    ],
+    [
+     "booksbylanguage_arabic",
+     "AAlexandrina-028668",
+     "ذيل تاريخ دمشق · ابن القلانسي",
+     "1908",
+     460
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-26",
+   "volumes": [
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00515",
+     "Diário de Lisboa 1921-10-03: ano 1, n.º 154",
+     "1921",
+     8
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00621",
+     "Diário de Lisboa 1922-02-08: ano 1, n.º 261",
+     "1922",
+     8
+    ],
+    [
+     "corriere-della-somalia",
+     "1951.02.19-24",
+     "Il Corriere della Somalia del 19-24 febbraio 1951",
+     "1951",
+     26
+    ],
+    [
+     "corriere-della-somalia",
+     "1954.05.10-15",
+     "Il Corriere della Somalia del 10-15 maggio 1954",
+     "1954",
+     28
+    ],
+    [
+     "sarl-news",
+     "sarlnews_20060924",
+     "SARL News Bulletin 2006-09-24",
+     "2006",
+     4
+    ],
+    [
+     "sarl-news",
+     "sarl-nuus-5-june-2022",
+     "SARL News Bulletin 2022-06-05",
+     "2022",
+     4
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1899-08-05_N_44",
+     "Caras y Caretas (Buenos Aires) 44",
+     "1899",
+     35
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1906-09-08_N_414",
+     "Caras y Caretas (Buenos Aires) 414",
+     "1906",
+     96
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2013.03.06",
+     "Haïti Liberté 6.34 (2013 mars 6-12)",
+     "",
+     20
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2017.03.15",
+     "Haïti Liberté 10.36 (2017 mars 15-21)",
+     "",
+     20
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ]
 }

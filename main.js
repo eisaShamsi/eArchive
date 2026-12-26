@@ -441,6 +441,7 @@ $("#showDomains").onclick = () => {
 };
 const examples = {
   ...mediaExamples,
+  community: ["أخبار المجتمع", "أفراح", "تخرّج", "تكريم", "تطوّع"],
   ...suggestions,
   all: [
     "زايد بن سلطان",
@@ -465,9 +466,11 @@ const examples = {
 function syncDomains() {
   const kind = scopeMenu.value;
   $("#searchForm input").placeholder =
-    kind === "webhistory"
-      ? "عنوان موقع مثل uae.gov.ae أو كلمات من عنوان مجموعة"
-      : "عنوان، مؤلف، موضوع أو رقم مرجعي…";
+    kind === "community"
+      ? "اسم أو مدينة أو مناسبة… اتركه فارغًا لعرض الأخبار"
+      : kind === "webhistory"
+        ? "عنوان موقع مثل uae.gov.ae أو كلمات من عنوان مجموعة"
+        : "عنوان، مؤلف، موضوع أو رقم مرجعي…";
   const used = $("#used");
   used.hidden = kind !== "book";
   document
@@ -787,6 +790,8 @@ function go(
   const config = record || options;
   includeRelated = false;
   scope = config.scope || "all";
+  if (scope === "all" && /^اخبار المجتمع(?: |$)/.test(foldIntent(query)))
+    scope = "community";
   work = config.work || "";
   language = config.language || "";
   scopeMenu.value = scope;
@@ -820,7 +825,10 @@ function go(
   page = p;
   q = query;
   reading = page === "نتائج البحث" && !work ? readingPlan(q, advanced) : null;
-  intent = page === "نتائج البحث" && !work && !reading ? searchIntent(q) : null;
+  intent =
+    page === "نتائج البحث" && scope !== "community" && !work && !reading
+      ? searchIntent(q)
+      : null;
   input.value = query;
   sort = record?.sort || "";
   gradeFilter = record?.gradeFilter || "";
@@ -846,6 +854,7 @@ function go(
     if (
       !meaning &&
       !work &&
+      scope !== "community" &&
       scope !== "translations" &&
       q.length >= 2 &&
       q.length <= 240 &&
@@ -1463,7 +1472,8 @@ $("#hero form").onsubmit = (e) => {
     selected.subject ||
     selected.title ||
     selected.author ||
-    selected.publisher;
+    selected.publisher ||
+    (scopeMenu.value === "community" ? "أخبار المجتمع" : "");
   if (!phrase && !error) error = "أدخل عبارة بحث أو عنوانًا أو مؤلفًا أو ناشرًا.";
   if (error) {
     expand(true);

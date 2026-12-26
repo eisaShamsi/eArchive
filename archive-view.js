@@ -1,3 +1,4 @@
+import { outlets, communityURL } from "./community.js";
 import { broadcastGroups, broadcastLink } from "./broadcast.js";
 import { countrySources, providers, browseCountry } from "./global.js";
 import { coverage } from "./federation.js";
@@ -63,6 +64,26 @@ function entry(
   };
 }
 const featured = archives.map((a) => entry(a, "featured"));
+for (const [key, o] of Object.entries(outlets)) {
+  if (!key.startsWith("press-")) continue;
+  featured.push({
+    ...entry(
+      [
+        o.publisher,
+        o.url,
+        ar.of(o.country),
+        "أخبار المجتمع · " +
+          (o.type === "newspaper" ? "صحيفة محلية" : "مجلة محلية") +
+          " · عناوين مختارة وروابط الأخبار الأصلية",
+        null,
+        "community",
+        o.country,
+      ],
+      "featured",
+    ),
+    key,
+  });
+}
 const broadcasts = Array.from(broadcastGroups, ([key, g]) => ({
   ...entry(
     [g.name, g.url, g.place, g.info, null, "broadcast", g.code],
@@ -116,7 +137,7 @@ function card(
       : "";
   return `<section class="archiveCard"><small>${esc(place)} · ${tag}</small>
  <h3 dir="auto">${esc(name)}</h3><p>${esc(desc)}${id && url ? ` · <bdi>${esc(new URL(url).hostname)}</bdi>` : ""}</p>
- <div>${key && integrated ? '<a href="' + esc(engine === "broadcast" ? broadcastLink(key, value) : browseCountry(key, value)) + '">' + (value ? "بحث في المجموعة" : "تصفّح المجموعة") + "</a>" : ""}${url ? external(url, "فتح الموقع") : ""}${catalogue ? external(catalogue, "تصفّح الوثائق") : ""}${pattern && value ? external(link({ url: pattern }, value), "بحث في الفهرس") : ""}${id ? external("https://www.wikidata.org/wiki/" + id, "بطاقة المؤسسة") : ""}${pin}</div></section>`;
+ <div>${key && integrated ? '<a href="' + esc(engine === "broadcast" ? broadcastLink(key, value) : engine === "community" ? communityURL(key, value) : browseCountry(key, value)) + '">' + (value ? "بحث في المجموعة" : "تصفّح المجموعة") + "</a>" : ""}${url ? external(url, "فتح الموقع") : ""}${catalogue ? external(catalogue, "تصفّح الوثائق") : ""}${pattern && value ? external(link({ url: pattern }, value), "بحث في الفهرس") : ""}${id ? external("https://www.wikidata.org/wiki/" + id, "بطاقة المؤسسة") : ""}${pin}</div></section>`;
 }
 export function setupArchives() {
   const panel = document.querySelector("#archives");

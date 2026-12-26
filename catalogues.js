@@ -430,6 +430,9 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
             encodeURIComponent(id),
         };
       }
+      const press = ["newspaper", "magazine"].includes(collections[source]?.[2])
+        ? collections[source][2]
+        : "";
       return {
         title:
           mode === "volume" || mode === "map"
@@ -443,8 +446,12 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
               ? "خريطة"
               : mode === "plans"
                 ? "رسم هندسي"
-                : "صفحة من مجلد",
-        format: mode === "map" ? "maps" : undefined,
+                : press === "newspaper"
+                  ? "صفحة من صحيفة"
+                  : press
+                    ? "صفحة من مجلة"
+                    : "صفحة من مجلد",
+        format: mode === "map" ? "maps" : press || undefined,
         source:
           (collections[source]?.[0] ||
             partners[source] ||
@@ -541,13 +548,20 @@ export async function expanded(
       filters.allowed,
       true,
     );
-  if (kind === "fulltext")
-    return fullText(
-      cursor,
-      termGroups(fold(text), alt),
-      signal,
-      filters.allowed,
-    );
+  if (kind === "fulltext") {
+    let allowed = filters.allowed;
+    if (scope === "newspaper" || scope === "magazine") {
+      allowed = new Set(
+        Object.keys(collections).filter(
+          (id) =>
+            collections[id][2] === scope &&
+            (!filters.allowed || filters.allowed.has(id)),
+        ),
+      );
+      if (!allowed.size) return { rows: [] };
+    }
+    return fullText(cursor, termGroups(fold(text), alt), signal, allowed);
+  }
   if (kind === "guides") return guides(cursor, fold(query), page, signal);
   if (kind === "libraryIndex")
     return librarySearch(

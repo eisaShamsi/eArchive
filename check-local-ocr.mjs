@@ -147,6 +147,40 @@ for (const [word, path] of [
 
 // Historical Gulf editions use multiple spellings of the same place.
 for (const [source, query, page] of [
+  ["booksbylanguage_arabic", "البحرين العرب", "1319-1900/page/n98/"],
+  ["booksbylanguage_arabic", "مسقط الخليج", "20240628_20240628_0643/page/n50/"],
+  [
+    "booksbylanguage_arabic",
+    "جزيرة العرب",
+    "20211113_20211113_1126/page/n752/",
+  ],
+  [
+    "oman-air-inflight",
+    "muscat festival",
+    "oman-air-wings-of-oman-2006-vol1-en/page/n24/",
+  ],
+  [
+    "loc-congressional-research-service",
+    "abu dhabi",
+    "crs-rs21852.160/page/n6/",
+  ],
+  [
+    "loc-congressional-research-service",
+    "persian gulf",
+    "crs-rs21534.128/page/n1/",
+  ],
+  [
+    "palestine-bulletin",
+    "jerusalem",
+    "plo-information-bulletin.1975-07/page/n4/",
+  ],
+  [
+    "oeuvresecritesducheickmisbahouwaguebaraouelimali",
+    "العلماء",
+    "bayaorpledgeofal00chei/page/n11/",
+  ],
+  ["diario-de-lisboa", "porto", "cc_dl_05739.003.00364/page/n3/"],
+  ["DiarioDeValencia", "barcelona", "DiarioDeValencia_19110318_0001/page/n2/"],
   [
     "booksbylanguage_arabic",
     "الشارقة هرمز",

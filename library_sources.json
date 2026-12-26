@@ -18,5 +18,17 @@
   "booksbylanguage_persian": ["مجموعة الكتب باللغة الفارسية", ""],
   "booksbylanguage_turkish": ["مجموعة الكتب باللغة التركية", ""],
   "booksbylanguage_hindi": ["مجموعة الكتب باللغة الهندية", ""],
-  "booksbylanguage_urdu": ["مجموعة الكتب باللغة الأردية", ""]
+  "booksbylanguage_urdu": ["مجموعة الكتب باللغة الأردية", ""],
+  "booksbylanguage_swahili": ["مجموعة الكتب باللغة السواحيلية", ""],
+  "booksbylanguage_korean": ["مجموعة الكتب باللغة الكورية", ""],
+  "booksbylanguage_gujarati": ["مجموعة الكتب باللغة الغوجاراتية", ""],
+  "booksbylanguage_bengali": ["مجموعة الكتب باللغة البنغالية", ""],
+  "booksbylanguage_spanish": ["مجموعة الكتب باللغة الإسبانية", ""],
+  "booksbylanguage_french": ["مجموعة الكتب باللغة الفرنسية", ""],
+  "booksbylanguage_german": ["مجموعة الكتب باللغة الألمانية", ""],
+  "booksbylanguage_russian": ["مجموعة الكتب باللغة الروسية", ""],
+  "booksbylanguage_portuguese": ["مجموعة الكتب باللغة البرتغالية", ""],
+  "booksbylanguage_italian": ["مجموعة الكتب باللغة الإيطالية", ""],
+  "booksbylanguage_japanese": ["مجموعة الكتب باللغة اليابانية", ""],
+  "booksbylanguage_chinese": ["مجموعة الكتب باللغة الصينية", ""]
 }

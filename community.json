@@ -1,0 +1,1633 @@
+{
+ "updated": "2026-12-26",
+ "outlets": {
+  "press-albayan-ae": {
+   "publisher": "البيان",
+   "country": "AE",
+   "type": "newspaper",
+   "url": "https://www.albayan.ae/",
+   "section": "https://www.albayan.ae/news/uae/society"
+  },
+  "press-alkhaleej-ae": {
+   "publisher": "الخليج",
+   "country": "AE",
+   "type": "newspaper",
+   "url": "https://www.alkhaleej.ae/"
+  },
+  "press-emaratalyoum-com": {
+   "publisher": "الإمارات اليوم",
+   "country": "AE",
+   "type": "newspaper",
+   "url": "https://www.emaratalyoum.com/"
+  },
+  "press-youm7-com": {
+   "publisher": "اليوم السابع",
+   "country": "EG",
+   "type": "newspaper",
+   "url": "https://www.youm7.com/"
+  },
+  "press-albiladpress-com": {
+   "publisher": "البلاد",
+   "country": "BH",
+   "type": "newspaper",
+   "url": "https://www.albiladpress.com/",
+   "feed": "https://www.albiladpress.com/rss"
+  },
+  "press-aletihad-ae": {
+   "publisher": "الاتحاد",
+   "country": "AE",
+   "type": "newspaper",
+   "url": "https://www.aletihad.ae/"
+  },
+  "press-okaz-com-sa": {
+   "publisher": "عكاظ",
+   "country": "SA",
+   "type": "newspaper",
+   "url": "https://www.okaz.com.sa/",
+   "feed": "https://www.okaz.com.sa/rssFeed/0"
+  },
+  "press-addustour-com": {
+   "publisher": "الدستور",
+   "country": "JO",
+   "type": "newspaper",
+   "url": "https://www.addustour.com/"
+  },
+  "press-al-sharq-com": {
+   "publisher": "الشرق",
+   "country": "QA",
+   "type": "newspaper",
+   "url": "https://al-sharq.com/"
+  },
+  "press-zahratalkhaleej-ae": {
+   "publisher": "زهرة الخليج",
+   "country": "AE",
+   "type": "magazine",
+   "url": "https://www.zahratalkhaleej.ae/"
+  },
+  "press-alarab-qa": {
+   "publisher": "العرب",
+   "country": "QA",
+   "type": "newspaper",
+   "url": "https://alarab.qa/"
+  },
+  "press-aljarida-com": {
+   "publisher": "الجريدة",
+   "country": "KW",
+   "type": "newspaper",
+   "url": "https://www.aljarida.com/"
+  },
+  "press-hespress-com": {
+   "publisher": "هسبريس",
+   "country": "MA",
+   "type": "newspaper",
+   "url": "https://www.hespress.com/"
+  },
+  "press-annahar-com": {
+   "publisher": "النهار",
+   "country": "LB",
+   "type": "newspaper",
+   "url": "https://www.annahar.com/"
+  },
+  "press-alroya-om": {
+   "publisher": "الرؤية",
+   "country": "OM",
+   "type": "newspaper",
+   "url": "https://alroya.om/",
+   "feed": "https://alroya.om/rss/category/all"
+  },
+  "press-al-madina-com": {
+   "publisher": "المدينة",
+   "country": "SA",
+   "type": "newspaper",
+   "url": "https://www.al-madina.com/"
+  },
+  "press-alayam-com": {
+   "publisher": "الأيام",
+   "country": "BH",
+   "type": "newspaper",
+   "url": "https://www.alayam.com/"
+  },
+  "press-kulalusra-ae": {
+   "publisher": "مجلة كل الأسرة",
+   "country": "AE",
+   "type": "magazine",
+   "url": "https://www.kulalusra.ae/"
+  },
+  "press-al-watan-com": {
+   "publisher": "الوطن",
+   "country": "QA",
+   "type": "newspaper",
+   "url": "https://www.al-watan.com/"
+  },
+  "press-sayidaty-net": {
+   "publisher": "سيدتي",
+   "country": "SA",
+   "type": "magazine",
+   "url": "https://www.sayidaty.net/",
+   "feed": "https://www.sayidaty.net/rss.xml"
+  },
+  "press-alseyassah-com": {
+   "publisher": "السياسة",
+   "country": "KW",
+   "type": "newspaper",
+   "url": "https://alseyassah.com/"
+  },
+  "press-theborneopost-com": {
+   "publisher": "The Borneo Post",
+   "country": "MY",
+   "type": "newspaper",
+   "url": "https://www.theborneopost.com/",
+   "feed": "https://www.theborneopost.com/feed/"
+  },
+  "press-dayakdaily-com": {
+   "publisher": "DayakDaily",
+   "country": "MY",
+   "type": "newspaper",
+   "url": "https://dayakdaily.com/",
+   "feed": "https://dayakdaily.com/feed/"
+  },
+  "press-lexpress-mg": {
+   "publisher": "L’Express de Madagascar",
+   "country": "MG",
+   "type": "newspaper",
+   "url": "https://www.lexpress.mg/",
+   "feed": "https://www.lexpress.mg/feeds/posts/default?alt=rss"
+  },
+  "press-eltelegrafo-com": {
+   "publisher": "El Telégrafo",
+   "country": "UY",
+   "type": "newspaper",
+   "url": "https://www.eltelegrafo.com/",
+   "feed": "https://www.eltelegrafo.com/feed/"
+  },
+  "press-cornish-times-co-uk": {
+   "publisher": "The Cornish Times",
+   "country": "GB",
+   "type": "newspaper",
+   "url": "https://www.cornish-times.co.uk/",
+   "feed": "https://www.cornish-times.co.uk/rss"
+  },
+  "press-theedinburghreporter-co-uk": {
+   "publisher": "The Edinburgh Reporter",
+   "country": "GB",
+   "type": "newspaper",
+   "url": "https://theedinburghreporter.co.uk/",
+   "feed": "https://theedinburghreporter.co.uk/feed/"
+  },
+  "press-limerickpost-ie": {
+   "publisher": "Limerick Post",
+   "country": "IE",
+   "type": "newspaper",
+   "url": "https://www.limerickpost.ie/",
+   "feed": "https://www.limerickpost.ie/feed/"
+  },
+  "press-capetownetc-com": {
+   "publisher": "Cape Town Etc",
+   "country": "ZA",
+   "type": "magazine",
+   "url": "https://www.capetownetc.com/",
+   "feed": "https://www.capetownetc.com/feed/"
+  },
+  "press-starofmysore-com": {
+   "publisher": "Star of Mysore",
+   "country": "IN",
+   "type": "newspaper",
+   "url": "https://starofmysore.com/",
+   "feed": "https://starofmysore.com/feed/"
+  },
+  "press-lejournaltoulousain-fr": {
+   "publisher": "Le Journal Toulousain",
+   "country": "FR",
+   "type": "newspaper",
+   "url": "https://www.lejournaltoulousain.fr/",
+   "feed": "https://www.lejournaltoulousain.fr/feed/"
+  },
+  "press-diariodeavisos-elespanol-com": {
+   "publisher": "Diario de Avisos",
+   "country": "ES",
+   "type": "newspaper",
+   "url": "https://diariodeavisos.elespanol.com/",
+   "feed": "https://diariodeavisos.elespanol.com/feed/"
+  },
+  "press-guildford-dragon-com": {
+   "publisher": "The Guildford Dragon",
+   "country": "GB",
+   "type": "newspaper",
+   "url": "https://guildford-dragon.com/",
+   "feed": "https://guildford-dragon.com/feed/"
+  },
+  "press-mayonews-ie": {
+   "publisher": "The Mayo News",
+   "country": "IE",
+   "type": "newspaper",
+   "url": "https://www.mayonews.ie/",
+   "feed": "https://www.mayonews.ie/rss"
+  },
+  "press-jornaldebrasilia-com-br": {
+   "publisher": "Jornal de Brasília",
+   "country": "BR",
+   "type": "newspaper",
+   "url": "https://jornaldebrasilia.com.br/",
+   "feed": "https://jornaldebrasilia.com.br/tag/casamento-comunitario/feed/",
+   "extraFeed": "https://jornaldebrasilia.com.br/feed/"
+  },
+  "press-citizen-co-za": {
+   "publisher": "North Coast Courier",
+   "country": "ZA",
+   "type": "newspaper",
+   "url": "https://www.citizen.co.za/",
+   "feed": "https://www.citizen.co.za/north-coast-courier/feed/"
+  },
+  "press-radarlombok-co-id": {
+   "publisher": "Radar Lombok",
+   "country": "ID",
+   "type": "newspaper",
+   "url": "https://radarlombok.co.id/",
+   "feed": "https://radarlombok.co.id/feed"
+  },
+  "press-jamaicaobserver-com": {
+   "publisher": "Jamaica Observer",
+   "country": "JM",
+   "type": "newspaper",
+   "url": "https://www.jamaicaobserver.com/",
+   "feed": "https://www.jamaicaobserver.com/feed/"
+  },
+  "press-eldiario-com-co": {
+   "publisher": "El Diario",
+   "country": "CO",
+   "type": "newspaper",
+   "url": "https://www.eldiario.com.co/",
+   "feed": "https://www.eldiario.com.co/feed/"
+  },
+  "press-galwaydaily-com": {
+   "publisher": "Galway Daily",
+   "country": "IE",
+   "type": "newspaper",
+   "url": "https://www.galwaydaily.com/",
+   "feed": "https://www.galwaydaily.com/feed/"
+  },
+  "press-theindependent-sg": {
+   "publisher": "The Independent Singapore",
+   "country": "SG",
+   "type": "newspaper",
+   "url": "https://theindependent.sg/",
+   "feed": "https://theindependent.sg/feed.xml"
+  },
+  "press-theberkshireedge-com": {
+   "publisher": "The Berkshire Edge",
+   "country": "US",
+   "type": "newspaper",
+   "url": "https://theberkshireedge.com/",
+   "feed": "https://theberkshireedge.com/feed/"
+  },
+  "press-lcnme-com": {
+   "publisher": "The Lincoln County News",
+   "country": "US",
+   "type": "newspaper",
+   "url": "https://lcnme.com/",
+   "feed": "https://lcnme.com/feed/"
+  },
+  "press-timesnewsgroup-com-au": {
+   "publisher": "Geelong Times",
+   "country": "AU",
+   "type": "newspaper",
+   "url": "https://timesnewsgroup.com.au/",
+   "feed": "https://timesnewsgroup.com.au/geelongtimes/feed/"
+  },
+  "press-ilgiunco-net": {
+   "publisher": "Il Giunco",
+   "country": "IT",
+   "type": "newspaper",
+   "url": "https://www.ilgiunco.net/",
+   "feed": "https://www.ilgiunco.net/feed/"
+  },
+  "press-le-republicain-fr": {
+   "publisher": "Le Républicain",
+   "country": "FR",
+   "type": "newspaper",
+   "url": "https://www.le-republicain.fr/",
+   "feed": "https://www.le-republicain.fr/feed/"
+  },
+  "press-journallenord-com": {
+   "publisher": "Le Nord",
+   "country": "CA",
+   "type": "newspaper",
+   "url": "https://www.journallenord.com/",
+   "feed": "https://www.journallenord.com/feed/"
+  },
+  "press-lemauricien-com": {
+   "publisher": "Le Mauricien",
+   "country": "MU",
+   "type": "newspaper",
+   "url": "https://www.lemauricien.com/",
+   "feed": "https://www.lemauricien.com/feed/"
+  },
+  "press-canberradaily-com-au": {
+   "publisher": "Canberra Daily",
+   "country": "AU",
+   "type": "magazine",
+   "url": "https://canberradaily.com.au/",
+   "feed": "https://canberradaily.com.au/feed/"
+  },
+  "press-charlatan-ca": {
+   "publisher": "The Charlatan",
+   "country": "CA",
+   "type": "newspaper",
+   "url": "https://charlatan.ca/",
+   "feed": "https://charlatan.ca/feed/"
+  },
+  "press-info-tours-fr": {
+   "publisher": "Info Tours",
+   "country": "FR",
+   "type": "newspaper",
+   "url": "https://info-tours.fr/",
+   "feed": "https://info-tours.fr/feed/"
+  },
+  "press-grapevine-is": {
+   "publisher": "Reykjavík Grapevine",
+   "country": "IS",
+   "type": "magazine",
+   "url": "https://grapevine.is/",
+   "feed": "https://grapevine.is/feed/"
+  },
+  "press-devonportflagstaff-co-nz": {
+   "publisher": "The Devonport Flagstaff",
+   "country": "NZ",
+   "type": "newspaper",
+   "url": "https://devonportflagstaff.co.nz/",
+   "feed": "https://devonportflagstaff.co.nz/feed/"
+  },
+  "press-themillbrooktimes-ca": {
+   "publisher": "The Millbrook Times",
+   "country": "CA",
+   "type": "newspaper",
+   "url": "https://themillbrooktimes.ca/",
+   "feed": "https://themillbrooktimes.ca/feed/"
+  },
+  "press-imparcialoaxaca-mx": {
+   "publisher": "El Imparcial de Oaxaca",
+   "country": "MX",
+   "type": "newspaper",
+   "url": "https://imparcialoaxaca.mx/",
+   "feed": "https://imparcialoaxaca.mx/tag/bodas-colectivas/feed/"
+  },
+  "diario-de-lisboa": {
+   "publisher": "صحيفة لشبونة اليومية · Diário de Lisboa",
+   "country": "PT",
+   "type": "newspaper",
+   "url": "https://archive.org/details/diario-de-lisboa"
+  },
+  "corriere-della-somalia": {
+   "publisher": "صحيفة إل كورييري ديلا صوماليا · مقديشو",
+   "country": "SO",
+   "type": "newspaper",
+   "url": "https://archive.org/details/corriere-della-somalia"
+  },
+  "sarl-news": {
+   "publisher": "نشرات رابطة هواة الراديو في جنوب إفريقيا · SARL",
+   "country": "ZA",
+   "type": "magazine",
+   "url": "https://archive.org/details/sarl-news"
+  },
+  "revista-caras-y-caretas-argentina": {
+   "publisher": "مجلة كاراس إي كاريتاس الأرجنتينية",
+   "country": "AR",
+   "type": "magazine",
+   "url": "https://archive.org/details/revista-caras-y-caretas-argentina"
+  },
+  "haitiliberte": {
+   "publisher": "صحيفة هايتي ليبرتي · Haïti Liberté",
+   "country": "HT",
+   "type": "newspaper",
+   "url": "https://archive.org/details/haitiliberte"
+  }
+ },
+ "items": [
+  {
+   "title": "تحت رعاية رئيس الدولة.. حمدان بن زايد يشهد العرس الجماعي لأبناء منطقة الظفرة",
+   "url": "https://www.albayan.ae/news/uae/society/1574363",
+   "date": "2026-12-26",
+   "topic": "أفراح جماعية",
+   "source": "press-albayan-ae",
+   "language": "ara"
+  },
+  {
+   "title": "جمعية المخترعين تحتفي بالمبتكرين والشركاء",
+   "url": "https://www.alkhaleej.ae/2026-12-26/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1/%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%B1%D8%B9%D9%8A%D9%86-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D9%83%D8%B1%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%A1",
+   "date": "2026-12-26",
+   "topic": "تكريم",
+   "source": "press-alkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "«الشؤون الإسلامية» تطلق مبادرة «مصلّى مدرستنا»",
+   "url": "https://www.emaratalyoum.com/local-section/other/6BQMY2EPUJNBNMOETF7OGAABVU/",
+   "date": "2026-12-26",
+   "topic": "تعليم",
+   "source": "press-emaratalyoum-com",
+   "language": "ara"
+  },
+  {
+   "title": "مهرجان الصحة.. 160 نشاطاً وتجربة تفاعلية تستهدف جميع أفراد الأسرة",
+   "url": "https://www.emaratalyoum.com/local-section/other/YLYYOP2US5KFPNUYNDY27BXEZE/",
+   "date": "2026-12-26",
+   "topic": "فعاليات أسرية",
+   "source": "press-emaratalyoum-com",
+   "language": "ara"
+  },
+  {
+   "title": "كبار المواطنين ينقلون حكايات الماضي للأبناء والأحفاد",
+   "url": "https://www.alkhaleej.ae/2026-12-26/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1/%D9%83%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86-%D9%8A%D9%86%D9%82%D9%84%D9%88%D9%86-%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A7%D8%B6%D9%8A-%D9%84%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%81%D8%A7%D8%AF",
+   "date": "2026-12-26",
+   "topic": "فعاليات أسرية",
+   "source": "press-alkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "جامعة القاهرة الأهلية تعزز التعليم التطبيقي ببرنامج الطب البيطري.. تفاصيل",
+   "url": "https://www.youm7.com/story/2026/12/26/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9-%D8%AA%D8%B9%D8%B2%D8%B2-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%8A-%D8%A8%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%B7%D8%A8-%D8%A7%D9%84%D8%A8%D9%8A%D8%B7%D8%B1%D9%8A-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84/7668958",
+   "date": "2026-12-26",
+   "topic": "تعليم",
+   "source": "press-youm7-com",
+   "language": "ara"
+  },
+  {
+   "title": "انطلاق فعاليات مهرجان “هوى المنامة” وسط إقبال لافت",
+   "url": "https://www.albiladpress.com/news/2026/6647/bahrain/1038115.html",
+   "date": "2026-12-26",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-albiladpress-com",
+   "language": "ara"
+  },
+  {
+   "title": "برعاية رئيس الدولة.. حمدان بن زايد يشهد العرس الجماعي لأبناء منطقة الظفرة في حصن الظفرة ضمن أفراح الإمارات",
+   "url": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4714227/%D8%A8%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9---%D8%AD%D9%85%D8%AF%D8%A7%D9%86-%D8%A8%D9%86-%D8%B2%D8%A7%D9%8A%D8%AF-%D9%8A%D8%B4%D9%87%D8%AF-%D8%A7%D9%84%D8%B9%D8%B1%D8%B3-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1",
+   "date": "2026-12-25",
+   "topic": "أفراح جماعية",
+   "source": "press-aletihad-ae",
+   "language": "ara"
+  },
+  {
+   "title": "\"ائتلاف إمارات العطاء\" يطلق عيادات الذكاء الاصطناعي لخدمة 10 ملايين مستفيد",
+   "url": "https://www.albayan.ae/news/uae/society/1574244",
+   "date": "2026-12-25",
+   "topic": "تطوع ومبادرات",
+   "source": "press-albayan-ae",
+   "language": "ara"
+  },
+  {
+   "title": "حتا تحتفي بخيرات أرضها وعسل جبالها في مهرجانين",
+   "url": "https://www.albayan.ae/news/uae/dubai/1574320",
+   "date": "2026-12-25",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-albayan-ae",
+   "language": "ara"
+  },
+  {
+   "title": "«بدايتنا معاً».. «إقامة دبي» تحتفي بـ80 ألف عامل مع انطلاقة 2027",
+   "url": "https://www.albayan.ae/news/uae/dubai/1574325",
+   "date": "2026-12-25",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-albayan-ae",
+   "language": "ara"
+  },
+  {
+   "title": "جامعة أم القرى تكرّم رئيسها السابق تقديرًا لمسيرته وعطائه",
+   "url": "https://www.okaz.com.sa/people-situations/na/2282518",
+   "date": "2026-12-25",
+   "topic": "تكريم",
+   "source": "press-okaz-com-sa",
+   "language": "ara"
+  },
+  {
+   "title": "عجلون: الطوائف المسيحية تحتفي بعيد الميلاد المجيد بروح المحبة والتآخي والسلام",
+   "url": "https://www.addustour.com/articles/1612736-%D8%B9%D8%AC%D9%84%D9%88%D9%86-%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D8%A6%D9%81-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF-%D8%A8%D8%B1%D9%88%D8%AD-%D8%A7%D9%84%D9%85%D8%AD%D8%A8%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%A2%D8%AE%D9%8A-%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85",
+   "date": "2026-12-25",
+   "topic": "أعياد واحتفالات",
+   "source": "press-addustour-com",
+   "language": "ara"
+  },
+  {
+   "title": "محافظ الإسكندرية يشارك الأقباط من الطوائف المختلفة الاحتفال بعيد الميلاد المجيد",
+   "url": "https://www.youm7.com/story/2026/12/25/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%8A%D8%B4%D8%A7%D8%B1%D9%83-%D8%A7%D9%84%D8%A3%D9%82%D8%A8%D8%A7%D8%B7-%D9%85%D9%86-%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D8%A6%D9%81-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9-%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84-%D8%A8%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF/7668773",
+   "date": "2026-12-25",
+   "topic": "أعياد واحتفالات",
+   "source": "press-youm7-com",
+   "language": "ara"
+  },
+  {
+   "title": "6 رموز فضية للقايا في مهرجان المؤسس للهجن العربية الأصيلة",
+   "url": "https://al-sharq.com/article/25/12/2026/6-%D8%B1%D9%85%D9%88%D8%B2-%D9%81%D8%B6%D9%8A%D8%A9-%D9%84%D9%84%D9%82%D8%A7%D9%8A%D8%A7-%D9%81%D9%8A-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3-%D9%84%D9%84%D9%87%D8%AC%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B5%D9%8A%D9%84%D8%A9",
+   "date": "2026-12-25",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-al-sharq-com",
+   "language": "ara"
+  },
+  {
+   "title": "مبادرات الشيخة هند للأسرة تبحث تقديم المزيد من الخدمات",
+   "url": "https://www.albayan.ae/news/uae/society/1574118",
+   "date": "2026-12-24",
+   "topic": "تطوع ومبادرات",
+   "source": "press-albayan-ae",
+   "language": "ara"
+  },
+  {
+   "title": "«ملتقى أبوظبي الأسري السادس».. ختام رحلة ثقافية تحتفي بالأسرة وتصنع الوعي",
+   "url": "https://www.zahratalkhaleej.ae/article/4713972/-%D9%85%D9%84%D8%AA%D9%82%D9%89-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3----%D8%AE%D8%AA%D8%A7%D9%85-%D8%B1%D8%AD%D9%84%D8%A9-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D8%B1",
+   "date": "2026-12-24",
+   "topic": "فعاليات أسرية",
+   "source": "press-zahratalkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "50 ألف عنوان في مهرجان الظفرة للكتاب",
+   "url": "https://www.alkhaleej.ae/2026-12-24/%D8%AB%D9%82%D8%A7%D9%81%D8%A9/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9/50-%D8%A3%D9%84%D9%81-%D8%B9%D9%86%D9%88%D8%A7%D9%86-%D9%81%D9%8A-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%B8%D9%81%D8%B1%D8%A9-%D9%84%D9%84%D9%83%D8%AA%D8%A7%D8%A8",
+   "date": "2026-12-24",
+   "topic": "معارض وفعاليات ثقافية",
+   "source": "press-alkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "«مهرجان الشارقة للآداب 2027».. رحلة بين ذاكرة الحكايات وآفاق الإبداع",
+   "url": "https://www.zahratalkhaleej.ae/article/4713973/-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%82%D8%A9-%D9%84%D9%84%D8%A2%D8%AF%D8%A7%D8%A8-2027----%D8%B1%D8%AD%D9%84%D8%A9-%D8%A8%D9%8A%D9%86-%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA-%D9%88%D8%A2%D9%81%D8%A7%D9%82",
+   "date": "2026-12-24",
+   "topic": "معارض وفعاليات ثقافية",
+   "source": "press-zahratalkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "الخوالدة يرعى احتفال جمعية جبل عوف الخيرية بالأعياد الوطنية ويكرّم قيادات تربوية",
+   "url": "https://www.addustour.com/articles/1612673-%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D9%84%D8%AF%D8%A9-%D9%8A%D8%B1%D8%B9%D9%89-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84-%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%AC%D8%A8%D9%84-%D8%B9%D9%88%D9%81-%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%88%D9%8A%D9%83%D8%B1%D9%91%D9%85-%D9%82%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B1%D8%A8%D9%88%D9%8A%D8%A9",
+   "date": "2026-12-24",
+   "topic": "تكريم",
+   "source": "press-addustour-com",
+   "language": "ara"
+  },
+  {
+   "title": "التعليم تعلن نتائج شهادة الثانوية العامة للفصل الدراسي الأول",
+   "url": "https://alarab.qa/article/24/12/2026/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%AA%D8%B9%D9%84%D9%86-%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D9%84%D9%81%D8%B5%D9%84-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D8%A3%D9%88%D9%84",
+   "date": "2026-12-24",
+   "topic": "تعليم",
+   "source": "press-alarab-qa",
+   "language": "ara"
+  },
+  {
+   "title": "«حماية البيئة» تطلق مبادرة دعم المدن الصحية في البلاد",
+   "url": "https://www.aljarida.com/article/154470",
+   "date": "2026-12-24",
+   "topic": "تطوع ومبادرات",
+   "source": "press-aljarida-com",
+   "language": "ara"
+  },
+  {
+   "title": "أكاديمية المملكة تحتفي بسنغور.. ولحجمري: الذكاء الاصطناعي لا يقول الشعر",
+   "url": "https://www.hespress.com/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D8%B3%D9%86%D8%BA%D9%88%D8%B1-%D9%88%D9%84%D8%AD%D8%AC%D9%85%D8%B1-1860768.html",
+   "date": "2026-12-24",
+   "topic": "معارض وفعاليات ثقافية",
+   "source": "press-hespress-com",
+   "language": "ara"
+  },
+  {
+   "title": "اهدن ترتدي الحلة الميلادية واحتفالات تعم سوقها الاثري وكنيسة مار جرجس",
+   "url": "https://www.annahar.com/lebanon/society/377974/%D8%A7%D9%87%D8%AF%D9%86-%D8%AA%D8%B1%D8%AA%D8%AF%D9%8A-%D8%A7%D9%84%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF%D9%8A%D8%A9-%D9%88%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B9%D9%85-%D8%B3%D9%88%D9%82%D9%87%D8%A7-%D8%A7%D9%84%D8%A7%D8%AB%D8%B1%D9%8A-%D9%88%D9%83%D9%86%D9%8A%D8%B3%D8%A9-%D9%85%D8%A7%D8%B1-%D8%AC%D8%B1%D8%AC%D8%B3",
+   "date": "2026-12-24",
+   "topic": "أعياد واحتفالات",
+   "source": "press-annahar-com",
+   "language": "ara"
+  },
+  {
+   "title": "بلدية الوكرة تطلق برنامج «365 يوم نشاط» الأحد المقبل",
+   "url": "https://al-sharq.com/article/24/12/2026/%D8%A8%D9%84%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D9%83%D8%B1%D8%A9-%D8%AA%D8%B7%D9%84%D9%82-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-365-%D9%8A%D9%88%D9%85-%D9%86%D8%B4%D8%A7%D8%B7-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84",
+   "date": "2026-12-24",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-al-sharq-com",
+   "language": "ara"
+  },
+  {
+   "title": "\"نسائية دبي\" تطلق النسخة الثانية من مهرجان «ريتش» السبت المقبل",
+   "url": "https://www.albayan.ae/news/uae/society/1573846",
+   "date": "2026-12-23",
+   "topic": "فعاليات أسرية",
+   "source": "press-albayan-ae",
+   "language": "ara"
+  },
+  {
+   "title": "«مهرجان الشارقة للآداب» يفتح فصولاً جديدة للحكاية.. 11 يناير 2027",
+   "url": "https://www.aletihad.ae/news/%D8%AB%D9%82%D8%A7%D9%81%D8%A9/4713780/-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%82%D8%A9-%D9%84%D9%84%D8%A2%D8%AF%D8%A7%D8%A8--%D9%8A%D9%81%D8%AA%D8%AD-%D9%81%D8%B5%D9%88%D9%84%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D9%84%D8%AD%D9%83%D8%A7%D9%8A%D8%A9---11-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1",
+   "date": "2026-12-23",
+   "topic": "معارض وفعاليات ثقافية",
+   "source": "press-aletihad-ae",
+   "language": "ara"
+  },
+  {
+   "title": "«مهرجان الياسات البحري 2026».. مغامرات على الشاطئ ونكهات من التراث الإماراتي",
+   "url": "https://www.zahratalkhaleej.ae/article/4713789/-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A-2026----%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%A6-%D9%88%D9%86%D9%83%D9%87%D8%A7%D8%AA-%D9%85%D9%86",
+   "date": "2026-12-23",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-zahratalkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "حارس الأمن يحتفي بمدير مستشفى الموسم وعدد من القياديين",
+   "url": "https://www.okaz.com.sa/people-situations/na/2282275",
+   "date": "2026-12-23",
+   "topic": "تكريم",
+   "source": "press-okaz-com-sa",
+   "language": "ara"
+  },
+  {
+   "title": "معرض في الطفيلة التقنية يوظف الإبداع في خدمة التعليم الدامج وتمكين ذوي الإعاقة",
+   "url": "https://www.addustour.com/articles/1612492-%D9%85%D8%B9%D8%B1%D8%B6-%D9%81%D9%8A-%D8%A7%D9%84%D8%B7%D9%81%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A9-%D9%8A%D9%88%D8%B8%D9%81-%D8%A7%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9-%D9%81%D9%8A-%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%AF%D8%A7%D9%85%D8%AC-%D9%88%D8%AA%D9%85%D9%83%D9%8A%D9%86-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9",
+   "date": "2026-12-23",
+   "topic": "تعليم",
+   "source": "press-addustour-com",
+   "language": "ara"
+  },
+  {
+   "title": "تخريج الفوج الثاني من طلبة جامعة التقنية والعلوم التطبيقية في مسقط",
+   "url": "https://alroya.om/post/400676/%D8%AA%D8%AE%D8%B1%D9%8A%D8%AC-%D8%A7%D9%84%D9%81%D9%88%D8%AC-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%85%D9%86-%D8%B7%D9%84%D8%A8%D8%A9-%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%B3%D9%82%D8%B7",
+   "date": "2026-12-23",
+   "topic": "تخريج",
+   "source": "press-alroya-om",
+   "language": "ara"
+  },
+  {
+   "title": "الجامعة الوطنية تحتفل بإلباس المعطف الأبيض لـ177 من أطباء المستقبل",
+   "url": "https://alroya.om/post/400674/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%84-%D8%A8%D8%A5%D9%84%D8%A8%D8%A7%D8%B3-%D8%A7%D9%84%D9%85%D8%B9%D8%B7%D9%81-%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6-%D9%84%D9%80177-%D9%85%D9%86-%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84",
+   "date": "2026-12-23",
+   "topic": "تخريج",
+   "source": "press-alroya-om",
+   "language": "ara"
+  },
+  {
+   "title": "تدشين منصة \"عون\" للمتطوعين في مجالات الدفاع المدني والإسعاف",
+   "url": "https://alroya.om/post/400656/%D8%AA%D8%AF%D8%B4%D9%8A%D9%86-%D9%85%D9%86%D8%B5%D8%A9-%D8%B9%D9%88%D9%86-%D9%84%D9%84%D9%85%D8%AA%D8%B7%D9%88%D8%B9%D9%8A%D9%86-%D9%81%D9%8A-%D9%85%D8%AC%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A-%D9%88%D8%A7%D9%84%D8%A5%D8%B3%D8%B9%D8%A7%D9%81",
+   "date": "2026-12-23",
+   "topic": "تطوع ومبادرات",
+   "source": "press-alroya-om",
+   "language": "ara"
+  },
+  {
+   "title": "مدرسة الفاروق تتوج بكأس \"بطولة معلمي الخابورة لكرة القدم\"",
+   "url": "https://alroya.om/post/400694/%D9%85%D8%AF%D8%B1%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D8%AA%D8%AA%D9%88%D8%AC-%D8%A8%D9%83%D8%A3%D8%B3-%D8%A8%D8%B7%D9%88%D9%84%D8%A9-%D9%85%D8%B9%D9%84%D9%85%D9%8A-%D8%A7%D9%84%D8%AE%D8%A7%D8%A8%D9%88%D8%B1%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85",
+   "date": "2026-12-23",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-alroya-om",
+   "language": "ara"
+  },
+  {
+   "title": "انطلاق أعمال منتدى الرياض الاجتماعي السادس بعنوان «الذكاء الاصطناعي والوعي المجتمعي»",
+   "url": "https://www.al-madina.com/article/1018324/%D8%AA%D9%82%D9%86%D9%8A%D8%A9/%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%85%D9%86%D8%AA%D8%AF%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3-%D8%A8%D8%B9%D9%86%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D9%88%D8%B9%D9%8A-%D8%A7%D9%84%D9%85%D8%AC%D8%AA%D9%85%D8%B9%D9%8A",
+   "date": "2026-12-23",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-al-madina-com",
+   "language": "ara"
+  },
+  {
+   "title": "المخيمات الشتوية تعيد تشكيل شخصية الطلبة",
+   "url": "https://www.alkhaleej.ae/2026-12-22/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/%D8%AA%D8%AD%D9%82%D9%8A%D9%82%D8%A7%D8%AA-%D9%88%D8%AD%D9%88%D8%A7%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D9%85%D8%AE%D9%8A%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AA%D9%88%D9%8A%D8%A9-%D8%AA%D8%B9%D9%8A%D8%AF-%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A9",
+   "date": "2026-12-22",
+   "topic": "تعليم",
+   "source": "press-alkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "عرس وطني في المحرق احتفاءً بزيارة جلالة الملك المعظم",
+   "url": "https://www.alayam.com/online/local/1155893/News.html",
+   "date": "2026-12-22",
+   "topic": "أعياد واحتفالات",
+   "source": "press-alayam-com",
+   "language": "ara"
+  },
+  {
+   "title": "عرسان جامعة الشارقة: فرحة العمر تبدأ من هنا",
+   "url": "https://www.emaratalyoum.com/local-section/education/SDF5X6IUMZKXHG5IOOK2QTQNF4/",
+   "date": "2026-12-21",
+   "topic": "أفراح جماعية",
+   "source": "press-emaratalyoum-com",
+   "language": "ara"
+  },
+  {
+   "title": "بدور القاسمي تشهد تخريج 471 طالباً وطالبة في «أميركية الشارقة»",
+   "url": "https://www.emaratalyoum.com/local-section/education/ICBYXYK3BRDSVOTJY4WGIUUIVE/",
+   "date": "2026-12-21",
+   "topic": "تخريج",
+   "source": "press-emaratalyoum-com",
+   "language": "ara"
+  },
+  {
+   "title": "هيئة الشارقة للكتاب.. القراءة أسلوب حياة",
+   "url": "https://www.alkhaleej.ae/2026-12-21/%D8%AB%D9%82%D8%A7%D9%81%D8%A9/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%82%D8%A9-%D9%84%D9%84%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D8%AD%D9%8A%D8%A7%D8%A9",
+   "date": "2026-12-21",
+   "topic": "معارض وفعاليات ثقافية",
+   "source": "press-alkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "ختام رحلة الهجن 2026 في دبي.. 30 رحّالاً من 16 جنسية يقطعون 860 كيلومتراً",
+   "url": "https://www.kulalusra.ae/people-talk/spotlight/2026/12/21/%D8%AE%D8%AA%D8%A7%D9%85-%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D9%87%D8%AC%D9%86-2026-%D9%81%D9%8A-%D8%AF%D8%A8%D9%8A-30-%D8%B1%D8%AD%D8%A7%D9%84%D8%A7-%D9%85%D9%86-16-%D8%AC%D9%86%D8%B3%D9%8A%D8%A9-%D9%8A%D9%82%D8%B7%D8%B9%D9%88%D9%86-860-%D9%83%D9%8A%D9%84%D9%88%D9%85%D8%AA%D8%B1%D8%A7",
+   "date": "2026-12-21",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-kulalusra-ae",
+   "language": "ara"
+  },
+  {
+   "title": "4 طالبات بجامعة «هيروت وات دبي» يبتكرن نظاماً ذكياً لمواجهة الفيضانات",
+   "url": "https://www.alkhaleej.ae/2026-12-20/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85/4-%D8%B7%D8%A7%D9%84%D8%A8%D8%A7%D8%AA-%D8%A8%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D9%87%D9%8A%D8%B1%D9%88%D8%AA-%D9%88%D8%A7%D8%AA-%D8%AF%D8%A8%D9%8A-%D9%8A%D8%A8%D8%AA%D9%83%D8%B1%D9%86-%D9%86%D8%B8%D8%A7%D9%85%D8%A7-%D8%B0%D9%83%D9%8A%D8%A7-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A7%D9%84%D9%81%D9%8A%D8%B6%D8%A7%D9%86%D8%A7%D8%AA",
+   "date": "2026-12-20",
+   "topic": "تعليم",
+   "source": "press-alkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "364 خريجاً من 5 برامج للدراسات العليا بكلية الإمارات للتطوير التربوي",
+   "url": "https://www.emaratalyoum.com/local-section/education/TMAPIMUYV5OVPAXAHIZHSE6EQE/",
+   "date": "2026-12-20",
+   "topic": "تخريج",
+   "source": "press-emaratalyoum-com",
+   "language": "ara"
+  },
+  {
+   "title": "سمو محافظ الجنوبية يفتتح مهرجان مدينة عيسى الوطني احتفاءً بالأعياد الوطنية وعام عيسى الكبير",
+   "url": "https://www.albiladpress.com/news/2026/6642/bahrain/1037316.html",
+   "date": "2026-12-20",
+   "topic": "أعياد واحتفالات",
+   "source": "press-albiladpress-com",
+   "language": "ara"
+  },
+  {
+   "title": "«الطفولة المستدامة».. تعزز المسؤولية تجاه الموارد الطبيعية",
+   "url": "https://www.emaratalyoum.com/local-section/education/MYTTYPV2FRN7DLMGB32LGIWPZA/",
+   "date": "2026-12-19",
+   "topic": "تعليم",
+   "source": "press-emaratalyoum-com",
+   "language": "ara"
+  },
+  {
+   "title": "لبنان- من فاز في الانتخابات الطلابية في جامعة الحكمة؟",
+   "url": "https://www.annahar.com/lebanon/376742/%D9%84%D8%A8%D9%86%D8%A7%D9%86--%D9%85%D9%86-%D9%81%D8%A7%D8%B2-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9",
+   "date": "2026-12-19",
+   "topic": "تعليم",
+   "source": "press-annahar-com",
+   "language": "ara"
+  },
+  {
+   "title": "مجموعة فنادق ذي كي تحتفي بالأعياد الوطنية المجيدة لمملكة البحرين",
+   "url": "https://www.alayam.com/online/technology/1155619/News.html",
+   "date": "2026-12-19",
+   "topic": "أعياد واحتفالات",
+   "source": "press-alayam-com",
+   "language": "ara"
+  },
+  {
+   "title": "هيئة تنمية المجتمع وفلاي دبي تعززان دعمهما للأسرة الإماراتية من خلال \"أعراس دبي\"",
+   "url": "https://www.albayan.ae/news/uae/society/1572582",
+   "date": "2026-12-17",
+   "topic": "تطوع ومبادرات",
+   "source": "press-albayan-ae",
+   "language": "ara"
+  },
+  {
+   "title": "تكرّيم الفائزين في مسابقة «أصدقاء اللغة العربية»",
+   "url": "https://www.alkhaleej.ae/2026-12-16/%D8%AB%D9%82%D8%A7%D9%81%D8%A9/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9/%D8%AA%D9%83%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%B2%D9%8A%D9%86-%D9%81%D9%8A-%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A3%D8%B5%D8%AF%D9%82%D8%A7%D8%A1-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+   "date": "2026-12-16",
+   "topic": "تكريم",
+   "source": "press-alkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "«التربية والتعليم» تطلق المخيمات الشتوية للعام الدراسي 2026 - 2027",
+   "url": "https://www.emaratalyoum.com/local-section/education/YTRBDKPXGNNJXHKFBIZLM3QHYU/",
+   "date": "2026-12-16",
+   "topic": "تعليم",
+   "source": "press-emaratalyoum-com",
+   "language": "ara"
+  },
+  {
+   "title": "مهرجان الشارقة للمسرح الصحراوي 2026 ينطلق بعرض «الأثر» الإماراتي",
+   "url": "https://www.kulalusra.ae/people-talk/spotlight/2026/12/14/%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%82%D8%A9-%D9%84%D9%84%D9%85%D8%B3%D8%B1%D8%AD-%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D9%88%D9%8A-2026-%D9%8A%D9%86%D8%B7%D9%84%D9%82-%D8%A8%D8%B9%D8%B1%D8%B6-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A",
+   "date": "2026-12-14",
+   "topic": "معارض وفعاليات ثقافية",
+   "source": "press-kulalusra-ae",
+   "language": "ara"
+  },
+  {
+   "title": "أفراح العبدالغني",
+   "url": "https://www.al-watan.com/article/269617/%D8%A3%D9%81%D8%B1%D8%A7%D8%AD-%D9%88%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA/%D8%A3%D9%81%D8%B1%D8%A7%D8%AD-%D8%A7%D9%84%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%BA%D9%86%D9%8A",
+   "date": "2026-12-14",
+   "topic": "أفراح ومناسبات",
+   "source": "press-al-watan-com",
+   "language": "ara"
+  },
+  {
+   "title": "سمو محافظ الجنوبية يحضر عرضة أهالي الزلاق بمناسبة الاحتفال بالأعياد الوطنية",
+   "url": "https://www.albiladpress.com/news/2026/6636/bahrain/1036409.html",
+   "date": "2026-12-14",
+   "topic": "أعياد واحتفالات",
+   "source": "press-albiladpress-com",
+   "language": "ara"
+  },
+  {
+   "title": "قرية ليوا 2027 تفتح أبوابها.. فعاليات عائلية ومغامرات ترفيهية في تل مرعب",
+   "url": "https://www.kulalusra.ae/people-talk/spotlight/2026/12/11/%D9%82%D8%B1%D9%8A%D8%A9-%D9%84%D9%8A%D9%88%D8%A7-2027-%D8%AA%D9%81%D8%AA%D8%AD-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8%D9%87%D8%A7-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%B9%D8%A7%D8%A6%D9%84%D9%8A%D8%A9-%D9%88%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B1%D9%81%D9%8A%D9%87%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AA%D9%84-%D9%85%D8%B1%D8%B9%D8%A8",
+   "date": "2026-12-11",
+   "topic": "فعاليات أسرية",
+   "source": "press-kulalusra-ae",
+   "language": "ara"
+  },
+  {
+   "title": "أفراح آل محمود",
+   "url": "https://www.al-watan.com/article/266905/%D8%A3%D9%81%D8%B1%D8%A7%D8%AD-%D9%88%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA/%D8%A3%D9%81%D8%B1%D8%A7%D8%AD-%D8%A2%D9%84-%D9%85%D8%AD%D9%85%D9%88%D8%AF",
+   "date": "2026-11-29",
+   "topic": "أفراح ومناسبات",
+   "source": "press-al-watan-com",
+   "language": "ara"
+  },
+  {
+   "title": "«المرأة نصف البرلمان - عز وفخر».. جلسة حوارية تحتفي بإنجازات نساء الإمارات",
+   "url": "https://www.zahratalkhaleej.ae/article/4700528/-%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9-%D9%86%D8%B5%D9%81-%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86---%D8%B9%D8%B2-%D9%88%D9%81%D8%AE%D8%B1----%D8%AC%D9%84%D8%B3%D8%A9-%D8%AD%D9%88%D8%A7%D8%B1%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%A7%D8%AA",
+   "date": "2026-10-22",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-zahratalkhaleej-ae",
+   "language": "ara"
+  },
+  {
+   "title": "مع اختتام المنتدى الإبداعي 2026.. الدكتورة فهدة الثنيان: السماء هي حدودنا",
+   "url": "https://www.sayidaty.net/%D8%A8%D9%84%D8%B3/%D9%82%D8%B5%D8%B5-%D9%85%D9%84%D9%87%D9%85%D8%A9/1839293-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9-%D9%81%D9%87%D8%AF%D8%A9-%D8%A7%D9%84%D8%AB%D9%86%D9%8A%D8%A7%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AF%D9%89-%D8%A7%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A",
+   "date": "2026-09-12",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-sayidaty-net",
+   "language": "ara"
+  },
+  {
+   "title": "ديوان دار جابر يستقبل سمو ولي العهد وشيوخاً ومواطنين",
+   "url": "https://alseyassah.com/article/453118/%D8%AF%D9%8A%D9%88%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%AC%D8%A7%D8%A8%D8%B1-%D9%8A%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%B3%D9%85%D9%88-%D9%88%D9%84%D9%8A-%D8%A7%D9%84%D8%B9%D9%87%D8%AF-%D9%88%D8%B4%D9%8A%D9%88%D8%AE%D8%A7-%D9%88%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86/",
+   "date": "2025-11-20",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-alseyassah-com",
+   "language": "ara"
+  },
+  {
+   "title": "ديوانيات الديرة",
+   "url": "https://alseyassah.com/article/432918/%D8%AF%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%A9/",
+   "date": "2025-03-01",
+   "topic": "فعاليات مجتمعية",
+   "source": "press-alseyassah-com",
+   "language": "ara"
+  },
+  {
+   "title": "With participation of churches, SMC’s Emmanuel Trail trees reflect true meaning of Christmas",
+   "url": "https://www.theborneopost.com/2026/12/26/with-participation-of-churches-smcs-emmanuel-trail-trees-reflect-true-meaning-of-christmas/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-theborneopost-com",
+   "language": "eng"
+  },
+  {
+   "title": "Sibu Christmas celebration shines with 14 churches’ message of faith and togetherness",
+   "url": "https://dayakdaily.com/sibu-christmas-celebration-shines-with-14-churches-message-of-faith-and-togetherness/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-dayakdaily-com",
+   "language": "eng"
+  },
+  {
+   "title": "RELIGIONS - Dans les églises, Noël au rythme des célébrations",
+   "url": "https://www.lexpress.mg/2026/12/religions-dans-les-eglises-noel-au.html",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-lexpress-mg",
+   "language": "fra"
+  },
+  {
+   "title": "MAHAJANGA - Un Noël sobre sous une chaleur torride",
+   "url": "https://www.lexpress.mg/2026/12/mahajanga-un-noel-sobre-sous-une.html",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-lexpress-mg",
+   "language": "fra"
+  },
+  {
+   "title": "CONCERT DE NOËL - Faith Choir réussit son concert de louange",
+   "url": "https://www.lexpress.mg/2026/12/concert-de-noel-faith-choir-reussit-son.html",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-lexpress-mg",
+   "language": "fra"
+  },
+  {
+   "title": "La tradicional “procesión” navideña",
+   "url": "https://www.eltelegrafo.com/2026/12/la-tradicional-procesion-navidena/",
+   "date": "2026-12-26",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-eltelegrafo-com",
+   "language": "spa"
+  },
+  {
+   "title": "Local community to help plant 11,000 trees as part of rainforest restoration project",
+   "url": "https://www.cornish-times.co.uk/news/local-community-to-help-plant-11000-trees-as-part-of-rainforest-restoration-project-1274100",
+   "date": "2026-12-26",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-cornish-times-co-uk",
+   "language": "eng"
+  },
+  {
+   "title": "School pupils enjoy festive magic in Cornwall thanks to charitable foundation",
+   "url": "https://www.cornish-times.co.uk/news/education/school-pupils-enjoy-festive-magic-in-cornwall-thanks-to-charitable-foundation-1414996",
+   "date": "2026-12-26",
+   "topic": "أنشطة مدرسية",
+   "source": "press-cornish-times-co-uk",
+   "language": "eng"
+  },
+  {
+   "title": "How social dance became a “dreaded” but cherished school tradition for generations of Scots",
+   "url": "https://theedinburghreporter.co.uk/2026/12/dreaded-then-cherished-now-scotlands-pe-social-dance-tradition/",
+   "date": "2026-12-26",
+   "topic": "العادات والتقاليد",
+   "source": "press-theedinburghreporter-co-uk",
+   "language": "eng"
+  },
+  {
+   "title": "LIMERICK IN PHOTOS: Festive fun at Drombana Day Care Centre Christmas party",
+   "url": "https://www.limerickpost.ie/2026/12/25/limerick-in-photos-festive-fun-at-drombana-day-care-centre-christmas-party/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-limerickpost-ie",
+   "language": "eng"
+  },
+  {
+   "title": "Spirit of community fuels Christmas at St Michael’s",
+   "url": "https://www.limerickpost.ie/2026/12/25/spirit-of-community-fuels-christmas-at-st-michaels/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-limerickpost-ie",
+   "language": "eng"
+  },
+  {
+   "title": "Watch: Rassie’s Christmas walk brings hundreds of Bok fans together in Cape Town",
+   "url": "https://www.capetownetc.com/lifestyle/watch-rassies-christmas-walk-brings-hundreds-of-bok-fans-together-in-cape-town/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-capetownetc-com",
+   "language": "eng"
+  },
+  {
+   "title": "City celebrates Christmas with Holy Mass & Carols",
+   "url": "https://starofmysore.com/city-celebrates-christmas-with-holy-mass-carols/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-starofmysore-com",
+   "language": "eng"
+  },
+  {
+   "title": "À Frontignan, cette magnifique crèche raconte le Noël languedocien",
+   "url": "https://www.lejournaltoulousain.fr/occitanie/herault/frontignan/a-frontignan-cette-magnifique-creche-raconte-le-noel-languedocien-407640/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-lejournaltoulousain-fr",
+   "language": "fra"
+  },
+  {
+   "title": "Todo listo para el Concierto de Navidad de Puertos de Tenerife: horarios, accesos y dónde verlo",
+   "url": "https://diariodeavisos.elespanol.com/2026/12/concierto-navidad-puertos-tenerife-2026-horarios-accesos/",
+   "date": "2026-12-25",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-diariodeavisos-elespanol-com",
+   "language": "spa"
+  },
+  {
+   "title": "Homeless Shelter Provides Christmas for Those Isolated",
+   "url": "https://guildford-dragon.com/homeless-shelter-provides-christmas-for-those-isolated-or-in-need-of-support/",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-guildford-dragon-com",
+   "language": "eng"
+  },
+  {
+   "title": "ALONE to deliver over 2,500 Christmas dinners to older people across Ireland",
+   "url": "https://www.mayonews.ie/news/alone-to-deliver-over-2500-christmas-dinners-to-older-people-across-ireland-9524676",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-mayonews-ie",
+   "language": "eng"
+  },
+  {
+   "title": "Campanha solidária de Natal do Jornal de Brasília é finalizada com êxito",
+   "url": "https://jornaldebrasilia.com.br/blogs-e-colunas/marcelo-chaves/campanha-solidaria-de-natal-do-jornal-de-brasilia-e-finalizada-com-exito/",
+   "date": "2026-12-25",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-jornaldebrasilia-com-br",
+   "language": "por"
+  },
+  {
+   "title": "KwaDukuza celebrates its sporting champions at mayoral awards",
+   "url": "https://www.citizen.co.za/north-coast-courier/news-headlines/local-municipal-news/2026/12/25/kwadukuza-celebrates-its-sporting-champions-at-mayoral-awards/",
+   "date": "2026-12-25",
+   "topic": "جوائز وتكريم",
+   "source": "press-citizen-co-za",
+   "language": "eng"
+  },
+  {
+   "title": "BAZNAS NTB Kembali Dinobatkan sebagai Lembaga Fundraising Zakat Provinsi Terbaik Tingkat Nasional 2026",
+   "url": "https://radarlombok.co.id/baznas-ntb-kembali-dinobatkan-sebagai-lembaga-fundraising-zakat-provinsi-terbaik-tingkat-nasional-2026.html",
+   "date": "2026-12-25",
+   "topic": "جوائز وتكريم",
+   "source": "press-radarlombok-co-id",
+   "language": "ind"
+  },
+  {
+   "title": "Brewery’s fundraising feast raises £100,000 for charity",
+   "url": "https://www.cornish-times.co.uk/news/st-austell-brewery-charity-fundraising-children-hospice-south-west-cornwall-fish-and-chips-1338149",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "source": "press-cornish-times-co-uk",
+   "language": "eng"
+  },
+  {
+   "title": "Analog reaches record €200,000 in donations to 65 local causes",
+   "url": "https://www.limerickpost.ie/2026/12/25/analog-reaches-record-e200000-in-donations-to-65-local-causes/",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "source": "press-limerickpost-ie",
+   "language": "eng"
+  },
+  {
+   "title": "Optimum Jamaica brings Christmas cheer to Gregory Park children",
+   "url": "https://www.jamaicaobserver.com/2026/12/25/optimum-jamaica-brings-christmas-cheer-gregory-park-children/",
+   "date": "2026-12-25",
+   "topic": "دعم خيري وتبرعات",
+   "source": "press-jamaicaobserver-com",
+   "language": "eng"
+  },
+  {
+   "title": "Remembering Christmas on the North Coast in decades past",
+   "url": "https://www.citizen.co.za/north-coast-courier/news-headlines/local-news/2026/12/25/remembering-christmas-in-decades-past/",
+   "date": "2026-12-25",
+   "topic": "العادات والتقاليد",
+   "source": "press-citizen-co-za",
+   "language": "eng"
+  },
+  {
+   "title": "Entre regalos, reuniones y tradiciones: así se vive el 25 de diciembre en Colombia",
+   "url": "https://www.eldiario.com.co/noticias/colombia/entre-regalos-reuniones-y-tradiciones-asi-se-vive-el-25-de-diciembre-en-colombia/",
+   "date": "2026-12-25",
+   "topic": "العادات والتقاليد",
+   "source": "press-eldiario-com-co",
+   "language": "spa"
+  },
+  {
+   "title": "Three Galway landmarks light up from Christmas Eve",
+   "url": "https://www.galwaydaily.com/events/galway-illuminated-christmas-eve-light-trail-2026/",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-galwaydaily-com",
+   "language": "eng"
+  },
+  {
+   "title": "9 nights, 17 churches, and one tradition from home: How Filipinos in Singapore celebrate Simbang Gabi",
+   "url": "https://theindependent.sg/9-nights-17-churches-and-one-tradition-from-home-how-filipinos-in-singapore-celebrate-simbang-gabi",
+   "date": "2026-12-24",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-theindependent-sg",
+   "language": "eng"
+  },
+  {
+   "title": "‘Like a Christmas present for family’: West Stockbridge Fire Department presents Tyringham Volunteer Fire Co. with rescue truck",
+   "url": "https://theberkshireedge.com/like-a-christmas-present-for-family-west-stockbridge-fire-department-presents-tyringham-volunteer-fire-co-with-rescue-truck/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-theberkshireedge-com",
+   "language": "eng"
+  },
+  {
+   "title": "Volunteer, Municipal Initiatives Seek to Repair, Preserve Cemeteries in Lincoln County",
+   "url": "https://lcnme.com/371604/currentnews/volunteer-municipal-initiatives-seek-to-repair-preserve-cemeteries-in-lincoln-county/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-lcnme-com",
+   "language": "eng"
+  },
+  {
+   "title": "Veggies to Table Celebrates Eight Seasons of Growing Food, Hope, and Joy",
+   "url": "https://lcnme.com/371569/announcements/veggies-to-table-celebrates-eight-seasons-of-growing-food-hope-and-joy/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-lcnme-com",
+   "language": "eng"
+  },
+  {
+   "title": "The Geelong volunteers making sure no one has to spend Christmas alone",
+   "url": "https://timesnewsgroup.com.au/geelongtimes/news/the-geelong-volunteers-making-sure-no-one-has-to-spend-christmas-alone/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-timesnewsgroup-com-au",
+   "language": "eng"
+  },
+  {
+   "title": "I babbi Natale di Avis e Admo portano sorrisi e solidarietà in Pediatria e alla Residenza Ferrucci",
+   "url": "https://www.ilgiunco.net/2026/12/24/i-babbi-natale-di-avis-e-admo-portano-sorrisi-e-solidarieta-in-pediatria-e-alla-residenza-ferrucci/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-ilgiunco-net",
+   "language": "ita"
+  },
+  {
+   "title": "500mila euro per associazioni e servizi alla comunità: torna il Bando Bucalossi",
+   "url": "https://www.ilgiunco.net/2026/12/24/500mila-euro-per-associazioni-e-servizi-alla-comunita-torna-il-bando-bucalossi/",
+   "date": "2026-12-24",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-ilgiunco-net",
+   "language": "ita"
+  },
+  {
+   "title": "Wiscasset Schools Perform at December Events",
+   "url": "https://lcnme.com/371584/announcements/wiscasset-schools-perform-at-december-events/",
+   "date": "2026-12-24",
+   "topic": "أنشطة مدرسية",
+   "source": "press-lcnme-com",
+   "language": "eng"
+  },
+  {
+   "title": "Guildford High School Brings Christmas Cheer to Families Who Need Support",
+   "url": "https://guildford-dragon.com/guildford-high-school-brings-christmas-cheer-to-families-who-need-support/",
+   "date": "2026-12-24",
+   "topic": "أنشطة مدرسية",
+   "source": "press-guildford-dragon-com",
+   "language": "eng"
+  },
+  {
+   "title": "MVHS Teacher Presented with Horace Mann Crystal Apple Award",
+   "url": "https://lcnme.com/371581/announcements/mvhs-teacher-presented-with-horace-mann-crystal-apple-award/",
+   "date": "2026-12-24",
+   "topic": "جوائز وتكريم",
+   "source": "press-lcnme-com",
+   "language": "eng"
+  },
+  {
+   "title": "Así celebran los colombianos la Nochebuena: una Navidad llena de tradiciones",
+   "url": "https://www.eldiario.com.co/seccion-d/de-interes/asi-celebran-los-colombianos-la-nochebuena-una-navidad-llena-de-tradiciones/",
+   "date": "2026-12-24",
+   "topic": "العادات والتقاليد",
+   "source": "press-eldiario-com-co",
+   "language": "spa"
+  },
+  {
+   "title": "Litchi Festival gets off to a juicy start in Glendale Valley",
+   "url": "https://www.citizen.co.za/north-coast-courier/news-headlines/local-news/2026/12/23/litchi-festival-gets-off-to-a-juicy-start-in-glendale-valley/",
+   "date": "2026-12-23",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-citizen-co-za",
+   "language": "eng"
+  },
+  {
+   "title": "Jamaican woman organises fundraiser to restore water supply at alma mater",
+   "url": "https://www.jamaicaobserver.com/2026/12/23/jamaican-woman-organise-fundraiser-restore-water-supply-alma-mater/",
+   "date": "2026-12-23",
+   "topic": "دعم خيري وتبرعات",
+   "source": "press-jamaicaobserver-com",
+   "language": "eng"
+  },
+  {
+   "title": "En Essonne, des maisons illuminées pour les fêtes de fin d’année",
+   "url": "https://www.le-republicain.fr/en-essonne-des-maisons-illuminees-pour-les-fetes-de-fin-dannee/",
+   "date": "2026-12-22",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-le-republicain-fr",
+   "language": "fra"
+  },
+  {
+   "title": "Le graffeur de l’hôpital BAM colore le quotidien des enfants hospitalisés en Essonne",
+   "url": "https://www.le-republicain.fr/le-graffeur-de-lhopital-bam-colore-le-quotidien-des-enfants-hospitalises-en-essonne/",
+   "date": "2026-12-22",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-le-republicain-fr",
+   "language": "fra"
+  },
+  {
+   "title": "L’arbre du partage : quand les policiers se font Père Noël",
+   "url": "https://www.journallenord.com/actualite/larbre-du-partage-quand-les-policiers-se-font-pere-noel/",
+   "date": "2026-12-22",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-journallenord-com",
+   "language": "fra"
+  },
+  {
+   "title": "Tradition de Noël — Samedi : Le groupe ABC reçoit 125 enfants issus de milieux défavorisés",
+   "url": "https://www.lemauricien.com/actualites/societe/tradition-de-noel-samedi-le-groupe-abc-recoit-125-enfants-issus-de-milieux-defavorises/726373/",
+   "date": "2026-12-22",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-lemauricien-com",
+   "language": "fra"
+  },
+  {
+   "title": "Darnall Primary School celebrates its top academic and sporting achievers",
+   "url": "https://www.citizen.co.za/north-coast-courier/news-headlines/local-school-news/2026/12/22/darnall-primary-school-celebrates-its-top-academic-and-sporting-achievers/",
+   "date": "2026-12-22",
+   "topic": "جوائز وتكريم",
+   "source": "press-citizen-co-za",
+   "language": "eng"
+  },
+  {
+   "title": "Vinnies calls for Christmas donations as demand for help soars",
+   "url": "https://canberradaily.com.au/vinnies-calls-for-christmas-donations-as-demand-for-help-soars/",
+   "date": "2026-12-22",
+   "topic": "دعم خيري وتبرعات",
+   "source": "press-canberradaily-com-au",
+   "language": "eng"
+  },
+  {
+   "title": "Indigenous vendors create community at Carleton Winter Market",
+   "url": "https://charlatan.ca/indigenous-vendors-create-community-at-carleton-winter-market/",
+   "date": "2026-12-21",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-charlatan-ca",
+   "language": "eng"
+  },
+  {
+   "title": "Saint-Jérôme : les Optimistes distribuent plus de 475 paniers de Noël",
+   "url": "https://www.journallenord.com/actualite/saint-jerome-les-optimistes-distribuent-plus-de-475-paniers-de-noel/",
+   "date": "2026-12-21",
+   "topic": "مبادرات مجتمعية وتطوع",
+   "source": "press-journallenord-com",
+   "language": "fra"
+  },
+  {
+   "title": "Boum pour enfants, Père Noël, marché artisanal… Ambiance de fêtes au Soleil de St-Pierre-des-Corps",
+   "url": "https://info-tours.fr/toursagglo/2026/12/20/boum-pour-enfants-pere-noel-marche-artisanal-ambiance-de-fetes-au-soleil-de-st-pierre-des-corps/",
+   "date": "2026-12-20",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-info-tours-fr",
+   "language": "fra"
+  },
+  {
+   "title": "EN IMAGES : Noël se raconte au pays des fées à la Forteresse Royale de Chinon",
+   "url": "https://info-tours.fr/tendances/2026/12/19/en-images-noel-se-raconte-au-pays-des-fees-a-la-forteresse-royale-de-chinon/",
+   "date": "2026-12-19",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-info-tours-fr",
+   "language": "fra"
+  },
+  {
+   "title": "Introducing Tiny Tower Sessions: Lúpína & Róshildur Launch Grapevines Live Music Series With A Christmas Song",
+   "url": "https://grapevine.is/music/new-music/2026/12/08/introducing-tiny-tower-sessions-lupina-roshildur-launch-grapevines-live-music-series-with-a-christmas-song/",
+   "date": "2026-12-08",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-grapevine-is",
+   "language": "eng"
+  },
+  {
+   "title": "Love your Maunga Community Day",
+   "url": "https://devonportflagstaff.co.nz/love-your-maunga-community-day/",
+   "date": "2026-12-07",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-devonportflagstaff-co-nz",
+   "language": "eng"
+  },
+  {
+   "title": "Tis the Season with Millbrook Community Choir",
+   "url": "https://themillbrooktimes.ca/tis-the-season-with-millbrook-community-choir/",
+   "date": "2026-12-05",
+   "topic": "مهرجانات ومناسبات محلية",
+   "source": "press-themillbrooktimes-ca",
+   "language": "eng"
+  },
+  {
+   "title": "Mystery art fundraiser a shot in the arm for Depot",
+   "url": "https://devonportflagstaff.co.nz/mystery-art-fundraiser-a-shot-in-the-arm-for-depot/",
+   "date": "2026-12-02",
+   "topic": "دعم خيري وتبرعات",
+   "source": "press-devonportflagstaff-co-nz",
+   "language": "eng"
+  },
+  {
+   "title": "Mais de 100 casais realizam união em casamento comunitário do GDF",
+   "url": "https://jornaldebrasilia.com.br/brasilia/mais-de-100-casais-realizam-uniao-em-casamento-comunitario-do-gdf/",
+   "date": "2026-03-23",
+   "topic": "أعراس جماعية",
+   "source": "press-jornaldebrasilia-com-br",
+   "language": "por"
+  },
+  {
+   "title": "Parejas de Huajuapan sellan su amor en bodas colectivas",
+   "url": "https://imparcialoaxaca.mx/los-municipios/parejas-de-huajuapan-sellan-su-amor-en-bodas-colectivas/",
+   "date": "2026-02-23",
+   "topic": "أعراس جماعية",
+   "source": "press-imparcialoaxaca-mx",
+   "language": "spa"
+  },
+  {
+   "title": "إعلانات زواج وخطوبة في لشبونة",
+   "url": "https://archive.org/details/cc_dl_05739.003.00515/page/n1/mode/1up",
+   "date": "1921",
+   "source": "diario-de-lisboa",
+   "language": "por",
+   "topic": "زواج وخطوبة",
+   "issue": "Diário de Lisboa 1921-10-03: ano 1, n.º 154",
+   "term": "Casamentos",
+   "page": 2
+  },
+  {
+   "title": "إعلان وفاة عائلي",
+   "url": "https://archive.org/details/cc_dl_05739.003.00621/page/n7/mode/1up",
+   "date": "1922",
+   "source": "diario-de-lisboa",
+   "language": "por",
+   "topic": "نعي",
+   "issue": "Diário de Lisboa 1922-02-08: ano 1, n.º 261",
+   "term": "FALECEU",
+   "page": 8
+  },
+  {
+   "title": "افتتاح معرض فني في مدرسة بمقديشو",
+   "url": "https://archive.org/details/1951.02.19-24/page/n1/mode/1up",
+   "date": "1951",
+   "source": "corriere-della-somalia",
+   "language": "ita",
+   "topic": "مناسبات مدرسية",
+   "issue": "Il Corriere della Somalia del 19-24 febbraio 1951",
+   "term": "Mostra",
+   "page": 2
+  },
+  {
+   "title": "برنامج امتحانات القبول في المدرسة المتوسطة",
+   "url": "https://archive.org/details/1951.02.19-24/page/n19/mode/1up",
+   "date": "1951",
+   "source": "corriere-della-somalia",
+   "language": "ita",
+   "topic": "أخبار المدارس",
+   "issue": "Il Corriere della Somalia del 19-24 febbraio 1951",
+   "term": "Ammissione Scuola",
+   "page": 20
+  },
+  {
+   "title": "تعزية من العاملين بالمستشفى",
+   "url": "https://archive.org/details/1951.02.19-24/page/n23/mode/1up",
+   "date": "1951",
+   "source": "corriere-della-somalia",
+   "language": "ita",
+   "topic": "نعي",
+   "issue": "Il Corriere della Somalia del 19-24 febbraio 1951",
+   "term": "morte Ospedale",
+   "page": 24
+  },
+  {
+   "title": "مقارنة المدارس الابتدائية في الصومال ومدغشقر",
+   "url": "https://archive.org/details/1954.05.10-15/page/n26/mode/1up",
+   "date": "1954",
+   "source": "corriere-della-somalia",
+   "language": "ita",
+   "topic": "أخبار المدارس",
+   "issue": "Il Corriere della Somalia del 10-15 maggio 1954",
+   "term": "scolastico Somalia",
+   "page": 27
+  },
+  {
+   "title": "نعي عضو في نادي هواة الراديو",
+   "url": "https://archive.org/details/sarlnews_20060924/page/n0/mode/1up",
+   "date": "2006",
+   "source": "sarl-news",
+   "language": "eng",
+   "topic": "نعي",
+   "issue": "SARL News Bulletin 2006-09-24",
+   "term": "SILENT KEY",
+   "page": 1
+  },
+  {
+   "title": "مخيم بمناسبة مرور 75 سنة على تأسيس حركة فورتريكر",
+   "url": "https://archive.org/details/sarlnews_20060924/page/n1/mode/1up",
+   "date": "2006",
+   "source": "sarl-news",
+   "language": "eng",
+   "topic": "مناسبات",
+   "issue": "SARL News Bulletin 2006-09-24",
+   "term": "BIRTHDAY CAMP",
+   "page": 2
+  },
+  {
+   "title": "فعالية لهواة الراديو الشباب في جنوب إفريقيا",
+   "url": "https://archive.org/details/sarl-nuus-5-june-2022/page/n2/mode/1up",
+   "date": "2022",
+   "source": "sarl-news",
+   "language": "afr",
+   "topic": "فعاليات الشباب",
+   "issue": "SARL News Bulletin 2022-06-05",
+   "term": "Jeug",
+   "page": 3
+  },
+  {
+   "title": "تكريم قاضٍ راحل في ريكوليتا ببوينس آيرس",
+   "url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1899-08-05_N_44/page/n10/mode/1up",
+   "date": "1899",
+   "source": "revista-caras-y-caretas-argentina",
+   "language": "spa",
+   "topic": "تكريم",
+   "issue": "Caras y Caretas (Buenos Aires) 44",
+   "term": "homenaje",
+   "page": 11
+  },
+  {
+   "title": "خبر زفاف في كنيسة وصور عرسان",
+   "url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1906-09-08_N_414/page/n41/mode/1up",
+   "date": "1906",
+   "source": "revista-caras-y-caretas-argentina",
+   "language": "spa",
+   "topic": "زفاف",
+   "issue": "Caras y Caretas (Buenos Aires) 414",
+   "term": "enlace novios",
+   "page": 42
+  },
+  {
+   "title": "شهادة خريجة عن دراستها وأنشطة الطلبة الهايتيين في كوبا",
+   "url": "https://archive.org/details/haiti_liberte_2013.03.06/page/n13/mode/1up",
+   "date": "2013",
+   "source": "haitiliberte",
+   "language": "fra",
+   "topic": "تعليم",
+   "issue": "Haïti Liberté 6.34 (2013 mars 6-12)",
+   "term": "diplôme",
+   "page": 14
+  },
+  {
+   "title": "خبر جنازة في العاصمة",
+   "url": "https://archive.org/details/haiti_liberte_2017.03.15/page/n6/mode/1up",
+   "date": "2017",
+   "source": "haitiliberte",
+   "language": "fra",
+   "topic": "جنازة",
+   "issue": "Haïti Liberté 10.36 (2017 mars 15-21)",
+   "term": "funérailles",
+   "page": 7
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Mais de 100 casais oficializam união no primeiro Casamento Comunitário de 2026 em Brasília",
+   "topic": "أفراح ومناسبات",
+   "date": "2026-03-17",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/mais-de-100-casais-oficializam-uniao-no-primeiro-casamento-comunitario-de-2026-em-brasilia/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Primeira edição do Casamento Comunitário de 2026 será em março no Museu Nacional da República",
+   "topic": "أفراح ومناسبات",
+   "date": "2026-02-19",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/primeira-edicao-do-casamento-comunitario-de-2026-sera-em-marco-no-museu-nacional-da-republica/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Primeira edição do Casamento Comunitário 2026 marcada para 22 de março em Brasília",
+   "topic": "أفراح ومناسبات",
+   "date": "2026-01-21",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/primeira-edicao-do-casamento-comunitario-2026-marcada-para-22-de-marco-em-brasilia/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Casamento comunitário oficializou o amor de 100 casais",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-12-08",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/casamento-comunitario-oficializou-o-amor-de-100-casais/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "No próximo domingo, 100 casais vão oficializar a união no Casamento Comunitário no Museu Nacional",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-12-01",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/no-proximo-domingo-100-casais-vao-oficializar-a-uniao-no-casamento-comunitario-no-museu-nacional/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Em dia emocionante, casais provam trajes para o Casamento Comunitário do dia 7 de dezembro",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-11-25",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/em-dia-emocionante-casais-provam-trajes-para-o-casamento-comunitario-do-dia-7-de-dezembro/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Museu Nacional da República será o cenário da 4ª edição do Casamento Comunitário de 2025",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-11-07",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/museu-nacional-da-republica-sera-o-cenario-da-4a-edicao-do-casamento-comunitario-de-2025/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Casamento Comunitário oficializa 100 uniões na Concha Acústica, neste domingo (14)",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-09-12",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/casamento-comunitario-oficializa-100-unioes-na-concha-acustica-neste-domingo-14/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Casamento Comunitário: Cem casais vão formalizar a união na Concha Acústica no próximo domingo (14)",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-09-08",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/casamento-comunitario-cem-casais-vao-formalizar-a-uniao-na-concha-acustica-no-proximo-domingo-14/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Noivos escolhem vestidos e ternos para a 3ª edição do Casamento Comunitário de 2025",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-09-02",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/noivos-escolhem-vestidos-e-ternos-para-a-3a-edicao-do-casamento-comunitario-de-2025/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Casamento Comunitário 2025 no DF vai oficializar união de 100 casais em situação de vulnerabilidade",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-08-12",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/casamento-comunitario-2025-no-df-vai-oficializar-uniao-de-100-casais-em-situacao-de-vulnerabilidade/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Casamento Comunitário: terceira edição de 2025 é confirmada para 14 de setembro",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-07-23",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/casamento-comunitario-terceira-edicao-de-2025-e-confirmada-para-14-de-setembro/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "Noivos experimentam trajes para a segunda edição do Casamento Comunitário 2025",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-06-10",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/noivos-experimentam-trajes-para-a-segunda-edicao-do-casamento-comunitario-2025/",
+   "automatic": true
+  },
+  {
+   "source": "press-jornaldebrasilia-com-br",
+   "title": "GDF Mais Perto do Cidadão na Fercal receberá inscrições para o Casamento Comunitário",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-05-21",
+   "language": "por",
+   "url": "https://jornaldebrasilia.com.br/brasilia/gdf-mais-perto-do-cidadao-na-fercal-recebera-inscricoes-para-o-casamento-comunitario/",
+   "automatic": true
+  },
+  {
+   "source": "press-imparcialoaxaca-mx",
+   "title": "Unen su vida 54 parejas en boda colectiva en Tlaxiaco",
+   "topic": "أفراح ومناسبات",
+   "date": "2026-02-21",
+   "language": "spa",
+   "url": "https://imparcialoaxaca.mx/los-municipios/unen-su-vida-54-parejas-en-boda-colectiva-en-tlaxiaco/",
+   "automatic": true
+  },
+  {
+   "source": "press-imparcialoaxaca-mx",
+   "title": "Bodas Colectivas 2026 llegan a la Mixteca",
+   "topic": "أفراح ومناسبات",
+   "date": "2026-01-31",
+   "language": "spa",
+   "url": "https://imparcialoaxaca.mx/los-municipios/bodas-colectivas-2026-llegan-a-la-mixteca/",
+   "automatic": true
+  },
+  {
+   "source": "press-imparcialoaxaca-mx",
+   "title": "Invitan a participar en las bodas colectivas",
+   "topic": "أفراح ومناسبات",
+   "date": "2025-01-29",
+   "language": "spa",
+   "url": "https://imparcialoaxaca.mx/oaxaca/invitan-a-participar-en-las-bodas-colectivas/",
+   "automatic": true
+  },
+  {
+   "source": "press-imparcialoaxaca-mx",
+   "title": "Realizan bodas colectivas en Cuicatlán",
+   "topic": "أفراح ومناسبات",
+   "date": "2024-02-26",
+   "language": "spa",
+   "url": "https://imparcialoaxaca.mx/los-municipios/realizan-bodas-colectivas-en-cuicatlan/",
+   "automatic": true
+  },
+  {
+   "source": "press-imparcialoaxaca-mx",
+   "title": "Convocan en Huajolotitlán a participar en bodas colectivas",
+   "topic": "أفراح ومناسبات",
+   "date": "2024-01-24",
+   "language": "spa",
+   "url": "https://imparcialoaxaca.mx/los-municipios/convocan-en-huajolotitlan-a-participar-en-bodas-colectivas/",
+   "automatic": true
+  }
+ ]
+}

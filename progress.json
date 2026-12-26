@@ -4431,6 +4431,99 @@
       "count": 2046,
       "total": 2046,
       "updated": "2026-12-26"
+    },
+    "victoriadailytimes": {
+      "count": 28564,
+      "total": 28564,
+      "seconds": 64.439,
+      "updated": "2026-12-26"
+    },
+    "loc-congressional-research-service": {
+      "count": 15526,
+      "total": 15526,
+      "seconds": 45.651,
+      "updated": "2026-12-26"
+    },
+    "gazette-of-the-united-states": {
+      "count": 2080,
+      "total": 2080,
+      "seconds": 9.623,
+      "updated": "2026-12-26"
+    },
+    "rajasthan-gazette": {
+      "count": 8459,
+      "total": 8459,
+      "seconds": 17.842,
+      "updated": "2026-12-26"
+    },
+    "palestine-bulletin": {
+      "count": 102,
+      "total": 102,
+      "seconds": 2.723,
+      "updated": "2026-12-26"
+    },
+    "sindh-library": {
+      "count": 1280,
+      "total": 1280,
+      "seconds": 4.529,
+      "updated": "2026-12-26"
+    },
+    "Australian_Womens_Weekly": {
+      "count": 1851,
+      "total": 1851,
+      "seconds": 2.82,
+      "updated": "2026-12-26"
+    },
+    "oman-air-inflight": {
+      "count": 217,
+      "total": 217,
+      "seconds": 1.618,
+      "updated": "2026-12-26"
+    },
+    "boletinoficialdelarepublicaargentina": {
+      "count": 56316,
+      "total": 56316,
+      "updated": "2026-12-26"
+    },
+    "boletin-historico-ejercito-uruguay": {
+      "count": 111,
+      "total": 111,
+      "updated": "2026-12-26"
+    },
+    "jcbcuba": {
+      "count": 37,
+      "total": 37,
+      "updated": "2026-12-26"
+    },
+    "ethiopian-monarchist-archive": {
+      "count": 50,
+      "total": 50,
+      "updated": "2026-12-26"
+    },
+    "fbis-reports-sub-saharan-africa": {
+      "count": 127,
+      "total": 127,
+      "updated": "2026-12-26"
+    },
+    "oeuvresecritesducheickmisbahouwaguebaraouelimali": {
+      "count": 7,
+      "total": 7,
+      "updated": "2026-12-26"
+    },
+    "diario-de-lisboa": {
+      "count": 30081,
+      "total": 30081,
+      "updated": "2026-12-26"
+    },
+    "DiarioDeValencia": {
+      "count": 5072,
+      "total": 5072,
+      "updated": "2026-12-26"
+    },
+    "gazeta-krakowska": {
+      "count": 3541,
+      "total": 3541,
+      "updated": "2026-12-26"
     }
   },
   "text": {
@@ -32995,6 +33088,993 @@
         ],
         "updated": "2026-12-26",
         "shards": 128
+      },
+      {
+        "name": "part-99",
+        "volumes": [
+          [
+            "booksbylanguage_urdu",
+            "watan-novel-intro-pdf_20230701",
+            "",
+            "",
+            2
+          ],
+          [
+            "The_Sydney_Morning_Herald",
+            "The_Sydney_Morning_Herald_01_01_1844",
+            "",
+            "1844",
+            4
+          ],
+          [
+            "The_Sydney_Morning_Herald",
+            "The_Sydney_Morning_Herald_01_01_1845",
+            "",
+            "1845",
+            4
+          ],
+          [
+            "booksbylanguage_urdu",
+            "watan-se-mohabbat",
+            "",
+            "",
+            11
+          ],
+          [
+            "nz-beekeeping",
+            "1914_07_nzbkpr",
+            "",
+            "1914",
+            28
+          ],
+          [
+            "The_Sydney_Morning_Herald",
+            "The_Sydney_Morning_Herald_01_01_1846",
+            "",
+            "1846",
+            4
+          ],
+          [
+            "booksbylanguage_urdu",
+            "watermarked_20211126",
+            "",
+            "1979",
+            59
+          ],
+          [
+            "japan-times",
+            "japan-times-1865-09-22",
+            "",
+            "1865",
+            4
+          ],
+          [
+            "hongkongdaily",
+            "NPCM19261216",
+            "",
+            "1926",
+            12
+          ],
+          [
+            "india-cabsec",
+            "in.gov.cabsec.aob.100",
+            "",
+            "1973",
+            4
+          ],
+          [
+            "booksbylanguage_urdu",
+            "watermarked_20211126_0518",
+            "",
+            "",
+            59
+          ],
+          [
+            "nz-beekeeping",
+            "1914_08_nzbkpr",
+            "",
+            "1914",
+            28
+          ],
+          [
+            "diariooficialuruguay",
+            "DiarioOficialUruguay_19050915",
+            "",
+            "1905",
+            16
+          ],
+          [
+            "swedishnationalmuseums",
+            "0946Album3Images",
+            "",
+            "1927",
+            62
+          ],
+          [
+            "booksbylanguage_urdu",
+            "watermarked_202412",
+            "",
+            "",
+            355
+          ],
+          [
+            "institute-of-slavic-studies",
+            "978-83-64031-75-5",
+            "",
+            "2018",
+            241
+          ],
+          [
+            "historiaeducacionpuertorico",
+            "a-002_202311",
+            "",
+            "1842",
+            2
+          ],
+          [
+            "cubainstituteofhistory",
+            "CuadernoUA003PrimerCursoAbr1949",
+            "",
+            "1949",
+            60
+          ],
+          [
+            "booksbylanguage_urdu",
+            "watermarked_20241225",
+            "",
+            "",
+            248
+          ],
+          [
+            "jcbbolivia",
+            "constitucionpoli00boli",
+            "",
+            "1832",
+            44
+          ],
+          [
+            "corriere-della-somalia",
+            "1950.04.17-22",
+            "",
+            "1950",
+            20
+          ],
+          [
+            "africaintermennonitemission",
+            "aimmmessenger42unse",
+            "",
+            "1974",
+            72
+          ],
+          [
+            "booksbylanguage_urdu",
+            "ways-to-store-medicines-safely",
+            "",
+            "",
+            175
+          ],
+          [
+            "The_Sydney_Morning_Herald",
+            "The_Sydney_Morning_Herald_01_01_1847",
+            "",
+            "1847",
+            4
+          ],
+          [
+            "japan-times",
+            "japan-times-1865-09-29",
+            "",
+            "1865",
+            6
+          ],
+          [
+            "booksbylanguage_urdu",
+            "waza-istalahat",
+            "",
+            "",
+            327
+          ],
+          [
+            "hongkongdaily",
+            "NPCM19261218",
+            "",
+            "1926",
+            12
+          ],
+          [
+            "india-cabsec",
+            "in.gov.cabsec.aob.101",
+            "",
+            "1973",
+            10
+          ],
+          [
+            "nz-beekeeping",
+            "1914_09_nzbkpr",
+            "",
+            "1914",
+            28
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaef-shajra-nashbandia",
+            "",
+            "",
+            25
+          ],
+          [
+            "diariooficialuruguay",
+            "DiarioOficialUruguay_19050916",
+            "",
+            "1905",
+            16
+          ],
+          [
+            "swedishnationalmuseums",
+            "0946Album4Images",
+            "",
+            "1927",
+            54
+          ],
+          [
+            "institute-of-slavic-studies",
+            "978-83-64031-86-1",
+            "",
+            "2018",
+            231
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaef-wa-amliyaat-e-rahmaani",
+            "",
+            "",
+            176
+          ],
+          [
+            "historiaeducacionpuertorico",
+            "a-003",
+            "",
+            "1842",
+            2
+          ],
+          [
+            "cubainstituteofhistory",
+            "CuadernoUA004PrimerCursoMay1949",
+            "",
+            "1949",
+            58
+          ],
+          [
+            "jcbbolivia",
+            "crticahechaporda00iris",
+            "",
+            "1839",
+            40
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaefnadeali_201906",
+            "",
+            "2019",
+            27
+          ],
+          [
+            "corriere-della-somalia",
+            "1950.04.3-8",
+            "",
+            "1950",
+            24
+          ],
+          [
+            "africaintermennonitemission",
+            "aimmmessenger43unse",
+            "",
+            "1975",
+            48
+          ],
+          [
+            "The_Sydney_Morning_Herald",
+            "The_Sydney_Morning_Herald_01_01_1848",
+            "",
+            "1848",
+            4
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazahat-e-masala-rafa-e-yadain",
+            "",
+            "",
+            21
+          ],
+          [
+            "japan-times",
+            "japan-times-1865-10-06",
+            "",
+            "1865",
+            4
+          ],
+          [
+            "hongkongdaily",
+            "NPCM19270108",
+            "",
+            "1927",
+            12
+          ],
+          [
+            "india-cabsec",
+            "in.gov.cabsec.aob.102",
+            "",
+            "1973",
+            6
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazahati-tahreer-aur-galatfahmiyon-ka-izala",
+            "",
+            "",
+            12
+          ],
+          [
+            "nz-beekeeping",
+            "1914_10_nzbkpr",
+            "",
+            "1914",
+            18
+          ],
+          [
+            "diariooficialuruguay",
+            "DiarioOficialUruguay_19050917",
+            "",
+            "1905",
+            12
+          ],
+          [
+            "swedishnationalmuseums",
+            "0946Album5Images",
+            "",
+            "1927",
+            48
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaif",
+            "",
+            "2015",
+            484
+          ],
+          [
+            "institute-of-slavic-studies",
+            "978-83-64031-91-5",
+            "",
+            "2020",
+            180
+          ],
+          [
+            "historiaeducacionpuertorico",
+            "a-004",
+            "",
+            "1842",
+            2
+          ],
+          [
+            "cubainstituteofhistory",
+            "CuadernoUA005PrimerCursoJun1949",
+            "",
+            "1949",
+            72
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaif-001",
+            "",
+            "",
+            230
+          ],
+          [
+            "jcbbolivia",
+            "manifiestodelgob00peru",
+            "",
+            "1838",
+            46
+          ],
+          [
+            "corriere-della-somalia",
+            "1950.05.15-20",
+            "",
+            "1950",
+            26
+          ],
+          [
+            "africaintermennonitemission",
+            "aimmmessenger44unse",
+            "",
+            "1976",
+            66
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaif-al-shia-gabat-e-imam-e-zamana-main-muntazreen-ki-zimadariyan-translated-ali-akbar",
+            "",
+            "2009",
+            339
+          ],
+          [
+            "The_Sydney_Morning_Herald",
+            "The_Sydney_Morning_Herald_01_01_1849",
+            "",
+            "1849",
+            10
+          ],
+          [
+            "japan-times",
+            "japan-times-1865-10-20",
+            "",
+            "1865",
+            5
+          ],
+          [
+            "hongkongdaily",
+            "NPCM19270322",
+            "",
+            "1927",
+            12
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaif-e-ashrafi-syed-muhammad-hussain-ali-shah-ashrafi-r.a.",
+            "",
+            "2021",
+            176
+          ],
+          [
+            "india-cabsec",
+            "in.gov.cabsec.aob.103",
+            "",
+            "1974",
+            8
+          ],
+          [
+            "nz-beekeeping",
+            "1914_11_nzbkpr",
+            "",
+            "1914",
+            20
+          ],
+          [
+            "diariooficialuruguay",
+            "DiarioOficialUruguay_19050919",
+            "",
+            "1905",
+            16
+          ],
+          [
+            "booksbylanguage_urdu",
+            "wazaif-e-auliya-par-aitrazat-kay-jawabat",
+            "",
+            "",
+            16
+          ],
+          [
+            "swedishnationalmuseums",
+            "0946Album6Images",
+            "",
+            "1927",
+            44
+          ],
+          [
+            "institute-of-slavic-studies",
+            "978-83-64031-95-3",
+            "",
+            "2019",
+            233
+          ],
+          [
+            "historiaeducacionpuertorico",
+            "a-005",
+            "",
+            "1842",
+            2
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
+      },
+      {
+        "name": "part-100",
+        "volumes": [
+          [
+            "fedlink",
+            "CAT10396507",
+            "",
+            "1918",
+            48
+          ],
+          [
+            "sarl-news",
+            "74BUL12MEI2002",
+            "",
+            "2002",
+            5
+          ],
+          [
+            "cubainstituteofhistory",
+            "CuadernoUA006PrimerCursoJul1949",
+            "",
+            "1949",
+            48
+          ],
+          [
+            "jcbbolivia",
+            "mensajedelpresid00boli",
+            "",
+            "1833",
+            36
+          ],
+          [
+            "fedlink",
+            "CAT10396602",
+            "",
+            "1915",
+            46
+          ],
+          [
+            "corriere-della-somalia",
+            "1950.05.2-6",
+            "",
+            "1950",
+            20
+          ],
+          [
+            "africaintermennonitemission",
+            "aimmmessenger45unse",
+            "",
+            "1977",
+            64
+          ],
+          [
+            "fedlink",
+            "CAT10396617",
+            "",
+            "1922",
+            30
+          ],
+          [
+            "sarl-news",
+            "75BUL18MEI",
+            "",
+            "2002",
+            4
+          ],
+          [
+            "cubainstituteofhistory",
+            "CuadernoUA007CursoDeVeranoAgo1949",
+            "",
+            "1949",
+            68
+          ],
+          [
+            "jcbbolivia",
+            "mensajedeseelpre00boli",
+            "",
+            "1834",
+            46
+          ],
+          [
+            "fedlink",
+            "CAT10396622",
+            "",
+            "1910",
+            52
+          ],
+          [
+            "corriere-della-somalia",
+            "1950.05.22-27",
+            "",
+            "1950",
+            26
+          ],
+          [
+            "africaintermennonitemission",
+            "aimmmessenger46unse",
+            "",
+            "1978",
+            68
+          ],
+          [
+            "journal-bbra",
+            "jasb-volume-10-for-march-1873-issue-no-29",
+            "",
+            "1873",
+            220
+          ],
+          [
+            "fedlink",
+            "CAT10396698",
+            "",
+            "1909",
+            66
+          ],
+          [
+            "jerusalem-dawn",
+            "jerusalem-dawn.1982-12-31",
+            "",
+            "1982",
+            15
+          ],
+          [
+            "newspaperarchive-egyptian-gazette",
+            "egyptian-gazette-1893-01-06",
+            "",
+            "1893",
+            4
+          ],
+          [
+            "keralalegislature",
+            "keralalegislativeassembly.proceedings.1000028",
+            "",
+            "1933",
+            23
+          ],
+          [
+            "fedlink",
+            "CAT10396699",
+            "",
+            "1930",
+            42
+          ],
+          [
+            "parlamento-uruguay",
+            "UY_Parla_VT_a20030036",
+            "",
+            "2003",
+            3
+          ],
+          [
+            "ufpancan",
+            "annu29cana",
+            "",
+            "",
+            58
+          ],
+          [
+            "geologia-del-ecuador",
+            "1932-colony-sinclair-igneous-metamorphic-ecuador",
+            "",
+            "1932",
+            4
+          ],
+          [
+            "fedlink",
+            "CAT10396702",
+            "",
+            "1913",
+            30
+          ],
+          [
+            "jcbguatemala",
+            "apuntesinstructi00guat",
+            "",
+            "1811",
+            84
+          ],
+          [
+            "haitiliberte",
+            "haiti_liberte_2011.07.06",
+            "",
+            "",
+            20
+          ],
+          [
+            "archivos-de-cuba",
+            "archivos-de-cuba-008",
+            "",
+            "",
+            4
+          ],
+          [
+            "fedlink",
+            "CAT10396703",
+            "",
+            "1914",
+            32
+          ],
+          [
+            "northchinaherald",
+            "north-china-herald-1850.08.31",
+            "",
+            "1850",
+            4
+          ],
+          [
+            "jprs-reports-mongolia",
+            "jprs-report_jprs-75719",
+            "",
+            "1980",
+            258
+          ],
+          [
+            "japan-times",
+            "japan-times-1865-10-27",
+            "",
+            "1865",
+            4
+          ],
+          [
+            "fedlink",
+            "CAT10396705",
+            "",
+            "1916",
+            46
+          ],
+          [
+            "hongkongdaily",
+            "NPCM19270405",
+            "",
+            "1927",
+            12
+          ],
+          [
+            "india-cabsec",
+            "in.gov.cabsec.aob.104",
+            "",
+            "1974",
+            4
+          ],
+          [
+            "diariooficialuruguay",
+            "DiarioOficialUruguay_19050920",
+            "",
+            "1905",
+            12
+          ],
+          [
+            "fedlink",
+            "CAT10396706",
+            "",
+            "1902",
+            26
+          ],
+          [
+            "swedishnationalmuseums",
+            "0946Album7Images",
+            "",
+            "1927",
+            58
+          ],
+          [
+            "institute-of-slavic-studies",
+            "978-83-64031-96-0",
+            "",
+            "2019",
+            213
+          ],
+          [
+            "historiaeducacionpuertorico",
+            "a-006",
+            "",
+            "1842",
+            1
+          ],
+          [
+            "fedlink",
+            "CAT10396707",
+            "",
+            "1903",
+            30
+          ],
+          [
+            "nz-beekeeping",
+            "1914_12_nzbkpr",
+            "",
+            "1914",
+            20
+          ],
+          [
+            "The_Sydney_Morning_Herald",
+            "The_Sydney_Morning_Herald_01_01_1850",
+            "",
+            "1850",
+            4
+          ],
+          [
+            "fedlink",
+            "CAT10396709",
+            "",
+            "1941",
+            22
+          ],
+          [
+            "sarl-news",
+            "76BUL26MEI",
+            "",
+            "2002",
+            4
+          ],
+          [
+            "cubainstituteofhistory",
+            "CuadernoUA008CursoDeVeranoSep1949",
+            "",
+            "1949",
+            72
+          ],
+          [
+            "jcbbolivia",
+            "no82elirisdelapa00unkn",
+            "",
+            "1831",
+            8
+          ],
+          [
+            "fedlink",
+            "CAT10396715",
+            "",
+            "1985",
+            36
+          ],
+          [
+            "corriere-della-somalia",
+            "1950.05.29-30",
+            "",
+            "1950",
+            8
+          ],
+          [
+            "africaintermennonitemission",
+            "aimmmessenger47unse",
+            "",
+            "1979",
+            64
+          ],
+          [
+            "journal-bbra",
+            "jasb-volume-11-for-1875-issue-no-31",
+            "",
+            "1875",
+            429
+          ],
+          [
+            "fedlink",
+            "CAT10396728",
+            "",
+            "1950",
+            46
+          ],
+          [
+            "jerusalem-dawn",
+            "jerusalem-dawn.1983-01-07",
+            "",
+            "1983",
+            15
+          ],
+          [
+            "newspaperarchive-egyptian-gazette",
+            "egyptian-gazette-1893-01-07",
+            "",
+            "1893",
+            6
+          ],
+          [
+            "keralalegislature",
+            "keralalegislativeassembly.proceedings.1000044",
+            "",
+            "1933",
+            4
+          ],
+          [
+            "fedlink",
+            "CAT10396810",
+            "",
+            "1987",
+            24
+          ],
+          [
+            "parlamento-uruguay",
+            "UY_Parla_VT_a20050010",
+            "",
+            "2005",
+            4
+          ],
+          [
+            "ufpancan",
+            "annua99unit",
+            "",
+            "",
+            160
+          ],
+          [
+            "geologia-del-ecuador",
+            "1933-sheppard-la-republica-del-ecuador-sp",
+            "",
+            "1933",
+            4
+          ],
+          [
+            "fedlink",
+            "CAT10396824",
+            "",
+            "1984",
+            72
+          ],
+          [
+            "jcbguatemala",
+            "arancelesformado00guat",
+            "",
+            "1779",
+            100
+          ],
+          [
+            "haitiliberte",
+            "haiti_liberte_2011.12.28",
+            "",
+            "",
+            20
+          ],
+          [
+            "archivos-de-cuba",
+            "archivos-de-cuba-009",
+            "",
+            "",
+            4
+          ],
+          [
+            "fedlink",
+            "CAT10396934",
+            "",
+            "1980",
+            22
+          ],
+          [
+            "northchinaherald",
+            "north-china-herald-1850.09.07",
+            "",
+            "1850",
+            4
+          ],
+          [
+            "jprs-reports-mongolia",
+            "jprs-report_jprs-76168",
+            "",
+            "1980",
+            45
+          ],
+          [
+            "japan-times",
+            "japan-times-1865-11-03",
+            "",
+            "1865",
+            6
+          ],
+          [
+            "fedlink",
+            "CAT10397069",
+            "",
+            "1905",
+            46
+          ],
+          [
+            "hongkongdaily",
+            "NPCM19270616",
+            "",
+            "1927",
+            12
+          ],
+          [
+            "india-cabsec",
+            "in.gov.cabsec.aob.105",
+            "",
+            "1974",
+            2
+          ],
+          [
+            "diariooficialuruguay",
+            "DiarioOficialUruguay_19050921",
+            "",
+            "1905",
+            12
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
       }
     ],
     "checked": {}
@@ -33010,26 +34090,30 @@
       "digitallibraryindia": {
         "done": false,
         "total": 577466,
-        "count": 60000,
-        "updated": "2026-12-26"
+        "count": 100000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "library_of_congress": {
         "done": false,
         "total": 166478,
-        "count": 60000,
-        "updated": "2026-12-26"
+        "count": 120000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "toronto": {
         "done": false,
         "total": 983021,
-        "count": 60000,
-        "updated": "2026-12-26"
+        "count": 119985,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "europeanlibraries": {
         "done": false,
         "total": 790043,
-        "count": 60000,
-        "updated": "2026-12-26"
+        "count": 120000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "newyorkpubliclibrary": {
         "done": true,
@@ -33047,8 +34131,9 @@
       "biodiversity": {
         "done": false,
         "total": 286810,
-        "count": 60000,
-        "updated": "2026-12-26"
+        "count": 120000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "bostonpubliclibrary": {
         "done": true,
@@ -33072,13 +34157,14 @@
       "americana": {
         "done": false,
         "total": 4169776,
-        "count": 59999,
-        "updated": "2026-12-26"
+        "count": 119997,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "booksbylanguage_arabic": {
         "done": false,
         "total": 591360,
-        "count": 179936,
+        "count": 219919,
         "updated": "2026-12-26",
         "excludedAds": 15
       },
@@ -33124,6 +34210,97 @@
         "done": true,
         "total": 12862,
         "count": 12862,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "otheritemsfromnls": {
+        "done": true,
+        "total": 3,
+        "count": 3,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_swahili": {
+        "done": true,
+        "total": 662,
+        "count": 662,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_korean": {
+        "done": true,
+        "total": 440,
+        "count": 440,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_gujarati": {
+        "done": true,
+        "total": 1152,
+        "count": 1152,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_bengali": {
+        "done": true,
+        "total": 14483,
+        "count": 14483,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_spanish": {
+        "done": false,
+        "total": 110118,
+        "count": 20000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_french": {
+        "done": false,
+        "total": 41220,
+        "count": 20000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_german": {
+        "done": false,
+        "total": 247149,
+        "count": 20000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_russian": {
+        "done": false,
+        "total": 82185,
+        "count": 20000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_portuguese": {
+        "done": false,
+        "total": 33045,
+        "count": 9999,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_italian": {
+        "done": false,
+        "total": 26831,
+        "count": 10000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_japanese": {
+        "done": true,
+        "total": 9166,
+        "count": 9166,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "booksbylanguage_chinese": {
+        "done": false,
+        "total": 36627,
+        "count": 5000,
         "updated": "2026-12-26",
         "excludedAds": 0
       }

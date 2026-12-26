@@ -206,3 +206,12 @@ def run(out, data, cache=None, include_libraries=False):
 
 if __name__=='__main__':
     run(*(Path(p) for p in sys.argv[1:] if p != "--libraries"), include_libraries="--libraries" in sys.argv)
+
+    if "--libraries" in sys.argv:
+        # The full-text workflow also publishes *.bin. News has an independent
+        # refresh interval and must never block a completed OCR batch.
+        try:
+            from update_community import refresh
+            refresh(Path(sys.argv[1]))
+        except Exception as error:
+            print("::warning::Press refresh deferred", type(error).__name__)

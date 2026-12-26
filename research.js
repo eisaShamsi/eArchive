@@ -15,6 +15,7 @@ export const scopes = {
   manuscript: "المخطوطات",
   journal: "الدوريات والمجلات والمقالات",
   ...mediaScopes,
+  community: "أخبار المجتمع",
   ...specialties,
   reference: "المراجع التخصصية",
   military: "المراجع العسكرية",
@@ -60,6 +61,13 @@ const cite = {
 };
 export function supports(kind, scope, work) {
   if (work || scope === "translations") return kind === "library";
+  if (kind === "community")
+    return ["all", "community", "newspaper", "magazine", "journal"].includes(
+      scope,
+    );
+  if (scope === "community") return false;
+  if (kind === "fulltext" && ["newspaper", "magazine"].includes(scope))
+    return true;
   if (kind === "wayback") return scope === "webhistory";
   if (
     kind === "international" &&

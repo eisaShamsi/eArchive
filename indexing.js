@@ -1,3 +1,5 @@
+import { outlets, communityURL, pressItems } from "./community.js";
+import bundledPress from "./community.json" with { type: "json" };
 import access from "./bombay-access.json" with { type: "json" };
 import librarySources from "./library_sources.json" with { type: "json" };
 import { textParts } from "./local-ocr.js";
@@ -170,6 +172,29 @@ function rows(data, world) {
         {},
         engine ? "live" : "link",
       );
+  }
+  const grouped = new Map();
+  for (const a of data.press?.items || bundledPress.items) {
+    if (!grouped.has(a.source)) grouped.set(a.source, []);
+    grouped.get(a.source).push(a);
+  }
+  for (const [id, items] of grouped) {
+    const o = outlets[id];
+    if (!o) continue;
+    add(
+      "أخبار المجتمع · " + o.publisher,
+      new URL(communityURL(id), location.href).href,
+      regions.of(o.country) +
+        " · أخبار منتقاة من " +
+        (o.type === "magazine" ? "مجلة" : "صحيفة") +
+        (o.feed || o.section ? " · تحديث من الناشر" : ""),
+      {
+        count: items.length,
+        updated:
+          ((o.feed || o.section) && data.press?.checked?.slice(0, 10)) ||
+          bundledPress.updated,
+      },
+    );
   }
   const feed = data.broadcasts || broadcasts;
   for (const [id, g] of broadcastGroups) {
@@ -372,6 +397,7 @@ export function setupIndexing() {
     $("#reloadIndex").disabled = true;
     $("#freshness").textContent = "جارٍ التحقق من آخر تحديث…";
     let failed = 0;
+    const press = pressItems();
     const activity = showActivity($("#activity"), activityBackup);
     try {
       if (!world.length)
@@ -423,7 +449,11 @@ export function setupIndexing() {
         }),
       );
       await activity;
-      display({ ...data, broadcasts: await broadcastMeta() });
+      display({
+        ...data,
+        press: await press,
+        broadcasts: await broadcastMeta(),
+      });
       $("#freshness").textContent = failed
         ? "تعذّر تحديث بعض البيانات. تظهر آخر نسخة مرفقة عند توفرها."
         : "آخر تحقق " +

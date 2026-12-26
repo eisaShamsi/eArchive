@@ -1,3 +1,4 @@
+import { communitySearch } from "./community.js";
 import { fold, libraryWords, preparedRows } from "./catalogue-text.js";
 import { broadcastSearch } from "./broadcast.js";
 import { specialties } from "./specialties.js";
@@ -8,6 +9,7 @@ import { matches } from "./advanced.js";
 import stats from "./index-stats.json" with { type: "json" };
 import { expanded, extra } from "./catalogues.js";
 export const federation = {
+  community: "أخبار المجتمع · الصحف والمجلات المحلية",
   broadcast: "فهارس البث · البرامج والمحطات",
   ...extra,
   globalDocs:
@@ -22,6 +24,7 @@ export const federation = {
   openalex: "OpenAlex · المستودعات العلمية",
 };
 export const localKinds = [
+  "community",
   "broadcast",
   "agda",
   "british",
@@ -399,6 +402,7 @@ async function request(kind, path, params, signal) {
 export async function federatedSearch(engine, text, signal, options) {
   const { scope, page } = options;
   const { kind } = engine;
+  if (kind === "community") return communitySearch(text, options, signal);
   if (kind === "broadcast")
     return broadcastSearch(engine, text, signal, options, fold);
   if (Object.hasOwn(extra, kind))
