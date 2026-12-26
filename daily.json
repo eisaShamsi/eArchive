@@ -1,9 +1,10 @@
 {
- "through": 1798263837,
+ "through": 1798263989,
  "heads": {
   "catalogues": "a8133f53bc35d6e92f2c2a7a3d193c8dd4b55984",
   "country-index": "1d706f8772b57b3a0a42b8036b3d745c71ffb6f3",
-  "text-index": "553fc5ae45beeedec62ae22a8b6ca0b6a901f985"
+  "text-index": "553fc5ae45beeedec62ae22a8b6ca0b6a901f985",
+  "library-index": "3a669516a50c4e05a938a84b5513b322440d662c"
  },
  "batches": [
   [
@@ -593,6 +594,24 @@
    1798263511,
    {
     "BL": 39999
+   }
+  ],
+  [
+   1798263701,
+   {
+    "IA": 119861
+   }
+  ],
+  [
+   1798263748,
+   {
+    "IA": 58176
+   }
+  ],
+  [
+   1798263851,
+   {
+    "IA": 55500
    }
   ]
  ]
