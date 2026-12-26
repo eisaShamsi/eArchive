@@ -135,6 +135,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 37.59
+  },
+  {
+   "name": "set-17",
+   "source": "medicalheritagelibrary",
+   "count": 30000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 21.1
   }
  ],
  "sources": {
@@ -257,7 +265,15 @@
    "total": 119425,
    "count": 60000,
    "updated": "2026-12-26"
+  },
+  "medicalheritagelibrary": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjM5MDAyMDEwOTE3NDM0Lm1lZC55YWxlLmVkdSJ9XQ==",
+   "done": false,
+   "total": 372230,
+   "count": 30000,
+   "updated": "2026-12-26",
+   "excludedAds": 0
   }
  },
- "turn": 12
+ "turn": 13
 }
