@@ -1353,5 +1353,119 @@
     "count": 215,
     "total": 215,
     "updated": "2026-12-26"
+  },
+  "air-arabia-inflight": {
+    "count": 62,
+    "total": 62,
+    "updated": "2026-12-26",
+    "seconds": 1.6944
+  },
+  "al-anwar-user-uploads": {
+    "count": 20,
+    "total": 20,
+    "updated": "2026-12-26",
+    "seconds": 1.313
+  },
+  "al-ahram-user-uploads": {
+    "count": 33,
+    "total": 33,
+    "updated": "2026-12-26",
+    "seconds": 1.4863
+  },
+  "jordan-times-user-uploads": {
+    "count": 24,
+    "total": 24,
+    "updated": "2026-12-26",
+    "seconds": 1.4292
+  },
+  "5-march-user-uploads": {
+    "count": 25,
+    "total": 25,
+    "updated": "2026-12-26",
+    "seconds": 1.411
+  },
+  "nasimjonoub-user-uploads": {
+    "count": 464,
+    "total": 464,
+    "updated": "2026-12-26",
+    "seconds": 2.1229
+  },
+  "kenya-airways-inflight": {
+    "count": 38,
+    "total": 38,
+    "updated": "2026-12-26",
+    "seconds": 1.6058
+  },
+  "thejapanmagazine": {
+    "count": 27,
+    "total": 27,
+    "updated": "2026-12-26",
+    "seconds": 1.6065
+  },
+  "surinaamsche-courant-newspaper": {
+    "count": 11395,
+    "total": 11395,
+    "updated": "2026-12-26",
+    "seconds": 12.6276
+  },
+  "de-curacaosche-courant-user-uploads": {
+    "count": 1983,
+    "total": 1983,
+    "updated": "2026-12-26",
+    "seconds": 1.83
+  },
+  "La_Epoca_Bolivia": {
+    "count": 591,
+    "total": 591,
+    "updated": "2026-12-26",
+    "seconds": 1.6872
+  },
+  "el-deber-user-uploads": {
+    "count": 178,
+    "total": 178,
+    "updated": "2026-12-26",
+    "seconds": 1.9708
+  },
+  "la-prensa": {
+    "count": 14781,
+    "total": 14781,
+    "updated": "2026-12-26",
+    "seconds": 19.331
+  },
+  "the-portugal-news-user-uploads": {
+    "count": 180,
+    "total": 180,
+    "updated": "2026-12-26",
+    "seconds": 1.8546
+  },
+  "bataviasche-courant-user-uploads": {
+    "count": 613,
+    "total": 613,
+    "updated": "2026-12-26",
+    "seconds": 1.9725
+  },
+  "gazeta-slonimskaya-user-uploads": {
+    "count": 367,
+    "total": 367,
+    "updated": "2026-12-26",
+    "seconds": 3.0025
+  },
+  "buryaad-unen-user-uploads": {
+    "count": 28,
+    "total": 28,
+    "updated": "2026-12-26",
+    "seconds": 1.4423
+  },
+  "huaqiaobao-macao-archive": {
+    "count": 2583,
+    "total": 2583,
+    "updated": "2026-12-26",
+    "seconds": 3.8784
+  },
+  "dazhongbao-macao-archive": {
+    "count": 2014,
+    "total": 2014,
+    "updated": "2026-12-26",
+    "seconds": 3.1481
   }
 }
