@@ -4356,6 +4356,81 @@
       "count": 42,
       "total": 42,
       "updated": "2026-12-26"
+    },
+    "The_Sydney_Morning_Herald": {
+      "count": 23856,
+      "total": 23856,
+      "seconds": 56.43,
+      "updated": "2026-12-26"
+    },
+    "japan-times": {
+      "count": 16249,
+      "total": 16249,
+      "seconds": 37.157,
+      "updated": "2026-12-26"
+    },
+    "hongkongdaily": {
+      "count": 2878,
+      "total": 2878,
+      "seconds": 11.248,
+      "updated": "2026-12-26"
+    },
+    "india-cabsec": {
+      "count": 1403,
+      "total": 1403,
+      "seconds": 4.278,
+      "updated": "2026-12-26"
+    },
+    "nz-beekeeping": {
+      "count": 966,
+      "total": 966,
+      "seconds": 2.537,
+      "updated": "2026-12-26"
+    },
+    "diariooficialuruguay": {
+      "count": 31820,
+      "total": 31820,
+      "updated": "2026-12-26"
+    },
+    "swedishnationalmuseums": {
+      "count": 687,
+      "total": 687,
+      "updated": "2026-12-26"
+    },
+    "institute-of-slavic-studies": {
+      "count": 580,
+      "total": 580,
+      "updated": "2026-12-26"
+    },
+    "historiaeducacionpuertorico": {
+      "count": 1660,
+      "total": 1660,
+      "updated": "2026-12-26"
+    },
+    "cubainstituteofhistory": {
+      "count": 68,
+      "total": 68,
+      "updated": "2026-12-26"
+    },
+    "jcbbolivia": {
+      "count": 10,
+      "total": 10,
+      "updated": "2026-12-26"
+    },
+    "corriere-della-somalia": {
+      "count": 558,
+      "total": 558,
+      "updated": "2026-12-26"
+    },
+    "africaintermennonitemission": {
+      "count": 72,
+      "total": 72,
+      "updated": "2026-12-26"
+    },
+    "sarl-news": {
+      "count": 2046,
+      "total": 2046,
+      "updated": "2026-12-26"
     }
   },
   "text": {
@@ -32451,6 +32526,475 @@
         ],
         "updated": "2026-12-26",
         "shards": 128
+      },
+      {
+        "name": "part-98",
+        "volumes": [
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1867bost",
+            "",
+            "1867",
+            88
+          ],
+          [
+            "northchinaherald",
+            "1936-directory",
+            "",
+            "1936",
+            35
+          ],
+          [
+            "northchinaherald",
+            "1940-directory",
+            "",
+            "1940",
+            33
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1868bost",
+            "",
+            "1868",
+            86
+          ],
+          [
+            "journal-bbra",
+            "jasb-vol-17-1887-89-issue-xlvi-part-i",
+            "",
+            "1889",
+            180
+          ],
+          [
+            "jerusalem-dawn",
+            "jerusalem-dawn.1982-12-03",
+            "",
+            "1982",
+            15
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1869bost",
+            "",
+            "1869",
+            86
+          ],
+          [
+            "newspaperarchive-egyptian-gazette",
+            "egyptian-gazette-1893-01-02",
+            "",
+            "1893",
+            4
+          ],
+          [
+            "keralalegislature",
+            "kaladi-sree-sankaracharya-university-of-sanskrit-amendment-acts-sicne-2009",
+            "",
+            "",
+            26
+          ],
+          [
+            "parlamento-uruguay",
+            "UY_Parla_VT_a20010008",
+            "",
+            "2001",
+            6
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1870bost",
+            "",
+            "1870",
+            92
+          ],
+          [
+            "ufpancan",
+            "alitspo00unit",
+            "",
+            "1946",
+            160
+          ],
+          [
+            "geologia-del-ecuador",
+            "1923-1932-sinclair-colony-wasson-berkey-trabajos-compilacion-sp",
+            "",
+            "2022",
+            4
+          ],
+          [
+            "jcbguatemala",
+            "aode1784guianume00real",
+            "",
+            "1780",
+            4
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1871bost",
+            "",
+            "1871",
+            118
+          ],
+          [
+            "haitiliberte",
+            "haiti_liberte_2010.11.10",
+            "",
+            "",
+            20
+          ],
+          [
+            "archivos-de-cuba",
+            "archivos-de-cuba-004",
+            "",
+            "",
+            13
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1872bost",
+            "",
+            "1872",
+            118
+          ],
+          [
+            "jprs-reports-mongolia",
+            "jprs-report_jprs-74069",
+            "",
+            "1979",
+            27
+          ],
+          [
+            "journal-bbra",
+            "jasb-vol-17-1887-89-issue-xlvii-part-ii",
+            "",
+            "1889",
+            203
+          ],
+          [
+            "jerusalem-dawn",
+            "jerusalem-dawn.1982-12-10",
+            "",
+            "1982",
+            15
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1878bost",
+            "",
+            "1878",
+            132
+          ],
+          [
+            "newspaperarchive-egyptian-gazette",
+            "egyptian-gazette-1893-01-03",
+            "",
+            "1893",
+            4
+          ],
+          [
+            "keralalegislature",
+            "keralalegislativeassembly.proceedings.1000006",
+            "",
+            "1934",
+            1
+          ],
+          [
+            "parlamento-uruguay",
+            "UY_Parla_VT_a20010009",
+            "",
+            "2001",
+            3
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1879bost",
+            "",
+            "1879",
+            120
+          ],
+          [
+            "ufpancan",
+            "alstrat00unit",
+            "",
+            "1989",
+            4
+          ],
+          [
+            "geologia-del-ecuador",
+            "1924-geology-of-guayaquil-sinclair-berkey",
+            "",
+            "1924",
+            4
+          ],
+          [
+            "jcbguatemala",
+            "aosantificadocon00fern",
+            "",
+            "1756",
+            36
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1880bost",
+            "",
+            "1880",
+            78
+          ],
+          [
+            "haitiliberte",
+            "haiti_liberte_2011.01.05",
+            "",
+            "",
+            20
+          ],
+          [
+            "archivos-de-cuba",
+            "archivos-de-cuba-005",
+            "",
+            "",
+            4
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1881bost",
+            "",
+            "1881",
+            90
+          ],
+          [
+            "jprs-reports-mongolia",
+            "jprs-report_jprs-74814",
+            "",
+            "1979",
+            31
+          ],
+          [
+            "journal-bbra",
+            "jasb-volume-10-for-august-1874-issue-no-30",
+            "",
+            "1874",
+            94
+          ],
+          [
+            "jerusalem-dawn",
+            "jerusalem-dawn.1982-12-17",
+            "",
+            "1982",
+            15
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1882bost",
+            "",
+            "1882",
+            86
+          ],
+          [
+            "newspaperarchive-egyptian-gazette",
+            "egyptian-gazette-1893-01-04",
+            "",
+            "1893",
+            4
+          ],
+          [
+            "keralalegislature",
+            "keralalegislativeassembly.proceedings.1000013",
+            "",
+            "1933",
+            6
+          ],
+          [
+            "parlamento-uruguay",
+            "UY_Parla_VT_a20030027",
+            "",
+            "2003",
+            9
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1883bost",
+            "",
+            "1883",
+            90
+          ],
+          [
+            "ufpancan",
+            "analtreat00unit",
+            "",
+            "1978",
+            280
+          ],
+          [
+            "geologia-del-ecuador",
+            "1928-chert-deposits-in-ecuador-southamerica-sheppard",
+            "",
+            "1928",
+            4
+          ],
+          [
+            "jcbguatemala",
+            "apuntamientospar00padi",
+            "",
+            "1858",
+            34
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1884bost",
+            "",
+            "1884",
+            94
+          ],
+          [
+            "haitiliberte",
+            "haiti_liberte_2011.04.06",
+            "",
+            "",
+            20
+          ],
+          [
+            "archivos-de-cuba",
+            "archivos-de-cuba-006",
+            "",
+            "",
+            2
+          ],
+          [
+            "northchinaherald",
+            "north-china-herald-1850.08.17",
+            "",
+            "1850",
+            4
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1885bost",
+            "",
+            "1885",
+            94
+          ],
+          [
+            "jprs-reports-mongolia",
+            "jprs-report_jprs-74859",
+            "",
+            "1980",
+            42
+          ],
+          [
+            "journal-bbra",
+            "jasb-volume-10-for-january-1871-issue-no-28",
+            "",
+            "1871",
+            160
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1886bost",
+            "",
+            "1886",
+            94
+          ],
+          [
+            "jerusalem-dawn",
+            "jerusalem-dawn.1982-12-24",
+            "",
+            "1982",
+            15
+          ],
+          [
+            "newspaperarchive-egyptian-gazette",
+            "egyptian-gazette-1893-01-05",
+            "",
+            "1893",
+            4
+          ],
+          [
+            "keralalegislature",
+            "keralalegislativeassembly.proceedings.1000017",
+            "",
+            "1933",
+            2
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1887bost",
+            "",
+            "1887",
+            94
+          ],
+          [
+            "parlamento-uruguay",
+            "UY_Parla_VT_a20030028",
+            "",
+            "2003",
+            2
+          ],
+          [
+            "ufpancan",
+            "annca1924cana",
+            "",
+            "",
+            16
+          ],
+          [
+            "geologia-del-ecuador",
+            "1928-colony-sinclair-the-lavas-of-the-volcano-sumaco",
+            "",
+            "1928",
+            4
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1888bost",
+            "",
+            "1888",
+            94
+          ],
+          [
+            "jcbguatemala",
+            "apuntamientossob00larr",
+            "",
+            "1811",
+            188
+          ],
+          [
+            "haitiliberte",
+            "haiti_liberte_2011.06.22",
+            "",
+            "",
+            20
+          ],
+          [
+            "archivos-de-cuba",
+            "archivos-de-cuba-007",
+            "",
+            "",
+            2
+          ],
+          [
+            "bostonpubliclibrary",
+            "manualofpublicsc1889bost",
+            "",
+            "1889",
+            92
+          ],
+          [
+            "northchinaherald",
+            "north-china-herald-1850.08.24",
+            "",
+            "1850",
+            4
+          ],
+          [
+            "jprs-reports-mongolia",
+            "jprs-report_jprs-75270",
+            "",
+            "1980",
+            16
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
       }
     ],
     "checked": {}
@@ -32494,10 +33038,11 @@
         "updated": "2026-12-26"
       },
       "cornell": {
-        "done": false,
+        "done": true,
         "total": 76461,
-        "count": 60000,
-        "updated": "2026-12-26"
+        "count": 76461,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "biodiversity": {
         "done": false,
@@ -32506,10 +33051,11 @@
         "updated": "2026-12-26"
       },
       "bostonpubliclibrary": {
-        "done": false,
+        "done": true,
         "total": 80152,
-        "count": 60000,
-        "updated": "2026-12-26"
+        "count": 80152,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       },
       "wellcomelibrary": {
         "done": false,
@@ -32532,7 +33078,7 @@
       "booksbylanguage_arabic": {
         "done": false,
         "total": 591360,
-        "count": 59938,
+        "count": 179936,
         "updated": "2026-12-26",
         "excludedAds": 15
       },
@@ -32555,10 +33101,31 @@
         "updated": "2026-12-26"
       },
       "booksbylanguage_urdu": {
-        "done": false,
+        "done": true,
         "total": 96072,
-        "count": 59999,
+        "count": 96071,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "universallibrary": {
+        "done": false,
+        "total": 119425,
+        "count": 60000,
         "updated": "2026-12-26"
+      },
+      "medicalheritagelibrary": {
+        "done": false,
+        "total": 372230,
+        "count": 30000,
+        "updated": "2026-12-26",
+        "excludedAds": 0
+      },
+      "smithsonian": {
+        "done": true,
+        "total": 12862,
+        "count": 12862,
+        "updated": "2026-12-26",
+        "excludedAds": 0
       }
     }
   }

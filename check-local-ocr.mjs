@@ -147,6 +147,25 @@ for (const [word, path] of [
 
 // Historical Gulf editions use multiple spellings of the same place.
 for (const [source, query, page] of [
+  [
+    "booksbylanguage_arabic",
+    "الشارقة هرمز",
+    "20201119_20201119_0752/page/n43/",
+  ],
+  [
+    "booksbylanguage_arabic",
+    "هرمز البرتغاليين",
+    "20201119_20201119_0746/page/n139/",
+  ],
+  [
+    "digitallibraryindia",
+    "بحر فارس جزيرة العرب",
+    "in.ernet.dli.2015.488534/page/n45/",
+  ],
+  ["corriere-della-somalia", "mogadiscio", "1950.04.1/page/n0/"],
+  ["diariooficialuruguay", "aduana", "DiarioOficialUruguay_19050913/page/n10/"],
+  ["hongkongdaily", "persian gulf", "NPCM19260913/page/n4/"],
+  ["japan-times", "yokohama london", "japan-times-1865-09-08/page/n0/"],
   ["digitallibraryindia", "عمان ظفار", "in.ernet.dli.2015.488620/page/n168/"],
   [
     "digitallibraryindia",

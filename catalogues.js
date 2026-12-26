@@ -103,7 +103,10 @@ async function librarySearch(cursor, groups, signal, filters, manuscript) {
   const { parts } = cursor;
   if (!cursor.groups.length) return { rows: [] };
   let { hits, next, offset } = cursor;
-  if (offset >= hits.length) {
+  // Empty windows do not mean the catalogue is exhausted. Keep the fetch
+  // concurrency bounded and stop at the first window with matches.
+  while (offset >= hits.length && next < parts.length) {
+    signal?.throwIfAborted();
     const batch = parts.slice(next, next + 20);
     const found = await mapLimit(batch, async (part) => {
       if (!/^set-\d+$/.test(part.name) || part.shards !== 64)

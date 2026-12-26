@@ -96,3 +96,27 @@ assert.deepEqual(
   ),
   ["gulf0", "gulf1", "gulf2"],
 );
+
+// Some library collections only begin after the first twenty batches.
+const windows = Array.from({ length: 22 }, (_, i) => batch("set-" + i, india));
+const scanned = [];
+global.fetch = async (url) => {
+  if (url.endsWith("libraries.json")) return Response.json({ parts: windows });
+  const [, part, file] = url.match(/set-(\d+)\/([wr])\d+\.bin$/);
+  if (file === "w") scanned.push(Number(part));
+  const data =
+    file === "r"
+      ? [["edition" + part, "Oman", "Author", "1900", "eng"]]
+      : Number(part) < 20
+        ? {}
+        : { oman: [0] };
+  return new Response(gzipSync(JSON.stringify(data)));
+};
+const late = await request("Oman", options);
+assert.deepEqual(
+  late.items.map((row) => row.refs[0][1].split("/").pop()),
+  ["edition20", "edition21"],
+);
+assert.equal(late.more, false);
+assert.equal(new Set(scanned).size, 22);
+assert.equal((await request("missing", options)).more, false);

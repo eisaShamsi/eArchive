@@ -1688,6 +1688,335 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-local-18",
+   "volumes": [
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050913",
+     "Diario Oficial Uruguay 1905-09-13",
+     "1905",
+     16
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050914",
+     "Diario Oficial Uruguay 1905-09-14",
+     "1905",
+     16
+    ],
+    [
+     "swedishnationalmuseums",
+     "09-comparative-ethnographical-studies",
+     "Comparative Ethnographical Studies 09",
+     "1931",
+     229
+    ],
+    [
+     "swedishnationalmuseums",
+     "0946Album2Images",
+     "0946 Album 2",
+     "1927",
+     52
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-64031-01-4",
+     "Zdzisław Stieber (1903-1980) : materiały i wspomnienia",
+     "2013",
+     298
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-64031-71-7",
+     "Czeski teatr absurdu : dramaty Václava Havla na tle czeskiej historii i kultury",
+     "2022",
+     341
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "20230720_20230720_1801",
+     "Circular Letter # 5, October 2, 1903",
+     "1903",
+     2
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-001_202311",
+     "Discurso para Alberto Calo, alumno de la Escuela Elemental de 1ra clase de Aguadilla.",
+     "",
+     3
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA001PrimerCursoDic1949",
+     "Cuaderno Universidad del Aire. Primer Curso Dic 1949",
+     "1949",
+     68
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA002PrimerCursoMar1949",
+     "Cuaderno UA 002 Primer Curso Mar 1949",
+     "1949",
+     58
+    ],
+    [
+     "jcbbolivia",
+     "antoniojosdesucr00boli",
+     "Antonio José de Sucre, presidente de la Republica Boliviana. &c. &c. &c",
+     "1827",
+     44
+    ],
+    [
+     "jcbbolivia",
+     "batalladeyanacoc00unkn",
+     "Batalla de Yanacocha. : Canto lirico",
+     "1835",
+     36
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.04.1",
+     "Il Corriere della Somalia del 1 aprile 1950",
+     "1950",
+     4
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.04.10-15",
+     "Il Corriere della Somalia del 10-15 aprile 1950",
+     "1950",
+     24
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger40unse",
+     "AIMM Messenger",
+     "1976",
+     64
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger41unse",
+     "AIMM Messenger",
+     "1973",
+     96
+    ],
+    [
+     "sarl-news",
+     "50BUL25NOV2001",
+     "SARL News Bulletin 2001-11-25",
+     "2001",
+     4
+    ],
+    [
+     "sarl-news",
+     "73BUL5MEI2002",
+     "SARL News Bulletin 2002-05-05",
+     "2002",
+     5
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-19",
+   "volumes": [
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1901",
+     "The Sydney Morning Herald 01-01-1901",
+     "1901",
+     20
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1915",
+     "The Sydney Morning Herald 01-01-1915",
+     "1915",
+     10
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-09-08",
+     "The Japan Times 1865.09.08",
+     "1865",
+     4
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-09-15",
+     "The Japan Times 1865.09.15",
+     "1865",
+     4
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19260913",
+     "China Mail 1926-09-13",
+     "1926",
+     12
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19261123",
+     "China Mail 1926-11-23",
+     "1926",
+     12
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.1",
+     "Allocation of Business Rules, 1961: Amendment No. 1 (Order dated 9/04/1961)",
+     "1961",
+     2
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.10",
+     "Allocation of Business Rules, 1961: Amendment No. 10 (Order dated 8/09/1962)",
+     "1962",
+     4
+    ],
+    [
+     "nz-beekeeping",
+     "1913_nba_conference",
+     "National Bkprs Assn of NZ - 1913 Conference",
+     "1913",
+     14
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-20",
+   "volumes": [
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.322781",
+     "البداية والنهاية في التاريخ · ابن كثير · الجزء السادس",
+     "1910",
+     363
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.323077",
+     "البدء والتاريخ · المقدسي · الجزء الثالث",
+     "1903",
+     226
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.323137",
+     "تاريخ الطبري · الجزء السابع",
+     "1916",
+     600
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.361097",
+     "تاريخ الرسل والملوك · الطبري · من سنة 183 هـ",
+     "1890",
+     656
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.361111",
+     "تاريخ الرسل والملوك · الطبري · 131–183 هـ",
+     "1879",
+     694
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.361116",
+     "تاريخ اليعقوبي · أحمد بن أبي يعقوب",
+     "1883",
+     634
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.361121",
+     "تاريخ الرسل والملوك · الطبري · حتى سنة 8 هـ",
+     "1881",
+     630
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.361130",
+     "المختصر في أخبار البشر · أبو الفداء · الجزءان الأول والثاني",
+     "1907",
+     470
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.361233",
+     "تاريخ الدول الفارسية في العراق · علي ظريف الأعظمي",
+     "1928",
+     130
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.361528",
+     "الإحاطة في أخبار غرناطة · لسان الدين بن الخطيب",
+     "1902",
+     400
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.432557",
+     "تاريخ دول الإسلام",
+     "1907",
+     398
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.488534",
+     "مقدمة ابن خلدون",
+     "1886",
+     565
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.488642",
+     "مسالك الأبصار في ممالك الأمصار · ابن فضل الله العمري · الجزء الأول",
+     "1924",
+     461
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.488795",
+     "نهاية الأرب في فنون الأدب · النويري · الجزء الثالث",
+     "1924",
+     413
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-21",
+   "volumes": [
+    [
+     "booksbylanguage_arabic",
+     "20201119_20201119_0746",
+     "عمان عبر التاريخ الجزء الثالث و الرابع",
+     "",
+     408
+    ],
+    [
+     "booksbylanguage_arabic",
+     "20201119_20201119_0752",
+     "عمان عبر التاريخ الجزء الأول و الثاني",
+     "",
+     464
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ]
 }
