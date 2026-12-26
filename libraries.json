@@ -495,14 +495,22 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 81.91
+  },
+  {
+   "name": "set-62",
+   "source": "digitallibraryindia",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 72.98
   }
  ],
  "sources": {
   "digitallibraryindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRsaS5lcm5ldC40MzI4MjIifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRsaS5taW5pc3RyeS4wNDI1NCJ9XQ==",
    "done": false,
    "total": 577466,
-   "count": 100000,
+   "count": 140000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -751,5 +759,5 @@
    "excludedAds": 0
   }
  },
- "turn": 30
+ "turn": 33
 }
