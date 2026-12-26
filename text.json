@@ -23883,6 +23883,174 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-79",
+   "volumes": [
+    [
+     "fanfulla",
+     "bncr-to-00184052-1872-06-images",
+     "Fanfulla 1872-06",
+     "1872",
+     116
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_006",
+     "What the Union Does for Women Teachers",
+     "",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-005",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     20
+    ],
+    [
+     "lbiarchives",
+     "addressofberlinb1425unse",
+     "Address of the Berlin Branch of the \"Allgemeiner Deutscher Arbeiter Verein\" :",
+     "",
+     7
+    ],
+    [
+     "irishhistory",
+     "ancientirelandhe00obre",
+     "Ancient Ireland : her Milesian chiefs, her kings and princes. Her great men. Her struggles for liberty. Her apostle St. Patrick. Her religion.",
+     "1855",
+     384
+    ],
+    [
+     "usnavalwarcollege",
+     "battleforleytegu01bate",
+     "Battle for Leyte Gulf strategic and tactical analysis v.1",
+     "1953",
+     616
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "1948archboldcap00tateb",
+     "1948 Archbold Cape York Expedition : Daily Journal G. M. Tate",
+     "1948",
+     310
+    ],
+    [
+     "smithsonian",
+     "1922exhibitionof00kans",
+     "The 1922 exhibition of work by members of the National Academy of Design : a group of pastels and a series of paintings by Mrs. Massey Holmes",
+     "1922",
+     16
+    ],
+    [
+     "bplill",
+     "33rddivisionacro00harr",
+     "33rd Division : across no-man's land",
+     "1919",
+     102
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungenausd02natu",
+     "Abhandlungen aus dem Gebiete der Naturwissenschaften",
+     "1846",
+     516
+    ],
+    [
+     "toronto_public_library",
+     "1912worldsfairun00worluoft",
+     "World's Fair : under the auspices of Rockton Agricultural Society, will be held at Rockton Tuesday and Wednesday Oct. 8th and 9th, 1912. --]",
+     "1912",
+     236
+    ],
+    [
+     "canadianpamphlets",
+     "2ndregimentcanad00cana",
+     "The 2nd Regiment Canadian Mounted Rifles and 10th Canadian Field Hospital, A.M.C. : organized in Canada dor service in the field in South Africa : roll of officers, non-commissioned officers and men and nursing sisters.",
+     "1902",
+     16
+    ],
+    [
+     "universityofglasgow",
+     "b21449272",
+     "The chemical decompositions of the London Pharmacopeia / by Charles Mingay Syder",
+     "1821",
+     288
+    ],
+    [
+     "ubclibrary",
+     "300perannumfrom300simm",
+     "300 per annum from 30 acres : or, A modern bee farm and its economic management",
+     "1904",
+     452
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1794_Zoonomia_A967.2",
+     "Zoonomia",
+     "1796",
+     800
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-000100140-381947",
+     "漳州府龍溪縣志 隆慶 六卷 第3冊",
+     "1911",
+     93
+    ],
+    [
+     "uconn_libraries",
+     "400yearsoffreeth00putn",
+     "400 years of freethought",
+     "1894",
+     1172
+    ],
+    [
+     "lincolncollection",
+     "18091911lincolnm00amer",
+     "1809-1911, Lincoln Memorial Anniversary : our country's opportunity and destiny : Lincoln Memorial Sunday, February 12, 1911",
+     "1911",
+     4
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-131955-5240",
+     "[The Story of the Drowning Man.]",
+     "1550",
+     2
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0006",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 6, 10 January 1978",
+     "1978",
+     63
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1192",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 108, 5 June 1987",
+     "1987",
+     30
+    ],
+    [
+     "arabicislamicbookscollection",
+     "aaili-masail",
+     "المشاكل العائلية وحلها",
+     "",
+     216
+    ],
+    [
+     "jcbmexicoincunables",
+     "artedelalenguame00moli",
+     "Arte dela lengua mexicana y castellana,",
+     "1576",
+     248
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -24090,6 +24258,7 @@
   "McGillLibrary-103415-268": 1798241362,
   "ms-102.-siam-to-smith-ezra-c.": 1798242597,
   "0002-ion-luca-caragiale-o-scrisoare-pierduta-1971": 1798242597,
-  "accountofpowdert00stou": 1798242597
+  "accountofpowdert00stou": 1798242597,
+  "koten-06582fd8-23f9-121f-7314-1fbb0dc1438b": 1798248549
  }
 }
