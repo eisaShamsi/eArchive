@@ -4287,6 +4287,75 @@
       "count": 22452,
       "total": 22452,
       "updated": "2026-12-26"
+    },
+    "journal-bbra": {
+      "count": 135,
+      "total": 135,
+      "seconds": 1.401,
+      "updated": "2026-12-26"
+    },
+    "jerusalem-dawn": {
+      "count": 163,
+      "total": 163,
+      "seconds": 1.421,
+      "updated": "2026-12-26"
+    },
+    "newspaperarchive-egyptian-gazette": {
+      "count": 1017,
+      "total": 1017,
+      "seconds": 1.687,
+      "updated": "2026-12-26"
+    },
+    "keralalegislature": {
+      "count": 31692,
+      "total": 31692,
+      "seconds": 74.923,
+      "updated": "2026-12-26"
+    },
+    "parlamento-uruguay": {
+      "count": 19608,
+      "total": 19608,
+      "updated": "2026-12-26"
+    },
+    "ufpancan": {
+      "count": 542,
+      "total": 542,
+      "updated": "2026-12-26"
+    },
+    "geologia-del-ecuador": {
+      "count": 60,
+      "total": 60,
+      "updated": "2026-12-26"
+    },
+    "jcbguatemala": {
+      "count": 240,
+      "total": 240,
+      "updated": "2026-12-26"
+    },
+    "haitiliberte": {
+      "count": 52,
+      "total": 52,
+      "updated": "2026-12-26"
+    },
+    "archivos-de-cuba": {
+      "count": 94,
+      "total": 94,
+      "updated": "2026-12-26"
+    },
+    "northchinaherald": {
+      "count": 3811,
+      "total": 3811,
+      "updated": "2026-12-26"
+    },
+    "java-bode-user-uploads": {
+      "count": 923,
+      "total": 923,
+      "updated": "2026-12-26"
+    },
+    "jprs-reports-mongolia": {
+      "count": 42,
+      "total": 42,
+      "updated": "2026-12-26"
     }
   },
   "text": {
@@ -31409,6 +31478,979 @@
         ],
         "updated": "2026-12-26",
         "shards": 128
+      },
+      {
+        "name": "part-96",
+        "volumes": [
+          [
+            "library_of_congress",
+            "curofars00omea",
+            "",
+            "1894",
+            204
+          ],
+          [
+            "bibliothequesaintegenevievemanuscrit",
+            "BSG_2006_01_001_F43_46",
+            "",
+            "",
+            8
+          ],
+          [
+            "biblioteca-da-amazonia",
+            "1892-lei-n.-28-de-29-de-outubro-de",
+            "",
+            "1892",
+            56
+          ],
+          [
+            "memoriaestatisticadobrasil",
+            "12resumo1940",
+            "",
+            "1944",
+            42
+          ],
+          [
+            "library_of_congress",
+            "currencybillcomp00unit",
+            "",
+            "1913",
+            120
+          ],
+          [
+            "british-india-and-burma",
+            "1879-jusii-v08",
+            "",
+            "1879",
+            851
+          ],
+          [
+            "fbis-reports-east-europe",
+            "micro_IA1176902_0002",
+            "",
+            "1978",
+            44
+          ],
+          [
+            "culhebrewmss",
+            "ldpd_11537667_000",
+            "",
+            "2026",
+            180
+          ],
+          [
+            "library_of_congress",
+            "currentecalamo00dupo",
+            "",
+            "1907",
+            126
+          ],
+          [
+            "fbis-reports-western-europe",
+            "micro_IA41152803_0517",
+            "",
+            "1986",
+            47
+          ],
+          [
+            "jprs-reports-near-east-north-africa",
+            "jprs-report_jprs-73915",
+            "",
+            "1979",
+            114
+          ],
+          [
+            "colonial-office-gb-publications",
+            "barrackbushnthnigeria",
+            "",
+            "1923",
+            193
+          ],
+          [
+            "library_of_congress",
+            "currenteconomicp01hami",
+            "",
+            "1915",
+            842
+          ],
+          [
+            "pakistan-first-constituent-assembly-debates",
+            "CAPD_III_1",
+            "",
+            "1948",
+            13
+          ],
+          [
+            "jprs-reports-sub-saharan-africa",
+            "jprs-report_fbis-afr-89-115",
+            "",
+            "1989",
+            35
+          ],
+          [
+            "philippinejournalscience",
+            "pjs00317683vol102no1to2marchtojune1973",
+            "",
+            "1973",
+            101
+          ],
+          [
+            "library_of_congress",
+            "currenteventsinl00gaeb",
+            "",
+            "1914",
+            228
+          ],
+          [
+            "westbengalsecretariat",
+            "wbsl.1025",
+            "",
+            "1882",
+            478
+          ],
+          [
+            "westbengallegislature",
+            "westbengallegislature.assembly.106.3_106__1954__vol_X__no_1",
+            "",
+            "1954",
+            698
+          ],
+          [
+            "saiab",
+            "smithiana1220sout",
+            "",
+            "2010",
+            62
+          ],
+          [
+            "library_of_congress",
+            "currenthistoryun00wagn",
+            "",
+            "1902",
+            80
+          ],
+          [
+            "starr",
+            "ajongyugokwon18028800",
+            "",
+            "1796",
+            181
+          ],
+          [
+            "giornali-e-periodici-ottocento",
+            "22-marzo-il-1848-06_202306",
+            "",
+            "1848",
+            134
+          ],
+          [
+            "jprs-reports-japan-st",
+            "jprs-report_jprs-jst-86-006",
+            "",
+            "1986",
+            58
+          ],
+          [
+            "library_of_congress",
+            "currentmisconcep01vonw",
+            "",
+            "1915",
+            36
+          ],
+          [
+            "cubannationallibrarycollections",
+            "bc1963196401",
+            "",
+            "1967",
+            160
+          ],
+          [
+            "statelibraryofqueensland",
+            "AdministrativeActionsOfTheLabourGovernmentOfQueensland19321940",
+            "",
+            "1941",
+            206
+          ],
+          [
+            "bplscarwm",
+            "accountsalesofsi00hayl",
+            "",
+            "1772",
+            2
+          ],
+          [
+            "library_of_congress",
+            "currentquestions01maca",
+            "",
+            "1898",
+            432
+          ],
+          [
+            "kashijangamwadimath",
+            "949_umunduka-upanishad-gita-press-some-bad-pages-jangamwadi-math-collection_",
+            "",
+            "",
+            130
+          ],
+          [
+            "bankofcanadastats",
+            "statisticalsumma1939bank",
+            "",
+            "1939",
+            208
+          ],
+          [
+            "giuseppe-grosso-library",
+            "al-re-che-ritorna-inno",
+            "",
+            "1847",
+            4
+          ],
+          [
+            "library_of_congress",
+            "currentseddiesin00pier",
+            "",
+            "1918",
+            354
+          ],
+          [
+            "usnavalwarcollege",
+            "battleforleytegu05bate",
+            "",
+            "1958",
+            970
+          ],
+          [
+            "libraryofvirginia",
+            "1935ThePeanut",
+            "",
+            "1935",
+            96
+          ],
+          [
+            "national-library-china-rare-books",
+            "nlc-892-001926755-402953",
+            "",
+            "1847",
+            103
+          ],
+          [
+            "library_of_congress",
+            "currentsundercur00brow",
+            "",
+            "1902",
+            250
+          ],
+          [
+            "nationallibraryofscotland",
+            "abhrnghrhachgech00hyde",
+            "",
+            "1933",
+            136
+          ],
+          [
+            "duke_libraries",
+            "256thengineerbat0000unit",
+            "",
+            "1940",
+            186
+          ],
+          [
+            "thomasfisherarabic",
+            "alahadithalmawdu00unse",
+            "",
+            "",
+            154
+          ],
+          [
+            "library_of_congress",
+            "currentsuperstit00berg",
+            "",
+            "1896",
+            190
+          ],
+          [
+            "mcgilluniversityarabiccalligraphy",
+            "McGillLibrary-rbsc_isl_arabic-calligraphy-195-18671",
+            "",
+            "",
+            2
+          ],
+          [
+            "fbis-reports-latin-america",
+            "micro_IA1176904_1648",
+            "",
+            "1979",
+            65
+          ],
+          [
+            "minbao-archive",
+            "minbao-1945.10.19",
+            "",
+            "1945",
+            2
+          ],
+          [
+            "library_of_congress",
+            "curriculumcourse00rens",
+            "",
+            "1860",
+            16
+          ],
+          [
+            "jcbargentinagazeta",
+            "gazetadebue01171811ram",
+            "",
+            "1810",
+            16
+          ],
+          [
+            "jpn-brochures",
+            "01_20220929_202209",
+            "",
+            "2022",
+            1
+          ],
+          [
+            "africanlibraries",
+            "abrisseinergesch00warn",
+            "",
+            "1913",
+            644
+          ],
+          [
+            "library_of_congress",
+            "curriculumofhora01colu",
+            "",
+            "1917",
+            148
+          ],
+          [
+            "mcgilluniversityislamicstudies",
+            "McGillLibrary-104395-347",
+            "",
+            "1141",
+            228
+          ],
+          [
+            "dulturk",
+            "almanyanasldiril00tarl",
+            "",
+            "1911",
+            68
+          ],
+          [
+            "osulotbc",
+            "amelvenazariatra008800",
+            "",
+            "1927",
+            128
+          ],
+          [
+            "library_of_congress",
+            "curriculumofwoma00robi",
+            "",
+            "1918",
+            148
+          ],
+          [
+            "libraryofcongress_southasia",
+            "bengaleegrammari00ramm",
+            "",
+            "1826",
+            156
+          ],
+          [
+            "deegarindependentdigitallibraryofiranianculture",
+            "kitabihaftahno3701hash",
+            "",
+            "1962",
+            800
+          ],
+          [
+            "jcbportugalbrazil",
+            "alegasajuridican00cath",
+            "",
+            "1804",
+            98
+          ],
+          [
+            "library_of_congress",
+            "curritacountesso00colo",
+            "",
+            "1900",
+            472
+          ],
+          [
+            "tari-library-japanese-colonial-era-books",
+            "tari-scholars-123456789-24679",
+            "",
+            "1908",
+            334
+          ],
+          [
+            "canadahongkonglibrary",
+            "31761076849835",
+            "",
+            "1969",
+            138
+          ],
+          [
+            "bibliothequesaintegenevieve",
+            "4AESUP125RES_1867",
+            "",
+            "1867",
+            80
+          ],
+          [
+            "library_of_congress",
+            "cursecup00wrig",
+            "",
+            "1879",
+            110
+          ],
+          [
+            "lshtmlibrary",
+            "b21351582",
+            "",
+            "1905",
+            16
+          ],
+          [
+            "kksu-ramtek-lib",
+            "AdOA_m-165-shiva-sahasranam-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+            "",
+            "",
+            12
+          ],
+          [
+            "dharmarthtrustjkcollectionbyegangotri",
+            "AdhimasNirnayaChittha876GhaAlm5Shlf1DevanagariDharmaShastra",
+            "",
+            "",
+            7
+          ],
+          [
+            "library_of_congress",
+            "curseofdangerfie00snow",
+            "",
+            "1883",
+            174
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
+      },
+      {
+        "name": "part-97",
+        "volumes": [
+          [
+            "biodiversity",
+            "CAT31353563",
+            "",
+            "1939",
+            78
+          ],
+          [
+            "gujarat-gazette",
+            "in.gazette.gujarat.1991.202111181438429864",
+            "",
+            "1991",
+            133
+          ],
+          [
+            "mozambique-revolution-user-uploads",
+            "Mozambique_Revolution_25_June-July1966_5792",
+            "",
+            "",
+            16
+          ],
+          [
+            "vietnam-courier",
+            "1974-12-vietnam-courier",
+            "",
+            "1974",
+            31
+          ],
+          [
+            "biodiversity",
+            "CAT31353564",
+            "",
+            "1939",
+            6
+          ],
+          [
+            "java-government-gazette-user-uploads",
+            "ddd_010247530_mpeg21",
+            "",
+            "1812",
+            6
+          ],
+          [
+            "library-of-nepal",
+            "1903-durch-indien-ins-verschlossene-land-nepal-by-boeck",
+            "",
+            "",
+            408
+          ],
+          [
+            "dnipro-region-library",
+            "100_20200731",
+            "",
+            "",
+            36
+          ],
+          [
+            "biodiversity",
+            "CAT31353565",
+            "",
+            "1939",
+            42
+          ],
+          [
+            "papuanewguineahumanrightslibrary",
+            "2007StrengtheningHRinPNGProDoc",
+            "",
+            "2007",
+            23
+          ],
+          [
+            "polishpdbooks",
+            "09_LiO_2017_LUBIN_GRZELINSKA_40_LAT_PZB",
+            "",
+            "2017",
+            188
+          ],
+          [
+            "curacao-caribbean",
+            "AMIGOE-1884-01-19",
+            "",
+            "1884",
+            4
+          ],
+          [
+            "biodiversity",
+            "CAT31353566",
+            "",
+            "1939",
+            24
+          ],
+          [
+            "gujarat-gazette",
+            "in.gazette.gujarat.1991.202111241346518986",
+            "",
+            "1991",
+            243
+          ],
+          [
+            "mozambique-revolution-user-uploads",
+            "Mozambique_Revolution_26_August-September1966_5938",
+            "",
+            "",
+            14
+          ],
+          [
+            "vietnam-courier",
+            "vietnam-courier.1967-01-02",
+            "",
+            "1967",
+            5
+          ],
+          [
+            "biodiversity",
+            "CAT31353568",
+            "",
+            "1939",
+            58
+          ],
+          [
+            "java-government-gazette-user-uploads",
+            "ddd_010247531_mpeg21",
+            "",
+            "1812",
+            6
+          ],
+          [
+            "library-of-nepal",
+            "1907-aux-indes-au-nepal-by-boeck-s",
+            "",
+            "",
+            364
+          ],
+          [
+            "dnipro-region-library",
+            "15-1910-.-.-no-20.-iii",
+            "",
+            "",
+            99
+          ],
+          [
+            "biodiversity",
+            "CAT31353570",
+            "",
+            "1939",
+            66
+          ],
+          [
+            "papuanewguineahumanrightslibrary",
+            "20130204ManusIslandReportFinal",
+            "",
+            "2013",
+            23
+          ],
+          [
+            "polishpdbooks",
+            "09_LiO_A_SAFE_CROSSING_OF_THE_AUGUST_THRESHOLD",
+            "",
+            "2017",
+            164
+          ],
+          [
+            "curacao-caribbean",
+            "AMIGOE-1884-01-26",
+            "",
+            "1884",
+            4
+          ],
+          [
+            "biodiversity",
+            "CAT31353571",
+            "",
+            "1939",
+            10
+          ],
+          [
+            "gujarat-gazette",
+            "in.gazette.gujarat.1991.202111261624242333",
+            "",
+            "1991",
+            1135
+          ],
+          [
+            "mozambique-revolution-user-uploads",
+            "Mozambique_Revolution_27_November-December1966_7724",
+            "",
+            "",
+            20
+          ],
+          [
+            "vietnam-courier",
+            "vietnam-courier.1967-01-09",
+            "",
+            "1967",
+            5
+          ],
+          [
+            "biodiversity",
+            "CAT31353572",
+            "",
+            "1939",
+            14
+          ],
+          [
+            "java-government-gazette-user-uploads",
+            "ddd_010247532_mpeg21",
+            "",
+            "1812",
+            4
+          ],
+          [
+            "library-of-nepal",
+            "1925-nepal-by-bruce-from-gjv-65-s",
+            "",
+            "",
+            24
+          ],
+          [
+            "dnipro-region-library",
+            "1619-1819",
+            "",
+            "",
+            260
+          ],
+          [
+            "biodiversity",
+            "CAT31353573",
+            "",
+            "1938",
+            18
+          ],
+          [
+            "papuanewguineahumanrightslibrary",
+            "20130204ManusIslandReportFinal_201407",
+            "",
+            "2013",
+            23
+          ],
+          [
+            "polishpdbooks",
+            "09_LiO_BEZPIECZNE_PRZEKRACZANIE_PROGU_SIERPNIOWEGO",
+            "",
+            "2013",
+            164
+          ],
+          [
+            "curacao-caribbean",
+            "AMIGOE-1884-02-02",
+            "",
+            "1884",
+            4
+          ],
+          [
+            "biodiversity",
+            "CAT31353574",
+            "",
+            "1939",
+            100
+          ],
+          [
+            "gujarat-gazette",
+            "in.gazette.gujarat.1991.202201031933251288",
+            "",
+            "1991",
+            45
+          ],
+          [
+            "mozambique-revolution-user-uploads",
+            "Mozambique_Revolution_28_May1967_8558",
+            "",
+            "",
+            16
+          ],
+          [
+            "vietnam-courier",
+            "vietnam-courier.1967-01-09.supp",
+            "",
+            "1967",
+            12
+          ],
+          [
+            "biodiversity",
+            "CAT31353575",
+            "",
+            "1939",
+            62
+          ],
+          [
+            "java-government-gazette-user-uploads",
+            "ddd_010247533_mpeg21",
+            "",
+            "1812",
+            4
+          ],
+          [
+            "library-of-nepal",
+            "1966-political-history-of-himalayan-states-tibet-nepal-bhutan-sikkim-and-nagalan",
+            "",
+            "",
+            185
+          ],
+          [
+            "dnipro-region-library",
+            "17191",
+            "",
+            "",
+            144
+          ],
+          [
+            "biodiversity",
+            "CAT31353576",
+            "",
+            "1939",
+            94
+          ],
+          [
+            "papuanewguineahumanrightslibrary",
+            "2013HrcAnnualReportEn",
+            "",
+            "2013",
+            27
+          ],
+          [
+            "polishpdbooks",
+            "09_LiO_EMTC_2017",
+            "",
+            "2017",
+            164
+          ],
+          [
+            "curacao-caribbean",
+            "AMIGOE-1884-02-09",
+            "",
+            "1884",
+            4
+          ],
+          [
+            "biodiversity",
+            "CAT31353577",
+            "",
+            "1939",
+            70
+          ],
+          [
+            "gujarat-gazette",
+            "in.gazette.gujarat.1991.202201031935330673",
+            "",
+            "1991",
+            374
+          ],
+          [
+            "mozambique-revolution-user-uploads",
+            "Mozambique_Revolution_29_June-July1967_8580",
+            "",
+            "",
+            18
+          ],
+          [
+            "vietnam-courier",
+            "vietnam-courier.1967-01-16",
+            "",
+            "1967",
+            5
+          ],
+          [
+            "biodiversity",
+            "CAT31353578",
+            "",
+            "1939",
+            38
+          ],
+          [
+            "java-government-gazette-user-uploads",
+            "ddd_010247534_mpeg21",
+            "",
+            "1812",
+            6
+          ],
+          [
+            "library-of-nepal",
+            "1971-invasion-of-nepal-by-pemble-s",
+            "",
+            "",
+            404
+          ],
+          [
+            "dnipro-region-library",
+            "1787_20200514",
+            "",
+            "",
+            158
+          ],
+          [
+            "biodiversity",
+            "CAT31353580",
+            "",
+            "1939",
+            48
+          ],
+          [
+            "papuanewguineahumanrightslibrary",
+            "20140804FinalDraftCopyAbgTransitionalMiningBill20May14",
+            "",
+            "2014",
+            105
+          ],
+          [
+            "polishpdbooks",
+            "bibliotekacyfrowa.eu.51649",
+            "",
+            "1930",
+            465
+          ],
+          [
+            "curacao-caribbean",
+            "AMIGOE-1884-02-16",
+            "",
+            "1884",
+            4
+          ],
+          [
+            "biodiversity",
+            "CAT31353581",
+            "",
+            "1939",
+            36
+          ],
+          [
+            "gujarat-gazette",
+            "in.gazette.gujarat.1991.202201031938565065",
+            "",
+            "1991",
+            870
+          ],
+          [
+            "mozambique-revolution-user-uploads",
+            "Mozambique_Revolution_30_August-September1967_6052",
+            "",
+            "",
+            15
+          ],
+          [
+            "vietnam-courier",
+            "vietnam-courier.1967-01-23",
+            "",
+            "1967",
+            5
+          ],
+          [
+            "biodiversity",
+            "CAT31353582",
+            "",
+            "1939",
+            54
+          ],
+          [
+            "java-government-gazette-user-uploads",
+            "ddd_010247535_mpeg21",
+            "",
+            "1812",
+            6
+          ],
+          [
+            "library-of-nepal",
+            "1986-006",
+            "",
+            "",
+            4
+          ],
+          [
+            "dnipro-region-library",
+            "1805-1905-.",
+            "",
+            "",
+            402
+          ],
+          [
+            "biodiversity",
+            "CAT31353583",
+            "",
+            "1939",
+            36
+          ],
+          [
+            "papuanewguineahumanrightslibrary",
+            "2214109XS2214109X13X70068S2214109X1370069XMain",
+            "",
+            "2012",
+            11
+          ],
+          [
+            "polishpdbooks",
+            "bibliotekacyfrowa.eu.51866",
+            "",
+            "1935",
+            197
+          ],
+          [
+            "curacao-caribbean",
+            "AMIGOE-1884-02-23",
+            "",
+            "1884",
+            4
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
       }
     ],
     "checked": {}
@@ -31473,6 +32515,49 @@
         "done": false,
         "total": 192578,
         "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "fedlink": {
+        "done": false,
+        "total": 393268,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "americana": {
+        "done": false,
+        "total": 4169776,
+        "count": 59999,
+        "updated": "2026-12-26"
+      },
+      "booksbylanguage_arabic": {
+        "done": false,
+        "total": 591360,
+        "count": 59938,
+        "updated": "2026-12-26",
+        "excludedAds": 15
+      },
+      "booksbylanguage_persian": {
+        "done": true,
+        "total": 26856,
+        "count": 26856,
+        "updated": "2026-12-26"
+      },
+      "booksbylanguage_turkish": {
+        "done": true,
+        "total": 14894,
+        "count": 14894,
+        "updated": "2026-12-26"
+      },
+      "booksbylanguage_hindi": {
+        "done": true,
+        "total": 30990,
+        "count": 30990,
+        "updated": "2026-12-26"
+      },
+      "booksbylanguage_urdu": {
+        "done": false,
+        "total": 96072,
+        "count": 59999,
         "updated": "2026-12-26"
       }
     }

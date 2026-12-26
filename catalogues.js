@@ -1,3 +1,4 @@
+import { serviceAd } from "./service-ads.js";
 import librarySources from "./library_sources.json" with { type: "json" };
 import { textParts } from "./local-ocr.js";
 import collections from "./collections.json" with { type: "json" };
@@ -54,8 +55,37 @@ async function mapLimit(items, fn) {
 const libraryRoot = base.replace("/catalogues/", "/library-index/");
 
 // Read only the relevant token buckets, then the requested result pages.
+// Keep the original query when an alias is available. Intersect within each
+// expression first so partial matches in different languages cannot combine.
+function termGroups(...queries) {
+  return [...new Set(queries.filter(Boolean))]
+    .map((q) =>
+      [...new Set(q.split(" ").filter(Boolean))].sort(
+        (a, b) => b.length - a.length,
+      ),
+    )
+    .filter((terms) => terms.length);
+}
+async function matchingRecords(groups, postings) {
+  const found = new Set();
+  for (const terms of groups) {
+    let matches;
+    for (const term of terms) {
+      const ids = await postings(term);
+      if (!matches) matches = [...ids];
+      else {
+        const valid = ids instanceof Set ? ids : new Set(ids);
+        matches = matches.filter((id) => valid.has(id));
+      }
+      if (!matches.length) break;
+    }
+    for (const id of matches) found.add(id);
+  }
+  return [...found];
+}
+
 // Bound each round of downloads as the number of batches grows.
-async function librarySearch(cursor, query, signal, filters, manuscript) {
+async function librarySearch(cursor, groups, signal, filters, manuscript) {
   if (!cursor) {
     const { parts } = await get(libraryRoot + "libraries.json", signal);
     cursor = {
@@ -64,16 +94,14 @@ async function librarySearch(cursor, query, signal, filters, manuscript) {
           Object.hasOwn(librarySources, p.source) &&
           (!filters.allowed || filters.allowed.has(p.source)),
       ),
-      terms: [...new Set(query.split(" ").filter(Boolean))].sort(
-        (a, b) => b.length - a.length,
-      ),
+      groups,
       hits: [],
       next: 0,
       offset: 0,
     };
   }
-  const { parts, terms } = cursor;
-  if (!terms.length) return { rows: [] };
+  const { parts } = cursor;
+  if (!cursor.groups.length) return { rows: [] };
   let { hits, next, offset } = cursor;
   if (offset >= hits.length) {
     const batch = parts.slice(next, next + 20);
@@ -81,8 +109,7 @@ async function librarySearch(cursor, query, signal, filters, manuscript) {
       if (!/^set-\d+$/.test(part.name) || part.shards !== 64)
         throw Error("library batch");
       const files = new Map();
-      let ids;
-      for (const term of terms) {
+      const ids = await matchingRecords(cursor.groups, async (term) => {
         const bucket =
           Array.from(term).reduce((sum, c) => sum + c.codePointAt(0), 0) %
           part.shards;
@@ -96,14 +123,8 @@ async function librarySearch(cursor, query, signal, filters, manuscript) {
             ),
           );
         const data = files.get(bucket);
-        if (!Object.hasOwn(data, term)) return [];
-        if (!ids) ids = data[term];
-        else {
-          const valid = new Set(data[term]);
-          ids = ids.filter((n) => valid.has(n));
-        }
-        if (!ids.length) return [];
-      }
+        return Object.hasOwn(data, term) ? data[term] : [];
+      });
       return ids.map((n) => [part, n]);
     });
     hits = found.flat();
@@ -135,7 +156,7 @@ async function librarySearch(cursor, query, signal, filters, manuscript) {
   }
   return {
     rows,
-    cursor: { parts, terms, hits, next, offset },
+    cursor: { parts, groups: cursor.groups, hits, next, offset },
     more: offset < hits.length || next < parts.length,
     note: "دفعات الفهرس التي شملها البحث " + next + " من " + parts.length,
   };
@@ -289,15 +310,12 @@ function pageLink(key, pos, file) {
     return base + file + String(pos + 1).padStart(4, "0") + ".txt";
   return "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up";
 }
-async function fullText(cursor, query, signal, allowed, laws = false) {
+async function fullText(cursor, groups, signal, allowed, laws = false) {
   const root = laws
     ? base.replace("/catalogues/", "/country-index/")
     : textBase;
   const folder = laws ? root + "laws/" : root;
-  const terms = [...new Set(query.split(" ").filter(Boolean))].sort(
-    (a, b) => b.length - a.length,
-  );
-  if (!terms.length) return { rows: [] };
+  if (!groups.length) return { rows: [] };
   if (!cursor) {
     let meta;
     try {
@@ -325,8 +343,7 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
       try {
         if (!/^part-(?:local(?:-\d+)?|\d+)$/.test(part.name)) throw Error();
         const files = new Map();
-        let matches;
-        for (const term of terms) {
+        const matches = await matchingRecords(groups, async (term) => {
           const ids = new Set();
           for (const variant of spellings.get(term) || [term]) {
             const bucket =
@@ -354,9 +371,8 @@ async function fullText(cursor, query, signal, allowed, laws = false) {
                 )
                   for (const pos of positions) ids.add(v + ":" + pos);
           }
-          matches = matches ? matches.filter((id) => ids.has(id)) : [...ids];
-          if (!matches.length) return [];
-        }
+          return ids;
+        });
         return matches.map((id) => {
           const [v, pos] = id.split(":").map(Number);
           return [part.volumes[v], pos];
@@ -515,12 +531,29 @@ export async function expanded(
   const alt = aliases.get(fold(text));
   const query = alt || text;
   if (kind === "lawText")
-    return fullText(cursor, fold(query), signal, filters.allowed, true);
+    return fullText(
+      cursor,
+      termGroups(fold(query)),
+      signal,
+      filters.allowed,
+      true,
+    );
   if (kind === "fulltext")
-    return fullText(cursor, fold(query), signal, filters.allowed);
+    return fullText(
+      cursor,
+      termGroups(fold(text), alt),
+      signal,
+      filters.allowed,
+    );
   if (kind === "guides") return guides(cursor, fold(query), page, signal);
   if (kind === "libraryIndex")
-    return librarySearch(cursor, fold(query), signal, filters, manuscript);
+    return librarySearch(
+      cursor,
+      termGroups(fold(text), alt),
+      signal,
+      filters,
+      manuscript,
+    );
   if (kind === "blIndex")
     return british(
       cursor,
@@ -609,20 +642,14 @@ export async function expanded(
     (k) => !filters.allowed || filters.allowed.has(k),
   );
   if (!selected.length) return { rows: [] };
-  const phrase = query.replace(/["\\\x00-\x1f]/g, " ");
+  const phrases = [...new Set([text, alt].filter(Boolean))].map((q) => {
+    const phrase = q.replace(/["\\\x00-\x1f]/g, " ");
+    return `(title:"${phrase}" OR creator:"${phrase}" OR subject:"${phrase}")`;
+  });
   const { response } = await fetchPage(
     "https://archive.org/advancedsearch.php",
     {
-      q:
-        "mediatype:texts AND collection:(" +
-        selected.join(" OR ") +
-        ') AND (title:"' +
-        phrase +
-        '" OR creator:"' +
-        phrase +
-        '" OR subject:"' +
-        phrase +
-        '")',
+      q: `mediatype:texts AND collection:(${selected.join(" OR ")}) AND (${phrases.join(" OR ")})`,
       fl: "identifier,title,year,creator,collection,language",
       rows: 20,
       page,
@@ -636,6 +663,7 @@ export async function expanded(
         (x) =>
           x.identifier &&
           x.title &&
+          !serviceAd(str(x.title)) &&
           (!filters.allowed ||
             [x.collection].flat().some((c) => selected.includes(c))),
       )

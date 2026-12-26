@@ -147,6 +147,28 @@ for (const [word, path] of [
 
 // Historical Gulf editions use multiple spellings of the same place.
 for (const [source, query, page] of [
+  ["digitallibraryindia", "عمان ظفار", "in.ernet.dli.2015.488620/page/n168/"],
+  [
+    "digitallibraryindia",
+    "sharjah abu musa",
+    "in.ernet.dli.2015.207824/page/n49/",
+  ],
+  [
+    "newspaperarchive-egyptian-gazette",
+    "persian gulf",
+    "egyptian-gazette-1882-08-18/page/n3/",
+  ],
+  [
+    "jerusalem-dawn",
+    "arab gulf states",
+    "jerusalem-dawn.1982-09-10x16/page/n12/",
+  ],
+  ["haitiliberte", "seisme", "haiti_liberte_2010.04.07/page/n3/"],
+  [
+    "parlamento-uruguay",
+    "montevideo",
+    "ute_discusion_parlamentaria_1912/page/n2/",
+  ],
   ["b30871827", "sharjah khaimah", "s4id11857570/page/n43/"],
   [
     "digitallibraryindia",

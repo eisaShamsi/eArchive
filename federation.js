@@ -1,3 +1,4 @@
+import { fold, libraryWords, preparedRows } from "./catalogue-text.js";
 import { broadcastSearch } from "./broadcast.js";
 import { specialties } from "./specialties.js";
 import { translation } from "./media.js";
@@ -39,15 +40,6 @@ const clean = (s) =>
   String(s ?? "")
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
-    .trim();
-const fold = (s) =>
-  s
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/[\p{M}ـ]/gu, "")
-    .replace(/ى/g, "ي")
-    .replace(/[٠-٩]/g, (n) => "٠١٢٣٤٥٦٧٨٩".indexOf(n))
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 const aliases = new Map(
   Object.entries({
@@ -149,9 +141,18 @@ async function readIndex(kind, collection) {
       credentials: "omit",
     });
     if (!response.ok) throw Error("index");
-    data = await new Response(
+    const contents = new Response(
       response.body.pipeThrough(new DecompressionStream("gzip")),
-    ).json();
+    );
+    data = await contents.json();
+    if (
+      (kind === "international" || kind === "ebooks") &&
+      data.format === "blocks-1"
+    ) {
+      if (data.blocks.reduce((n, b) => n + b.count, 0) !== stats[kind])
+        throw Error("index");
+      return { blocks: data.blocks, kind, collection };
+    }
     if (!Array.isArray(data) || data.length !== stats[kind])
       throw Error("index");
     if (collection) data = data.filter((r) => r[0] === collection);
@@ -164,17 +165,15 @@ async function readIndex(kind, collection) {
   }
   return data.map((row) => {
     if (kind === "ebooks") row = ["ebooks", ...row];
+    if (kind === "international" || kind === "ebooks")
+      return { row, words: libraryWords(row) };
     const text =
       kind === "globalDocs"
         ? globalText(row)
-        : kind === "international" || kind === "ebooks"
-          ? row.slice(1).join(" ") + " " + collections[row[0]]?.[0]
-          : kind === "holdings"
-            ? row[1] + " " + identifiers.get(row[0])
-            : row.flat().join(" ");
-    let words = fold(text);
-    if (kind === "international" && /\b(qur[ʾʿʼ ]?an|koran)\b/.test(words))
-      words += " القران الكريم";
+        : kind === "holdings"
+          ? row[1] + " " + identifiers.get(row[0])
+          : row.flat().join(" ");
+    const words = fold(text);
     return { row, words };
   });
 }
@@ -288,10 +287,22 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     return { rows: [] };
   const onlyBooks =
     books && (["book", "ebook"].includes(scope) || options.allowed?.size === 1);
+  const tokens = fold(text).split(" ").filter(Boolean);
+  if (!tokens.length) return { rows: [] };
+  const alternate =
+    aliases.get(fold(text)) ||
+    (kind === "international" && fold(translation(text) || ""));
   let index = [];
   if (!cursor) {
     const keys = onlyBooks ? ["ebooks"] : books ? [kind, "ebooks"] : [kind];
-    const loaded = await Promise.allSettled(keys.map(load));
+    const loaded = await Promise.allSettled(
+      keys.map(async (name) => {
+        const value = await load(name);
+        return value.blocks
+          ? preparedRows(value, tokens, alternate, options.allowed, signal)
+          : value;
+      }),
+    );
     const valid = loaded
       .filter((r) => r.status === "fulfilled")
       .map((r) => r.value);
@@ -299,11 +310,6 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     index = valid.length === 1 ? valid[0] : valid[0].concat(valid[1]);
   }
   signal.throwIfAborted();
-  const tokens = fold(text).split(" ").filter(Boolean);
-  if (!tokens.length) return { rows: [] };
-  const alternate =
-    aliases.get(fold(text)) ||
-    (kind === "international" && fold(translation(text) || ""));
   const hits =
     cursor ||
     index.filter(

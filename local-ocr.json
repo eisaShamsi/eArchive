@@ -1338,6 +1338,356 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-local-15",
+   "volumes": [
+    [
+     "parlamento-uruguay",
+     "ute_discusion_parlamentaria_1912",
+     "UTE Discusión Parlamentaria 1912",
+     "1912",
+     42
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_a20010007",
+     "Parlamento Uruguay Versión Taquigráfica 0007 de 2001",
+     "2001",
+     3
+    ],
+    [
+     "ufpancan",
+     "10yearreportpana00unit",
+     "10 year report, the Panama Canal Commission : FY 1980 to FY 1989 : a decade of progress in canal operations and treaty implementation",
+     "1989",
+     40
+    ],
+    [
+     "ufpancan",
+     "agacyin00suza",
+     "American legacy in Panama: a brief history of the Department of Defense installations and properties",
+     "2026",
+     100
+    ],
+    [
+     "geologia-del-ecuador",
+     "1-pratt-et-al-1997-en-sp",
+     "Report 1: Geology of the Western Cordillera of Ecuador between 3°-4°S",
+     "1997",
+     6
+    ],
+    [
+     "geologia-del-ecuador",
+     "10-boland-et-al-2000-en-sp_20240929",
+     "Report 10: Geology of the Western Cordillera of Ecuador between 0°-1°N",
+     "2000",
+     6
+    ],
+    [
+     "jcbguatemala",
+     "actacapituliprov01domi",
+     "Acta capituli provincialis. Almae S. Vincentii Ferrerii Sac. Ord. Praed. Provinciae Goathimalanae. : In magno SS. P: N. Dominici Conv. de Goathimala XVI kalendas Februarii Ann. Dom. MDCCCXVIII.",
+     "1818",
+     74
+    ],
+    [
+     "jcbguatemala",
+     "adreligiososlect00rodr",
+     "Ad religiosos lectores ordinis praedictorum",
+     "1739",
+     20
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2010.04.07",
+     "Haïti Liberté 3.38 (2010 avr 7-13)",
+     "",
+     20
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2010.08.11",
+     "Haïti Liberté 4.04 (2010 août 11-17)",
+     "",
+     20
+    ],
+    [
+     "archivos-de-cuba",
+     "archivos-de-cuba-001",
+     "Mission — Of The Protestant Episcopal Church — in Cuba (history/appeal)",
+     "",
+     5
+    ],
+    [
+     "archivos-de-cuba",
+     "archivos-de-cuba-002",
+     "Christian Work in the Island of Cuba — Confidential",
+     "",
+     4
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1850.08.03",
+     "North China Herald 1850.08.03",
+     "1850",
+     4
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1850.08.10",
+     "North China Herald 1850.08.10",
+     "1850",
+     4
+    ],
+    [
+     "java-bode-user-uploads",
+     "ddd_010483242_mpeg21",
+     "Java-bode : nieuws, handels- en advertentieblad voor Nederlandsch-Indie 26-05-1855",
+     "1855",
+     8
+    ],
+    [
+     "jprs-reports-mongolia",
+     "jprs-report_jprs-73909",
+     "Mongolia Report No. 3195",
+     "1979",
+     60
+    ],
+    [
+     "jprs-reports-mongolia",
+     "jprs-report_jprs-73963",
+     "Mongolia Report No. 316",
+     "1979",
+     45
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-16",
+   "volumes": [
+    [
+     "journal-bbra",
+     "jasb-vol-16-1883-85-issue-xlii",
+     "Journal of the Bombay Branch of the Royal Asiatic Society, 16 - Issue 42",
+     "1885",
+     183
+    ],
+    [
+     "journal-bbra",
+     "jasb-vol-16-1883-85-issue-xliii",
+     "Journal of the Bombay Branch of the Royal Asiatic Society; 16 - Issue 43",
+     "",
+     267
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-dawn.1982-09-10x16",
+     "The Jerusalem Dawn: September 10-16, 1982 (no. 123)",
+     "1982",
+     15
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-dawn.1982-11-26",
+     "The Jerusalem Dawn: November 26, 1982 (no. 134)",
+     "1982",
+     15
+    ],
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1882-08-18",
+     "Egyptian Gazette (1882-08-18)",
+     "1882",
+     4
+    ],
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1884-02-18",
+     "Egyptian Gazette (1884-02-18)",
+     "1884",
+     4
+    ],
+    [
+     "keralalegislature",
+     "20201016_20201016_1514",
+     "പിണറായി വിജയൻ തലശ്ശേരി കലാപത്തിൽ നിയമസഭയിൽ",
+     "1972",
+     6
+    ],
+    [
+     "keralalegislature",
+     "a-k-gopalan-obituary-reference-kerala-legislative-assembly-31-march-1977",
+     "A K Gopalan Obituary Reference Kerala Legislative Assembly 31 March 1977",
+     "",
+     13
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-17",
+   "volumes": [
+    [
+     "lshtmlibrary",
+     "b21359118",
+     "Report by Dr Theodore Thomson on the sanitary requirements of certain places in or near the Persian Gulf, &c.",
+     "1905",
+     116
+    ],
+    [
+     "digitallibraryindia",
+     "dli.csl.8527",
+     "Treaties, agreements, and engagements, between the Honorable East India Company and the native princes, chiefs, and states, in western India; the red sea; the Persian gulf; etc. also between her Britannic Majestyʼs Government, and",
+     "1851",
+     963
+    ],
+    [
+     "digitallibraryindia",
+     "dli.ministry.01413",
+     "The commerce and navigation of the ErythrÆan Sea being a translation of the Periplus maris ErythrÆi, by an anonymous writer, and of Arrian’s account of the voyage of Nearkhos, from the mouth of the Indus to the head of the Persian",
+     "1879",
+     246
+    ],
+    [
+     "toronto",
+     "embassytoeastern00robe",
+     "Embassy to the eastern courts of Cochin-China, Siam, and Muscat; in the U.S. sloop-of-war Peacock, David Geisinger, commander, during the years 1832-3-4",
+     "1837",
+     444
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.103150",
+     "أحسن التقاسيم في معرفة الأقاليم · المقدسي · ترجمة إنجليزية",
+     "1897",
+     336
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.207824",
+     "Summary Of The Principal Events And Measures Of The Viceroyalty Of His Excellency The Earl Of Minto Persia And Persian Gulf Vol-ii-1905-1910",
+     "1910",
+     180
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.208331",
+     "The Persian Gulf",
+     "1928",
+     394
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.324191",
+     "تحفة النظار في غرائب الأمصار وعجائب الأسفار · ابن بطوطة",
+     "1871",
+     456
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.488620",
+     "رحلة ابن بطوطة · تحفة النظار في غرائب الأمصار وعجائب الأسفار",
+     "1928",
+     483
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.95108",
+     "Turkish Arabic And Persian Gulf Part 1",
+     "1851",
+     412
+    ],
+    [
+     "digitallibraryindia",
+     "in.gov.ignca.21238",
+     "The Travels of Ibn Batuta · Samuel Lee",
+     "1829",
+     288
+    ],
+    [
+     "digitallibraryindia",
+     "in.gov.ignca.35787",
+     "Bahrein und Jemama",
+     "1874",
+     64
+    ],
+    [
+     "americana",
+     "ldpd_5998008_002",
+     "رحلة ابن بطوطة · Voyages d’Ibn Batoutah · II · النص العربي والترجمة الفرنسية",
+     "1874",
+     536
+    ],
+    [
+     "duke_libraries",
+     "mmoiresurlescarm01goej",
+     "Mémoire sur les Carmathes du Bahraïn et les Fatimides",
+     "1886",
+     532
+    ],
+    [
+     "library_of_congress",
+     "penetrationofara00hoga",
+     "The penetration of Arabia; a record of the development of western knowledge concerning the Arabian Peninsula",
+     "1904",
+     492
+    ],
+    [
+     "fedlink",
+     "persiangulfdates54fair",
+     "Persian gulf dates and their introduction into America",
+     "1903",
+     46
+    ],
+    [
+     "americana",
+     "persiangulfpilo00offigoog",
+     "Persian Gulf Pilot · Persian Gulf, Gulf of Oman and Makran Coast",
+     "1920",
+     361
+    ],
+    [
+     "americana",
+     "persiangulfsouth00boeh",
+     "The Persian Gulf and South Sea Isles",
+     "1904",
+     238
+    ],
+    [
+     "toronto",
+     "southernarabia00bentuoft",
+     "Southern Arabia",
+     "1900",
+     530
+    ],
+    [
+     "americana",
+     "throughturkisha00cowpgoog",
+     "Through Turkish Arabia. A journey from the Mediterranean to Bombay by the Euphrates and Tigris valleys and the Persian Gulf",
+     "1894",
+     522
+    ],
+    [
+     "library_of_congress",
+     "voyageroundworld00rusc",
+     "A voyage round the world : including an embassy to Muscat and Siam in 1835, 1836, and 1837",
+     "1838",
+     568
+    ],
+    [
+     "americana",
+     "voyageuppersiang00heudiala",
+     "A voyage up the Persian Gulf, and a journey overland from India to England, in 1817",
+     "1819",
+     280
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ]
 }

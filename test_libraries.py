@@ -7,10 +7,15 @@ from unittest.mock import patch
 
 from audit_day import BASELINE
 from daily_activity import events
-from update_libraries import advance, budget
+from update_libraries import advance, budget, service_ad
 
 
 class LibraryBatches(unittest.TestCase):
+    def test_service_ad_requires_both_service_and_phone(self):
+        self.assertTrue(service_ad("شركة تنظيف في الشارقة 0500000000"))
+        self.assertFalse(service_ad("دليل تأسيس شركة تنظيف"))
+        self.assertFalse(service_ad("تاريخ الشارقة 0500000000"))
+
     @patch("update_libraries.time.sleep")
     @patch("update_libraries.page")
     def test_resume_and_unique_rows(self, page, _):

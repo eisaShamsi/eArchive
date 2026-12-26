@@ -182,5 +182,18 @@
   "papuanewguineahumanrightslibrary":["مكتبة حقوق الإنسان في بابوا غينيا الجديدة","PG"],
   "polishpdbooks":["مجموعة الكتب والمخطوطات البولندية","PL"],
   "curacao-caribbean":["وثائق ومنشورات جزيرة كوراساو · الكاريبي الهولندي","CW"],
+  "journal-bbra":["مجلة فرع بومباي للجمعية الآسيوية الملكية","IN","magazine","texts"],
+  "jerusalem-dawn":["أرشيف صحيفة الفجر المقدسية بالإنجليزية · The Jerusalem Dawn","PS","newspaper","texts"],
+  "newspaperarchive-egyptian-gazette":["أرشيف صحيفة إيجيبشيان غازيت المصرية · The Egyptian Gazette","EG","newspaper","texts"],
+  "keralalegislature":["وثائق المجلس التشريعي لولاية كيرالا الهندية","IN","government","texts"],
+  "parlamento-uruguay":["وثائق برلمان أوروغواي","UY","government"],
+  "ufpancan":["مجموعة قناة بنما · جامعة فلوريدا","US"],
+  "geologia-del-ecuador":["أرشيف الدراسات الجيولوجية للإكوادور","EC"],
+  "jcbguatemala":["مطبوعات غواتيمالا · مكتبة جون كارتر براون","US"],
+  "haitiliberte":["صحيفة هايتي ليبرتي · Haïti Liberté","HT","newspaper"],
+  "archivos-de-cuba":["وثائق البعثة الأسقفية في كوبا · 1871–1880","CU"],
+  "northchinaherald":["أرشيف صحيفة نورث تشاينا هيرالد · شنغهاي","CN","newspaper"],
+  "java-bode-user-uploads":["أرشيف صحيفة جاوة بوده · Java-bode","ID","newspaper"],
+  "jprs-reports-mongolia":["تقارير منغوليا · JPRS","US","report"],
   "ebooks":["مشروع غوتنبرغ · Project Gutenberg","US","ebook","catalogue"]
 }

@@ -64,3 +64,35 @@ assert.equal(
 );
 assert.equal((await request("Arabia unrelated", options)).items.length, 0);
 assert(!accessed.some((path) => path.includes("set-1")));
+
+// Both languages should match independently. Never mix half of each name.
+const arabic = "booksbylanguage_arabic";
+const groups = {
+  الخليج: [0, 1, 3],
+  العربي: [0, 1],
+  persian: [1, 2],
+  gulf: [1, 2, 3],
+};
+global.fetch = async (url) => {
+  if (url.endsWith("libraries.json"))
+    return Response.json({ parts: [batch("set-11", arabic)] });
+  const data = url.endsWith("r0.bin")
+    ? [
+        "الخليج العربي",
+        "الخليج العربي Persian Gulf",
+        "Persian Gulf",
+        "الخليج Gulf",
+      ].map((name, i) => ["gulf" + i, name, "Author", "1920", "ara"])
+    : Object.fromEntries(
+        Object.entries(groups).filter(([word]) =>
+          url.endsWith("/w" + post(word) + ".bin"),
+        ),
+      );
+  return new Response(gzipSync(JSON.stringify(data)));
+};
+assert.deepEqual(
+  (await request("الخليج العربي", { allowed: new Set([arabic]) })).items.map(
+    (row) => row.refs[0][1].split("/").pop(),
+  ),
+  ["gulf0", "gulf1", "gulf2"],
+);

@@ -145,11 +145,16 @@ function rows(data, world) {
           name === librarySources[id][0] ||
           name.startsWith(librarySources[id][0] + " ·"),
       );
+      const details = data.libraries.sources[key] || {};
+      const excluded = Number(details.excludedAds);
       add(
         name,
         url,
-        "النصوص الرقمية في أرشيف الإنترنت · بحث مباشر وفهرسة تدريجية",
-        data.libraries.sources[key] || {},
+        "النصوص الرقمية في أرشيف الإنترنت · بحث مباشر وفهرسة تدريجية" +
+          (excluded > 0
+            ? " · إعلانات خدمات مستبعدة من الفهرس " + fmt(excluded)
+            : ""),
+        details,
         "live",
       );
     } else if (engine === "agda")

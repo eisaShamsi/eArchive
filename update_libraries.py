@@ -13,6 +13,13 @@ from update_catalogues import clean, fetch, pack, today, words
 
 API = "https://archive.org/services/search/v1/scrape"
 SOURCES = json.loads(Path("library_sources.json").read_text())
+AD_PATTERNS = json.loads(Path("service-ads.json").read_text())
+
+
+def service_ad(title):
+    return all(re.search(rule, title) for rule in AD_PATTERNS.values())
+
+
 SIZE = 5000
 SHARDS = 64
 
@@ -60,6 +67,7 @@ def advance(out, state, source, pages):
     rows = []
     # The scrape endpoint reports the remaining total on cursor pages.
     original_total = current.get("total")
+    excluded_ads = current.get("excludedAds", 0)
     start = time.monotonic()
     for i in range(pages):
         try:
@@ -76,6 +84,9 @@ def advance(out, state, source, pages):
             title = clean(doc.get("title"))
             if not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.-]*', key) or key in seen or not title:
                 continue
+            if service_ad(title):
+                excluded_ads += 1
+                continue
             rows.append([key, title[:350], clean(doc.get("creator"))[:160],
                          clean(doc.get("year"))[:4], clean(doc.get("language"))[:50]])
             seen.add(key)
@@ -87,7 +98,7 @@ def advance(out, state, source, pages):
     if rows:
         publish(out, source, state, rows, time.monotonic()-start)
     state["sources"][source] = dict(cursor=cursor, done=not cursor, total=original_total,
-                                    count=len(seen), updated=today())
+                                    count=len(seen), updated=today(), excludedAds=excluded_ads)
     return len(rows)
 
 

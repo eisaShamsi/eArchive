@@ -1,3 +1,4 @@
+import { serviceAd } from "./service-ads.js";
 import { classifyFile } from "./file-media.js";
 import { specialties } from "./specialties.js";
 import {
@@ -269,23 +270,26 @@ export async function search(engine, query, signal, key, options) {
   let rows;
   if (engine.kind === "archive") {
     const value = (x) => (Array.isArray(x) ? x.join("، ") : x);
-    rows = data.response.docs.map((d) => ({
-      title: value(d.title)?.replaceAll("_", " "),
-      author: value(d.creator),
-      summary: value(d.description)?.replace(/<[^>]+>/g, " "),
-      language: value(d.language),
-      format: archiveFormat(d, scope),
-      category:
-        value(d.subject) ||
-        specialties[scope] ||
-        mediaScopes[scope] ||
-        (d.mediatype === "image" ? "صورة" : "مادة رقمية"),
-      year: d.year,
-      publisher: value(d.publisher),
-      url: "https://archive.org/details/" + encodeURIComponent(d.identifier),
-      cover:
-        "https://archive.org/services/img/" + encodeURIComponent(d.identifier),
-    }));
+    rows = data.response.docs
+      .filter((d) => !serviceAd(value(d.title)))
+      .map((d) => ({
+        title: value(d.title)?.replaceAll("_", " "),
+        author: value(d.creator),
+        summary: value(d.description)?.replace(/<[^>]+>/g, " "),
+        language: value(d.language),
+        format: archiveFormat(d, scope),
+        category:
+          value(d.subject) ||
+          specialties[scope] ||
+          mediaScopes[scope] ||
+          (d.mediatype === "image" ? "صورة" : "مادة رقمية"),
+        year: d.year,
+        publisher: value(d.publisher),
+        url: "https://archive.org/details/" + encodeURIComponent(d.identifier),
+        cover:
+          "https://archive.org/services/img/" +
+          encodeURIComponent(d.identifier),
+      }));
   } else if (engine.kind === "library" && work)
     rows = data.entries.map((d) => ({
       title: d.title,

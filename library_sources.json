@@ -13,5 +13,10 @@
   "universallibrary": ["مشروع المكتبة العالمية", ""],
   "medicalheritagelibrary": ["مكتبة التراث الطبي", ""],
   "smithsonian": ["مكتبات وأرشيفات سميثسونيان", "US"],
-  "otheritemsfromnls": ["مكتبة اسكتلندا الوطنية", "GB"]
+  "otheritemsfromnls": ["مكتبة اسكتلندا الوطنية", "GB"],
+  "booksbylanguage_arabic": ["مجموعة الكتب باللغة العربية", ""],
+  "booksbylanguage_persian": ["مجموعة الكتب باللغة الفارسية", ""],
+  "booksbylanguage_turkish": ["مجموعة الكتب باللغة التركية", ""],
+  "booksbylanguage_hindi": ["مجموعة الكتب باللغة الهندية", ""],
+  "booksbylanguage_urdu": ["مجموعة الكتب باللغة الأردية", ""]
 }

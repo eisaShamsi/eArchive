@@ -53,7 +53,12 @@ try {
     sources,
     requested.filter((x) => x.includes("international")),
   );
-  assert.equal(sources.length, 3);
+  // A selected archive can also supply a separately labelled full-text result.
+  const names = sources
+    .slice(1)
+    .map((s) => s.replace(/(?: · نصوص النسخ الرقمية)? \(\d+\)$/u, ""));
+  assert.equal(new Set(names).size, 2);
+  assert.ok(names.every((s) => /جينيفييف|مدرسة لندن/.test(s)));
   assert.match(sources.join(" "), /جينيفييف/);
   assert.match(sources.join(" "), /مدرسة لندن/);
   assert.ok(
