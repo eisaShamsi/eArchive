@@ -56623,6 +56623,1021 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-142",
+   "volumes": [
+    [
+     "medicalheritagelibrary",
+     "b30118761",
+     "[Report 1893]",
+     "1893",
+     50
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1904_n021_maj",
+     "La belga sonorilo - Numero 021, Majo (1904)",
+     "",
+     16
+    ],
+    [
+     "dulutl",
+     "affairinsouthsea00irvi",
+     "An affair in the South Seas : a story of romantic adventure",
+     "1901",
+     292
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv011p1bulloch",
+     "The third abbot of Dryburgh",
+     "1955",
+     18
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118773",
+     "[Report 1895]",
+     "1895",
+     28
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2020-11",
+     "Aakash Bhairab - Vol. 40, No. 3 - Mangsir-Poush 2077 (November-December 2020)",
+     "2020",
+     8
+    ],
+    [
+     "pacifica",
+     "aprifolio77kpfkrich",
+     "KPFK folio",
+     "1960",
+     28
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "analesdelasocie211892soci",
+     "Anales de la Sociedad Española de Historia Natural",
+     "1872",
+     702
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118785",
+     "[Report 1896]",
+     "1896",
+     38
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2018-09",
+     "Prime - September 2018",
+     "2018",
+     118
+    ],
+    [
+     "johnmkellyrare",
+     "annalescatholiqu01pari",
+     "Annales catholiques : revue religieuse hebdomadaire de la France et de l'église",
+     "1871",
+     844
+    ],
+    [
+     "fanfulla",
+     "fanfulla-1878-04-images",
+     "Fanfulla 1878-04",
+     "1878",
+     115
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118797",
+     "[Report 1897]",
+     "1897",
+     40
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-solomons-72",
+     "Solomons - Issue 72 (2016)",
+     "2016",
+     56
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd1119_001",
+     "Nationality of Married Women",
+     "",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-015",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     51
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118803",
+     "[Report 1900]",
+     "1900",
+     46
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no34",
+     "Lachyn No. 34 (April 2024)",
+     "2024",
+     112
+    ],
+    [
+     "lbiarchives",
+     "ahnentafelderhan1350unse",
+     "Ahnentafel der Hannelore Sachs",
+     "",
+     13
+    ],
+    [
+     "irishhistory",
+     "annalsofkingdomo03ocle_0",
+     "Annals of the kingdom of Ireland",
+     "1856",
+     672
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118815",
+     "[Report 1902]",
+     "1902",
+     40
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2022-12",
+     "Uzbekistan Airways Inflight Magazine - December 2022 - No. 8",
+     "2022",
+     52
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "abhandlunge2919191922baye",
+     "Abhandlungen der Bayerischen Akademie der Wissenschaften, Mathematisch- physikalische Klasse",
+     "1919",
+     382
+    ],
+    [
+     "smithsonian",
+     "1975environmenta00wash",
+     "1975 environmental monitoring and baseline data. Temperate studies. Rhode River, Maryland",
+     "1976",
+     260
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118827",
+     "[Report 1903]",
+     "1903",
+     32
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2025-01",
+     "Tengri - January-February 2025 - No. 113",
+     "2025",
+     73
+    ],
+    [
+     "bplill",
+     "accountofobserva00goul",
+     "An account of the observatory at Pulkowa, as written for the North American review, July, 1849",
+     "1849",
+     26
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungendern189294natu",
+     "Abhandlungen der Naturforschenden Gesellschaft zu Halle",
+     "1853",
+     730
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118839",
+     "[Report 1904]",
+     "1904",
+     40
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-sky-shop-2017-09",
+     "Sky Shop - Autumn 2017",
+     "2017",
+     64
+    ],
+    [
+     "thomasfisherarabic",
+     "alasraralrabaniy00unse",
+     "al-Asrar al-rabaniyah wa-al-fayudat",
+     "",
+     152
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1655",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 043-063, March 1980",
+     "1980",
+     59
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118840",
+     "[Report 1905]",
+     "1905",
+     40
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-la-gazelle-2014-01",
+     "La Gazelle - January-March 2014 - No. 55",
+     "2014",
+     144
+    ],
+    [
+     "jpn-brochures",
+     "10-3-3-d-s_202109",
+     "【 10月 3日出発限定】 3つの D& S列車で行く 西九州一周列車たび",
+     "2021",
+     4
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bermuda-blue-book-1946",
+     "Bermuda Blue Book 1946",
+     "1946",
+     233
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118852",
+     "[Report 1906]",
+     "1906",
+     32
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2025-sep-dec",
+     "Buddhist and Pali College of Singapore e-Bulletin – September–December 2025",
+     "2025",
+     25
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_IV_5",
+     "Constituent Assembly of Pakistan Debates - Vol IV - No. 5",
+     "1949",
+     30
+    ],
+    [
+     "british-india-and-burma",
+     "1898-jusii-v27",
+     "Journal of the United Service Institution of India Volume 27 1898",
+     "1898",
+     868
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118864",
+     "[Report 1966]",
+     "1966",
+     34
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.07.08e",
+     "朝鮮日報 1920.07.08e",
+     "1920",
+     4
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-122",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     33
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.1038",
+     "Review Of The Management Of Estates In The Court Of Wards, Year Ending 30th September, 1888 Or Under The Taluqdars Relief Act, In Oudh, For The Ending 30th September, 1888",
+     "1889",
+     188
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118876",
+     "[Report 1968]",
+     "1968",
+     30
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-29",
+     "Twiga - Issue 29",
+     "2026",
+     84
+    ],
+    [
+     "saiab",
+     "smithiana6200sout",
+     "Smithiana: Ichthyofauna of South African estuaries in relation to the zoogeography of the region. Volume 6. December 2005.",
+     "2005",
+     32
+    ],
+    [
+     "starr",
+     "aksokojonkwon112038800rich",
+     "Akso kojon : kwon 1-12",
+     "2026",
+     142
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118888",
+     "[Report 1969]",
+     "1969",
+     30
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2025-09",
+     "Nkwazi - September-October 2025 - Issue 77",
+     "2025",
+     116
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "alba-l-1847-08_202306",
+     "Alba (L') 1847-08",
+     "1847",
+     52
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_cambio_climatico_y_politicas_municipales_acciones_en_las_comunidades_de_aiquile_challapata_y_pa",
+     "Cambio climático y políticos municipales : acciones en las comunidades de Aiquile, Challapata y Padcaya",
+     "2012",
+     259
+    ],
+    [
+     "medicalheritagelibrary",
+     "b3011889x",
+     "[Report 1970]",
+     "1970",
+     40
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-85",
+     "Austral - May-June 2011 - No. 85",
+     "2011",
+     79
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_1354_G61_B5_1922",
+     "La civilización guarani. Parte I : Etnologia, origen, extensión y cultura de la raza Karaí-Gua-raní y protohistoria de los Guaraníes ...",
+     "1922",
+     562
+    ],
+    [
+     "govph",
+     "ExecutiveOrdersNos.199-1919",
+     "Executive Orders Nos 1-99 (1919)",
+     "1920",
+     240
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118906",
+     "[Report 1971]",
+     "1971",
+     36
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD26",
+     "Revista Crónicas de la Diversidad N.º 26 – Junio 2022",
+     "",
+     50
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jprs-jst-86-020",
+     "Japan Report Science and Technology",
+     "1986",
+     72
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.1991.202201041847423589",
+     "Gujarat Gazette, 1991, Ordinary, Part -IV",
+     "1991",
+     8
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118918",
+     "[Report 1972]",
+     "1972",
+     26
+    ],
+    [
+     "insurgencia-pmt",
+     "1976-revista-024",
+     "1976 - Insurgencia Popular 24 - Diciembre",
+     "1976",
+     16
+    ],
+    [
+     "library-of-nepal",
+     "2015.476943.-constitutional-development",
+     "Donstitutional Development in Nepal",
+     "",
+     535
+    ],
+    [
+     "dnipro-region-library",
+     "1902no2",
+     "Пчела. Орган Екатеринославскаго Общества Пчеловодства. Январь 1902 Года № 2 Год Третий",
+     "",
+     36
+    ],
+    [
+     "medicalheritagelibrary",
+     "b3011892x",
+     "[Report 1895]",
+     "1895",
+     4
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2016-03",
+     "Caribbean Beat - March/April 2016 - No. 138",
+     "2016",
+     84
+    ],
+    [
+     "papuanewguineahumanrightslibrary",
+     "Asa340012004en_201306",
+     "Papua New Guinea: The state as killer?",
+     "2004",
+     19
+    ],
+    [
+     "polishpdbooks",
+     "bibliotekacyfrowa.eu.53087",
+     "Nad morzem : pamiętnik I-go obozu nadmorskiego L. M. i K. w Jastarni w 1933 r. : praca zbiorowa",
+     "1934",
+     118
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118931",
+     "[Report 1896]",
+     "1896",
+     4
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_038",
+     "Boletín Histórico del Ejército Uruguay 038",
+     "",
+     116
+    ],
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1902-04-04",
+     "Egyptian Gazette (1902-04-04)",
+     "1902",
+     6
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1000162",
+     "Recruitment of District Court Sirkar -Vakils / ഡിസ്ട്രിക്ട് കോര്‍ട്ട് സര്‍ക്കാര്‍ വക്കീലിനെ നിയമിക്കുന്നതിനെ സംബന്ധിച്ച്",
+     "1933",
+     1
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118943",
+     "[Report 1897]",
+     "1897",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_023",
+     "Gazeta Krakowska. 1796, nr 23",
+     "1796",
+     8
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_a20050028",
+     "Parlamento Uruguay Versión Taquigráfica 0028 de 2005",
+     "2005",
+     22
+    ],
+    [
+     "ufpancan",
+     "annualrep34cana",
+     "Annual Report of the Canal Zone Experiment Gardens, for the fiscal year",
+     "",
+     90
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118955",
+     "[Report 1898]",
+     "1898",
+     8
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-ii-nr.-32-9-februarie-1936",
+     "Romania Crestina Anul II, Nr. 32, 9 Februarie 1936",
+     "",
+     4
+    ],
+    [
+     "geologia-del-ecuador",
+     "1958-sauer-el-cerro-hermoso-de-los-llanganates-en-el-ecuador",
+     "1958 SAUER EL CERRO HERMOSO DE LOS LLANGANATES EN EL ECUADOR",
+     "1958",
+     4
+    ],
+    [
+     "jcbguatemala",
+     "brevedescripcion00cade",
+     "Breve descripcion de la noble ciudad de Santiago de los Caballeros de Guatemala; : y puntual noticia de su lamentable ruina ocasionada de un violento terremoto el dia veinte y nueve de julio de mil setecientos setenta, y tres.",
+     "1774",
+     48
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118967",
+     "[Report 1900]",
+     "1900",
+     12
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2024-04-cairo",
+     "Nawras - April-June 2024 (Egypt edition, Cairo)",
+     "2024",
+     66
+    ],
+    [
+     "archivos-de-cuba",
+     "archivos-de-cuba-036",
+     "Letter, F. Garner Ranney to Bp. Emilio J. Hernández (re: Heraldo Episcopal for the MD archive)",
+     "",
+     1
+    ],
+    [
+     "jprs-reports-mongolia",
+     "jprs-report_jprs-mon-84-002",
+     "Mongolia Report",
+     "1984",
+     47
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118979",
+     "[Report 1909]",
+     "1909",
+     24
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_012_0564",
+     "هفته‌نامه نسیم جنوب، سال دوازدهم، شماره ۵۶۴، ۱۲ مهر ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.112",
+     "Allocation of Business Rules, 1961: Amendment No. 112 (Order dated 162/8/1975)",
+     "1975",
+     4
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050930",
+     "Diario Oficial Uruguay 1905-09-30",
+     "1905",
+     12
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118980",
+     "[Report 1913]",
+     "1913",
+     38
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-2020-12",
+     "Msafiri - December 2020-January 2021",
+     "2020",
+     90
+    ],
+    [
+     "swedishnationalmuseums",
+     "AjiosFokasDii2e",
+     "Ajios Fokas, DII:2e",
+     "",
+     147
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-66369-20-7",
+     "Życie na wyspach. Chorwacka współczesna proza insularna",
+     "2020",
+     232
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30118992",
+     "[Report 1939]",
+     "1939",
+     6
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665873_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 25-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-015",
+     "Acta de la Comisión de Instrucción Primaria del Partido de Aguadilla.",
+     "1843",
+     1
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA015TercerCursoMar1950_201804",
+     "Cuaderno UA 015 Tercer Curso Mar 1950",
+     "1950",
+     88
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119005",
+     "[Report 1967]",
+     "1967",
+     44
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39532-1.pdf",
+     "Газета Слонімская, 3 (32) 1998",
+     "",
+     8
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger55unse_0",
+     "AIMM Messenger",
+     "1988",
+     20
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-04-10.extraordinary-1029442",
+     "Rajasthan Gazette, 2019-04-10, Extraordinary, Part 4 (C)",
+     "2019",
+     2
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119017",
+     "[Report 1968]",
+     "1968",
+     46
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20030202",
+     "HAMNET Bulletin 2003-02-02",
+     "2003",
+     4
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_1950_n015_mar",
+     "Boletín n015 (mar 1950)",
+     "1950",
+     16
+    ],
+    [
+     "jcbcuba",
+     "informe00aran",
+     "Informe",
+     "1812",
+     110
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119029",
+     "[Report 1969]",
+     "1969",
+     44
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331947_mpeg21",
+     "De Curaçaosche courant 22-08-1846",
+     "1846",
+     4
+    ],
+    [
+     "ethiopian-monarchist-archive",
+     "bekere-and-ermias-joint-statement-may-23-1997",
+     "Prince Bekere and Prince Ermias, Joint Statement of May 23, 1997",
+     "1997",
+     3
+    ],
+    [
+     "fbis-reports-sub-saharan-africa",
+     "micro_IA1176916_0886",
+     "FBIS Daily Report: Sub-Saharan Africa, Vol. VIII No. 16, 24 January 1978",
+     "1978",
+     20
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119030",
+     "[Report 1970]",
+     "1970",
+     42
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1015",
+     "The Portugal News - Issue 1015",
+     "2009",
+     56
+    ],
+    [
+     "giornale-di-roma",
+     "giornale-di-roma-1850-10-images",
+     "Giornale di Roma 1850-10",
+     "1850",
+     112
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244507_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 11-03-1811",
+     "1811",
+     4
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119042",
+     "[Report 1971]",
+     "1971",
+     42
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996895_mpeg21",
+     "Bataviasche courant 07-12-1816",
+     "1816",
+     6
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo1070-Fichero-DptoII-DGID-n-817320a818445",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1070 - Fichero del Dpto II de la DGID nro 817320 a 818445",
+     "",
+     2727
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0001_NDIGCZAS031646_85543044",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.17, Cz.33, № 1 (16 stycznia 1846)",
+     "1846",
+     8
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119054",
+     "[Report 1966]",
+     "1966",
+     108
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1895_004",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1895, nr 4",
+     "1895",
+     4
+    ],
+    [
+     "gazz-uffiziale-venezia",
+     "GUV1852-04",
+     "Gazzetta Uffiziale di Venezia 1852-04",
+     "1852",
+     136
+    ],
+    [
+     "al-ahram-user-uploads",
+     "AlAhram1979EgyptArabic",
+     "Al-Ahram , 1979, Egypt, Arabic",
+     "",
+     20
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119066",
+     "[Report 1968]",
+     "1968",
+     84
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-23",
+     "20 Minutes Edition France 2012-01-23",
+     "2012",
+     24
+    ],
+    [
+     "thejapanmagazine",
+     "jm-1916-1917-v7-U-of-California",
+     "Japan Magazine 1916-1917 v7 U of California",
+     "1917",
+     810
+    ],
+    [
+     "La_Epoca_Bolivia",
+     "BNA_S001196784_18450519N0016",
+     "La Época 18450519",
+     "1845",
+     4
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119078",
+     "[Report 1969]",
+     "1969",
+     104
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1983-03-04",
+     "Al Fajr – Jerusalem Palestinian Weekly: March 4, 1983 (no. 148)",
+     "1983",
+     19
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19327",
+     "El Deber. Edición N° 19327 de 14 de Diciembre de 2018.",
+     "2018",
+     24
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.20",
+     "申報 1872.05.20",
+     "1872",
+     4
+    ],
+    [
+     "medicalheritagelibrary",
+     "b3011908x",
+     "[Report 1973]",
+     "1973",
+     72
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-07-01_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-07-01, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19191204",
+     "Delia Times (1919-12-04)",
+     "1919",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110713_metro_br_metro-santos",
+     "Metro Brazil - Metro Santos - 2011-07-13",
+     "2011",
+     16
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119091",
+     "[Report 1894]",
+     "1894",
+     14
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1942.01.27",
+     "華僑報 (澳門) 1942.01.27",
+     "1942",
+     4
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-14-08-2026",
+     "Star of Mysore Newspaper All Editions 14-08-2026",
+     "2026",
+     16
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2006-04",
+     "Taiwan Panorama 台灣光華 - April 2006 - Vol. 31 No. 4",
+     "2006",
+     127
+    ],
+    [
+     "medicalheritagelibrary",
+     "b30119108",
+     "[Report 1895]",
+     "1895",
+     40
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570823",
+     "Diario La Prensa 18570823",
+     "1857",
+     4
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1986JordanArabic",
+     "Al-Rai , 1986, Jordan, Arabic",
+     "",
+     24
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1990LebanonArabic",
+     "Annahar , 1990, Lebanon, Arabic",
+     "",
+     8
+    ],
+    [
+     "medicalheritagelibrary",
+     "b3011911x",
+     "[Report 1896]",
+     "1896",
+     46
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.10.2-7",
+     "Il Corriere della Somalia del 2-7 ottobre 1950",
+     "1950",
+     18
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937072401",
+     "North China Daily News - 1937-07-24",
+     "1937",
+     18
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.16",
+     "臺灣日日新報 1932.01.16",
+     "1932",
+     12
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
