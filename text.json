@@ -47264,6 +47264,993 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-132",
+   "volumes": [
+    [
+     "toronto",
+     "DBP_1912052201",
+     "Didsbury pioneer (1912-05-22)",
+     "1912",
+     8
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1902_n003_nov",
+     "La belga sonorilo - Numero 003, Novembro (1902)",
+     "",
+     12
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937070401",
+     "North China Daily News - 1937-07-04",
+     "1937",
+     34
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.03",
+     "臺灣日日新報 1932.01.03",
+     "1932",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912052901",
+     "Didsbury pioneer (1912-05-29)",
+     "1912",
+     8
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2015-12",
+     "Aakash Bhairab - Vol. 34, No. 3 - Mangsir-Poush 2072 (December 2015-January 2016)",
+     "2015",
+     8
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00004",
+     "Il Popolo Romano 1890 00004",
+     "1890",
+     4
+    ],
+    [
+     "toronto",
+     "DBP_1912060501",
+     "Didsbury pioneer (1912-06-05)",
+     "1912",
+     8
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2022-12",
+     "Inzozi - December 2022-February 2023",
+     "2022",
+     92
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247078_mpeg21",
+     "Amsterdamse courant 03-01-1811",
+     "1811",
+     8
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172587_mpeg21",
+     "Vriesche courant 21-06-1806",
+     "1806",
+     4
+    ],
+    [
+     "toronto",
+     "DBP_1912061201",
+     "Didsbury pioneer (1912-06-12)",
+     "1912",
+     8
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-02",
+     "Prime - February 2017",
+     "2017",
+     116
+    ],
+    [
+     "la-jornada",
+     "la-jornada-11",
+     "La Jornada. Edición № 11 de 23 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1974JordanArabic",
+     "Akhbar Al-Usbo , 1974, Jordan, Arabic",
+     "",
+     20
+    ],
+    [
+     "toronto",
+     "DBP_1912061901",
+     "Didsbury pioneer (1912-06-19)",
+     "1912",
+     8
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-12",
+     "Fulcrum - Edition 12 - March 2024",
+     "2024",
+     68
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1926JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1926, Jordan, Arabic",
+     "",
+     5
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937070501",
+     "North China Daily News - 1937-07-05",
+     "1937",
+     16
+    ],
+    [
+     "toronto",
+     "DBP_1912062601",
+     "Didsbury pioneer (1912-06-26)",
+     "1912",
+     8
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-85",
+     "flysolomons - Issue 85 (2023)",
+     "2023",
+     27
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_008",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 8",
+     "1894",
+     4
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.04",
+     "臺灣日日新報 1932.01.04",
+     "1932",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912070301",
+     "Didsbury pioneer (1912-07-03)",
+     "1912",
+     8
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no11",
+     "Lachyn No. 11 (September 2015)",
+     "2015",
+     60
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-05",
+     "20 Minutes Edition France 2012-01-05",
+     "2012",
+     16
+    ],
+    [
+     "toronto",
+     "DBP_1912071001",
+     "Didsbury pioneer (1912-07-10)",
+     "1912",
+     8
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2016-1",
+     "Uzbekistan Airways Inflight Magazine - No. 1, 2016",
+     "2016",
+     148
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00005",
+     "Il Popolo Romano 1890 00005",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247079_mpeg21",
+     "Amsterdamse courant 05-01-1811",
+     "1811",
+     6
+    ],
+    [
+     "toronto",
+     "DBP_1912071701",
+     "Didsbury pioneer (1912-07-17)",
+     "1912",
+     8
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2021-05",
+     "Tengri - May-June 2021 - No. 91",
+     "2021",
+     72
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172588_mpeg21",
+     "Vriesche courant 24-06-1806",
+     "1806",
+     2
+    ],
+    [
+     "la-jornada",
+     "la-jornada-12",
+     "La Jornada. Edición № 12 de 24 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912072401",
+     "Didsbury pioneer (1912-07-24)",
+     "1912",
+     8
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2015-01",
+     "Inflight Magazine - 2015 - Issue 01",
+     "2015",
+     64
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1902_n004_dec",
+     "La belga sonorilo - Numero 004, Decembro (1902)",
+     "",
+     12
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2016-01",
+     "Aakash Bhairab - Vol. 34, No. 4 - Magh-Falgun 2072 (January-February 2016)",
+     "2016",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912073101",
+     "Didsbury pioneer (1912-07-31)",
+     "1912",
+     8
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2018-05",
+     "Altitude - May-June 2018",
+     "2018",
+     51
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2023-03",
+     "Inzozi - March-May 2023",
+     "2023",
+     92
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-03",
+     "Prime - March 2017",
+     "2017",
+     120
+    ],
+    [
+     "toronto",
+     "DBP_1912080701",
+     "Didsbury pioneer (1912-08-07)",
+     "1912",
+     8
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-atlas-news-18",
+     "Atlas News - No. 18 - February 2006",
+     "2006",
+     2
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-13",
+     "Fulcrum - Edition 13 - August 2024",
+     "2024",
+     68
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-86",
+     "flysolomons - Issue 86 (2023)",
+     "2023",
+     27
+    ],
+    [
+     "toronto",
+     "DBP_1912081401",
+     "Didsbury pioneer (1912-08-14)",
+     "1912",
+     8
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-express-alyssa-57",
+     "Alyssa - Winter 2022/23 - No. 57",
+     "2022",
+     64
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no12",
+     "Lachyn No. 12 (December 2015)",
+     "2015",
+     54
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2016-2",
+     "Uzbekistan Airways Inflight Magazine - No. 2, 2016",
+     "2016",
+     148
+    ],
+    [
+     "toronto",
+     "DBP_1912082101",
+     "Didsbury pioneer (1912-08-21)",
+     "1912",
+     8
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2022-q4",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q4 2022",
+     "2022",
+     29
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2021-07",
+     "Tengri - July-August 2021 - No. 92",
+     "2021",
+     76
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2015-02",
+     "Inflight Magazine - 2015 - Issue 02",
+     "2015",
+     64
+    ],
+    [
+     "toronto",
+     "DBP_1912082801",
+     "Didsbury pioneer (1912-08-28)",
+     "1912",
+     8
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.06.28e",
+     "朝鮮日報 1920.06.28e",
+     "1920",
+     4
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2018-07",
+     "Altitude - July-August 2018",
+     "2018",
+     100
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1975JordanArabic",
+     "Akhbar Al-Usbo , 1975, Jordan, Arabic",
+     "",
+     16
+    ],
+    [
+     "toronto",
+     "DBP_1912090401",
+     "Didsbury pioneer (1912-09-04)",
+     "1912",
+     8
+    ],
+    [
+     "pictorial-korea",
+     "democratic-peoples-republic-of-korea-no.9-2016",
+     "Pictorial ʺKOREAʺ / Democratic Peopleʼs Republic of Korea No.9, 2016 (728)",
+     "2016",
+     23
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1927JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1927, Jordan, Arabic",
+     "",
+     7
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937070601",
+     "North China Daily News - 1937-07-06",
+     "1937",
+     18
+    ],
+    [
+     "toronto",
+     "DBP_1912091101",
+     "Didsbury pioneer (1912-09-11)",
+     "1912",
+     8
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-19",
+     "Twiga - October-December 2023 - Issue 19",
+     "2023",
+     68
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_011",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 11",
+     "1894",
+     4
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.05",
+     "臺灣日日新報 1932.01.05",
+     "1932",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912091801",
+     "Didsbury pioneer (1912-09-18)",
+     "1912",
+     8
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2024-01",
+     "Nkwazi - January-February 2024 - Issue 67",
+     "2024",
+     100
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-06",
+     "20 Minutes Edition France 2012-01-06",
+     "2012",
+     16
+    ],
+    [
+     "toronto",
+     "DBP_1912092501",
+     "Didsbury pioneer (1912-09-25)",
+     "1912",
+     8
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-165",
+     "Austral - October-November 2024 - No. 165",
+     "2024",
+     100
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00006",
+     "Il Popolo Romano 1890 00006",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247080_mpeg21",
+     "Amsterdamse courant 08-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "toronto",
+     "DBP_1912100201",
+     "Didsbury pioneer (1912-10-02)",
+     "1912",
+     8
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD16",
+     "Revista Crónicas de la Diversidad N.º 16 – Abril 2021",
+     "",
+     60
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172589_mpeg21",
+     "Vriesche courant 26-06-1806",
+     "1806",
+     2
+    ],
+    [
+     "la-jornada",
+     "la-jornada-13",
+     "La Jornada. Edición № 13 de 25 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912100901",
+     "Didsbury pioneer (1912-10-09)",
+     "1912",
+     8
+    ],
+    [
+     "insurgencia-pmt",
+     "1976-revista-011",
+     "1976 - Insurgencia Popular 11 - Abril",
+     "1976",
+     10
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n005_jan",
+     "La belga sonorilo - Numero 005, Januaro (1903)",
+     "",
+     12
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2016-03",
+     "Aakash Bhairab - Vol. 34, No. 5 - Chaitra-Baishakh 2072-2073 (March-April 2016)",
+     "2016",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912101601",
+     "Didsbury pioneer (1912-10-16)",
+     "1912",
+     8
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2014-07",
+     "Caribbean Beat - July/August 2014 - No. 128",
+     "2014",
+     124
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2023-06",
+     "Inzozi - June-August 2023",
+     "2023",
+     96
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-04",
+     "Prime - April 2017",
+     "2017",
+     112
+    ],
+    [
+     "toronto",
+     "DBP_1912102301",
+     "Didsbury pioneer (1912-10-23)",
+     "1912",
+     8
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_006",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 6",
+     "1894",
+     4
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-14",
+     "Fulcrum - Vol. 1 Issue 4 - Vol. 1 No. 4",
+     "2021",
+     64
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-87",
+     "flysolomons - Issue 87 (2023)",
+     "2023",
+     27
+    ],
+    [
+     "toronto",
+     "DBP_1912103001",
+     "Didsbury pioneer (1912-10-30)",
+     "1912",
+     8
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-04",
+     "20 Minutes Edition France 2012-01-04",
+     "2012",
+     16
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no13",
+     "Lachyn No. 13 (January 2016)",
+     "2016",
+     44
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2016-3",
+     "Uzbekistan Airways Inflight Magazine - No. 3, 2016",
+     "2016",
+     148
+    ],
+    [
+     "toronto",
+     "DBP_1912110601",
+     "Didsbury pioneer (1912-11-06)",
+     "1912",
+     8
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_012_0557",
+     "هفته‌نامه نسیم جنوب، سال دوازدهم، شماره ۵۵۷، ۱۸ مرداد ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2021-09",
+     "Tengri - September-October 2021 - No. 93",
+     "2021",
+     76
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2016-01",
+     "Inflight Magazine - 2016 - Issue 01",
+     "2016",
+     64
+    ],
+    [
+     "toronto",
+     "DBP_1912111301",
+     "Didsbury pioneer (1912-11-13)",
+     "1912",
+     8
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-195",
+     "Msafiri - February-March 2026 - Issue 195",
+     "2026",
+     84
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2018-09",
+     "Altitude - September-October 2018",
+     "2018",
+     102
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1976JordanArabic",
+     "Akhbar Al-Usbo , 1976, Jordan, Arabic",
+     "",
+     16
+    ],
+    [
+     "toronto",
+     "DBP_1912112001",
+     "Didsbury pioneer (1912-11-20)",
+     "1912",
+     8
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665867_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 20-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1928JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1928, Jordan, Arabic",
+     "",
+     10
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1937070701",
+     "North China Daily News - 1937-07-07",
+     "1937",
+     16
+    ],
+    [
+     "toronto",
+     "DBP_1912112701",
+     "Didsbury pioneer (1912-11-27)",
+     "1912",
+     8
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39526-1.pdf",
+     "Газета Слонімская, 26 (26) 1997",
+     "",
+     8
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1894_012",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1894, nr 12",
+     "1894",
+     4
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1932.01.06",
+     "臺灣日日新報 1932.01.06",
+     "1932",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912120401",
+     "Didsbury pioneer (1912-12-04)",
+     "1912",
+     8
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "buuu-u-1964-nprr",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-01-09",
+     "20 Minutes Edition France 2012-01-09",
+     "2012",
+     16
+    ],
+    [
+     "toronto",
+     "DBP_1912121101",
+     "Didsbury pioneer (1912-12-11)",
+     "1912",
+     8
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20021006",
+     "HAMNET Bulletin 2002-10-06",
+     "2002",
+     4
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1890_00007",
+     "Il Popolo Romano 1890 00007",
+     "1890",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247081_mpeg21",
+     "Amsterdamse courant 10-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "toronto",
+     "DBP_1912121801",
+     "Didsbury pioneer (1912-12-18)",
+     "1912",
+     8
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331941_mpeg21",
+     "De Curaçaosche courant 11-07-1846",
+     "1846",
+     4
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172590_mpeg21",
+     "Vriesche courant 28-06-1806",
+     "1806",
+     4
+    ],
+    [
+     "la-jornada",
+     "la-jornada-14",
+     "La Jornada. Edición № 14 de 27 de julio de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1912122401",
+     "Didsbury pioneer (1912-12-24)",
+     "1912",
+     8
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1942.01.24",
+     "華僑報 (澳門) 1942.01.24",
+     "1942",
+     4
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n006_feb",
+     "La belga sonorilo - Numero 006, Februaro (1903)",
+     "",
+     16
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2016-05",
+     "Aakash Bhairab - Vol. 34, No. 6 - Jestha-Aashadh 2073 (May-June 2016)",
+     "2016",
+     8
+    ],
+    [
+     "toronto",
+     "DBP_1913010201",
+     "Didsbury pioneer (1913-01-02)",
+     "1913",
+     6
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570819",
+     "Diario La Prensa 18570819",
+     "1857",
+     4
+    ],
+    [
+     "rwandair-inflight",
+     "rwandair-inzozi-2023-09",
+     "Inzozi - September-November 2023",
+     "2023",
+     92
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2017-05",
+     "Prime - May 2017",
+     "2017",
+     118
+    ],
+    [
+     "toronto",
+     "DBP_1913010801",
+     "Didsbury pioneer (1913-01-08)",
+     "1913",
+     8
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.09.1-2",
+     "Il Corriere della Somalia del 1-2 settembre 1950",
+     "1950",
+     8
+    ],
+    [
+     "ibom-air-inflight",
+     "ibom-air-fulcrum-15",
+     "Fulcrum - Edition 15 - March 2025",
+     "2025",
+     68
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-flysolomons-88",
+     "flysolomons - Issue 88 (2024)",
+     "2024",
+     27
+    ],
+    [
+     "toronto",
+     "DBP_1913011501",
+     "Didsbury pioneer (1913-01-15)",
+     "1913",
+     8
+    ],
+    [
+     "nz-beekeeping",
+     "1916_06_nzbkpr",
+     "NZ Beekeeper magazine - June 1916",
+     "1916",
+     36
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no14",
+     "Lachyn No. 14 (July 2016)",
+     "2016",
+     48
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2016-4",
+     "Uzbekistan Airways Inflight Magazine - No. 4, 2016",
+     "2016",
+     148
+    ],
+    [
+     "toronto",
+     "DBP_1913012201",
+     "Didsbury pioneer (1913-01-22)",
+     "1913",
+     8
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2007-vol4-ar",
+     "Wings of Oman (Arabic edition) - Volume 4, 2007",
+     "2007",
+     34
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2021-11",
+     "Tengri - November-December 2021 - No. 94",
+     "2021",
+     81
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-inflight-2017-01",
+     "Inflight Magazine - 2017 - Issue 01",
+     "2017",
+     68
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -47633,6 +48620,10 @@
   "11579579-0001": 1798308869,
   "ms-11.-board-of-war-to-bostick": 1798308869,
   "micro_IA41152851_0014": 1798308869,
-  "bertozzi-5-prot-k-famiglie-nobili": 1798308869
+  "bertozzi-5-prot-k-famiglie-nobili": 1798308869,
+  "jwm-bound-1874": 1798309782,
+  "jwm-bound-1875": 1798309782,
+  "jwm-bound-1876": 1798309782,
+  "jwm-bound-1877": 1798309782
  }
 }
