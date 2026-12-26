@@ -1220,5 +1220,98 @@
     "count": 2046,
     "total": 2046,
     "updated": "2026-12-26"
+  },
+  "victoriadailytimes": {
+    "count": 28564,
+    "total": 28564,
+    "seconds": 64.439,
+    "updated": "2026-12-26"
+  },
+  "loc-congressional-research-service": {
+    "count": 15526,
+    "total": 15526,
+    "seconds": 45.651,
+    "updated": "2026-12-26"
+  },
+  "gazette-of-the-united-states": {
+    "count": 2080,
+    "total": 2080,
+    "seconds": 9.623,
+    "updated": "2026-12-26"
+  },
+  "rajasthan-gazette": {
+    "count": 8459,
+    "total": 8459,
+    "seconds": 17.842,
+    "updated": "2026-12-26"
+  },
+  "palestine-bulletin": {
+    "count": 102,
+    "total": 102,
+    "seconds": 2.723,
+    "updated": "2026-12-26"
+  },
+  "sindh-library": {
+    "count": 1280,
+    "total": 1280,
+    "seconds": 4.529,
+    "updated": "2026-12-26"
+  },
+  "Australian_Womens_Weekly": {
+    "count": 1851,
+    "total": 1851,
+    "seconds": 2.82,
+    "updated": "2026-12-26"
+  },
+  "oman-air-inflight": {
+    "count": 217,
+    "total": 217,
+    "seconds": 1.618,
+    "updated": "2026-12-26"
+  },
+  "boletinoficialdelarepublicaargentina": {
+    "count": 56316,
+    "total": 56316,
+    "updated": "2026-12-26"
+  },
+  "boletin-historico-ejercito-uruguay": {
+    "count": 111,
+    "total": 111,
+    "updated": "2026-12-26"
+  },
+  "jcbcuba": {
+    "count": 37,
+    "total": 37,
+    "updated": "2026-12-26"
+  },
+  "ethiopian-monarchist-archive": {
+    "count": 50,
+    "total": 50,
+    "updated": "2026-12-26"
+  },
+  "fbis-reports-sub-saharan-africa": {
+    "count": 127,
+    "total": 127,
+    "updated": "2026-12-26"
+  },
+  "oeuvresecritesducheickmisbahouwaguebaraouelimali": {
+    "count": 7,
+    "total": 7,
+    "updated": "2026-12-26"
+  },
+  "diario-de-lisboa": {
+    "count": 30081,
+    "total": 30081,
+    "updated": "2026-12-26"
+  },
+  "DiarioDeValencia": {
+    "count": 5072,
+    "total": 5072,
+    "updated": "2026-12-26"
+  },
+  "gazeta-krakowska": {
+    "count": 3541,
+    "total": 3541,
+    "updated": "2026-12-26"
   }
 }
