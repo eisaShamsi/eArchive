@@ -24100,6 +24100,167 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-81",
+   "volumes": [
+    [
+     "memoriaestatisticadobrasil",
+     "11resumo1943",
+     "Comércio Exterior do Brasil Resumo Mensal Janeiro a Novembro 1943-1945",
+     "1947",
+     44
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_11537065_000",
+     "[Mishneh torah] : [sefer zemanim]",
+     "2026",
+     132
+    ],
+    [
+     "fbis-reports-western-europe",
+     "micro_IA41152803_0514",
+     "FBIS Daily Report: Western Europe, Tables of Contents, May 1986",
+     "1986",
+     42
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1921193604",
+     "Bibliografía Cubana 1933-1936",
+     "1979",
+     171
+    ],
+    [
+     "bplscarwm",
+     "accountofshoessu00newh",
+     "Account of shoes and supplies supplied to the regiment signed by George P. Frost [manuscript]",
+     "1780",
+     2
+    ],
+    [
+     "kashijangamwadimath",
+     "854_yvir-shaivachar-kaushtubh-diksha-svarupa-nirupanam-kannada-manuscript-jangamwadi-math-collection_",
+     "Vir Shaivachar Kaushtubh Diksha Svarupa Nirupanam Kannada Manuscript Jangamwadi Math Collection",
+     "",
+     286
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsumma1937bank",
+     "Statistical summary 1937",
+     "1937",
+     270
+    ],
+    [
+     "giuseppe-grosso-library",
+     "a-strange-alliance",
+     "A strange alliance",
+     "2021",
+     65
+    ],
+    [
+     "libraryofvirginia",
+     "1933ThePeanut",
+     "Peanut, The 1933",
+     "1933",
+     60
+    ],
+    [
+     "nationallibraryofscotland",
+     "abhanrhaigbladha00ferg",
+     "A' Bhan-Rh aig Bl an Adhall [sic] = Prize Gaelic poems of Athol Gathering : 1844 and 1845",
+     "1845",
+     16
+    ],
+    [
+     "duke_libraries",
+     "20jahresm01rose_0",
+     "20 Jahre S. M.",
+     "1909",
+     140
+    ],
+    [
+     "thomasfisherarabic",
+     "ajubahalmufayyid00unse",
+     "Ajubah al-mufayyid ala asailah al-adidah",
+     "",
+     68
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1646",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 064-084, April 1979",
+     "1979",
+     58
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.17",
+     "民報 1945.10.17",
+     "1945",
+     2
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue0110181ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     8
+    ],
+    [
+     "jpn-brochures",
+     "01501-1003",
+     "びゅう 東北・信越 発 TYO東京・横浜 2021/10/01 から 22/03/30まで",
+     "2021",
+     24
+    ],
+    [
+     "africanlibraries",
+     "aardrijkskundeen00cbor",
+     "Aardrijkskunde en Geschiedenis van den Oranje Vrijstaat",
+     "1892",
+     138
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104394-346",
+     "Tuhfet ül-kibar fi esfar il-bihar",
+     "1141",
+     181
+    ],
+    [
+     "dulturk",
+     "akvamcihan0001ah",
+     "Akvam-? cihan /",
+     "1913",
+     108
+    ],
+    [
+     "osulotbc",
+     "altnglatalantaro008800",
+     "Altın gölü, Atalanta : roman",
+     "1911",
+     966
+    ],
+    [
+     "libraryofcongress_southasia",
+     "balabodhasikshak00mort",
+     "Bālabodha sikshaka / jise Pādarī Ovena Sāheba ke ājñānusāra Munaśī Jārja Ḍagalasa Mohana Lāla Masīhī ne Aṅgrezī se Hindī bhāshā meṃ ulathā kiyā.",
+     "1855",
+     156
+    ],
+    [
+     "statelibraryofqueensland",
+     "99HomesForEverydayQueenslanders",
+     "99 Homes For Everyday Queenslanders",
+     "1939",
+     144
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -24326,6 +24487,8 @@
   "ArleyCharlotte": 1798249783,
   "McGillLibrary-103416-269": 1798249783,
   "ms-103.-smith-f.-to-spalding-ph.": 1798249783,
-  "0009-petre-ispirescu-zina-zinelor-1966": 1798249783
+  "0009-petre-ispirescu-zina-zinelor-1966": 1798249783,
+  "1e12f0e4-e199-419d-a491-61132e8c3012": 1798252235,
+  "1890-1895-leis-decretos-e-resolucoes-tomo-1": 1798252235
  }
 }
