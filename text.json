@@ -51856,6 +51856,881 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-137",
+   "volumes": [
+    [
+     "booksbylanguage_french",
+     "0-desplaces-laurent-benoit-essai-critique-histoire-des-ordres-slj-et-ndmc-1775",
+     "0 DESPLACES Laurent Benoit Essai Critique Histoire Des Ordres SLJ Et NDMC 177",
+     "1775",
+     100
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n016_dec",
+     "La belga sonorilo - Numero 016, Decembro (1903)",
+     "",
+     16
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.05.17",
+     "申報 1872.05.17",
+     "1872",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19191120",
+     "Delia Times (1919-11-20)",
+     "1919",
+     8
+    ],
+    [
+     "booksbylanguage_french",
+     "0-france-algeerie-cinquante-ans-dhistoires-secre-etes-luxlib",
+     "France Algeěrie Cinquante Ans D’histoires Secre Ětes Luxlib",
+     "",
+     311
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2018-03",
+     "Aakash Bhairab - Vol. 36, No. 5 - Chaitra-Baisakh 2074-2075 (March-April 2018)",
+     "2018",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110713_metro_br_metro-curitiba",
+     "Metro Brazil - Metro Curitiba - 2011-07-13",
+     "2011",
+     16
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-13-08-2026",
+     "Star of Mysore Newspaper All Editions 13-08-2026",
+     "2026",
+     12
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2021-12",
+     "Altitude - Winter 2021-2022",
+     "2021",
+     51
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2006-02",
+     "Taiwan Panorama 台灣光華 - February 2006 - Vol. 31 No. 2",
+     "2006",
+     127
+    ],
+    [
+     "al-rai-user-uploads",
+     "AlRai1984JordanArabic",
+     "Al-Rai , 1984, Jordan, Arabic",
+     "",
+     26
+    ],
+    [
+     "booksbylanguage_french",
+     "0-kohnert-2020.-brexit-canzuk.-french",
+     "L'impact socio-économique du Brexit sur CANZUK et l'Anglosphère lors de la pandémie COVID-19 : Le cas du Canada, de l'Australie et de la Nouvelle-Zélande",
+     "2021",
+     26
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2018-04",
+     "Prime - April 2018",
+     "2018",
+     120
+    ],
+    [
+     "annahar-user-uploads",
+     "Annahar1988LebanonArabic",
+     "Annahar , 1988, Lebanon, Arabic",
+     "",
+     10
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010247089_mpeg21",
+     "Amsterdamse courant 29-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "booksbylanguage_french",
+     "0-kohnert-2020.-brexit-corona-africa.-french",
+     "L'impact du Brexit sur l'Afrique en période de crise Corona: le cas de l'Afrique du Sud, du Nigeria, du Ghana et du Kenya",
+     "",
+     24
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-solomons-67",
+     "Solomons - Issue 67 (2014)",
+     "2014",
+     56
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010172598_mpeg21",
+     "Vriesche courant 17-07-1806",
+     "1806",
+     2
+    ],
+    [
+     "la-jornada",
+     "la-jornada-42",
+     "La Jornada. Edición № 42 de 1 de septiembre de 1936.",
+     "1936",
+     8
+    ],
+    [
+     "booksbylanguage_french",
+     "0-vm-2010-02-12-a-00-canisy-kergorlay",
+     "Questions troublantes: Château de Canisy, lieu français affiché de rencontres et réunions du mondialisme anglo-saxon: Quels liens avec le Dominicain Pierre-Marie (Geoffroy de Kergorlay), l'homme qui, en dépit des FAITS aujourd’hui",
+     "",
+     74
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no3",
+     "Lachyn No. 3 (May 2013)",
+     "2013",
+     60
+    ],
+    [
+     "akhbar-al-usbo-user-uploads",
+     "AkhbarAlUsbo1985JordanArabic",
+     "Akhbar Al-Usbo , 1985, Jordan, Arabic",
+     "",
+     32
+    ],
+    [
+     "al-jareedeh-al-rasmiyah-user-uploads",
+     "AlJareedehAlRasmiyah1947JordanArabic",
+     "Al-Jareedeh Al-Rasmiyah , 1947, Jordan, Arabic",
+     "",
+     14
+    ],
+    [
+     "booksbylanguage_french",
+     "0.-mercator-11e-edition",
+     "Mercator 11e Ed.",
+     "",
+     1042
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2022-05",
+     "Uzbekistan Airways Inflight Magazine - May 2022 - No. 1",
+     "2022",
+     36
+    ],
+    [
+     "lshtmlibrary",
+     "b21351661",
+     "Public health [electronic resource] : to which is added a short paper containing hints to the medical officers of the Arctic expedition under Captain Nares, as to experiments in diet and body-temperature in the polar regions",
+     "1876",
+     104
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001931507-361490",
+     "隸篇 十五卷續十五卷再續十五卷 第4冊",
+     "1838",
+     70
+    ],
+    [
+     "booksbylanguage_french",
+     "0.-societe-economie-et-civilisation-emsha",
+     "Société, Économie Et Civilisation",
+     "",
+     1444
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2023-11",
+     "Tengri - November-December 2023 - No. 106",
+     "2023",
+     79
+    ],
+    [
+     "nationallibraryofscotland",
+     "abstractsofproce03geol",
+     "Abstracts of the proceedings of the Geological Society of London",
+     "1952",
+     14
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0014",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 14, 20 January 1978",
+     "1978",
+     37
+    ],
+    [
+     "booksbylanguage_french",
+     "00-1975-plasma-de-quinton-l-eau-de-mer-agua-de-mar-dictionnaire-vidal-1975-louis-vidal",
+     "1975 - PLASMA DE QUINTON - L' Eau de Mer - Agua de Mar - Dictionnaire Vidal 1975 - Louis Vidal - Dictionnaire de Spécialités Pharmaceutiques.",
+     "1975",
+     52
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-island-skies-2026-01",
+     "Island Skies - 2026 - Issue 01",
+     "2026",
+     72
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1200",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 116, 17 June 1987",
+     "1987",
+     47
+    ],
+    [
+     "arabicislamicbookscollection",
+     "ahsanul-qisas",
+     "أحسن القصص",
+     "",
+     469
+    ],
+    [
+     "booksbylanguage_french",
+     "00-outils-qualite-amelioration-34-fiches",
+     "00 Outils Qualité Amélioration 34 Fiches",
+     "2026",
+     35
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-safar-flyer-32",
+     "Safar Flyer Newsletter - No. 32 - Spring 2009",
+     "2009",
+     2
+    ],
+    [
+     "jcbmexicoincunables",
+     "colloquiosdelapa00gaon",
+     "Colloquios de la paz, y tranquilidad christiana, en lengua mexicana",
+     "1582",
+     280
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73978",
+     "Near East/North Africa Report No. 2005",
+     "1979",
+     71
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-la-gazelle-2012-10",
+     "La Gazelle - October-December 2012 - No. 50",
+     "2012",
+     132
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-12-15",
+     "The Japan Times 1865.12.15",
+     "1865",
+     4
+    ],
+    [
+     "sindh-library",
+     "san2020-109",
+     "لاکو ڦلاڻي (ٻارن لاءِ ناول)",
+     "1982",
+     118
+    ],
+    [
+     "booksbylanguage_french",
+     "00-travaux-de-galerie",
+     "00 Travaux De Galerie",
+     "2000",
+     7
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2024-q1",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q1 2024",
+     "2024",
+     20
+    ],
+    [
+     "canadianpamphlets",
+     "acadiaplayinfive00ingr",
+     "Acadia : a play in five acts",
+     "1920",
+     24
+    ],
+    [
+     "universityofglasgow",
+     "b21449351",
+     "List of the fellows, members, extra-licentiates and licentiates of the Royal College of Physicians of London [electronic resource]",
+     "1877",
+     240
+    ],
+    [
+     "booksbylanguage_french",
+     "00.-documents-et-ressources-retenus-pour-analyse",
+     "Liste de Documents Et Ressources Retenus Pour Analyse, Cycle gouvernance Culturelle, Undercurrents",
+     "",
+     1
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.07.03e",
+     "朝鮮日報 1920.07.03e",
+     "1920",
+     4
+    ],
+    [
+     "ubclibrary",
+     "abrahamlincolnp02sand",
+     "Abraham Lincoln; the prairie years. --",
+     "1926",
+     524
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1816-17_Funes_A725.01",
+     "Funes",
+     "1816",
+     401
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-24",
+     "Twiga - January-March 2025 - Issue 24",
+     "2025",
+     76
+    ],
+    [
+     "uconn_libraries",
+     "aaronjudaht00guts",
+     "Aaron Lopez and Judah Touro : a refugee and a son of a refugee",
+     "1939",
+     146
+    ],
+    [
+     "duke_libraries",
+     "abcvomsteinderwe141duke",
+     "A. B. C. vom Stein der Weisen",
+     "1778",
+     1316
+    ],
+    [
+     "booksbylanguage_french",
+     "0000008_202407",
+     "0000008",
+     "2024",
+     1
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2024-11",
+     "Nkwazi - November-December 2024 - Issue 72",
+     "2024",
+     124
+    ],
+    [
+     "lincolncollection",
+     "1864election1864linc_3",
+     "The 1864 election",
+     "1864",
+     14
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-95-118.52",
+     "Pension Benefit Guaranty Corporation (PBGC): A Primer (95-118, v52, September 2, 2026)",
+     "2026",
+     34
+    ],
+    [
+     "booksbylanguage_french",
+     "000228-francois-jollivet-castelot-comment-on-devient-alchimiste",
+     "François Jollivet Castelot Comment On Devient Alchimiste",
+     "",
+     443
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-80",
+     "Austral - July-August 2010 - No. 80",
+     "2010",
+     77
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_01_02_1947",
+     "The Australian Women's Weekly 01-02-1947",
+     "1947",
+     40
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00377",
+     "Diário de Lisboa 1921-04-22: ano 1, n.º 14",
+     "1921",
+     8
+    ],
+    [
+     "booksbylanguage_french",
+     "001-2_202507",
+     "185 citations et pensées positives",
+     "2025",
+     82
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD21",
+     "Revista Crónicas de la Diversidad N.º 21 – Setiembre 2021",
+     "",
+     34
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1858",
+     "The Sydney Morning Herald 01-01-1858",
+     "1858",
+     8
+    ],
+    [
+     "booksbylanguage_french",
+     "001-372",
+     "001 372",
+     "",
+     372
+    ],
+    [
+     "insurgencia-pmt",
+     "1976-revista-016",
+     "1976 - Insurgencia Popular 16 - Junio",
+     "1976",
+     8
+    ],
+    [
+     "booksbylanguage_french",
+     "001-le-foot-le-quotidien-du-foot-2009.10.13",
+     "001 Le Foot Le Quotidien Du Foot 2009.10.13",
+     "2025",
+     24
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2015-05",
+     "Caribbean Beat - May/June 2015 - No. 133",
+     "2015",
+     100
+    ],
+    [
+     "booksbylanguage_french",
+     "001-normandy-1944-osprey-campaign",
+     "001 Normandie 1944",
+     "1990",
+     88
+    ],
+    [
+     "bataviasche-courant-user-uploads",
+     "ddd_010996893_mpeg21",
+     "Bataviasche courant 23-11-1816",
+     "1816",
+     6
+    ],
+    [
+     "booksbylanguage_french",
+     "0012.-comment-jai-ete-guide-smaoui-mohamed-tijani",
+     "0012. Comment J'ai Été Guidé Smaoui Mohamed Tijani ثم اهتديت باللغة الفرنسية التيجاني السماوي",
+     "",
+     312
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1983-02-18",
+     "Al Fajr – Jerusalem Palestinian Weekly: February 18, 1983 (no. 146)",
+     "1983",
+     15
+    ],
+    [
+     "booksbylanguage_french",
+     "0017.-usul-ul-kafi-vol-2-2",
+     "0017. Usul Ul Kafi Vol 2 أصول الكافي باللغة الفرنسية ج 2",
+     "",
+     370
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-06-28_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-06-28, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "booksbylanguage_french",
+     "0018.-usul-ul-kafi-vol-3-3",
+     "0018. Usul Ul Kafi Vol 3 أصول الكافي باللغة الفرنسية ج 3",
+     "",
+     347
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1942.01.25",
+     "華僑報 (澳門) 1942.01.25",
+     "1942",
+     4
+    ],
+    [
+     "booksbylanguage_french",
+     "0019.-bihar-al-anwar-volume-1-1",
+     "0019. Bihar Al Anwar Volume 1 بحار الأنوار باللغة الفرنسية ج 1",
+     "",
+     115
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570820",
+     "Diario La Prensa 18570820",
+     "1857",
+     4
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-105264-421",
+     "Uṣūl al-tarākib [manuscript]",
+     "1026",
+     968
+    ],
+    [
+     "brasiliana",
+     "1545-5226-2-pb",
+     "Como se Faz um Herói",
+     "2015",
+     18
+    ],
+    [
+     "booksbylanguage_french",
+     "001_20221230",
+     "001",
+     "2022",
+     449
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.09.18-23",
+     "Il Corriere della Somalia del 18-23 settembre 1950",
+     "1950",
+     30
+    ],
+    [
+     "biblioteca-pentru-toti",
+     "0029-soarele-in-balta-sau-aventurile-sahului.-divanul-persian",
+     "r 0029 Soarele în baltă sau Aventurile șahului. Divanul persian",
+     "1960",
+     273
+    ],
+    [
+     "booksbylanguage_french",
+     "0020.-bihar-al-anwar-volume-2-2",
+     "0020. Bihar Al Anwar Volume 2 بحار الأنوار باللغة الفرنسية ج 2",
+     "",
+     464
+    ],
+    [
+     "nz-beekeeping",
+     "1916_08_nzbkpr",
+     "NZ Beekeeper magazine - August 1916",
+     "1916",
+     20
+    ],
+    [
+     "indian-muslim-library",
+     "comparative-politics-and-international-studies-series.-jaffrelot-christophe-loue",
+     "Pan Islamic Connections: Transnational Networks Between South Asia And The Gulf",
+     "2018",
+     322
+    ],
+    [
+     "bplscerex",
+     "womans-era-2.4",
+     "The woman's era, vol.2, no.4 (July, 1895)",
+     "1895",
+     20
+    ],
+    [
+     "booksbylanguage_french",
+     "0021.-bihar-al-anwar-volume-3-3",
+     "0021. Bihar Al Anwar Volume 3 بحار الأنوار باللغة الفرنسية ج 3",
+     "",
+     369
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2007-vol5-ar",
+     "Wings of Oman (Arabic edition) - Volume 5, 2007",
+     "2007",
+     34
+    ],
+    [
+     "palmleafmanuscripts",
+     "rasburmese24",
+     "[Sutavandanā]",
+     "1781",
+     18
+    ],
+    [
+     "unroralhistory",
+     "BenjaminThomas",
+     "Doing it for the Kids: An Interview with Thomas D. Benjamin",
+     "2017",
+     12
+    ],
+    [
+     "booksbylanguage_french",
+     "002615792",
+     "002615792",
+     "2025",
+     22
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110415_0028",
+     "Diario de Valencia 1911-04-15",
+     "1911",
+     4
+    ],
+    [
+     "japaneserarebooks",
+     "bumpgafu03kawa",
+     "Bumpō gafu",
+     "1811",
+     76
+    ],
+    [
+     "the-japan-weekly-mail-user-uploads",
+     "jwm-bound-1881.5-8",
+     "The Japan Weekly Mail 1881.5-8",
+     "1881",
+     532
+    ],
+    [
+     "booksbylanguage_french",
+     "002ChristophePetchanatzLeHeronVersionDu12Juin2014",
+     "002 Christophe Petchanatz, Le Héron, Version Du 12 Juin 2014",
+     "",
+     376
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol116no2aprjun1987",
+     "Philippine Journal of Science",
+     "1987",
+     154
+    ],
+    [
+     "bplmanuscriptcatalog",
+     "ms-110.-tiffany-to-triunfo",
+     "110 Tiffany-Triunfo",
+     "",
+     2092
+    ],
+    [
+     "pub_foreign-relations-of-the-united-states",
+     "foreignrelations0000unit_t6x7",
+     "Foreign relations of the United States",
+     "1861",
+     1034
+    ],
+    [
+     "booksbylanguage_french",
+     "003ChristophePetchanatzLeHronVersionDu28Juin2014",
+     "003 Christophe Petchanatz, Le Héron, Version Du 28 Juin 2014",
+     "2014",
+     403
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_53_October-December1972_4436",
+     "Mozambique Revolution Number: 53 [October - December 1972]",
+     "",
+     28
+    ],
+    [
+     "californiastatearchives",
+     "car_000307",
+     "CA State Photographic Album 6",
+     "1930",
+     362
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "BSG_2006_01_191_F137_156",
+     "Amendements au règlement de 1882.",
+     "1882",
+     40
+    ],
+    [
+     "booksbylanguage_french",
+     "006245-1-completo",
+     "1 Voyage pittoresque et historique au Brésil",
+     "1840",
+     119
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-06-12.supp",
+     "Vietnam Courier: June 12, 1967 (no. 114): Supplement: The Winter 1966–Spring 1967 Victory and Five Lessons Concerning the Conduct of Military Strategy",
+     "1967",
+     16
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_11542064_000",
+     "Pizmonim le-ʹsimḥat torah",
+     "2026",
+     26
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "3-episodios-do-rio",
+     "3 Episódios Do Rio",
+     "1965",
+     24
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2019.03.20",
+     "Haïti Liberté 12.37 (2019 mars 20-26)",
+     "",
+     20
+    ],
+    [
+     "persian-literature-gems",
+     "39534059-5e85-40cd-8a3e-7a31e5f7270a",
+     "بافت شناسی دکتر سلیمانی راد",
+     "",
+     322
+    ],
+    [
+     "newsletter-bulletin-de-l-institut-d-egypte",
+     "BIE-25-1942-1943",
+     "Vol 25: Bulletin de l'Institut d'Egypte (1942-1943)",
+     "1943",
+     190
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19300627",
+     "China Mail 1930-06-27",
+     "1930",
+     12
+    ],
+    [
+     "kashijangamwadimath",
+     "aagam-mimansa-by-dr.-rama-ghosh-79-shaiva-bharati-varanasi",
+     "Aagam Mimansa By Dr. Rama Ghosh # 79 Shaiva Bharati Varanasi",
+     "",
+     146
+    ],
+    [
+     "booksbylanguage_french",
+     "01-1929",
+     "Bulletin - Année 1929",
+     "1929",
+     1
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_035",
+     "Boletín Histórico del Ejército Uruguay 035",
+     "",
+     128
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "16relatriodacompa1863estr",
+     "16º Relatório Semestral da Directoria da Estrada de Ferro de D. Pedro II Lido em Sessão Ordinária de Assembléa Geral dos Accionistas de 25 de Julho de 1863",
+     "1928",
+     50
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010256629_mpeg21",
+     "Journal de La Haye 14-01-1842",
+     "1842",
+     4
+    ],
+    [
+     "booksbylanguage_french",
+     "01-1946",
+     "Informateur - Année 1946",
+     "1946",
+     1
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_019",
+     "Gazeta Krakowska. 1796, nr 19",
+     "1796",
+     8
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1970197001",
+     "Bibliografía Cubana 1970",
+     "1972",
+     212
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104399-284",
+     "Gülşen-i hulefa",
+     "1143",
+     282
+    ],
+    [
+     "booksbylanguage_french",
+     "01-1959",
+     "Notre ministère du Royaume - Année 1959 (Vol.2)",
+     "1959",
+     1
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-ii-nr.-29-19-ianuarie-1936",
+     "Romania Crestina Anul II, Nr. 29, 19 Ianuarie 1936",
+     "",
+     4
+    ],
+    [
+     "statelibraryofqueensland",
+     "AntarcticAndSouthernExploration",
+     "Antarctic And Southern Exploration and Discovery of New Guinea by Antonio de Abreu",
+     "1898",
+     23
+    ],
+    [
+     "bplscarwm",
+     "agreementrecomme00mass",
+     "Agreement recommending M. Maresquelles' process for boring cannon [manuscript]",
+     "1777",
+     4
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -52236,6 +53111,26 @@
   "01.EncyReligEthics.v1.AArt.Hastings.Selbie.1908.1": 1798310979,
   "01AvyayeeBhavaCompounds": 1798310979,
   "jwm-bound-1879.9-12": 1795805379,
-  "arg110": 1798313384
+  "arg110": 1798313384,
+  "0-ibn-al-khatib-final": 1798315999,
+  "00-tableau-a-completer-correction": 1798315999,
+  "0000000E_1225": 1798315999,
+  "koten-1354de31-0d49-75ba-a01d-5310be0a0a8d": 1798315999,
+  "22.Missal": 1798315999,
+  "23ChineseBlockPrintingx": 1798315999,
+  "bdrc-W1FEMC020426": 1798315999,
+  "matsunami-65d62099-8834-2188-459e-b743d35d441c": 1798315999,
+  "populationsc18000015unit": 1798315999,
+  "log1136roscius": 1798315999,
+  "1857-city-of-belleville-assessment-roll-baldwin-ward": 1798315999,
+  "micro_IA40242818_0020": 1798315999,
+  "ms-332-full": 1798315999,
+  "ddd_010482797_mpeg21": 1798315999,
+  "017harvardclassicstext_256_n": 1798315999,
+  "113.-giuseppe-rescigno-lo-stato-dell-arte-le-corporazioni-nel-regno-di-napoli-da": 1798315999,
+  "11757663-r-15-c-136": 1798315999,
+  "00TexteDeCandide": 1798315999,
+  "00analytics": 1798315999,
+  "bertozzi-6-prot-m-famiglie-nobili": 1798315999
  }
 }
