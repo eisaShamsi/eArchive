@@ -35980,6 +35980,426 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-115",
+   "volumes": [
+    [
+     "booksbylanguage_hindi",
+     "SP9906ParivartanByShriyutSudarshanAllahabad1937IndianPressLtd",
+     "SP 9906 Parivartan By Shriyut Sudarshan Allahabad 1937 Indian Press Ltd",
+     "",
+     74
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20011202",
+     "HAMNET Bulletin 2001-12-02",
+     "2001",
+     3
+    ],
+    [
+     "jcbmexicoincunables",
+     "arteydictionario00lagu",
+     "Arte y dictionario: con otras obras, en lengua Michuacana.",
+     "1574",
+     520
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73928",
+     "Near East/North Africa Report No. 2001",
+     "1979",
+     189
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SPANDAN24082013",
+     "SPANDAN",
+     "2010",
+     110
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331927_mpeg21",
+     "De Curaçaosche courant 04-04-1846",
+     "1846",
+     4
+    ],
+    [
+     "british-india-and-burma",
+     "1880-jusii-v09",
+     "Journal of the United Service Institution of India Volumes 9-10, 1880-81",
+     "1880",
+     717
+    ],
+    [
+     "journal-bbra",
+     "jasb-volume-12-for-1876-issue-no-34",
+     "Journal of the Bombay Branch of the Royal Asiatic Society, 12 - Issue 34",
+     "1876",
+     268
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SPVq_surya-puja-script-sharada-subject-surya-puja-incomplete-folios-mss-no.-42-altern",
+     "Surya Puja ( Script Sharada, Subject Surya Puja, Incomplete Folios), Mss No. 42 Alternate Upload With Alternate Naming Pt. Dina Nath Raina Collection",
+     "",
+     12
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-duty-free-2015-issue-12",
+     "Oman Air Inflight Duty Free - Issue 12",
+     "2015",
+     116
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1983-01-21",
+     "Al Fajr – Jerusalem Palestinian Weekly: January 21, 1983 (no. 142)",
+     "1983",
+     19
+    ],
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1895-04-01",
+     "Egyptian Gazette (1895-04-01)",
+     "1895",
+     6
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SRIJANYAATRAAMahendraBhatanagar",
+     "SRIJAN YAATRAA Mahendra Bhatanagar",
+     "2016",
+     150
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.06.12-17",
+     "Il Corriere della Somalia del 12-17 giugno 1950",
+     "1950",
+     24
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-11-17",
+     "The Japan Times 1865.11.17",
+     "1865",
+     6
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-06-24_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-06-24, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SRILAPRABHUPADA",
+     "SRILAPRABHUPADA",
+     "",
+     236
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2013.07.10",
+     "Haïti Liberté 6.52 (2013 juil 10-16)",
+     "",
+     20
+    ],
+    [
+     "sindh-library",
+     "san2020-105",
+     "راج گھاٽ تي چنڊ (شاعري) 2009ع",
+     "2009",
+     254
+    ],
+    [
+     "canadianpamphlets",
+     "58thregimentwest00reno",
+     "The 58th Regiment, Westmount Rifles, Canada Militia, 1914.",
+     "1970",
+     16
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SS201812001",
+     "स्‍वतंत्रता आन्‍दोलन के दौरान राष्‍ट्रभाषा के रूप में हिंदी का विकास",
+     "2018",
+     3
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1850.10.12",
+     "North China Herald 1850.10.12",
+     "1850",
+     4
+    ],
+    [
+     "universityofglasgow",
+     "b21449314",
+     "A list of the fellows, members, extra-licentiates and licentiates of the Royal College of Physicians of London [electronic resource]",
+     "1867",
+     76
+    ],
+    [
+     "ubclibrary",
+     "abendland00arco",
+     "Abendland",
+     "1920",
+     72
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SSCU_prashasta-pada-bhshyam-sanskrit-and-hindi-of-prashasta-padacharya-with-padartha-",
+     "Prashasta Pada Bhshyam ( Sanskrit And Hindi) Of Prashasta Padacharya With Padartha Dharma Sangraha And Nyaya Kandali Commentary Ed. By Pt. Sri Durgadhara Jha Sharma Sampurnanand",
+     "",
+     888
+    ],
+    [
+     "nz-beekeeping",
+     "1915_05_nzbkpr",
+     "NZ Beekeeper magazine - May 1915",
+     "1915",
+     20
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1812_Bibel_A815",
+     "Bibel",
+     "",
+     668
+    ],
+    [
+     "uconn_libraries",
+     "a_handbook_of_figure_skating_1900_00spri",
+     "A handbook of figure skating arranged for use on the ice / by George H. Browne.",
+     "1900",
+     140
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SSJan152",
+     "SS Jan 152",
+     "2015",
+     36
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18840623",
+     "Victoria Daily Times (1884-06-23)",
+     "1884",
+     4
+    ],
+    [
+     "duke_libraries",
+     "aarahkelekhesefa11casp",
+     "ʻAśarah kele khesef : asher heʻtaḳtim be-vate ʻeḳed ha-sefarim asher be-Oḳsford, Pariz, u-Minkhen ... / mi-kitve rabi Yosef Kaspi ; ... ṿe-hosafti ʻalehem heʻarot tiḳunim ṿe-tsiyunim ... Yitsḥaḳ ben Yosef Lasṭ.",
+     "1903",
+     266
+    ],
+    [
+     "lincolncollection",
+     "1864election1864linc_1",
+     "The 1864 election",
+     "1979",
+     10
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SSad_dharma-shastra-ka-itihas-part.-3-by-dr.-pandurang-vaman-kane-translated-by-arjun",
+     "Dharma Shastra Ka Itihas Part. 3 By Dr. Pandurang Vaman Kane Translated By Arjun Chaube Kashyapa 1975 Rajarshi Purushottamadas Tandan Hindi Bhavan Lucknow",
+     "",
+     652
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110330_0013",
+     "Diario de Valencia 1911-03-30",
+     "1911",
+     4
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-95-1013.192",
+     "Bahrain: Issues for U.S. Policy (95-1013, v192, September 23, 2026)",
+     "2026",
+     14
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_01_01_1958",
+     "The Australian Women's Weekly 01-01-1958",
+     "1958",
+     56
+    ],
+    [
+     "booksbylanguage_hindi",
+     "STvi_kalyan-year-64-no-7-ed-by-radhe-shyam-khemka-gita-press-gorakhpur-2",
+     "Kalyan Year 64 No 7 Ed By Radhe Shyam Khemka Gita Press, Gorakhpur ( 2)",
+     "",
+     46
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1827_00033",
+     "Diario de Pernambuco 1827 00033",
+     "1827",
+     4
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00373",
+     "Diário de Lisboa 1921-04-18: ano 1, n.º 10",
+     "1921",
+     8
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1853",
+     "The Sydney Morning Herald 01-01-1853",
+     "1853",
+     10
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.24",
+     "民報 1945.10.24",
+     "1945",
+     2
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SUKANBURU",
+     "SUKANBURU",
+     "2025",
+     3
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol103no4dec1974",
+     "Philippine Journal of Science",
+     "1974",
+     97
+    ],
+    [
+     "rcplondonmanuscripts",
+     "ms-328-full",
+     "MS328 Herpes zoster casebook",
+     "1898",
+     536
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SURYAVIDYA",
+     "SURYAVIDYA",
+     "2025",
+     560
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_37_January-February1969_3541",
+     "Mozambique Revolution Number: 37 [January - February 1969]",
+     "",
+     34
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SUhO_practical-sanskrit-grammer-by-s-n-bhattacharya-pages-missing-partly-damaged-sara",
+     "Practical Sanskrit Grammer By S N Bhattacharya ( Pages Missing, Partly Damaged) Sarai Ramdev Tripathi Collection",
+     "",
+     216
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-03-06",
+     "Vietnam Courier: March 6, 1967 (no. 100)",
+     "1967",
+     5
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SVCr_riti-kaal-aur-adhunik-hindi-kavita-ph-d-thesis-for-university-of-agra-in-the-yea",
+     "Riti Kaal Aur Adhunik Hindi Kavita Ph D Thesis For University Of Agra In The Year 1958 By Dr. Ramesh Kumar Sharma, 1967, Agra Vinod Pustak Mandir",
+     "",
+     284
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19280427",
+     "China Mail 1928-04-27",
+     "1928",
+     12
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SWADARSHANSADHNAKENDRANDS",
+     "SWADARSHAN SADHNA KENDRA NDS",
+     "",
+     22
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_013-014",
+     "Boletín Histórico del Ejército Uruguay 013-014",
+     "",
+     162
+    ],
+    [
+     "biblioteca_militare",
+     "11.-mesa-coronado-las-fuerzas-terrestres-del-reino-de-sicilia-1763-1700",
+     "Las Fuerzas Terrestres Del Reino De Sicilia ( 1763 1700)",
+     "2023",
+     315
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SWASTIKAMRUTBHAJANAVALI",
+     "SWASTIKAMRUT BHAJANAVALI",
+     "2000",
+     108
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_003",
+     "Gazeta Krakowska. 1796, nr 3",
+     "1796",
+     8
+    ],
+    [
+     "booksbylanguage_hindi",
+     "SWASTIKGANGABOOKINBLACK1",
+     "SWASTIKGANGABOOK IN BLACK 1",
+     "",
+     86
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-21-24-noiembrie-1935",
+     "Romania Crestina Anul I, Nr. 21, 24 Noiembrie 1935",
+     "",
+     4
+    ],
+    [
+     "indian-muslim-library",
+     "born-a-muslim",
+     "Born A Muslim: Some Truths About Islam In India",
+     "2021",
+     419
+    ],
+    [
+     "bplscerex",
+     "womans-era-2.10",
+     "The woman's era, vol.2, no.10 (February, 1896)",
+     "1896",
+     20
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -36247,6 +36667,19 @@
   "003._20240203": 1798287398,
   "008_20220309": 1798287398,
   "008_20231109_202311": 1798287398,
-  "libro-la-doctrina-de-seguridad-de-nacion-en-venezuela": 1795782694
+  "libro-la-doctrina-de-seguridad-de-nacion-en-venezuela": 1795782694,
+  "SUDHASANGRAHPart1Of3": 1798289381,
+  "koten-0d9a7dcf-79f1-125f-5d8c-5cfc40384656": 1798289381,
+  "19.Vulgate": 1798289381,
+  "1NestorianSyriacManuscripta": 1798289381,
+  "bdrc-W1FEMC020068": 1798289381,
+  "matsunami-4f41ecb4-3533-022d-a426-6120a11d3c04": 1798289381,
+  "populationsc18000011unit": 1798289381,
+  "log1110_leander": 1798289381,
+  "1856-city-of-belleville-assessment-roll-baldwin-ward": 1798289381,
+  "micro_IA40242818_0016": 1798289381,
+  "ddd_010482793_mpeg21": 1798289381,
+  "011harvardclassicstext_215_j": 1798289381,
+  "McGillLibrary-104362-273": 1798289381
  }
 }
