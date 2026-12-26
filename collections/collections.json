@@ -1611,5 +1611,137 @@
     "total": 23,
     "updated": "2026-12-26",
     "seconds": 1.4895
+  },
+  "north-china-daily-news": {
+    "count": 1236,
+    "total": 1236,
+    "updated": "2026-12-26",
+    "seconds": 1.9022
+  },
+  "gazeta-samborska": {
+    "count": 340,
+    "total": 340,
+    "updated": "2026-12-26",
+    "seconds": 1.7904
+  },
+  "twnnsp-archive": {
+    "count": 3772,
+    "total": 3772,
+    "updated": "2026-12-26",
+    "seconds": 5.3472
+  },
+  "20-minutes-edition-france": {
+    "count": 842,
+    "total": 842,
+    "updated": "2026-12-26",
+    "seconds": 1.9977
+  },
+  "the-japan-weekly-mail-user-uploads": {
+    "count": 65,
+    "total": 65,
+    "updated": "2026-12-26",
+    "seconds": 1.8136
+  },
+  "ilpopoloromano": {
+    "count": 10315,
+    "total": 10315,
+    "updated": "2026-12-26",
+    "seconds": 12.802
+  },
+  "amsterdamse-courant-user-uploads": {
+    "count": 1571,
+    "total": 1571,
+    "updated": "2026-12-26",
+    "seconds": 2.0941
+  },
+  "vriesche-courant-user-uploads": {
+    "count": 725,
+    "total": 725,
+    "updated": "2026-12-26",
+    "seconds": 1.8367
+  },
+  "la-jornada": {
+    "count": 21,
+    "total": 21,
+    "updated": "2026-12-26",
+    "seconds": 1.3638
+  },
+  "la-belga-sonorilo-user-uploads": {
+    "count": 168,
+    "total": 168,
+    "updated": "2026-12-26",
+    "seconds": 1.9164
+  },
+  "nepal-airlines-inflight": {
+    "count": 31,
+    "total": 31,
+    "updated": "2026-12-26",
+    "seconds": 1.4356
+  },
+  "rwandair-inflight": {
+    "count": 11,
+    "total": 11,
+    "updated": "2026-12-26",
+    "seconds": 1.4531
+  },
+  "madagascar-airlines-inflight": {
+    "count": 57,
+    "total": 57,
+    "updated": "2026-12-26",
+    "seconds": 1.5101
+  },
+  "ibom-air-inflight": {
+    "count": 14,
+    "total": 14,
+    "updated": "2026-12-26",
+    "seconds": 1.412
+  },
+  "solomon-airlines-inflight": {
+    "count": 31,
+    "total": 31,
+    "updated": "2026-12-26",
+    "seconds": 1.4787
+  },
+  "turkmenistan-airlines-inflight": {
+    "count": 33,
+    "total": 33,
+    "updated": "2026-12-26",
+    "seconds": 1.421
+  },
+  "uzbekistan-airways-inflight": {
+    "count": 36,
+    "total": 36,
+    "updated": "2026-12-26",
+    "seconds": 1.5065
+  },
+  "air-astana-inflight": {
+    "count": 26,
+    "total": 26,
+    "updated": "2026-12-26",
+    "seconds": 1.3824
+  },
+  "trans-maldivian-airways-inflight": {
+    "count": 18,
+    "total": 18,
+    "updated": "2026-12-26",
+    "seconds": 1.4099
+  },
+  "air-moldova-inflight": {
+    "count": 20,
+    "total": 20,
+    "updated": "2026-12-26",
+    "seconds": 1.6966
+  },
+  "akhbar-al-usbo-user-uploads": {
+    "count": 24,
+    "total": 24,
+    "updated": "2026-12-26",
+    "seconds": 1.5287
+  },
+  "al-jareedeh-al-rasmiyah-user-uploads": {
+    "count": 75,
+    "total": 75,
+    "updated": "2026-12-26",
+    "seconds": 1.5776
   }
 }
