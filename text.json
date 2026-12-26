@@ -39676,6 +39676,468 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-123",
+   "volumes": [
+    [
+     "booksbylanguage_hindi",
+     "wveD_jyotishmati-og-thakur-gopal-sharan-singh-1938-allahabad-indian-press",
+     "Jyotishmati Og Thakur Gopal Sharan Singh 1938 Allahabad Indian Press",
+     "",
+     125
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.07.18-22",
+     "Il Corriere della Somalia del 18-22 luglio 1950",
+     "1950",
+     20
+    ],
+    [
+     "jcbperu",
+     "afectuososjubilo00cast",
+     "Afectuosos jubilos, gozosos parabienes, con que Clio celebra los marciales progresos del Exmo. señor D. Manuel de Amat y Junient, : virey, gobernador y capitan general de estos reynos &c. Escritos por Pasqual Mateo Catellòn, natur",
+     "1773",
+     16
+    ],
+    [
+     "jcbhaiti",
+     "adressedelasoci00soci",
+     "Adresse de la Société des Amis des Noirs à l'Assemblée nationale, : à toutes les villes de commerce, à toutes les manufactures, aux colonies, à toutes les sociétés des amis de la Constitution; adresse dans laquelle on approfondit ",
+     "1791",
+     142
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvej_a-list-of-patras-with-photos-in-ayurved",
+     "A List Of Patras With Photos In Ayurved",
+     "",
+     23
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2016.02.03",
+     "Haïti Liberté 9.30 (2016 fév 3-9)",
+     "",
+     20
+    ],
+    [
+     "jcbchile",
+     "alcanzealpostill00henr",
+     "Alcanze al postillon del Mercurio. : Satiago [sic] de Chile 5 de septiembre de 1822",
+     "1822",
+     10
+    ],
+    [
+     "jcbcolombia",
+     "cuerpodeleyesdel00colo",
+     "Cuerpo de leyes de la republica de Colombia. : Tomo Io. Comprende la constitucion y leyes sancionadas por el primer congreso jeneral en las sesiones que celebró desde el 6 de mayo hasta el 14 de octubre de 1821",
+     "1822",
+     284
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvev_mrichhkatikam-by-shoodrak-ed.-by-dr.-j.-lal-tripathi-1996-krishna-das-academy",
+     "Mrichhkatikam By Shoodrak Ed. By Dr. J. Lal Tripathi 1996 Krishna Das Academy",
+     "",
+     782
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1850.11.16",
+     "North China Herald 1850.11.16",
+     "1850",
+     4
+    ],
+    [
+     "jcburuguay",
+     "elvirreyloshabit00rode",
+     "El Virrey a los habitantes de Montevideo. Varias personas recientemente venidas de la Capilla de Mercedes, aseguran que el doctor Belgrano siguiendo su sistema intrigante y embustero, se ha dejado proferir que tenia correspondenci",
+     "1811",
+     10
+    ],
+    [
+     "jcbvenezuela",
+     "joseantonioravel00rave",
+     "Jose Antonio Ravel tan amante de la ley, como el que se ha titulado tal en El Constitucional de 25 del proximo pasado octubre, : presenta a sus conciudadanos un cuadro horrible de arbitrariedades impolíticas de un juez politico po",
+     "1824",
+     22
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvfw_jalte-bujhte-log-3-novels-by-amrita-pritam-hindi-fiction-illustrated-delhi-",
+     "Jalte Bujhte Log 3 Novels By Amrita Pritam Hindi Fiction Illustrated Delhi 1994 Rajpal And Sons",
+     "",
+     196
+    ],
+    [
+     "nz-beekeeping",
+     "1915_10_nzbkpr",
+     "NZ Beekeeper magazine - October 1915",
+     "1915",
+     20
+    ],
+    [
+     "jcbecuador",
+     "sermonquepredice00cali",
+     "Sermon que predicó en la Iglesia Catedral de la ciudad de Quito à 5 de agosto del año de 1783. : en la suntuosa, y nueva fiesta q[ue] se celebrò à la reyna de los cielos Maria Santisima de Guadalùpe, con el titulo de Guapulo. A de",
+     "1783",
+     84
+    ],
+    [
+     "jcbpuertorico",
+     "lealesyvalerosos00puer",
+     "Leales y valerosos españoles puerto-riqueños",
+     "1808",
+     2
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvhv_rigveda-bhashya-bhumika-by-sayanacharya-commentator-dr-shrikant-pandey-sans",
+     "Rigveda Bhashya Bhumika By Sayanacharya Commentator Dr Shrikant Pandey Sanskrit Hindi Rigveda Vedic Studies Varanasi Delhi 2003 Bharatiya Vidya Prakashan.pdf",
+     "",
+     236
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18840628",
+     "Victoria Daily Times (1884-06-28)",
+     "1884",
+     4
+    ],
+    [
+     "jcbfrench",
+     "abrgchronologiqu00barr_6",
+     "Abrégé chronologique ou histoire des découvertes faites par les Européens dans les différentes parties du monde, : extrait des relations les plus exactes & des voyageurs les plus veridiques,",
+     "1766",
+     446
+    ],
+    [
+     "jcbindigenous",
+     "alexandermackenz00mack",
+     "Alexander Mackenzie's, Esq. Reisen von Montreal durch Nordwestamerika nach dem Eismeer und der Süd-See in den Jahren 1789 und 1793. : Nebst einer Geschichte des Pelzhandels in Canada.",
+     "1802",
+     616
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvnc_shri-shri-maa-anandamayi-vol-16-of-gurupriya-devi-trans-by-vishvanath-mukherjee-",
+     "Shri Shri Maa Anandamayi Vol 16 Of Gurupriya Devi Trans By Vishvanath Mukherjee 1970 Varanasi Shri Shri Anandamayi Sangha",
+     "",
+     288
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2006-vol5-en",
+     "Wings of Oman - Volume 5, 2006",
+     "2006",
+     31
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "altarbimadhmnalt00azha",
+     "al-Taṣrīḥ bi Madhmūn al-Tawdhīḥ",
+     "",
+     880
+    ],
+    [
+     "mss-muslim-world",
+     "bv_072",
+     "Tables for the risings and settings of the moon and planets.",
+     "1861",
+     48
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvnn_maithili-sharan-gupth-granthavali-part-9-by-dr.-krishnadatta-paliwal-2008-jhansi",
+     "Maithili Sharan Gupth Granthavali Part 9 By Dr. Krishnadatta Paliwal 2008 Jhansi Vani Prakashan Redacted",
+     "",
+     479
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110404_0018",
+     "Diario de Valencia 1911-04-04",
+     "1911",
+     4
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_13604180_000",
+     "Bīst bāb dar ʻilm-i usṭurlāb",
+     "1817",
+     62
+    ],
+    [
+     "bplmedmss",
+     "propositioaduers00espe",
+     "Propositio adu[er]sus quosdam curiosos detractores eccle[siae] : quia possidet [et] sup[er] statu eius f[ac]ta coram sa[n]ctissimo [et] beatissimo Romano pontifice d[omi]no nicolao quinto uiro devotissimo",
+     "1453",
+     80
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvqe_santa-kavi-mirabai-by-vivek-bhasin-and-baladev-vanshi-indraprashtha-international",
+     "Santa Kavi Mirabai By Vivek Bhasin And Baladev Vanshi Indraprashtha International",
+     "",
+     151
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1827_00038",
+     "Diario de Pernambuco 1827 00038",
+     "1827",
+     4
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0012",
+     "micro_IABDRC0001_0012",
+     "",
+     390
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0004_d_0004",
+     "uttara ramayanamu",
+     "",
+     222
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvra_uttara-saket-part-2-by-shri-savitri-devi-gupta-1981-delhi-the-delhi-registered-s",
+     "Uttara Saket Part 2 By Shri Savitri Devi Gupta 1981 Delhi The Delhi Registered Stock Holders Association Limited",
+     "",
+     632
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.29",
+     "民報 1945.10.29",
+     "1945",
+     2
+    ],
+    [
+     "Bali",
+     "agastya-parwa",
+     "Agastya Parwa",
+     "",
+     53
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "exercices-au-fusain-pour-preparer-a-letude-de-lacademie-dapres-nature-60-planches",
+     "Exercices au fusain : pour préparer à l'étude de l'académie d'après nature : 60 planches",
+     "1871",
+     62
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wvrx_vasavadatta-of-mahakavi-subandhu-ed-and-trans-by-rakesh-shastri-2021-delhi-chowkhamba-orientali",
+     "Vasavadatta Of Mahakavi Subandhu Ed And Trans By Rakesh Shastri 2021 Delhi Chowkhamba Orientalia",
+     "",
+     517
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol10ano4jul1915",
+     "Philippine Journal of Science",
+     "1915",
+     60
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-002954366-19376",
+     "Trois quatuors pour 2 violons, alto & violoncelle",
+     "1835",
+     44
+    ],
+    [
+     "kingscollegelondon",
+     "b21291809_0005",
+     "Histoire de la médecine [electronic resource] : depuis son origine jusqu'au dix-neuvième siècle",
+     "1815",
+     652
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wwcI_kavya-chamatkara-sanskrit-text-with-hindi-translation-and-commentary-by-dr.-ram-",
+     "Kavya Chamatkara ( Sanskrit Text With Hindi Translation And Commentary) By Dr. Ram Pratap Highbrow Publications Jammu",
+     "",
+     340
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_43_April-June1970_9978",
+     "Mozambique Revolution Number: 43 [April - June 1970]",
+     "",
+     28
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis12unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     318
+    ],
+    [
+     "nationalarchivesboston",
+     "46samuelbeanvtho00usci",
+     "46., Samuel Bean v. Thomas Smallwood, USCC, October 1843",
+     "1843",
+     16
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wwgp_durga-saptashati-shodhashang-chandipath-ed-by-aubram-shastri-1944-gondal-ras-shala-aushadhashra",
+     "Durga Saptashati Shodhashang Chandipath Ed By Aubram Shastri 1944 Gondal Ras Shala Aushadhashram 2",
+     "",
+     438
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-04-10",
+     "Vietnam Courier: April 10, 1967 (no. 105)",
+     "1967",
+     5
+    ],
+    [
+     "newjerseymaps",
+     "nj-official-map-1978-1979",
+     "New Jersey Official Highway Map and Guide, 1978-1979 (Official New Jersey 1978-1979 Map & Guide)",
+     "1978",
+     22
+    ],
+    [
+     "edison-patent",
+     "edisonpatent102320",
+     "Edison Patent 102320",
+     "",
+     5
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wwgt_prakrit-paingalam-part-4-ed-by-chandra-mohan-ghosh-1901-calcutta-the-asiatic-society-of-bengal",
+     "Prakrit Paingalam Part 4 Ed By Chandra Mohan Ghosh 1901 Calcutta The Asiatic Society Of Bengal",
+     "",
+     101
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19290429",
+     "China Mail 1929-04-29",
+     "1929",
+     12
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-08-21-01",
+     "Government Gazette British Columbia - Part II Regulations (August 21, 1958)",
+     "1958",
+     40
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta191112onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1911-12",
+     "1913",
+     864
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wwpk_shah-jo-risalo-by-shah-abdul-latif-bhittai-kalyan-bulchand-advani-sindhi-su",
+     "Shah Jo Risalo By Shah Abdul Latif Bhittai Kalyan Bulchand Advani Sindhi Sufi Poetry Illustrated Bombay 1966 Hindustan Kitab Ghar",
+     "",
+     515
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_020",
+     "Boletín Histórico del Ejército Uruguay 020",
+     "",
+     248
+    ],
+    [
+     "wwi-pamphlets",
+     "americanloyaltyb00unse",
+     "American loyalty by citizens of German descent.",
+     "",
+     24
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-CARI-9781552387603",
+     "Long Night of the Tankers: Hitler's War Against Caribbean Oil",
+     "2017",
+     370
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wwsZ_malini-vol-13-no-32-ishwar-ashram-trust-new-delhi",
+     "Malini Vol 13 No 32 Ishwar Ashram Trust, New Delhi",
+     "",
+     76
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_008",
+     "Gazeta Krakowska. 1796, nr 8",
+     "1796",
+     8
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofartucke1876artu",
+     "[Journal of the A. R. Tucker (Bark), out of New Bedford, Mass., mastered by Amos Crowell Baker, Jr. on a whaling voyage, 1876 Dec 12-1879 May 19]",
+     "1876",
+     222
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "1876centennialap00hart",
+     "1876 centennial appendix to the Hart, Bliven & Mead Manufacturing Co.'s catalogue of 1873.",
+     "1876",
+     136
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wwuc_shrimad-bhagavadgita-1979-gorakhpur-gitapress",
+     "Shrimad Bhagavadgita 1979 Gorakhpur Gitapress",
+     "",
+     330
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-i-nr.-3-9-aprilie-1935",
+     "Romania Crestina Anul I, Nr. 3, 9 Aprilie 1935",
+     "",
+     4
+    ],
+    [
+     "slmtradecatalogues",
+     "Anchor30286-",
+     "Anchor gates and fencing / Anchor Fence Limited",
+     "1910",
+     36
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti13stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1938",
+     "1939",
+     486
+    ],
+    [
+     "booksbylanguage_hindi",
+     "wwvp_sunday-vol.-7-issue-5-june-24-1979-onwards-anand-bazar-publication",
+     "Sunday Vol. 7 Issue 5 June 24 1979 Onwards Anand Bazar Publication",
+     "",
+     650
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
