@@ -24940,6 +24940,76 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-86",
+   "volumes": [
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1898-10-08_N_1",
+     "Caras y Caretas (Buenos Aires) 1",
+     "1898",
+     24
+    ],
+    [
+     "indian-muslim-library",
+     "arzu_20220916",
+     "India in the Persian World of Letters: Ḳhān-i Ārzū among the Eighteenth-Century Philologists",
+     "2022",
+     337
+    ],
+    [
+     "bplmanuscriptcatalog",
+     "ms-104.-spanish-lit.-to-staves",
+     "104 Spanish Lit.-Staves",
+     "",
+     2190
+    ],
+    [
+     "pub_foreign-relations-of-the-united-states",
+     "foreignrelations0000unit_d7d1",
+     "Foreign relations of the United States",
+     "1861",
+     1108
+    ],
+    [
+     "californiastatearchives",
+     "car_000298",
+     "California Historic Landmarks Project File -- Angels Camp",
+     "1939",
+     144
+    ],
+    [
+     "royalasiaticsociety",
+     "rasburmese17",
+     "Uppātasantippakaraṇa",
+     "1816",
+     13
+    ],
+    [
+     "persian-literature-gems",
+     "20240506_20240506_0610",
+     "زندگی میکل آنژ",
+     "1370",
+     214
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "BSG_2006_01_001_F30_42",
+     "Projet de cartes d'admission à la Réserve.",
+     "1905",
+     26
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "1891_Amazonas",
+     "Constituição Política do Estado do Amazonas 1891",
+     "1891",
+     67
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -25171,6 +25241,21 @@
   "1890-1895-leis-decretos-e-resolucoes-tomo-1": 1798252235,
   "nlc-892-001897085-316985": 1798256985,
   "koten-0784f1c7-60d2-12de-050a-eb53eabc5def": 1798256985,
-  "16.Breviary": 1798256985
+  "16.Breviary": 1798256985,
+  "17MongolianManuscriptq": 1798258504,
+  "ms-250-combinepdf-complete": 1798258504,
+  "bdrc-W1FEMC020034": 1798258504,
+  "matsunami-3d9eab09-8d3d-7a2d-a2a9-73e0c4209043": 1798258504,
+  "populationsc18000008unit": 1798258504,
+  "log10adventure": 1798258504,
+  "1855-city-of-belleville-assessment-roll-coleman-ward": 1798258504,
+  "micro_IA40242818_0013": 1798258504,
+  "womans-era-1.8": 1798258504,
+  "107.-maria-anna-noto-dal-principe-al-re.": 1798258504,
+  "008harvardclassicstext_267_K": 1798258504,
+  "AtkinsonHarry": 1798258504,
+  "McGillLibrary-103417-270": 1798258504,
+  "bankokujinbutsuz00nish": 1798258504,
+  "0015-bis-cosbuc-george-cantece-de-vitejie-1969-ccd": 1798258504
  }
 }
