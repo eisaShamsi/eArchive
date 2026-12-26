@@ -25633,6 +25633,433 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-90",
+   "volumes": [
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73817",
+     "Near East/North Africa Report No. 1993",
+     "1979",
+     58
+    ],
+    [
+     "colonial-office-gb-publications",
+     "annual-report-sarawak-1947",
+     "Annual Report on Sarawak 1947; 1948; 1949; 1950; 1951; 1952",
+     "1953",
+     1129
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_I_3",
+     "Constituent Assembly of Pakistan Debates - Vol I - No. 3",
+     "1947",
+     17
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-108",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     36
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683v108no34sepdec1979",
+     "Philippine Journal of Science",
+     "1979",
+     126
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176901_0068",
+     "FBIS Daily Report: East Europe, No. 052, 16 March 1990",
+     "1990",
+     81
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73825",
+     "Near East/North Africa Report No. 1994",
+     "1979",
+     168
+    ],
+    [
+     "colonial-office-gb-publications",
+     "antigua-report-1955",
+     "Antigua Report 1955-1964",
+     "1966",
+     392
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_I_4",
+     "Constituent Assembly of Pakistan Debates - Vol I - No. 4",
+     "1947",
+     9
+    ],
+    [
+     "british-india-and-burma",
+     "12threportpunjablighthorse",
+     "Twelfth Annual Report of the Punjab Light Horse for the season 1905-1906 [A Volunteer Regiment, Indian Army]",
+     "1906",
+     95
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-109",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     36
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol100no1march1971",
+     "Philippine Journal of Science",
+     "1971",
+     107
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176901_0069",
+     "FBIS Daily Report: East Europe, No. 052, 16 March 1990",
+     "1990",
+     81
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73842",
+     "Near East/North Africa Report No. 1995",
+     "1979",
+     142
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bahamas-blue-book-1913",
+     "Bahamas Blue Book 1913-1914",
+     "1914",
+     451
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_II_1",
+     "Constituent Assembly of Pakistan Debates - Vol II - No. 1",
+     "1948",
+     16
+    ],
+    [
+     "british-india-and-burma",
+     "14thpunjabregyearbook1928",
+     "14th Punjab Regiment Year-Book 1928-1934 5th-11th Issue (19th, 20th, 21st, 22nd, 24th Punjabis and 40th Pathans) [Indian Army]",
+     "1928",
+     521
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-110",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     66
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol100no2june1971",
+     "Philippine Journal of Science",
+     "1971",
+     81
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176901_0071",
+     "FBIS Daily Report: East Europe, No. 053, 19 March 1990",
+     "1990",
+     96
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73856",
+     "Near East/North Africa Report No. 1996",
+     "1979",
+     173
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bahamas-blue-book-1915",
+     "Bahamas Blue Book 1915-1916; 1916-1917",
+     "1917",
+     813
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_II_2",
+     "Constituent Assembly of Pakistan Debates - Vol II - No. 2",
+     "1948",
+     15
+    ],
+    [
+     "british-india-and-burma",
+     "1871-jusii-v01",
+     "Journal of the United Service Institution of India Volumes 1-2, 1871-73",
+     "1871",
+     1273
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-111",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     36
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol100no3to4sepdec1971",
+     "Philippine Journal of Science",
+     "1971",
+     144
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176901_0074",
+     "FBIS Daily Report: East Europe, No. 055, 21 March 1990",
+     "1990",
+     81
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73868",
+     "Near East/North Africa Report No. 1997",
+     "1979",
+     227
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bahamas-blue-book-1918",
+     "Bahamas Blue Book 1918-1919",
+     "1919",
+     357
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_II_3",
+     "Constituent Assembly of Pakistan Debates - Vol II - No. 3",
+     "1948",
+     27
+    ],
+    [
+     "british-india-and-burma",
+     "1874-jusii-v03",
+     "Journal of the United Service Institution of India Volumes 3-5, 1874-76",
+     "1874",
+     1133
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-112",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     19
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol101no1to21972",
+     "Philippine Journal of Science",
+     "1972",
+     95
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73897",
+     "Near East/North Africa Report No. 1999",
+     "1979",
+     157
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bahamas-blue-book-1937",
+     "Bahamas Blue Book 1937",
+     "1938",
+     405
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_II_Index",
+     "Constituent Assembly of Pakistan Debates - Vol II - Index",
+     "1948",
+     8
+    ],
+    [
+     "british-india-and-burma",
+     "1877-jusii-v06",
+     "Journal of the United Service Institution of India Volumes 6-7, 1877-78",
+     "1877",
+     871
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-114",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     31
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol101no3to41972",
+     "Philippine Journal of Science",
+     "1972",
+     86
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0001",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 51, 15 March 1978",
+     "1978",
+     41
+    ],
+    [
+     "bplmedmss",
+     "lelivredestroisv00chri",
+     "Le livre des trois vertus",
+     "1405",
+     212
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0008",
+     "micro_IABDRC0001_0008",
+     "",
+     59
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_0397_d_982",
+     "ramayanamu [udha kandam]",
+     "",
+     300
+    ],
+    [
+     "Bali",
+     "adiparwa",
+     "Adiparwa",
+     "",
+     47
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "current-issues-in-19th-century-art",
+     "Current Issues In 19th Century Art",
+     "2007",
+     212
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-002565430-19384",
+     "Vereinfachte Harmonielehre; oder, Die Lehre von den tonalen Funktionen der Akkorde",
+     "1900",
+     230
+    ],
+    [
+     "kingscollegelondon",
+     "b21291809_0001",
+     "Histoire de la médecine [electronic resource] : depuis son origine jusqu'au dix-neuvième siècle",
+     "1815",
+     550
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis08unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     250
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00007",
+     "Maîtres de conférences et fonctionnaires.1872 -1873",
+     "",
+     140
+    ],
+    [
+     "nationalarchivesboston",
+     "2045henryhnorrin00usci",
+     "2045., Henry H. Norrington vs Merchant National Bank, June 1886",
+     "1886",
+     90
+    ],
+    [
+     "newjerseymaps",
+     "nj-official-map-1970",
+     "Official Highway Map and Guide (New Jersey 1970 Official Map)",
+     "1970",
+     19
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1016875",
+     "Edison Patent 1016875",
+     "1911",
+     4
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-06-26-01",
+     "Government Gazette British Columbia - Part II Regulations (June 26, 1958)",
+     "1958",
+     24
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta190507onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1905-07",
+     "1909",
+     768
+    ],
+    [
+     "wwi-pamphlets",
+     "allforgermanyorw00bark",
+     "All for Germany; or, The world's respect well lost,being a dialogue, in the satyrick manner, between Dr. Pangloss and M. Candide ...",
+     "",
+     32
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-ARUBIANA-1227",
+     "Recht en Onrecht 3M",
+     "1994",
+     40
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofandrewh1906andr",
+     "[Journal of the Andrew Hicks (Bark), out of San Francisco, Calif., mastered by Charles S. Church on a whaling voyage, 1907 Mar 8-1908 Mar 20]",
+     "1907",
+     144
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "130mostlivable3t00eabr",
+     "130 most livable 3 to 6 room homes in America : plans & specifications available",
+     "1951",
+     92
+    ],
+    [
+     "slmtradecatalogues",
+     "American46384",
+     "Construct ahead of the times by using oscillating portal wall beds : a steel and malleable iron utility for saving space, labor and money / American Wall Bed Co.",
+     "1916",
+     40
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti09stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1934",
+     "1934",
+     488
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -25841,6 +26268,7 @@
   "McGillLibrary-103417-270": 1798258504,
   "bankokujinbutsuz00nish": 1798258504,
   "0015-bis-cosbuc-george-cantece-de-vitejie-1969-ccd": 1798258504,
-  "ActsAndRegulationsOnKanakaLabourQueenslandFederalAndImperial18621906": 1798259378
+  "ActsAndRegulationsOnKanakaLabourQueenslandFederalAndImperial18621906": 1798259378,
+  "micro_IA1176901_1791": 1798262231
  }
 }
