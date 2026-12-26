@@ -121,3 +121,26 @@ for (const [source, word, page] of [
     source,
   );
 }
+for (const [word, path] of [
+  ["dindori nasik", "dli.ministry.21451/SR264.pdf#page=3"],
+  ["aqueducts", "india.history.resource.92411/92411.pdf#page=9"],
+  [
+    "muscat bushire gulf",
+    "tdl.tdl_0ac866-bombay-presidency-_-poastal-lines/TVA_TNA_MAP_00964_679.jpg",
+  ],
+  ["persian gulf gujarat", "historyofgujartg54652gut/54652-8.txt"],
+  ["1926 kelly police", "india.history.resource.41761/41761.pdf#page=5"],
+]) {
+  const { rows } = await expanded(
+    { kind: "fulltext" },
+    word,
+    new AbortController().signal,
+    { allowed: new Set(["bombay"]) },
+    (s) => s,
+    new Map(),
+  );
+  assert.ok(
+    rows.some((r) => r.url === "https://archive.org/download/" + path),
+    word,
+  );
+}

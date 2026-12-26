@@ -97,18 +97,20 @@ const gulfURL = (id, lang) =>
   id.split("-").map(encodeURIComponent).join("/");
 const cache = new Map();
 const identifiers = new Map();
-async function readIndex(kind) {
+async function readIndex(kind, collection) {
   let data;
   if (navigator.onLine) {
     try {
       const r = await fetch(
         "https://raw.githubusercontent.com/eisaShamsi/eArchive/" +
           (kind === "globalDocs" ? "country-index/" : "catalogues/") +
-          (kind === "international"
-            ? "international-v2"
-            : kind === "ebooks"
-              ? "collections/ebooks"
-              : kind) +
+          (collection
+            ? "collections/" + collection
+            : kind === "international"
+              ? "international-v2"
+              : kind === "ebooks"
+                ? "collections/ebooks"
+                : kind) +
           ".bin",
         {
           credentials: "omit",
@@ -121,6 +123,16 @@ async function readIndex(kind) {
         r.body.pipeThrough(new DecompressionStream("gzip")),
       ).json();
       if (
+        collection &&
+        Array.isArray(remote) &&
+        remote.length &&
+        remote.every(
+          (r) => Array.isArray(r) && r.length === 6 && typeof r[0] === "string",
+        )
+      ) {
+        data = remote.map((r) => [collection, ...r]);
+      } else if (
+        !collection &&
         Array.isArray(remote) &&
         remote.length >= stats[kind] * 0.95 &&
         (kind !== "international" || remote.length >= stats.international) &&
@@ -141,6 +153,7 @@ async function readIndex(kind) {
     ).json();
     if (!Array.isArray(data) || data.length !== stats[kind])
       throw Error("index");
+    if (collection) data = data.filter((r) => r[0] === collection);
   }
   if (kind === "holdings") {
     const { default: world } = await import("./world.json", {
@@ -243,11 +256,23 @@ function record(kind, row, lang) {
 const manuscript =
   /(?:\b(?:mss?|manuscripts?|handschrift|codex|manuscrits?|manuscrito|manoscritto)\b|مخطوط|قسم المخطوطات|département des manuscrits)/i;
 async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
-  const load = (key) => {
+  // Avoid normalizing the entire international catalogue for one named collection.
+  const selected =
+    kind === "international" && options.allowed?.size === 1
+      ? [...options.allowed][0]
+      : "";
+  const load = (name) => {
+    const collection =
+      name === "international" &&
+      selected !== "ebooks" &&
+      Object.hasOwn(collections, selected)
+        ? selected
+        : "";
+    const key = collection ? "collection/" + collection : name;
     if (!cache.has(key))
       cache.set(
         key,
-        readIndex(key).catch((e) => {
+        readIndex(name, collection).catch((e) => {
           cache.delete(key);
           throw e;
         }),

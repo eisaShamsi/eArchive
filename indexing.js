@@ -1,3 +1,4 @@
+import access from "./bombay-access.json" with { type: "json" };
 import librarySources from "./library_sources.json" with { type: "json" };
 import { textParts } from "./local-ocr.js";
 import { showActivity } from "./activity.js";
@@ -48,6 +49,7 @@ function rows(data, world) {
       pages: meta.pages,
       samples: meta.samples,
       incremental: meta.incremental,
+      limited: meta.limited,
       name,
       info,
       url,
@@ -240,15 +242,20 @@ function rows(data, world) {
       const pages = new Map(volumes.map(([, id, , , n]) => [id, n]));
       for (const [id, guide] of Object.entries(data.guides))
         pages.set(id, guide.pages);
-      const indexed = [...new Set(b.relatedIds)].filter((id) => pages.has(id));
+      const ids = new Set(b.relatedIds);
+      const indexed = [...ids].filter((id) => pages.has(id));
+      const limited = Object.entries(access.restricted).filter(
+        ([id]) => ids.has(id) && !pages.has(id),
+      );
       add(
         "بومباي · النصوص داخل المجلدات والأدلة",
         url,
         fmt(indexed.reduce((sum, id) => sum + pages.get(id), 0)) +
-          " صفحة مصوّرة معالجة · تُحسب كل نسخة مرتبطة مرّة واحدة إذا أمكن البحث داخلها، وقد تخلو بعض الصفحات من النص.",
+          " صفحة أو وحدة نصية معالجة · تُحسب كل نسخة مرة واحدة. تشمل التغطية تسميات جزئية للخرائط والمخططات، وقد تخلو بعض الصفحات من كلمات قابلة للبحث.",
         {
+          limited,
           count: indexed.length,
-          total: b.relatedIds.length,
+          total: ids.size,
           updated: [
             parts.at(-1)?.updated,
             ...Object.values(data.guides).map((g) => g.updated),
@@ -287,7 +294,12 @@ function line(r) {
     r.total > 0 && r.count <= r.total ? (100 * r.count) / r.total : null;
   const href = safe(r.url);
   const { speed, eta } = pace(r);
-  return `<tr><th scope="row">${href ? '<a rel="noopener noreferrer" target="_blank" href="' + esc(href) + '"><bdi>' + esc(r.name) + "</bdi></a>" : esc(r.name)}<small>${esc(r.info)}</small></th>
+  const limits = r.limited?.length
+    ? `<details class="limitedCopies"><summary>نسخ مقيّدة الوصول · ${r.limited.length}</summary>
+  <small>قيّد المصدر الوصول إلى النص عند التحقق في <bdi>${esc(access.checked)}</bdi>. تظل بيانات السجلات متاحة.</small>
+  <ul>${r.limited.map(([key, title]) => `<li><a target="_blank" rel="noopener noreferrer" href="https://archive.org/details/${encodeURIComponent(key)}"><bdi>${esc(title)}</bdi></a></li>`).join("")}</ul></details>`
+    : "";
+  return `<tr><th scope="row">${href ? '<a rel="noopener noreferrer" target="_blank" href="' + esc(href) + '"><bdi>' + esc(r.name) + "</bdi></a>" : esc(r.name)}<small>${esc(r.info)}</small>${limits}</th>
  <td data-key="الحالة"><span class="state ${r.kind}">${labels[r.kind]}</span></td>
  <td data-key="الإجمالي">${fmt(r.total)}</td><td data-key="المفهرس">${fmt(r.count)}</td>
  <td data-key="الإنجاز">${percent === null ? "—" : '<span dir="ltr">' + Number(percent.toFixed(2)) + '%</span><progress aria-label="نسبة الإنجاز" max="100" value="' + percent + '"></progress>'}</td>

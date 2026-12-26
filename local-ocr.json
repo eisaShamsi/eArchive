@@ -927,6 +927,130 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-local-11",
+   "volumes": [
+    [
+     "bombay",
+     "dli.ministry.11540",
+     "Correspondence relative to the revenue survey and assessment of the Karwar Taluka of the Kanara collectorate",
+     "1883",
+     94,
+     "SR145.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.16227",
+     "Letters relating to assessment of Lohara and Wurrungaum Pergunnas and nine villages in Challisgaum Talooka: with two maps and one diagram",
+     "1866",
+     114,
+     "SR190.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.18380",
+     "Papers regarding the revenue settlement effected in the districts of Omerkote and Thurr, and on the condition and system of management of the Thurr and Parkur districts",
+     "1856",
+     126,
+     "SR240.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.18397",
+     "Papers relative to the revision of the rates of assessment on the expiration of the first settlement in the old Ranebennur Taluka of the Harwar collectorate",
+     "1883",
+     74,
+     "SR146.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "dli.ministry.21451",
+     "Report on revision of assessment of 37 Government and 1 alienated villages of the Dindori Taluka, Nasik Collectorate and proposals for survey rates, first time for one aliented village-Chandikapur",
+     "1881",
+     68,
+     "SR264.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "historyofgujartg54652gut",
+     "History of GujarátGazetteer of the Bombay Presidency, Volume I, Part I.",
+     "",
+     1,
+     "54652-8.txt",
+     "volume"
+    ],
+    [
+     "bombay",
+     "india.history.resource.41757",
+     "Annual Report on the police of the City of Bombay for the Year 1923",
+     "1923",
+     82,
+     "41757.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "india.history.resource.41761",
+     "Annual Report on the police of the City of Bombay for the Year 1926",
+     "1923",
+     76,
+     "41761.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "india.history.resource.41763",
+     "Annual Report on the police of the City of Bombay for the Year 1928",
+     "1923",
+     89,
+     "41763.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "india.history.resource.41807",
+     "Report of the Director of Public Instruction in the Bombay Presidency for the Year 1913-1914",
+     "1913",
+     92,
+     "41807.pdf",
+     "pdf"
+    ],
+    [
+     "bombay",
+     "india.history.resource.92411",
+     "Plans for the Lakh Project, in the Ahmednuggur Collectorate (Selections from the Bombay Government Records, Irrigation Series.-No. III)",
+     "",
+     11,
+     "92411.pdf",
+     "plans"
+    ],
+    [
+     "bombay",
+     "india.history.resource.92536",
+     "Map to Accompany Selection No. XXXII from the Records of the Bombay Government; being a Correspondence relating to the Canal Clearances in the Hydrabad Collectorate during 1854-55",
+     "",
+     5,
+     "92536.pdf",
+     "plans"
+    ],
+    [
+     "bombay",
+     "tdl.tdl_0ac866-bombay-presidency-_-poastal-lines",
+     "Bombay presidency : Poastal Lines",
+     "",
+     1,
+     "TVA_TNA_MAP_00964_679.jpg",
+     "map"
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ]
 }

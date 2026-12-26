@@ -2200,3 +2200,20 @@ h1 {
 #activity li {border-bottom:1px solid var(--line);padding:4px 0}
 .directoryTools form { container-type: inline-size; }
 #archiveTerm::placeholder { font-size: clamp(12px, 6cqi, 16px); }
+
+.limitedCopies {
+  font-size: .88em;
+  font-weight: 400;
+  margin-block-start: .55rem;
+}
+.limitedCopies summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.limitedCopies ul {
+  padding-inline-start: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.limitedCopies li + li {
+  margin-block-start: .55rem;
+}

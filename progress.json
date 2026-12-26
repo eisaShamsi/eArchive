@@ -30687,6 +30687,77 @@
         ],
         "updated": "2026-12-26",
         "shards": 128
+      },
+      {
+        "name": "part-92",
+        "volumes": [
+          [
+            "bombay",
+            "dli.ministry.08143",
+            "",
+            "1997",
+            542,
+            "GR449.pdf"
+          ],
+          [
+            "bombay",
+            "dli.ministry.10378",
+            "",
+            "1902",
+            414,
+            "1887.pdf"
+          ],
+          [
+            "bombay",
+            "dli.ministry.10381",
+            "",
+            "1875",
+            344,
+            "SR279.pdf"
+          ],
+          [
+            "bombay",
+            "dli.ministry.11538",
+            "",
+            "1962",
+            171,
+            "SR147.pdf"
+          ],
+          [
+            "bombay",
+            "dli.ministry.15048",
+            "",
+            "1884",
+            473,
+            "SR152.pdf"
+          ],
+          [
+            "bombay",
+            "dli.ministry.12652",
+            "",
+            "1998",
+            284,
+            "1286.pdf"
+          ],
+          [
+            "bombay",
+            "dli.ministry.18395",
+            "",
+            "1881",
+            252,
+            "SR184.pdf"
+          ],
+          [
+            "bombay",
+            "in.ernet.dli.2015.55989",
+            "",
+            "1922",
+            470,
+            "2015.55989.Cencus-Of-India-1921-Vol8-Bombay-Presidency-Pt2-tables.pdf"
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
       }
     ],
     "checked": {}
@@ -30720,6 +30791,18 @@
       "europeanlibraries": {
         "done": false,
         "total": 790043,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "newyorkpubliclibrary": {
+        "done": true,
+        "total": 19927,
+        "count": 19927,
+        "updated": "2026-12-26"
+      },
+      "cornell": {
+        "done": false,
+        "total": 76461,
         "count": 60000,
         "updated": "2026-12-26"
       }
