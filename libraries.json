@@ -55,6 +55,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 58.98
+  },
+  {
+   "name": "set-7",
+   "source": "bostonpubliclibrary",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 160.47
   }
  ],
  "sources": {
@@ -106,7 +114,14 @@
    "total": 286810,
    "count": 60000,
    "updated": "2026-12-26"
+  },
+  "bostonpubliclibrary": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InBob25vZ3JhbW1vbnRobDE4OTJ1bnNlXzQifV0=",
+   "done": false,
+   "total": 80152,
+   "count": 60000,
+   "updated": "2026-12-26"
   }
  },
- "turn": 7
+ "turn": 8
 }
