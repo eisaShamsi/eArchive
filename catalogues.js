@@ -265,12 +265,17 @@ async function bombay(cursor, query, page, signal, fold) {
 }
 const spellings = new Map(
   [
-    ["muscat", "muskat"],
+    ["sharjah", "shargah", "sharja", "sharga"],
+    ["dubai", "dibai", "debai"],
+    ["khaimah", "kheimah"],
+    ["muscat", "muskat", "maskat", "masqat"],
     ["bahrain", "bahrein"],
     ["baghdad", "bagdad"],
     ["sind", "sindh", "scinde"],
     ["pearl", "pearls"],
-  ].flatMap((group) => group.map((word) => [word, group])),
+  ].flatMap((group) =>
+    group.map((word) => [word, [word, ...group.filter((v) => v !== word)]]),
+  ),
 );
 const textBase = base.replace("/catalogues/", "/text-index/");
 // Most IA scans use the page reader. Some have only a PDF or numbered text files.

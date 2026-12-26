@@ -145,6 +145,37 @@ for (const [word, path] of [
   );
 }
 
+// Historical Gulf editions use multiple spellings of the same place.
+for (const [source, query, page] of [
+  ["b30871827", "sharjah khaimah", "s4id11857570/page/n43/"],
+  [
+    "digitallibraryindia",
+    "sharjah ajman abuthabi",
+    "in.ernet.dli.2015.206816/page/n170/",
+  ],
+  [
+    "digitallibraryindia",
+    "sharga town pearl industry",
+    "in.ernet.dli.2015.206964/page/n1849/",
+  ],
+  ["library-of-nepal", "kathmandu", "10331.-e-17616-history-of-nepal/page/n5/"],
+  ["curacao-caribbean", "venezuela", "AMIGOE-1884-01-05/page/n1/"],
+  ["vietnam-courier", "hanoi", "1974-02-vietnam-courier/page/n4/"],
+]) {
+  const result = await expanded(
+    { kind: "fulltext" },
+    query,
+    new AbortController().signal,
+    { allowed: new Set([source]) },
+    (s) => s,
+    new Map(),
+  );
+  assert.ok(
+    result.rows.some((r) => r.url.includes(page)),
+    query,
+  );
+}
+
 // Packaged matches should arrive without waiting for the network. The next
 // request must still search the first remote shard and return its exact page.
 const packaged = global.fetch;

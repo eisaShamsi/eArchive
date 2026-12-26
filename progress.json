@@ -4235,6 +4235,58 @@
       "count": 285,
       "total": 285,
       "updated": "2026-12-26"
+    },
+    "b30871827": {
+      "count": 5,
+      "total": 5,
+      "seconds": 1.331,
+      "updated": "2026-12-26"
+    },
+    "gujarat-gazette": {
+      "count": 21050,
+      "total": 21050,
+      "seconds": 70.438,
+      "updated": "2026-12-26"
+    },
+    "mozambique-revolution-user-uploads": {
+      "count": 37,
+      "total": 37,
+      "updated": "2026-12-26"
+    },
+    "vietnam-courier": {
+      "count": 228,
+      "total": 228,
+      "updated": "2026-12-26"
+    },
+    "java-government-gazette-user-uploads": {
+      "count": 278,
+      "total": 278,
+      "updated": "2026-12-26"
+    },
+    "library-of-nepal": {
+      "count": 116,
+      "total": 116,
+      "updated": "2026-12-26"
+    },
+    "dnipro-region-library": {
+      "count": 239,
+      "total": 239,
+      "updated": "2026-12-26"
+    },
+    "papuanewguineahumanrightslibrary": {
+      "count": 163,
+      "total": 163,
+      "updated": "2026-12-26"
+    },
+    "polishpdbooks": {
+      "count": 2478,
+      "total": 2478,
+      "updated": "2026-12-26"
+    },
+    "curacao-caribbean": {
+      "count": 22452,
+      "total": 22452,
+      "updated": "2026-12-26"
     }
   },
   "text": {
@@ -31042,6 +31094,321 @@
         ],
         "updated": "2026-12-26",
         "shards": 128
+      },
+      {
+        "name": "part-94",
+        "volumes": [
+          [
+            "toronto",
+            "31761116536293",
+            "",
+            "",
+            630
+          ],
+          [
+            "westbengalsecretariat",
+            "wbsl.1007",
+            "",
+            "1889",
+            355
+          ],
+          [
+            "westbengallegislature",
+            "westbengallegislature.assembly.103.3_103__1953__vol_VII__no_2",
+            "",
+            "1953",
+            964
+          ],
+          [
+            "saiab",
+            "smithiana1120sout",
+            "",
+            "2010",
+            76
+          ],
+          [
+            "toronto",
+            "31761116536301",
+            "",
+            "",
+            690
+          ],
+          [
+            "starr",
+            "achonchip2kwon008800",
+            "",
+            "1918",
+            77
+          ],
+          [
+            "giornali-e-periodici-ottocento",
+            "22-marzo-il-1848-03_202306",
+            "",
+            "1848",
+            24
+          ],
+          [
+            "biblioteca-pieb",
+            "pieb_aportes_y_dificultades_en_la_utilizacion_de_atajados_frente_al_cambio_climatico_en_el_municipio",
+            "",
+            "2012",
+            123
+          ],
+          [
+            "toronto",
+            "31761116536319",
+            "",
+            "",
+            786
+          ],
+          [
+            "indigenouslanguagesamericas",
+            "Ayer_123_L16_1704",
+            "",
+            "1703",
+            336
+          ],
+          [
+            "govph",
+            "ExecutiveOrderNos.149220-1929",
+            "",
+            "1929",
+            108
+          ],
+          [
+            "jprs-reports-japan-st",
+            "jprs-report_jprs-jar-87-002",
+            "",
+            "1987",
+            43
+          ],
+          [
+            "toronto",
+            "31761116536327",
+            "",
+            "",
+            622
+          ],
+          [
+            "statelibrarypennsylvania",
+            "100yearsoffreepu00penn_0",
+            "",
+            "",
+            116
+          ],
+          [
+            "westbengalsecretariat",
+            "wbsl.1008",
+            "",
+            "1884",
+            530
+          ],
+          [
+            "westbengallegislature",
+            "westbengallegislature.assembly.104.3_104__1953__vol_VII__no_3",
+            "",
+            "1953",
+            606
+          ],
+          [
+            "toronto",
+            "31761116536335",
+            "",
+            "",
+            592
+          ],
+          [
+            "saiab",
+            "smithiana1200sout",
+            "",
+            "2002",
+            16
+          ],
+          [
+            "starr",
+            "agwonkosakwichon008800",
+            "",
+            "2025",
+            84
+          ],
+          [
+            "giornali-e-periodici-ottocento",
+            "22-marzo-il-1848-04_202306",
+            "",
+            "1848",
+            130
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
+      },
+      {
+        "name": "part-95",
+        "volumes": [
+          [
+            "toronto",
+            "31761116536343",
+            "",
+            "",
+            618
+          ],
+          [
+            "biblioteca-pieb",
+            "pieb_arquitecturas_emergentes_en_el_alto_el_fenomeno_estetico_como_integracion_cultural",
+            "",
+            "2010",
+            196
+          ],
+          [
+            "indigenouslanguagesamericas",
+            "Ayer_124_S8_L7_1925",
+            "",
+            "1925",
+            568
+          ],
+          [
+            "govph",
+            "ExecutiveOrderNos.4494-1927",
+            "",
+            "1927",
+            98
+          ],
+          [
+            "toronto",
+            "31761116536350",
+            "",
+            "",
+            584
+          ],
+          [
+            "jprs-reports-japan-st",
+            "jprs-report_jprs-js1-88-001",
+            "",
+            "1988",
+            91
+          ],
+          [
+            "biblioteca-pieb",
+            "pieb_autonomias_indigenas_construccion_de_nacion_y_fortalecimiento_del_estado",
+            "",
+            "2008",
+            220
+          ],
+          [
+            "toronto",
+            "31761116536368",
+            "",
+            "",
+            608
+          ],
+          [
+            "indigenouslanguagesamericas",
+            "Ayer_125_T8_1897",
+            "",
+            "1897",
+            316
+          ],
+          [
+            "govph",
+            "ExecutiveOrderNos.95148-1928",
+            "",
+            "1928",
+            100
+          ],
+          [
+            "jprs-reports-japan-st",
+            "jprs-report_jprs-jst-86-001",
+            "",
+            "1986",
+            60
+          ],
+          [
+            "toronto",
+            "31761116536376",
+            "",
+            "",
+            528
+          ],
+          [
+            "westbengalsecretariat",
+            "wbsl.1019",
+            "",
+            "1876",
+            291
+          ],
+          [
+            "westbengallegislature",
+            "westbengallegislature.assembly.105.3_105__1953__vol_VIII",
+            "",
+            "1953",
+            735
+          ],
+          [
+            "saiab",
+            "smithiana1200sout_0",
+            "",
+            "2003",
+            60
+          ],
+          [
+            "toronto",
+            "31761116536384",
+            "",
+            "",
+            556
+          ],
+          [
+            "starr",
+            "ajongyugokwon18018800",
+            "",
+            "1796",
+            151
+          ],
+          [
+            "giornali-e-periodici-ottocento",
+            "22-marzo-il-1848-05_202306",
+            "",
+            "1848",
+            148
+          ],
+          [
+            "toronto",
+            "31761116536392",
+            "",
+            "",
+            650
+          ],
+          [
+            "biblioteca-pieb",
+            "pieb_beneficiado_en_seco_de_la_quinua_proyecto_de_prefactibilidad_para_el_beneficio_en_seco_de_quinu",
+            "",
+            "2011",
+            171
+          ],
+          [
+            "indigenouslanguagesamericas",
+            "Ayer_128.3_L6_T5_1809",
+            "",
+            "1809",
+            336
+          ],
+          [
+            "govph",
+            "ExecutiveOrderNos171-1922",
+            "",
+            "1923",
+            124
+          ],
+          [
+            "toronto",
+            "31761116536400",
+            "",
+            "",
+            722
+          ]
+        ],
+        "updated": "2026-12-26",
+        "shards": 128
       }
     ],
     "checked": {}
@@ -31087,6 +31454,24 @@
       "cornell": {
         "done": false,
         "total": 76461,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "biodiversity": {
+        "done": false,
+        "total": 286810,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "bostonpubliclibrary": {
+        "done": false,
+        "total": 80152,
+        "count": 60000,
+        "updated": "2026-12-26"
+      },
+      "wellcomelibrary": {
+        "done": false,
+        "total": 192578,
         "count": 60000,
         "updated": "2026-12-26"
       }

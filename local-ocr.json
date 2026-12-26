@@ -1051,6 +1051,293 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-local-12",
+   "volumes": [
+    [
+     "b30871827",
+     "s4id11857570",
+     "Transactions of the Bombay Geographical Society. Volume 1, 1836-1838.",
+     "1838",
+     620
+    ],
+    [
+     "b30871827",
+     "s4id11857580",
+     "Transactions of the Bombay Geographical Society. Volume 2, February - August 1839.",
+     "1841",
+     350
+    ],
+    [
+     "b30871827",
+     "s4id13658290",
+     "Transactions of the Bombay Geographical Society. Volume 3, December 1839 - November 1840.",
+     "1841",
+     606
+    ],
+    [
+     "b30871827",
+     "s4id13658300",
+     "Transactions of the Bombay Geographical Society. Volume 5, September 1841 - May 1844.",
+     "1841",
+     492
+    ],
+    [
+     "b30871827",
+     "s4id13658310",
+     "Transactions of the Bombay Geographical Society. Volume 6, May 1844 - February 1846.",
+     "1841",
+     260
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.1991.202111100820385726",
+     "Gujarat Gazette, 1991, Ordinary, Part-I",
+     "1991",
+     944
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.1991.202111111715407663",
+     "Gujarat Gazette, 1991, Ordinary, Part I-A",
+     "1991",
+     257
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-13",
+   "volumes": [
+    [
+     "toronto",
+     "countriestribeso01mileuoft",
+     "The countries and tribes of the Persian Gulf · Vol. 1",
+     "1919",
+     292
+    ],
+    [
+     "toronto",
+     "countriestribeso02mileuoft",
+     "The countries and tribes of the Persian Gulf · Vol. 2",
+     "1919",
+     402
+    ],
+    [
+     "digitallibraryindia",
+     "dli.ministry.22294",
+     "Said bin Sultan (1791-1856) ruler of Oman and Zanzibar",
+     "1929",
+     236
+    ],
+    [
+     "americana",
+     "grantfrenchflag00offigoog",
+     "Grant of the French Flag to Muscat Dhows: The Counter-case on Behalf of the ...",
+     "1905",
+     71
+    ],
+    [
+     "americana",
+     "historyofimmss44ibnr",
+     "History of the imâms and seyyids of Omân",
+     "1871",
+     594
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.206816",
+     "A Collection Of Treaties Engagements And Sanads Vol-xii Relating To Persia The Arab Principalities In The Persian Gulf And Oman",
+     "1909",
+     500
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.206962",
+     "Gazetteer Of The Persian Gulf Oman And Central Arabia Vol-i Part-i",
+     "1915",
+     1766
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.206963",
+     "Gazetteer Of The Persian Gulf Oman And Central Arabia Vol-i Part-ii",
+     "1915",
+     1254
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.206964",
+     "Gazetteer Of The Persian Gulf Oman And Central Arabia Vol-ii Geographical And Statistical",
+     "1908",
+     2052
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.280240",
+     "History Of Seyd Said Sultan Of Muscat",
+     "1819",
+     200
+    ],
+    [
+     "digitallibraryindia",
+     "in.ernet.dli.2015.35765",
+     "Historical And Other Information, Connected With The Province Of Oman, Muskat, Bahrein, And Other Places In The Persian Gulf",
+     "1856",
+     738
+    ],
+    [
+     "toronto",
+     "narrativeofyear02palg",
+     "Narrative of a year's journey through Central and Eastern Arabia (1862-3) · Vol. II",
+     "1865",
+     420
+    ],
+    [
+     "americana",
+     "notesonmapofarab00survrich",
+     "Notes on the map of Arabia and the Persian Gulf, with a general index of place names on the map",
+     "1910",
+     202
+    ],
+    [
+     "americana",
+     "reportofvisittom00zwem",
+     "Report of a visit to Mesopotamia, the Persian gulf, and India : summer of 1924, April 1st-August 7th / by Samuel M. Zwemer.",
+     "1924",
+     32
+    ],
+    [
+     "americana",
+     "sammlungarabisc01morigoog",
+     "Sammlung arabischer Schriftstücke aus Zanzibar und Oman",
+     "1892",
+     332
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
+  },
+  {
+   "name": "part-local-14",
+   "volumes": [
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_23_January-February1966_4399",
+     "Mozambique Revolution Number: 23 [January - February 1966]",
+     "",
+     19
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_24_March-April-May1966_7417",
+     "Mozambique Revolution Number: 24 [March - April - May 1966]",
+     "",
+     14
+    ],
+    [
+     "vietnam-courier",
+     "1974-02-vietnam-courier",
+     "February 1974 Vietnam Courier North Vietnamese Newspaper",
+     "1974",
+     32
+    ],
+    [
+     "vietnam-courier",
+     "1974-07-vietnam-courier",
+     "July 1974 Vietnam Courier North Vietnamese Newspaper",
+     "1974",
+     32
+    ],
+    [
+     "java-government-gazette-user-uploads",
+     "ddd_010247528_mpeg21",
+     "Java government gazette 29-02-1812",
+     "1812",
+     10
+    ],
+    [
+     "java-government-gazette-user-uploads",
+     "ddd_010247529_mpeg21",
+     "Java government gazette 07-03-1812",
+     "1812",
+     6
+    ],
+    [
+     "library-of-nepal",
+     "10331.-e-17616-history-of-nepal",
+     "History Of Nepal",
+     "",
+     374
+    ],
+    [
+     "library-of-nepal",
+     "1895-on-indias-frontier-or-nepal-the-gurkhas-mysterious-land-by-ballantine-s",
+     "1895 On India's Frontier Or Nepal The Gurkha's Mysterious Land By Ballantine S",
+     "",
+     295
+    ],
+    [
+     "dnipro-region-library",
+     "0_20201125_202011",
+     "КЛИМ ПОЛІЩУК. В 0ЄНКО“",
+     "",
+     60
+    ],
+    [
+     "dnipro-region-library",
+     "1._20211005",
+     "КНИЖКА Ч. 1. ВЕЛИКА ІСТОРІЯ УКРАЇНИ",
+     "",
+     68
+    ],
+    [
+     "papuanewguineahumanrightslibrary",
+     "14.SorceryViolenceInBougainvilleThroughTheLensOfHumanRightsLawACriticalView",
+     "Sorcery Violence In Bougainville Through The Lens Of Human Rights Law A Critical View",
+     "2015",
+     27
+    ],
+    [
+     "papuanewguineahumanrightslibrary",
+     "2001PNGCCAFinalReport",
+     "PNG Common Country Assessment Final Report",
+     "2001",
+     85
+    ],
+    [
+     "polishpdbooks",
+     "09_CEP_2015",
+     "Centrum Edukacji Przyrodniczej w Lubinie",
+     "2015",
+     181
+    ],
+    [
+     "polishpdbooks",
+     "09_CEP_PRZEWODNIK_ZOO_2018",
+     "Zoo Lubin Centrum Edukacji Przyrodniczej w Lubinie. Przewodnik",
+     "2018",
+     232
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1884-01-05",
+     "Amigoe di Curacao (5 Januari 1884)",
+     "1884",
+     4
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1884-01-12",
+     "Amigoe di Curacao (12 Januari 1884)",
+     "1884",
+     4
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ]
 }

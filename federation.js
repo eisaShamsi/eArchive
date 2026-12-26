@@ -69,6 +69,7 @@ const aliases = new Map(
     "ابو ظبي": "Abu Dhabi",
     ابوظبي: "Abu Dhabi",
     الشارقة: "Sharjah",
+    الشارجة: "Sharjah",
     "راس الخيمة": "Ras al Khaimah",
     البحرين: "Bahrain",
     الكويت: "Kuwait",
