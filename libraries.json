@@ -559,6 +559,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 67.15
+  },
+  {
+   "name": "set-70",
+   "source": "booksbylanguage_german",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 30.95
   }
  ],
  "sources": {
@@ -767,10 +775,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_german": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjEwNzEzNzExYnNiIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjExMjUxMTAxYnNiIn1d",
    "done": false,
    "total": 247149,
-   "count": 100000,
+   "count": 140000,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -815,5 +823,5 @@
    "excludedAds": 0
   }
  },
- "turn": 48
+ "turn": 59
 }
