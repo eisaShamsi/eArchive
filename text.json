@@ -28560,6 +28560,496 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-99",
+   "volumes": [
+    [
+     "booksbylanguage_urdu",
+     "watan-novel-intro-pdf_20230701",
+     "Watan Novel Intro Pdf",
+     "",
+     2
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1844",
+     "The Sydney Morning Herald 01-01-1844",
+     "1844",
+     4
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1845",
+     "The Sydney Morning Herald 01-01-1845",
+     "1845",
+     4
+    ],
+    [
+     "booksbylanguage_urdu",
+     "watan-se-mohabbat",
+     "حبُ الوطن اور عقیدۂ توحید کا تقاضہ - Watan Se Mohabbat Aur Aqeeda Tawheed",
+     "",
+     11
+    ],
+    [
+     "nz-beekeeping",
+     "1914_07_nzbkpr",
+     "NZ Beekeeper magazine - July 1914",
+     "1914",
+     28
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1846",
+     "The Sydney Morning Herald 01-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "booksbylanguage_urdu",
+     "watermarked_20211126",
+     "غزلیہ۔ شاعری ۔ فارغ بخاری",
+     "1979",
+     59
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-09-22",
+     "The Japan Times 1865.09.22",
+     "1865",
+     4
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19261216",
+     "China Mail 1926-12-16",
+     "1926",
+     12
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.100",
+     "Allocation of Business Rules, 1961: Amendment No. 100 (Order dated 27/09/1973)",
+     "1973",
+     4
+    ],
+    [
+     "booksbylanguage_urdu",
+     "watermarked_20211126_0518",
+     "غزلیہ۔ شاعری ۔ فارغ بخاری۔۔",
+     "",
+     59
+    ],
+    [
+     "nz-beekeeping",
+     "1914_08_nzbkpr",
+     "NZ Beekeeper magazine - August 1914",
+     "1914",
+     28
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050915",
+     "Diario Oficial Uruguay 1905-09-15",
+     "1905",
+     16
+    ],
+    [
+     "swedishnationalmuseums",
+     "0946Album3Images",
+     "0946 Album 3",
+     "1927",
+     62
+    ],
+    [
+     "booksbylanguage_urdu",
+     "watermarked_202412",
+     "۔۔عورت کی گواہی کا قضیہ ۔ یہودیت، عیسائیت ، اور اسلام کے تناظر میں",
+     "",
+     355
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-64031-75-5",
+     "Leksykon idei wędrownych na słowiańskich Bałkanach : XVIII-XXI wiek. T. 1, Oświecenie, religia, racjonalizm",
+     "2018",
+     241
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-002_202311",
+     "Acta de la Comisión de Instrucción Primaria del Partido de Aguadilla.",
+     "1842",
+     2
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA003PrimerCursoAbr1949",
+     "Cuaderno UA 003 Primer Curso Abr 1949",
+     "1949",
+     60
+    ],
+    [
+     "booksbylanguage_urdu",
+     "watermarked_20241225",
+     "اردو محاورے ۔ ڈاکٹر خوشنود نیلوفر",
+     "",
+     248
+    ],
+    [
+     "jcbbolivia",
+     "constitucionpoli00boli",
+     "Constitucion politica de la Republica Boliviana. : Reimpresa de orden del Supremo Gobierno",
+     "1832",
+     44
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.04.17-22",
+     "Il Corriere della Somalia del 17-22 aprile 1950",
+     "1950",
+     20
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger42unse",
+     "AIMM Messenger",
+     "1974",
+     72
+    ],
+    [
+     "booksbylanguage_urdu",
+     "ways-to-store-medicines-safely",
+     "دوائوں کو محفوظ رکھنے کے طریقے",
+     "",
+     175
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1847",
+     "The Sydney Morning Herald 01-01-1847",
+     "1847",
+     4
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-09-29",
+     "The Japan Times 1865.09.29",
+     "1865",
+     6
+    ],
+    [
+     "booksbylanguage_urdu",
+     "waza-istalahat",
+     "Waza Istalahat",
+     "",
+     327
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19261218",
+     "China Mail 1926-12-18",
+     "1926",
+     12
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.101",
+     "Allocation of Business Rules, 1961: Amendment No. 101 (Order dated 10/11/1973)",
+     "1973",
+     10
+    ],
+    [
+     "nz-beekeeping",
+     "1914_09_nzbkpr",
+     "NZ Beekeeper magazine - September 1914",
+     "1914",
+     28
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaef-shajra-nashbandia",
+     "Wazaef Shajra Nashbandia",
+     "",
+     25
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050916",
+     "Diario Oficial Uruguay 1905-09-16",
+     "1905",
+     16
+    ],
+    [
+     "swedishnationalmuseums",
+     "0946Album4Images",
+     "0946 Album 4",
+     "1927",
+     54
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-64031-86-1",
+     "Leksykon idei wędrownych na słowiańskich Bałkanach : XVIII-XXI wiek. T. 2, Historia, ewolucja, rewolucja",
+     "2018",
+     231
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaef-wa-amliyaat-e-rahmaani",
+     "WAZAIF WA AMLIYAAT E RAHMAANI عملیات و وظائفِ رحمانی",
+     "",
+     176
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-003",
+     "Actas de la Junta de Instrucción Primaria del Municipio de Aguadilla. (1842).",
+     "1842",
+     2
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA004PrimerCursoMay1949",
+     "Cuaderno UA 004 Primer Curso May 1949",
+     "1949",
+     58
+    ],
+    [
+     "jcbbolivia",
+     "crticahechaporda00iris",
+     "Crítica hecha por D. Antonio Jose de Irisarri de la Revista politica de Bolivia publicada en el Mercurio de Valparaiso",
+     "1839",
+     40
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaefnadeali_201906",
+     "Wazaef Nade Ali",
+     "2019",
+     27
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.04.3-8",
+     "Il Corriere della Somalia del 3-8 aprile 1950",
+     "1950",
+     24
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger43unse",
+     "AIMM Messenger",
+     "1975",
+     48
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1848",
+     "The Sydney Morning Herald 01-01-1848",
+     "1848",
+     4
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazahat-e-masala-rafa-e-yadain",
+     "رفع الیدین",
+     "",
+     21
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-10-06",
+     "The Japan Times 1865.10.06",
+     "1865",
+     4
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19270108",
+     "China Mail 1927-01-08",
+     "1927",
+     12
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.102",
+     "Allocation of Business Rules, 1961: Amendment No. 102 (Order dated 15/12/1973)",
+     "1973",
+     6
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazahati-tahreer-aur-galatfahmiyon-ka-izala",
+     "وضاحتی تحریر اور غلط فہمیوں کا ازالہ",
+     "",
+     12
+    ],
+    [
+     "nz-beekeeping",
+     "1914_10_nzbkpr",
+     "NZ Beekeeper magazine - October 1914",
+     "1914",
+     18
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050917",
+     "Diario Oficial Uruguay 1905-09-17",
+     "1905",
+     12
+    ],
+    [
+     "swedishnationalmuseums",
+     "0946Album5Images",
+     "0946 Album 5",
+     "1927",
+     48
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaif",
+     "wazaif",
+     "2015",
+     484
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-64031-91-5",
+     "Procesy nominalizacyjne w zdaniach wyrażających relację przyczynowo-skutkową (na materiale języka polskiego i bułgarskiego)",
+     "2020",
+     180
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-004",
+     "Un colegio de Aguadilla.",
+     "1842",
+     2
+    ],
+    [
+     "cubainstituteofhistory",
+     "CuadernoUA005PrimerCursoJun1949",
+     "Cuaderno UA 005 Primer Curso Jun 1949",
+     "1949",
+     72
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaif-001",
+     "Wazaif",
+     "",
+     230
+    ],
+    [
+     "jcbbolivia",
+     "manifiestodelgob00peru",
+     "Manifiesto del Gobierno Protectoral sobre el decreto del Gobierno de Chile de 18 de diciembre de 1837, : en que reusa su ratificacion al tratado de paz de 17 de noviembre del mismo año",
+     "1838",
+     46
+    ],
+    [
+     "corriere-della-somalia",
+     "1950.05.15-20",
+     "Il Corriere della Somalia del 15-20 maggio 1950",
+     "1950",
+     26
+    ],
+    [
+     "africaintermennonitemission",
+     "aimmmessenger44unse",
+     "AIMM Messenger",
+     "1976",
+     66
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaif-al-shia-gabat-e-imam-e-zamana-main-muntazreen-ki-zimadariyan-translated-ali-akbar",
+     "وظائف الشیعہ(غیبت امام زمانہؑ میں منتظرین کی ذمہ داریاں)",
+     "2009",
+     339
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1849",
+     "The Sydney Morning Herald 01-01-1849",
+     "1849",
+     10
+    ],
+    [
+     "japan-times",
+     "japan-times-1865-10-20",
+     "The Japan Times 1865.10.20",
+     "1865",
+     5
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19270322",
+     "China Mail 1927-03-22",
+     "1927",
+     12
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaif-e-ashrafi-syed-muhammad-hussain-ali-shah-ashrafi-r.a.",
+     "Wazaif E Ashrafi Syed Muhammad Hussain Ali Shah Ashrafi R.a. وظائف اشرفی",
+     "2021",
+     176
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.aob.103",
+     "Allocation of Business Rules, 1961: Amendment No. 103 (Order dated 19/01/1974)",
+     "1974",
+     8
+    ],
+    [
+     "nz-beekeeping",
+     "1914_11_nzbkpr",
+     "NZ Beekeeper magazine - November 1914",
+     "1914",
+     20
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19050919",
+     "Diario Oficial Uruguay 1905-09-19",
+     "1905",
+     16
+    ],
+    [
+     "booksbylanguage_urdu",
+     "wazaif-e-auliya-par-aitrazat-kay-jawabat",
+     "Wazaif E Auliya Par Aitrazat Kay Jawabat",
+     "",
+     16
+    ],
+    [
+     "swedishnationalmuseums",
+     "0946Album6Images",
+     "0946 Album 6",
+     "1927",
+     44
+    ],
+    [
+     "institute-of-slavic-studies",
+     "978-83-64031-95-3",
+     "Leksykon idei wędrownych na słowiańskich bałkanach XVIII-XXI wiek. T. 3, Konserwatyzm, liberalizm, naród",
+     "2019",
+     233
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "a-005",
+     "Acta de la Comisión de Instrucción Primaria del Partido de Aguadilla.",
+     "1842",
+     2
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -28789,6 +29279,9 @@
   "ddd_010482785_mpeg21": 1798269208,
   "ddd_010482786_mpeg21": 1798269208,
   "ddd_010482787_mpeg21": 1798269208,
-  "ddd_010482788_mpeg21": 1798269208
+  "ddd_010482788_mpeg21": 1798269208,
+  "38BUL2SEPTSOO1": 1798270145,
+  "39BUL9SEP2001": 1798270145,
+  "40BUL16SEPT2001": 1798270145
  }
 }
