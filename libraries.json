@@ -31,6 +31,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 91.58
+  },
+  {
+   "name": "set-4",
+   "source": "newyorkpubliclibrary",
+   "count": 19927,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 35.82
   }
  ],
  "sources": {
@@ -61,7 +69,14 @@
    "total": 790043,
    "count": 60000,
    "updated": "2026-12-26"
+  },
+  "newyorkpubliclibrary": {
+   "cursor": "",
+   "done": true,
+   "total": 19927,
+   "count": 19927,
+   "updated": "2026-12-26"
   }
  },
- "turn": 4
+ "turn": 5
 }
