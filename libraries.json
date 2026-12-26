@@ -63,6 +63,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 160.47
+  },
+  {
+   "name": "set-8",
+   "source": "wellcomelibrary",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 121.99
   }
  ],
  "sources": {
@@ -121,7 +129,14 @@
    "total": 80152,
    "count": 60000,
    "updated": "2026-12-26"
+  },
+  "wellcomelibrary": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIyOTE5NjU1MyJ9XQ==",
+   "done": false,
+   "total": 192578,
+   "count": 60000,
+   "updated": "2026-12-26"
   }
  },
- "turn": 8
+ "turn": 9
 }
