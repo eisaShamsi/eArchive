@@ -87,6 +87,30 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 59.43
+  },
+  {
+   "name": "set-11",
+   "source": "booksbylanguage_arabic",
+   "count": 59938,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 91.32
+  },
+  {
+   "name": "set-12",
+   "source": "booksbylanguage_persian",
+   "count": 26856,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 73.72
+  },
+  {
+   "name": "set-13",
+   "source": "booksbylanguage_turkish",
+   "count": 14894,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 32.0
   }
  ],
  "sources": {
@@ -165,6 +189,28 @@
    "done": false,
    "total": 4169776,
    "count": 59999,
+   "updated": "2026-12-26"
+  },
+  "booksbylanguage_arabic": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjIwMjAxMTEwXzIwMjAxMTEwIn1d",
+   "done": false,
+   "total": 591360,
+   "count": 59938,
+   "updated": "2026-12-26",
+   "excludedAds": 15
+  },
+  "booksbylanguage_persian": {
+   "cursor": "",
+   "done": true,
+   "total": 26856,
+   "count": 26856,
+   "updated": "2026-12-26"
+  },
+  "booksbylanguage_turkish": {
+   "cursor": "",
+   "done": true,
+   "total": 14894,
+   "count": 14894,
    "updated": "2026-12-26"
   }
  },
