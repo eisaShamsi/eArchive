@@ -27118,6 +27118,468 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-96",
+   "volumes": [
+    [
+     "library_of_congress",
+     "curofars00omea",
+     "The curé of Ars",
+     "1894",
+     204
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "BSG_2006_01_001_F43_46",
+     "Rapport du comité des Réserves des Bibliothèques Nationales. 1928.",
+     "",
+     8
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "1892-lei-n.-28-de-29-de-outubro-de",
+     "Lei n. 28 de 29 de outubro de 1892 : orça a receita e fixa a despeza para o exercício de 1893",
+     "1892",
+     56
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "12resumo1940",
+     "Comércio Exterior do Brasil Resumo Mensal Janeiro a Dezembro 1940-1942",
+     "1944",
+     42
+    ],
+    [
+     "library_of_congress",
+     "currencybillcomp00unit",
+     "Currency bill. Comparative print, showing the changes suggested by the modified amendment submitted to the Senate by Mr. Owen",
+     "1913",
+     120
+    ],
+    [
+     "british-india-and-burma",
+     "1879-jusii-v08",
+     "Journal of the United Service Institution of India Volume 8, 1879",
+     "1879",
+     851
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0002",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 52, 16 March 1978",
+     "1978",
+     44
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_11537667_000",
+     "[Mishneh torah] : [sefer ṭohorah]",
+     "2026",
+     180
+    ],
+    [
+     "library_of_congress",
+     "currentecalamo00dupo",
+     "Currente calamo",
+     "1907",
+     126
+    ],
+    [
+     "fbis-reports-western-europe",
+     "micro_IA41152803_0517",
+     "FBIS Daily Report: Western Europe, Tables of Contents, Vol. VII No. 190-211, October 1986",
+     "1986",
+     47
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-73915",
+     "Near East/North Africa Report No. 2000",
+     "1979",
+     114
+    ],
+    [
+     "colonial-office-gb-publications",
+     "barrackbushnthnigeria",
+     "Barrack and Bush in Northern Nigeria [1923]",
+     "1923",
+     193
+    ],
+    [
+     "library_of_congress",
+     "currenteconomicp01hami",
+     "Current economic problems; a series of readings in the control of industrial development",
+     "1915",
+     842
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_III_1",
+     "Constituent Assembly of Pakistan Debates - Vol III - No. 1",
+     "1948",
+     13
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-115",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     35
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol102no1to2marchtojune1973",
+     "Philippine Journal of Science",
+     "1973",
+     101
+    ],
+    [
+     "library_of_congress",
+     "currenteventsinl00gaeb",
+     "Current events in the light of the Bible",
+     "1914",
+     228
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.1025",
+     "Report On Wards And Attached Estates In The Lower Provinces For The Year 1881-82",
+     "1882",
+     478
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.assembly.106.3_106__1954__vol_X__no_1",
+     "Assembly Proceedings: Official Report: West Bengal Legislative Assembly 1954 X 1",
+     "1954",
+     698
+    ],
+    [
+     "saiab",
+     "smithiana1220sout",
+     "Smithiana: Bulletin No. 12. July 2010.",
+     "2010",
+     62
+    ],
+    [
+     "library_of_congress",
+     "currenthistoryun00wagn",
+     "Current history (United States history form 1899 [!] to the present time);",
+     "1902",
+     80
+    ],
+    [
+     "starr",
+     "ajongyugokwon18028800",
+     "Ajong yugo : kwon 1-8",
+     "1796",
+     181
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "22-marzo-il-1848-06_202306",
+     "22 Marzo (Il) 1848-06",
+     "1848",
+     134
+    ],
+    [
+     "jprs-reports-japan-st",
+     "jprs-report_jprs-jst-86-006",
+     "Japan Report Science and Technology",
+     "1986",
+     58
+    ],
+    [
+     "library_of_congress",
+     "currentmisconcep01vonw",
+     "Current misconceptions about the war ..",
+     "1915",
+     36
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1963196401",
+     "Bibliografía Cubana 1963-1964",
+     "1967",
+     160
+    ],
+    [
+     "statelibraryofqueensland",
+     "AdministrativeActionsOfTheLabourGovernmentOfQueensland19321940",
+     "Administrative Actions Of The Labour Government Of Queensland 19321940",
+     "1941",
+     206
+    ],
+    [
+     "bplscarwm",
+     "accountsalesofsi00hayl",
+     "Account sales of six bundles of whale fins, received by the Argo, Captain John Bryant from Boston, consigned by Mr. Oliver Wendell for account of the estate of Mr. Edmund Quincey Tertius by the Whalebone Company [manuscript]",
+     "1772",
+     2
+    ],
+    [
+     "library_of_congress",
+     "currentquestions01maca",
+     "Current questions for thinking men..",
+     "1898",
+     432
+    ],
+    [
+     "kashijangamwadimath",
+     "949_umunduka-upanishad-gita-press-some-bad-pages-jangamwadi-math-collection_",
+     "Munduka Upanishad Gita Press ( Some Bad Pages ) Jangamwadi Math Collection",
+     "",
+     130
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsumma1939bank",
+     "Statistical summary 1939",
+     "1939",
+     208
+    ],
+    [
+     "giuseppe-grosso-library",
+     "al-re-che-ritorna-inno",
+     "Al re che ritorna. Inno.",
+     "1847",
+     4
+    ],
+    [
+     "library_of_congress",
+     "currentseddiesin00pier",
+     "Currents and eddies in the English romantic generation",
+     "1918",
+     354
+    ],
+    [
+     "usnavalwarcollege",
+     "battleforleytegu05bate",
+     "Battle for Leyte Gulf strategic and tactical analysis v.5",
+     "1958",
+     970
+    ],
+    [
+     "libraryofvirginia",
+     "1935ThePeanut",
+     "Peanut, The 1935",
+     "1935",
+     96
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001926755-402953",
+     "拜經樓藏書題跋記 五卷，附錄一卷 第2冊",
+     "1847",
+     103
+    ],
+    [
+     "library_of_congress",
+     "currentsundercur00brow",
+     "Currents and undercurrents ..",
+     "1902",
+     250
+    ],
+    [
+     "nationallibraryofscotland",
+     "abhrnghrhachgech00hyde",
+     "Abhráin ghrádha chúige Chonnacht",
+     "1933",
+     136
+    ],
+    [
+     "duke_libraries",
+     "256thengineerbat0000unit",
+     "256th Engineer Battalion 1940",
+     "1940",
+     186
+    ],
+    [
+     "thomasfisherarabic",
+     "alahadithalmawdu00unse",
+     "al-Ahadith al-mawduah",
+     "",
+     154
+    ],
+    [
+     "library_of_congress",
+     "currentsuperstit00berg",
+     "Current superstitions : collected from the oral tradition of English speaking folk",
+     "1896",
+     190
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-rbsc_isl_arabic-calligraphy-195-18671",
+     "[Qur'ān]",
+     "",
+     2
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1648",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 107-127, June 1979",
+     "1979",
+     65
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.10.19",
+     "民報 1945.10.19",
+     "1945",
+     2
+    ],
+    [
+     "library_of_congress",
+     "curriculumcourse00rens",
+     "[Curriculum and courses of study",
+     "1860",
+     16
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue01171811ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     16
+    ],
+    [
+     "jpn-brochures",
+     "01_20220929_202209",
+     "四国くるり旅 2022/04 - 09",
+     "2022",
+     1
+    ],
+    [
+     "africanlibraries",
+     "abrisseinergesch00warn",
+     "Abriss einer Geschichte der protestantischen Missionen von der Reformation bis auf die Gegenwart : mit einen Anhang über die catholischen Missionen",
+     "1913",
+     644
+    ],
+    [
+     "library_of_congress",
+     "curriculumofhora01colu",
+     "The curriculum of the Horace Mann Elementary School",
+     "1917",
+     148
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104395-347",
+     "Tarih-i seyyah der beyan-i zuhur-i Afganiyan ve sebeb-i inhidam-i bina-i devlet-i Şahan-i Safeviyan",
+     "1141",
+     228
+    ],
+    [
+     "dulturk",
+     "almanyanasldiril00tarl",
+     "Almanya nasl dirildi? : harbe nasl hazr-lanyor?",
+     "1911",
+     68
+    ],
+    [
+     "osulotbc",
+     "amelvenazariatra008800",
+     "Amelı̂ ve nazari şatranç rehberi",
+     "1927",
+     128
+    ],
+    [
+     "library_of_congress",
+     "curriculumofwoma00robi",
+     "The curriculum of the woman's college",
+     "1918",
+     148
+    ],
+    [
+     "libraryofcongress_southasia",
+     "bengaleegrammari00ramm",
+     "Bengalee grammar in the English language.",
+     "1826",
+     156
+    ],
+    [
+     "deegarindependentdigitallibraryofiranianculture",
+     "kitabihaftahno3701hash",
+     "Kitāb-i haftah, no. 37-40",
+     "1962",
+     800
+    ],
+    [
+     "jcbportugalbrazil",
+     "alegasajuridican00cath",
+     "Alegasaõ juridica, : na qual se mostra, que saõ do padroado da coroa, e naõ da Ordem militar de Cristo, as igrejas, dignidades, e beneficios dos bispados do Cabo de Bojador para o Sul, em que se compreendem os bispados de Cabo Ver",
+     "1804",
+     98
+    ],
+    [
+     "library_of_congress",
+     "curritacountesso00colo",
+     "Currita, countess of Alborrnoz;",
+     "1900",
+     472
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-24679",
+     "自明治四十年至明治四十三年 飼育日誌",
+     "1908",
+     334
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761076849835",
+     "香港名勝古蹟與掌故 / 風雨居士 編.",
+     "1969",
+     138
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4AESUP125RES_1867",
+     "Revue de musique sacrée ancienne et moderne. Huitième année.",
+     "1867",
+     80
+    ],
+    [
+     "library_of_congress",
+     "cursecup00wrig",
+     "The curse and the cup",
+     "1879",
+     110
+    ],
+    [
+     "lshtmlibrary",
+     "b21351582",
+     "Report on the outbreak of plague in Maryborough, 1905 [electronic resource] : May-June 1905",
+     "1905",
+     16
+    ],
+    [
+     "kksu-ramtek-lib",
+     "AdOA_m-165-shiva-sahasranam-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 165 Shiva Sahasranam Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     12
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "AdhimasNirnayaChittha876GhaAlm5Shlf1DevanagariDharmaShastra",
+     "Adhimas Nirnaya Chittha 876 Gha Alm 5 Shlf 1 Devanagari Dharma Shastra",
+     "",
+     7
+    ],
+    [
+     "library_of_congress",
+     "curseofdangerfie00snow",
+     "The curse of Dangerfield; or, The test of a hundred years",
+     "1883",
+     174
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
