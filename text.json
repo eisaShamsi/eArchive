@@ -50218,6 +50218,1014 @@
    ],
    "updated": "2026-12-26",
    "shards": 128
+  },
+  {
+   "name": "part-135",
+   "volumes": [
+    [
+     "booksbylanguage_russian",
+     "tundry32",
+     "Тундры",
+     "1912",
+     330
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1903_n014_okt",
+     "La belga sonorilo - Numero 014, Oktobro (1903)",
+     "",
+     16
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "AmaruShatakamAmaruKavi283GhaAlm2Shlf3DevanagariKavya",
+     "Amaru Shatakam Amaru Kavi 283 Gha Alm 2 Shlf 3 Devanagari Kavya",
+     "",
+     42
+    ],
+    [
+     "bplarchindex",
+     "drawer-014-architect-me-my",
+     "Drawer 014 Architect ME MY",
+     "",
+     720
+    ],
+    [
+     "booksbylanguage_russian",
+     "tungusskijprazdniktsagansara89",
+     "Тунгусский праздник цаган-сара",
+     "1875",
+     18
+    ],
+    [
+     "nepal-airlines-inflight",
+     "nepal-airlines-aakash-bhairab-2017-11",
+     "Aakash Bhairab - Vol. 36, No. 3 - Mangsir-Poush 2074 (November-December 2017)",
+     "2017",
+     8
+    ],
+    [
+     "nlmpublications",
+     "0035014.nlm.nih.gov",
+     "Supplementary list of abbreviations for serial publications : referred to in the fourth series of the Index-catalogue",
+     "1955",
+     92
+    ],
+    [
+     "jcbargentina",
+     "alcancealalcance00unkn",
+     "Alcance al alcance del miercoles 12 de abril de 1820. : Con real permiso. Correo mercantil de Cadiz del martes 11. de Enero de 1820. Baluarte inexpugnable de la fidelidad de Cadiz - Gaditanos: verdaderos españoles, que en todas la",
+     "1820",
+     2
+    ],
+    [
+     "booksbylanguage_russian",
+     "tupdrpido1972_",
+     "Типовые учебные программы для работников промышленности и других отраслей",
+     "1972",
+     146
+    ],
+    [
+     "air-moldova-inflight",
+     "air-moldova-altitude-2020-03",
+     "Altitude - March-April 2020",
+     "2020",
+     164
+    ],
+    [
+     "jcbperu",
+     "alegacionenderec00blsq",
+     "Alegacion en derecho, en defensa de la iurisdiccion ecclesiastica.",
+     "1647",
+     40
+    ],
+    [
+     "jcbhaiti",
+     "adressedelasocit00soci_0",
+     "Adresse de la Société des amis de la Convention nationale, séante au Port-au-Prince, a leurs concitoyens",
+     "1792",
+     12
+    ],
+    [
+     "booksbylanguage_russian",
+     "tupinappribaltijskijkrajivojnamateria75",
+     "Тупин А. П. Прибалтийский край и война : материалы из русской печати за август, сентябрь и октябрь 1914 г. - Пг., 1914.",
+     "1914",
+     263
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2018-02",
+     "Prime - February 2018",
+     "2018",
+     122
+    ],
+    [
+     "jcbchile",
+     "almanaknacionalp00egaa",
+     "Almanak nacional para el Estado de Chile en el año bisiesto de 1824",
+     "1823",
+     268
+    ],
+    [
+     "jcbcolombia",
+     "defensadelpfdomi00diaz",
+     "Defensa. Del P. F. Domingo de Diaz de Predicadores : y contestacion al libelo que en clase de presentacion hecha al poder executivo, se halla publicado en el Constitucional de Bogota numero 88. por el M. R. P. provincial Fr. Domin",
+     "1826",
+     18
+    ],
+    [
+     "booksbylanguage_russian",
+     "tupolev112_gmail",
+     "Дом Ребенка",
+     "",
+     90
+    ],
+    [
+     "solomon-airlines-inflight",
+     "solomon-airlines-solomons-62",
+     "Solomons - Issue 62 - December 2012-January 2013",
+     "2012",
+     31
+    ],
+    [
+     "jcburuguay",
+     "elvirreyloshabit00rode_1",
+     "El virrey a los habitantes de la campaña de Montevideo. Desde el año de 1797, que tube la honra de ser vuestro xefe, no ha habido un solo dia que no haya dado una providencia con el objeto de vuestro sosiego, y vuestras ventajas; ",
+     "1811",
+     12
+    ],
+    [
+     "jcbvenezuela",
+     "lasaluddelestado00rosc",
+     "La salud del estado pide incesantemente la eleccion y reunion de los diputados, que mas plena y exâctamente han de componer el Cuerpo Conservador de los derechos del Sr. D. Fernando VII. en estas provincias, .",
+     "1810",
+     4
+    ],
+    [
+     "booksbylanguage_russian",
+     "tur_ariadna_tur_petr_edinstvennyi_svidetel",
+     "tur_ariadna_tur_petr_edinstvennyi_svidetel",
+     "",
+     320
+    ],
+    [
+     "turkmenistan-airlines-inflight",
+     "turkmenistan-airlines-lachyn-no28",
+     "Lachyn No. 28 (May 2021)",
+     "2021",
+     44
+    ],
+    [
+     "jcbpuertorico",
+     "numerosdelosvill00puer",
+     "Numeros de los villetes quemados por las multas exigidas á favor de la amortizacion : y queda tomada razon en la Real Contaduria",
+     "1814",
+     2
+    ],
+    [
+     "jcbfrench",
+     "abrgchronologiqu00barr_8",
+     "Abrégé chronologique ou histoire des découvertes faites par les Européens dans les différentes parties du monde, : extrait des relations les plus exactes & des voyageurs les plus veridiques,",
+     "1766",
+     464
+    ],
+    [
+     "booksbylanguage_russian",
+     "turchaninovnvitogipereselencheskogodvi81",
+     "Турчанинов Н. В. Итоги переселенческого движения за время с 1896 по 1909 гг. (включительно). - СПб., 1910.",
+     "1914",
+     108
+    ],
+    [
+     "uzbekistan-airways-inflight",
+     "uzbekistan-airways-magazine-2019-2",
+     "Uzbekistan Airways Inflight Magazine - Summer 2019",
+     "2019",
+     164
+    ],
+    [
+     "jcbindigenous",
+     "algemeinegeschic04schr",
+     "Algemeine Geschichte de Länder und Völker von America.",
+     "1752",
+     1052
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "bookofimprecatio00qral",
+     "[Book of imprecations]",
+     "1900",
+     134
+    ],
+    [
+     "booksbylanguage_russian",
+     "turchinovich_belarus",
+     "Обозрѣнiе исторiи Бѣлоруссiи",
+     "1857",
+     312
+    ],
+    [
+     "air-astana-inflight",
+     "air-astana-tengri-2023-07",
+     "Tengri - July-August 2023 - No. 104",
+     "2023",
+     84
+    ],
+    [
+     "mss-muslim-world",
+     "harris_029",
+     "Zqúrā mlaḥmā d-ʻal šarbā d-haymānútā ʼortodúksāytā d-mettāwde men ʻedtā qātolíqí wa-mšarar b-taḥwyātā d-men ktābay qúdša.̄ ܙܩܘܪܐ ܡܠܚܡܐ ܕܥܠ ܫܪܒܐ ܕܗܝܡܢܘܬܐ ܐܘܪܬܘܕܘܟܣܝܬܐ ܕܡܬܬܘܕܐ ܡܢ ܥܕܬܐ ܩܬܘܠܝܩܝ ܘܡܫܪܪ ܒܬ̈ܚܘܝܬܐ ܕ",
+     "1567",
+     338
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_13604207_000",
+     "al-Qurʼān",
+     "1776",
+     404
+    ],
+    [
+     "booksbylanguage_russian",
+     "turenko_vetv",
+     "Евгений Туренко. Ветвь",
+     "2013",
+     108
+    ],
+    [
+     "trans-maldivian-airways-inflight",
+     "trans-maldivian-island-skies-2024-02",
+     "Island Skies - 2024 - Issue 02",
+     "2024",
+     35
+    ],
+    [
+     "bplmedmss",
+     "viedejhesucristi00joha",
+     "[Vie de Ihesucrist]",
+     "1454",
+     292
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0014",
+     "micro_IABDRC0001_0014",
+     "",
+     27
+    ],
+    [
+     "booksbylanguage_russian",
+     "turetskoenasledstvoimirovajavojna60",
+     "Турецкое \"наследство\" и мировая война",
+     "1917",
+     116
+    ],
+    [
+     "royal-air-maroc-inflight",
+     "royal-air-maroc-safar-flyer-30",
+     "Safar Flyer Newsletter - No. 30 - 3rd quarter 2008",
+     "2008",
+     2
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0006_d_0011",
+     "kumara puranamu",
+     "",
+     190
+    ],
+    [
+     "Bali",
+     "agem-ageman-pamangku",
+     "Agem Ageman Pamangku",
+     "",
+     17
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenev-dym.pam-biw.-810978",
+     "Дым / Smoke",
+     "1867",
+     340
+    ],
+    [
+     "tunisair-inflight",
+     "tunisair-hamila-duty-free-2026-01",
+     "HAMILA Duty Free - January 2026",
+     "2026",
+     37
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "franz-von-stuck-1863-1928-eros-pathos",
+     "Franz von Stuck, 1863-1928. Eros & Pathos",
+     "1995",
+     108
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-002954377-19377",
+     "Fuga in quartetto : per due violini, viola, et basso",
+     "1807",
+     10
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenev-nakanune.mx-fwiw.-737221",
+     "Накануне / On the Eve",
+     "1860",
+     214
+    ],
+    [
+     "newsletter-buddhist-and-pali-college-of-singapore-e-bulletin",
+     "bpc-singapore-ebulletin-2023-q3",
+     "Buddhist and Pali College of Singapore e-Bulletin – Q3 2023",
+     "2023",
+     19
+    ],
+    [
+     "kingscollegelondon",
+     "b21291809_0007",
+     "Histoire de la médecine [electronic resource] : depuis son origine jusqu'au dix-neuvième siècle",
+     "1815",
+     378
+    ],
+    [
+     "ealmucollection",
+     "baijialeizuansis14unse",
+     "Bai jia lei zuan : si shi juan",
+     "1567",
+     310
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenev-otcy-i-deti.-6-km-78w.-151517",
+     "Отцы и дети / Fathers and sons",
+     "1862",
+     359
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.07.01e",
+     "朝鮮日報 1920.07.01e",
+     "1920",
+     4
+    ],
+    [
+     "nationalarchivesboston",
+     "50eliashoweveben00usci",
+     "50., Elias Howe v. Ebenezer E. Abbott, USCC, May 1842",
+     "1842",
+     24
+    ],
+    [
+     "newjerseymaps",
+     "nj-official-map-1983",
+     "New Jersey Official Highway Map and Guide (The New, New Jersey Official Ten Year Edition Map and Guide, 1983)",
+     "1983",
+     17
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenev-otcy-i-deti.-ntse-xw.-384405",
+     "Отцы и дети / Fathers and sons",
+     "1862",
+     360
+    ],
+    [
+     "air-tanzania-inflight",
+     "air-tanzania-twiga-22",
+     "Twiga - July-September 2024 - Issue 22",
+     "2024",
+     68
+    ],
+    [
+     "edison-patent",
+     "edisonpatent103035",
+     "Edison Patent 103035",
+     "",
+     2
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1958-09-18-01",
+     "Government Gazette British Columbia - Part II Regulations (September 18, 1958)",
+     "1958",
+     20
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenev-otcy-i-deti.q-uq-nvw.-499439",
+     "Отцы и дети / Fathers and sons",
+     "1862",
+     291
+    ],
+    [
+     "proflight-zambia-inflight",
+     "proflight-nkwazi-2024-07",
+     "Nkwazi - July-August 2024 - Issue 70",
+     "2024",
+     100
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofonta1915onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS, 1915",
+     "1916",
+     422
+    ],
+    [
+     "wwi-pamphlets",
+     "americaswaraimsp00beck",
+     "America's war aims and peace program.Comp. by Carl L. Becker, professor in Cornell University. Issued by the Committee on Public Information, Washington, D.C.",
+     "",
+     52
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenev-rasskazy-povesti-stihotvoreniya-v-proze-dvoryanskoe-gnezdo-otcy-i-deti.-t-5n-0-dq.-150977",
+     "Рассказы; Повести; Стихотворения в прозе; Дворянское гнездо; Отцы и дети (сборник) / Stories; Novels; Poems in Prose; A Nest of Gentry; Fathers and Sons (collection)",
+     "2008",
+     845
+    ],
+    [
+     "taag-angola-airlines-inflight",
+     "taag-austral-78",
+     "Austral - March-April 2010 - No. 78",
+     "2010",
+     67
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-CARIBISCH-DENKBOEK-ARUBA-HANDLEIDING",
+     "Manual pa Docente: Buki pa Pensa Caribense pa 4 y 5 di mei",
+     "2021",
+     12
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journalofartucke1899artu",
+     "[Journal of the A. R. Tucker (Bark), out of New Bedford, Mass., mastered by Martin Van Buren Millard, Joseph P. Benton, and Joseph Avila on a whaling voyage, 1899 Jun 9-1901 Sep 8]",
+     "1899",
+     368
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevnadruzjavragiepizodizposled57",
+     "Тургенев Н. А. Друзья - враги : эпизод из последней войны. - Пг., 1914.",
+     "1914",
+     44
+    ],
+    [
+     "cronicas-de-la-diversidad",
+     "RCD19",
+     "Revista Crónicas de la Diversidad N.º 19 – Julio 2021",
+     "",
+     88
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "18889cataloguepr00thos_0",
+     "1888-9 catalogue and price list of the Kelly self-acting water closets : the Kelly stop and waste cock, the Kelly self-acting urinals ... [etc.]",
+     "1888",
+     20
+    ],
+    [
+     "slmtradecatalogues",
+     "AngusRobertson46228",
+     "Angus & Robertson's catalogue of books (new and secondhand) : In all classes of literature",
+     "1890",
+     16
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevnavojnapobednoeshestviefritsa71",
+     "Тургенев Н. А. Война : победное шествие Фрица и Карла от кружки пива в ... русский плен - Пг., 1914.",
+     "1914",
+     44
+    ],
+    [
+     "insurgencia-pmt",
+     "1976-revista-014",
+     "1976 - Insurgencia Popular 14 - Mayo",
+     "1976",
+     8
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti15stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1940",
+     "1940",
+     430
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturalstat00unac",
+     "Agricultural statistics",
+     "1980",
+     608
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevnichegozhelatdljarossiilejp92",
+     "Тургенев Н. И. Чего желать для России? - Лейпциг, 1868.",
+     "1868",
+     308
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2015-01",
+     "Caribbean Beat - January/February 2015 - No. 131",
+     "2015",
+     124
+    ],
+    [
+     "Ila-thiell-letters",
+     "1951-12-29-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1951",
+     3
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevniopytteoriinalogovspb181897",
+     "Тургенев Н. И. Опыт теории налогов. - СПб., 1818.",
+     "1818",
+     404
+    ],
+    [
+     "nz-beekeeping",
+     "1916_07_nzbkpr",
+     "NZ Beekeeper magazine - July 1916",
+     "1916",
+     20
+    ],
+    [
+     "kerala-archives",
+     "09daivajanam",
+     "ദൈവജനം / ഫാ. സി. സി. ചെറിയാന്‍",
+     "1986",
+     143
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1938-1939",
+     "Report of the Board of Governors and of the President of the University of Alberta 1938-39",
+     "1939",
+     32
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevsky_sbornik_2_1966",
+     "Тургеневский сборник: Материалы к Полному собранию сочинений и писем И.С. Тургенева. Выпуск 2",
+     "1966",
+     400
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2007-vol4-en",
+     "Wings of Oman - Volume 4, 2007",
+     "2007",
+     31
+    ],
+    [
+     "californiastatelibrary",
+     "alietzcom1926unse",
+     "The A. Lietz Company (San Francisco, Cal.) Catalog 15th Edition",
+     "",
+     556
+    ],
+    [
+     "state_library_mass",
+     "1stto11thannualr00mass_1",
+     "1st to 11th Annual Report of the Wachusett Mountain State Reservation Commission (1900-1911)",
+     "",
+     218
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevsky_sbornik_3_1967_Balanced",
+     "Тургеневский сборник: Материалы к Полному собранию сочинений и писем И.С. Тургенева. Выпуск 3",
+     "1967",
+     438
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110413_0027",
+     "Diario de Valencia 1911-04-13",
+     "1911",
+     4
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "1975crossfloridastatusreport",
+     "Cross-Florida transit corridor study 1975",
+     "1975",
+     30
+    ],
+    [
+     "landsbokasafn",
+     "AdfeinginniAvisa000151563v0GunnReyk",
+     "Ad feinginni Avisan um Laat Æruverdugs og Miøg-vel-lærds Kennemanns, Saal. Sera Þorvards Audunnar sonar, Avarpar Hans eptirlifandi Eckiu, Systur sina elskuliga Valgerdi Paals Dootur, Hennar Dygdarikis underskrifadr elskandi Brodir",
+     "1777",
+     16
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevsky_sbornik_4_1968",
+     "Тургеневский сборник: Материалы к Полному собранию сочинений и писем И.С. Тургенева. Выпуск 4",
+     "1968",
+     436
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol116no1janmar1987",
+     "Philippine Journal of Science",
+     "1987",
+     105
+    ],
+    [
+     "bulac",
+     "ARC.BLO.21",
+     "École des langues orientales. Prêt des livres. N° 2",
+     "1890",
+     467
+    ],
+    [
+     "sciencespo",
+     "2021-iepp-0019-proboeuf-pauline",
+     "Aux frontières de l’école : les choix parentaux en matière d’instruction ʺalternativeʺ",
+     "2021",
+     574
+    ],
+    [
+     "booksbylanguage_russian",
+     "turgenevvegoproizvedenijah88",
+     "Тургенев в его произведениях",
+     "1885",
+     276
+    ],
+    [
+     "mozambique-revolution-user-uploads",
+     "Mozambique_Revolution_52_July-September1972_5944",
+     "Mozambique Revolution Number: 52 [July - September 1972]",
+     "",
+     28
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-07-30",
+     "«Il Popolo Trentino» - 30 luglio 1946",
+     "1946",
+     4
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1225219",
+     "La Virgo veneranda del Grigoletti",
+     "1954",
+     2
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkartukraa",
+     "Абрагамович 3. Старая турецкая карта Украины с планом взрыва Днепровских порогов и атаки турецкого флота на Киев",
+     "1969",
+     23
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1967-06-12",
+     "Vietnam Courier: June 12, 1967 (no. 114)",
+     "1967",
+     5
+    ],
+    [
+     "opallibriantichi",
+     "CleophasLucaTregianiOpal_201402",
+     "Cleophas e Luca (Domenico Tregiani)",
+     "",
+     25
+    ],
+    [
+     "ocul_govinfocommunity",
+     "advisorycommitte00advi_2",
+     "The Advisory Committee on Succession Duties report : February 23, 1973",
+     "1973",
+     176
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkestan-collection",
+     "Туркестанский сборник Turkestan Collection 1-594 Vol",
+     "",
+     198
+    ],
+    [
+     "haitiliberte",
+     "haiti_liberte_2019.01.16",
+     "Haïti Liberté 12.28 (2019 jan 16-22)",
+     "",
+     20
+    ],
+    [
+     "YorkUniversity",
+     "1777essayconcern02lockuoft",
+     "An essay concerning human understanding : in four books",
+     "1777",
+     428
+    ],
+    [
+     "ncsulibraries",
+     "agricultureforb00burk",
+     "Agriculture for beginners",
+     "1914",
+     392
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkestan_pod_vlastyu_sovetov",
+     "Туркестан под властью советов: к характериститке диктатуры пролетариата",
+     "1993",
+     164
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19300602",
+     "China Mail 1930-06-02",
+     "1930",
+     12
+    ],
+    [
+     "dulhom",
+     "anatomeexomniumv01bart",
+     "Anatome, ex omnium veterum recentiorumque observationibus imprimis Institutionibus b. m. parentis Ca",
+     "1686",
+     884
+    ],
+    [
+     "carletonlibrary",
+     "alternateroutesc21alte",
+     "Alternate Routes/Chemins Altérnatifs: A Journal of Critical Social Research, Vol. 21, 2005",
+     "2005",
+     126
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkestanskijfront19181923prikazanij41",
+     "Туркестанский фронт (1918-1923). Приказания Туркестанскому фронту ... [по годам]. - Ташкент, 1922-1923. ... 1923 г. : №№ 8-58. - 1923.",
+     "1923",
+     100
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_034",
+     "Boletín Histórico del Ejército Uruguay 034",
+     "",
+     124
+    ],
+    [
+     "dulutl",
+     "adventuresoftele02fn",
+     "The adventures of Telemachus, the son of Ulysses",
+     "1776",
+     370
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv010p3mechie",
+     "The psychology of the Cambuslang revival",
+     "1950",
+     16
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkestanskijfront19181923prikazpo16",
+     "Туркестанский фронт (1918-1923). Приказ [по] Туркестанскому фронту ... [по годам]. - Ташкент, 1921-1923. 1921 г. : №№ 280-1100. - 1921.",
+     "1921",
+     365
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_018",
+     "Gazeta Krakowska. 1796, nr 18",
+     "1796",
+     8
+    ],
+    [
+     "pacifica",
+     "aprifolio74kpfkrich",
+     "KPFK folio",
+     "1960",
+     36
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "AnalCientParag_1",
+     "Anales científicos paraguayos.",
+     "1901",
+     622
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkestanskijfront19181923prikazpo3",
+     "Туркестанский фронт (1918-1923). Приказ [по] Туркестанскому фронту ... [по годам]. - Ташкент, 1921-1923. 1923 г. : №№ 138-1277.",
+     "1923",
+     134
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-ii-nr.-28-12-ianuarie-1936",
+     "Romania Crestina Anul II, Nr. 28, 12 Ianuarie 1936",
+     "",
+     4
+    ],
+    [
+     "johnmkellyrare",
+     "actesduivecongr00inte",
+     "Actes du IVe Congrès international d'histoire des religions tenu à Leide du 9e-13 septembre 1912",
+     "1913",
+     185
+    ],
+    [
+     "fanfulla",
+     "fanfulla-1878-02-images",
+     "Fanfulla 1878-02",
+     "1878",
+     112
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkestanskijfront19181923prikazpo48",
+     "Туркестанский фронт (1918-1923). Приказ [по] Туркестанскому фронту ... [по годам]. - Ташкент, 1921-1923. 1922 г. : №№ 30-894. - 1922.",
+     "1922",
+     472
+    ],
+    [
+     "air-arabia-inflight",
+     "air-arabia-nawras-2024-01-alexandria",
+     "Nawras - January-March 2024 (Egypt edition, Alexandria)",
+     "2024",
+     36
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd104_014",
+     "NUT Quarterly Circular, no 5",
+     "",
+     4
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-013",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     20
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkestanskijvoennyjokrugshtabrazvedka76",
+     "Туркестанский военный округ. Штаб. Разведка Штаба Туркестанского военного округа : сводка сведений, добытых к 1-му августа 1913 г. - Ташкент, 1913.",
+     "1913",
+     68
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_012_0559",
+     "هفته‌نامه نسیم جنوب، سال دوازدهم، شماره ۵۵۹، ۱ شهریور ۱۳۸۸",
+     "2009",
+     8
+    ],
+    [
+     "lbiarchives",
+     "ahnentafel1441unse",
+     "Ahnentafel :",
+     "",
+     3
+    ],
+    [
+     "irishhistory",
+     "annalsofkingdomo01ocle_0",
+     "Annals of the kingdom of Ireland",
+     "1856",
+     646
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkmen-composers",
+     "Композиторы и Музыковеды Туркменистана (Composers and Musicologists of Turkmenistan)",
+     "1982",
+     276
+    ],
+    [
+     "kenya-airways-inflight",
+     "kenya-airways-msafiri-197",
+     "Msafiri - June-July 2026 - Issue 197",
+     "2026",
+     84
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "abhandlunge2719141916knig",
+     "Abhandlungen der Königlich Bayerischen Akademie der Wissenschaften, Mathematisch-physikalische Klasse",
+     "1912",
+     756
+    ],
+    [
+     "smithsonian",
+     "1973festivalofam1973fest",
+     "1973 Festival of American Folklife",
+     "1973",
+     58
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkmenijaiturkmeny41",
+     "Туркмения и туркмены",
+     "1879",
+     63
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665869_mpeg21",
+     "Nieuwe Surinaamsche courant 22-07-1837",
+     "1837",
+     2
+    ],
+    [
+     "bplill",
+     "accountofdiscove00rice",
+     "An account of the discovery of a mastodon's remains in Northborough, Worcester County, Massachusetts",
+     "1885",
+     16
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungendern147880natu",
+     "Abhandlungen der Naturforschenden Gesellschaft zu Halle",
+     "1853",
+     392
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkolog2003-2004",
+     "Тюркологический сборник 2003—2004",
+     "2005",
+     380
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39528-1.pdf",
+     "Газета Слонімская, 28 (28) 1997",
+     "",
+     8
+    ],
+    [
+     "thomasfisherarabic",
+     "alarbaunahalajlu00unse",
+     "al-Arbaunah al-ajluniyah",
+     "",
+     374
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1653",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 001-022, January 1980",
+     "1980",
+     57
+    ],
+    [
+     "booksbylanguage_russian",
+     "turkolog2005",
+     "Тюркологический сборник 2005",
+     "2006",
+     384
+    ],
+    [
+     "buryaad-unen-user-uploads",
+     "byr-u-1977-nnppr",
+     "БУРЯАД ҮНЭН",
+     "",
+     4
+    ],
+    [
+     "jpn-brochures",
+     "1-8151",
+     "冬のおでかけ+ 1プラン 2023/1/4 - /3/31",
+     "2023",
+     4
+    ],
+    [
+     "colonial-office-gb-publications",
+     "bermuda-blue-book-1918",
+     "Bermuda Blue Book 1918; 1920; 1921",
+     "1923",
+     347
+    ]
+   ],
+   "updated": "2026-12-26",
+   "shards": 128
   }
  ],
  "checked": {
@@ -50597,6 +51605,7 @@
   "002.17032019Sesi1SyarhAlManzhumahAlLamiyyahNazhm14": 1798310979,
   "01.EncyReligEthics.v1.AArt.Hastings.Selbie.1908.1": 1798310979,
   "01AvyayeeBhavaCompounds": 1798310979,
-  "jwm-bound-1879.9-12": 1795805379
+  "jwm-bound-1879.9-12": 1795805379,
+  "arg110": 1798313384
  }
 }
