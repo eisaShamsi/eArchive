@@ -951,6 +951,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 103.91
+  },
+  {
+   "name": "set-119",
+   "source": "americana",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 74.72
   }
  ],
  "sources": {
@@ -1034,10 +1042,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkRPQzEzNTVfMTk2OS0wNS0wNyJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IktTVUxLU0NvbGwyMDAwMDFWMTA1TjE1NyJ9XQ==",
    "done": false,
    "total": 4169776,
-   "count": 314997,
+   "count": 354997,
    "updated": "2026-12-26",
    "excludedAds": 0
   },
@@ -1367,5 +1375,5 @@
    "excludedAds": 0
   }
  },
- "turn": 114
+ "turn": 115
 }
