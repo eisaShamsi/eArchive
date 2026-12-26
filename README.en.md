@@ -1,0 +1,73 @@
+# eArchive | أرشيف عيسى
+
+[العربية](README.md) · [Open eArchive](https://earchive.ae/) · [Archive directory](https://earchive.ae/#archives) · [Indexing status](https://earchive.ae/#indexing) · [Settings](https://earchive.ae/#settings)
+
+[![The Arabic search interface of eArchive](docs/images/cover.jpg)](https://earchive.ae/)
+
+Developed in the United Arab Emirates, eArchive brings together books, manuscripts, historical records, newspapers, magazines, maps, photographs, audio and video in one Arabic search interface. Researchers and readers can follow a result to its original source whenever a link is available.
+
+You can trace a city through a government record, a historical map and a newspaper story even when the sources spell its name differently. Review the alternative names the app finds across languages, edit them, then filter by date, country, archive or material type. You can also search the text of indexed pages where available.
+
+Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
+
+## Find records about Sharjah from 1950 to 1971
+
+1. [Search the Arabian Gulf Digital Archive for الشارقة](https://earchive.ae/?scope=records&countries=AE&archives=agda&from=1950&to=1971&q=الشارقة).
+2. Open **بحث متقدم** (advanced search). Enter `الشارجة | Sharjah | Sharga` under **تسميات بديلة** (alternative names) and choose **تطبيق وبحث** (apply and search). You can also adjust the date range, choose a language or select multiple countries and archives.
+3. Open the original record to check the context. Choose **حفظ البحث** (save search) to revisit it under **المحفوظات** (saved items). Select **تحديث النتائج** (refresh results) to run the same search again.
+
+## User guides
+
+| Language | Read on GitHub | Download |
+| --- | --- | --- |
+| English | [User guide](docs/guide.en.md) | [PDF](docs/guide.en.pdf) · [Word](docs/guide.en.docx) |
+| العربية | [دليل المستخدم](docs/guide.ar.md) | [PDF](docs/guide.ar.pdf) · [Word](docs/guide.ar.docx) |
+
+## Understanding the results
+
+- **Full text.** Some records have only a catalogue description. Choose **داخل النصوص المتاحة فقط** to search available text. Check the scanned page before quoting it. Optical character recognition can misread names and dates.
+- **Coverage.** Search access varies by source. [Indexing status](https://earchive.ae/#indexing) shows progress and new records in the 24 hours preceding the latest measurement. The opening balance is excluded. Several records can describe the same work.
+- **Prices and rights.** Prices default to UAE dirhams. Confirm the edition, condition, shipping costs and current price with the seller. Images, texts and recordings remain subject to the terms of their sources and rights holders.
+
+## Privacy and saved searches
+
+You can search without an account. Search terms may be sent to enabled sources and services that identify alternative names. The browser stores settings, saved items and saved searches on your device. Backup files include settings and saved items. Search history stays in the browser. Clearing site data can erase these records.
+
+## Run locally
+
+Use Node.js 24. From the root of a cloned repository, run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost on port 3000](http://localhost:3000/). Keep the server running and use a second terminal for the tests. Browser tests expect Chromium at `/usr/bin/chromium` on Linux.
+
+```sh
+APP_URL=http://localhost:3000 npm test
+```
+
+Stop the development server to free port 3000. Build the static site in `dist/` and preview it at the same address.
+
+```sh
+npm run build
+npm run preview
+```
+
+## Data branches
+
+The app reads bundled indexes and data updated by [GitHub Actions workflows](.github/workflows).
+
+| Branch | Contents |
+| --- | --- |
+| `catalogues` | Archival catalogues and international collections |
+| `library-index` | Digital library holdings |
+| `text-index` | Word indexes for pages and documents, plus community news |
+| `country-index` | Country records and constitutional texts |
+| `activity` | New records by time of first appearance |
+| `prices` | New and used book offers |
+
+[Historical technical notes in Arabic](docs/technical-notes.ar.md) · [MIT software license](LICENSE)
+
+Developed by Eisa Alshamsi · [eisa.alshamsi@gmail.com](mailto:eisa.alshamsi@gmail.com)

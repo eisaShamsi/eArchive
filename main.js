@@ -1172,6 +1172,8 @@ function about() {
  <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
  <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b>
  <a dir="ltr" href="mailto:eisa.alshamsi@gmail.com">eisa.alshamsi@gmail.com</a></p>
+ <p><a href="https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.ar.md" target="_blank" rel="noopener noreferrer">دليل المستخدم بالصور</a>
+ <a href="https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.en.md" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Illustrated user guide</a></p>
  </section>`;
   icons();
   if (!dialog.open) dialog.showModal();
