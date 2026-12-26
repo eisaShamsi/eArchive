@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from audit_day import BASELINE
 from daily_activity import events
-from update_libraries import advance, budget, service_ad
+from update_libraries import advance, budget, run, service_ad
 
 
 class LibraryBatches(unittest.TestCase):
@@ -47,6 +47,32 @@ class LibraryBatches(unittest.TestCase):
         data = {"batches": [(BASELINE, {"IA": 2000000}), (BASELINE+1, {"BL": 1500000}),
                             (BASELINE+2, {"IA": 1200000}), (BASELINE+3, {"IA": 200000})]}
         self.assertEqual(budget(data, BASELINE+1), 12)
-        self.assertEqual(budget(data, BASELINE+2), 6)
-        self.assertEqual(budget(data, BASELINE+3), 2)
+        self.assertEqual(budget(data, BASELINE+2), 8)
+        self.assertEqual(budget(data, BASELINE+3), 8)
         self.assertEqual(budget(data, BASELINE+86402), 12)
+
+    def test_expiring_burst_and_future_events(self):
+        now = BASELINE + 2 * 86400
+        data = {"batches": [(now-18*3600, {"IA": 1500000}),
+                            (now+1, {"IA": 3000000})]}
+        self.assertEqual(budget(data, now), 12)
+        data["batches"][0] = (now-60, {"IA": 1500000})
+        self.assertEqual(budget(data, now), 8)
+
+    @patch("update_libraries.SOURCES", {"a": [], "b": [], "c": [], "d": []})
+    @patch("update_libraries.SIZE", 2)
+    @patch("update_libraries.time.sleep")
+    @patch("update_libraries.page")
+    def test_spend_remaining_capacity_on_second_source(self, page, _):
+        row = lambda n: {"identifier": str(n), "title": "Muscat"}
+        page.side_effect = [([row(1), row(2)], "", 2),
+                            ([row(1), row(2)], "", 2),
+                            ([row(3)], "next", 5)]
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            self.assertEqual(run(out, 1), 2)
+            self.assertEqual(run(out, 1), 3)
+            state = json.loads((out / "libraries.json").read_text())
+            self.assertEqual(state["turn"], 3)
+            self.assertEqual(state["sources"]["c"]["cursor"], "next")
+            self.assertEqual([p["source"] for p in state["parts"]], ["a", "b", "c"])

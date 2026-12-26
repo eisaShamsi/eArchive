@@ -1,6 +1,7 @@
 """Append searchable, resumable batches from public IA library catalogues."""
 import gzip
 import json
+import math
 import re
 import sys
 import subprocess
@@ -102,23 +103,52 @@ def advance(out, state, source, pages):
     return len(rows)
 
 
+def new_to_libraries(out, parts):
+    """Measure the last part's overlap without loading a whole library in RAM."""
+    def identifiers(part):
+        with gzip.open(out/part["name"]/"ids.bin") as file:
+            return json.load(file)
+
+    latest = parts[-1]
+    remaining = set(identifiers(latest))
+    for prior in parts[:-1]:
+        # advance() already checks every earlier batch from this source.
+        if prior["source"] != latest["source"]:
+            remaining.difference_update(identifiers(prior))
+            if not remaining:
+                break
+    return len(remaining)
+
+
 def run(out, pages=12):
     path = out/"libraries.json"
     state = json.loads(path.read_text()) if path.exists() else dict(parts=[], sources={}, turn=0)
     sources = list(SOURCES)
+    saved = fresh = completed = 0
     for _ in sources:
         key = sources[state["turn"] % len(sources)]
         state["turn"] += 1
         if state["sources"].get(key, {}).get("done"):
             continue
         try:
-            count = advance(out, state, key, pages)
+            needed = pages - fresh // SIZE
+            count = advance(out, state, key, needed)
         except Exception as exc:
             print("::warning::", key, str(exc)[:140], flush=True)
             time.sleep(5)
             continue
         path.write_text(json.dumps(state, indent=1)+'\n')
-        return count
+        saved += count
+        completed += 1
+        fresh += new_to_libraries(out, state["parts"]) if count else 0
+        print("Published rows / new to library batches:", saved, fresh, flush=True)
+        # A nearly exhausted or overlapping source shouldn't consume the
+        # entire half-hour slot. At most one more source, with its own cursor.
+        if completed == 2 or fresh >= pages * SIZE * .85:
+            break
+        time.sleep(2)
+    if completed:
+        return saved
     if any(not state["sources"].get(k, {}).get("done") for k in sources):
         raise RuntimeError("No source available")
     print("First pass complete")
@@ -129,14 +159,22 @@ def budget(activity, now):
     # Size batches from first appearances, not requests or catalogue row counts.
     # Do not depend on the finite BL backlog. Allow for delayed runs and overlap.
     start = max(now - 86400, BASELINE)
-    recent = sum(counts.get("IA", 0) for stamp, counts in activity["batches"]
-                 if start < stamp <= now)
+    batches = [(stamp, counts.get("IA", 0)) for stamp, counts in activity["batches"]
+               if start < stamp <= now]
+    recent = sum(count for _, count in batches)
     print("New IA identifiers (excluding opening balance):", recent)
-    if recent >= 1_350_000:
-        return 2
-    if recent >= 1_100_000:
-        return 6
-    return 12
+    target = 1_100_000
+    if recent < target:
+        return 12
+    # Plan ahead for bursts expiring from the rolling day. Two runs per hour,
+    # reserving 20% for scheduling delays and 20% for overlapping holdings.
+    pages = 0
+    for hours in (6, 12, 18, 24):
+        cutoff = now - (24 - hours) * 3600
+        retained = sum(count for t, count in batches if t > cutoff)
+        slots = 2 * hours * .8
+        pages = max(pages, math.ceil((target - retained) / (slots * SIZE * .8)))
+    return min(12, pages)
 
 
 if __name__ == "__main__":
