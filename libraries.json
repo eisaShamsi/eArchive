@@ -1,0 +1,37 @@
+{
+ "parts": [
+  {
+   "name": "set-0",
+   "source": "digitallibraryindia",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 141.7
+  },
+  {
+   "name": "set-1",
+   "source": "library_of_congress",
+   "count": 60000,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 154.74
+  }
+ ],
+ "sources": {
+  "digitallibraryindia": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRsaS5lcm5ldC4yMzQyMzQifV0=",
+   "done": false,
+   "total": 577466,
+   "count": 60000,
+   "updated": "2026-12-26"
+  },
+  "library_of_congress": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imhpc3RvcnlvZjEyMXN0cmUwMnBlbm4ifV0=",
+   "done": false,
+   "total": 166478,
+   "count": 60000,
+   "updated": "2026-12-26"
+  }
+ },
+ "turn": 2
+}
