@@ -1,0 +1,57 @@
+name: Read Bombay image PDFs
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [dli.ministry.08143, dli.ministry.10378, dli.ministry.10381, dli.ministry.11538, dli.ministry.15048, dli.ministry.12652, dli.ministry.18395, in.ernet.dli.2015.55989]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install OCR tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-eng
+      - run: python3 scan_bombay.py "${{ matrix.key }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-${{ matrix.key }}
+          path: postings/*.bin
+          retention-days: 1
+  publish:
+    needs: scan
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    concurrency:
+      group: public-text
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: text-index
+          path: text-data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scan-*
+          merge-multiple: true
+          path: postings
+      - run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/eisaShamsi/eArchive/catalogues/bombay.bin -o bombay.bin
+          python3 scan_bombay.py publish text-data postings bombay.bin
+          cd text-data
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add text.json '*.bin'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish searchable pages from Bombay image PDFs'
+            git push origin HEAD:text-index
+          fi
