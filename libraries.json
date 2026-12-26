@@ -623,6 +623,14 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 91.69
+  },
+  {
+   "name": "set-78",
+   "source": "booksbylanguage_arabic",
+   "count": 39828,
+   "shards": 64,
+   "updated": "2026-12-26",
+   "seconds": 76.21
   }
  ],
  "sources": {
@@ -714,10 +722,10 @@
    "excludedAds": 0
   },
   "booksbylanguage_arabic": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFobWFkbWFsYWZhaXFzYTNpZF9nbWFpbF8yMDE5MDMzMV8wNjMyIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImF6bTEwMTAxMF9nbWFpbF8yMDE2MTExN18wMzUwIn1d",
    "done": false,
    "total": 591360,
-   "count": 379909,
+   "count": 419737,
    "updated": "2026-12-26",
    "excludedAds": 16
   },
@@ -879,5 +887,5 @@
    "excludedAds": 0
   }
  },
- "turn": 77
+ "turn": 80
 }
