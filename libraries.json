@@ -1295,6 +1295,30 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 46.98
+  },
+  {
+   "name": "set-162",
+   "source": "aruba-revista",
+   "count": 2239,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 1.93
+  },
+  {
+   "name": "set-163",
+   "source": "us-jprs",
+   "count": 24258,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 52.21
+  },
+  {
+   "name": "set-164",
+   "source": "australian-statistics",
+   "count": 15000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 23.5
   }
  ],
  "sources": {
@@ -1797,7 +1821,31 @@
    "count": 40000,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "aruba-revista": {
+   "cursor": "",
+   "done": true,
+   "total": 2239,
+   "count": 2239,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "us-jprs": {
+   "cursor": "",
+   "done": true,
+   "total": 24259,
+   "count": 24258,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "australian-statistics": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjYyMTMwLTE5NDUtMDYifV0=",
+   "done": false,
+   "total": 24221,
+   "count": 15000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 408
+ "turn": 411
 }
