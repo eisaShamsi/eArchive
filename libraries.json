@@ -1087,6 +1087,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 93.1
+  },
+  {
+   "name": "set-136",
+   "source": "fedlink",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 208.82
+  },
+  {
+   "name": "set-137",
+   "source": "americana",
+   "count": 9999,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 28.81
   }
  ],
  "sources": {
@@ -1162,19 +1178,19 @@
    "excludedAds": 0
   },
   "fedlink": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InByaXZhdGl6YXRpb25vZnUxMDk0NTg4NTEifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InVuaXRlZHN0YXRlc2dyYWQyNDViZXNsIn1d",
    "done": false,
    "total": 393268,
-   "count": 340000,
-   "updated": "2026-12-26",
+   "count": 380000,
+   "updated": "2026-12-27",
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IlNTMDFfUzAxX0IxMl9GNDVfMTUzIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IlRoZVRKQ1Bvd1dvd05vdi40MTk1OSJ9XQ==",
    "done": false,
    "total": 4169776,
-   "count": 414997,
-   "updated": "2026-12-26",
+   "count": 424996,
+   "updated": "2026-12-27",
    "excludedAds": 0
   },
   "booksbylanguage_arabic": {
@@ -1503,5 +1519,5 @@
    "excludedAds": 0
   }
  },
- "turn": 212
+ "turn": 219
 }
