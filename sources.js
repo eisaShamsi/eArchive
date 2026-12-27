@@ -133,6 +133,7 @@ export function normalize(x) {
           : scopes[format],
     work: /^\/works\/OL\d+W$/.test(x.work) ? x.work : "",
     publisher: clean(x.publisher),
+    ...(x.doi ? { doi: clean(x.doi) } : {}),
     dateRange: clean(x.dateRange),
     summary:
       typeof x.summary === "string" ? x.summary.trim().slice(0, 6000) : "",

@@ -434,7 +434,7 @@ export async function discover(q, language, signal) {
   const localOnly =
     !info.questionFocus &&
     /[؟?]|^(?:كيف|هل|متى|من|أين|لماذا|ما|ماذا|what|how|who|where|why|when)\s/iu.test(
-      q.trim(),
+      (literatureRequest(q)?.subject || q).trim(),
     );
   const lookup = (term) =>
     identify(term, preferred, signal, info.lang, localOnly);

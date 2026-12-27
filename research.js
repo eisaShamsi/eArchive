@@ -241,19 +241,29 @@ export function researchRows(kind, data) {
       category: x.types.join("، "),
     }));
   if (kind === "crossref")
-    return data.message.items.map((x) => ({
-      title: x.title?.[0],
-      author: x.author
-        ?.map((a) => a.name || [a.given, a.family].filter(Boolean).join(" "))
-        .join("، "),
-      publisher: x.publisher,
-      summary: x.abstract?.replace(/<[^>]+>/g, " "),
-      year: x.issued?.["date-parts"]?.[0]?.[0],
-      language: x.language,
-      url: "https://doi.org/" + x.DOI,
-      format: Object.keys(cross).find((k) => cross[k] === x.type) || "research",
-      category: x["container-title"]?.[0] || x.type,
-    }));
+    return data.message.items
+      .filter((x) => x.DOI || x.URL)
+      .map((x) => ({
+        title: [
+          x.title?.[0],
+          x.subtitle?.[0] && !x.title?.[0]?.includes(x.subtitle[0])
+            ? x.subtitle[0]
+            : "",
+        ]
+          .filter(Boolean)
+          .join(" — "),
+        author: x.author
+          ?.map((a) => a.name || [a.given, a.family].filter(Boolean).join(" "))
+          .join("، "),
+        publisher: x.publisher,
+        summary: x.abstract?.replace(/<[^>]+>/g, " "),
+        year: x.issued?.["date-parts"]?.[0]?.[0],
+        language: x.language,
+        url: x.DOI ? "https://doi.org/" + x.DOI : x.URL,
+        format:
+          Object.keys(cross).find((k) => cross[k] === x.type) || "research",
+        category: x["container-title"]?.[0] || x.type,
+      }));
   if (kind === "datacite")
     return data.data.map(({ attributes: x, id }) => ({
       title: x.titles?.[0]?.title,

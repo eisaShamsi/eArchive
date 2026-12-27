@@ -4,6 +4,8 @@ import "./search-scope.css";
 import { attachSourceViewer, searchHeading } from "./position-links.js";
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
+import { bibliography } from "./bibliography.js";
+import { referenceButton } from "./reference-button.js";
 import { referencesFor } from "./planning-references.js";
 import { decompose, discover } from "./discovery.js";
 import concepts from "./semantic-concepts.json" with { type: "json" };
@@ -11,6 +13,7 @@ import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
 import { classifyFile } from "./file-media.js";
 import {
   searchIntent,
+  literatureRequest,
   intentRank,
   titleMatches,
   fold as foldIntent,
@@ -24,6 +27,7 @@ import {
   fields,
   ranges,
   readFilters,
+  languageName,
   describe,
   matches as matchesFilters,
 } from "./advanced.js";
@@ -602,7 +606,7 @@ $("#clearAdvanced").onclick = () => {
 };
 function showLanguage(code) {
   if (code && !Array.from(languageMenu.options).some((o) => o.value === code))
-    languageMenu.add(new Option(code, code));
+    languageMenu.add(new Option(languageName(code), code));
   languageMenu.value = code;
 }
 languageMenu.onchange = () => {
@@ -613,6 +617,17 @@ languageMenu.onchange = () => {
     showLanguage(/^[a-z]{3}$/.test(code) ? code : "");
   }
 };
+// Keep manually entered values when the query changes, but drop constraints
+// inferred from the previous wording. The form can override a recognised range.
+let inferred = {},
+  worksOnly = false;
+function clearInferred() {
+  for (const [key, value] of Object.entries(inferred)) {
+    const field = $("#" + key);
+    if (field.value === value) field.value = "";
+  }
+  inferred = {};
+}
 let includeRelated = false;
 let sourceFilter = "",
   archiveStatus = new Map();
@@ -958,6 +973,18 @@ function go(
   scopeMenu.value = scope;
   syncDomains();
   advanced = readFilters(config.advanced || {});
+  worksOnly = false;
+  if (!options.submitted || query !== q) {
+    inferred = {};
+    const request =
+      !record && !work && p === "نتائج البحث" && literatureRequest(query);
+    if (request?.language && !language)
+      language = inferred.language = request.language;
+    if (request && !advanced.from && !advanced.to) {
+      for (const key of ["from", "to"])
+        if (request[key]) advanced[key] = inferred[key] = request[key];
+    }
+  }
   plan = planFor(advanced);
   targets.restore(advanced);
   for (const key of fields) $("#" + key).value = advanced[key] || "";
@@ -1064,6 +1091,29 @@ function searchContext() {
     groups,
     labels: groups.flatMap((g) => [g.term, ...g.aliases]),
   };
+}
+// Build the export after source/date/language filters and before pagination.
+// Keep the original records for display, bookmarks and the reading window.
+function referenceControls(list) {
+  const records = bibliography(list);
+  if (!records.length && !worksOnly) return list;
+  const actions = $("#online .searchActions");
+  if (list.length > records.length || worksOnly) {
+    const toggle = document.createElement("button");
+    toggle.id = "worksOnly";
+    toggle.setAttribute("aria-pressed", String(worksOnly));
+    toggle.textContent = worksOnly ? "إظهار جميع النتائج" : "المراجع فقط";
+    toggle.onclick = () => {
+      worksOnly = !worksOnly;
+      limit = 30;
+      render();
+    };
+    actions.append(toggle);
+  }
+  actions.append(referenceButton(records));
+  if (!worksOnly) return list;
+  const ids = new Set(records.map((r) => r.id));
+  return list.filter((b) => ids.delete(b.id));
 }
 function render() {
   showMeaning();
@@ -1339,6 +1389,19 @@ function render() {
   results = list;
   if (sourceFilter && !usedOnly)
     list = list.filter((b) => b.refs?.some((r) => r[0] === sourceFilter));
+  if (
+    page === "نتائج البحث" &&
+    q &&
+    !usedOnly &&
+    (reading?.mode === "literature" ||
+      reading?.formats ||
+      referencesFor(lookup).length ||
+      ["book", "journal", "report", "thesis", "reference", "ebook"].includes(
+        scope,
+      ))
+  ) {
+    list = referenceControls(list);
+  }
   const searching = page === "نتائج البحث" && updating;
   const partial = [...archiveStatus.values()].some((status) =>
     status.includes("تعذّر"),
@@ -1754,6 +1817,7 @@ document.onclick = (e) => {
 };
 $("#hero form").onsubmit = (e) => {
   e.preventDefault();
+  if (input.value.trim() !== q) clearInferred();
   const raw = Object.fromEntries(
     fields.map((k) => [k, $("#" + k).value.trim()]),
   );
@@ -1785,6 +1849,7 @@ $("#hero form").onsubmit = (e) => {
     null,
     false,
     {
+      submitted: true,
       scope: scopeMenu.value,
       language: languageMenu.value,
       advanced: selected,
@@ -1793,6 +1858,7 @@ $("#hero form").onsubmit = (e) => {
   $("main").scrollIntoView({ behavior: "smooth" });
 };
 input.oninput = () => {
+  if (input.value.trim() !== q) clearInferred();
   syncPilotLink();
   if (
     meaning &&

@@ -1,5 +1,6 @@
 // Independent page-search pilot. Data comes only from packaged, same-site
 // indexes. Never fall back to discover(): that path can send the question out.
+import { language3 } from "./advanced.js";
 import { questionIntent } from "./question-intent.js";
 import { authorityFor } from "./name-authority.js";
 import { fold, literatureRequest, subjectVocabulary } from "./search-intent.js";
@@ -433,7 +434,7 @@ function parse(text, plan, literals, notes) {
       /^(?:الانجليزيه|الانكليزيه|العربيه|الفرنسيه)$/.test(k) &&
       /^المراجع/.test(fold(tokens[i - 2] || ""))
     ) {
-      notes.add("لم يُطبّق شرط اللغة، راجع لغة المادة الأصلية.");
+      plan.language = language3(token.replace("الإنكليزية", "الإنجليزية"));
       continue;
     }
     if (
@@ -591,7 +592,9 @@ function mention(text, plan, notes, literals) {
         keys[j],
       )
     ) {
-      notes.add("لم يُطبّق شرط اللغة، راجع لغة المادة الأصلية.");
+      plan.language = language3(
+        tokens[j].slice(1).replace("الإنكليزية", "الإنجليزية"),
+      );
       continue;
     }
     if (
@@ -644,19 +647,19 @@ export async function analyze(query, signal) {
     notes.add(
       "أبقينا ما بين علامتي الاقتباس دون توسعة. يطابق الفهرس كلمات الصفحة ولا يثبت تجاورها.",
     );
-  text = dates(
-    text.replace(/[٠-٩۰-۹]/g, (c) => String(c.charCodeAt(0) & 15)),
-    plan,
-    notes,
-  );
+  text = text.replace(/[٠-٩۰-۹]/g, (c) => String(c.charCodeAt(0) & 15));
   const request = literatureRequest(text);
   if (request) {
     text = request.subject;
+    if (request.language) plan.language = request.language;
+    if (request.from) plan.from = Number(request.from);
+    if (request.to) plan.to = Number(request.to);
     for (const type of ["book", "report", "journal"]) {
       if (request.formats.includes(type))
         plan.types.push(type === "journal" ? "magazine" : type);
     }
   }
+  text = dates(text, plan, notes);
   text = mention(text, plan, notes, literals);
   // A question frame can enclose a query or follow a source restriction.
   // Never rewrite quoted names or the members of an explicit alternative list.
@@ -730,6 +733,10 @@ export async function analyze(query, signal) {
   )
     notes.add(
       "قد تتباعد كلمات التسمية الواحدة في الصورة. تحقّق من موضعها في الأصل.",
+    );
+  if (plan.language)
+    notes.add(
+      "يعتمد شرط اللغة على بيانات المادة كاملة، وقد تضم صفحات بلغات أخرى.",
     );
   plan.notes = [...notes];
   return plan;

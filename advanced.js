@@ -50,8 +50,16 @@ const languageCodes = new Map(
     [key, ...names.split(" ")].map((alias) => [fold(alias), key]),
   ),
 );
+export const languageOptions = Object.keys(codes);
+export function language3(value) {
+  return languageCodes.get(fold(value)) || "";
+}
+export function languageName(code) {
+  const aliases = codes[language3(code)];
+  return aliases?.split(" ").find((word) => /[ء-ي]/.test(word)) || code;
+}
 export const language2 = (c) => {
-  const short = codes[languageCodes.get(fold(c))]?.split(" ")[0];
+  const short = codes[language3(c)]?.split(" ")[0];
   return short?.length === 2 ? short : "";
 };
 export const ranges = {

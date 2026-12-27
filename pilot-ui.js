@@ -20,6 +20,8 @@ import { showViewer, searchHeading } from "./position-links.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { referencesFor } from "./planning-references.js";
 import { literatureRequest } from "./search-intent.js";
+import { languageName, languageOptions, matches } from "./advanced.js";
+import { referenceButton } from "./reference-button.js";
 import { analyze } from "./pilot-intent.js";
 import {
   focuses,
@@ -66,6 +68,8 @@ const link = (url, text) =>
 const icon = (name) => `<i data-lucide="${name}"></i>`;
 const fmt = (n) => n.toLocaleString("en-US");
 const tool = createPilot();
+for (const code of languageOptions)
+  $("#publicationLanguage").add(new Option(languageName(code), code));
 const focusNames = new Map(focuses);
 for (const [key, name] of focuses)
   $("#questionFocus").add(new Option(name, key));
@@ -149,6 +153,7 @@ function fill(plan) {
   if (!plan.groups.length) addGroup();
   $("#questionFocus").value = plan.focus || "";
   $("#within").value = plan.within || "";
+  $("#publicationLanguage").value = plan.language || "";
   $("#from").value = plan.from || "";
   $("#to").value = plan.to || "";
   $("#notes").innerHTML = plan.notes
@@ -212,6 +217,7 @@ function read() {
     to,
     focus: $("#questionFocus").value,
     country: $("#country").value,
+    language: $("#publicationLanguage").value,
     within: $("#within").value.trim(),
     supplement: $("#supplement").checked && !$("#supplement").disabled,
   };
@@ -375,6 +381,7 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
     (plan.types.length < Object.keys(material).length
       ? " · " + plan.types.map((t) => material[t]).join("، ")
       : "") +
+    (plan.language ? " · " + languageName(plan.language) : "") +
     (plan.country ? " · " + place(plan.country) : "") +
     (plan.within ? " · " + plan.within : "");
   const references =
@@ -389,8 +396,11 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
             plan.types.includes(
               r.format === "journal" ? "magazine" : r.format,
             ) &&
-            (!plan.from || r.year >= plan.from) &&
-            (!plan.to || r.year <= plan.to),
+            matches(r, {
+              from: plan.from,
+              to: plan.to,
+              language: plan.language,
+            }),
         )
       : [];
   const totals = [];
@@ -403,6 +413,16 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
         " · عدد المواد " +
         fmt(papers.length),
     );
+  if (plan.language && !sampleFailed) {
+    const known = release.volumes.filter((v) => v.language).length;
+    totals.push(
+      "اللغة موثّقة لـ " +
+        fmt(known) +
+        " من " +
+        fmt(release.volumes.length) +
+        " مادة في العيّنة",
+    );
+  }
   if (additional.length)
     totals.push(
       "ملحق الخليج · عدد الصفحات " +
@@ -432,17 +452,15 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
       <div class="readingList"><ol>${references.slice(0, preview).map(item).join("")}</ol>
       ${references.length > preview ? `<details><summary>عرض بقية المراجع (${fmt(references.length - preview)})</summary><ol start="${preview + 1}">${references.slice(preview).map(item).join("")}</ol></details>` : ""}</div>`,
     );
+    root.append(referenceButton(references, "تنزيل المراجع المختارة"));
   }
-  if (
-    literatureRequest(question) &&
-    !plan.country &&
-    !plan.within &&
-    !plan.from &&
-    !plan.to
-  ) {
+  if (literatureRequest(question) && !plan.country && !plan.within) {
+    const params = new URLSearchParams({ q: question });
+    for (const key of ["from", "to", "language"])
+      if (plan[key]) params.set(key, plan[key]);
     root.insertAdjacentHTML(
       "beforeend",
-      `<p><a href="./search.html?q=${esc(encodeURIComponent(question))}">ابحث عن الطلب الأصلي في فهارس الكتب والمراجع</a></p>`,
+      `<p><a href="./search.html?${esc(params.toString())}">ابحث عن الطلب الأصلي في فهارس الكتب والمراجع</a></p>`,
     );
   }
   if (gulf.length) {

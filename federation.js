@@ -6,7 +6,7 @@ import { specialties } from "./specialties.js";
 import { translation } from "./media.js";
 import { globalText, globalRecord } from "./global.js";
 import collections from "./collections.json" with { type: "json" };
-import { matches } from "./advanced.js";
+import { matches, language2 } from "./advanced.js";
 import stats from "./index-stats.json" with { type: "json" };
 import { expanded, extra } from "./catalogues.js";
 export const federation = {
@@ -564,14 +564,24 @@ export async function federatedSearch(engine, text, signal, options) {
     report: "report",
     journal: "article",
   };
+  const language = language2(options.language);
   const data = await request(
     kind,
     "/works",
     {
       search: text,
-      filter:
+      filter: [
         "type:" +
-        (types[scope] || "book|book-chapter|report|dissertation|other"),
+          (types[scope] ||
+            "book|book-chapter|article|report|dissertation|other"),
+        language && "language:" + language,
+        options.from &&
+          "from_publication_date:" + options.from.padStart(4, "0") + "-01-01",
+        options.to &&
+          "to_publication_date:" + options.to.padStart(4, "0") + "-12-31",
+      ]
+        .filter(Boolean)
+        .join(","),
       per_page: 20,
       page,
       select:
@@ -586,18 +596,20 @@ export async function federatedSearch(engine, text, signal, options) {
     ))
       for (const i of positions)
         if (Number.isSafeInteger(i) && i >= 0 && i < 1500) abstract[i] = word;
+    const locations = x.locations || [];
     const location =
-      x.locations.find(
+      locations.find(
         (l) =>
           l.landing_page_url?.startsWith("https://") &&
           l.source?.type === "repository",
-      ) || x.locations.find((l) => l.landing_page_url?.startsWith("https://"));
+      ) || locations.find((l) => l.landing_page_url?.startsWith("https://"));
     const url = location?.landing_page_url || x.doi;
     if (!url) return [];
     return [
       {
         title: x.title,
         summary: abstract.join(" "),
+        doi: x.doi,
         author: x.authorships
           ?.slice(0, 6)
           .map((a) => a.author.display_name)

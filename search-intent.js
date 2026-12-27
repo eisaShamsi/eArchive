@@ -1,4 +1,5 @@
 import { translation } from "./media.js";
+import { language3 } from "./advanced.js";
 
 const labels = {
   television:
@@ -57,11 +58,82 @@ const materials = new Map(
     reference: "مراجع مصادر references sources literature",
   }).flatMap(([kind, names]) => names.split(" ").map((n) => [n, kind])),
 );
+
+// Use the same language names as the advanced form. Do not treat a two- or
+// three-letter word in a research question as a language code.
+function publicationLanguage(key) {
+  if (!key || key.length < 4) return;
+  if (/^[ء-ي]/.test(key)) {
+    key = key.replace(/^ال/, "").replace(/ه$/, "ة");
+    if (key === "انكليزية") key = "انجليزية";
+    key = "ال" + key;
+  }
+  return language3(key);
+}
+
+// A single date needs an explicit publication cue. A bare year may be
+// part of an event or title. Keep before/after exclusive as in the reader.
+function publicationDates(keys, pos, published) {
+  const relation = keys[pos++];
+  if (/^(?:عامي?|سنه|سنتي|year)$/.test(keys[pos])) pos++;
+  const year = keys[pos++]?.match(/^([1-9]\d{3})م?$/)?.[1];
+  if (!year) return;
+  if (/^(?:من|بين|from|between)$/.test(relation)) {
+    const between = relation === "بين" || relation === "between";
+    // The Arabic conjunction may be attached to the second year.
+    const link = between ? /^(?:و|and)$/ : /^(?:الي|حتي|to|through)$/;
+    const attached = between && /^و\d/.test(keys[pos]);
+    if (!attached && !link.test(keys[pos++])) return;
+    if (/^(?:عام|سنه|year)$/.test(keys[pos])) pos++;
+    const to = keys[pos++]
+      ?.slice(attached ? 1 : 0)
+      .match(/^([1-9]\d{3})م?$/)?.[1];
+    if (to && year <= to) return { end: pos, from: year, to };
+  }
+  if (!published) return;
+  if (/^(?:سنه|عام|في|in)$/.test(relation))
+    return { end: pos, from: year, to: year };
+  if (/^(?:منذ|since)$/.test(relation)) return { end: pos, from: year };
+  if (/^(?:بعد|after)$/.test(relation) && year !== "9999")
+    return { end: pos, from: String(+year + 1) };
+  if (/^(?:قبل|before)$/.test(relation))
+    return { end: pos, to: String(+year - 1) };
+}
+
 export function literatureRequest(text) {
-  const tokens = [...text.matchAll(/\S+/gu)];
+  const tokens = [...text.matchAll(/"[^"]*"\S*|«[^»]*»\S*|“[^”]*”\S*|\S+/gu)];
   const keys = tokens.map(([word]) =>
-    /^["«“\uE000]/u.test(word) ? "#" : fold(word),
+    /^["«“\uE000]/u.test(word)
+      ? "#"
+      : fold(word).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) & 15)),
   );
+  const filters = {};
+  function modifier(start, adjective = false) {
+    let pos = start;
+    if (keys[pos] === "التي") pos++;
+    const published =
+      /^(?:(?:ال)?(?:منشوره|صادره)|نشرت|صدرت|published|issued)$/.test(
+        keys[pos],
+      );
+    if (published) pos++;
+    else if (pos !== start) return;
+    const key = keys[pos];
+    if (!key) return;
+    const explicit = /^(?:باللغه|in)$/.test(key);
+    if (adjective || explicit || key.startsWith("بال")) {
+      const language = publicationLanguage(
+        explicit ? keys[pos + 1] : key.replace(/^ب(?=ال)/, ""),
+      );
+      if (language) return { end: pos + (explicit ? 2 : 1), language };
+    }
+    return publicationDates(keys, pos, published);
+  }
+  function accept({ end, ...values }) {
+    if (values.language ? filters.language : filters.from || filters.to)
+      return false;
+    Object.assign(filters, values);
+    return true;
+  }
   let i = 0;
   function take(pattern) {
     const match = keys.slice(i).join(" ").match(pattern);
@@ -74,6 +146,13 @@ export function literatureRequest(text) {
   );
   const list = take(/^(?:قايمه|حصر|a list of|bibliography of) /);
   take(/^(?:كل|جميع|اهم|ابرز|افضل|all|the|relevant) /);
+  if (materials.has(keys[i + 1])) {
+    const language = publicationLanguage(keys[i]);
+    if (language) {
+      filters.language = language;
+      i++;
+    }
+  }
   const first = i;
   const kinds = new Set();
   while (i < keys.length) {
@@ -95,6 +174,11 @@ export function literatureRequest(text) {
   }
   if (!kinds.size) return null;
   take(/^(?:فقط|only) /);
+  for (let item; (item = modifier(i, true));) {
+    if (!accept(item)) return null;
+    i = item.end;
+  }
+  if (filters.language) take(/^(?:فقط|only) /);
   const verb = take(
     /^(?:(?:التي |الذي )?(?:تناقش|ناقشت|تتناول|تناولت|تبحث|بحثت|تدرس|تغطي|تشرح|تعالج|تتحدث|تحدثت|تتطرق|تطرقت|تدور|تخص|تتعلق|المتعلقه|الصادره)|(?:that |which )?(?:discuss|address|cover|examine)|discussing|covering|dealing with) /,
   );
@@ -114,15 +198,36 @@ export function literatureRequest(text) {
     /^(?:ال)?(?:مصادر|sources)$/.test(keys[first])
   )
     return null;
+  // Peel complete trailing clauses only, leaving the subject unmodified,
+  // including quoted titles and the pilot's literal placeholders.
+  let end = tokens.length;
+  if (/^[؟?!]+$/u.test(tokens[end - 1][0])) end--;
+  const initialEnd = end;
+  for (;;) {
+    let match;
+    // At most eight tokens, e.g. التي نشرت بين عام 2000 و عام 2010.
+    for (let j = Math.max(i + 1, end - 8); j < end; j++) {
+      const item = modifier(j);
+      if (item?.end === end) {
+        if (!accept(item)) return null;
+        match = j;
+        break;
+      }
+    }
+    if (!match) break;
+    end = match;
+    if (/^[،,]$/u.test(tokens[end - 1][0])) end--;
+  }
   const subject = text
-    .slice(tokens[i].index)
+    .slice(tokens[i].index, tokens[end]?.index)
     .trim()
-    .replace(/[؟?!]+$/u, "")
+    .replace(end < initialEnd ? /[،,؟?!]+$/u : /[؟?!]+$/u, "")
     .trim();
   if (!subject || !/[\p{L}\p{N}\uE000]/u.test(subject)) return null;
   return {
     subject,
     formats: [...new Set([...kinds].flatMap((k) => literatureFormats[k]))],
+    ...filters,
   };
 }
 

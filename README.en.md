@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.7.0
+
+Try “List English books and references on renewable energy published between 2000 and 2020”. Both search pages recognise publication language and year ranges in Arabic and English. You can change the filters. A year in a subject such as “books about the 1967 war” stays in the topic.
+
+When a search includes page images or duplicate records, use the works-only filter to isolate citable sources. The catalogue exports the loaded, filtered bibliography as a Zotero-compatible RIS file. Entries sharing a DOI or source URL are grouped. Different editions can remain separate. On the experimental page, the reading list and each page citation have separate exports.
+
+Volume-level language metadata covers 842 of 910 items, accounting for 95,493 of the 100,000 sampled images. A volume may contain pages in another language. Choosing all languages includes items with missing or conflicting metadata. This enrichment adds no new acquisition records.
+
 ## Version 1.6.4
 
 Both catalogue and page searches separate requests for books and references from the topic, keeping the original question above the results. National strategic planning has multilingual search labels and a selected reading list with publisher links. The page search counts matching pages independently of these recommendations.

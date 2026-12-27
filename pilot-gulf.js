@@ -38,7 +38,7 @@ export async function gulfSupplement(plan, signal) {
       indexedPages(
         ["agda", "qdl"],
         [group.term, ...group.aliases],
-        { from: plan.from, to: plan.to },
+        { from: plan.from, to: plan.to, language: plan.language },
         signal,
         true,
       ),
@@ -57,6 +57,7 @@ export async function gulfSupplement(plan, signal) {
           repository: file.publisher,
           title: file.title,
           year: file.dateRange,
+          language: file.language,
           type: "records",
         };
         if (plan.within && !inScope(v, { within: plan.within })) continue;

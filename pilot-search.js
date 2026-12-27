@@ -1,5 +1,6 @@
 // Search the first-party, page-level pilot without sending a user query to a
 // catalogue. The posting lists contain word presence, not occurrence counts.
+import { matches } from "./advanced.js";
 import { fold } from "./catalogue-text.js";
 
 export const material = {
@@ -38,6 +39,8 @@ export function inScope(volume, plan) {
   if (plan.types?.length && !plan.types.includes(volume.type)) return false;
   if (plan.excludeTypes?.includes(volume.type)) return false;
   if (plan.country && plan.country !== volume.country) return false;
+  if (plan.language && !matches(volume, { language: plan.language }))
+    return false;
   if (plan.within) {
     const key = fold(plan.within);
     if (
@@ -180,7 +183,9 @@ export function rankPages(info, pages, groups, terms, plan) {
   return results.sort((a, b) => b.score - a.score || a.id - b.id);
 }
 export function createPilot(load = loadPilotFile) {
-  let info, pages;
+  let info,
+    pages,
+    languagesLoaded = false;
   const cache = new Map();
   async function manifest(signal) {
     if (info) return info;
@@ -199,11 +204,24 @@ export function createPilot(load = loadPilotFile) {
     }
     if (n !== data.pages) throw Error("Incomplete sample");
     signal?.throwIfAborted();
-    return (info = data);
+    // A deep link can start a search while the UI is loading the manifest.
+    // Keep both callers on the same volumes even if their requests overlap.
+    return (info ??= data);
   }
   async function search(plan, signal) {
     const groups = groupsFor(plan);
     const info = await manifest(signal);
+    // The source records describe entire volumes. Join by immutable archive
+    // identifier once, so lexical results and semantic suggestions agree.
+    if (plan.language && !languagesLoaded) {
+      const languages = await load("languages.json", signal);
+      signal?.throwIfAborted();
+      for (const volume of info.volumes) {
+        const lang = languages[volume.id];
+        if (typeof lang === "string" && lang) volume.language = lang;
+      }
+      languagesLoaded = true;
+    }
     const requests = new Map();
     for (const { words } of groups.flat())
       for (const word of words) {

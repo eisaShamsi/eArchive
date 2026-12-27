@@ -164,7 +164,7 @@ export function searchPages(
       title: file.title,
       author: file.reference,
       dateRange: file.date,
-      language: file.language || "eng",
+      language: file.language || "",
       format: "records",
       category: "وثيقة أرشيفية",
       publisher: credit[file.source],

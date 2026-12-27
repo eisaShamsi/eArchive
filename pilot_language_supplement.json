@@ -1,0 +1,53 @@
+{
+  "source": "https://archive.org/advancedsearch.php",
+  "retrieved": "2026-12-27",
+  "query": "mediatype:texts AND identifier:(...)",
+  "fields": [
+    "identifier",
+    "mediatype",
+    "language"
+  ],
+  "note": "Only exact pilot IDs missing a known language in the two pinned catalogues. Array values joined by · in source order. The excluded items had a declared language contradicted by the sampled pages. No replacement guessed.",
+  "exclude": {
+    "in.gov.ignca.35787": "Bahrein und Jemama. Declared eng, sampled German text.",
+    "darwin-online_1816-30_Dictionnaire_A767.03": "Dictionnaire. Declared eng, sampled French text."
+  },
+  "languages": {
+    "countriestribeso01mileuoft": "eng",
+    "countriestribeso02mileuoft": "eng",
+    "embassytoeastern00robe": "eng",
+    "grantfrenchflag00offigoog": "English",
+    "historyofimmss44ibnr": "eng",
+    "httpswww.tehrantimes.comnews522008exploring-iran-s-christian-past-a-journe": "eng",
+    "in.ernet.dli.2015.35765": "eng",
+    "in.ernet.dli.2015.361097": "ara",
+    "in.ernet.dli.2015.361111": "ara",
+    "in.ernet.dli.2015.361116": "ara",
+    "in.ernet.dli.2015.361121": "ara",
+    "in.ernet.dli.2015.361130": "ara",
+    "in.ernet.dli.2015.361233": "ara",
+    "in.ernet.dli.2015.361528": "ara",
+    "in.ernet.dli.2015.432557": "ara",
+    "in.ernet.dli.2015.488534": "ara",
+    "in.ernet.dli.2015.488620": "ara",
+    "in.ernet.dli.2015.488642": "ara",
+    "in.ernet.dli.2015.488795": "ara",
+    "in.ernet.dli.2015.95108": "eng",
+    "in.gov.ignca.21238": "eng",
+    "in.gov.ignca.35787": "eng",
+    "ldpd_5998008_002": "French · Arabic · ara",
+    "narrativeofyear02palg": "eng",
+    "notesonmapofarab00survrich": "eng",
+    "persiangulfpilo00offigoog": "English",
+    "persiangulfsouth00boeh": "eng",
+    "pyongyang_times_2019.04.27": "eng",
+    "reportofvisittom00zwem": "eng",
+    "sammlungarabisc01morigoog": "German",
+    "southernarabia00bentuoft": "eng",
+    "tehran-times-october-2-2022": "eng",
+    "throughturkisha00cowpgoog": "eng",
+    "uekera-20240913": "gil",
+    "voyageuppersiang00heudiala": "eng",
+    "wbsl.2906": "eng"
+  }
+}
