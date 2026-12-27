@@ -1255,6 +1255,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 51.23
+  },
+  {
+   "name": "set-157",
+   "source": "dutchgovernmentdocuments",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 54.6
   }
  ],
  "sources": {
@@ -1717,7 +1725,15 @@
    "count": 40000,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "dutchgovernmentdocuments": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImdtYi0yMDE1LTEyMDUzOCJ9XQ==",
+   "done": false,
+   "total": 440256,
+   "count": 40000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 403
+ "turn": 404
 }
