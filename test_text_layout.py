@@ -128,6 +128,51 @@ class Integration(unittest.TestCase):
             self.assertTrue(all(c.args[1] is False for c in fetch.call_args_list))
         self.assertEqual(set(update_text.layout_manifest(self.folder)), set(keys) | {'old6'})
 
+    def test_backfill_tail_prioritizes_short_issues_and_leaves_skips_eligible(self):
+        # Use one worker so the reservation order and counters are deterministic.
+        limit = update_text.LAYOUT_TAIL_MISSES
+        queue = [('first', 1)] + [(f'large{i}', 800) for i in range(30)]
+        queue += [(f'miss{i}', 1) for i in range(limit - 1)] + [('fits', 1)]
+        update_text.stage_backlog(self.folder, queue, {})
+        started = []
+        paused = {}
+
+        def retrieve(key, diplomatic, *, window):
+            started.append(key)
+            window.reserve({'first': 9900, 'fits': 60}.get(key, 101))
+            return XML
+
+        with patch('update_text.IA_WORKERS', 1), patch('update_text.LAYOUT_RETRY_BYTES', 10000), \
+                patch('update_text.download', side_effect=retrieve), patch('update_text.print') as log:
+            update_text.retry_layout(self.folder, cooldown=paused)
+        self.assertEqual(started, ['first'] + [f'miss{i}' for i in range(limit - 1)]
+                         + ['fits'] + [f'large{i}' for i in range(limit)])
+        self.assertEqual(set(update_text.layout_manifest(self.folder)), {'first', 'fits'})
+        self.assertEqual(paused, {})
+        log.assert_any_call('Backfill OCR bytes reserved:', 9960, 'of', 10000,
+                            'consecutive size misses:', limit, flush=True)
+        log.assert_any_call('Backfilled layouts:', 2, 'of', len(queue), 'candidates,',
+                            'not scheduled:', 30 - limit, 'deferred:', {'bytes': 2 * limit - 1},
+                            flush=True)
+
+    def test_no_early_cutoff_in_foreground_or_with_more_than_one_percent_left(self):
+        for group, first_size in [('international', 9900), ('retry', 9800)]:
+            rows = [(group, str(i), 1) for i in range(update_text.LAYOUT_TAIL_MISSES + 2)]
+
+            def retrieve(key, diplomatic, *, window):
+                if key == '0':
+                    window.reserve(first_size)
+                elif key == rows[-1][1]:
+                    window.reserve(50)
+                else:
+                    window.reserve(300)
+                return XML
+
+            with patch('update_text.IA_WORKERS', 1), patch('update_text.download', side_effect=retrieve):
+                jobs = list(update_text.pending_downloads(rows, None, group, float('inf'), 10000))
+            self.assertEqual(len(jobs), len(rows))
+            self.assertEqual(jobs[-1][1].result(), XML)
+
     def test_mixed_backlog_rotates_without_repeating_or_skipping_a_source(self):
         Path('collections.json').write_text(json.dumps({
             'paper': ['Paper', 'IN', 'newspaper'],

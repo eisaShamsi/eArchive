@@ -10,6 +10,12 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.8.0
+
+In the main search, use the retry button to repeat failed requests while keeping results and each catalogue’s position. A countdown appears when all failed requests are subject to a waiting period. Expiry enables the button without sending a request. See the source status panel for details. To recheck catalogues that returned partial results, use the full refresh button.
+
+DataCite searches apply publication years before pagination. When the word position backfill nears its download limit, it prioritises shorter scans and keeps deferred items eligible for later runs.
+
 ## Version 1.7.1
 
 For language and publication year filters, the search skips parts of the bundled international and Gutenberg catalogues that cannot contain matching records, then checks individual entries. Open the search scope and source status panel to see which providers timed out or reported a rate limit.

@@ -1,3 +1,4 @@
+import { catalogueRequest } from "./catalogue-request.js";
 import { serviceAd } from "./service-ads.js";
 import { classifyFile } from "./file-media.js";
 import { specialties } from "./specialties.js";
@@ -276,14 +277,12 @@ export async function search(engine, query, signal, key, options) {
       ? link(engine, query)
       : endpoint(engine.kind, text, term, options, key);
   if (!url) throw Error();
-  const r = await fetch(url, {
+  const data = await catalogueRequest(engine.kind, url, {
     signal,
     credentials: "omit",
     referrerPolicy: key ? "origin" : "no-referrer",
     cache: "no-store",
   });
-  if (!r.ok) throw Error(String(r.status));
-  const data = await r.json();
   let rows;
   if (engine.kind === "archive") {
     const value = (x) => (Array.isArray(x) ? x.join("، ") : x);

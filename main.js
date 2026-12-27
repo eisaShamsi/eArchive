@@ -1,3 +1,4 @@
+import { pausedUntil } from "./catalogue-request.js";
 import { buildLabel } from "./build-info.js";
 import { attachSourcePreview } from "./source-preview.js";
 import "./search-scope.css";
@@ -629,6 +630,50 @@ function clearInferred() {
   inferred = {};
 }
 let includeRelated = false;
+// Preserve the original page, aliases, collection, country and cursor of a
+// failed request. Partial multi-index results have their own continuation
+// and must not be replayed as if their entire request had failed.
+const unavailable = new Map();
+const partialSources = new Set();
+let provisionalPages = [];
+let retryTimer;
+function retryState() {
+  const ready = [];
+  let next = Infinity;
+  const now = Date.now();
+  for (const [engine, failure] of unavailable) {
+    const until = Math.max(failure.retryAt, pausedUntil(engine.kind));
+    if (until <= now) ready.push(engine);
+    else next = Math.min(next, until);
+  }
+  return { ready, wait: next - now };
+}
+
+function updateRetryButton() {
+  clearTimeout(retryTimer);
+  const button = $("#retrySources");
+  if (!button) return;
+  const { ready, wait } = retryState();
+  const count = ready.length;
+  button.disabled = !navigator.onLine || !count;
+  button.textContent = !navigator.onLine
+    ? "أعد الاتصال لإعادة المحاولة"
+    : count
+      ? "إعادة المحاولة للطلبات المتعثّرة (" + count + ")"
+      : "إعادة المحاولة بعد " +
+        (wait >= 60_000
+          ? Math.ceil(wait / 60_000) + " دقيقة"
+          : Math.ceil(wait / 1000) + " ث");
+  button.title =
+    "تُحفظ النتائج الحالية. لا يُعاد إرسال الطلبات الناجحة أو التي ما زالت في مهلة الانتظار.";
+  if (navigator.onLine && Number.isFinite(wait))
+    retryTimer = setTimeout(
+      updateRetryButton,
+      Math.min(wait, count || wait > 60_000 ? 60_000 : 1000),
+    );
+}
+window.addEventListener("online", updateRetryButton);
+window.addEventListener("offline", updateRetryButton);
 let sourceFilter = "",
   archiveStatus = new Map();
 let snapshot = null,
@@ -674,24 +719,29 @@ const storefronts =
     " ",
   );
 const batchSize = 5;
-async function online(previous, append = false) {
-  let engines = append
-    ? nextPages
-    : prefs.engines
-        .filter(
-          (e) =>
-            e.enabled &&
-            e.kind !== "link" &&
-            (!plan || plan.has(e.kind)) &&
-            supports(e.kind, scope, work),
-        )
-        .flatMap((e) =>
-          e.kind === "broadcast"
-            ? broadcastRequests(e, scope, plan?.get("broadcast"))
-            : (e.kind === "apple" ? storefronts.slice(0, batchSize) : [""]).map(
-                (country, index) => ({ ...e, country, index, page: 1 }),
-              ),
-        );
+async function online(previous, mode = "initial") {
+  const retry = mode === "retry";
+  const append = mode !== "initial";
+  let engines = retry
+    ? retryState().ready
+    : append
+      ? nextPages
+      : prefs.engines
+          .filter(
+            (e) =>
+              e.enabled &&
+              e.kind !== "link" &&
+              (!plan || plan.has(e.kind)) &&
+              supports(e.kind, scope, work),
+          )
+          .flatMap((e) =>
+            e.kind === "broadcast"
+              ? broadcastRequests(e, scope, plan?.get("broadcast"))
+              : (e.kind === "apple"
+                  ? storefronts.slice(0, batchSize)
+                  : [""]
+                ).map((country, index) => ({ ...e, country, index, page: 1 })),
+          );
   if (!q) return;
   const requestPlan = reading;
   // A saved page is searchable even if the live catalogue is unavailable.
@@ -785,11 +835,13 @@ async function online(previous, append = false) {
     ? digits
     : lookup.replace(/[\u0640\u064B-\u0652]/g, "");
   const run = (controller = new AbortController());
-  nextPages = [];
+  if (!retry) nextPages = [];
   const rows = loaded,
     failed = [];
   updating = true;
-  message = "جارٍ البحث في الفهارس والمصادر المفعّلة…";
+  message = retry
+    ? "جارٍ إعادة المحاولة للطلبات المتعثّرة…"
+    : "جارٍ البحث في الفهارس والمصادر المفعّلة…";
   const accept = (items, kind) =>
     requestPlan
       ? items.map((b) => qualify(b, requestPlan, kind)).filter(Boolean)
@@ -801,13 +853,13 @@ async function online(previous, append = false) {
   const local =
     !previous && !append && engines.find((e) => e.kind === "gulfPages");
   const names = requestPlan?.names || intent?.names || [query];
-  let immediate = local
-    ? accept(
-        searchPages(local.providers, names, { ...advanced, language }).items,
-        local.kind,
-      )
-    : [];
-  if (immediate.length) web = merge(immediate);
+  if (local) {
+    provisionalPages = accept(
+      searchPages(local.providers, names, { ...advanced, language }).items,
+      local.kind,
+    );
+    if (provisionalPages.length) web = merge(provisionalPages);
+  }
   // Do not rebuild the entire result grid for every empty provider reply.
   // Group near-simultaneous arrivals, and discard queued draws on navigation.
   let pendingRender;
@@ -815,18 +867,19 @@ async function online(previous, append = false) {
     pendingRender = undefined;
     if (run.signal.aborted) return;
     if (requestPlan) rows.sort((a, b) => a.readingRank - b.readingRank);
-    web = merge([...immediate, ...rows]).sort(
+    web = merge([...provisionalPages, ...rows]).sort(
       (a, b) => Math.sign(b.offers.length) - Math.sign(a.offers.length),
     );
     if (!previous && updating) render();
   };
   const requests = engines.map(async (engine) => {
-    if (engine.kind === "apple") {
+    if (!retry && engine.kind === "apple") {
       const index = engine.index + batchSize;
       if (storefronts[index])
         nextPages.push({ ...engine, index, country: storefronts[index] });
     }
-    const requestLabel = engine.requestLabel || engine.name;
+    const country = engine.country ? " · " + engine.country.toUpperCase() : "";
+    const requestLabel = (engine.requestLabel || engine.name) + country;
     archiveStatus.set(requestLabel, "جارٍ البحث");
     const request = new AbortController();
     run.signal.addEventListener("abort", () => request.abort(), { once: true });
@@ -842,7 +895,9 @@ async function online(previous, append = false) {
         "broadcast",
       ].includes(engine.kind)
         ? 35000
-        : 12000,
+        : engine.kind === "datacite"
+          ? 22000
+          : 12000,
     );
     try {
       const data =
@@ -874,15 +929,21 @@ async function online(previous, append = false) {
                 },
               );
       if (run.signal.aborted) return;
-      if (data.partial) failed.push(engine.name);
+      const accepted = accept(data.items, engine.kind);
+      unavailable.delete(engine);
+      if (data.partial) {
+        failed.push(engine.name);
+        partialSources.add(engine.name);
+      }
       if (data.more)
         nextPages.push({
           ...engine,
           cursor: data.cursor,
           page: engine.page + 1,
         });
-      const accepted = accept(data.items, engine.kind);
-      if (engine.kind === "gulfPages") immediate = [];
+      const clearProvisional =
+        engine.kind === "gulfPages" && provisionalPages.length;
+      if (clearProvisional) provisionalPages = [];
       archiveStatus.set(
         requestLabel,
         (accepted.length
@@ -891,7 +952,7 @@ async function online(previous, append = false) {
           (data.partial ? " · تعذّر فحص بعض المجموعات" : "") +
           (data.note ? " · " + data.note : ""),
       );
-      if (accepted.length) {
+      if (accepted.length || clearProvisional) {
         rows.push(...accepted);
         pendingRender ??= setTimeout(drawResults, 100);
       }
@@ -907,13 +968,9 @@ async function online(previous, append = false) {
         requestLabel,
         "تعذّر البحث" + (reason ? " · " + reason : ""),
       );
-      if (append && !run.signal.aborted && engine.kind !== "apple")
-        nextPages.push(engine);
-      failed.push(
-        engine.name +
-          (engine.country ? " " + engine.country.toUpperCase() : "") +
-          (reason ? " (" + reason + ")" : ""),
-      );
+      const label = engine.name + country + (reason ? " (" + reason + ")" : "");
+      unavailable.set(engine, { label, retryAt: error?.retryAt || 0 });
+      failed.push(label);
     } finally {
       clearTimeout(timeout);
     }
@@ -943,11 +1000,15 @@ async function online(previous, append = false) {
   if (!keep && (language || Object.keys(advanced).length))
     message += " قبل التصفية النهائية";
   if (nextPages.length) message += " · تتوفر صفحات أو أسواق أخرى";
-  if (failed.length)
+  const outstanding = new Set(
+    [...unavailable.values()].map((item) => item.label),
+  );
+  if (outstanding.size || partialSources.size)
     message +=
-      new Set(failed).size > 3
+      outstanding.size > 3 || partialSources.size
         ? " · تعذّر فحص بعض المصادر. راجع نطاق البحث وحالة المصادر."
-        : " · تعذّر الاتصال بـ " + [...new Set(failed)].join("، ");
+        : " · تعذّر الاتصال بـ " + [...outstanding].join("، ");
+  else if (retry) message += " · اكتملت إعادة المحاولة.";
   render();
   if (!keep && (previous || rememberWhenDone)) {
     if (
@@ -1005,6 +1066,10 @@ function go(
   showLanguage(language);
   sourceFilter = "";
   archiveStatus = new Map();
+  clearTimeout(retryTimer);
+  unavailable.clear();
+  partialSources.clear();
+  provisionalPages = [];
   loaded = [];
   nextPages = [];
   snapshot = record;
@@ -1328,6 +1393,19 @@ function render() {
         ? "<p>تعذّر تحديث فهرس المستعمل. تظهر البيانات المحفوظة إن توفرت.</p>"
         : "");
   }
+  if (
+    page === "نتائج البحث" &&
+    q &&
+    !snapshot &&
+    !updating &&
+    unavailable.size
+  ) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "retrySources";
+    $("#online .retry").after(button);
+  }
+  updateRetryButton();
   if (usedOnly) {
     const grades = $("#gradeFilter"),
       sellers = $("#sellerFilter");
@@ -1688,14 +1766,26 @@ document.onclick = (e) => {
     $("#subject").focus({ preventScroll: true });
     return;
   }
+  if (btn.id === "retrySources") {
+    if (
+      !updating &&
+      !snapshot &&
+      navigator.onLine &&
+      retryState().ready.length
+    ) {
+      online(null, "retry");
+      render();
+    }
+    return;
+  }
   if (btn.id === "loadPages" && !updating && nextPages.length) {
-    online(null, true);
+    online(null, "more");
     render();
     return;
   }
   if (btn.id === "more") {
     if (btn.dataset.fetch === "true" && !updating && nextPages.length)
-      online(null, true);
+      online(null, "more");
     limit += 30;
     render();
   }

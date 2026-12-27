@@ -1,6 +1,50 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
-import { endpoint } from "./research.js";
+import { endpoint, researchRows } from "./research.js";
+import { readFilters } from "./advanced.js";
+
+const topic = "التخطيط الوطني OR planning & policy";
+for (const [dates, expected] of [
+  [{}, null],
+  [{ from: "١٩٦٠", to: "١٩٧٥" }, "1960,1975"],
+  [{ from: "2015" }, "2015,9999"],
+  [{ to: "950" }, "0001,0950"],
+  [{ from: "2001", to: "2001" }, "2001,2001"],
+]) {
+  const url = new URL(
+    endpoint("datacite", topic, "", {
+      scope: "journal",
+      page: 2,
+      ...readFilters(dates),
+    }),
+  );
+  const params = url.searchParams;
+  assert.equal(params.get("query"), topic);
+  assert.equal(params.get("published"), expected);
+  assert.equal(params.get("page[number]"), "2");
+  assert.equal(params.get("page[size]"), "20");
+  assert.equal(params.get("resource-type-id"), "journal-article");
+  assert.equal(params.get("disable-facets"), "true");
+  const attributes = {
+    titles: [{ title: "National planning" }],
+    creators: [{ name: "A. Author" }],
+    types: { resourceTypeGeneral: "JournalArticle" },
+    descriptions: [{ description: "A study of national planning" }],
+    publisher: "Example Press",
+    publicationYear: 1970,
+    language: "en",
+  };
+  assert.deepEqual(
+    new Set(params.get("fields[dois]").split(",")),
+    new Set(Object.keys(attributes)),
+  );
+  const [row] = researchRows("datacite", {
+    data: [{ id: "10.1234/plan", attributes }],
+  });
+  assert.equal(row.url, "https://doi.org/10.1234/plan");
+  assert.equal(row.format, "journal");
+  assert.equal(row.year, 1970);
+}
 for (const [scope, term] of Object.entries({
   manual: "manuals",
   military: "dticarchive",

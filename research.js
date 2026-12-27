@@ -211,6 +211,18 @@ export function endpoint(
           scope === "models"
             ? '(3D OR "three-dimensional") AND (' + text + ")"
             : text,
+        // DataCite interprets published as inclusive, comma-separated years.
+        // Keep dates out of the user's query and filter before pagination.
+        ...(from || to
+          ? {
+              published: [from || 1, to || 9999]
+                .map((year) => String(year).padStart(4, "0"))
+                .join(","),
+            }
+          : {}),
+        "disable-facets": true,
+        "fields[dois]":
+          "titles,creators,types,publisher,publicationYear,language,descriptions",
         "page[size]": 20,
         "page[number]": page,
         ...(cite[scope]

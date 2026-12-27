@@ -28,6 +28,7 @@ INTERNATIONAL_BATCH = (432, 2_100_000_000)
 LAYOUT_RETRIES = 384
 LAYOUT_RETRY_BYTES = 1_600_000_000
 LAYOUT_RETRY_SECONDS = 840
+LAYOUT_TAIL_MISSES = 8
 IA_WORKERS = 4
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 TEI = '{http://www.tei-c.org/ns/1.0}'
@@ -68,6 +69,7 @@ class DownloadWindow:
         self.editions = {}
         self.deadline = deadline
         self.remaining = cap
+        self.byte_misses = 0
         self.next_start = 0
         self.start_lock = Lock()
         self.byte_lock = Lock()
@@ -77,7 +79,7 @@ class DownloadWindow:
         with self.start_lock:
             now = time.monotonic()
             if self.stop.is_set():
-                raise Deferred
+                raise Deferred('stopped')
             # A parallel backfill and new scans share one start/second.
             # Reserve one slot only, never hold a process lock during I/O.
             if self.pacing is None:
@@ -85,7 +87,7 @@ class DownloadWindow:
             else:
                 lock = self.pacing.get_lock()
                 if not lock.acquire(timeout=2):
-                    raise Deferred
+                    raise Deferred('pacing')
                 try:
                     start = max(now, self.pacing.value)
                     if start < self.deadline:
@@ -93,21 +95,26 @@ class DownloadWindow:
                 finally:
                     lock.release()
             if start >= self.deadline:
-                raise Deferred
+                raise Deferred('deadline')
             if start > now:
                 time.sleep(start - now)
             now = time.monotonic()
             if self.stop.is_set() or now >= self.deadline:
-                raise Deferred
+                raise Deferred('stopped' if self.stop.is_set() else 'deadline')
             self.next_start = now + 1
 
     def reserve(self, size):
         # Reserve the declared size before issuing the second request. Never
         # treat a large item that only missed the cutoff as a failed volume.
         with self.byte_lock:
-            if (self.stop.is_set() or time.monotonic() >= self.deadline
-                    or size > self.remaining):
-                raise Deferred
+            if self.stop.is_set():
+                raise Deferred('stopped')
+            if time.monotonic() >= self.deadline:
+                raise Deferred('deadline')
+            if size > self.remaining:
+                self.byte_misses += 1
+                raise Deferred('bytes')
+            self.byte_misses = 0
             self.remaining -= size
 
 
@@ -131,7 +138,7 @@ def read_scan(url, window, **options):
         return fetch(url, transfer_timeout=min(95, remaining + 20), **options)
     except subprocess.TimeoutExpired as exc:
         if time.monotonic() >= window.deadline:
-            raise Deferred from exc
+            raise Deferred('deadline') from exc
         raise
 
 
@@ -166,12 +173,12 @@ def download(key, diplomatic, *, window=None):
             return None
         remaining = window.deadline - time.monotonic()
         if remaining <= 0:
-            raise Deferred
+            raise Deferred('deadline')
         try:
             file = ia_edition.select(meta, key, files, timeout=min(12, remaining))
         except OSError as exc:
             if time.monotonic() >= window.deadline:
-                raise Deferred from exc
+                raise Deferred('deadline') from exc
             raise
         if file is None:
             return None
@@ -273,16 +280,31 @@ def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, edition
 
     todo = iter(rows)
     pending = {}
+    shortest_first = False
     with ThreadPoolExecutor(max_workers=width) as pool:
         try:
             while True:
                 while (len(pending) < width and window.remaining > 0
                        and time.monotonic() < deadline):
+                    # In the final 1% of the repair budget, try the shortest
+                    # scans first. Stop probing metadata after repeated size
+                    # misses, but let already scheduled jobs finish. A small
+                    # file fitting the budget resets the streak.
+                    if group == 'retry' and window.remaining * 100 <= cap:
+                        if not shortest_first:
+                            todo = iter(sorted(todo, key=lambda candidate: candidate[2]))
+                            shortest_first = True
+                        with window.byte_lock:
+                            if window.byte_misses >= LAYOUT_TAIL_MISSES:
+                                break
                     row = next(todo, None)
                     if row is None:
                         break
                     pending[pool.submit(retrieve, row[1])] = row
                 if not pending:
+                    if group == 'retry':
+                        print('Backfill OCR bytes reserved:', cap - window.remaining, 'of', cap,
+                              'consecutive size misses:', window.byte_misses, flush=True)
                     return
                 ready, _ = wait(pending, return_when=FIRST_COMPLETED)
                 for job in ready:
@@ -399,9 +421,11 @@ def retry_layout(folder, pacing=None, cooldown=None):
             rows.append(('retry', key, count))
             if len(rows) >= LAYOUT_RETRIES:
                 break
-    recovered = 0
+    recovered = attempted = 0
+    deferred = Counter()
     for (_, key, count), job in pending_downloads(
             rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES, pacing, editions=editions):
+        attempted += 1
         try:
             xml = job.result()
             if key in editions or isinstance(xml, Issue):
@@ -420,13 +444,15 @@ def retry_layout(folder, pacing=None, cooldown=None):
                 word_layout.store(folder, volumes)
                 recovered += 1
                 print('Recovered layout', key, count, flush=True)
-        except Deferred:
+        except Deferred as err:
+            deferred[str(err) or 'other'] += 1
             continue
         except Exception as err:
             if cooldown is not None:
                 cooldown[key] = int(time.time()) + 6 * 3600
             print('::warning::Deferred layout', key, type(err).__name__, flush=True)
-    print('Backfilled layouts:', recovered, 'of', len(rows), 'candidates')
+    print('Backfilled layouts:', recovered, 'of', len(rows), 'candidates,',
+          'not scheduled:', len(rows) - attempted, 'deferred:', dict(deferred), flush=True)
 
 
 def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, pacing=None):
