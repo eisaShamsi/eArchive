@@ -1279,6 +1279,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 103.21
+  },
+  {
+   "name": "set-160",
+   "source": "kb-curacaoschecourant",
+   "count": 3254,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 1.2
+  },
+  {
+   "name": "set-161",
+   "source": "deutscherbundestag",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 46.98
   }
  ],
  "sources": {
@@ -1765,7 +1781,23 @@
    "count": 40000,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "kb-curacaoschecourant": {
+   "cursor": "",
+   "done": true,
+   "total": 3254,
+   "count": 3254,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "deutscherbundestag": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdlci1idC1kcnVja3NhY2hlLTEwLTM5NTQifV0=",
+   "done": false,
+   "total": 148766,
+   "count": 40000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 406
+ "turn": 408
 }
