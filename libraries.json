@@ -1183,14 +1183,30 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 71.79
+  },
+  {
+   "name": "set-148",
+   "source": "americana",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 102.49
+  },
+  {
+   "name": "set-149",
+   "source": "digitallibraryindia",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 21.54
   }
  ],
  "sources": {
   "digitallibraryindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjU1MDQ0NCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjYzMTg4In1d",
    "done": false,
    "total": 577466,
-   "count": 515000,
+   "count": 525000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -1266,10 +1282,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFib3V0d2VhdGhlcjAwaGFycmdvb2cifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFmbG9hdGluc3Vua2VuZm8wMDgzc2VuYSJ9XQ==",
    "done": false,
    "total": 4169776,
-   "count": 454996,
+   "count": 494996,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -1599,5 +1615,5 @@
    "excludedAds": 0
   }
  },
- "turn": 316
+ "turn": 365
 }
