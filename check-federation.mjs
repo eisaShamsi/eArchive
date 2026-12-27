@@ -22,7 +22,7 @@ try {
   await p.goto(base + "#archives");
   await p.fill("#archiveTerm", "مسقط");
   await p.press("#archiveTerm", "Enter");
-  await p.waitForSelector(".retry:enabled");
+  await p.waitForSelector(".retry:enabled", { timeout: 60000 });
   assert.equal(await p.inputValue("#scope"), "records");
   assert.match(
     await p.locator(".federationBar details").textContent(),
@@ -34,14 +34,14 @@ try {
   await p.click("#more");
   assert.equal(await p.locator(".recordLink").count(), 40);
   await p.click("#loadPages");
-  await p.waitForSelector(".retry:enabled");
+  await p.waitForSelector(".retry:enabled", { timeout: 60000 });
   assert.ok((await p.locator(".recordLink").count()) > 40);
   await p.selectOption("#sourceFilter", federation.british);
   assert.match(await link(), /^https:\/\/searcharchives\.bl\.uk\/catalog\//);
   await p.fill("#hero input", "Latin 4501");
   await p.selectOption("#scope", "manuscript");
   await p.press("#hero input", "Enter");
-  await p.waitForSelector(".retry:enabled");
+  await p.waitForSelector(".retry:enabled", { timeout: 60000 });
   assert.equal(
     await p
       .locator(

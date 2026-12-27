@@ -52,7 +52,7 @@ try {
     "https://agda.ae/ar/archives?search={q}",
   );
   await p.click("#cancel");
-  await p.click("#preferences .directoryLink");
+  await p.click("#preferences .directoryLink[href='#archives']");
   await p.selectOption("#archiveCountry", "OM");
   assert.match(await p.locator("#archiveList").innerText(), /هيئة الوثائق/);
   await p.selectOption("#archiveCountry", "");
@@ -86,7 +86,7 @@ try {
   await p.fill("[name=label]", "اختبار");
   await p.fill("[name=url]", "https://example.org/");
   await p.click("#editor button:first-child");
-  await p.click("#preferences .directoryLink");
+  await p.click("#preferences .directoryLink[href='#archives']");
   await p.selectOption("#archiveMode", "custom");
   assert.equal(
     await p.locator(".archiveCard a").getAttribute("href"),
@@ -96,7 +96,7 @@ try {
   await p.selectOption("#scope", "manuscript");
   await p.fill("#hero input", "medicine");
   await p.press("#hero input", "Enter");
-  await p.waitForSelector(".retry:enabled");
+  await p.waitForSelector(".retry:enabled", { timeout: 60000 });
   console.log(
     "QDL",
     await p.locator("article").filter({ hasText: "مكتبة قطر الرقمية" }).count(),
