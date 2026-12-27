@@ -39,11 +39,11 @@ async function get(url, signal, compressed = false) {
   ).json();
 }
 const load = (file, signal) => get(base + file + ".bin", signal, true);
-async function mapLimit(items, fn) {
+async function mapLimit(items, fn, width = 5) {
   const out = [];
   let i = 0;
   await Promise.all(
-    Array.from({ length: Math.min(items.length, 5) }, async () => {
+    Array.from({ length: Math.min(items.length, width) }, async () => {
       while (i < items.length) {
         const k = i++;
         out[k] = await fn(items[k]);
@@ -58,34 +58,64 @@ const libraryRoot = base.replace("/catalogues/", "/library-index/");
 // Read only the relevant token buckets, then the requested result pages.
 // Keep the original query when an alias is available. Intersect within each
 // expression first so partial matches in different languages cannot combine.
-function termGroups(...queries) {
-  return [...new Set(queries.filter(Boolean))]
-    .map((q) =>
-      [...new Set(q.split(" ").filter(Boolean))].sort(
-        (a, b) => b.length - a.length,
-      ),
-    )
-    .filter((terms) => terms.length);
+function termGroups(queries, fold) {
+  const groups = new Map();
+  for (const label of queries) {
+    const key = fold(label);
+    if (!key || groups.has(key)) continue;
+    const terms = [...new Set(key.split(" "))].sort(
+      (a, b) => b.length - a.length,
+    );
+    groups.set(key, { label, terms });
+  }
+  return [...groups.values()];
+}
+// Share one download per bucket across all languages within the batch. A
+// failed bucket cannot suppress an independently verified alternative.
+function bucketReader(load, signal, unavailable) {
+  const buckets = new Map();
+  return (bucket) => {
+    if (!buckets.has(bucket))
+      buckets.set(
+        bucket,
+        load(bucket).catch((error) => {
+          if (signal?.aborted) throw error;
+          unavailable();
+          return {};
+        }),
+      );
+    return buckets.get(bucket);
+  };
 }
 async function matchingRecords(groups, postings) {
-  const found = new Set();
-  for (const terms of groups) {
-    let matches;
-    for (const term of terms) {
-      const ids = await postings(term);
-      if (!matches) matches = [...ids];
-      else {
-        const valid = ids instanceof Set ? ids : new Set(ids);
-        matches = matches.filter((id) => valid.has(id));
+  const found = new Map();
+  // Two alternatives in flight per part. Preserve preference for the chosen
+  // spelling even when an alternative finishes first.
+  const results = await mapLimit(
+    groups,
+    async ({ label, terms }) => {
+      let matches;
+      for (const term of terms) {
+        const ids = await postings(term);
+        if (!matches) matches = [...ids];
+        else {
+          const valid = ids instanceof Set ? ids : new Set(ids);
+          matches = matches.filter((id) => valid.has(id));
+        }
+        if (!matches.length) break;
       }
-      if (!matches.length) break;
-    }
-    for (const id of matches) found.add(id);
-  }
+      return { label, matches };
+    },
+    2,
+  );
+  for (const { label, matches } of results)
+    for (const id of matches) if (!found.has(id)) found.set(id, label);
   return [...found];
 }
 
-// Bound each round of downloads as the number of batches grows.
+// Leave room before the engine timeout for links and record metadata.
+// The next page resumes with the first unread part, including after an empty window.
+const windowMs = 15000;
 async function librarySearch(cursor, groups, signal, filters, manuscript) {
   if (!cursor) {
     const { parts } = await get(libraryRoot + "libraries.json", signal);
@@ -103,38 +133,42 @@ async function librarySearch(cursor, groups, signal, filters, manuscript) {
   }
   const { parts } = cursor;
   if (!cursor.groups.length) return { rows: [] };
-  let { hits, next, offset } = cursor;
+  let { hits, next, offset, missing = 0 } = cursor;
+  const until = Date.now() + windowMs;
   // Empty windows do not mean the catalogue is exhausted. Keep the fetch
   // concurrency bounded and stop at the first window with matches.
   while (offset >= hits.length && next < parts.length) {
     signal?.throwIfAborted();
-    const batch = parts.slice(next, next + 20);
+    const batch = parts.slice(next, next + (cursor.groups.length > 3 ? 5 : 20));
     const found = await mapLimit(batch, async (part) => {
       if (!/^set-\d+$/.test(part.name) || part.shards !== 64)
         throw Error("library batch");
-      const files = new Map();
+      let unavailable = false;
+      const read = bucketReader(
+        (bucket) =>
+          get(libraryRoot + part.name + "/w" + bucket + ".bin", signal, true),
+        signal,
+        () => {
+          unavailable = true;
+        },
+      );
       const ids = await matchingRecords(cursor.groups, async (term) => {
         const bucket =
           Array.from(term).reduce((sum, c) => sum + c.codePointAt(0), 0) %
           part.shards;
-        if (!files.has(bucket))
-          files.set(
-            bucket,
-            await get(
-              libraryRoot + part.name + "/w" + bucket + ".bin",
-              signal,
-              true,
-            ),
-          );
-        const data = files.get(bucket);
+        const data = await read(bucket);
         return Object.hasOwn(data, term) ? data[term] : [];
       });
-      return ids.map((n) => [part, n]);
+      if (unavailable) missing++;
+      return ids.map(([n]) => [part, n]);
     });
     hits = found.flat();
     next += batch.length;
     offset = 0;
+    if (Date.now() >= until) break;
   }
+  if (missing && missing === parts.length && !hits.length)
+    throw Error("library index unavailable");
   const rows = [],
     files = new Map();
   while (offset < hits.length && rows.length < 30) {
@@ -160,9 +194,15 @@ async function librarySearch(cursor, groups, signal, filters, manuscript) {
   }
   return {
     rows,
-    cursor: { parts, groups: cursor.groups, hits, next, offset },
+    cursor: { parts, groups: cursor.groups, hits, next, offset, missing },
     more: offset < hits.length || next < parts.length,
-    note: "دفعات الفهرس التي شملها البحث " + next + " من " + parts.length,
+    partial: !!missing,
+    note:
+      "دفعات الفهرس التي شملها البحث " +
+      next +
+      " من " +
+      parts.length +
+      (missing ? " · تعذّر تحميل بعض فهارس المكتبات" : ""),
   };
 }
 
@@ -336,6 +376,7 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
     cursor = { parts, next: 0, hits: [], missing: 0, offline: meta.offline };
   }
   let { parts, next, hits, missing } = cursor;
+  const until = Date.now() + windowMs;
   // Intersect postings within a single page or TEI document, never across volumes.
   while (hits.length < 30 && next < parts.length) {
     // Return packaged matches before waiting for the network. The cursor keeps
@@ -346,27 +387,30 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
     const found = await mapLimit(batch, async (part) => {
       try {
         if (!/^part-(?:local(?:-\d+)?|\d+)$/.test(part.name)) throw Error();
-        const files = new Map();
+        let unavailable = false;
+        const read = bucketReader(
+          (bucket) =>
+            get(
+              !laws && part.local
+                ? part.name === "part-local"
+                  ? "./indices/ocr-20261225.bin"
+                  : "./indices/" + part.name + "/" + bucket + ".bin"
+                : folder + part.name + "/" + bucket + ".bin",
+              signal,
+              true,
+            ),
+          signal,
+          () => {
+            unavailable = true;
+          },
+        );
         const matches = await matchingRecords(groups, async (term) => {
           const ids = new Set();
           for (const variant of spellings.get(term) || [term]) {
             const bucket =
               Array.from(variant).reduce((n, c) => n + c.codePointAt(0), 0) %
               part.shards;
-            if (!files.has(bucket))
-              files.set(
-                bucket,
-                await get(
-                  !laws && part.local
-                    ? part.name === "part-local"
-                      ? "./indices/ocr-20261225.bin"
-                      : "./indices/" + part.name + "/" + bucket + ".bin"
-                    : folder + part.name + "/" + bucket + ".bin",
-                  signal,
-                  true,
-                ),
-              );
-            const index = files.get(bucket);
+            const index = await read(bucket);
             if (Object.hasOwn(index, variant))
               for (const [v, positions] of index[variant])
                 if (
@@ -377,9 +421,10 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
           }
           return ids;
         });
-        return matches.map((id) => {
+        if (unavailable) missing++;
+        return matches.map(([id, label]) => {
           const [v, pos] = id.split(":").map(Number);
-          return [part.volumes[v], pos];
+          return [part.volumes[v], pos, label];
         });
       } catch (e) {
         if (signal?.aborted) throw e;
@@ -389,8 +434,9 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
     });
     hits = hits.concat(found.flat());
     if (hits.length && batch[0].local && !parts[next]?.local) break;
+    if (Date.now() >= until) break;
   }
-  if (missing && missing === parts.length)
+  if (missing && missing === parts.length && !hits.length)
     throw Error("text index unavailable");
   const docs = new Map();
   const rows = await mapLimit(
@@ -521,7 +567,8 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
     },
   );
   return {
-    rows,
+    rows: rows.map((row, i) => ({ ...row, fullTextQuery: hits[i][2] })),
+    partial: !!(cursor.offline || missing),
     cursor: {
       parts,
       next,
@@ -530,45 +577,58 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
       offline: cursor.offline,
     },
     more: hits.length > 30 || next < parts.length,
-    note: cursor.offline
-      ? "تعذّر الاتصال بفهرس النصوص، اقتصر البحث على المجلدات المرفقة"
-      : missing
-        ? "تعذّر تحميل بعض فهارس النصوص"
-        : laws
-          ? "تطابق داخل الفقرة الدستورية نفسها"
-          : "تطابق الكلمات داخل الصفحة أو الوثيقة نفسها",
+    note: [
+      cursor.offline &&
+        "تعذّر الاتصال بفهرس النصوص، اقتصر البحث على المجلدات المرفقة",
+      missing && "تعذّر تحميل بعض فهارس النصوص",
+      next < parts.length &&
+        "دفعات الفهرس التي شملها البحث " + next + " من " + parts.length,
+      laws
+        ? "تطابق داخل الفقرة الدستورية نفسها"
+        : "تطابق الكلمات داخل الصفحة أو الوثيقة نفسها",
+    ]
+      .filter(Boolean)
+      .join(" · "),
   };
 }
 
-async function guides(cursor, query, page, signal) {
+async function guides(cursor, groups, page, signal) {
   if (!cursor) {
-    const terms = query.split(" ").filter((t) => t.length > 1);
-    if (!terms.length) return { rows: [] };
+    if (!groups.length) return { rows: [] };
+    let missing = 0;
     const meta = Object.entries(await get(base + "guides.json", signal));
     const hits = await mapLimit(meta, async ([id, { title }]) => {
       if (!/^[a-zA-Z0-9_.-]+$/.test(id)) throw Error("id");
-      const index = await load(id, signal);
-      let pages = null;
-      for (const word of terms) {
-        const candidates = spellings.get(word) || [word];
-        const possible = new Set(
-          candidates.flatMap((t) => (Object.hasOwn(index, t) ? index[t] : [])),
-        );
-        pages =
-          pages === null
-            ? [...possible].sort((a, b) => a - b)
-            : pages.filter((n) => possible.has(n));
-      }
-      return pages.map((n) => ({
-        title: title + " · صورة " + (n + 1),
-        author: "نسخة رقمية · أرشيف الإنترنت",
-        category: "صفحة من دليل أو مجلد",
-        summary:
-          "تطابق آلي لكلمات البحث في الصفحة المصوّرة. قد يختلف رقم الصورة عن الترقيم المطبوع، وقد يخطئ التعرّف الضوئي على الحروف.",
-        url: "https://archive.org/details/" + id + "/page/n" + n + "/mode/1up",
-      }));
+      const index = await load(id, signal).catch((error) => {
+        if (signal?.aborted) throw error;
+        missing++;
+        return {};
+      });
+      const pages = await matchingRecords(
+        groups,
+        (word) =>
+          new Set(
+            (spellings.get(word) || [word]).flatMap((t) =>
+              Object.hasOwn(index, t) ? index[t] : [],
+            ),
+          ),
+      );
+      return pages
+        .sort(([a], [b]) => a - b)
+        .map(([n, fullTextQuery]) => ({
+          fullTextQuery,
+          title: title + " · صورة " + (n + 1),
+          author: "نسخة رقمية · أرشيف الإنترنت",
+          category: "صفحة من دليل أو مجلد",
+          summary:
+            "تطابق آلي لكلمات البحث في الصفحة المصوّرة. قد يختلف رقم الصورة عن الترقيم المطبوع، وقد يخطئ التعرّف الضوئي على الحروف.",
+          url:
+            "https://archive.org/details/" + id + "/page/n" + n + "/mode/1up",
+        }));
     });
+    if (missing && missing === meta.length) throw Error("guides unavailable");
     cursor = {
+      missing,
       hits: hits.flat(),
       pages: meta.reduce((n, [, v]) => n + v.pages, 0),
     };
@@ -577,7 +637,11 @@ async function guides(cursor, query, page, signal) {
     rows: cursor.hits.slice((page - 1) * 30, page * 30),
     cursor,
     more: page * 30 < cursor.hits.length,
-    note: cursor.pages + " صفحة مفهرسة بالتعرّف الضوئي",
+    partial: !!cursor.missing,
+    note:
+      cursor.pages +
+      " صفحة مفهرسة بالتعرّف الضوئي" +
+      (cursor.missing ? " · تعذّر تحميل بعض الأدلة" : ""),
   };
 }
 export async function expanded(
@@ -593,14 +657,15 @@ export async function expanded(
   const { kind, cursor } = engine;
   const alt = aliases.get(fold(text));
   const query = alt || text;
-  if (kind === "lawText")
-    return fullText(
-      cursor,
-      termGroups(fold(query)),
-      signal,
-      filters.allowed,
-      true,
+  // An explicit plan already contains the subject and reviewed names. Never
+  // silently re-add a removed alias or mix tokens from different names.
+  const groups = () =>
+    termGroups(
+      engine.lookups?.length ? engine.lookups : [text, alt].filter(Boolean),
+      fold,
     );
+  if (kind === "lawText")
+    return fullText(cursor, groups(), signal, filters.allowed, true);
   if (kind === "fulltext") {
     let allowed = filters.allowed;
     const community = scope === "community";
@@ -639,7 +704,7 @@ export async function expanded(
       if (!phrase) return { rows: [] };
       const result = await fullText(
         cursor,
-        termGroups(phrase),
+        termGroups(engine.lookups?.length ? engine.lookups : [phrase], fold),
         signal,
         allowed,
       );
@@ -647,17 +712,11 @@ export async function expanded(
         row.category = "تطابق نصّي · " + row.category;
       return result;
     }
-    return fullText(cursor, termGroups(fold(text), alt), signal, allowed);
+    return fullText(cursor, groups(), signal, allowed);
   }
-  if (kind === "guides") return guides(cursor, fold(query), page, signal);
+  if (kind === "guides") return guides(cursor, groups(), page, signal);
   if (kind === "libraryIndex")
-    return librarySearch(
-      cursor,
-      termGroups(fold(text), alt),
-      signal,
-      filters,
-      manuscript,
-    );
+    return librarySearch(cursor, groups(), signal, filters, manuscript);
   if (kind === "blIndex")
     return british(
       cursor,

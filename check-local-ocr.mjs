@@ -296,3 +296,46 @@ assert.equal(
   "https://archive.org/details/remote-test/page/n1/mode/1up",
 );
 assert.equal(more.more, false);
+
+// Confirm a late alternative, supplied to a body search, reaches real OCR
+// pages and survives evidence filtering even if the index host is offline.
+const { search } = await import("./sources.js");
+const { readingPlan, readingEngines, qualify } = await import("./reading.js");
+global.fetch = packaged;
+for (const [source, q, synonyms, path] of [
+  [
+    "library_of_congress",
+    "عُمان المتصالحة",
+    "ساحل عمان | ساحل الصلح | Trucial Oman",
+    "arabiacradleofis01zwem/page/n24/",
+  ],
+  [
+    "vietnam-courier",
+    "هانوي",
+    "河內 | ハノイ | Ханой | Hanoi",
+    "1974-02-vietnam-courier/page/n4/",
+  ],
+  [
+    "library-of-nepal",
+    "كاتماندو",
+    "काठमाडौँ | Катманду | 加德滿都 | Kathmandu",
+    "10331.-e-17616-history-of-nepal/page/n5/",
+  ],
+]) {
+  const plan = readingPlan(q, { within: "body", synonyms });
+  const [engine] = readingEngines(
+    [{ kind: "fulltext" }],
+    plan,
+    "all",
+    () => false,
+  );
+  const response = await search(engine, q, new AbortController().signal, "", {
+    scope: "all",
+    page: 1,
+    allowed: new Set([source]),
+  });
+  const proof = response.items
+    .map((row) => qualify(row, plan, engine.kind))
+    .find((row) => row?.refs[0][1].includes(path));
+  assert.equal(proof?.fullTextQuery, plan.names.at(-1), source);
+}

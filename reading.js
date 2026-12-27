@@ -1,4 +1,5 @@
 import { normalize } from "./sources.js";
+import { includesPhrase } from "./search-intent.js";
 import { ranges } from "./advanced.js";
 const fold = (s) =>
   String(s || "")
@@ -143,7 +144,8 @@ export function readingEngines(engines, p, scope, enabled, plan) {
       "crossref",
       "archive",
       "library",
-      "fulltext",
+      "gulfText",
+      "qdl",
       "europePMC",
       "datacite",
     ].includes(e.kind);
@@ -167,9 +169,27 @@ export function readingEngines(engines, p, scope, enabled, plan) {
         "عروبة الخليج",
         "Persian Gulf naming dispute",
       ];
+    if (
+      !p.preset &&
+      [
+        "international",
+        "agda",
+        "british",
+        "globalDocs",
+        "holdings",
+        "community",
+      ].includes(e.kind)
+    ) {
+      result.push({ ...e, lookups: [...p.names], lookup: p.names[0] });
+      continue;
+    }
+    if (["fulltext", "lawText", "guides", "libraryIndex"].includes(e.kind)) {
+      result.push({ ...e, lookups: [...new Set(queries)], lookup: queries[0] });
+      continue;
+    }
     for (const lookup of [...new Set(queries)].slice(
       0,
-      expand ? (p.preset ? 3 : 6) : 1,
+      expand ? (p.preset || ["gulfText", "qdl"].includes(e.kind) ? 3 : 6) : 1,
     ))
       result.push({
         ...e,
@@ -182,12 +202,7 @@ export function readingEngines(engines, p, scope, enabled, plan) {
 }
 function includes(s, value) {
   const needle = fold(value);
-  return (
-    needle &&
-    ["", ...(/^[ء-ي]/.test(needle) ? ["و", "ب", "ل", "ف"] : [])].some(
-      (prefix) => (" " + s + " ").includes(" " + prefix + needle + " "),
-    )
-  );
+  return needle && includesPhrase(s, needle);
 }
 function evidence(value, p) {
   const line = fold(value);

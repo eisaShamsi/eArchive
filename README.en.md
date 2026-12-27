@@ -16,6 +16,14 @@ Explore community news, bookmark items, save searches to run again later and com
 2. Open **بحث متقدم** (advanced search). Enter `الشارجة | Sharjah | Sharga` under **تسميات بديلة** (alternative names) and choose **تطبيق وبحث** (apply and search). You can also adjust the date range, choose a language or select multiple countries and archives.
 3. Open the original record to check the context. Choose **حفظ البحث** (save search) to revisit it under **المحفوظات** (saved items). Select **تحديث النتائج** (refresh results) to run the same search again.
 
+## How the app chooses names
+
+The app uses [GeoNames](https://www.geonames.org/), [Wikidata](https://www.wikidata.org/) and Wikipedia redirects. Historical labels are marked when the source flags them or records an elapsed end date. A place’s extent may change over time. Check the document context and edit or remove suggested names in advanced search.
+
+The app considers up to 12 alternatives. Page and library indexes evaluate each variant separately. Live services receive smaller subsets to limit requests. Matching words on a page do not guarantee adjacency or that the words belong to one article. Coverage depends on available indexes and retrieving further batches.
+
+The geographic index adapts GeoNames data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [snapshot and changes](public/indices/world-places/about.json). The packaged topic fallback uses selected CC0 Wikidata names. See [index_world_places.py](index_world_places.py) and [index_topics.py](index_topics.py) for rebuild instructions.
+
 ## User guides
 
 | Language | Read on GitHub | Download |

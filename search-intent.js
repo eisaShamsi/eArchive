@@ -124,7 +124,17 @@ export function titleMatches(record, intent) {
   const title = fold(record.title || "");
   return intent.names.some((name) => includesPhrase(title, name));
 }
-function includesPhrase(field, name) {
+export function includesPhrase(field, name) {
+  if (!name) return false;
+  // Word boundaries are not represented by spaces in these writing systems.
+  // Require a complete multi-character name, never a lone syllable.
+  if (
+    name.length >= 2 &&
+    /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar} ]+$/u.test(
+      name,
+    )
+  )
+    return field.includes(name);
   return (
     (" " + field + " ").includes(" " + name + " ") ||
     (/^[ء-ي]/.test(name) &&
@@ -159,7 +169,7 @@ export function intentRank(b, intent) {
     const inTitle = includesPhrase(title, name);
     if (
       !inTitle &&
-      !(intent.phrase || intent.place
+      !(intent.phrase || intent.place || intent.entity
         ? fields.some((field) => includesPhrase(field, name))
         : tokens(name).every((t) => contains(all, t)))
     )

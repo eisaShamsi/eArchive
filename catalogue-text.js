@@ -25,7 +25,12 @@ export async function preparedRows(
   allowed,
   signal,
 ) {
-  const alt = alternate ? alternate.split(" ") : [];
+  const groups = [
+    tokens,
+    ...[...new Set(Array.isArray(alternate) ? alternate : [alternate])]
+      .filter(Boolean)
+      .map((name) => name.split(" ").filter(Boolean)),
+  ].filter((group) => group.length);
   const matches = [];
   for (const [i, block] of blocks.entries()) {
     if (
@@ -33,10 +38,7 @@ export async function preparedRows(
       (allowed && !allowed.has(block.id))
     )
       continue;
-    if (
-      tokens.every((t) => block.words.includes(t)) ||
-      (alt.length && alt.every((t) => block.words.includes(t)))
-    )
+    if (groups.some((terms) => terms.every((t) => block.words.includes(t))))
       matches.push(i);
   }
   const result = [];

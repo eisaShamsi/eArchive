@@ -172,7 +172,15 @@ export function pressMatches(items, query, options) {
 }
 export async function communitySearch(text, options, signal) {
   const data = await pressItems(signal);
-  const rows = pressMatches(data.items, text, options);
+  const rows = options.lookups?.length
+    ? [
+        ...new Map(
+          options.lookups
+            .flatMap((term) => pressMatches(data.items, term, options))
+            .map((row) => [row.url, row]),
+        ).values(),
+      ].sort((a, b) => b.dateRange.localeCompare(a.dateRange))
+    : pressMatches(data.items, text, options);
   const start = ((options.page || 1) - 1) * 30;
   return {
     rows: rows.slice(start, start + 30),

@@ -1,7 +1,14 @@
 import { placeFor } from "./places.js";
 import { language2 } from "./advanced.js";
 import { translation } from "./media.js";
-import { parseIntent } from "./search-intent.js";
+import {
+  nameKey,
+  nameStatements,
+  packagedTopic,
+  usableName as usable,
+} from "./topic-names.js";
+import { worldPlaceFor, worldPlaceById } from "./world-places.js";
+import { parseIntent, fold } from "./search-intent.js";
 const key = (s) =>
   s
     .normalize("NFKD")
@@ -13,28 +20,66 @@ const distinct = (values) => [
   ...new Map(values.filter(Boolean).map((s) => [key(s), s])).values(),
 ];
 const cache = new Map();
+// Detect script, not nationality. A label lookup can still match any language.
+const scripts = [
+  ["fa", /[پچژگ]/],
+  ["ur", /[ےڑٹڈں]/],
+  ["ar", /\p{Script=Arabic}/u],
+  ["uk", /[іІєЄїЇґҐ]/],
+  ["ru", /\p{Script=Cyrillic}/u],
+  ["ja", /[ぁ-ヿ]/],
+  ["ko", /\p{Script=Hangul}/u],
+  ["zh", /\p{Script=Han}/u],
+  ["hi", /\p{Script=Devanagari}/u],
+  ["el", /\p{Script=Greek}/u],
+  ["he", /\p{Script=Hebrew}/u],
+  ["bn", /\p{Script=Bengali}/u],
+  ["am", /\p{Script=Ethiopic}/u],
+  ["th", /\p{Script=Thai}/u],
+  ["ta", /\p{Script=Tamil}/u],
+  ["te", /\p{Script=Telugu}/u],
+  ["ml", /\p{Script=Malayalam}/u],
+  ["pa", /\p{Script=Gurmukhi}/u],
+  ["hy", /\p{Script=Armenian}/u],
+  ["ka", /\p{Script=Georgian}/u],
+  ["km", /\p{Script=Khmer}/u],
+  ["my", /\p{Script=Myanmar}/u],
+  ["kn", /\p{Script=Kannada}/u],
+  ["gu", /\p{Script=Gujarati}/u],
+  ["si", /\p{Script=Sinhala}/u],
+  ["lo", /\p{Script=Lao}/u],
+];
 const script = (s) =>
-  /[پچژگ]/.test(s)
-    ? "fa"
-    : /\p{Script=Arabic}/u.test(s)
-      ? "ar"
-      : /\p{Script=Cyrillic}/u.test(s)
-        ? "ru"
-        : /[ぁ-ヿ]/.test(s)
-          ? "ja"
-          : /\p{Script=Han}/u.test(s)
-            ? "zh"
-            : /\p{Script=Devanagari}/u.test(s)
-              ? "hi"
-              : /\p{Script=Greek}/u.test(s)
-                ? "el"
-                : /\p{Script=Hebrew}/u.test(s)
-                  ? "he"
-                  : /\p{Script=Hangul}/u.test(s)
-                    ? "ko"
-                    : "en";
-const usable = (s) =>
-  s && s.length <= 100 && !/[|،,\n<>]/.test(s) && !/^Q\d+$/.test(s);
+  scripts.find(([, pattern]) => pattern.test(s))?.[0] || "en";
+const priority = (lang, preferred) => [
+  ...new Set(
+    [
+      preferred,
+      "en",
+      "ar",
+      lang,
+      "fr",
+      "de",
+      "es",
+      "fa",
+      "tr",
+      "ru",
+      "zh",
+      "hi",
+      "it",
+      "pt",
+      "ja",
+      "ur",
+      "ko",
+      "he",
+      "nl",
+      "sv",
+      "el",
+      "id",
+      "bn",
+    ].filter(Boolean),
+  ),
+];
 async function api(site, params, signal) {
   const url = new URL("https://" + site + "/w/api.php");
   url.search = new URLSearchParams({ ...params, format: "json", origin: "*" });
@@ -52,31 +97,7 @@ async function api(site, params, signal) {
 async function resolve(term, preferred, signal, lang = script(term)) {
   const id = lang + ":" + preferred + ":" + term;
   if (cache.has(id)) return cache.get(id);
-  const langs = distinct([
-    preferred,
-    lang,
-    "ar",
-    "en",
-    "fr",
-    "de",
-    "es",
-    "fa",
-    "tr",
-    "ru",
-    "zh",
-    "hi",
-    "it",
-    "pt",
-    "ja",
-    "ur",
-    "ko",
-    "he",
-    "nl",
-    "sv",
-    "el",
-    "id",
-    "bn",
-  ]);
+  let failed = false;
   let entity, article;
   try {
     const data = await api(
@@ -98,7 +119,8 @@ async function resolve(term, preferred, signal, lang = script(term)) {
       article = page.title;
     }
   } catch (e) {
-    if (signal.aborted) throw e;
+    if (signal?.aborted) throw e;
+    failed = true;
   }
   if (!entity) {
     const data = await api(
@@ -107,9 +129,10 @@ async function resolve(term, preferred, signal, lang = script(term)) {
       signal,
     );
     const hits = (data.search || []).filter(
-      (r) => key(r.match?.text || r.label || "") === key(term),
+      (r) => nameKey(r.match?.text || r.label || "") === nameKey(term),
     );
-    if (hits.length !== 1) return { ambiguous: hits.length > 1, labels: {} };
+    if (hits.length !== 1)
+      return { ambiguous: hits.length > 1, failed, labels: {} };
     entity = hits[0].id;
   }
   if (!/^Q\d+$/.test(entity)) return { labels: {} };
@@ -118,16 +141,21 @@ async function resolve(term, preferred, signal, lang = script(term)) {
     {
       action: "wbgetentities",
       ids: entity,
-      props: "labels|aliases|descriptions",
-      languages: langs.join("|"),
+      props: "labels|aliases|claims|descriptions",
     },
     signal,
   );
   const item = answer.entities?.[entity];
-  if (!item || /disambiguation page/i.test(item.descriptions?.en?.value || ""))
+  if (
+    !item ||
+    item.claims?.P31?.some(
+      (c) => c.mainsnak?.datavalue?.value?.id === "Q4167410",
+    ) ||
+    /disambiguation page/i.test(item.descriptions?.en?.value || "")
+  )
     return { ambiguous: true, labels: {} };
   const labels = {};
-  for (const l of langs) {
+  for (const l of Object.keys(item.labels || {})) {
     const label = item.labels?.[l]?.value;
     if (usable(label)) labels[l] = label;
   }
@@ -142,10 +170,13 @@ async function resolve(term, preferred, signal, lang = script(term)) {
     );
     if (definite) labels.ar = definite.value;
   }
-  const aliases = (item.aliases?.[lang] || [])
-    .map((a) => a.value)
-    .filter((a) => usable(a) && a.length > 2 && key(a) !== key(term));
-  const result = { entity, labels, aliases, article };
+  const variants = Object.fromEntries(
+    Object.entries(item.aliases || {}).map(([code, values]) => [
+      code,
+      values.map((a) => a.value),
+    ]),
+  );
+  const result = { entity, labels, variants, article, ...nameStatements(item) };
   if (cache.size >= 80) cache.delete(cache.keys().next().value);
   cache.set(id, result);
   return result;
@@ -212,22 +243,121 @@ export function decompose(q) {
   if (pair) return { subject: pair[1], focus: pair[2], checkWhole: subject };
   return { subject };
 }
+function combine(item, place) {
+  return {
+    ...item,
+    place: place?.place,
+    labels: { ...place?.labels, ...item.labels },
+    local: place?.aliases || [],
+    historical: [...(place?.historical || []), ...(item.historical || [])],
+  };
+}
+
+async function identify(term, preferred, signal, lang) {
+  if (!usable(term)) return { labels: {} };
+  // Unvocalized Arabic collapses Oman and Amman. Keep this collision even
+  // when the offline country list contains only one of the two entities.
+  if (term === "عمان") return { labels: {}, ambiguous: true };
+  const regional = await placeFor(term).catch(() => null);
+  if (regional?.aliases.length)
+    return {
+      place: regional.place,
+      labels: {
+        en: regional.aliases.find((s) => /^[a-z]/i.test(s)),
+        ar: regional.aliases.find((s) => /^[ء-ي]/.test(s)),
+      },
+      local: regional.aliases,
+    };
+  const place = worldPlaceFor(term, preferred, signal).catch(() => undefined);
+  const offline =
+    typeof navigator === "undefined" || navigator.onLine === false;
+  let item = offline
+    ? { labels: {} }
+    : await resolve(term, preferred, signal, lang).catch(() => ({
+        labels: {},
+        failed: true,
+      }));
+  // Never guess past an explicit ambiguity. An outage is different from an
+  // ambiguous answer. Only the former can fall back to the local dictionary.
+  if (item.ambiguous) return item;
+  let geo = await place;
+  if (!item.entity && !geo) {
+    const stored = await packagedTopic(term);
+    if (stored?.ambiguous) return stored;
+    if (stored?.entity) item = { ...stored, failed: item.failed };
+  }
+  if (item.entity) {
+    const ids = item.geonames || [];
+    if (!ids.includes(geo?.place)) {
+      // A city and a person called by the same name must not be merged.
+      geo = ids.length
+        ? await worldPlaceById(ids[0], preferred, signal).catch(() => undefined)
+        : undefined;
+    }
+  }
+  return combine(item, geo);
+}
+
+function alternatives(main, term, lang, preferred) {
+  const codes = priority(lang, preferred);
+  const labels = main.labels;
+  const variants = main.variants || {};
+  const common = codes.flatMap(
+    (c) => variants[c]?.filter(usable).slice(0, 2) || [],
+  );
+  const official = (main.official || []).filter((s) =>
+    codes.includes(script(s)),
+  );
+  const historic = (main.historical || []).filter(usable);
+  const candidates = [
+    labels[preferred],
+    labels.en,
+    labels.mul,
+    ...historic.slice(0, 3),
+    variants.en?.[0],
+    labels.ar,
+    labels[lang],
+    main.article,
+    ...(main.local || []).slice(0, 6),
+    ...(main.originals || []).slice(0, 3),
+    ...(variants[lang] || []).slice(0, 2),
+    ...(variants.ar || []).slice(0, 1),
+    translation(term),
+    ...official.slice(0, 1),
+    ...codes.map((c) => labels[c]),
+    ...common,
+    ...historic,
+    ...(main.local || []),
+    ...Object.values(labels),
+  ];
+  const unique = new Map();
+  let length = 0;
+  for (const name of candidates) {
+    if (
+      !usable(name) ||
+      name.length < 2 ||
+      /^([A-Z]{2,4}|[A-Za-z]{1,2})$/.test(name)
+    )
+      continue;
+    const k = fold(name);
+    if (
+      !k ||
+      k === fold(term) ||
+      unique.has(k) ||
+      length + name.length + 3 > 700
+    )
+      continue;
+    unique.set(k, name);
+    length += name.length + 3;
+    if (unique.size === 12) break;
+  }
+  return [...unique.values()];
+}
+
 export async function discover(q, language, signal) {
   const info = decompose(q);
-  if (!info.focus) {
-    const local = await placeFor(info.subject);
-    if (local?.aliases.length)
-      return { subject: info.subject, ...local, focus: [], phrases: [], pairs: [] };
-  }
   const preferred = language2(language);
-  const lookup = async (term) => {
-    if (!term || !usable(term) || !navigator.onLine) return { labels: {} };
-    try {
-      return await resolve(term, preferred, signal, info.lang);
-    } catch {
-      return { labels: {}, failed: true };
-    }
-  };
+  const lookup = (term) => identify(term, preferred, signal, info.lang);
   let [main, secondary, whole] = await Promise.all([
     lookup(info.subject),
     lookup(info.group ? "" : info.focus),
@@ -235,7 +365,9 @@ export async function discover(q, language, signal) {
   ]);
   if (
     info.checkWhole &&
-    (whole.entity || (!main.entity && !secondary.entity))
+    (whole.entity ||
+      whole.place ||
+      (!main.entity && !secondary.entity && !main.place && !secondary.place))
   ) {
     info.subject = info.checkWhole;
     info.focus = "";
@@ -247,6 +379,7 @@ export async function discover(q, language, signal) {
     !info.focus &&
     !info.checkWhole &&
     !main.entity &&
+    !main.place &&
     !main.failed &&
     !main.ambiguous &&
     !parseIntent(q)
@@ -261,7 +394,11 @@ export async function discover(q, language, signal) {
       const [head, ...tail] = words;
       const rest = tail.join(" ");
       const [aspect, topic] = await Promise.all([lookup(head), lookup(rest)]);
-      if (topic.entity && aspect.entity && topic.entity !== aspect.entity) {
+      if (
+        (topic.entity || topic.place) &&
+        aspect.entity &&
+        topic.entity !== aspect.entity
+      ) {
         main = topic;
         secondary = aspect;
         info.subject = rest;
@@ -270,8 +407,7 @@ export async function discover(q, language, signal) {
     }
   }
   const lang = info.lang || script(info.subject);
-  const names = [info.subject],
-    focus = info.focus ? [info.focus] : [],
+  const focus = info.focus ? [info.focus] : [],
     pairs = [];
   if (main.entity && main.entity === secondary.entity)
     secondary = { labels: {} };
@@ -305,34 +441,35 @@ export async function discover(q, language, signal) {
     return forms[0];
   }
   if (info.group) related(lang, info.subject, info.focus);
-  for (const [code, label] of Object.entries(main.labels)) {
-    if (code === lang) continue;
-    names.push(label);
-    const aspect = secondary.labels[code];
+  const aliases = main.ambiguous
+    ? []
+    : alternatives(main, info.subject, lang, preferred);
+  const historical = aliases.filter((a) =>
+    main.historical?.some((h) => fold(h) === fold(a)),
+  );
+  for (const name of aliases) {
+    const code =
+      Object.keys(main.labels).find(
+        (c) => main.labels[c] === name && secondary.labels[c],
+      ) || script(name);
+    const aspect =
+      secondary.labels[code] || (info.focus && code === lang ? info.focus : "");
     if (aspect) focus.push(aspect);
     if (!info.focus || aspect)
       pairs.push(
         info.group
-          ? related(code, label, aspect)
-          : [label, aspect].filter(Boolean).join(" "),
+          ? related(code, name, aspect)
+          : [name, aspect].filter(Boolean).join(" "),
       );
   }
-  const native = distinct([
-    main.labels[lang],
-    main.article,
-    ...(main.aliases || []),
-  ]).filter((n) => usable(n) && key(n) !== key(info.subject));
-  names.splice(2, 0, ...native.slice(0, 1));
-  if (info.group && native.length)
-    pairs.push(related(lang, native[0], info.focus));
-  const translated = translation(info.subject);
-  if (translated) names.splice(1, 0, translated);
-  const aliases = distinct(names)
-    .filter((n) => key(n) !== key(info.subject))
-    .slice(0, 6);
   const aspects = distinct([
     ...focus,
-    ...Object.values(secondary.labels),
+    ...alternatives(
+      secondary,
+      info.focus || "",
+      script(info.focus || ""),
+      preferred,
+    ),
   ]).slice(0, 7);
   return {
     subject: info.subject,
@@ -345,6 +482,9 @@ export async function discover(q, language, signal) {
       aliases.some((a) => pair.includes(a)),
     ),
     entity: main.entity,
+    place: main.place,
+    historical,
+    snapshot: main.snapshot,
     ambiguous: main.ambiguous || secondary.ambiguous,
     failed: main.failed || secondary.failed,
   };

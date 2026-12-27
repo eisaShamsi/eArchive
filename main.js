@@ -335,11 +335,39 @@ function showMeaning() {
     words.length
       ? `<div><b>${label}</b>${words.map((w) => `<bdi>${esc(w)}</bdi>`).join("")}</div>`
       : "";
+  const historical = meaning.historical || [];
+  const links = [];
+  if (meaning.place && /^\d+$/.test(meaning.place))
+    links.push(
+      `<a href="https://www.geonames.org/${meaning.place}/" target="_blank" rel="noopener noreferrer">GeoNames ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>`,
+    );
+  if (/^Q\d+$/.test(meaning.entity))
+    links.push(
+      `<a href="https://www.wikidata.org/wiki/${meaning.entity}" target="_blank" rel="noopener noreferrer">ويكي بيانات ↗</a>`,
+    );
+  const status = meaning.manual
+    ? "اختياراتك"
+    : [
+        meaning.ambiguous &&
+          "تحتمل بعض الأسماء أكثر من معنى، فلم نوسّع الاسم الملتبس",
+        meaning.failed && "تعذّر جلب بعض التسميات. استُخدمت الصيغ المتاحة.",
+        meaning.snapshot && "من النسخة المحلية",
+        ...links,
+      ]
+        .filter(Boolean)
+        .join(" · ") ||
+      (meaning.aliases.length
+        ? "تسميات من الفهرس"
+        : "لم نجد تسميات بديلة مؤكدة");
   panel.innerHTML =
     line("الموضوع", [meaning.subject]) +
     line("المحور", meaning.focus) +
-    line("التسميات البديلة", meaning.aliases) +
-    `<div><small>${meaning.manual ? "اختياراتك" : meaning.ambiguous ? "الاسم ملتبس، فاحتفظنا بصيغته الأصلية" : meaning.failed ? "تعذّر جلب بعض التسميات. استُخدمت الصيغ المتاحة." : meaning.place && /^\d+$/.test(meaning.place) ? `تسميات محلية وأرشيفية · <a href="https://www.geonames.org/${meaning.place}/" target="_blank" rel="noopener noreferrer">GeoNames ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>` : meaning.entity ? `<a href="https://www.wikidata.org/wiki/${esc(meaning.entity)}" target="_blank" rel="noopener">ويكي بيانات ↗</a>` : meaning.aliases.length ? "تسميات من الفهرس" : "لم نجد تسميات بديلة مؤكدة"}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>`;
+    line("تسميات تاريخية", historical) +
+    line(
+      "التسميات البديلة",
+      meaning.aliases.filter((a) => !historical.includes(a)),
+    ) +
+    `<div><small>${status}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>`;
 }
 function applyMeaning(info) {
   meaning = info;
@@ -373,6 +401,7 @@ function applyMeaning(info) {
     intent = {
       ...base,
       place: info.place,
+      entity: info.entity,
       subject: info.subject,
       names: [...new Set([...base.names, ...names.map(foldIntent)])],
     };
@@ -384,9 +413,21 @@ async function prepare(record) {
   updating = true;
   message = "جارٍ تحديد الموضوع…";
   const timeout = setTimeout(() => run.abort("timeout"), 5000);
-  const info = await discover(q, language, run.signal).finally(() =>
-    clearTimeout(timeout),
-  );
+  const requested = q;
+  const topic =
+    scope === "community"
+      ? q.replace(/^أخبار المجتمع(?: (?:في|عن|من))?\s+/u, "")
+      : q;
+  const info = await discover(topic, language, run.signal)
+    .catch(() => ({
+      subject: requested,
+      aliases: [],
+      focus: [],
+      pairs: [],
+      phrases: [],
+      failed: true,
+    }))
+    .finally(() => clearTimeout(timeout));
   if (
     controller !== run ||
     (run.signal.aborted && run.signal.reason !== "timeout")
@@ -616,32 +657,44 @@ async function online(previous, append = false) {
       plan,
     );
   if (!append && !reading && meaning?.aliases.length) {
+    const grouped = [
+      "fulltext",
+      "lawText",
+      "guides",
+      "libraryIndex",
+      "agda",
+      "british",
+      "holdings",
+      "international",
+      "globalDocs",
+      "community",
+    ];
     const extra = [
       "google",
       "library",
       "archive",
       "openalex",
       "crossref",
-      "fulltext",
-      "international",
+      "gulfText",
+      "qdl",
       "europePMC",
       "datacite",
     ];
     engines = engines.flatMap((e) =>
-      extra.includes(e.kind) ||
-      plan?.has(e.kind) ||
-      (meaning.place && ["gulfText", "qdl", "agda", "british"].includes(e.kind))
-        ? [
-            e,
-            ...meaning.aliases
-              .slice(0, plan || e.kind === "fulltext" ? 2 : 3)
-              .map((lookup) => ({
-                ...e,
-                lookup,
-                requestLabel: e.name + " · " + lookup,
-              })),
-          ]
-        : [e],
+      grouped.includes(e.kind)
+        ? [{ ...e, lookups: [meaning.subject, ...meaning.aliases] }]
+        : extra.includes(e.kind) || plan?.has(e.kind)
+          ? [
+              e,
+              ...meaning.aliases
+                .slice(0, plan || ["gulfText", "qdl"].includes(e.kind) ? 2 : 3)
+                .map((lookup) => ({
+                  ...e,
+                  lookup,
+                  requestLabel: e.name + " · " + lookup,
+                })),
+            ]
+          : [e],
     );
   }
   if (!navigator.onLine && !previous)
@@ -758,6 +811,7 @@ async function online(previous, append = false) {
                 },
               );
       if (run.signal.aborted) return;
+      if (data.partial) failed.push(engine.name);
       if (data.more)
         nextPages.push({
           ...engine,
@@ -914,7 +968,7 @@ function go(
     if (
       !meaning &&
       !work &&
-      scope !== "community" &&
+      !(scope === "community" && foldIntent(q) === "اخبار المجتمع") &&
       scope !== "translations" &&
       q.length >= 2 &&
       q.length <= 240 &&
@@ -957,15 +1011,17 @@ function render() {
           (e.id === "saved" && page === "المحفوظات"),
       ),
     );
+  const variants = [lookup, ...(meaning?.aliases || [])]
+    .map(terms)
+    .filter(Boolean);
+  const hasName = (field) =>
+    variants.some((v) => v.split(" ").every((w) => field.includes(w)));
   let list = catalog.filter((b) => {
     if (page === "نتائج البحث") {
       const fields = norm(
         [b.title, b.author, b.category, b.publisher, b.code, b.type].join(" "),
       );
-      return norm(lookup)
-        .trim()
-        .split(/\s+/)
-        .every((word) => fields.includes(word));
+      return hasName(fields);
     }
     return (
       home ||
@@ -975,21 +1031,19 @@ function render() {
     );
   });
   if (page === "نتائج البحث" && !snapshot && !plan && !reading) {
-    const words = norm(lookup).trim().split(/\s+/);
     const matches = inventory.filter((b) => {
       const fields = norm(
         [b.title, b.author, b.code, ...b.refs.map((r) => r[0])].join(" "),
       );
-      return words.every((w) => fields.includes(w));
+      return hasName(fields);
     });
     if (!usedOnly && terms(lookup)) {
-      const keywords = terms(lookup).split(" ");
       list.push(
         ...library.filter((b) => {
           const fields = terms(
             [b.title, b.category, b.author, b.publisher].join(" "),
           );
-          return keywords.every((w) => fields.includes(w));
+          return hasName(fields);
         }),
       );
     }

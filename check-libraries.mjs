@@ -120,3 +120,32 @@ assert.deepEqual(
 assert.equal(late.more, false);
 assert.equal(new Set(scanned).size, 22);
 assert.equal((await request("missing", options)).more, false);
+
+// The block vocabulary is negative evidence only. Both words must belong
+// to the same alternative to qualify for a row download.
+const { preparedRows } = await import("./catalogue-text.js");
+const blocks = ["海港 المدينة", "منارة قديمة", "مدينة قديمة"].map((words) => ({
+  words,
+  count: 1,
+  id: india,
+}));
+const fetched = [];
+global.fetch = async (url) => {
+  fetched.push(url);
+  return new Response(gzipSync(JSON.stringify([[india, "مدينة قديمة"]])));
+};
+for (const names of [
+  "مدينة قديمة",
+  ["الميناء المدينة", "海港 明朝", "مدينة قديمة"],
+]) {
+  fetched.length = 0;
+  const rows = await preparedRows(
+    { blocks, kind: "international" },
+    ["missing"],
+    names,
+    undefined,
+    new AbortController().signal,
+  );
+  assert.equal(rows.length, 1);
+  assert.deepEqual(fetched, ["./indices/international-rows-2.bin"]);
+}

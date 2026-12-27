@@ -78,3 +78,87 @@ assert.match(
 assert.equal(items[1].refs[0][1], "https://archive.org/details/test-archive");
 
 assert.equal((await run("guides", "بغداد")).items.length, 2);
+
+// A query can be recognized under many names, while both the confirmed
+// page and the search evidence must come from one complete alternative.
+const forms = [
+  "مدينة هو تشي منه",
+  "胡志明市",
+  "Hồ Chí Minh",
+  "Хошимин",
+  "サイゴン",
+  "西貢",
+  "사이공",
+  "Sài Gòn",
+  "Sai Gon",
+];
+const indexWords = {
+  sai: [1, 2],
+  gon: [2, 3],
+  ho: [3],
+  chi: [4],
+  minh: [4],
+  西貢: [5],
+};
+const loaded = [];
+const target = "ocr-fixture";
+const edition = {
+  name: "part-1",
+  shards: 1,
+  volumes: [[target, "archive-source", "Historical atlas", "1900", 12]],
+};
+const binary = (data) => new Response(gzipSync(JSON.stringify(data)));
+const ocr = (words) =>
+  Object.fromEntries(
+    Object.entries(words).map(([term, pages]) => [term, [[0, pages]]]),
+  );
+globalThis.fetch = async (url) => {
+  loaded.push(url);
+  if (url.endsWith("text.json") || url.endsWith("law.json"))
+    return Response.json({ parts: [edition] });
+  if (url.endsWith("guides.json"))
+    return Response.json(fixtures["guides.json"]);
+  return binary(
+    url.endsWith("archive-guide.bin") ? indexWords : ocr(indexWords),
+  );
+};
+const lookup = (kind, lookups = forms) =>
+  search(
+    { kind, name: extra[kind], lookups },
+    lookups[0],
+    new AbortController().signal,
+    "",
+    { page: 1, scope: "records", allowed: new Set([target]) },
+  );
+for (const kind of ["fulltext", "lawText", "guides"]) {
+  loaded.length = 0;
+  const results = await lookup(kind);
+  assert.deepEqual(results.items.map((row) => row.fullTextQuery).sort(), [
+    "Sài Gòn",
+    "西貢",
+  ]);
+  assert.equal(loaded.length, 2, kind);
+  assert(!results.partial);
+  const edited = await lookup(
+    kind,
+    forms.filter((name) => !/G[oò]n/.test(name)),
+  );
+  assert.deepEqual(
+    edited.items.map((row) => row.fullTextQuery),
+    ["西貢"],
+  );
+}
+// Failure of one bucket should neither invent a hit nor hide other matches.
+globalThis.fetch = async (url) => {
+  if (url.endsWith("text.json"))
+    return Response.json({ parts: [{ ...edition, shards: 2 }] });
+  if (url.endsWith("/1.bin")) throw new Error("network unavailable");
+  return binary(ocr({ b: [4] }));
+};
+const partial = await lookup("fulltext", ["a", "b"]);
+assert.equal(partial.partial, true);
+assert.deepEqual(
+  partial.items.map((i) => i.fullTextQuery),
+  ["b"],
+);
+await assert.rejects(lookup("fulltext", ["a"]), /index unavailable/);

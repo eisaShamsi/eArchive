@@ -59,7 +59,6 @@ const aliases = new Map(
     كراتشي: "Karachi",
     سورات: "Surat",
     مسقط: "Muscat",
-    عمان: "Oman",
     "سلطنة عمان": "Oman",
     دبي: "Dubai",
     "ابو ظبي": "Abu Dhabi",
@@ -333,9 +332,16 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     books && (["book", "ebook"].includes(scope) || options.allowed?.size === 1);
   const tokens = fold(text).split(" ").filter(Boolean);
   if (!tokens.length) return { rows: [] };
-  const alternate =
-    aliases.get(fold(text)) ||
-    (kind === "international" && fold(translation(text) || ""));
+  const alternate = options.lookups?.length
+    ? [
+        ...new Set(
+          options.lookups.map(fold).filter((s) => s && s !== fold(text)),
+        ),
+      ]
+    : [
+        aliases.get(fold(text)) ||
+          (kind === "international" && fold(translation(text) || "")),
+      ].filter(Boolean);
   let index = [];
   if (!cursor) {
     const keys = onlyBooks ? ["ebooks"] : books ? [kind, "ebooks"] : [kind];
@@ -373,7 +379,7 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
           !["holdings", "international", "globalDocs"].includes(kind) ||
           options.allowed.has(row[0])) &&
         (tokens.every((t) => words.includes(t)) ||
-          (alternate && words.includes(alternate))) &&
+          alternate.some((name) => words.includes(name))) &&
         (scope !== "manuscript" ||
           (kind === "international"
             ? collections[row[0]]?.[2] === "ms" ||
@@ -443,23 +449,22 @@ async function request(kind, path, params, signal) {
 export async function federatedSearch(engine, text, signal, options) {
   const { scope, page } = options;
   const { kind } = engine;
-  if (kind === "community") return communitySearch(text, options, signal);
+  if (kind === "community")
+    return communitySearch(
+      text,
+      { ...options, lookups: engine.lookups },
+      signal,
+    );
   if (kind === "broadcast")
     return broadcastSearch(engine, text, signal, options, fold);
   if (Object.hasOwn(extra, kind))
     return expanded(engine, text, signal, options, fold, aliases, manuscript);
   const lang = /\p{Script=Arabic}/u.test(text) ? "ar" : "en";
   if (localKinds.includes(kind))
-    return lookup(
-      kind,
-      text,
-      page,
-      scope,
-      lang,
-      signal,
-      engine.cursor,
-      options,
-    );
+    return lookup(kind, text, page, scope, lang, signal, engine.cursor, {
+      ...options,
+      lookups: engine.lookups,
+    });
   if (kind === "gulfText") {
     const result = await request(
       kind,

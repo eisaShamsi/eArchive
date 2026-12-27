@@ -162,7 +162,7 @@ export async function search(engine, query, signal, key, options) {
     };
   }
   if (Object.hasOwn(federation, engine.kind)) {
-    const { rows, cursor, more, note } = await federatedSearch(
+    const { rows, cursor, more, note, partial } = await federatedSearch(
       engine,
       query,
       signal,
@@ -172,9 +172,10 @@ export async function search(engine, query, signal, key, options) {
       cursor,
       more,
       note,
+      partial,
       items: rows
-        .map((x) =>
-          normalize({
+        .map((x) => {
+          const row = normalize({
             ...x,
             dateRange: [
               "agda",
@@ -194,17 +195,27 @@ export async function search(engine, query, signal, key, options) {
                   : "records"),
             source:
               engine.kind === "gulfText" ? x.source : x.source || engine.name,
-          }),
-        )
-        .filter(Boolean)
-        .map((row) =>
-          ["guides", "fulltext", "lawText", "europePMC", "blIndex"].includes(
-            engine.kind,
-          ) ||
-          (row.matchedPage && !query.trim().includes(" "))
+          });
+          if (!row) return null;
+          if (["guides", "fulltext", "lawText"].includes(engine.kind)) {
+            const fullTextQuery = x.fullTextQuery || query;
+            return {
+              ...row,
+              fullTextQuery,
+              proof:
+                (engine.kind === "lawText"
+                  ? "كلمات في الفقرة"
+                  : "كلمات في الصفحة أو الوثيقة") +
+                " · " +
+                fullTextQuery,
+            };
+          }
+          return ["europePMC", "blIndex"].includes(engine.kind) ||
+            (row.matchedPage && !query.trim().includes(" "))
             ? { ...row, fullTextQuery: query }
-            : row,
-        ),
+            : row;
+        })
+        .filter(Boolean),
     };
   }
   if (engine.kind === "qdl") {
@@ -411,6 +422,10 @@ export function merge(rows) {
     if (row.work) match.work = row.work;
     if (row.alternate) match.alternate = row.alternate;
     if (row.matchedPage) match.matchedPage = row.matchedPage;
+    if (row.fullTextQuery && !match.fullTextQuery) {
+      match.fullTextQuery = row.fullTextQuery;
+      if (row.proof) match.proof = row.proof;
+    }
     if (row.summary && (row.matchedPage || !match.summary))
       match.summary = row.summary;
     for (const key of ["refs", "offers"])

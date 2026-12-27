@@ -2,6 +2,9 @@ const prefix = "earchive:" + self.registration.scope + ":";
 const cacheName = prefix + version;
 const root = self.registration.scope;
 const assets = new Set(files.map((path) => new URL(path, root).href));
+// Download regional name shards only as needed. A subsequent offline search
+// can use the same shards, and a new build invalidates both keys and values.
+const onDemand = new URL("indices/world-places/", root).href;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -9,7 +12,9 @@ self.addEventListener("install", (event) => {
       .open(cacheName)
       .then((cache) =>
         cache.addAll(
-          [...assets].map((url) => new Request(url, { cache: "reload" })),
+          [...assets]
+            .filter((url) => !url.startsWith(onDemand))
+            .map((url) => new Request(url, { cache: "reload" })),
         ),
       )
       .then(() => self.skipWaiting()),
@@ -50,8 +55,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   event.respondWith(
-    caches
-      .open(cacheName)
-      .then(async (cache) => (await cache.match(key)) || fetch(event.request)),
+    caches.open(cacheName).then(async (cache) => {
+      const hit = await cache.match(key);
+      if (hit) return hit;
+      const response = await fetch(event.request);
+      if (response.ok && key.startsWith(onDemand))
+        await cache.put(key, response.clone()).catch(() => {});
+      return response;
+    }),
   );
 });

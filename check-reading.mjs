@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
-import { readingPlan, qualify } from "./reading.js";
+import { readingPlan, readingEngines, qualify } from "./reading.js";
 const plan = {
   mode: "topic",
   names: ["printing press"],
@@ -71,6 +71,41 @@ assert.ok(
     "crossref",
   ),
 );
+const geographic = readingPlan("كيوتو", {
+  within: "topic",
+  synonyms: "京都 | Kyoto | Kioto | 京師 | Киото | 교토",
+});
+const indexed = [
+  "international",
+  "holdings",
+  "community",
+  "globalDocs",
+  "agda",
+  "british",
+  "guides",
+  "libraryIndex",
+  "fulltext",
+  "lawText",
+];
+const remote = ["gulfText", "qdl"];
+const channels = readingEngines(
+  [...indexed, ...remote].map((kind) => ({ kind })),
+  geographic,
+  "all",
+  () => false,
+);
+for (const kind of indexed) {
+  const matches = channels.filter((e) => e.kind === kind);
+  assert.equal(matches.length, 1);
+  assert.deepEqual(matches[0].lookups, geographic.names);
+}
+for (const kind of remote)
+  assert.deepEqual(
+    channels.filter((e) => e.kind === kind).map((e) => e.lookup),
+    geographic.names.slice(0, 3),
+  );
+assert.ok(qualify({ title: "近代京都の歴史" }, geographic, "crossref"));
+assert.equal(qualify({ title: "Kyotography" }, geographic, "crossref"), null);
 const browser = await chromium.launch({
   executablePath: "/usr/bin/chromium",
   args: ["--no-sandbox"],
