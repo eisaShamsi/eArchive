@@ -1239,6 +1239,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 88.0
+  },
+  {
+   "name": "set-155",
+   "source": "periodicals",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 77.66
   }
  ],
  "sources": {
@@ -1685,7 +1693,15 @@
    "count": 39737,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "periodicals": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJpbV9lYXJseS1lbmdsaXNoLWJvb2tzLTE2NDEtMTcwMF90aGUtY3JvbmUtcGFwZXJzXzE5ODktMDhfM181In1d",
+   "done": false,
+   "total": 2435015,
+   "count": 40000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 401
+ "turn": 402
 }
