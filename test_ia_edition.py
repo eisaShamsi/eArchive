@@ -78,6 +78,48 @@ class DefaultIssue(unittest.TestCase):
         self.assertIsNone(self.choose(dict(meta, private=True)))
         self.open.assert_not_called()
 
+    def test_leading_space_distinguishes_issues(self):
+        meta = metadata()
+        meta['files'][0]['name'] = ' ' + STEM + '_djvu.xml'
+        meta['files'][1]['name'] = ' ' + STEM + '_jp2.zip'
+        self.image(' ' + FILENAME)
+        self.assertIs(self.choose(meta), meta['files'][0])
+        self.assertIsNone(self.choose(metadata()))
+        self.image(FILENAME)
+        self.assertIs(self.choose(meta), meta['files'][2])
+
+    def test_ambiguous_and_malformed_filenames(self):
+        for value in ["filename*=UTF-8''%ff", "filename*=bogus''other_0000.jpg",
+                      "filename=other_0000.jpg; filename*=UTF-8''" + quote(FILENAME)]:
+            self.image(FILENAME).replace_header('Content-Disposition', 'inline; ' + value)
+            self.assertIsNone(self.choose(metadata()))
+
+    @patch('ia_edition.time.sleep')
+    @patch('ia_edition.time.monotonic', side_effect=[10, 11, 12])
+    def test_transient_thumbnail_retries_same_reader_page(self, clock, sleep):
+        self.open.side_effect = [HTTPError('url', 502, 'temporary', {}, None), self.open.return_value]
+        meta = metadata()
+        self.assertIs(self.choose(meta), meta['files'][2])
+        sleep.assert_called_once_with(1)
+        self.assertEqual(self.open.call_count, 2)
+        req, = self.open.call_args.args
+        self.assertEqual(req.get_method(), 'HEAD')
+        self.assertEqual(req.full_url, 'https://archive.org/download/archive-1989/page/n0_w1600.jpg')
+        self.assertEqual(self.open.call_args.kwargs, {'timeout': 3})
+        self.response.read.assert_not_called()
+
+    @patch('ia_edition.time.sleep')
+    def test_respect_retry_after_rate_limit_and_time_budget(self, sleep):
+        for status, headers, timeout in [(503, {'Retry-After': '120'}, 12),
+                                         (429, {}, 12), (502, {}, 1)]:
+            self.open.reset_mock()
+            self.open.side_effect = HTTPError('url', status, 'wait', headers, None)
+            meta = metadata()
+            with self.assertRaises(HTTPError):
+                ia.select(meta, KEY, meta['files'][::2], timeout=timeout)
+            self.open.assert_called_once()
+        sleep.assert_not_called()
+
     def test_no_fallback_to_another_issue_or_guess(self):
         for i, change in [(3, {'filecount': '0'}), (3, {'filecount': '24000'}),
                           (3, {'filecount': '2.4'}), (3, {'name': 'absent_jp2.zip'}),
@@ -104,7 +146,8 @@ class DefaultIssue(unittest.TestCase):
         headers.replace_header('Content-Type', 'image/jpeg; name=other_0000.jpg')
         self.assertIsNone(self.choose(metadata()))
 
-    def test_retry_transient_failures(self):
+    @patch('ia_edition.time.sleep')
+    def test_retry_transient_failures(self, sleep):
         for code in [408, 429, 503]:
             self.open.side_effect = HTTPError('url', code, 'temporary', {}, None)
             with self.assertRaises(HTTPError):

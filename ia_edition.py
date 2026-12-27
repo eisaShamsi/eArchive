@@ -4,7 +4,9 @@ The text index and page images are keyed by item, so never combine issues or
 pick an XML export by ordering, size or date. A different issue can have the
 same page count.
 """
+from email.utils import collapse_rfc2231_value
 import re
+import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -72,24 +74,54 @@ class _ArchiveHead(HTTPRedirectHandler):
         return Request(newurl, headers=req.headers, method='HEAD')
 
 
-def _default_name(key, timeout):
-    request = Request(f'https://archive.org/download/{key}/page/n0_w64.jpg',
+def _image_name(key, width, timeout):
+    request = Request(f'https://archive.org/download/{key}/page/n0_w{width}.jpg',
                       headers={'User-Agent': 'eArchive/1.0 (https://github.com/eisaShamsi/eArchive)'},
                       method='HEAD')
     try:
         with build_opener(_ArchiveHead).open(request, timeout=timeout) as response:
             headers = response.headers
+            if (response.status != 200 or headers.get_content_type() != 'image/jpeg'
+                    or len(headers.get_all('Content-Disposition', [])) != 1):
+                return None
+            # get_filename() strips leading spaces, which can identify a
+            # different issue. Preserve the exact stem, decoding only once.
             params = headers.get_params([], header='Content-Disposition')
-            if (response.status == 200 and headers.get_content_type() == 'image/jpeg'
-                    and len(headers.get_all('Content-Disposition', [])) == 1
-                    and sum(k.lower() == 'filename' for k, _ in params) == 1):
-                # get_filename decodes IA's UTF-8 filename* exactly once.
-                return headers.get_filename()
+            names = [value for attr, value in params if attr.lower() == 'filename']
+            if len(names) != 1:
+                return None
+            name = names[0]
+            if isinstance(name, str):
+                return name
+            if (name[0] or '').lower() not in ('utf-8', 'us-ascii'):
+                return None
+            try:
+                return collapse_rfc2231_value(name, errors='strict')
+            except UnicodeError:
+                return None
     except HTTPError as error:
         error.close()
         if error.code >= 500 or error.code in (408, 425, 429):
             raise  # Let the caller retry transient failures on the shorter schedule.
     return None
+
+
+def _default_name(key, timeout):
+    deadline = time.monotonic() + timeout
+    try:
+        return _image_name(key, 64, timeout)
+    except HTTPError as error:
+        # A thumbnail can fail independently of the page used by our
+        # reader. Check that same first page once within the original budget.
+        if (error.code not in (500, 502, 503, 504) or
+                (error.headers and error.headers.get('Retry-After') is not None) or
+                deadline - time.monotonic() <= 1):
+            raise
+        time.sleep(1)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise
+        return _image_name(key, 1600, remaining)
 
 
 def select(meta, key, files, timeout=12):

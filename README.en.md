@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.6.3
+
+For items with several issues, the indexer preserves the exact filename supplied by the archive, including leading spaces. After a temporary thumbnail server error, it can check the reader’s first page once within the original timeout. If it cannot identify the issue, highlighting remains pending.
+
 ## Version 1.6.2
 
 Interrupted OCR downloads discard partial bytes before retrying. Large scans have more time to begin streaming within the same total transfer time and file size limits.
