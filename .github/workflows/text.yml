@@ -19,6 +19,9 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /layout_recovery.py
+            /library_queue.py
+            /hocr_layout.py
             /update_text.py
             /text_summary.py
             /word_layout.py
@@ -50,6 +53,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /positions.json
+            /retry.json
       - name: Check out the Bombay and international lists together
         uses: actions/checkout@v4
         with:
@@ -73,7 +77,7 @@ jobs:
         run: |
           args=()
           if [[ "${{ steps.layout.outcome }}" == success && -s layout-data/positions.json ]]; then
-            args+=(--layout-dir layout-data)
+            args+=(--layout-dir layout-data --parallel-backfill)
           fi
           python3 update_text.py text-data lists --libraries "${args[@]}"
       - name: Publish token indexes and coverage
@@ -89,14 +93,6 @@ jobs:
             git push origin HEAD:text-index
           fi
 
-      - name: Retry older public scans within a separate time budget
-        if: steps.layout.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 7
-        run: |
-          if test -s layout-data/.layout-queue.json; then
-            python3 -c 'from pathlib import Path; from update_text import retry_layout; retry_layout(Path("layout-data"))'
-          fi
       - name: Publish word positions without staging sparse deletions
         if: steps.layout.outcome == 'success'
         working-directory: layout-data
@@ -105,8 +101,11 @@ jobs:
           git config user.name github-actions
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --sparse -- positions.json
+          if test -s retry.json; then git add --sparse -- retry.json; fi
           if ! git diff --cached --quiet -- positions.json; then
             find positions -type f -name '*.bin' -print0 | xargs -0 -r git add --sparse --
+          fi
+          if ! git diff --cached --quiet; then
             git commit -m 'Index word coordinates for public scans'
             git push origin HEAD:layout-index
           fi

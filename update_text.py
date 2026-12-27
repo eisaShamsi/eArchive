@@ -14,14 +14,16 @@ from urllib.parse import quote
 from xml.etree import ElementTree as ET
 from update_catalogues import clean, fetch, pack, today, words
 import word_layout
+import hocr_layout
+from library_queue import iter_library, settle_library
 
 SHARDS = 128
 # One scheduled international batch, when Bombay has no pending volumes.
 # Keep the per-run deadline even when public OCR files arrive quickly.
-INTERNATIONAL_BATCH = (288, 1_400_000_000)
-LAYOUT_RETRIES = 96
-LAYOUT_RETRY_BYTES = 480_000_000
-LAYOUT_RETRY_SECONDS = 300
+INTERNATIONAL_BATCH = (432, 2_100_000_000)
+LAYOUT_RETRIES = 384
+LAYOUT_RETRY_BYTES = 1_600_000_000
+LAYOUT_RETRY_SECONDS = 840
 IA_WORKERS = 4
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 TEI = '{http://www.tei-c.org/ns/1.0}'
@@ -56,7 +58,8 @@ class Deferred(Exception):
 class DownloadWindow:
     """Rate-limit starts and share an XML allowance across in-flight downloads."""
 
-    def __init__(self, deadline, cap):
+    def __init__(self, deadline, cap, pacing=None):
+        self.pacing = pacing
         self.deadline = deadline
         self.remaining = cap
         self.next_start = 0
@@ -67,10 +70,26 @@ class DownloadWindow:
     def start(self):
         with self.start_lock:
             now = time.monotonic()
-            if self.stop.is_set() or max(self.next_start, now) >= self.deadline:
+            if self.stop.is_set():
                 raise Deferred
-            if self.next_start > now:
-                time.sleep(self.next_start - now)
+            # A parallel backfill and new scans share one start/second.
+            # Reserve one slot only, never hold a process lock during I/O.
+            if self.pacing is None:
+                start = max(now, self.next_start)
+            else:
+                lock = self.pacing.get_lock()
+                if not lock.acquire(timeout=2):
+                    raise Deferred
+                try:
+                    start = max(now, self.pacing.value)
+                    if start < self.deadline:
+                        self.pacing.value = start + 1
+                finally:
+                    lock.release()
+            if start >= self.deadline:
+                raise Deferred
+            if start > now:
+                time.sleep(start - now)
             now = time.monotonic()
             if self.stop.is_set() or now >= self.deadline:
                 raise Deferred
@@ -106,10 +125,15 @@ def download(key, diplomatic, *, window=None):
     # another metadata row with the same path claims to be public.
     files = [f for f in meta['files'] if re.fullmatch(
         r'[^/\\\x00-\x1f\x7f]+_djvu\.xml', f.get('name', ''), re.I)]
-    if (len(files) != 1 or restricted(files[0])
-            or re.search("encrypted|restricted", files[0].get('format', ''), re.I)):
-        return None
-    file = files[0]
+    if not files:
+        file = hocr_layout.select(meta)
+        if file is None:
+            return None
+    else:
+        if (len(files) != 1 or restricted(files[0])
+                or re.search("encrypted|restricted", files[0].get('format', ''), re.I)):
+            return None
+        file = files[0]
     size = int(file['size'])
     if not 0 < size <= 90_000_000:
         return None
@@ -118,7 +142,7 @@ def download(key, diplomatic, *, window=None):
     xml = fetch('https://archive.org/download/'+key+'/'+quote(file['name'], safe=''),binary=True)
     if len(xml)!=int(file['size']):
         raise ValueError('short OCR')
-    return xml
+    return xml if files else hocr_layout.convert(xml, meta)
 
 
 def candidates(data):
@@ -177,56 +201,18 @@ def press_rotation(queue, config, coverage, slots=18):
     return result
 
 
-def library_candidates(coverage=None):
-    """Sample distinct libraries per cycle, alternating thin and rotating sources."""
-    root = "https://raw.githubusercontent.com/eisaShamsi/eArchive/library-index/"
-    try:
-        parts = json.loads(fetch(root+"libraries.json"))["parts"]
-        sources = json.loads(Path("library_sources.json").read_text())
-        blocks = defaultdict(list)
-        for part in parts:
-            if (part['source'] in sources and re.fullmatch(r"set-\d+", part['name'])
-                    and isinstance(part["count"], int) and part["count"] > 0):
-                blocks[part["source"]].append(part)
-    except Exception as error:
-        print("::warning::Library candidates unavailable:", str(error)[:120])
-        return
-    if not blocks:
-        return
-    slot = int(time.time()) // 1200
-    keys = list(blocks)
-    start = slot % len(keys)
-    keys = keys[start:] + keys[:start]
-    coverage = coverage or Counter()
-    press = [k for k in keys if len(sources[k]) > 2 and sources[k][2] in
-             ("newspaper", "magazine")]
-    # Protect a turn for older partners even if a new library has no open OCR.
-    first = [keys[0], min(keys, key=coverage.__getitem__)]
-    if press:
-        first.append(press[slot % len(press)])
-    batches = []
-    for key in list(dict.fromkeys(first + keys))[:4]:
-        parts = blocks[key]
-        part = parts[slot % len(parts)]
-        page = (slot // len(parts)) % ((part["count"] + 4999) // 5000)
-        try:
-            data = fetch(root + part["name"] + f"/r{page}.bin", binary=True)
-            batches.append([(key, item, title, year)
-                            for item, title, _, year, _ in json.loads(gzip.decompress(data))])
-        except Exception as error:
-            print("::warning::Library block unavailable:", key, str(error)[:120])
-    for turn in zip_longest(*batches):
-        yield from (row for row in turn if row)
+def library_candidates(coverage=None, state=None):
+    return iter_library(fetch, coverage, state)
 
 
-def pending_downloads(rows, cache, group, deadline, cap):
+def pending_downloads(rows, cache, group, deadline, cap, pacing=None):
     """Consume completed requests without waiting on a slow earlier volume.
 
     At most four public IA jobs (metadata followed by XML) are active, and
     one new item can start per second. Parsing happens on the calling thread.
     """
     width = IA_WORKERS if not cache and group in ('bombay', 'international', 'retry') else 1
-    window = DownloadWindow(deadline, cap)
+    window = DownloadWindow(deadline, cap, pacing)
 
     def retrieve(key):
         if cache:
@@ -264,7 +250,7 @@ def layout_manifest(folder):
     return doc["volumes"]
 
 
-def layout_backlog(meta, local, volumes, slot, limit=LAYOUT_RETRIES):
+def layout_backlog(meta, local, volumes, slot, limit=LAYOUT_RETRIES, *, paused=()):
     """Interleave older public scans so long volumes cannot starve short issues."""
     seen, priority = set(), set()
     manifest = Path("public/indices/pilot/manifest.json")
@@ -293,6 +279,8 @@ def layout_backlog(meta, local, volumes, slot, limit=LAYOUT_RETRIES):
             group = ('press', entry[1] or source) if is_press else ('source', source)
             if key in volumes:
                 covered[group] += 1
+                continue
+            if key in paused:
                 continue
             item = (key, row[4])
             if key in priority:
@@ -336,7 +324,7 @@ def save_layout(folder, volumes, key, xml, pages):
         print('::warning::Skipped layout', key, type(err).__name__, flush=True)
 
 
-def retry_layout(folder):
+def retry_layout(folder, pacing=None, cooldown=None):
     """Optional, separate from text publication; never re-download this run's XML."""
     volumes = layout_manifest(folder)
     queue = json.loads((folder/'.layout-queue.json').read_text())
@@ -351,13 +339,15 @@ def retry_layout(folder):
                 break
     recovered = 0
     for (_, key, count), job in pending_downloads(
-            rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES):
+            rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES, pacing):
         try:
             xml = job.result()
-            if not xml:
-                continue
-            save_layout(folder, volumes, key, xml, count)
-            if key in volumes:
+            if xml:
+                save_layout(folder, volumes, key, xml, count)
+            if key not in volumes:
+                if cooldown is not None:
+                    cooldown[key] = int(time.time()) + 7 * 86400
+            else:
                 # Keep the last complete manifest usable even if the optional
                 # step is interrupted while handling a very slow scan.
                 word_layout.store(folder, volumes)
@@ -366,11 +356,13 @@ def retry_layout(folder):
         except Deferred:
             continue
         except Exception as err:
+            if cooldown is not None:
+                cooldown[key] = int(time.time()) + 6 * 3600
             print('::warning::Deferred layout', key, type(err).__name__, flush=True)
     print('Backfilled layouts:', recovered, 'of', len(rows), 'candidates')
 
 
-def run(out, data, cache=None, include_libraries=False, layout_dir=None):
+def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, pacing=None):
     path=out/'text.json'
     meta=json.loads(path.read_text()) if path.exists() else {'parts':[], 'checked':{}}
     known={v[1] for part in meta['parts'] for v in part['volumes']}
@@ -383,8 +375,9 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
         try:
             layouts = layout_manifest(layout_dir)
             # Snapshot old omissions before reading new XML. Do not stage this scratch file.
-            queue = [] if cache else layout_backlog(meta, local, layouts, now // 1200)
-            (layout_dir/'.layout-queue.json').write_text(json.dumps(queue))
+            if pacing is None:
+                queue = [] if cache else layout_backlog(meta, local, layouts, now // 1200)
+                (layout_dir/'.layout-queue.json').write_text(json.dumps(queue))
         except Exception as err:
             print('::warning::Layout checkout or backfill unavailable', type(err).__name__)
     existing_layouts = len(layouts or {})
@@ -410,11 +403,11 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
         queues["international"] = press_rotation(
             queues["international"], json.loads(Path("collections.json").read_text()), coverage,
             slots=share)
+    upcoming = []
     if not cache and include_libraries:
         # Leave three slots in four for the smaller collections in the rotation.
-        upcoming = []
         wanted = max(share, international_batch[0] - len(queues.get("international", ())))
-        for row in library_candidates(coverage):
+        for row in library_candidates(coverage, meta.setdefault("libraryQueue", {})):
             key = row[1]
             if not re.fullmatch(r"[\w.-]+",key) or key in known or meta["checked"].get(key,0)>now-30*86400:
                 continue
@@ -437,7 +430,8 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
         volumes=[]
         size=0
         limit, cap = budgets[group]
-        for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline, cap):
+        for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline, cap,
+                                                                       pacing if group != "frUS" else None):
             if (cache or group == 'frUS') and size >= cap:
                 break
             try:
@@ -493,6 +487,8 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
             folder.mkdir(exist_ok=True)
             for i,bucket in enumerate(buckets):pack(folder/(str(i)+'.bin'),bucket)
             meta['parts'].append(dict(name=name,volumes=volumes,updated=today(),shards=SHARDS))
+    if not cache and include_libraries:
+        settle_library(meta.get("libraryQueue"), upcoming, meta['parts'], meta['checked'], now)
     path.write_text(json.dumps(meta,ensure_ascii=False,indent=1)+'\n')
     if failed: print('Deferred for retry:',len(failed))
     if layouts is not None and len(layouts) > existing_layouts:
@@ -503,15 +499,20 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
             print('::warning::Layout manifest write failed', type(err).__name__)
 
 
-if __name__=='__main__':
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("data", type=Path)
     parser.add_argument("cache", type=Path, nargs="?")
     parser.add_argument("--libraries", action="store_true")
     parser.add_argument("--layout-dir", type=Path)
+    parser.add_argument("--parallel-backfill", action="store_true")
     args = parser.parse_args()
-    run(args.out, args.data, args.cache, args.libraries, args.layout_dir)
+    if args.parallel_backfill and args.layout_dir and not args.cache:
+        from layout_recovery import run_parallel
+        run_parallel(args.out, args.data, args.libraries, args.layout_dir)
+    else:
+        run(args.out, args.data, args.cache, args.libraries, args.layout_dir)
 
     if args.libraries:
         # The full-text workflow also publishes *.bin. News has an independent
@@ -521,3 +522,7 @@ if __name__=='__main__':
             refresh(args.out)
         except Exception as error:
             print("::warning::Press refresh deferred", type(error).__name__)
+
+
+if __name__ == '__main__':
+    main()

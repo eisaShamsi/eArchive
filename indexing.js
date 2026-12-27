@@ -1,3 +1,9 @@
+import {
+  scanInventory,
+  publishedLayouts,
+  renderPositions,
+} from "./position-coverage.js";
+import "./position-coverage.css";
 import { renderCoverage } from "./press-coverage.js";
 import { outlets, communityURL, pressItems } from "./community.js";
 import bundledPress from "./community.json" with { type: "json" };
@@ -33,7 +39,7 @@ const normalize = (s) =>
     .replace(/[\p{M}ـ]/gu, "")
     .replace(/ى/g, "ي");
 const regions = new Intl.DisplayNames(["ar"], { type: "region" });
-function rows(data, world) {
+function rows(data, world, parts) {
   const bl = data.catalogues.british,
     b = data.catalogues.bombay;
   const list = [];
@@ -245,7 +251,7 @@ function rows(data, world) {
       count ? { count, updated: data.holdings.updated } : {},
     );
   }
-  const coverage = textParts(data.text.parts).map((p) => ({
+  const coverage = parts.map((p) => ({
     ...p,
     volumes: p.volumes.filter(Boolean),
   }));
@@ -359,10 +365,14 @@ export function setupIndexing() {
  <p>تقيس النسبة السجلات المفهرسة من النطاق المبيّن لكل مصدر. تشير الشرطة (—) إلى بيانات غير متاحة أو مقياس لا ينطبق على البحث المباشر. التاريخ يخص آخر تحديث للفهرس. قد تظهر المؤسسة ضمن أكثر من مجموعة.</p>
  <details class="paceHelp"><summary>كيف تُحسب السرعة وموعد الاكتمال؟</summary><p>لفهرس المكتبة البريطانية نحسب صافي السجلات المضافة خلال آخر 24 ساعة حسب الدفعات المنشورة. لا نحتسب إعادة نشر العدد نفسه زيادةً. التاريخ تقريبي بتوقيت الإمارات. يتوقف التقدير بعد يوم دون قياس جديد. لبقية الفهارس تظهر سرعة معالجة آخر دفعة مقاسة بالثانية أو الدقيقة. يشمل الاكتمال النطاق الموضّح فقط. لا نُقدّر موعدًا عند غياب الإجمالي أو عدم وجود فهرسة متدرّجة. قد تتكرر السجلات بين إجمالي المصدر ومجموعات الدول.</p></details>
  <section id="activity" aria-live="polite">جارٍ جلب حصيلة الفهرسة…</section>
+ <section id="positionCoverage" aria-labelledby="positionTitle">
+ <h3 id="positionTitle">النصوص وتأشير الكلمات في أرشيف الإنترنت</h3>
+ <div id="boxCounts" role="status">جارٍ مطابقة فهرس النصوص مع فهرس الإحداثيات…</div>
+ <details class="paceHelp"><summary>كيف تُحسب التغطية؟</summary>
+ <p>نحسب كل مادة مصوّرة عامة مرة واحدة بمعرّفها عند فهرسة كلمات من صفحاتها. قد تشمل صورها صفحات بلا نص أو بها أخطاء في القراءة الآلية. تكفي إحداثيات كلمة واحدة لاحتساب الصورة، وصورة واحدة لاحتساب المادة.</p>
+ <p>تقتصر المقارنة على الإحداثيات المحفوظة للنسخة نفسها. نستبعد بطاقات الوصف، وملفات الناشرين المستقلة، والمصادر الأخرى، وما يُستخرج عند فتح القارئ. لا تزيد فهرسة النصوص والمواضع حصيلة السجلات الجديدة. <a href="./research.html">البحث في النصوص</a></p></details>
+ </section>
  <div id="metrics"></div>
- <details class="paceHelp"><summary>تغطية تأشير الكلمات في صور أرشيف الإنترنت</summary>
- <p id="boxCounts" role="status"></p>
- <p>نحسب الصورة إذا توفر موضع صالح لكلمة واحدة على الأقل. يشمل العدد صوراً خارج عيّنة البحث، وقد تغيب كلمات أو تخطئ قراءتها. لا تُحتسب المواضع سجلات جديدة. <a href="./research.html">البحث في النصوص</a></p></details>
  <details id="pressCoverage" class="paceHelp"><summary>تغطية أخبار المجتمع</summary><div></div></details>
  <div class="indexTools"><label>اسم المصدر أو البلد<input type="search" id="indexQuery" placeholder="المكتبة البريطانية، بومباي، الهند…"></label>
  <label>حالة المصدر<select id="indexMode"><option value="">كل الحالات</option>${Object.entries(
@@ -397,12 +407,13 @@ export function setupIndexing() {
     $("#indexMore").hidden = filtered.length <= limit;
   }
   function display(data) {
-    list = rows(data, world);
+    const parts = textParts(data.text.parts);
+    list = rows(data, world, parts);
     renderCoverage(
       $("#pressCoverage"),
       data.press || bundledPress,
       { ...data.libraries.sources, ...data.collections },
-      textParts(data.text.parts),
+      parts,
     );
     const cards = [
       ["المصادر والمجموعات", list.length],
@@ -416,7 +427,6 @@ export function setupIndexing() {
     draw();
   }
   async function positionCoverage() {
-    const label = $("#boxCounts");
     for (const url of [
       base.replace("/catalogues/", "/layout-index/") + "positions.json",
       "./indices/pilot/locations.json",
@@ -428,32 +438,20 @@ export function setupIndexing() {
           signal: AbortSignal.timeout(10000),
         });
         if (!r.ok) continue;
-        const index = await r.json();
-        if (
-          index.version !== 1 ||
-          !index.volumes ||
-          !Number.isSafeInteger(index.pages) ||
-          !Number.isSafeInteger(index.words)
-        )
-          continue;
-        label.textContent =
-          (url.startsWith(".") ? "النسخة المرفقة · " : "") +
-          fmt(Object.keys(index.volumes).length) +
-          " مادة · " +
-          fmt(index.pages) +
-          " صورة · " +
-          fmt(index.words) +
-          " موضع كلمة";
-        return;
+        return {
+          layouts: publishedLayouts(await r.json()),
+          sample: url.startsWith("."),
+        };
       } catch {}
     }
-    label.textContent = "تعذّر تحميل إحصاء المواضع.";
+    return {};
   }
   async function refresh() {
     if ($("#reloadIndex").disabled) return;
     $("#reloadIndex").disabled = true;
     $("#freshness").textContent = "جارٍ التحقق من آخر تحديث…";
-    let failed = 0;
+    let failed = 0,
+      scans;
     const press = pressItems();
     const activity = Promise.all([
       showActivity($("#activity"), activityBackup),
@@ -502,13 +500,16 @@ export function setupIndexing() {
                 if (meta.updated > updated[id].updated) updated[id] = meta;
               }
             }
+            if (key === "text") scans = scanInventory(textParts(updated.parts));
             data[key] = updated;
           } catch {
             failed++;
           }
         }),
       );
-      await activity;
+      const [, { layouts, sample }] = await activity;
+      if (!layouts || sample) failed++;
+      renderPositions($("#boxCounts"), scans, layouts, sample);
       display({
         ...data,
         press: await press,

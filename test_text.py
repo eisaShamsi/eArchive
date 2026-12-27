@@ -156,12 +156,12 @@ class OnlineBatches(unittest.TestCase):
         def rows(source, count):
             return [(source, source+str(i), 'Volume', 1912) for i in range(count)]
 
-        for bombay, expected in ((0, 288), (1, 72)):
+        for bombay, expected in ((0, 432), (1, 72)):
             with self.subTest(bombay=bombay), TemporaryDirectory() as tmp, chdir(tmp):
                 Path('collections.json').write_text(json.dumps({'paper': ['Daily', 'NZ', 'newspaper']}))
                 Path('local-ocr.json').write_text(json.dumps({'parts': [{'volumes': rows('book', 1)}]}))
-                queue = rows('book', 300) + rows('paper', 90)
-                library = rows('book', 2) + rows('library', 90)  # Includes duplicate IDs.
+                queue = rows('book', 300) + rows('paper', 115)
+                library = rows('book', 2) + rows('library', 115)  # Includes duplicate IDs.
                 with patch('update_text.candidates', return_value=rows('bombay', bombay)), \
                      patch('update_text.international', return_value=queue), \
                      patch('update_text.library_candidates', return_value=library), \

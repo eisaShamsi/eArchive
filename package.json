@@ -1,11 +1,11 @@
 {
   "name": "earchive",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "test": "node check-intent.mjs && node check-places.mjs && node check-world-places.mjs && node check-topic-names.mjs && node check-discovery.mjs && node check-reading.mjs && node check-offers.mjs && node check.mjs && node check-online.mjs && node check-used.mjs && node check-history.mjs && node check-specialties.mjs && node check-result-icons.mjs && node check-text.mjs && node check-broadcast.mjs && node check-media.mjs && node check-research.mjs && node check-archives.mjs && node check-federation.mjs && node check-catalogues.mjs && node check-advanced.mjs && node check-targets.mjs && node check-global.mjs && node check-home.mjs && node check-flag.mjs",
-    "test:pilot": "python3 -m unittest test_pilot_index test_gulf_positions test_text_layout test_word_layout && node check-build-info.mjs && node check-archive-downloads.mjs && node check-gulf-word-matches.mjs && node check-page-layout.mjs && node check-pilot-intent.mjs && node check-question-intent.mjs && node check-name-authority.mjs && node check-semantic.mjs && node check-pilot.mjs && node check-pilot-ui.mjs && node check-viewer.mjs && node check-search-history.mjs && node check-source-preview.mjs && node check-highlighting.mjs && node check-release-ui.mjs && node check-semantic-ui.mjs && node check-reader-sources.mjs && node check-qdl-reader.mjs && node check-pdf-reader.mjs",
+    "test:pilot": "python3 -m unittest test_pilot_index test_gulf_positions test_text test_text_layout test_word_layout test_layout_recovery test_hocr_layout test_library_queue test_text_summary && node check-position-coverage.mjs && node check-build-info.mjs && node check-archive-downloads.mjs && node check-gulf-word-matches.mjs && node check-page-layout.mjs && node check-pilot-intent.mjs && node check-question-intent.mjs && node check-name-authority.mjs && node check-semantic.mjs && node check-pilot.mjs && node check-pilot-ui.mjs && node check-viewer.mjs && node check-search-history.mjs && node check-source-preview.mjs && node check-highlighting.mjs && node check-release-ui.mjs && node check-semantic-ui.mjs && node check-reader-sources.mjs && node check-qdl-reader.mjs && node check-pdf-reader.mjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build && node build-worker.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort"

@@ -70,7 +70,7 @@ class Integration(unittest.TestCase):
         manifest.parent.mkdir(parents=True)
         manifest.write_text(json.dumps({"volumes": [
             {"id": "old7", "images": 1}, {"id": "old7", "images": 1}]}))
-        rows = [['book', 'old'+str(i), 'Scan', 1950, 1] for i in range(120)]
+        rows = [['book', 'old'+str(i), 'Scan', 1950, 1] for i in range(450)]
         rows += [['frUS', 'tei', 'Text', 1950, 1], ['paper', 'pdf', 'PDF', 1900, 1, "a.pdf"]]
         local = {"parts": [{"volumes": rows}]}
         Path('local-ocr.json').write_text(json.dumps(local))
@@ -79,14 +79,14 @@ class Integration(unittest.TestCase):
         self.run_batch([])
         queue = json.loads((self.folder/'.layout-queue.json').read_text())
         keys = [key for key, _ in queue]
-        self.assertEqual(len(queue), 96)
-        self.assertEqual(len(set(keys)), 96)
+        self.assertEqual(len(queue), 384)
+        self.assertEqual(len(set(keys)), 384)
         self.assertEqual(keys[0], 'old7')
         self.assertFalse({'old6', 'tei', 'pdf'}.intersection(keys))
         with patch('update_text.download', return_value=XML) as fetch:
             update_text.retry_layout(self.folder)
             update_text.retry_layout(self.folder)
-            self.assertEqual(fetch.call_count, 96)
+            self.assertEqual(fetch.call_count, 384)
             self.assertTrue(all(c.args[1] is False for c in fetch.call_args_list))
         self.assertEqual(set(update_text.layout_manifest(self.folder)), set(keys) | {'old6'})
 
@@ -98,7 +98,7 @@ class Integration(unittest.TestCase):
         }))
         rows = [[s, f'{s}-{i}', '', '', 1]
                 for s in ('book', 'bombay', 'paper', 'weekly', 'review', 'record')
-                for i in range(105)]
+                for i in range(400)]
         # An unindexed pilot item must not consume a recovery slot or be
         # downloaded twice when the same item later enters a normal text run.
         manifest = Path('public/indices/pilot/manifest.json')
@@ -112,7 +112,7 @@ class Integration(unittest.TestCase):
             return [key for key, _ in update_text.layout_backlog(data, data, covered, slot)]
 
         first = batch(0)
-        self.assertEqual(len(set(first)), 96)
+        self.assertEqual(len(set(first)), 384)
         self.assertFalse({'missing', 'weekly-0'}.intersection(first))
         self.assertEqual(first[:4], ['book-12', 'review-0', 'bombay-0', 'book-0'])
         self.assertIn('paper-0', first)
@@ -147,12 +147,12 @@ class Integration(unittest.TestCase):
         self.assertEqual(len(update_text.layout_manifest(self.folder)), 1)
 
     def test_broken_duplicates_are_tried_once_and_batch_size_is_capped(self):
-        queue = [['broken', 1], ['broken', 1]] + [[f'old{i}', 1] for i in range(150)]
+        queue = [['broken', 1], ['broken', 1]] + [[f'old{i}', 1] for i in range(410)]
         (self.folder / '.layout-queue.json').write_text(json.dumps(queue))
         with patch('update_text.download', return_value=None) as fetch:
             update_text.retry_layout(self.folder)
-        self.assertEqual(fetch.call_count, 96)
-        self.assertEqual(len({call.args[0] for call in fetch.call_args_list}), 96)
+        self.assertEqual(fetch.call_count, 384)
+        self.assertEqual(len({call.args[0] for call in fetch.call_args_list}), 384)
 
     def test_new_postings_do_not_delete_sparse_history(self):
         def git(*args):

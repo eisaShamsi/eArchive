@@ -10,6 +10,12 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.6.0
+
+The [indexing dashboard](https://earchive.ae/#indexing) compares distinct Internet Archive scans with page-search postings against editions with saved word positions. An edition counts once when at least one image has valid positions. Some images may be blank or lack usable OCR. The daily catalogue counter counts first publications separately, excluding the opening balance.
+
+Resumable library cursors track each collection and row block. New page indexing and recovery of missing word positions run concurrently with a shared request rate. A regular international cycle can attempt up to 432 new items and 384 earlier items. Actual throughput depends on file sizes, latency and public access. When DjVu XML is absent, public hOCR or chOCR can supply both text and positions after edition, scan count and page order checks.
+
 ## Version 1.5.0
 
 The [indexing dashboard](https://earchive.ae/#indexing) counts source identifiers first published in the trailing 24 hours. It excludes the opening balance through 25 December 2026 at 16:19:56 UTC. The scheduler anticipates expiring batches and increases the collection budget as needed. Sustaining one million additions per day depends on new identifiers and source availability. Different providers may assign distinct identifiers to the same work.
