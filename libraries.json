@@ -1071,6 +1071,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 65.47
+  },
+  {
+   "name": "set-134",
+   "source": "toronto",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 86.66
   }
  ],
  "sources": {
@@ -1091,11 +1099,11 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImNvdXJzZXNvZnN0dWR5Z3IwMG9udF9zNjkifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRhaWx5Y29sb25pc3Q1N3kzMDR1dmljIn1d",
    "done": false,
    "total": 983021,
-   "count": 449984,
-   "updated": "2026-12-26",
+   "count": 489984,
+   "updated": "2026-12-27",
    "excludedAds": 0
   },
   "europeanlibraries": {
@@ -1487,5 +1495,5 @@
    "excludedAds": 0
   }
  },
- "turn": 209
+ "turn": 211
 }
