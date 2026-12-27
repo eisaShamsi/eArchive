@@ -1735,6 +1735,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 74.33
+  },
+  {
+   "name": "set-217",
+   "source": "ElDiarioPalentino",
+   "count": 15024,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 50.04
+  },
+  {
+   "name": "set-218",
+   "source": "toronto",
+   "count": 25000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 126.8
   }
  ],
  "sources": {
@@ -1755,10 +1771,10 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImxpZ2h0X2F1ZzE5NTIifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Im1lbGlrZWxtdGVrYWxlMDBlbXNldW9mdCJ9XQ==",
    "done": false,
    "total": 983021,
-   "count": 664984,
+   "count": 689984,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2327,10 +2343,10 @@
    "excludedAds": 0
   },
   "ElDiarioPalentino": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsRGlhcmlvUGFsZW50aW5vXzE5NTUwMTA4XzA1NDYxX3RhcmRlIn1d",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 40024,
-   "count": 25000,
+   "count": 40024,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2399,6 +2415,6 @@
    "excludedAds": 0
   }
  },
- "turn": 568,
- "nextSource": "al-jazirah-user-uploads"
+ "turn": 585,
+ "nextSource": "europeanlibraries"
 }
