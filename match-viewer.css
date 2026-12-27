@@ -166,6 +166,16 @@ dialog.positionView {
   display: block;
   margin-block: 4px;
 }
+/* The homepage search form is horizontal. Keep the reader controls
+   stacked in the narrow sidebar on both search surfaces. */
+#pvFind {
+  display: block;
+  color: inherit;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  outline: none;
+}
 .positionView .pvSide input {
   width: 50px;
   flex: 1;
@@ -184,9 +194,7 @@ dialog.positionView {
   color: #135e52;
 }
 #pvNames {
-  padding: 6px 9px;
-  background: #eff5ed;
-  border-radius: 6px;
+  margin-block: 6px;
   overflow-wrap: anywhere;
 }
 #pvList {
@@ -199,8 +207,8 @@ dialog.positionView {
   overflow-wrap: anywhere;
 }
 #pvList > button[aria-current="true"] {
-  background: #fff2d7;
-  border-color: #bf8a36;
+  border-color: var(--pv-ink);
+  font-weight: 700;
 }
 #pvViewport {
   height: clamp(280px, 55dvh, 710px);
@@ -243,16 +251,6 @@ dialog.positionView {
   box-sizing: border-box;
   border-radius: 2px;
 }
-.pvMark {
-  background: #ffcf1b80;
-  mix-blend-mode: multiply;
-  border: 1px solid #b27c10;
-}
-.pvCurrent {
-  outline: 2px solid #a8450d;
-  outline-offset: 1px;
-  background: #ffc2109e;
-}
 .pvArea {
   background: #1ba87819;
   border: 2px dashed #027053;
@@ -260,13 +258,6 @@ dialog.positionView {
 }
 #pvCaption {
   padding: 6px 12px;
-}
-.positionView mark,
-.evidenceMark {
-  background: #ffe09c;
-  color: #292610;
-  padding-inline: 2px;
-  border-radius: 2px;
 }
 #pvNote {
   color: #566961;

@@ -4,47 +4,76 @@ import { esc } from "./sources.js";
 // Split on word boundaries while retaining punctuation and diacritics in
 // the original snippet. Never put raw OCR or query HTML into the DOM.
 export function markedExcerpt(value, labels) {
-  const words = Array.from(value.matchAll(/[\p{L}\p{N}\p{M}]+/gu)).map((m) => ({
-    v: fold(m[0]),
-    i: m.index,
-    end: m.index + m[0].length,
-  }));
-  const variants = labels
-    .map((t) => fold(t).split(" ").filter(Boolean))
+  value = String(value ?? "");
+  if (!labels?.length) return esc(value);
+  const variants = [...new Set(labels.map(fold))]
+    .map((t) => t.split(" ").filter(Boolean))
     .filter((a) => a.length)
     .sort((a, b) => b.length - a.length);
+  if (!variants.length) return esc(value);
+  // A text preview can span a whole volume. Retain just enough lookahead
+  // for the longest name and bound the number of DOM nodes, not the text.
+  const tokens = value.matchAll(/[\p{L}\p{N}\p{M}]+/gu);
+  const words = [];
   let result = "",
-    from = 0;
-  for (let i = 0; i < words.length; i++) {
-    const phrase = variants.find((v) =>
-      v.every((s, j) => s === words[i + j]?.v),
-    );
-    if (!phrase) continue;
-    const start = words[i].i;
-    i += phrase.length - 1;
-    const end = words[i].end;
+    from = 0,
+    count = 0;
+  while (count < 3000) {
+    while (words.length < variants[0].length) {
+      const m = tokens.next().value;
+      if (!m) break;
+      const v = fold(m[0]);
+      if (v) words.push({ v, i: m.index, end: m.index + m[0].length });
+    }
+    if (!words.length) break;
+    const phrase = variants.find((v) => v.every((s, j) => s === words[j]?.v));
+    if (!phrase) {
+      words.shift();
+      continue;
+    }
+    const start = words[0].i;
+    const end = words[phrase.length - 1].end;
     result +=
       esc(value.slice(from, start)) +
       '<mark class="evidenceMark">' +
       esc(value.slice(start, end)) +
       "</mark>";
+    words.splice(0, phrase.length);
     from = end;
+    count++;
   }
   return result + esc(value.slice(from));
 }
-export async function showViewer(button, hit, groups) {
+// The question is a plain heading. Only source content receives marks.
+export function searchHeading(query) {
+  if (!query?.trim()) return "";
+  return `<div class="searchScope">
+    <span>مجال البحث</span>
+    <strong role="heading" aria-level="2" dir="auto">${esc(query)}</strong>
+  </div>`;
+}
+export async function showViewer(button, hit, groups, query) {
   if (!button || button.disabled) return;
   button.disabled = true;
   try {
     const m = await import("./match-viewer.js");
-    if (button.isConnected) await m.openPositions(hit, groups);
+    if (button.isConnected && !button.closest("dialog:not([open])"))
+      await m.openPositions(hit, groups, query);
   } catch {
     button.textContent = "تعذّر فتح العارض · أعد المحاولة";
   } finally {
     button.disabled = false;
   }
 }
-export function attachSourceViewer(dialog, b, preview) {
+export function attachSourceViewer(dialog, b, preview, query, groups = []) {
+  function forMatch(label) {
+    // Use only the subject behind this result. A secondary focus or another
+    // document's spelling must not become a new mandatory term on this page.
+    const group = groups.find((g) =>
+      [g.term, ...g.aliases].some((t) => fold(t) === fold(label)),
+    );
+    return group ? [group] : [{ term: label, aliases: [] }];
+  }
   const qa = b.passages;
   if (qa?.length) {
     for (const p of qa) {
@@ -52,19 +81,21 @@ export function attachSourceViewer(dialog, b, preview) {
         (el) => el.getAttribute("href") === p.url,
       );
       if (!a || !p.term) continue;
-      const excerpt = a.closest("li")?.querySelector("p");
-      if (excerpt && p.excerpt)
-        excerpt.innerHTML = markedExcerpt(p.excerpt, [p.term]);
       if (!p.folio && !p.wordMatches?.length) continue;
       const button = document.createElement("button");
       button.textContent = p.folio ? "تأشير المواضع" : "مواضع النص";
       button.type = "button";
       button.onclick = () =>
-        showViewer(button, {
-          ...p,
-          labels: [p.term],
-          volume: { gulf: true, id: b.author, title: b.title },
-        });
+        showViewer(
+          button,
+          {
+            ...p,
+            labels: [p.term],
+            volume: { gulf: true, id: b.author, title: b.title },
+          },
+          forMatch(p.term),
+          query,
+        );
       a.after(button);
       if (preview && p === qa[0] && p.folio) {
         // Only bundled licensed scans are loaded automatically on the home page.
@@ -104,12 +135,16 @@ export function attachSourceViewer(dialog, b, preview) {
   const [, id, page] = url.match(/details\/([\w.-]+)\/page\/n(\d+)/);
   const btn = document.createElement("button");
   btn.textContent = "تأشير المواضع في الصورة " + (+page + 1);
-  btn.onclick = () =>
-    showViewer(btn, {
-      page: +page + 1,
-      url,
-      labels: [b.fullTextQuery],
-      volume: { id, title: b.title },
-    });
+  const hit = {
+    page: +page + 1,
+    url,
+    labels: [b.fullTextQuery],
+    volume: { id, title: b.title },
+  };
+  const matched = forMatch(b.fullTextQuery);
+  btn.type = "button";
+  btn.className = "openMarks";
+  btn.onclick = () => showViewer(btn, hit, matched, query);
   dialog.querySelector(".info")?.after(btn);
+  return { hit, groups: matched };
 }

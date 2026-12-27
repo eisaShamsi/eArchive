@@ -91,6 +91,8 @@ try {
   };
   checkingPageSearch = true;
   await open(query);
+  assert.equal(await page.innerText("#resultScope strong"), query);
+  assert.equal(await page.locator("mark").count(), 0);
   const status = await page.innerText("#status");
   console.log(status);
   assert.match(status, /الصفحات 12 .*الصفحات 11 /);

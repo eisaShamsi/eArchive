@@ -616,11 +616,6 @@ footer.wrap {
   border-radius: 8px;
   font-weight: 550;
 }
-.evidenceMark {
-  background: #ffe09c;
-  color: #292610;
-  padding-inline: 2px;
-}
 
 .card a.resultTitle {
   color: inherit;

@@ -1,6 +1,7 @@
 import { buildLabel } from "./build-info.js";
 import { attachSourcePreview } from "./source-preview.js";
-import { attachSourceViewer } from "./position-links.js";
+import "./search-scope.css";
+import { attachSourceViewer, searchHeading } from "./position-links.js";
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { decompose, discover } from "./discovery.js";
@@ -263,13 +264,18 @@ updatePrices({});
 try {
   updatePrices(JSON.parse(localStorage.quotes || "{}"));
 } catch {}
+// Price feeds and the end of a federated search can arrive while a scan
+// is open. Rebuilding that dialog would discard its scroll and highlights.
+function canRefreshDetails() {
+  return dialog.open && current && !dialog.querySelector(".openMarks");
+}
 async function refresh() {
   const inventoryTask = loadInventory();
   refreshRates().then((updated) => {
     if (!updated) return;
     $("#rateDate").textContent = rateDate();
     render();
-    if (dialog.open && current) detail(current);
+    if (canRefreshDetails()) detail(current);
   });
   if (!navigator.onLine) return;
   try {
@@ -282,7 +288,7 @@ async function refresh() {
     const data = await r.json();
     updatePrices(data);
     render();
-    if (dialog.open && current)
+    if (canRefreshDetails())
       detail(visible.find((b) => b.id === current.id) || current);
     localStorage.quotes = JSON.stringify(data);
   } catch {
@@ -890,7 +896,7 @@ async function online(previous, append = false) {
     clearTimeout(pendingRender);
     drawResults();
   }
-  if (dialog.open && current) detail(current);
+  if (canRefreshDetails()) detail(current);
   const keep = previous && failed.length === engines.length;
   if (!keep) snapshot = null;
   message = keep
@@ -1036,8 +1042,24 @@ function conceptMatch(book, cues) {
     ? 1
     : 0;
 }
+function searchContext() {
+  if (page !== "نتائج البحث" || !q)
+    return { query: "", groups: [], labels: [] };
+  const term = meaning?.subject || intent?.subject || reading?.names?.[0] || q;
+  const aliases = meaning?.aliases || intent?.names || reading?.names || [];
+  const groups = [{ term, aliases }];
+  if (meaning?.focus?.length)
+    groups.push({ term: meaning.focus[0], aliases: meaning.focus.slice(1) });
+  return {
+    query: q,
+    groups,
+    labels: groups.flatMap((g) => [g.term, ...g.aliases]),
+  };
+}
 function render() {
   showMeaning();
+  const context = searchContext();
+  $("#resultScope").innerHTML = searchHeading(context.query);
   const lookup = intent?.subject || meaning?.subject || q;
   const expanded = $(".federationBar details")?.open;
   const home = page === types[0];
@@ -1462,7 +1484,9 @@ async function compareTitle(book) {
 }
 const labels = { new: "ورقي جديد", used: "ورقي مستعمل", ebook: "إلكتروني" };
 function detail(b) {
-  dialog.removeAttribute("aria-labelledby");
+  const context = searchContext();
+  const highlightTerms = [b.fullTextQuery, ...context.labels].filter(Boolean);
+  dialog.setAttribute("aria-labelledby", "recordTitle");
   current = b;
   const isBook = b.type === "الكتب";
   const groups = groupOffers(
@@ -1497,7 +1521,8 @@ function detail(b) {
   const refs = (b.refs || []).filter((r) => !offers.some((o) => o[2] === r[1]));
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
- <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2>${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ ${searchHeading(context.query)}
+ <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle">${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
@@ -1515,8 +1540,14 @@ function detail(b) {
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.work ? '<button id="editions">عرض الطبعات بكل اللغات</button>' : b.type === "الكتب" ? '<button id="translations">البحث عن ترجمات</button>' : ""}
  ${marketplace(b.code || b.title, b.condition === "used")}`;
-  attachSourceViewer(dialog, b, prefs.sourcePreview);
-  if (prefs.sourcePreview) attachSourcePreview(dialog, b);
+  const scan = attachSourceViewer(
+    dialog,
+    b,
+    prefs.sourcePreview,
+    context.query,
+    context.groups,
+  );
+  if (prefs.sourcePreview) attachSourcePreview(dialog, b, scan, highlightTerms);
   icons();
   if (!dialog.open) dialog.showModal();
 }

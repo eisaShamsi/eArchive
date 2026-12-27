@@ -1,0 +1,53 @@
+.searchScope {
+  margin-block: 17px;
+  color: inherit;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.searchScope > span {
+  font-size: 17px;
+  font-weight: 700;
+}
+.searchScope > strong {
+  display: block;
+  margin-block: 3px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.sourceStage pre mark.evidenceMark {
+  color: #193630;
+  background: #ffe199;
+  border-radius: 3px;
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-bottom: 2px solid #a76513;
+}
+.positionView .searchScope {
+  margin: 0 0 10px;
+}
+dialog .searchScope > strong {
+  font-size: clamp(22px, 2.4vw, 29px);
+}
+@media (max-width: 540px) {
+  .searchScope {
+    margin-block: 12px;
+  }
+}
+:is(.inlineInk, #pvInk) .pvMark {
+  background: #ffce1b80;
+  border: 1px solid #8b600d;
+  border-radius: 2px;
+  mix-blend-mode: multiply;
+}
+:is(.inlineInk, #pvInk) .pvCurrent {
+  outline: 2px solid #a8440e;
+  outline-offset: 1px;
+  background: #ffbf1699;
+}
+:is(.inlineInk, #pvInk) .pvFragment {
+  outline-style: dashed;
+  background: #fcda684d;
+}

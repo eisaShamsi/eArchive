@@ -15,7 +15,8 @@ import {
   ExternalLink,
   Copy,
 } from "lucide";
-import { markedExcerpt, showViewer } from "./position-links.js";
+import "./search-scope.css";
+import { showViewer, searchHeading } from "./position-links.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { analyze } from "./pilot-intent.js";
 import {
@@ -239,7 +240,7 @@ function evidence(hit, n) {
     .join(" + ");
   return `<div class="match" data-hit="${n}"><div>${hit.volume.gulf ? "عبارة في النص" : "كلمات في الصورة نفسها"} · ${words}</div>
  ${hit.context?.length ? `<small class="context">من كلمات السياق · ${hit.context.map((v) => "<bdi>" + esc(v) + "</bdi>").join("، ")}</small>` : ""}
- ${hit.excerpt ? `<p dir="auto">${markedExcerpt(hit.excerpt, hit.labels)}</p>` : ""}</div>
+ ${hit.excerpt ? `<p dir="auto">${esc(hit.excerpt)}</p>` : ""}</div>
  <div class="actions"><button type="button" class="seePositions" data-position="${n}">${icon("search")} ${hit.volume.gulf && !hit.folio ? "مواضع النص" : "تأشير المواضع"}</button>
  ${link(hit.url, "فتح " + labelHit(hit) + " " + icon("external-link"))}
  <button type="button" data-copy="${n}">${icon("copy")} نسخ الإحالة</button>
@@ -247,7 +248,8 @@ function evidence(hit, n) {
  ${hit.licensed ? '<p class="credit" dir="ltr">British Library, India Office Records via Qatar Digital Library · ' + link("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/", "Open Government Licence v2.0") + "</p>" : ""}`;
 }
 function card(item) {
-  const groups = searchGroups;
+  const groups = searchGroups,
+    submitted = question;
   const { volume: v, pages } = item;
   const el = document.createElement("article");
   el.className = "card";
@@ -297,10 +299,10 @@ function card(item) {
       e.preventDefault();
       const index = e.target.closest("[data-hit]")?.dataset.hit ?? "0";
       const action = el.querySelector('[data-position="' + index + '"]');
-      return showViewer(action, pages[index], groups);
+      return showViewer(action, pages[index], groups, submitted);
     }
     if (btn.dataset.position !== undefined)
-      return showViewer(btn, pages[btn.dataset.position], groups);
+      return showViewer(btn, pages[btn.dataset.position], groups, submitted);
     if (btn.dataset.ris !== undefined) {
       const hit = pages[btn.dataset.ris];
       download(
@@ -488,6 +490,8 @@ async function run(str, manual) {
   $("#feedback").textContent = "جارٍ تحليل السؤال والبحث في الصفحات…";
   $("#welcome").hidden = true;
   $("#workspace").hidden = false;
+  $("#resultScope").hidden = false;
+  $("#resultScope").innerHTML = searchHeading(str);
   $("#results").replaceChildren();
   $("#similar").hidden = true;
   $("#similar").open = false;
@@ -553,7 +557,7 @@ async function run(str, manual) {
     );
     if (manual) {
       expanded(false);
-      $("#workspace").scrollIntoView({ block: "start" });
+      $("#resultScope").scrollIntoView({ block: "start" });
     }
   } catch {
     if (signal.aborted) return;

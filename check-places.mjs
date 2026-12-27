@@ -128,7 +128,8 @@ try {
     /western side of the Khor al Madfaq/,
   );
   await links.nth(1).locator("..").locator("button").click();
-  await page.waitForSelector("#pvNote mark");
+  await page.waitForSelector("#pvNote p bdi");
+  assert.equal(await page.locator("mark").count(), 0);
   assert.match(await page.innerText("#pvNote"), /الكلم/);
   await page.click("#pvClose");
   await page.click("#close");

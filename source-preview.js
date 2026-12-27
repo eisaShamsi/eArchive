@@ -1,5 +1,6 @@
 import "./source-preview.css";
 import { safe } from "./sources.js";
+import { markedExcerpt } from "./position-links.js";
 import { fileKind } from "./file-media.js";
 import { archiveDownloads } from "./archive-downloads.js";
 
@@ -80,7 +81,7 @@ function frame(title, url) {
 
 // Never navigate an iframe to an untrusted URL just because it ends in .pdf.
 // Bound both declared and streamed sizes. Render text as text, even for OCR.
-async function documentPreview({ kind, url }, stage, download, signal) {
+async function documentPreview({ kind, url }, stage, download, signal, labels) {
   const pdf = kind === "pdf";
   const limit = (pdf ? 32 : 2) * 1024 * 1024;
   const r = await fetch(url, {
@@ -134,9 +135,20 @@ async function documentPreview({ kind, url }, stage, download, signal) {
   download.href = local;
   download.download = new URL(url).pathname.split("/").pop();
   if (!pdf) {
-    const pre = element("pre", null, await blob.text());
+    const pre = element("pre");
+    const value = await blob.text();
+    signal.throwIfAborted();
+    pre.innerHTML = markedExcerpt(value, labels);
     pre.dir = "auto";
-    if (!signal.aborted) stage.replaceChildren(pre);
+    if (!signal.aborted) {
+      stage.replaceChildren(pre);
+      const first = pre.querySelector("mark");
+      if (first)
+        pre.scrollTop =
+          first.getBoundingClientRect().top -
+          pre.getBoundingClientRect().top -
+          pre.clientHeight / 3;
+    }
     return;
   }
   const page = new URL(url).hash.match(/^#page=\d{1,7}$/i)?.[0] || "";
@@ -191,7 +203,7 @@ async function filesFor(id, downloads, signal) {
   }
 }
 
-export function attachSourcePreview(dialog, b) {
+export function attachSourcePreview(dialog, b, scan, labels = []) {
   active.get(dialog)?.();
   const refs = (b.refs || []).map((r) => safe(r[1])).filter(Boolean);
   if (!refs.length) return;
@@ -202,6 +214,7 @@ export function attachSourcePreview(dialog, b) {
         .filter((r) => r.preview);
   // A merged edition may provide both its catalogue entry and a page hit.
   const target =
+    choices.find(({ source }) => source === scan?.hit.url) ||
     choices.find(({ source }) => /\/page\/n?\d+|#page=\d+/i.test(source)) ||
     choices[0];
   const box = element("section", "sourcePreview");
@@ -239,15 +252,68 @@ export function attachSourcePreview(dialog, b) {
       reader.setAttribute("sandbox", "allow-scripts allow-same-origin");
       reader.allowFullscreen = true;
       reader.credentialless = true;
-      stage.replaceChildren(reader);
+      if (scan && scan.hit.url === target.source && scan.hit.volume.id === id) {
+        const note = element(
+          "div",
+          "scanState",
+          "جارٍ التحقق من موضع الاسم على الصورة…",
+        );
+        note.setAttribute("role", "status");
+        const switchMode = element("button", "scanSwitch", "فتح قارئ المجلد");
+        switchMode.type = "button";
+        stage.before(note, switchMode);
+        let pane;
+        const switchView = (showMarked) => {
+          stage.replaceChildren(showMarked ? pane : reader);
+          switchMode.textContent = showMarked
+            ? "فتح قارئ المجلد"
+            : "عرض الصورة المؤشّرة";
+          switchMode.disabled = !showMarked && !pane;
+          note.textContent = showMarked
+            ? ""
+            : "قارئ المجلد الخارجي يعرض الأصل دون تظليل.";
+        };
+        switchMode.onclick = () => switchView(!!pane && !stage.contains(pane));
+        const timer = new AbortController();
+        const timeout = setTimeout(() => timer.abort(), 60000);
+        const attempt = AbortSignal.any([signal, timer.signal]);
+        const fallback = () => {
+          if (signal.aborted) return;
+          if (!stage.contains(reader)) stage.replaceChildren(reader);
+          switchMode.remove();
+          note.textContent =
+            "تعذّر توثيق موضع العبارة على الصورة. يظهر قارئ المجلد دون تأشير.";
+        };
+        const timedOut = () => {
+          clearTimeout(timeout);
+          if (!pane) fallback();
+        };
+        attempt.addEventListener("abort", timedOut, { once: true });
+        import("./scan-preview.js")
+          .then((m) => m.markedScan(scan, attempt))
+          .then((result) => {
+            if (attempt.aborted) return;
+            if (!result) return fallback();
+            pane = result;
+            if (stage.contains(reader)) {
+              switchMode.disabled = false;
+            } else switchView(true);
+          })
+          .catch(() => {
+            if (!attempt.aborted) fallback();
+          })
+          .finally(() => clearTimeout(timeout));
+      } else stage.replaceChildren(reader);
       filesFor(id, downloads, signal);
     } else {
       const download = link(url, "تنزيل الملف من المصدر", true);
       downloads.append(download);
       if (kind === "pdf" || kind === "text") {
-        documentPreview(target.preview, stage, download, signal).catch(() => {
-          if (!signal.aborted) stage.textContent = unavailable;
-        });
+        documentPreview(target.preview, stage, download, signal, labels).catch(
+          () => {
+            if (!signal.aborted) stage.textContent = unavailable;
+          },
+        );
       } else showMedia(target.preview, stage, b.title);
     }
     box.append(

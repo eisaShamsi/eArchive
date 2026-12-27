@@ -71,3 +71,76 @@ dialog:has(.sourceStage) {
     padding: 10px;
   }
 }
+.openMarks,
+.scanSwitch,
+.inlineTools button {
+  background: #fff;
+  color: #0c463e;
+  border: 1px solid #8aaca0;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+:is(.openMarks, .scanSwitch, .inlineTools button):focus-visible,
+.inlineViewport:focus-visible {
+  outline: 3px solid #a65a06;
+  outline-offset: -3px;
+}
+.scanSwitch {
+  margin-bottom: 10px;
+}
+.scanState:not(:empty) {
+  margin-bottom: 8px;
+}
+.inlineTools,
+.inlineCaption {
+  padding: 8px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.inlineCaption bdi {
+  display: inline-block;
+  max-width: 100%;
+}
+.inlineTools {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.inlineTools [hidden],
+.inlineInk[hidden] {
+  display: none;
+}
+.inlineTools button:disabled {
+  opacity: 0.55;
+}
+.inlineViewport {
+  max-height: min(55dvh, 620px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+.inlineSheet {
+  position: relative;
+  line-height: 0;
+}
+.inlineSheet img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 0;
+}
+.inlineInk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.inlineInk span {
+  display: block;
+  position: absolute;
+}

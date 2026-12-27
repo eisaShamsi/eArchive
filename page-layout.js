@@ -7,7 +7,12 @@ const hex = (bytes) =>
   Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 const digest = async (bytes) =>
   new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-const terms = (name) => fold(name).split(" ").filter(Boolean);
+// Ignore invisible direction controls introduced by copying mixed-script
+// names. Keep punctuation and real spaces as word boundaries, as in EAL1.
+const terms = (name) =>
+  fold(name.replace(/[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/gu, ""))
+    .split(" ")
+    .filter(Boolean);
 const tokenKey = async (term) =>
   hex((await digest(new TextEncoder().encode(term))).subarray(0, 8));
 export function decodeBook(buffer, expected) {
@@ -148,34 +153,43 @@ export async function loadBook(volume, signal) {
   }
   return book;
 }
+// Read neighbouring boxes only for consecutive words at a line break.
+// Non-matching words help establish column boundaries but are never marked.
+function wordAt({ view }, p, i) {
+  const off = p.off + 12 * i;
+  const code = p.rows ? null : view.getUint32(off, true);
+  const word = p.rows
+    ? p.rows[i]
+    : {
+        id: code & 0x7fffffff,
+        x: view.getUint16(off + 4, true),
+        y: view.getUint16(off + 6, true),
+        width: view.getUint16(off + 8, true),
+        height: view.getUint16(off + 10, true),
+        initial: code >= 0x80000000,
+      };
+  const { x, y, width, height } = word;
+  if (
+    [x, y, width, height].every(Number.isFinite) &&
+    width > 0 &&
+    height > 0 &&
+    x >= 0 &&
+    y >= 0 &&
+    x + width <= p.w &&
+    y + height <= p.h
+  )
+    return word;
+}
 function selectWords(book, p, ids, region) {
   const selected = new Map();
-  const { view } = book;
   for (let i = 0; i < (p.rows?.length ?? p.count); i++) {
-    const off = p.off + 12 * i;
-    const code = p.rows ? p.rows[i].id : view.getUint32(off, true);
-    const id = p.rows ? code : code & 0x7fffffff;
+    const id = p.rows
+      ? p.rows[i].id
+      : book.view.getUint32(p.off + 12 * i, true) & 0x7fffffff;
     if (!ids.has(id)) continue;
-    const word = p.rows
-      ? p.rows[i]
-      : {
-          id,
-          x: view.getUint16(off + 4, true),
-          y: view.getUint16(off + 6, true),
-          width: view.getUint16(off + 8, true),
-          height: view.getUint16(off + 10, true),
-          initial: code >= 0x80000000,
-        };
+    const word = wordAt(book, p, i);
+    if (!word) continue;
     const { x, y, width, height } = word;
-    if (!(
-      width > 0 &&
-      height > 0 &&
-      x >= 0 &&
-      y >= 0 &&
-      x + width <= p.w &&
-      y + height <= p.h
-    ))
-      continue;
     if (
       region &&
       (x + width / 2 < region.x ||
@@ -199,7 +213,7 @@ function union(words) {
   };
 }
 function touches(a, b) {
-  // Never span a column gap or cross a line, even for consecutive OCR tokens.
+  // Continuous run on the same OCR line, without a column gap.
   const height = Math.max(a.height, b.height);
   return (
     !b.initial &&
@@ -207,23 +221,95 @@ function touches(a, b) {
     Math.max(b.x - a.x - a.width, a.x - b.x - b.width) < height * 2.3
   );
 }
-function collect(page, selected, variants) {
+
+function extent(book, page, i, step) {
+  let word = wordAt(book, page, i);
+  let left = word.x,
+    right = word.x + word.width;
+  for (i += step; i >= 0 && i < (page.rows?.length ?? page.count); i += step) {
+    const next = wordAt(book, page, i);
+    if (!next || !(step > 0 ? touches(word, next) : touches(next, word))) break;
+    left = Math.min(left, next.x);
+    right = Math.max(right, next.x + next.width);
+    word = next;
+  }
+  return { left, right };
+}
+
+function wraps(book, page, i, a, b) {
+  // A line-start flag alone may mean a new column, a header, or an invalid
+  // OCR coordinate. Require a plausible next baseline and horizontally
+  // overlapping text lines. The matching words themselves can be far apart.
+  const height = Math.max(a.height, b.height);
+  const drop = b.y + b.height / 2 - a.y - a.height / 2;
+  if (
+    !b.initial ||
+    drop < height * 0.65 ||
+    drop > height * 2.6 ||
+    Math.min(a.height, b.height) < height * 0.45
+  )
+    return false;
+  const prev = extent(book, page, i - 1, -1);
+  const next = extent(book, page, i, 1);
+  const overlap =
+    Math.min(prev.right, next.right) - Math.max(prev.left, next.left);
+  const narrower = Math.min(prev.right - prev.left, next.right - next.left);
+  return overlap >= narrower * 0.2;
+}
+
+function variantsFor(list, codes) {
+  const seen = new Set();
+  const variants = [];
+  for (const { label, strings } of list) {
+    const tokens = strings.join(" ");
+    if (seen.has(tokens)) continue;
+    seen.add(tokens);
+    const keys = strings.map((s) => codes.get(s));
+    if (keys.includes(undefined)) continue;
+    const needed = new Map();
+    for (const id of keys) needed.set(id, (needed.get(id) || 0) + 1);
+    variants.push({ label, strings, keys, needed: [...needed] });
+  }
+  return variants;
+}
+
+function collect(book, page, selected, variants) {
   const exact = [],
     scattered = [];
-  const ids = new Set([...selected.values()].map((w) => w.id));
-  for (const { label, keys, strings } of variants) {
-    if (!keys.every((id) => ids.has(id))) continue;
+  const counts = new Map();
+  for (const { id } of selected.values())
+    counts.set(id, (counts.get(id) || 0) + 1);
+  for (const { label, keys, strings, needed } of variants) {
+    // A single observation cannot stand in for two equal query tokens.
+    if (needed.some(([id, n]) => (counts.get(id) || 0) < n)) continue;
     const matches = [];
     for (const [i, start] of selected) {
       if (start.id !== keys[0]) continue;
       const words = [start];
+      const boxes = [];
+      let line = 0;
       for (let k = 1; k < keys.length; k++) {
         const w = selected.get(i + k);
-        if (!w || w.id !== keys[k] || !touches(words[k - 1], w)) break;
+        if (!w || w.id !== keys[k]) break;
+        if (w.initial) {
+          if (!wraps(book, page, i + k, words[k - 1], w)) break;
+          boxes.push(union(words.slice(line)));
+          line = k;
+        } else if (!touches(words[k - 1], w)) break;
         words.push(w);
       }
-      if (words.length === keys.length)
-        matches.push({ page, label, box: union(words) });
+      if (words.length === keys.length) {
+        boxes.push(union(words.slice(line)));
+        // Focus on the complete occurrence. Paint only its per-line boxes.
+        const wrapped = boxes.length > 1;
+        matches.push({
+          page,
+          label,
+          boxes,
+          wrapped,
+          box: wrapped ? union(boxes) : boxes[0],
+        });
+      }
     }
     if (matches.length) exact.push(...matches);
     else if (!scattered.length) {
@@ -243,6 +329,7 @@ export async function locate(
   groups,
   { from = 1, to = Infinity, area, signal } = {},
 ) {
+  signal?.throwIfAborted();
   const all = groups.map((list) =>
     list
       .map((label) => ({ label, strings: terms(label) }))
@@ -252,12 +339,9 @@ export async function locate(
   const codes = await book.lookup([
     ...new Set(all.flatMap((v) => v.flatMap((u) => u.strings))),
   ]);
+  signal?.throwIfAborted();
   const ids = new Set(codes.values());
-  const choices = all.map((list) =>
-    list
-      .map((v) => ({ ...v, keys: v.strings.map((s) => codes.get(s)) }))
-      .filter((v) => v.keys.every((id) => id !== undefined)),
-  );
+  const choices = all.map((list) => variantsFor(list, codes));
   if (choices.some((v) => !v.length)) return [];
   const found = [];
   for (const p of book.pages) {
@@ -265,12 +349,15 @@ export async function locate(
     if (p.page < from || p.page > to || (area && p.page !== area.page))
       continue;
     const words = selectWords(book, p, ids, area);
-    const hits = choices.map((group) => collect(p, words, group));
+    if (!words.size) continue;
+    const hits = choices.map((group) => collect(book, p, words, group));
     if (hits.some((l) => !l.length)) continue;
     const distinct = new Map();
     for (const [group, results] of hits.entries())
       for (const h of results) {
-        const key = [h.box.x, h.box.y, h.box.width, h.box.height].join(",");
+        const key = (h.boxes || [h.box])
+          .map(({ x, y, width, height }) => [x, y, width, height].join(","))
+          .join(";");
         if (!distinct.has(key)) distinct.set(key, { ...h, group });
       }
     found.push(

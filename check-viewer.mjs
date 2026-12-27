@@ -85,6 +85,8 @@ try {
   await p.waitForFunction(
     () => document.getElementById("pvNames").textContent === "Madfaq",
   );
+  assert.equal(await p.innerText("#pvScope strong"), "Madfaq");
+  assert.equal(await p.locator("mark").count(), 0);
   await p.setViewportSize({ width: 360, height: 780 });
   await p.click("#pvFocus");
   assert(
@@ -100,7 +102,8 @@ try {
     .filter({ hasText: "مواضع النص" })
     .first()
     .click();
-  await p.waitForSelector("#pvNote mark");
+  await p.waitForSelector("#pvNote p bdi");
+  assert.equal(await p.locator("mark").count(), 0);
   assert.match(await p.innerText("#pvNote"), /الكلم/);
   await p.click("#pvClose");
   if (process.env.TEST_EXTERNAL) {

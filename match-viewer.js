@@ -1,5 +1,7 @@
 import { archiveDownloads } from "./archive-downloads.js";
-import { loadBook, locate } from "./page-layout.js";
+import { locate } from "./page-layout.js";
+import { layoutFor, paintMatch, aligned, region } from "./scan-marks.js";
+import { searchHeading } from "./position-links.js";
 import { analyze } from "./pilot-intent.js";
 import "./match-viewer.css";
 
@@ -7,7 +9,7 @@ import "./match-viewer.css";
 // downloads; a later request can never paint over a different page.
 let opened;
 const number = (n) => n.toLocaleString("en-US");
-export async function openPositions(hit, originalGroups) {
+export async function openPositions(hit, originalGroups, query) {
   opened?.close();
   const groups = originalGroups?.length
     ? originalGroups.map((g) => [g.term, ...g.aliases])
@@ -22,6 +24,7 @@ export async function openPositions(hit, originalGroups) {
   dlg.innerHTML = `
   <div class="pvHead"><div><small>معاينة المصدر ومواضع البحث</small><h2 id="pvTitle"></h2></div><button id="pvClose" aria-label="إغلاق عارض المواضع" autofocus>×</button></div>
   <div class="pvBody">
+   <div id="pvScope">${searchHeading(query)}</div>
    <div class="pvRow"><b id="pvTitlePage"></b></div>
    <p id="pvStatus" role="status">جارٍ تحميل مواضع الكلمات…</p>
    <section id="pvReader" hidden>
@@ -209,10 +212,10 @@ export async function openPositions(hit, originalGroups) {
     }
     for (const m of hit.wordMatches || []) {
       const line = document.createElement("p"),
-        mark = document.createElement("mark");
-      mark.textContent = m.term;
+        term = document.createElement("bdi");
+      term.textContent = m.term;
       line.append(
-        mark,
+        term,
         " · " +
           (m.start === m.end
             ? "الكلمة " + m.start
@@ -236,29 +239,19 @@ export async function openPositions(hit, originalGroups) {
         ? "البحث محصور داخل المستطيل الأخضر."
         : "";
   }
-  function shape(r, kind, margin = 0) {
-    const box = document.createElement("span");
-    box.className = kind;
-    box.style.left = (100 * (r.x - margin)) / scan.w + "%";
-    box.style.top = (100 * (r.y - margin)) / scan.h + "%";
-    box.style.width = (100 * (r.width + 2 * margin)) / scan.w + "%";
-    box.style.height = (100 * (r.height + 2 * margin)) / scan.h + "%";
-    ink.append(box);
-  }
   function paint(temp) {
     ink.replaceChildren();
-    if (temp || scope) shape(temp || scope, "pvArea");
+    if (temp || scope) region(ink, scan, temp || scope, "pvArea");
     if (!highlight) return;
     // Limit overlay DOM size for pathological OCR pages. Always show the selection.
     let count = 0;
     for (let i = 0; i < hits.length && count < 500; i++) {
       const h = hits[i];
       if (h.page !== scan || i === active) continue;
-      shape(h.box, "pvMark", 2);
+      paintMatch(ink, h, false);
       count++;
     }
-    if (hits[active]?.page === scan)
-      shape(hits[active].box, "pvMark pvCurrent", 3);
+    if (hits[active]?.page === scan) paintMatch(ink, hits[active], true);
   }
   function resize(w) {
     sheet.style.width = w + "px";
@@ -324,14 +317,15 @@ export async function openPositions(hit, originalGroups) {
       cap = $("Caption");
     cap.replaceChildren();
     if (f) {
-      const mark = document.createElement(highlight ? "mark" : "bdi");
-      mark.dir = "auto";
-      mark.textContent = f.label;
+      const term = document.createElement("bdi");
+      term.dir = "auto";
+      term.textContent = f.label;
       cap.append(
         f.split ? "كلمة متفرقة من التسمية · " : "التسمية المطابقة · ",
-        mark,
+        term,
       );
-      if (f.split) cap.append(" · لم نتحقق من تجاور الكلمات في سطر واحد.");
+      if (f.split) cap.append(" · لم نتحقّق من تجاور كلمات العبارة.");
+      if (f.wrapped) cap.append(" · موضع واحد يمتد على أكثر من سطر.");
       if (hits.length > 500 && hits.filter((h) => h.page === scan).length > 500)
         cap.append(" · تظهر أول 500 علامة والموضع المحدد.");
     } else
@@ -392,12 +386,7 @@ export async function openPositions(hit, originalGroups) {
       next.onerror = fail;
       next.onload = () => {
         if (next !== image || signal.aborted) return;
-        if (
-          Math.abs(
-            (next.naturalWidth * page.h) / (next.naturalHeight * page.w) - 1,
-          ) > 0.012
-        )
-          return fail();
+        if (!aligned(next, page)) return fail();
         status.textContent = "";
         ink.hidden = false;
         $("Draw").disabled = false;
@@ -555,6 +544,7 @@ export async function openPositions(hit, originalGroups) {
   }
   $("Reset").onclick = () => {
     filter = groups;
+    $("Scope").innerHTML = searchHeading(query);
     $("Query").value = "";
     resetScope();
     search(hit.page, false, true);
@@ -578,13 +568,14 @@ export async function openPositions(hit, originalGroups) {
       )
         scope = null;
       filter = next;
+      $("Scope").innerHTML = searchHeading(q || query);
       search();
     } catch {
       if (!signal.aborted) msg.textContent = "تعذّر تحليل العبارة.";
     }
   };
   try {
-    book = await loadBook(
+    book = await layoutFor(
       hit.volume,
       AbortSignal.any([signal, AbortSignal.timeout(35000)]),
     );

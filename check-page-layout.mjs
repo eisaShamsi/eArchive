@@ -49,6 +49,74 @@ assert.equal((await locate(book, [...query, ["north"]], { area })).length, 0);
 assert.equal((await locate(book, [...query, ["north"]])).length, 2);
 assert((await locate(book, [["north sea"]])).every((h) => h.split));
 assert.equal((await locate(book, [["unrelated"]])).length, 0);
+await assert.rejects(locate(book, query, { signal: AbortSignal.abort() }), {
+  name: "AbortError",
+});
+
+// Synthetic pages use the uncompressed Gulf layout representation. The two
+// selected spans can be far apart while the actual text lines overlap.
+const row = (id, x, y, width, initial = false) => ({
+  id,
+  x,
+  y,
+  width,
+  height: 12,
+  initial,
+});
+const latin = [
+  row("context", 10, 20, 110, true),
+  row("al", 124, 20, 20),
+  row("bu", 146, 20, 24),
+  row("shamis", 10, 40, 60, true),
+  row("context", 72, 40, 90),
+];
+const arabic = [
+  row("قبل", 50, 20, 120, true),
+  row("ال", 20, 20, 25),
+  row("بوشامس", 110, 40, 60, true),
+  row("بعد", 20, 40, 85),
+];
+const sample = (...pages) => ({
+  lookup: async (list) => new Map(list.map((t) => [t, t])),
+  pages: pages.map((rows, i) => ({ page: i + 1, w: 200, h: 200, rows })),
+});
+const names = [["Āl Bū Shāmis", "AL-BU SHAMIS", "آل بوشامس"]];
+const wrapped = await locate(sample(latin, arabic), names);
+assert.equal(wrapped.length, 2);
+assert.ok(wrapped.every((h) => h.wrapped && !h.split && h.boxes.length === 2));
+assert.deepEqual(wrapped[0].boxes, [
+  { x: 124, y: 20, width: 46, height: 12 },
+  { x: 10, y: 40, width: 60, height: 12 },
+]);
+assert.deepEqual(wrapped[0].box, { x: 10, y: 20, width: 160, height: 32 });
+assert.deepEqual(wrapped[1].boxes, [
+  { x: 20, y: 20, width: 25, height: 12 },
+  { x: 110, y: 40, width: 60, height: 12 },
+]);
+assert.equal((await locate(sample(arabic), [["آل بُـو\u200Fشَامِس"]])).length, 1);
+assert.deepEqual(
+  await locate(sample(latin), names, {
+    area: { page: 1, x: 105, y: 0, width: 90, height: 80 },
+  }),
+  [],
+);
+
+// Missing or repeated tokens cannot be inferred. Separate columns, intervening
+// words and distant paragraphs must never yield a continuous phrase.
+assert.deepEqual(await locate(sample(latin), [["Al Al Bu Shamis"]]), []);
+assert.deepEqual(await locate(sample(latin.slice(0, 3)), names), []);
+assert.deepEqual(await locate(sample(latin), [["A1 Bu Shamis"]]), []);
+const scattered = await locate(
+  sample(
+    [latin[1], latin[2], latin[3]],
+    [...latin.slice(0, 3), row("other", 171, 20, 20), ...latin.slice(3)],
+    [...latin.slice(0, 3), { ...latin[3], y: 120 }, { ...latin[4], y: 120 }],
+    [...latin.slice(0, 3), { ...latin[3], initial: false }, latin[4]],
+  ),
+  names,
+);
+assert.equal(scattered.length, 12);
+assert.ok(scattered.every((h) => h.split && !h.wrapped));
 assert.match(
   markedExcerpt("<b>حِصْن بهلاء</b>", ["حصن بهلاء"]),
   /^&lt;b&gt;<mark[^>]*>حِصْن بهلاء<\/mark>&lt;\/b&gt;$/,
@@ -78,6 +146,20 @@ try {
     const sources = JSON.parse(
       await readFile("public/indices/pilot/manifest.json"),
     );
+    // Real two-line occurrence at the end of one line and the beginning of
+    // the next. A single painted bounding rectangle would cover unrelated text.
+    const volume = sources.volumes.find(
+      (v) => v.id === "in.ernet.dli.2015.206962",
+    );
+    const gazetteer = await loadBook(volume, signal);
+    const occurrences = await locate(gazetteer, names, { from: 959, to: 959 });
+    assert.equal(occurrences.length, 1);
+    assert.equal(occurrences[0].page.url, volume.url + "/page/n958/mode/1up");
+    assert.equal(occurrences[0].wrapped, true);
+    assert.deepEqual(occurrences[0].boxes, [
+      { x: 3228, y: 665, width: 221, height: 66 },
+      { x: 787, y: 800, width: 292, height: 66 },
+    ]);
     for (const test of tests) {
       const volume = sources.volumes.find((v) => v.id === test.volume);
       const item = await loadBook(volume, signal);

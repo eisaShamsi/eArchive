@@ -10,6 +10,12 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.3.0
+
+The full question appears in bold above the results. Highlights appear only on the document itself. Try the [Al Bu Shamis question](https://earchive.ae/research.html#q=اين%20تنتشر%20قبيلة%20آل%20بوشامس؟) and open “تأشير المواضع” for scan 959 of the *Gazetteer*, volume I, part I. On printed page 822, “Āl Bū” ends one line and “Shāmis” starts the next. Two regions mark one occurrence. The mention alone does not establish where the tribe lived.
+
+The viewer uses [word coordinates](https://openlibrary.org/dev/docs/api/search_inside) and follows the [IIIF model for matches spanning multiple lines](https://iiif.io/api/search/2.0/#multi-annotation-matches). If a page cannot be aligned with its coordinates, the source remains accessible without inferred marks.
+
 ## Version 1.2.0
 
 - Ask a question in [page search](https://earchive.ae/research.html#q=Where%20did%20the%20Al%20Bu%20Shamis%20tribe%20live%3F). Check the subject, alternative spellings and the inferred intent. You can edit them, switch to word ranking or put a name in quotation marks to disable name expansion.
