@@ -14,3 +14,18 @@ export function textParts(remote) {
   }
   return [...parts, ...remote];
 }
+
+// Some publishers use extensionless PDF links. Only accept the exact
+// downloads already verified by the press indexer.
+const downloads = new Set(
+  manifest.parts.flatMap((p) =>
+    p.volumes
+      .filter(
+        (v) => v[6] === "publisher" && v[5].includes("?sdm_process_download="),
+      )
+      .map((v) => v[5]),
+  ),
+);
+export function publisherDownload(url) {
+  return !!url.search && downloads.has(url.href.split("#")[0]);
+}

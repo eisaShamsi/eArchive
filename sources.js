@@ -91,7 +91,12 @@ export function normalize(x) {
         ((format === "translations" ? url : code) ||
           (format === "ebook" && slug(author) && slug(title)
             ? slug(title) + "-" + slug(author)
-            : url)),
+            : format === "records" &&
+                /^https:\/\/agda\.ae\/(?:ar|en)\/archives\/TNA\/[A-Z0-9]+\/\d+\/\d+[A-Z]?(?:[?#]|$)/.test(
+                  url,
+                )
+              ? url.split(/[?#]/)[0]
+              : url)),
     );
   const offers = [];
   if (Number.isFinite(x.price) && x.price >= 0 && /^[A-Z]{3}$/.test(x.currency))
@@ -421,7 +426,17 @@ export function merge(rows) {
     }
     if (row.work) match.work = row.work;
     if (row.alternate) match.alternate = row.alternate;
-    if (row.matchedPage) match.matchedPage = row.matchedPage;
+    if (row.matchedPage && !match.passages) match.matchedPage = row.matchedPage;
+    if (row.passages?.length && !match.passages) {
+      for (const key of [
+        "passages",
+        "matchedPage",
+        "fullTextQuery",
+        "excerpt",
+        "proof",
+      ])
+        match[key] = row[key];
+    }
     if (row.fullTextQuery && !match.fullTextQuery) {
       match.fullTextQuery = row.fullTextQuery;
       if (row.proof) match.proof = row.proof;

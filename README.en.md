@@ -10,6 +10,18 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.4.0
+
+Try the [Al Bu Shamis question](https://earchive.ae/search.html?q=اين%20تنتشر%20قبيلة%20آل%20بوشامس؟) and open the Trucial States boundary file `FO 371/140133`. Choose **فتح قارئ المجلد** (Open volume reader) and **الموضع التالي** (Next match). The reader starts with two occurrences of “Al Bu Shamis” on [page 14](https://agda.ae/ar/archives/TNA/FO/371/140133?page=14). The indexed edition has 15 occurrences across 10 pages. The archive provides machine-readable text for 44 of 55 pages. Each page links back to the original. Text © UAE National Library and Archives via the [Arabian Gulf Digital Archives](https://agda.ae/en/terms-use).
+
+With source previews enabled, eArchive selects a reader based on what the archive makes available for each document, volume, newspaper or magazine issue.
+
+- **Page scans** from the Internet Archive and Qatar Digital Library can show word highlights when coordinates align with the image. For an Internet Archive item without a precomputed layout, the reader can process a single public DjVu XML file of up to 32 million bytes on demand.
+- **Document text** from the Arabian Gulf Digital Archives, Foreign Relations of the United States (FRUS) and direct text files shows the name in context. The question, title and catalogue description remain unmarked.
+- **Direct PDFs** accessible to the browser up to 32 MiB can show matches on pages with readable text layers. You can switch to the native PDF viewer.
+
+The reader fetches source material and matches labels on your device. If only a catalogue description is available or a host blocks previews, follow the original source link. Text and coordinate coverage vary by page. Check the scan before citing a passage because optical character recognition can misread words.
+
 ## Version 1.3.0
 
 The full question appears in bold above the results. Highlights appear only on the document itself. Try the [Al Bu Shamis question](https://earchive.ae/research.html#q=اين%20تنتشر%20قبيلة%20آل%20بوشامس؟) and open “تأشير المواضع” for scan 959 of the *Gazetteer*, volume I, part I. On printed page 822, “Āl Bū” ends one line and “Shāmis” starts the next. Two regions mark one occurrence. The mention alone does not establish where the tribe lived.

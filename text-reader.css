@@ -1,0 +1,120 @@
+.readVolume,
+.ocrVolume button,
+.ocrVolume select,
+.sourcePreview .nativeReader {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  border: 1px solid #97ada8;
+  background: white;
+  color: #103f38;
+  border-radius: 8px;
+  padding: 7px 12px;
+  line-height: 1.45;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+:is(.sourcePreview, .positionView) button.readVolume {
+  background: #10483e;
+  color: #fff;
+  padding: 8px 14px;
+  margin-block: 6px 10px;
+  font-weight: 700;
+}
+:is(.sourcePreview, .positionView) button.readVolume:hover {
+  color: #fff;
+  background: #156555;
+}
+.ocrVolume [hidden],
+.ocrVolume[hidden] {
+  display: none !important;
+}
+.ocrVolume {
+  color: #123f39;
+  background: #f1f6f4;
+  padding: 12px;
+  border-radius: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+.ocrVolume :is(.ocrNav, .ocrTools) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 9px;
+  flex-wrap: wrap;
+  margin-block: 10px;
+}
+.ocrVolume :is(.ocrNav, .ocrTools) button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ocrVolume :is(.ocrPaper, .ocrCredit, .ocrIntro) {
+  display: block;
+  margin: 0;
+}
+.ocrVolume .ocrIntro,
+.ocrVolume .ocrStatus {
+  font-size: 15px;
+}
+.ocrVolume pre.ocrPaper {
+  color: #151c19;
+  background: white;
+  font:
+    18px/1.75 Dubai,
+    "Vazirmatn Variable",
+    Tahoma,
+    sans-serif;
+  text-align: start;
+  padding: clamp(12px, 3vw, 25px);
+  max-height: min(56dvh, 620px);
+  border: 1px solid #d0dcd7;
+  border-radius: 6px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ocrVolume pre.ocrPaper:not(.ocrPlain) mark {
+  background: #ffe193;
+  color: #251e10;
+  border-bottom: 2px solid #965323;
+  border-radius: 2px;
+}
+.ocrVolume pre.ocrPaper:not(.ocrPlain) mark[aria-current] {
+  background: #ffcf62;
+  outline: 2px solid #994614;
+  outline-offset: 1px;
+}
+.ocrVolume pre.ocrPaper.ocrPlain mark {
+  background: transparent;
+  color: inherit;
+}
+.ocrVolume .ocrOriginal {
+  color: #10483e;
+  display: inline-block;
+  text-decoration: underline;
+  padding: 9px 0;
+}
+.ocrVolume .ocrCredit {
+  font-size: 14px;
+  color: #344d47;
+}
+.ocrVolume :focus-visible,
+.readVolume:focus-visible {
+  outline: 3px solid #ae6618;
+  outline-offset: 1px;
+}
+@media (max-width: 480px) {
+  .ocrVolume {
+    padding: 8px;
+  }
+  .ocrVolume :is(.ocrNav, .ocrTools) {
+    gap: 6px;
+  }
+  .ocrVolume :is(button, select) {
+    padding: 6px 8px;
+  }
+}

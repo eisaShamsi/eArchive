@@ -6,7 +6,11 @@ const loaded = new WeakMap();
 export async function layoutFor(volume, signal) {
   signal.throwIfAborted();
   if (loaded.has(volume)) return loaded.get(volume);
-  const book = await loadBook(volume, signal);
+  let book = await loadBook(volume, signal);
+  if (!book.pages.length && !volume.gulf) {
+    const { liveLayout } = await import("./on-demand-layout.js");
+    book = (await liveLayout(volume, signal)) || book;
+  }
   signal.throwIfAborted();
   if (book.pages.length && !book.partial) loaded.set(volume, book);
   return book;

@@ -1,0 +1,122 @@
+.pdfReader {
+  background: white;
+  color: #123e35;
+  line-height: 1.5;
+  font-size: 16px;
+  padding-top: 4px;
+}
+.pdfReader [hidden] {
+  display: none !important;
+}
+.pdfControls,
+.pdfMatches,
+.pdfControls label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pdfReader :is(button, input) {
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  background: #fff;
+  border: 1px solid #8aaea1;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+.pdfReader input.pdfNumber {
+  width: 72px;
+  padding-inline: 5px;
+  text-align: center;
+  flex: none;
+}
+.pdfReader :disabled {
+  opacity: 0.6;
+}
+.pdfReader :focus-visible {
+  outline: 2px solid #9c601d;
+  outline-offset: -3px;
+}
+.pdfMatches,
+.pdfStatus {
+  margin-block: 8px;
+}
+.pdfViewport {
+  background: #eef2ee;
+  max-height: min(60dvh, 700px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #c1d6ce;
+  border-radius: 7px;
+}
+.pdfPaper {
+  position: relative;
+  width: calc(100% * var(--pdf-zoom, 1));
+  overflow: hidden;
+  line-height: 0;
+}
+.pdfPaper canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pdfOverlay,
+.pdfText,
+.pdfText > :is(span, br) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.pdfOverlay {
+  mix-blend-mode: multiply;
+}
+.pdfText {
+  color-scheme: only light;
+  line-height: 1;
+  text-align: initial;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+.pdfText[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+.pdfText[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+.pdfText[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}
+/* PDF.js measures each font run and supplies the scale, angle and origin. */
+.pdfText > :is(span, br) {
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  font-size: calc(
+    var(--pdf-scale) * var(--min-font-size, 1) * var(--font-height, 0px)
+  );
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+    scale(calc(1 / var(--min-font-size, 1)));
+}
+.pdfReader .pdfText mark {
+  font: inherit;
+  color: transparent;
+  background: #ffe088;
+  padding: 0;
+  border: 0;
+  box-shadow: 0 1px #905012;
+}
+.pdfReader .pdfText mark.pdfCurrent {
+  box-shadow: 0 3px #a8440e;
+  background: #ffcc58;
+}
+.pdfReader.pdfUnmarked .pdfText mark {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}

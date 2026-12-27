@@ -1,4 +1,7 @@
+import { addQdlReader } from "./qdl-reader.js";
 import { archiveDownloads } from "./archive-downloads.js";
+import { textSource } from "./reader-links.js";
+import { addTextReader } from "./text-reader.js";
 import { locate } from "./page-layout.js";
 import { layoutFor, paintMatch, aligned, region } from "./scan-marks.js";
 import { searchHeading } from "./position-links.js";
@@ -78,10 +81,12 @@ export async function openPositions(hit, originalGroups, query) {
     msg = $("Message"),
     status = $("Status");
   link.href = hit.url;
-  title.textContent =
-    (hit.folio ? "الورقة " + hit.folio + " · " : "") +
-    (hit.volume.gulf && !hit.folio ? "الصفحة " : "الصورة ") +
-    hit.page;
+  if (!hit.volume.gulf) link.textContent = "فتح قارئ المجلد ↗";
+  title.textContent = !hit.page
+    ? ""
+    : (hit.folio ? "الورقة " + hit.folio + " · " : "") +
+      (hit.volume.gulf && !hit.folio ? "الصفحة " : "الصورة ") +
+      hit.page;
   $("Title").textContent = hit.volume.title;
   document.body.append(dlg);
   dlg.addEventListener(
@@ -204,6 +209,15 @@ export async function openPositions(hit, originalGroups, query) {
   if (hit.volume.gulf && !hit.folio) {
     status.textContent =
       "يتوافر ترتيب الكلمات في النص المستخرج دون إحداثيات على الصورة.";
+    const source = textSource(hit.url);
+    if (source)
+      addTextReader(
+        note,
+        source,
+        [...hit.labels, ...groups.flat()],
+        signal,
+        hit.page,
+      );
     if (hit.excerpt) {
       const el = document.createElement("p");
       el.dir = "auto";
@@ -547,7 +561,7 @@ export async function openPositions(hit, originalGroups, query) {
     $("Scope").innerHTML = searchHeading(query);
     $("Query").value = "";
     resetScope();
-    search(hit.page, false, true);
+    search(hit.page, false, !!hit.page);
   };
   $("Find").onsubmit = async (e) => {
     e.preventDefault();
@@ -592,10 +606,16 @@ export async function openPositions(hit, originalGroups, query) {
     note.textContent =
       (book.partial ? "تعذّر تحميل بعض صفحات الملف. " : "") +
       "المطابقة داخل الصور ذات الإحداثيات المتاحة في هذه المادة. اسحب لتحديد مساحة بعد اختيار «تحديد مساحة». قد تخطئ القراءة الآلية أو يختلف رقم الصورة عن الصفحة المطبوعة.";
+    if (book.live)
+      note.append(
+        " استُخرجت الإحداثيات من ملف النص العام في أرشيف الإنترنت عند فتح المجلد.",
+      );
     if (book.gulf)
       note.append(
         " · المكتبة البريطانية، سجلات مكتب الهند عبر مكتبة قطر الرقمية. تراعي كل صورة شروط الاستخدام الموضّحة في مصدرها.",
       );
+    if (hit.volume.gulf && hit.folio)
+      addQdlReader(note, hit.url, [...hit.labels, ...groups.flat()], signal);
     observer = new ResizeObserver(() => {
       if (scan) {
         if (focusMode === "full") full();
@@ -603,7 +623,7 @@ export async function openPositions(hit, originalGroups, query) {
       }
     });
     observer.observe(viewport);
-    await search(hit.page, false, true);
+    await search(hit.page, false, !!hit.page);
   } catch {
     withoutPositions(
       "تعذّر تحميل فهرس الإحداثيات. يمكنك إعادة المحاولة أو فتح الأصل.",

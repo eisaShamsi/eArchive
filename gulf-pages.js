@@ -21,7 +21,7 @@ const index = files.map((file) => ({
   ...file,
   pages: file.pages.map((page) => ({
     ...page,
-    words: words(page.text || page.quote),
+    words: words(page.text || page.quote || ""),
   })),
 }));
 
@@ -246,6 +246,7 @@ export function pageLinks(passages) {
     (passages.some((p) => p.licensed)
       ? '<p dir="ltr"><small>British Library, India Office Records via Qatar Digital Library. Contains public sector information licensed under the <a target="_blank" rel="noopener noreferrer" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/">Open Government Licence v2.0</a>.</small></p>'
       : "") +
+    (passages.some((p) => p.url.startsWith("https://agda.ae/")) ? '<p><small>© الأرشيف والمكتبة الوطنية لدولة الإمارات العربية المتحدة، عبر الأرشيف الرقمي للخليج العربي.</small></p>' : "") +
     "</section>"
   );
 }

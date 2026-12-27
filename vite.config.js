@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const revision = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;
 
@@ -48,6 +48,27 @@ export default function config() {
             fileName: "version.json",
             source: snapshot + "\n",
           });
+        },
+      },
+      {
+        name: "earchive-pdf-support",
+        apply: "build",
+        generateBundle() {
+          // Only the reader and decoders are shipped, never the PDF scripting engine.
+          const base = new URL("./node_modules/pdfjs-dist/", import.meta.url);
+          const files = ["LICENSE", "build/pdf.worker.min.mjs"];
+          for (const dir of ["cmaps", "standard_fonts", "wasm"]) {
+            for (const name of readdirSync(new URL(dir + "/", base))) {
+              if (!/quickjs/i.test(name)) files.push(dir + "/" + name);
+            }
+          }
+          for (const file of files) {
+            this.emitFile({
+              type: "asset",
+              fileName: "pdf-support/" + file,
+              source: readFileSync(new URL(file, base)),
+            });
+          }
         },
       },
       {

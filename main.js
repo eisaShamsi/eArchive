@@ -267,7 +267,11 @@ try {
 // Price feeds and the end of a federated search can arrive while a scan
 // is open. Rebuilding that dialog would discard its scroll and highlights.
 function canRefreshDetails() {
-  return dialog.open && current && !dialog.querySelector(".openMarks");
+  return (
+    dialog.open &&
+    current &&
+    !dialog.querySelector(".openMarks,.readVolume,.pdfReader")
+  );
 }
 async function refresh() {
   const inventoryTask = loadInventory();

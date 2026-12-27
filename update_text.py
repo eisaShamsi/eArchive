@@ -18,6 +18,9 @@ SHARDS = 128
 # One scheduled international batch, when Bombay has no pending volumes.
 # Keep the per-run deadline even when public OCR files arrive quickly.
 INTERNATIONAL_BATCH = (144, 700_000_000)  # volume attempts, soft XML byte cap
+LAYOUT_RETRIES = 20
+LAYOUT_RETRY_BYTES = 120_000_000
+LAYOUT_RETRY_SECONDS = 150
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 TEI = '{http://www.tei-c.org/ns/1.0}'
 
@@ -44,7 +47,7 @@ def documents(xml, diplomatic):
                 node.clear()
 
 
-def download(key, diplomatic):
+def download(key, diplomatic, *, max_bytes=90_000_000, deadline=None):
     if diplomatic:
         return fetch('https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/'+key+'.xml',binary=True)
     meta = json.loads(fetch('https://archive.org/metadata/'+key))
@@ -53,7 +56,9 @@ def download(key, diplomatic):
     # A filename can include punctuation. Keep it a single encoded path segment.
     file = next((f for f in meta['files'] if not f.get('private')
                  and re.fullmatch(r'[^/\\\x00-\x1f\x7f]+_djvu\.xml', f['name'], re.I)), None)
-    if not file or not 0 < int(file['size']) <= 90000000:
+    if not file or not 0 < int(file['size']) <= min(max_bytes, 90_000_000):
+        return None
+    if deadline is not None and time.monotonic() >= deadline:
         return None
     xml = fetch('https://archive.org/download/'+key+'/'+quote(file['name'], safe=''),binary=True)
     if len(xml)!=int(file['size']):
@@ -176,34 +181,64 @@ def layout_manifest(folder):
     return doc["volumes"]
 
 
-def layout_backlog(meta, local, volumes, slot, limit=8):
-    """Rotate past restricted or broken scans without repeatedly trying a fixed prefix."""
-    seen = set(volumes)
-    pilot, older = [], []
+def layout_backlog(meta, local, volumes, slot, limit=LAYOUT_RETRIES):
+    """Interleave older public scans so long volumes cannot starve short issues."""
+    seen, priority = set(), set()
     manifest = Path("public/indices/pilot/manifest.json")
     if manifest.exists():
-        for v in json.loads(manifest.read_text())["volumes"]:
-            key = v["id"]
-            if key not in seen and word_layout.KEY.fullmatch(key) and v.get('source') != 'frUS':
-                pilot.append((key, v["images"]))
-                seen.add(key)
+        priority = {v['id'] for v in json.loads(manifest.read_text())['volumes']}
+    config = json.loads(Path('collections.json').read_text())
+    pilot, bombay = [], []
+    press, other = defaultdict(list), defaultdict(list)
+    covered = Counter()
     for part in chain(meta["parts"], local["parts"]):
         for row in part["volumes"]:
             # Extra fields identify non-IA sources such as PDFs or diplomatic text.
             if len(row) != 5 or row[0] == 'frUS':
                 continue
-            key = row[1]
-            if key not in seen and word_layout.KEY.fullmatch(key):
-                older.append((key, row[4]))
-                seen.add(key)
-    def rotate(rows, step):
-        offset = (slot * step) % max(len(rows), 1)
-        return rows[offset:] + rows[:offset]
-    # Prefer the interactive pilot but leave room for previously indexed books.
-    priority = max(limit-2, limit-len(older), 1)
-    first = rotate(pilot, priority)
-    rest = rotate(older, max(1, limit - min(len(first), priority)))
-    return (first[:priority] + rest + first[priority:])[:limit]
+            source, key = row[:2]
+            if key in seen or not word_layout.KEY.fullmatch(key):
+                continue
+            seen.add(key)
+            entry = config.get(source, [])
+            is_press = len(entry) > 2 and entry[2] in ('newspaper', 'magazine')
+            # Press coverage is balanced by country across titles. Other
+            # collections compete individually rather than by catalogue size.
+            group = ('press', entry[1] or source) if is_press else ('source', source)
+            if key in volumes:
+                covered[group] += 1
+                continue
+            item = (key, row[4])
+            if key in priority:
+                pilot.append(item)
+            elif source == 'bombay':
+                bombay.append(item)
+            elif is_press:
+                press[group].append(item)
+            else:
+                other[group].append(item)
+
+    def rotate(rows):
+        start = slot % max(len(rows), 1)
+        return rows[start:] + rows[:start]
+
+    def interleave(groups):
+        order = rotate(list(groups))
+        if not order:
+            return
+        # Give the least represented group one early slot. Rotate the
+        # others even if every download for that group has been failing.
+        first = min(order, key=covered.__getitem__)
+        order.remove(first)
+        order.insert(0, first)
+        for turn in zip_longest(*(rotate(groups[g]) for g in order)):
+            yield from (item for item in turn if item)
+
+    # These are opportunities, not quotas. An exhausted stream gives its
+    # remaining turns to the other sources, and the global cap always applies.
+    streams = (rotate(pilot), interleave(press), rotate(bombay), interleave(other))
+    turns = zip_longest(*streams)
+    return list(islice((item for turn in turns for item in turn if item), limit))
 
 
 def save_layout(folder, volumes, key, xml, pages):
@@ -219,19 +254,21 @@ def retry_layout(folder):
     """Optional, separate from text publication; never re-download this run's XML."""
     volumes = layout_manifest(folder)
     queue = json.loads((folder/'.layout-queue.json').read_text())
-    deadline = time.monotonic() + 150
-    size = 0
-    for key, count in queue[:8]:
-        if time.monotonic() + 1 >= deadline or size >= 120_000_000:
+    deadline = time.monotonic() + LAYOUT_RETRY_SECONDS
+    remaining = LAYOUT_RETRY_BYTES
+    seen = set(volumes)
+    for key, count in queue[:LAYOUT_RETRIES]:
+        if time.monotonic() + 1 >= deadline or remaining <= 0:
             break
-        if key in volumes or not word_layout.KEY.fullmatch(key):
+        if key in seen or not word_layout.KEY.fullmatch(key):
             continue
+        seen.add(key)
         time.sleep(1)
         try:
-            xml = download(key, False)
+            xml = download(key, False, max_bytes=remaining, deadline=deadline)
             if not xml:
                 continue
-            size += len(xml)
+            remaining -= len(xml)
             save_layout(folder, volumes, key, xml, count)
             if key in volumes:
                 word_layout.store(folder, volumes)
@@ -254,8 +291,7 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
             layouts = layout_manifest(layout_dir)
             # Snapshot old omissions before reading new XML. Do not stage this scratch file.
             queue = [] if cache else layout_backlog(meta, local, layouts, now // 1200)
-            (layout_dir/'.layout-queue.json').write_text(
-                json.dumps([row for row in queue if row[0] in known]))
+            (layout_dir/'.layout-queue.json').write_text(json.dumps(queue))
         except Exception as err:
             print('::warning::Layout checkout or backfill unavailable', type(err).__name__)
     existing_layouts = len(layouts or {})

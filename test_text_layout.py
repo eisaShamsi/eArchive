@@ -70,7 +70,7 @@ class Integration(unittest.TestCase):
         manifest.parent.mkdir(parents=True)
         manifest.write_text(json.dumps({"volumes": [
             {"id": "old7", "images": 1}, {"id": "old7", "images": 1}]}))
-        rows = [['book', 'old'+str(i), 'Scan', 1950, 1] for i in range(15)]
+        rows = [['book', 'old'+str(i), 'Scan', 1950, 1] for i in range(35)]
         rows += [['frUS', 'tei', 'Text', 1950, 1], ['paper', 'pdf', 'PDF', 1900, 1, "a.pdf"]]
         local = {"parts": [{"volumes": rows}]}
         Path('local-ocr.json').write_text(json.dumps(local))
@@ -79,15 +79,77 @@ class Integration(unittest.TestCase):
         self.run_batch([])
         queue = json.loads((self.folder/'.layout-queue.json').read_text())
         keys = [key for key, _ in queue]
-        self.assertEqual(len(set(keys)), 8)
+        self.assertEqual(len(queue), 20)
+        self.assertEqual(len(set(keys)), 20)
         self.assertEqual(keys[0], 'old7')
         self.assertFalse({'old6', 'tei', 'pdf'}.intersection(keys))
         with patch('update_text.download', return_value=XML) as fetch:
             update_text.retry_layout(self.folder)
             update_text.retry_layout(self.folder)
-            self.assertEqual(fetch.call_count, 8)
+            self.assertEqual(fetch.call_count, 20)
             self.assertTrue(all(c.args[1] is False for c in fetch.call_args_list))
         self.assertEqual(set(update_text.layout_manifest(self.folder)), set(keys) | {'old6'})
+
+    def test_mixed_backlog_rotates_without_repeating_or_skipping_a_source(self):
+        Path('collections.json').write_text(json.dumps({
+            'paper': ['Paper', 'IN', 'newspaper'],
+            'weekly': ['Weekly', 'IN', 'magazine'],
+            'review': ['Review', 'NZ', 'magazine'],
+        }))
+        rows = [[s, f'{s}-{i}', '', '', 1]
+                for s in ('book', 'bombay', 'paper', 'weekly', 'review', 'record')
+                for i in range(25)]
+        # An unindexed pilot item must not consume a recovery slot or be
+        # downloaded twice when the same item later enters a normal text run.
+        manifest = Path('public/indices/pilot/manifest.json')
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps({'volumes': [
+            {'id': 'missing', 'images': 1}, {'id': 'book-12', 'images': 1}]}))
+        data = {'parts': [{'volumes': rows}]}
+        covered = {'weekly-0': []}
+
+        def batch(slot):
+            return [key for key, _ in update_text.layout_backlog(data, data, covered, slot)]
+
+        first = batch(0)
+        self.assertEqual(len(set(first)), 20)
+        self.assertFalse({'missing', 'weekly-0'}.intersection(first))
+        self.assertEqual(first[:4], ['book-12', 'review-0', 'bombay-0', 'book-0'])
+        self.assertIn('paper-0', first)
+        self.assertIn('record-0', first)
+        second = batch(1)
+        self.assertNotEqual(first, second)
+        self.assertIn('bombay-1', second)
+        self.assertNotIn('bombay-0', second)
+        self.assertIn('review-1', second)
+        self.assertEqual(update_text.layout_backlog(data, data, covered, 2, limit=1),
+                         [('book-12', 1)])
+
+    def test_retry_respects_remaining_bytes_and_deadline(self):
+        queue = self.folder / '.layout-queue.json'
+        queue.write_text(json.dumps([['one', 1], ['two', 1], ['three', 1]]))
+        meta = json.dumps({'metadata': {}, 'files': [
+            {'name': 'scan_djvu.xml', 'size': str(len(XML))}]})
+        with patch('update_text.LAYOUT_RETRY_BYTES', len(XML) + 1), \
+                patch('update_text.fetch', side_effect=[meta, XML, meta, meta]) as fetch:
+            update_text.retry_layout(self.folder)
+        # Two later XML downloads do not fit, though their metadata is public.
+        self.assertEqual(fetch.call_count, 4)
+        self.assertEqual(list(update_text.layout_manifest(self.folder)), ['one'])
+        with patch('update_text.time.monotonic', side_effect=[0, 0, 0, 151, 151]), \
+                patch('update_text.fetch', return_value=meta) as fetch:
+            update_text.retry_layout(self.folder)
+        # Even a metadata request can take us past the 150-second cutoff.
+        fetch.assert_called_once()
+        self.assertEqual(list(update_text.layout_manifest(self.folder)), ['one'])
+
+    def test_broken_duplicates_are_tried_once_and_batch_size_is_capped(self):
+        queue = [['broken', 1], ['broken', 1]] + [[f'old{i}', 1] for i in range(30)]
+        (self.folder / '.layout-queue.json').write_text(json.dumps(queue))
+        with patch('update_text.download', return_value=None) as fetch:
+            update_text.retry_layout(self.folder)
+        self.assertEqual(fetch.call_count, 19)
+        self.assertEqual(len({call.args[0] for call in fetch.call_args_list}), 19)
 
     def test_sparse_publication_keeps_old_blobs(self):
         def git(*args):

@@ -1,6 +1,10 @@
+import { addQdlReader } from "./qdl-reader.js";
 import "./source-preview.css";
 import { safe } from "./sources.js";
+import { textSource, archiveLink } from "./reader-links.js";
+import { addTextReader } from "./text-reader.js";
 import { markedExcerpt } from "./position-links.js";
+import { publisherDownload } from "./local-ocr.js";
 import { fileKind } from "./file-media.js";
 import { archiveDownloads } from "./archive-downloads.js";
 
@@ -33,25 +37,8 @@ function previewFor(source, b) {
   )
     return;
   if (u.hostname === "archive.org" || u.hostname === "www.archive.org") {
-    const record = u.pathname.match(
-      /^\/details\/([a-zA-Z0-9][\w.-]{0,99})(?:\/page\/(n?\d{1,7}))?(?:\/mode\/[12]up)?\/?$/,
-    );
-    if (record) {
-      const [, id, leaf] = record;
-      const page =
-        leaf ||
-        (Number.isSafeInteger(b.matchedPage) && b.matchedPage > 0
-          ? "n" + (b.matchedPage - 1)
-          : "");
-      return {
-        kind: "archive",
-        id,
-        url:
-          "https://archive.org/embed/" +
-          id +
-          (page ? "/page/" + page + "/mode/1up" : ""),
-      };
-    }
+    const archive = archiveLink(source, b.matchedPage);
+    if (archive) return archive;
     if (!u.pathname.startsWith("/download/")) return;
   }
   let url = source;
@@ -63,11 +50,12 @@ function previewFor(source, b) {
     if (!name || /%2f|%5c/i.test(name)) return;
     url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + name;
   }
-  const kind = /\.pdf$/i.test(u.pathname)
-    ? "pdf"
-    : /\.txt$/i.test(u.pathname)
-      ? "text"
-      : fileKind({ url });
+  const kind =
+    /\.pdf$/i.test(u.pathname) || publisherDownload(u)
+      ? "pdf"
+      : /\.txt$/i.test(u.pathname)
+        ? "text"
+        : fileKind({ url });
   if (kind) return { kind, url };
 }
 
@@ -84,7 +72,13 @@ function frame(title, url) {
 async function documentPreview({ kind, url }, stage, download, signal, labels) {
   const pdf = kind === "pdf";
   const limit = (pdf ? 32 : 2) * 1024 * 1024;
-  const r = await fetch(url, {
+  // The Archive's direct download redirects to a storage server.
+  // Its public CORS endpoint serves the same file to browser readers.
+  const requestURL = url.replace(
+    /^https:\/\/(?:www\.)?archive\.org\/download\//,
+    "https://archive.org/cors/",
+  );
+  const r = await fetch(requestURL, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
     credentials: "omit",
     referrerPolicy: "no-referrer",
@@ -133,7 +127,9 @@ async function documentPreview({ kind, url }, stage, download, signal, labels) {
   // Save verified bytes directly, also for cross-origin files whose server
   // otherwise ignores the download attribute.
   download.href = local;
-  download.download = new URL(url).pathname.split("/").pop();
+  download.download =
+    new URL(url).pathname.split("/").pop() ||
+    (pdf ? "document.pdf" : "document.txt");
   if (!pdf) {
     const pre = element("pre");
     const value = await blob.text();
@@ -152,7 +148,34 @@ async function documentPreview({ kind, url }, stage, download, signal, labels) {
     return;
   }
   const page = new URL(url).hash.match(/^#page=\d{1,7}$/i)?.[0] || "";
-  stage.replaceChildren(frame("معاينة ملف PDF", local + page));
+  const native = () => frame("معاينة ملف PDF", local + page);
+  if (labels.length) {
+    try {
+      const { createPdfReader } = await import("./pdf-reader.js");
+      const pane = await createPdfReader({
+        url: local,
+        page: page ? Number(page.slice(6)) : undefined,
+        labels,
+        signal,
+      });
+      signal.throwIfAborted();
+      const button = element("button", "nativeReader", "فتح قارئ PDF الأصلي");
+      button.type = "button";
+      button.onclick = () => {
+        const open = stage.contains(pane);
+        stage.replaceChildren(open ? native() : pane);
+        button.textContent = open
+          ? "العودة إلى التأشير"
+          : "فتح قارئ PDF الأصلي";
+      };
+      stage.before(button);
+      stage.replaceChildren(pane);
+      return;
+    } catch {
+      signal.throwIfAborted();
+    }
+  }
+  stage.replaceChildren(native());
 }
 
 function showMedia({ kind, url }, stage, title) {
@@ -207,6 +230,7 @@ export function attachSourcePreview(dialog, b, scan, labels = []) {
   active.get(dialog)?.();
   const refs = (b.refs || []).map((r) => safe(r[1])).filter(Boolean);
   if (!refs.length) return;
+  const text = refs.map(textSource).find(Boolean);
   const choices = b.passages?.length
     ? []
     : refs
@@ -220,7 +244,10 @@ export function attachSourcePreview(dialog, b, scan, labels = []) {
   const box = element("section", "sourcePreview");
   box.setAttribute("aria-label", "المصدر الأصلي");
   // The first nested heading may belong to the scanned page evidence.
-  dialog.insertBefore(box, dialog.querySelector(":scope > h3"));
+  dialog.insertBefore(
+    box,
+    dialog.querySelector(":scope > .pageHits, :scope > h3"),
+  );
   const controller = new AbortController();
   const signal = controller.signal;
   function close() {
@@ -252,7 +279,18 @@ export function attachSourcePreview(dialog, b, scan, labels = []) {
       reader.setAttribute("sandbox", "allow-scripts allow-same-origin");
       reader.allowFullscreen = true;
       reader.credentialless = true;
-      if (scan && scan.hit.url === target.source && scan.hit.volume.id === id) {
+      const externalReader = () => {
+        const original = element("a", "nativeReader", "فتح قارئ المجلد ↗");
+        original.href = target.source;
+        original.target = "_blank";
+        original.rel = "noopener noreferrer";
+        stage.before(original);
+      };
+      if (
+        scan?.hit.page &&
+        scan.hit.url === target.source &&
+        scan.hit.volume.id === id
+      ) {
         const note = element(
           "div",
           "scanState",
@@ -281,6 +319,7 @@ export function attachSourcePreview(dialog, b, scan, labels = []) {
           if (signal.aborted) return;
           if (!stage.contains(reader)) stage.replaceChildren(reader);
           switchMode.remove();
+          externalReader();
           note.textContent =
             "تعذّر توثيق موضع العبارة على الصورة. يظهر قارئ المجلد دون تأشير.";
         };
@@ -303,7 +342,10 @@ export function attachSourcePreview(dialog, b, scan, labels = []) {
             if (!attempt.aborted) fallback();
           })
           .finally(() => clearTimeout(timeout));
-      } else stage.replaceChildren(reader);
+      } else {
+        stage.replaceChildren(reader);
+        externalReader();
+      }
       filesFor(id, downloads, signal);
     } else {
       const download = link(url, "تنزيل الملف من المصدر", true);
@@ -323,7 +365,12 @@ export function attachSourcePreview(dialog, b, scan, labels = []) {
         "قد يفتح الملف في المتصفح للحفظ، وقد يشترط المصدر تسجيل الدخول.",
       ),
     );
-  } else if (!b.passages?.length) {
+  } else if (text) {
+    addTextReader(box, text, labels, signal, b.matchedPage);
+  } else if (
+    !refs.some((url) => addQdlReader(box, url, labels, signal)) &&
+    !b.passages?.length
+  ) {
     box.append(
       element(
         "p",

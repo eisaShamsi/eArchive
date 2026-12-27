@@ -47,7 +47,7 @@ function format(file) {
     return [4, `الصورة الأصلية (${extension.toUpperCase()})`];
 }
 
-export async function archiveDownloads(id, signal) {
+async function publicFiles(id, signal) {
   if (typeof id !== "string" || !identifier.test(id)) return [];
   const response = await fetch("https://archive.org/metadata/" + id, {
     signal,
@@ -76,6 +76,28 @@ export async function archiveDownloads(id, signal) {
   for (const file of item.files) {
     const path = filePath(file?.name);
     if (!path || skip.has(file.name)) continue;
+    choices.push({ file, path });
+  }
+  return choices;
+}
+export async function archiveLayoutFile(id, signal) {
+  const files = (await publicFiles(id, signal)).filter(
+    ({ file }) =>
+      /^[^/]+_djvu\.xml$/i.test(file.name) &&
+      !/encrypted|restricted/i.test(file.format || ""),
+  );
+  // Multiple OCR exports can describe different editions/page sequences.
+  if (files.length !== 1) return;
+  const [{ file, path }] = files,
+    size = Number(file.size);
+  if (!Number.isSafeInteger(size) || size < 1 || size > 32000000) return;
+  return { url: "https://archive.org/cors/" + id + "/" + path, size };
+}
+export async function archiveDownloads(id, signal) {
+  const choices = [],
+    skip = new Set();
+  for (const { file, path } of await publicFiles(id, signal)) {
+    if (skip.has(file.name)) continue;
     const info = format(file);
     if (!info) continue;
     skip.add(file.name);

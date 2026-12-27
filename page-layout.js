@@ -107,7 +107,14 @@ async function volumeInfo(id, signal) {
     .catch(() => null);
   if (Object.hasOwn(local?.volumes || {}, id)) return local.volumes[id];
   signal.throwIfAborted();
-  const manifest = await (await get(remote + "positions.json", signal)).json();
+  // An unreachable optional catalogue can still have public DjVu XML.
+  // Never substitute other data for a mismatched edition or an invalid index.
+  const response = await get(remote + "positions.json", signal).catch(
+    () => null,
+  );
+  signal.throwIfAborted();
+  if (!response) return null;
+  const manifest = await response.json();
   if (manifest.version !== 1) throw Error("Unknown version");
   latest = manifest.volumes;
   return Object.hasOwn(latest, id) ? latest[id] : null;
@@ -137,16 +144,19 @@ export async function loadBook(volume, signal) {
   ).arrayBuffer();
   signal.throwIfAborted();
   const book = decodeBook(raw, size);
+  return linkImages(book, volume.id);
+}
+export function linkImages(book, id) {
   for (const p of book.pages) {
     p.url =
       "https://archive.org/details/" +
-      volume.id +
+      id +
       "/page/n" +
       (p.page - 1) +
       "/mode/1up";
     p.image =
       "https://archive.org/download/" +
-      volume.id +
+      id +
       "/page/n" +
       (p.page - 1) +
       "_w1600.jpg";

@@ -11,7 +11,11 @@ const lazy = [
   "semantic",
   "name-authority",
 ].map((name) => new URL("indices/" + name + "/", root).href);
-lazy.push(new URL("guides/", root).href);
+lazy.push(
+  new URL("guides/", root).href,
+  new URL("pdf-support/", root).href,
+  new URL("assets/pdf-reader-", root).href,
+);
 const onDemand = (url) => lazy.some((prefix) => url.startsWith(prefix));
 
 self.addEventListener("install", (event) => {

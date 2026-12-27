@@ -1,0 +1,45 @@
+.qdlReader .qdlViewport {
+  max-height: min(60dvh, 720px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid #acc4bd;
+  border-radius: 6px;
+}
+.qdlReader .qdlSheet {
+  position: relative;
+  line-height: 0;
+  width: 100%;
+}
+.qdlReader .qdlSheet.qdlZoom {
+  width: 200%;
+  max-width: none;
+}
+.qdlReader .qdlSheet img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.qdlReader .qdlSheet .inlineInk {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.qdlReader .inlineInk span {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+.qdlReader .ocrCredit {
+  font-size: 13px;
+  margin-block-start: 8px;
+}
+.qdlReader + .nativeReader {
+  margin-inline-start: 8px;
+}

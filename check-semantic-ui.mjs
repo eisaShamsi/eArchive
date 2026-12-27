@@ -95,7 +95,7 @@ try {
   assert.equal(await page.locator("mark").count(), 0);
   const status = await page.innerText("#status");
   console.log(status);
-  assert.match(status, /الصفحات 12 .*الصفحات 11 /);
+  assert.match(status, /الصفحات 12 .*الصفحات 21 .*الملفات 4/);
   assert.equal(await page.inputValue("#questionFocus"), "geography");
   assert.equal(await page.inputValue("#groups input"), "آل بوشامس");
   assert.match(await page.inputValue("#groups textarea"), /Al Bu Shamis/);

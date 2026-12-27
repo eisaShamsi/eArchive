@@ -36,6 +36,7 @@ const scouts = searchPages(["agda"], ["Trucial Oman Scouts"], {}, data);
 assert.deepEqual(scouts.items.map((b) => b.author).sort(), [
   "FCO 8/1609",
   "FO 1016/918",
+  "FO 371/140133",
 ]);
 const query = "خور المدفق";
 const known = await discover(query, "", new AbortController().signal);
@@ -93,7 +94,7 @@ for (const file of records)
     urls.add(page.url);
     if (file.source === "agda")
       assert.equal(+u.searchParams.get("page"), page.page);
-    assert.ok(page.text || page.quote);
+    assert.ok(page.text || page.quote || (file.source === "agda" && data.pages.some(([ref,n]) => ref === file.reference && n === page.page)));
   }
 const browser = await chromium.launch({
   executablePath: "/usr/bin/chromium",

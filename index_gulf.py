@@ -1,6 +1,8 @@
 """Index public AGDA OCR by word position, leaving scans and text at the source.
 
 Usage: python3 index_gulf.py [directory-of-cached-AGDA-responses]
+Published OCR © National Library and Archives of the UAE, accessed via
+Arabian Gulf Digital Archives. See https://agda.ae/en/terms-use §§ 2.2, 3.
 The page links in gulf-pages.json identify the documents to index. A missing
 response is fetched from the publisher. Do not advance across page boundaries.
 """
@@ -54,7 +56,10 @@ def build(files, cache=None):
         data = document(route, cache, language)
         if data["catalogueReference"] != file["reference"]:
             raise ValueError("Reference mismatch")
-        expected = {p["page"]: words(p["quote"]) for p in file["pages"]}
+        # A page can serve as a verified link without storing any excerpt.
+        # It must still exist and contain indexable text in this edition.
+        expected = {p["page"]: words(p["quote"]) if "quote" in p else None
+                    for p in file["pages"]}
         seen = set()
         for page in data["pages"]:
             n = page["pageNumber"]
@@ -65,7 +70,10 @@ def build(files, cache=None):
             if not tokens:
                 continue
             if n in expected:
-                if " " + " ".join(expected.pop(n)) + " " not in " " + " ".join(tokens) + " ":
+                quote = expected.pop(n)
+                if quote is not None and (
+                    not quote or " " + " ".join(quote) + " " not in " " + " ".join(tokens) + " "
+                ):
                     raise ValueError(f"Stored quote no longer matches {route} page {n}")
             pages.append([file["reference"], n, offset])
             for pos, term in enumerate(tokens):

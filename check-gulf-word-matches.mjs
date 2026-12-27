@@ -123,7 +123,30 @@ try {
   const find = (...groups) =>
     gulfSupplement({ supplement: true, types: ["records"], groups });
   const family = await find({ term: joined, aliases: [split, "Al Bu Shamis"] });
-  assert.equal(family.hits.length, 11);
+  assert.equal(family.hits.length, 21);
+  // This AGDA record has only a source link in the catalogue. All its
+  // occurrences, including those on other pages, must come from OCR postings.
+  const ref = "FO 371/140133";
+  const pages = family.hits.filter((h) => h.volume.id === ref);
+  assert.equal(data.pages.filter(([id]) => id === ref).length, 44);
+  assert.deepEqual(
+    pages.map((h) => h.page),
+    [14, 16, 23, 24, 29, 34, 38, 42, 43, 48],
+  );
+  assert.equal(pages.flatMap((h) => h.wordMatches).length, 15);
+  assert.equal(pages[0].excerpt, undefined);
+  assert.deepEqual(pages[0].wordMatches, [
+    { term: "al bu shamis", start: 43, end: 45 },
+    { term: "al bu shamis", start: 221, end: 223 },
+  ]);
+  for (const hit of pages) {
+    const url = new URL(hit.url);
+    assert.equal(
+      url.origin + url.pathname,
+      "https://agda.ae/ar/archives/TNA/FO/371/140133",
+    );
+    assert.equal(url.searchParams.get("page"), String(hit.page));
+  }
   const firstArabic = family.hits.find(
     (h) => h.volume.id === "FO 464/36" && h.page === 82,
   );

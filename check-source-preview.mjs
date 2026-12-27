@@ -225,11 +225,15 @@ try {
   await p.locator("article:has(.resultQuote) .item").first().click();
   assert.equal(
     await p
-      .locator("dialog > .pageHits + .sourcePreview .sourceOriginal")
+      .locator("dialog > .sourcePreview:has(+ .pageHits) .sourceOriginal")
       .getAttribute("href"),
     await p.locator(".pageHits li a").first().getAttribute("href"),
   );
   assert.equal(await panel.locator(".sourceStage").count(), 0);
+  assert.equal(
+    await panel.locator(".readVolume").textContent(),
+    "فتح قارئ المجلد",
+  );
   assert.deepEqual(errors, []);
   console.log(
     "Opt-in/out, IA paging and downloads, public file previews and safe fallbacks passed.",

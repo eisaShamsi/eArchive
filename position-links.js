@@ -1,24 +1,23 @@
+import { archiveLink } from "./reader-links.js";
 import { fold } from "./search-intent.js";
 import { esc } from "./sources.js";
 
 // Split on word boundaries while retaining punctuation and diacritics in
 // the original snippet. Never put raw OCR or query HTML into the DOM.
-export function markedExcerpt(value, labels) {
+export function matchingRanges(value, labels, limit = 3000) {
   value = String(value ?? "");
-  if (!labels?.length) return esc(value);
+  if (!labels?.length) return [];
   const variants = [...new Set(labels.map(fold))]
     .map((t) => t.split(" ").filter(Boolean))
     .filter((a) => a.length)
     .sort((a, b) => b.length - a.length);
-  if (!variants.length) return esc(value);
+  if (!variants.length) return [];
   // A text preview can span a whole volume. Retain just enough lookahead
   // for the longest name and bound the number of DOM nodes, not the text.
   const tokens = value.matchAll(/[\p{L}\p{N}\p{M}]+/gu);
   const words = [];
-  let result = "",
-    from = 0,
-    count = 0;
-  while (count < 3000) {
+  const ranges = [];
+  while (ranges.length < limit) {
     while (words.length < variants[0].length) {
       const m = tokens.next().value;
       if (!m) break;
@@ -33,14 +32,22 @@ export function markedExcerpt(value, labels) {
     }
     const start = words[0].i;
     const end = words[phrase.length - 1].end;
+    ranges.push({ start, end });
+    words.splice(0, phrase.length);
+  }
+  return ranges;
+}
+export function markedExcerpt(value, labels) {
+  value = String(value ?? "");
+  let result = "",
+    from = 0;
+  for (const { start, end } of matchingRanges(value, labels)) {
     result +=
       esc(value.slice(from, start)) +
       '<mark class="evidenceMark">' +
       esc(value.slice(start, end)) +
       "</mark>";
-    words.splice(0, phrase.length);
     from = end;
-    count++;
   }
   return result + esc(value.slice(from));
 }
@@ -123,25 +130,31 @@ export function attachSourceViewer(dialog, b, preview, query, groups = []) {
     }
     return;
   }
-  if (!b.fullTextQuery) return;
-  const url = b.refs
-    ?.map((r) => r[1])
-    .find((s) =>
-      /^https:\/\/archive\.org\/details\/[\w.-]+\/page\/n\d+\/mode\/1up$/.test(
-        s,
-      ),
-    );
-  if (!url) return;
-  const [, id, page] = url.match(/details\/([\w.-]+)\/page\/n(\d+)/);
-  const btn = document.createElement("button");
-  btn.textContent = "تأشير المواضع في الصورة " + (+page + 1);
-  const hit = {
-    page: +page + 1,
+  if (
+    (!b.fullTextQuery && !groups.length) ||
+    ["audio", "video", "image"].includes(b.format)
+  )
+    return;
+  const candidates = (b.refs || [])
+    .map(([, url]) => ({ url, record: archiveLink(url, b.matchedPage) }))
+    .filter(({ record }) => record && !record.printed);
+  const choice = candidates.find(({ record }) => record.page) || candidates[0];
+  if (!choice) return;
+  const {
     url,
-    labels: [b.fullTextQuery],
+    record: { page, id },
+  } = choice;
+  const btn = document.createElement("button");
+  btn.textContent = page
+    ? "تأشير المواضع في الصورة " + page
+    : "البحث وتأشير المواضع داخل المجلد";
+  const matched = b.fullTextQuery ? forMatch(b.fullTextQuery) : groups;
+  const hit = {
+    page,
+    url,
+    labels: matched.map((g) => g.term),
     volume: { id, title: b.title },
   };
-  const matched = forMatch(b.fullTextQuery);
   btn.type = "button";
   btn.className = "openMarks";
   btn.onclick = () => showViewer(btn, hit, matched, query);
