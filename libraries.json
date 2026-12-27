@@ -1375,6 +1375,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 59.43
+  },
+  {
+   "name": "set-172",
+   "source": "newspapers",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 40.34
   }
  ],
  "sources": {
@@ -1791,10 +1799,10 @@
    "excludedAds": 0
   },
   "newspapers": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjE5MjEyNDBfMTMzOSJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjE5NjYyOTRfNTk3OCJ9XQ==",
    "done": false,
    "total": 3334097,
-   "count": 40000,
+   "count": 80000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -1927,5 +1935,5 @@
    "excludedAds": 0
   }
  },
- "turn": 425
+ "turn": 467
 }
