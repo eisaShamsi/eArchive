@@ -37,6 +37,7 @@ const heads = [
   ],
   [
     "causes",
+    /^(?:(?:ما (?:هي )?)?(?:اهم )?العوامل التي (?:ادت|تودي) الي|what factors (?:led to|caused)) /,
     /^(?:لماذا (?:حدثت?|وقعت?|حصلت?|بدات?|نشات?|ظهرت?|اندلعت?|تراجعت?|انهارت?)|(?:ما )?(?:ال)?(?:اسباب|سبب|دوافع)) /,
     /^(?:ما الذي (?:ادي الي|سبب)|what (?:caused|led to|explains)|why (?:did|do|does|is|was|were|are)) /,
     /^(?:(?:causes?|reasons?) (?:of|for|de|du)|causas de|ursachen (?:von|der)|pourquoi) /,
@@ -44,6 +45,7 @@ const heads = [
   ],
   [
     "effects",
+    /^(?:كيف (?:ساهمت?|اسهمت?)|ما (?:كان |هو )?(?:اثر|تاثير)|what (?:is|was) the influence of) /,
     /^(?:كيف (?:اثرت?|يوثر|توثر|انعكست?)|ما اثار|اثار (?=.+ علي )|(?:ما )?(?:ال)?(?:اثر|تاثير|تاثيرات|نتايج|تداعيات|عواقب|انعكاسات)) /,
     /^(?:(?:effects?|impacts?|consequences?) (?:of|de|du|des)|(?:consecuencias|efectos|impacto) de) /,
     /^(?:folgen (?:von|der)) /,
@@ -76,6 +78,8 @@ const heads = [
   ],
   [
     "definition",
+    /^(?:ما (?:الذي نعرفه عن|(?:هو )?مفهوم)|ماذا نعرف عن|what (?:is known about|do we know about|is meant by)) /,
+    /^(?:(?:ما الذي تقوله|ماذا تقول) (?:الابحاث|الدراسات|المراجع) (?:عن|حول)|what (?:do|does) (?:the )?(?:research|literature|studies) say about) /,
     /^(?:ما (?:هو|هي|معني|تعريف|المقصود ب)|ماذا (?:يعني|تعني)|من هم|عرف|(?:what|who) (?:is|are|was|were)) /,
     /^(?:meaning of|definition (?:of|de)|define|qu_est_ce que|quell?es? (?:est|sont)) /,
     /^(?:cual(?:es)? (?:es|son)|que (?:es|significa)|was (?:ist|bedeutet)|o que e) /,
@@ -129,11 +133,16 @@ export function questionIntent(text) {
   }
   // Keep both entities required in a transitive question. Limit rewriting
   // to an unambiguous verb between two non-empty subjects, outside quotes.
-  if (/^how (?:do|does|did) /.test(key())) {
-    const verb = keys.findIndex(
-      (k, i) => i > 2 && /^(?:affect|influence|impact)$/.test(k),
-    );
-    if (verb > 2 && verb < end - 1 && !keys.slice(2, verb).includes("not")) {
+  if (/^how (?:do|does|did|has|have|had) /.test(key())) {
+    const action = /^h/.test(keys[1])
+      ? /^(?:affected|influenced|impacted)$/
+      : /^(?:affect|influence|impact)$/;
+    const verb = keys.findIndex((k, i) => i > 2 && action.test(k));
+    if (
+      verb > 2 &&
+      verb < end - 1 &&
+      !keys.slice(2, verb).some((k) => /^(?:not|never|been)$/.test(k))
+    ) {
       const left = text.slice(tokens[2].index, tokens[verb].index).trim();
       const right = text
         .slice(tokens[verb + 1].index)
@@ -146,6 +155,14 @@ export function questionIntent(text) {
       };
     }
   }
+  // In Arabic the preposition ب is commonly attached to the noun.
+  // Remove just that prefix in an explicit definition question, keeping
+  // diacritics, case, and any quote around the subject.
+  const meaning = text.match(
+    /^\s*(?:ما\s+(?:هو\s+)?المقصود|ماذا\s+نعني)\s+ب[ـ\p{M}]*\s*(.+?)\s*[؟?!]*\s*$/u,
+  );
+  if (meaning && /[\p{L}\p{N}]/u.test(meaning[1]))
+    return { subject: meaning[1], focus: "definition", entityType: "" };
   // Keep uppercase articles in place names (Le Havre, Los Angeles).
   function article() {
     if (/^(?:the|la|le|les|el|los|las|die|der|das)$/.test(tokens[start][0]))

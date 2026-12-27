@@ -10,6 +10,16 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.9.0
+
+Search page text in the Books scope and filter by publication date and language. Try [Trucial Oman in English books from 1900](https://earchive.ae/search.html?scope=book&language=eng&archives=library_of_congress&from=1900&to=1900&q=trucial%20oman). The language describes the edition. Individual pages can be multilingual. Editions with unknown language remain available under All languages.
+
+The parser understands more Arabic and English literature requests and questions. When a result matches a historical spelling such as “Maskat” for “Muscat”, the viewer looks for that form on the scanned page using available word coordinates.
+
+The [language snapshot](scan-languages.json) joins legacy scan IDs to the pinned catalogues and reviewed pilot data, then fills gaps with public Internet Archive language declarations for exact identifiers. Each language lists space-separated item IDs. New batches store a parallel language array in posting order. Filtering preserves volume offsets and skips irrelevant batches before downloading postings.
+
+When position recovery finishes early, new scans can use its unused item and byte allowances. Together the two streams can attempt up to 816 items per regular international cycle under the shared pacing and existing time and transfer limits. The separate daily count includes first appearances after the opening balance.
+
 ## Version 1.8.0
 
 In the main search, use the retry button to repeat failed requests while keeping results and each catalogue’s position. A countdown appears when all failed requests are subject to a waiting period. Expiry enables the button without sending a request. See the source status panel for details. To recheck catalogues that returned partial results, use the full refresh button.

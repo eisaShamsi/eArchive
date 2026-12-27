@@ -32,6 +32,20 @@ START = 1 << 31
 
 
 class WordLayoutTests(unittest.TestCase):
+    def test_limit_applies_to_each_normalized_token(self):
+        self.assertEqual(word_layout.tokens('A' * 70), ('a' * 70,))
+        self.assertEqual(word_layout.tokens('ﬃ' * 24), ())
+        self.assertEqual(word_layout.tokens('ﬃ' * 24 + '_١٩٣٢'), ('1932',))
+        self.assertEqual(word_layout.tokens('North-East / دبي'), ('north', 'east', 'دبي'))
+
+    def test_missing_edge_keeps_text_and_extra_coordinate_fields_are_ignored(self):
+        body = ('<WORD coords="1,20,3">missing</WORD>'
+                '<WORD coords="1,20,3,10,85,foo">valid</WORD>')
+        postings, count, encoded = word_layout.index(document(page(body)))
+        self.assertEqual(postings, {'missing': [0], 'valid': [0]})
+        self.assertEqual(encoded, word_layout.extract(
+            document(page('<WORD coords="1,20,3,10">valid</WORD>')), count))
+
     def test_same_blob_name_across_gzip_host_markers(self):
         xml = document(page(WORD))
         data, stats = word_layout.extract(xml, 1)

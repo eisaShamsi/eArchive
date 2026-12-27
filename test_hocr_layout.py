@@ -42,6 +42,25 @@ def item(raw=SAMPLE, name='vol_hocr.html'):
 
 
 class HocrTests(unittest.TestCase):
+    def test_box_fields_are_ascii_and_bad_word_boxes_keep_the_text(self):
+        valid = b'bbox 15 40 45 80'
+        spaced = SAMPLE.replace(valid, b'bbox  15&#9;40  45  80 ')
+        self.assertEqual(hocr.convert(spaced, item(spaced)), hocr.convert(SAMPLE, item()))
+        for bad in ('15 40 45', '15 40 45 80 1', '-1 40 45 80', '١٥ 40 45 80', '000015 40 45 80'):
+            raw = SAMPLE.replace(valid, ('bbox ' + bad).encode())
+            self.assertIn('<WORD>Café</WORD>'.encode(), hocr.convert(raw, item(raw)))
+
+    def test_character_spans_escape_xml_and_enforce_cumulative_length(self):
+        def spans(text):
+            return ('<span class="ocrx_cinfo">&lt;</span>'
+                    '<span class="extra ocrx_cinfo"> </span>'
+                    '<span class="ocrx_cinfo">&amp;&gt;</span>' + text).encode()
+        raw = SAMPLE.replace(b'Test', spans('x' * 4092))
+        self.assertIn(b'&lt; &amp;&gt;' + b'x' * 4092, hocr.convert(raw, item(raw)))
+        too_long = SAMPLE.replace(b'Test', spans('x' * 4093))
+        with self.assertRaisesRegex(ValueError, 'Oversized hOCR word'):
+            hocr.convert(too_long, item(too_long))
+
     def test_download_budget_and_safe_fallback(self):
         compressed = gzip.compress(SAMPLE)
         meta = item(compressed, 'vol.hocr.gz')

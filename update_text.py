@@ -67,6 +67,7 @@ class DownloadWindow:
         self.pacing = pacing
         self.select_issue = False
         self.editions = {}
+        self.languages = {}
         self.deadline = deadline
         self.remaining = cap
         self.byte_misses = 0
@@ -196,6 +197,13 @@ def download(key, diplomatic, *, window=None):
     xml = read_scan(url, window, binary=True)
     if len(xml) != size:
         raise ValueError('short OCR')
+    if window is not None and window.select_issue:
+        # The language belongs to the edition, not necessarily every page.
+        # Use only public, completed downloads. Do not guess from a title.
+        language = clean(info.get('language'))
+        if (0 < len(language) <= 80 and not re.search(
+                r'\b(?:unknown|und|mul|zxx|unspecified|none)\b', language, re.I)):
+            window.languages[key] = language
     if len(files) > 1:
         return Issue(xml, file['name'][:-len('_djvu.xml')], ia_edition.page_count(meta, file))
     return xml if files else hocr_layout.convert(xml, meta)
@@ -261,14 +269,23 @@ def library_candidates(coverage=None, state=None):
     return iter_library(fetch, coverage, state)
 
 
-def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, editions=None):
+def release_capacity(work, attempted, remaining):
+    """Signal once, only after all recovery transfers and reservations finish."""
+    path = work/'.unused.json'
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps([LAYOUT_RETRIES - attempted, remaining]))
+    tmp.replace(path)
+
+
+def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, editions=None,
+                      window=None, capacity=None):
     """Consume completed requests without waiting on a slow earlier volume.
 
     At most four public IA jobs (metadata followed by XML) are active, and
     one new item can start per second. Parsing happens on the calling thread.
     """
     width = IA_WORKERS if not cache and group in ('bombay', 'international', 'retry') else 1
-    window = DownloadWindow(deadline, cap, pacing)
+    window = window or DownloadWindow(deadline, cap, pacing)
     window.select_issue = group in ('bombay', 'international')
     window.editions = editions or {}
 
@@ -281,11 +298,27 @@ def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, edition
     todo = iter(rows)
     pending = {}
     shortest_first = False
+    scheduled = 0
+    limit = INTERNATIONAL_BATCH[0] if capacity else float('inf')
     with ThreadPoolExecutor(max_workers=width) as pool:
         try:
             while True:
+                # Fresh scans never wait for a slow recovery. A completed
+                # recovery can donate only unused slots and unreserved bytes,
+                # without resetting the shared start clock or the deadline.
+                if capacity and capacity.is_file():
+                    slots, extra = json.loads(capacity.read_text())
+                    capacity = None
+                    if 0 <= slots <= LAYOUT_RETRIES and 0 <= extra <= LAYOUT_RETRY_BYTES:
+                        with window.byte_lock:
+                            window.remaining += extra
+                            if extra:
+                                # A previous size miss may fit the larger allowance.
+                                window.byte_misses = 0
+                        limit += slots
+                        print('Unused backfill capacity:', slots, 'items,', extra, 'bytes', flush=True)
                 while (len(pending) < width and window.remaining > 0
-                       and time.monotonic() < deadline):
+                       and scheduled < limit and time.monotonic() < deadline):
                     # In the final 1% of the repair budget, try the shortest
                     # scans first. Stop probing metadata after repeated size
                     # misses, but let already scheduled jobs finish. A small
@@ -297,10 +330,14 @@ def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, edition
                         with window.byte_lock:
                             if window.byte_misses >= LAYOUT_TAIL_MISSES:
                                 break
+                    if (group == "international" and scheduled >= INTERNATIONAL_BATCH[0]
+                            and window.byte_misses >= LAYOUT_TAIL_MISSES):
+                        break
                     row = next(todo, None)
                     if row is None:
                         break
                     pending[pool.submit(retrieve, row[1])] = row
+                    scheduled += 1
                 if not pending:
                     if group == 'retry':
                         print('Backfill OCR bytes reserved:', cap - window.remaining, 'of', cap,
@@ -423,8 +460,9 @@ def retry_layout(folder, pacing=None, cooldown=None):
                 break
     recovered = attempted = 0
     deferred = Counter()
+    window = DownloadWindow(deadline, LAYOUT_RETRY_BYTES, pacing)
     for (_, key, count), job in pending_downloads(
-            rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES, pacing, editions=editions):
+            rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES, editions=editions, window=window):
         attempted += 1
         try:
             xml = job.result()
@@ -451,11 +489,27 @@ def retry_layout(folder, pacing=None, cooldown=None):
             if cooldown is not None:
                 cooldown[key] = int(time.time()) + 6 * 3600
             print('::warning::Deferred layout', key, type(err).__name__, flush=True)
+    if pacing is not None:
+        release_capacity(folder, attempted, window.remaining)
     print('Backfilled layouts:', recovered, 'of', len(rows), 'candidates,',
           'not scheduled:', len(rows) - attempted, 'deferred:', dict(deferred), flush=True)
 
 
-def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, pacing=None):
+def write_part(out, meta, buckets, volumes, languages):
+    name = 'part-' + str(len(meta['parts']))
+    folder = out/name
+    folder.mkdir(exist_ok=True)
+    for i, bucket in enumerate(buckets):
+        pack(folder/(str(i)+'.bin'), bucket)
+    part = dict(name=name, volumes=volumes, updated=today(), shards=SHARDS)
+    # Keep legacy five-field rows intact for readers and position accounting.
+    labels = [languages.get(v[1], '') for v in volumes]
+    if any(labels):
+        part['languages'] = labels
+    meta['parts'].append(part)
+
+
+def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, pacing=None, capacity=None):
     path=out/'text.json'
     meta=json.loads(path.read_text()) if path.exists() else {'parts':[], 'checked':{}}
     known={v[1] for part in meta['parts'] for v in part['volumes']}
@@ -491,6 +545,11 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
     international_batch = (72, 350_000_000) if cache else INTERNATIONAL_BATCH
     if queues.get('bombay'):
         international_batch = (72, 350_000_000)
+    if capacity and international_batch == INTERNATIONAL_BATCH:
+        # Candidates are reservations. Unused library offsets are restored below.
+        international_batch = (INTERNATIONAL_BATCH[0] + LAYOUT_RETRIES, INTERNATIONAL_BATCH[1])
+    else:
+        capacity = None
     share = international_batch[0] // 4
     if not cache and queues.get("international"):
         queues["international"] = press_rotation(
@@ -523,8 +582,12 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
         volumes=[]
         size=0
         limit, cap = budgets[group]
-        for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline, cap,
-                                                                       pacing if group != "frUS" else None):
+        window = DownloadWindow(deadline, cap, pacing if group != 'frUS' else None)
+        total = part_bytes = 0
+        sources = set()
+        for (source,key,title,year), job in pending_downloads(
+                queue[:limit], cache, group, deadline, cap, window=window,
+                capacity=capacity if group == 'international' else None):
             if (cache or group == 'frUS') and size >= cap:
                 break
             try:
@@ -563,7 +626,10 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
                 if issue:
                     meta.setdefault('issues', {})[key] = issue.identity()
                 volumes.append([source,key,title[:230],str(year)[:4],page_count])
-                size+=len(xml)
+                sources.add(source)
+                total += 1
+                size += len(xml)
+                part_bytes += len(xml)
                 if encoded is not None:
                     try:
                         layouts[key] = word_layout.save_encoded(layout_dir, key, encoded)
@@ -582,15 +648,18 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
                 consecutive += 1
                 if consecutive >= 6:
                     break
-        print(group, len(volumes), 'volumes,', size, 'bytes,', errors, 'errors,',
-              len({row[0] for row in volumes}), 'collections,',
+            # Bound posting memory and individual shard sizes even when all
+            # of the recovery budget becomes available. Fail closed on I/O.
+            if capacity and group == 'international' and (
+                    len(volumes) >= INTERNATIONAL_BATCH[0] or part_bytes >= INTERNATIONAL_BATCH[1]):
+                write_part(out, meta, buckets, volumes, window.languages)
+                buckets = [defaultdict(list) for _ in range(SHARDS)]
+                volumes, part_bytes = [], 0
+        print(group, total, 'volumes,', size, 'bytes,', errors, 'errors,',
+              len(sources), 'collections,',
               round(time.monotonic() - started, 1), 'seconds', flush=True)
         if volumes:
-            name='part-'+str(len(meta['parts']))
-            folder=out/name
-            folder.mkdir(exist_ok=True)
-            for i,bucket in enumerate(buckets):pack(folder/(str(i)+'.bin'),bucket)
-            meta['parts'].append(dict(name=name,volumes=volumes,updated=today(),shards=SHARDS))
+            write_part(out, meta, buckets, volumes, window.languages)
     if not cache and include_libraries:
         settle_library(meta.get("libraryQueue"), upcoming, meta['parts'], meta['checked'], now)
     path.write_text(json.dumps(meta,ensure_ascii=False,indent=1)+'\n')

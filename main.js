@@ -2,7 +2,11 @@ import { pausedUntil } from "./catalogue-request.js";
 import { buildLabel } from "./build-info.js";
 import { attachSourcePreview } from "./source-preview.js";
 import "./search-scope.css";
-import { attachSourceViewer, searchHeading } from "./position-links.js";
+import {
+  attachSourceViewer,
+  searchHeading,
+  sourceLabels,
+} from "./position-links.js";
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { bibliography } from "./bibliography.js";
@@ -1681,7 +1685,7 @@ async function compareTitle(book) {
 const labels = { new: "ورقي جديد", used: "ورقي مستعمل", ebook: "إلكتروني" };
 function detail(b) {
   const context = searchContext();
-  const highlightTerms = [b.fullTextQuery, ...context.labels].filter(Boolean);
+  const highlightTerms = sourceLabels(b, context);
   dialog.setAttribute("aria-labelledby", "recordTitle");
   current = b;
   const isBook = b.type === "الكتب";

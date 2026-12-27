@@ -3,7 +3,7 @@
 Require a single edition, a known scan count and explicit zero-based physical
 page numbers. Never infer scan order from printed page numbers or fetch images.
 """
-from io import BytesIO, StringIO
+from io import BytesIO
 import gzip
 import re
 from xml.parsers import expat
@@ -15,6 +15,7 @@ LIMIT = 90_000_000
 CHUNK = 65536
 OCR = re.compile(r'(_chocr\.html|_hocr\.html|[_.]hocr)(?:\.gz)?$', re.I)
 SCAN = re.compile(r'(_jp2\.zip|_scandata\.xml|_djvu\.xml|\.pdf)$', re.I)
+BOX = re.compile(r'([0-9]{1,5})\s+([0-9]{1,5})\s+([0-9]{1,5})\s+([0-9]{1,5})')
 
 
 def _restricted(row):
@@ -88,9 +89,10 @@ def _properties(attrs):
 
 
 def _box(properties):
-    coords = properties.get('bbox', '').split()
-    if len(coords) == 4 and all(re.fullmatch('[0-9]{1,5}', n) for n in coords):
-        return tuple(map(int, coords))
+    # _properties strips the value. Check all four ASCII fields in one pass.
+    match = BOX.fullmatch(properties.get('bbox', ''))
+    if match:
+        return tuple(map(int, match.groups()))
 
 
 def convert(raw, meta):
@@ -102,16 +104,22 @@ def convert(raw, meta):
     out = BytesIO()
     out.write(b'<BODY>')
     depth = count = page = word = char = 0
-    value = StringIO()
+    value = []
+    length = 0
     coords = ''
     page_base = None
 
     def start(tag, attrs):
-        nonlocal depth, count, page, word, char, coords, page_base
+        nonlocal depth, count, page, word, char, coords, page_base, length
         depth += 1
         if depth > 64:
             raise ValueError('Excessive hOCR nesting')
-        classes = attrs.get('class', '').split()
+        # A chOCR file can have millions of single-class character spans.
+        classes = attrs.get('class', '')
+        if classes == 'ocrx_cinfo':
+            char = depth
+            return
+        classes = classes.split()
         if 'ocr_page' in classes:
             props = _properties(attrs)
             box = _box(props)
@@ -137,8 +145,8 @@ def convert(raw, meta):
             if not page or word:
                 raise ValueError('Misplaced hOCR word')
             word = depth
-            value.seek(0)
-            value.truncate()
+            value.clear()
+            length = 0
             box = _box(_properties(attrs))
             # Preserve searchable words without positions. The EAL1 writer
             # validates the final coordinates against individual scan bounds.
@@ -151,18 +159,22 @@ def convert(raw, meta):
             out.write(b'<LINE/>')
 
     def data(text):
+        nonlocal length
         # Preserve spaces in chOCR character spans, but skip indentation.
         if word and (char or text.strip()):
-            if value.tell() + len(text) > 4096:
+            length += len(text)
+            if length > 4096:
                 raise ValueError('Oversized hOCR word')
-            value.write(text)
+            value.append(text)
 
     def end(tag):
         nonlocal depth, page, word, char
         if depth == char:
             char = 0
         if depth == word:
-            text = escape(value.getvalue())
+            text = ''.join(value)
+            if '&' in text or '<' in text or '>' in text:
+                text = escape(text)
             out.write(f'<WORD{coords}>{text}</WORD>'.encode())
             word = 0
         if depth == page:

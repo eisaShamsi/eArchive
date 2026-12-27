@@ -22,6 +22,34 @@ for (const [text, subject, expected] of [
     "renewable energy",
     { language: "eng", from: "2000", to: "2020" },
   ],
+  [
+    "هل يمكنك اقتراح قائمة بأهم الكتب والدراسات العربية حول الزراعة المنشورة بعد ٢٠٠٠؟",
+    "الزراعة",
+    { language: "ara", from: "2001" },
+  ],
+  [
+    "أرجو تزويدي بمراجع علمية حول مصادر الطاقة المتجددة",
+    "مصادر الطاقة المتجددة",
+  ],
+  ["ما هي أهم الدراسات الأكاديمية التي تناولت موضوع الهجرة؟", "الهجرة"],
+  ["أبحث عن مراجع تتعلق بالتخطيط المحلي", "التخطيط المحلي"],
+  ["مراجع تتعلق بـ «بالي»", "«بالي»"],
+  ["كتب عن بالي", "بالي"],
+  [
+    "Could you please recommend academic books and research papers on coastal erosion?",
+    "coastal erosion",
+  ],
+  [
+    "Which books and journal articles discuss medical research?",
+    "medical research",
+  ],
+  [
+    "What are the key English scholarly articles on water security?",
+    "water security",
+    { language: "eng" },
+  ],
+  ["Find research papers about academic writing", "academic writing"],
+  ["What papers should I read on renewable energy?", "renewable energy"],
   ["كتب عن تغير المناخ باللغة العربية", "تغير المناخ", { language: "ara" }],
   ["اعرض لي الدراسات المنشورة بعد 2015 عن المياه", "المياه", { from: "2016" }],
   ["كتب عن الأسواق بالفرنسية", "الأسواق", { language: "fre" }],
@@ -78,6 +106,12 @@ for (const [text, subject, expected] of [
   assert.deepEqual(actual, { subject, ...expected }, text);
 }
 for (const text of [
+  "ما هي أهم مصادر الطاقة؟",
+  "What are the main sources of energy?",
+  "List scientific sources of energy",
+  "What are books made of?",
+  "«أهم الدراسات العلمية حول الزراعة»",
+  "Which books and paintings discuss nature?",
   "اللغة الإنجليزية",
   "الطاقة الشمسية باللغة الفرنسية",
   "حرب ١٩٦٧",

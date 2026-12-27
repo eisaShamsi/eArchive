@@ -1,4 +1,5 @@
 import { archiveLink } from "./reader-links.js";
+import { spellings } from "./ocr-spellings.js";
 import { fold } from "./search-intent.js";
 import { esc } from "./sources.js";
 
@@ -72,15 +73,83 @@ export async function showViewer(button, hit, groups, query) {
     button.disabled = false;
   }
 }
-export function attachSourceViewer(dialog, b, preview, query, groups = []) {
-  function forMatch(label) {
-    // Use only the subject behind this result. A secondary focus or another
-    // document's spelling must not become a new mandatory term on this page.
-    const group = groups.find((g) =>
-      [g.term, ...g.aliases].some((t) => fold(t) === fold(label)),
-    );
-    return group ? [group] : [{ term: label, aliases: [] }];
+// A lookup can combine a translated subject with a research focus, e.g.
+// "History of Muscat". Only drop a known focus alongside a complete subject.
+// Prefer the longest name so "New York" can never become just "York".
+function matchedSubject(label, [subject, focus]) {
+  if (!subject || !focus) return label;
+  const key = fold(label);
+  const aspects = new Set(
+    [focus.term, ...focus.aliases].map(fold).filter(Boolean),
+  );
+  const names = [subject.term, ...subject.aliases]
+    .map((name) => [name, fold(name)])
+    .filter(([, word]) => word)
+    .sort((a, b) => b[1].length - a[1].length);
+  for (const [name, word] of names) {
+    if (key === word) return label;
+    if (key.startsWith(word + " ") && aspects.has(key.slice(word.length + 1)))
+      return name;
+    if (key.endsWith(" " + word)) {
+      // Accept only the connectors emitted by discovery's translated pairs.
+      const prefix = key.slice(0, -word.length - 1);
+      if (
+        aspects.has(prefix) ||
+        aspects.has(
+          prefix.replace(
+            / (?:of(?: the)?|de(?: la| los| las| l)?|del|du|des|der|von)$/,
+            "",
+          ),
+        )
+      )
+        return name;
+    }
   }
+  return label;
+}
+
+function pageGroup(label, groups, query) {
+  if (/["«»“”]/u.test(query)) return { term: label, aliases: [] };
+  const term = matchedSubject(label, groups);
+  // Use only the matched label plus the same whole-word spellings the
+  // index accepts. Preserve all other words and bound compound alternatives.
+  const parts = term.split(/([^\p{L}\p{N}\p{M}]+)/u);
+  const forms = [parts];
+  for (let i = 0; i < parts.length && forms.length < 64; i += 2) {
+    const variants = spellings.get(fold(parts[i]));
+    if (!variants) continue;
+    for (const form of forms.slice())
+      for (const word of variants.slice(1))
+        if (forms.length < 64) forms.push(form.with(i, word));
+  }
+  return { term, aliases: forms.slice(1).map((form) => form.join("")) };
+}
+
+// Gulf page postings may verify several spellings even when the excerpt
+// contains only the first. Keep those actual words, not inferred variants.
+function passageLabels(pages) {
+  const names = new Map();
+  for (const { term, wordMatches = [] } of pages) {
+    for (const name of [term, ...wordMatches.map((m) => m.term)]) {
+      if (!name) continue;
+      const key = fold(name);
+      if (key && !names.has(key)) names.set(key, name);
+    }
+  }
+  return [...names.values()];
+}
+
+export function sourceLabels(record, { groups, query, labels }) {
+  if (record.passages?.length) {
+    const verified = passageLabels(record.passages);
+    if (verified.length) return verified;
+  }
+  if (!record.fullTextQuery) return labels;
+  const { term, aliases } = pageGroup(record.fullTextQuery, groups, query);
+  return [term, ...aliases];
+}
+
+export function attachSourceViewer(dialog, b, preview, query, groups = []) {
   const qa = b.passages;
   if (qa?.length) {
     for (const p of qa) {
@@ -89,6 +158,7 @@ export function attachSourceViewer(dialog, b, preview, query, groups = []) {
       );
       if (!a || !p.term) continue;
       if (!p.folio && !p.wordMatches?.length) continue;
+      const labels = passageLabels([p]);
       const button = document.createElement("button");
       button.textContent = p.folio ? "تأشير المواضع" : "مواضع النص";
       button.type = "button";
@@ -97,10 +167,10 @@ export function attachSourceViewer(dialog, b, preview, query, groups = []) {
           button,
           {
             ...p,
-            labels: [p.term],
+            labels,
             volume: { gulf: true, id: b.author, title: b.title },
           },
-          forMatch(p.term),
+          [{ term: p.term, aliases: labels.slice(1) }],
           query,
         );
       a.after(button);
@@ -148,7 +218,9 @@ export function attachSourceViewer(dialog, b, preview, query, groups = []) {
   btn.textContent = page
     ? "تأشير المواضع في الصورة " + page
     : "البحث وتأشير المواضع داخل المجلد";
-  const matched = b.fullTextQuery ? forMatch(b.fullTextQuery) : groups;
+  const matched = b.fullTextQuery
+    ? [pageGroup(b.fullTextQuery, groups, query)]
+    : groups;
   const hit = {
     page,
     url,

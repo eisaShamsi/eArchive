@@ -3,7 +3,11 @@ import { readFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { gunzipSync } from "node:zlib";
 import { loadBook, decodeBook, locate } from "./page-layout.js";
-import { markedExcerpt } from "./position-links.js";
+import {
+  attachSourceViewer,
+  markedExcerpt,
+  sourceLabels,
+} from "./position-links.js";
 import tests from "./tests/pilot-pages.json" with { type: "json" };
 
 const signal = new AbortController().signal;
@@ -80,6 +84,103 @@ const sample = (...pages) => ({
   lookup: async (list) => new Map(list.map((t) => [t, t])),
   pages: pages.map((rows, i) => ({ page: i + 1, w: 200, h: 200, rows })),
 });
+// The page index looks up "Muscat" under "Maskat" too. The reader must
+// identify the same token without marking the focus or a different alias.
+const context = {
+  query: "تاريخ مسقط",
+  groups: [
+    { term: "مسقط", aliases: ["Muscat"] },
+    { term: "تاريخ", aliases: ["History"] },
+  ],
+  labels: ["مسقط", "Muscat", "تاريخ", "History"],
+};
+const record = {
+  fullTextQuery: "History of Muscat",
+  refs: [["IA", "https://archive.org/details/test/page/n1/mode/1up"]],
+};
+const labels = sourceLabels(record, context);
+assert.match(
+  markedExcerpt("History of Māskat, Muscatel, مسقط", labels),
+  /^History of <mark[^>]+>Māskat<\/mark>, Muscatel, مسقط$/,
+);
+const originalDocument = globalThis.document;
+try {
+  globalThis.document = { createElement: () => ({}) };
+  const scan = attachSourceViewer(
+    { querySelector: () => null },
+    record,
+    true,
+    context.query,
+    context.groups,
+  );
+  const groups = scan.groups.map((g) => [g.term, ...g.aliases]);
+  assert.deepEqual(groups, [labels]);
+  assert.equal(scan.hit.page, 2);
+  const found = await locate(
+    sample(
+      [row("muscat", 10, 5, 50)],
+      [
+        row("history", 10, 20, 50),
+        row("maskat", 70, 20, 40),
+        row("مسقط", 125, 20, 50),
+      ],
+    ),
+    groups,
+    { from: scan.hit.page, to: scan.hit.page },
+  );
+  assert.deepEqual(
+    found.map((match) => match.box.x),
+    [70],
+  );
+} finally {
+  if (originalDocument === undefined) delete globalThis.document;
+  else globalThis.document = originalDocument;
+}
+const alternatives = sourceLabels({ fullTextQuery: "Dubai pearl" }, context);
+assert.match(
+  markedExcerpt("Dibai pearls, Debai without pearl", alternatives),
+  /^<mark[^>]+>Dibai pearls<\/mark>, Debai without pearl$/,
+);
+assert.deepEqual(
+  await locate(sample([row("dibai", 10, 20, 50)]), [alternatives]),
+  [],
+);
+assert.deepEqual(sourceLabels({}, context), context.labels);
+assert.deepEqual(
+  sourceLabels(
+    {
+      passages: [
+        {
+          term: "آل بوشامس",
+          wordMatches: [{ term: "ال بوشامس" }, { term: "ال بو شامس" }],
+        },
+      ],
+    },
+    context,
+  ),
+  ["آل بوشامس", "ال بو شامس"],
+);
+assert.deepEqual(
+  sourceLabels({ fullTextQuery: "Muscat History" }, context),
+  labels,
+);
+assert.deepEqual(
+  sourceLabels({ fullTextQuery: "Muscat" }, { ...context, query: "«Muscat»" }),
+  ["Muscat"],
+);
+assert(
+  !sourceLabels(
+    { fullTextQuery: "History of Muscat and Oman" },
+    context,
+  ).includes("Muscat"),
+);
+assert.deepEqual(
+  sourceLabels({ fullTextQuery: "History of Muscatel" }, context),
+  ["History of Muscatel"],
+);
+assert(
+  sourceLabels({ fullTextQuery: "Dubai ".repeat(10) }, context).length <= 64,
+);
 const names = [["Āl Bū Shāmis", "AL-BU SHAMIS", "آل بوشامس"]];
 const wrapped = await locate(sample(latin, arabic), names);
 assert.equal(wrapped.length, 2);

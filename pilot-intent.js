@@ -218,7 +218,7 @@ const material = new Map(
   }).flatMap(([kind, names]) => names.split(" ").map((n) => [fold(n), kind])),
 );
 
-function dates(text, plan, notes) {
+function dates(text, plan, notes, bibliography) {
   function bounds(lo, hi) {
     if (lo !== undefined) plan.from = Math.max(lo, plan.from ?? 0);
     if (hi !== undefined) plan.to = Math.min(hi, plan.to ?? 9999);
@@ -251,7 +251,10 @@ function dates(text, plan, notes) {
       year,
     "giu",
   );
-  text = text.replace(relative, (_, word, number) => {
+  text = text.replace(relative, (match, word, number) => {
+    // The bibliography parser already separated explicit publication dates.
+    // Single years left in its topic can identify events, e.g. an oil crisis.
+    if (bibliography) return match;
     const n = +number;
     switch (word.toLowerCase()) {
       case "قبل":
@@ -659,7 +662,7 @@ export async function analyze(query, signal) {
         plan.types.push(type === "journal" ? "magazine" : type);
     }
   }
-  text = dates(text, plan, notes);
+  text = dates(text, plan, notes, !!request);
   text = mention(text, plan, notes, literals);
   // A question frame can enclose a query or follow a source restriction.
   // Never rewrite quoted names or the members of an explicit alternative list.

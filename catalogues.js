@@ -2,6 +2,7 @@ import { outlets } from "./community.js";
 import { serviceAd } from "./service-ads.js";
 import librarySources from "./library_sources.json" with { type: "json" };
 import { textParts } from "./local-ocr.js";
+import { spellings } from "./ocr-spellings.js";
 import collections from "./collections.json" with { type: "json" };
 import { matches } from "./advanced.js";
 const base =
@@ -356,20 +357,6 @@ async function bombay(cursor, query, page, signal, fold) {
       meta.updated,
   };
 }
-const spellings = new Map(
-  [
-    ["sharjah", "shargah", "sharja", "sharga"],
-    ["dubai", "dibai", "debai"],
-    ["khaimah", "kheimah"],
-    ["muscat", "muskat", "maskat", "masqat"],
-    ["bahrain", "bahrein"],
-    ["baghdad", "bagdad"],
-    ["sind", "sindh", "scinde"],
-    ["pearl", "pearls"],
-  ].flatMap((group) =>
-    group.map((word) => [word, [word, ...group.filter((v) => v !== word)]]),
-  ),
-);
 const textBase = base.replace("/catalogues/", "/text-index/");
 // Most IA scans use the page reader. Some have only a PDF or numbered text files.
 function pageLink(key, pos, file) {
@@ -382,7 +369,7 @@ function pageLink(key, pos, file) {
     return base + file + String(pos + 1).padStart(4, "0") + ".txt";
   return "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up";
 }
-async function fullText(cursor, groups, signal, allowed, laws = false) {
+async function fullText(cursor, groups, signal, filters, laws = false) {
   const root = laws
     ? base.replace("/catalogues/", "/country-index/")
     : textBase;
@@ -397,9 +384,8 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
       meta = { parts: [], offline: true };
     }
     const available = laws ? meta.parts : textParts(meta.parts);
-    const parts = available.filter(
-      (part) => !allowed || part.volumes.some((v) => v && allowed.has(v[0])),
-    );
+    const { selectPublications } = await import("./scan-publication.js");
+    const parts = selectPublications(available, filters, filters.allowed, laws);
     if (meta.offline && !parts.length) throw Error("text index unavailable");
     cursor = { parts, next: 0, hits: [], missing: 0, offline: meta.offline };
   }
@@ -441,10 +427,7 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
             const index = await read(bucket);
             if (Object.hasOwn(index, variant))
               for (const [v, positions] of index[variant])
-                if (
-                  part.volumes[v] &&
-                  (!allowed || allowed.has(part.volumes[v][0]))
-                )
+                if (part.volumes[v])
                   for (const pos of positions) ids.add(v + ":" + pos);
           }
           return ids;
@@ -561,6 +544,7 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
             ? title
             : (file ? "صفحة " : "صورة ") + (pos + 1) + " · " + title,
         year,
+        language,
         category:
           mode === "volume"
             ? "نص مجلد"
@@ -580,7 +564,7 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
             ? "maps"
             : material === "report"
               ? "report"
-              : press || undefined,
+              : press || (filters.scope === "book" ? "book" : undefined),
         source:
           (collections[source]?.[0] ||
             outlets[source]?.publisher ||
@@ -696,7 +680,7 @@ export async function expanded(
       fold,
     );
   if (kind === "lawText")
-    return fullText(cursor, groups(), signal, filters.allowed, true);
+    return fullText(cursor, groups(), signal, filters, true);
   if (kind === "fulltext") {
     let allowed = filters.allowed;
     const community = scope === "community";
@@ -739,13 +723,13 @@ export async function expanded(
         cursor,
         termGroups(engine.lookups?.length ? engine.lookups : [phrase], fold),
         signal,
-        allowed,
+        { ...filters, allowed },
       );
       for (const row of result.rows)
         row.category = "تطابق نصّي · " + row.category;
       return result;
     }
-    return fullText(cursor, groups(), signal, allowed);
+    return fullText(cursor, groups(), signal, { ...filters, allowed });
   }
   if (kind === "guides") return guides(cursor, groups(), page, signal);
   if (kind === "libraryIndex")

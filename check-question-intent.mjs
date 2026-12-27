@@ -20,6 +20,15 @@ for (const [query, subject, focus, entityType = ""] of [
     "organization",
   ],
   ["ما الفرق بين الشارقة ودبي؟", "الشارقة ودبي", "comparison"],
+  ["ما المقصود بالاقتصاد الدائري؟", "الاقتصاد الدائري", "definition"],
+  ["ما الذي تقوله الدراسات حول الزراعة؟", "الزراعة", "definition"],
+  ["ما هو مفهوم الحوكمة؟", "الحوكمة", "definition"],
+  [
+    "ما هي العوامل التي أدت إلى انهيار الدولة العباسية؟",
+    "انهيار الدولة العباسية",
+    "causes",
+  ],
+  ["كيف أسهمت التجارة في نمو المدن؟", "التجارة في نمو المدن", "effects"],
   ["ما هو الذكاء الاصطناعي؟", "الذكاء الاصطناعي", "definition"],
   ["من هو علي بن أبي طالب؟", "علي بن أبي طالب", "biography", "person"],
   ["تقاليد قبائل الأمازيغ", "الأمازيغ", "culture", "tribe"],
@@ -49,6 +58,18 @@ for (const [query, subject, focus, entityType = ""] of [
   ["«تاريخ الشارقة»", "«تاريخ الشارقة»", ""],
   ["آثار مصر", "آثار مصر", ""],
   ["علي بن أبي طالب", "علي بن أبي طالب", ""],
+  [
+    "What does the literature say about water scarcity?",
+    "water scarcity",
+    "definition",
+  ],
+  [
+    "How have floods affected coastal cities?",
+    "floods and coastal cities",
+    "effects",
+  ],
+  ["How has X never influenced Y?", "How has X never influenced Y?", ""],
+  ["How has X been affected by Y?", "How has X been affected by Y?", ""],
   ["How did X not affect Y?", "How did X not affect Y?", ""],
   ["من هو؟", "من هو؟", ""],
 ])
@@ -113,6 +134,19 @@ try {
   assert.deepEqual([foreign.from, foreign.to], [1900, 1950]);
   assert.deepEqual(foreign.types, ["book"]);
   assert.deepEqual(foreign.excludeTypes, ["magazine"]);
+  const event = await analyze("كتب عن أزمة النفط في ١٩٧٣");
+  assert.deepEqual(terms(event), ["أزمة النفط", "1973"]);
+  assert.equal(event.from, undefined);
+  assert.equal(event.to, undefined);
+  const academic = await analyze(
+    "هل يمكنك اقتراح قائمة بأهم الكتب والدراسات العربية حول الزراعة المنشورة بعد ٢٠٠٠؟",
+  );
+  assert.deepEqual(terms(academic), ["الزراعة"]);
+  assert.deepEqual([academic.language, academic.from], ["ara", 2001]);
+  assert.deepEqual(
+    terms(await analyze("How has climate change affected agriculture?")),
+    ["climate change", "agriculture"],
+  );
   const effects = await analyze("How did climate change affect agriculture?");
   assert.deepEqual(terms(effects), ["climate change", "agriculture"]);
   assert.equal(effects.focus, "effects");

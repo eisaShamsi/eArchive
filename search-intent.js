@@ -141,29 +141,59 @@ export function literatureRequest(text) {
     i += match[0].trim().split(" ").length;
     return true;
   }
-  const command = take(
-    /^(?:(?:من فضلك |رجاء )?(?:احصر|احص|اكتب|اجمع|اعرض|اذكر|قدم|اعطني|اقترح|رشح|اوجد|ابحث|اريد|احتاج|ما هي|ما)(?: لي)?(?: عن| الي)?|(?:please )?(?:list|find|show|give|recommend)(?: me)?) /,
+  // Recognise polite wrappers only when a material noun follows. No
+  // substitutions are made inside the original subject or a quoted title.
+  take(
+    /^(?:من فضلك|رجاء|ارجو|هل (?:يمكنك|تستطيع)(?: ان)?|(?:can|could|would) you) /,
   );
-  const list = take(/^(?:قايمه|حصر|a list of|bibliography of) /);
-  take(/^(?:كل|جميع|اهم|ابرز|افضل|all|the|relevant) /);
-  if (materials.has(keys[i + 1])) {
+  take(/^please /);
+  const provide = take(/^(?:زودني|تزويدي|امدني|provide(?: me)? with) /);
+  const command =
+    provide ||
+    take(
+      /^(?:(?:احصر|احص|اكتب|اجمع|اعرض|اذكر|قدم|اعطني|اقترح|اقتراح|رشح|اوجد|ابحث|اريد|احتاج|ما هي|ما)(?: لي)?(?: عن| الي)?|(?:list|find|show|give|recommend|suggest|provide)(?: me)?|where can i find|i (?:need|am looking for)) /,
+    );
+  // A question such as "What are books made of?" still needs a topic cue.
+  if (!command) take(/^(?:what are|what|which) /);
+  const list =
+    take(/^(?:قايمه|حصر|a list of|(?:a )?bibliography of) /) ||
+    (provide && take(/^بقايمه /));
+  if ((provide || list) && keys[i]?.startsWith("ب")) {
+    const bare = keys[i].slice(1);
+    if (
+      materials.has(bare.replace(/^ال/, "")) ||
+      /^(?:اهم|ابرز|افضل|جميع)$/.test(bare)
+    )
+      keys[i] = bare;
+  }
+  take(/^(?:كل|جميع|اهم|ابرز|افضل|all|some) /);
+  take(/^the /);
+  take(/^(?:key|main|relevant|major|most important) /);
+  // A source descriptor is meaningful only immediately beside a recognised
+  // format. In "books about academic writing" it belongs to the subject.
+  const descriptor = /^(?:academic|scholarly|scientific|research|journal)$/;
+  const materialAt = (at) => materials.has(keys[at]?.replace(/^ال/, ""));
+  function sourceAt(at) {
+    return materialAt(at) || (descriptor.test(keys[at]) && materialAt(at + 1));
+  }
+  if (sourceAt(i + 1)) {
     const language = publicationLanguage(keys[i]);
     if (language) {
       filters.language = language;
       i++;
     }
   }
-  const first = i;
+  const first = descriptor.test(keys[i]) && materialAt(i + 1) ? i + 1 : i;
   const kinds = new Set();
   while (i < keys.length) {
-    const word = keys[i];
-    const bare = i === first && list ? word.replace(/^ب(?=ال)/, "") : word;
-    const kind = materials.get(bare.replace(/^ال/, ""));
+    if (descriptor.test(keys[i]) && materialAt(i + 1)) i++;
+    const kind = materials.get(keys[i].replace(/^ال/, ""));
     if (!kind) break;
     kinds.add(kind);
     i++;
+    if (/^(?:ال)?(?:علميه|اكاديميه|بحثيه)$/.test(keys[i])) i++;
     if (keys[i] === "و" || keys[i] === "and") {
-      if (!materials.has(keys[i + 1]?.replace(/^ال/, ""))) return null;
+      if (!sourceAt(i + 1)) return null;
       i++;
     } else if (
       /^و./.test(keys[i]) &&
@@ -180,8 +210,10 @@ export function literatureRequest(text) {
   }
   if (filters.language) take(/^(?:فقط|only) /);
   const verb = take(
-    /^(?:(?:التي |الذي )?(?:تناقش|ناقشت|تتناول|تناولت|تبحث|بحثت|تدرس|تغطي|تشرح|تعالج|تتحدث|تحدثت|تتطرق|تطرقت|تدور|تخص|تتعلق|المتعلقه|الصادره)|(?:that |which )?(?:discuss|address|cover|examine)|discussing|covering|dealing with) /,
+    /^(?:(?:التي |الذي )?(?:تناقش|ناقشت|تتناول|تناولت|تبحث|بحثت|تدرس|تغطي|تشرح|تعالج|تتحدث|تحدثت|تتطرق|تطرقت|تدور|تخص|تتعلق|المتعلقه|الصادره)|(?:that |which )?(?:discuss|address|cover|examine|explore|investigate)|discussing|covering|examining|dealing with|related to|should i (?:read|consult)) /,
   );
+  const attached = verb && /^(?:تتعلق|المتعلقه)$/.test(keys[i - 1]);
+  const separate = attached && take(/^ب /);
   const on = take(
     /^(?:عن|حول|بشان|بخصوص|في|الي|on|about|concerning|regarding) /,
   );
@@ -218,8 +250,14 @@ export function literatureRequest(text) {
     end = match;
     if (/^[،,]$/u.test(tokens[end - 1][0])) end--;
   }
+  // Detach the preposition only after an explicit relation, e.g. تتعلق
+  // بالتعليم. Leave names such as بيروت and ordinary subjects intact.
+  const prefix =
+    attached && !separate && !topic && !on
+      ? tokens[i][0].match(/^ب[ـ\p{M}]*(?=ال)/u)?.[0].length || 0
+      : 0;
   const subject = text
-    .slice(tokens[i].index, tokens[end]?.index)
+    .slice(tokens[i].index + prefix, tokens[end]?.index)
     .trim()
     .replace(end < initialEnd ? /[،,؟?!]+$/u : /[؟?!]+$/u, "")
     .trim();

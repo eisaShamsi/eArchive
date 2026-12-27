@@ -98,22 +98,26 @@ def run_parallel(out, data, libraries, layout):
     with TemporaryDirectory(dir=layout) as folder:
         work = Path(folder)
         job = None
+        capacity = work/'.unused.json'
         try:
             expected, paused = prepare(out, layout, work)
             if expected:
                 worker = ctx.Process(target=recover, args=(work, pacing))
                 worker.start()
                 job = worker
+            else:
+                text.release_capacity(work, 0, text.LAYOUT_RETRY_BYTES)
         except Exception as error:
+            capacity = None
             print('::warning::Backfill unavailable', type(error).__name__, flush=True)
         if job is None:
-            return text.run(out, data, None, libraries, layout, pacing=pacing)
+            return text.run(out, data, None, libraries, layout, pacing=pacing, capacity=capacity)
 
         # The subprocess cannot overwrite the main manifest. Even after an
         # interruption its last atomic checkpoint can be published safely.
         end = time.monotonic() + text.LAYOUT_RETRY_SECONDS + 75
         try:
-            text.run(out, data, None, libraries, layout, pacing=pacing)
+            text.run(out, data, None, libraries, layout, pacing=pacing, capacity=capacity)
             job.join(max(0, end - time.monotonic()))
         finally:
             if job.is_alive():

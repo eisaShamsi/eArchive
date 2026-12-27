@@ -51,6 +51,98 @@ class ParallelScans(unittest.TestCase):
             first.reserve(100)
             second.reserve(40)
 
+    def test_reuse_only_finished_capacity_and_only_once(self):
+        rows = [('books', str(n), 'Book', 1912) for n in range(9)]
+        path = self.work/'.unused.json'
+
+        def transfer(key, diplomatic, *, window):
+            # Reserve even when a transfer subsequently fails.
+            window.reserve(10)
+            if key == '1':
+                raise OSError('transient')
+            return XML
+
+        with patch('update_text.INTERNATIONAL_BATCH', (3, 30)), \
+             patch('update_text.LAYOUT_RETRIES', 4), patch('update_text.LAYOUT_RETRY_BYTES', 40), \
+             patch('update_text.IA_WORKERS', 1), patch('update_text.time.sleep'), \
+             patch('update_text.download', side_effect=transfer):
+            def consume():
+                w = text.DownloadWindow(float('inf'), 30)
+                jobs = text.pending_downloads(rows, None, 'international', w.deadline, 30,
+                                              capacity=path, window=w)
+                first = next(jobs)
+                return w, first, jobs
+
+            w, _, jobs = consume()
+            self.assertEqual(len(list(jobs)), 2)
+            self.assertEqual(w.remaining, 0)
+            w, _, jobs = consume()
+            text.release_capacity(self.work, 2, 40)
+            self.assertEqual(len(list(jobs)), 4)
+            self.assertEqual(w.remaining, 20)
+            text.release_capacity(self.work, 0, 10)
+            w, _, jobs = consume()
+            self.assertEqual(len(list(jobs)), 3)
+            self.assertEqual(w.remaining, 0)
+
+    def test_release_after_size_misses_reopens_unused_slots(self):
+        rows = [('books', str(n), 'Book', 1912) for n in range(3)]
+        def transfer(key, diplomatic, *, window):
+            window.reserve(10)
+            return XML
+
+        with patch('update_text.INTERNATIONAL_BATCH', (2, 5)), \
+             patch('update_text.LAYOUT_TAIL_MISSES', 2), patch('update_text.IA_WORKERS', 1), \
+             patch('update_text.time.sleep'), patch('update_text.download', side_effect=transfer):
+            jobs = text.pending_downloads(rows, None, 'international', float('inf'), 5,
+                                          capacity=self.work/'.unused.json')
+            for _ in range(2):
+                self.assertIsInstance(next(jobs)[1].exception(), text.Deferred)
+            text.release_capacity(self.work, text.LAYOUT_RETRIES-1, 10)
+            self.assertEqual(next(jobs)[1].result(), XML)
+            self.assertEqual(list(jobs), [])
+
+    def test_unused_capacity_preserves_part_offsets_and_languages(self):
+        rows = [('books', str(n), 'Book', 1912) for n in range(9)]
+
+        def transfer(key, diplomatic, *, window):
+            window.reserve(len(XML))
+            if key != '2':
+                window.languages[key] = 'eng' if int(key) % 2 else 'ara'
+            return XML
+
+        with patch('update_text.INTERNATIONAL_BATCH', (3, len(XML)*3)), \
+             patch('update_text.LAYOUT_RETRIES', 4), patch('update_text.LAYOUT_RETRY_BYTES', len(XML)*4), \
+             patch('update_text.IA_WORKERS', 1), patch('update_text.time.sleep'), \
+             patch('update_text.candidates', return_value=[]), \
+             patch('update_text.international', return_value=rows), \
+             patch('update_text.download', side_effect=transfer):
+            text.release_capacity(self.work, 2, len(XML)*2)
+            text.run(self.out, self.out, layout_dir=self.layout, capacity=self.work/'.unused.json')
+        parts = json.loads((self.out/'text.json').read_text())['parts'][1:]
+        self.assertEqual([p['languages'] for p in parts], [['ara','eng',''], ['eng','ara']])
+        self.assertEqual([v[1] for p in parts for v in p['volumes']], list('01234'))
+        for p in parts:
+            self.assertTrue(all(len(v) == 5 for v in p['volumes']))
+            bucket = sum(map(ord, 'hello')) % p['shards']
+            hits = text.unpack(self.out/p['name']/f'{bucket}.bin')
+            self.assertEqual(hits['hello'], [[i, [0]] for i in range(len(p['volumes']))])
+        self.assertEqual(set(text.layout_manifest(self.layout)), set('01234'))
+
+    def test_recovery_handoff_counts_attempts_and_reservations_including_failures(self):
+        text.stage_backlog(self.work, [('one', 1), ('two', 1)], {})
+        word_layout.store(self.work, {})
+        pacing = multiprocessing.get_context('spawn').Value('d', 0)
+        def retrieve(key, diplomatic, *, window):
+            window.reserve(100)
+            if key == 'one':
+                raise OSError('short')
+            return XML
+        with patch('update_text.download', side_effect=retrieve), patch('update_text.time.sleep'):
+            recovery.recover(self.work, pacing)
+        self.assertEqual(json.loads((self.work/'.unused.json').read_text()),
+                         [text.LAYOUT_RETRIES-2, text.LAYOUT_RETRY_BYTES-200])
+
     def test_parallel_cli_replays_both_streams_without_network(self):
         lists = Path('lists')
         lists.mkdir()
@@ -68,7 +160,7 @@ data={XML!r}
 url=sys.argv[-1]
 sys.stdout=open(sys.argv[sys.argv.index('--output')+1], 'w')
 if '/metadata/' in url:
- print(json.dumps(dict(metadata={{}}, files=[dict(name='single_djvu.xml',size=len(data))])))
+ print(json.dumps(dict(metadata={{'language':['eng','ara']}}, files=[dict(name='single_djvu.xml',size=len(data))])))
 elif '/download/' in url:
  sys.stdout.buffer.write(data)
 else:
@@ -83,6 +175,7 @@ else:
         self.assertNotIn('::warning::', result.stdout)
         rows = json.loads((self.out/'text.json').read_text())['parts']
         self.assertEqual([p['volumes'][0][1] for p in rows], ['early', 'new'])
+        self.assertEqual(rows[1]['languages'], ['eng · ara'])
         self.assertEqual(set(text.layout_manifest(self.layout)), {'early', 'new'})
         self.assertEqual(len(list(self.layout.rglob('*.bin'))), 1)
 

@@ -41,6 +41,10 @@ def tokens(value):
     # One WORD may contain several tokens. Keep the normalized strings for
     # page search and hash each distinct token only when writing the layout.
     text = value.lower() if value.isascii() else normalize('NFKD', value).lower().translate(_FOLD)
+    # Most normalized OCR words already fit. Check after normalization:
+    # ligatures can expand beyond the limit.
+    if len(text) <= 70:
+        return tuple(WORDS.findall(text))
     return tuple(w for w in WORDS.findall(text) if len(w) <= 70)
 
 
@@ -100,8 +104,10 @@ def _parse(xml, *, searchable, layout, expected=None):
             if not layout:
                 return
             try:
-                x, bottom, right, y = map(int, value.split(',')[:4])
-            except (ValueError, AttributeError):
+                # Optional confidence fields follow the first four edges.
+                parts = value.split(',', 4)
+                x, bottom, right, y = int(parts[0]), int(parts[1]), int(parts[2]), int(parts[3])
+            except (ValueError, AttributeError, IndexError):
                 start_line = True
                 return
             if not (0 <= x < right <= width and 0 <= y < bottom <= height):
