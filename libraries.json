@@ -1551,6 +1551,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 56.44
+  },
+  {
+   "name": "set-194",
+   "source": "deutscherbundestag",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 104.65
   }
  ],
  "sources": {
@@ -2047,10 +2055,10 @@
    "excludedAds": 0
   },
   "deutscherbundestag": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdlci1idC1kcnVja3NhY2hlLTE0LTgwMzMifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdlci1idC1kcnVja3NhY2hlLTE4LTEzMzMyIn1d",
    "done": false,
    "total": 148766,
-   "count": 80000,
+   "count": 120000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2215,6 +2223,6 @@
    "excludedAds": 0
   }
  },
- "turn": 477,
- "nextSource": "kb-curacaoschecourant"
+ "turn": 479,
+ "nextSource": "aruba-revista"
 }
