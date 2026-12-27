@@ -1423,6 +1423,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 44.65
+  },
+  {
+   "name": "set-178",
+   "source": "NASA_NTRS_Archive",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 163.39
   }
  ],
  "sources": {
@@ -1903,10 +1911,10 @@
    "excludedAds": 0
   },
   "NASA_NTRS_Archive": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik5BU0FfTlRSU19BcmNoaXZlXzE5NzUwMDE1ODEwIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik5BU0FfTlRSU19BcmNoaXZlXzE5ODUwMDAyNjAyIn1d",
    "done": false,
    "total": 246288,
-   "count": 40000,
+   "count": 80000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -1975,5 +1983,5 @@
    "excludedAds": 0
   }
  },
- "turn": 473
+ "turn": 475
 }
