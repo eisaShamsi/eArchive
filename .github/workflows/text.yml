@@ -14,6 +14,21 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # No frontend, scans or packaged search shards are needed here.
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /update_text.py
+            /word_layout.py
+            /update_catalogues.py
+            /update_community.py
+            /collections.json
+            /library_sources.json
+            /community.json
+            /local-ocr.json
+            /public/indices/globalDocs.bin
+            /public/indices/pilot/manifest.json
       - uses: actions/checkout@v4
         with:
           ref: text-index
