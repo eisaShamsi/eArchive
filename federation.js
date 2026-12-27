@@ -342,14 +342,22 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
         aliases.get(fold(text)) ||
           (kind === "international" && fold(translation(text) || "")),
       ].filter(Boolean);
-  let index = [];
+  let index = [],
+    partial = false;
   if (!cursor) {
     const keys = onlyBooks ? ["ebooks"] : books ? [kind, "ebooks"] : [kind];
     const loaded = await Promise.allSettled(
       keys.map(async (name) => {
         const value = await load(name);
         return value.blocks
-          ? preparedRows(value, tokens, alternate, options.allowed, signal)
+          ? preparedRows(
+              value,
+              tokens,
+              alternate,
+              options.allowed,
+              signal,
+              options,
+            )
           : value;
       }),
     );
@@ -357,6 +365,7 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
       .filter((r) => r.status === "fulfilled")
       .map((r) => r.value);
     if (!valid.length) throw loaded[0].reason;
+    partial = valid.length !== loaded.length;
     index = valid.length === 1 ? valid[0] : valid[0].concat(valid[1]);
   }
   signal.throwIfAborted();
@@ -431,6 +440,7 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
       .slice(offset, offset + 40)
       .map(({ row }) => record(kind, row, lang)),
     cursor: hits,
+    partial,
     more: hits.length > offset + 40,
   };
 }

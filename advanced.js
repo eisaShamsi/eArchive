@@ -106,21 +106,30 @@ export function readFilters(input) {
   }
   return state;
 }
+export function publicationLanguages(value) {
+  return fold(value)
+    .split(/[^\p{L}]+/u)
+    .filter(Boolean)
+    .map((x) => languageCodes.get(x) || x);
+}
+export function publicationYears(value) {
+  return (
+    digit(value)
+      .match(/(?<!\d)\d{3,4}(?!\d)/g)
+      ?.map(Number) || []
+  );
+}
 export function matches(b, { language, from, to, author, publisher, title }) {
   if (language) {
-    const keys = fold(b.language)
-      .split(/[^\p{L}]+/u)
-      .map((x) => languageCodes.get(x) || x);
+    const keys = publicationLanguages(b.language);
     const requested = fold(language);
     if (!keys.includes(languageCodes.get(requested) || requested)) return false;
   }
   if (from || to) {
     const value = b.year || b.dateRange;
-    const years = digit(value)
-      .match(/(?<!\d)\d{3,4}(?!\d)/g)
-      ?.map(Number);
+    const years = publicationYears(value);
     if (
-      !years ||
+      !years.length ||
       Math.max(...years) < +(from || 0) ||
       Math.min(...years) > +(to || 9999)
     )

@@ -836,6 +836,7 @@ async function online(previous, append = false) {
         "gulfText",
         "blIndex",
         "libraryIndex",
+        "international",
         "guides",
         "fulltext",
         "broadcast",
@@ -886,7 +887,9 @@ async function online(previous, append = false) {
         requestLabel,
         (accepted.length
           ? accepted.length + " نتيجة"
-          : "لا نتائج في هذه الصفحة") + (data.note ? " · " + data.note : ""),
+          : "لا نتائج في هذه الصفحة") +
+          (data.partial ? " · تعذّر فحص بعض المجموعات" : "") +
+          (data.note ? " · " + data.note : ""),
       );
       if (accepted.length) {
         rows.push(...accepted);
@@ -894,13 +897,22 @@ async function online(previous, append = false) {
       }
     } catch (error) {
       if (run.signal.aborted) return;
-      archiveStatus.set(requestLabel, "تعذّر البحث");
+      const reason =
+        error?.message === "429"
+          ? "تجاوز حصة الطلبات"
+          : request.signal.aborted
+            ? "انتهت مهلة الاتصال"
+            : "";
+      archiveStatus.set(
+        requestLabel,
+        "تعذّر البحث" + (reason ? " · " + reason : ""),
+      );
       if (append && !run.signal.aborted && engine.kind !== "apple")
         nextPages.push(engine);
       failed.push(
         engine.name +
           (engine.country ? " " + engine.country.toUpperCase() : "") +
-          (error?.message === "429" ? " (تجاوز حصة الطلبات)" : ""),
+          (reason ? " (" + reason + ")" : ""),
       );
     } finally {
       clearTimeout(timeout);
@@ -933,7 +945,7 @@ async function online(previous, append = false) {
   if (nextPages.length) message += " · تتوفر صفحات أو أسواق أخرى";
   if (failed.length)
     message +=
-      failed.length > 3
+      new Set(failed).size > 3
         ? " · تعذّر فحص بعض المصادر. راجع نطاق البحث وحالة المصادر."
         : " · تعذّر الاتصال بـ " + [...new Set(failed)].join("، ");
   render();

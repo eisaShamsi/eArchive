@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.7.1
+
+For language and publication year filters, the search skips parts of the bundled international and Gutenberg catalogues that cannot contain matching records, then checks individual entries. Open the search scope and source status panel to see which providers timed out or reported a rate limit.
+
 ## Version 1.7.0
 
 Try “List English books and references on renewable energy published between 2000 and 2020”. Both search pages recognise publication language and year ranges in Arabic and English. You can change the filters. A year in a subject such as “books about the 1967 war” stays in the topic.

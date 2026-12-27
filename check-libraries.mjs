@@ -123,7 +123,9 @@ assert.equal((await request("missing", options)).more, false);
 
 // The block vocabulary is negative evidence only. Both words must belong
 // to the same alternative to qualify for a row download.
-const { preparedRows } = await import("./catalogue-text.js");
+const { preparedRows, publicationCoverage } =
+  await import("./catalogue-text.js");
+const pack = (value) => new Response(gzipSync(JSON.stringify(value)));
 const blocks = ["海港 المدينة", "منارة قديمة", "مدينة قديمة"].map((words) => ({
   words,
   count: 1,
@@ -132,7 +134,7 @@ const blocks = ["海港 المدينة", "منارة قديمة", "مدينة ق
 const fetched = [];
 global.fetch = async (url) => {
   fetched.push(url);
-  return new Response(gzipSync(JSON.stringify([[india, "مدينة قديمة"]])));
+  return pack([[india, "مدينة قديمة"]]);
 };
 for (const names of [
   "مدينة قديمة",
@@ -149,6 +151,71 @@ for (const names of [
   assert.equal(rows.length, 1);
   assert.deepEqual(fetched, ["./indices/international-rows-2.bin"]);
 }
+
+// Skip impossible blocks, then recheck each candidate. Older manifests
+// without coverage still require a download.
+const edition = (key, year, language = "ara") => [
+  india,
+  key,
+  "التخطيط",
+  "Author",
+  year,
+  language,
+  "",
+];
+const editions = [
+  [edition("earlier", "1959")],
+  [edition("later", "1976")],
+  [edition("undated", "")],
+  [edition("english", "1966", "eng")],
+  [edition("range", "١٩٥٩–١٩٧٦", "English · Arabic")],
+  [
+    edition("lower-bound", "1960"),
+    edition("wrong-language", "1965", "fr"),
+    edition("wrong-year", "1980"),
+  ],
+  [edition("legacy", "1975", "ar")],
+];
+async function filteredRows(kind, parts, filters, legacy = -1) {
+  const blocks = parts.map((rows, i) => ({
+    id: rows[0][0],
+    count: rows.length,
+    words: "التخطيط",
+    ...(i === legacy ? {} : { coverage: publicationCoverage(rows) }),
+  }));
+  fetched.length = 0;
+  global.fetch = async (url) => {
+    const n = Number(url.match(/-rows-(\d+)\.bin$/)[1]);
+    fetched.push(n);
+    return pack(parts[n]);
+  };
+  const rows = await preparedRows(
+    { kind, blocks },
+    ["التخطيط"],
+    [],
+    undefined,
+    new AbortController().signal,
+    filters,
+  );
+  return rows.map(({ row }) => row[1]);
+}
+const period = { language: "ara", from: "1960", to: "1975" };
+assert.deepEqual(await filteredRows("international", editions, period, 6), [
+  "range",
+  "lower-bound",
+  "legacy",
+]);
+assert.deepEqual(fetched, [4, 5, 6]);
+
+// The Gutenberg release date is not a publication year.
+const ebook = [
+  [["ebooks", "digital", "التخطيط", "", "", "ar", "", "1966-11-01"]],
+];
+assert.deepEqual(await filteredRows("ebooks", ebook, period), []);
+assert.deepEqual(fetched, []);
+assert.deepEqual(await filteredRows("ebooks", ebook, { language: "ara" }), [
+  "digital",
+]);
 
 // Newspaper and magazine collections share a country, and the same text
 // shard can contain both. Filter at the source and again within each shard.
@@ -167,7 +234,6 @@ const scans = pressSources.map((source, i) => [
   "1910",
   2,
 ]);
-const pack = (value) => new Response(gzipSync(JSON.stringify(value)));
 const opened = [];
 global.fetch = async (url) => {
   if (url.endsWith("/libraries.json"))

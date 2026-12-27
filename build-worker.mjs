@@ -3,7 +3,7 @@ import { relative, join } from "node:path";
 import { createHash } from "node:crypto";
 
 import { gzipSync, gunzipSync } from "node:zlib";
-import { libraryWords } from "./catalogue-text.js";
+import { libraryWords, publicationCoverage } from "./catalogue-text.js";
 
 // Generate the offline search files at build time. Keep the canonical source
 // snapshots unchanged so the harvesters and development server can read them.
@@ -28,7 +28,12 @@ for (const kind of ["international", "ebooks"]) {
       for (const token of libraryWords(row).split(" ")) terms.add(token);
     const file = "dist/indices/" + kind + "-rows-" + blocks.length + ".bin";
     writeFileSync(file, gzipSync(JSON.stringify(rows)));
-    blocks.push({ id, count: rows.length, words: [...terms].sort().join(" ") });
+    blocks.push({
+      id,
+      count: rows.length,
+      words: [...terms].sort().join(" "),
+      coverage: publicationCoverage(rows),
+    });
     first = end;
   }
   writeFileSync(
