@@ -32,6 +32,7 @@ const fonts = {
 };
 export const prefs = {
   theme: "classic",
+  sourcePreview: true,
   currency: "AED",
   revision: 16,
   font: "default",
@@ -176,6 +177,7 @@ export function valid(config) {
     currency: Object.hasOwn(choices, config.currency) ? config.currency : "AED",
     revision: 16,
     font: config.font,
+    sourcePreview: config.sourcePreview !== false,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (
         typeof name !== "string" ||
@@ -229,6 +231,10 @@ export function setup() {
   const panel = document.querySelector("#preferences");
   panel.innerHTML = `<div class="row"><h2>التضبيطات</h2><button id="back">العودة للأرشيف ←</button></div>
  <section><h3>المظهر</h3><div class="fields"><label>الثيم<select id="theme">${options(themes)}</select></label><label>الخط<select id="font">${options(fonts)}</select></label></div></section>
+ <section><h3>فتح نتائج البحث</h3>
+ <label class="previewOption"><input type="checkbox" id="sourcePreview" aria-describedby="previewHint">عرض المصدر داخل التطبيق</label>
+ <p id="previewHint">عند الضغط على نتيجة، تظهر معاينة الملف المتاح مع خيارات تنزيله ورابط الأصل. قد يتصل المتصفح بالجهة الحافظة لتحميل الملف. عند الإيقاف يمكنك فتح المصدر من رابطِه أو اختيار تأشير المواضع يدوياً.</p>
+ <a class="directoryLink" href="./research.html">البحث في نصوص الأرشيف ↗</a></section>
  <section><h3>الأسعار والعملة</h3><label>عملة العرض والمقارنة<select id="currency">${options(choices)}</select></label>
  <p>التحويل تقريبي. يظهر السعر الأصلي في تفاصيل الكتاب، وتبقى العملات غير المدعومة كما هي.</p><p>أسعار الصرف من Frankfurter · <span id="rateDate">${rateDate()}</span></p></section>
  <section><h3>محركات البحث والأرشيفات والمتاجر</h3><a class="directoryLink" href="#archives">دليل الأرشيفات والمكتبات ↗</a>
@@ -251,6 +257,19 @@ export function setup() {
  <small id="help"></small><div class="actions"><button>حفظ</button><button type="button" id="cancel">إلغاء</button></div></form>
  </section><section id="cloud"></section><button id="aboutPrefs">حول التطبيق</button>`;
   const $ = (s) => panel.querySelector(s);
+  const preview = $("#sourcePreview");
+  preview.checked = prefs.sourcePreview;
+  preview.onchange = () => {
+    prefs.sourcePreview = preview.checked;
+    apply();
+  };
+  window.addEventListener("storage", (event) => {
+    if (event.key !== key) return;
+    try {
+      const updated = JSON.parse(event.newValue);
+      preview.checked = prefs.sourcePreview = updated?.sourcePreview !== false;
+    } catch {}
+  });
   $("#booksKey").value = localStorage.getItem("books-key") || "";
   $("#setKey").onclick = () => {
     const v = $("#booksKey").value.trim();

@@ -8,6 +8,7 @@ const local = {
   291587: [
     "خور المدفق",
     "Khaur al Madfaq",
+    "Khaur el Madfaq",
     "Khor al Madfaq",
     "Khor Madfaq",
     "Khor Midfaq",

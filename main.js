@@ -1,4 +1,8 @@
+import { buildLabel } from "./build-info.js";
+import { attachSourcePreview } from "./source-preview.js";
+import { attachSourceViewer } from "./position-links.js";
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
+import { attachRecentQueries } from "./recent-queries.js";
 import { discover } from "./discovery.js";
 import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
 import { classifyFile } from "./file-media.js";
@@ -81,6 +85,7 @@ const nav = $("nav"),
   grid = $("#grid"),
   input = $("#hero input"),
   dialog = $("dialog");
+const recentQueries = attachRecentQueries(input);
 const types = ["الرئيسة", "الكتب", "المجلات", "المطبوعات"];
 const categories = [...new Set(catalog.map((b) => b.category))];
 nav.innerHTML =
@@ -790,6 +795,7 @@ async function online(previous, append = false) {
               names,
               { ...advanced, language },
               request.signal,
+              true,
             )
           : ["reading", "bibliography"].includes(engine.kind)
             ? await readLocal(engine.kind, requestPlan, scope, request.signal)
@@ -1307,6 +1313,7 @@ function about() {
   dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
  <section class="about">
  <h3 class="aboutBrand" dir="rtl">${$("#brand").innerHTML}</h3>
+ <p class="buildLabel">${esc(buildLabel())}</p>
  <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
  <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b>
  <a dir="ltr" href="mailto:eisa.alshamsi@gmail.com">eisa.alshamsi@gmail.com</a></p>
@@ -1435,6 +1442,8 @@ function detail(b) {
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.work ? '<button id="editions">عرض الطبعات بكل اللغات</button>' : b.type === "الكتب" ? '<button id="translations">البحث عن ترجمات</button>' : ""}
  ${marketplace(b.code || b.title, b.condition === "used")}`;
+  attachSourceViewer(dialog, b, prefs.sourcePreview);
+  if (prefs.sourcePreview) attachSourcePreview(dialog, b);
   icons();
   if (!dialog.open) dialog.showModal();
 }
@@ -1621,6 +1630,7 @@ $("#hero form").onsubmit = (e) => {
     $("#advanced").scrollIntoView({ block: "nearest" });
     return;
   }
+  recentQueries.record(phrase);
   go(
     "نتائج البحث",
     phrase,

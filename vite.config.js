@@ -1,4 +1,56 @@
-export default {
-  base: "./",
-  build: { rolldownOptions: { input: ["index.html", "research.html"] } },
-};
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+const revision = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;
+
+function getCommit() {
+  const ci = [
+    process.env.CLOUDFLARE_WORKERS_BUILD_COMMIT_HASH,
+    process.env.CF_PAGES_COMMIT_SHA,
+    process.env.GITHUB_SHA,
+  ].find((value) => revision.test(value));
+  if (ci) return ci.toLowerCase();
+  try {
+    const git = (...args) =>
+      execFileSync("git", args, {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim();
+    // A local build with uncommitted edits cannot be identified by HEAD.
+    if (git("status", "--porcelain")) return null;
+    const hash = git("rev-parse", "HEAD");
+    return revision.test(hash) ? hash.toLowerCase() : null;
+  } catch {
+    return null;
+  }
+}
+
+export default function config() {
+  const { version } = JSON.parse(
+    readFileSync(new URL("./package.json", import.meta.url), "utf8"),
+  );
+  if (!/^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/.test(version))
+    throw Error("Invalid package version");
+  const commit = getCommit();
+  const builtAt = new Date().toISOString();
+  const build = commit?.slice(0, 10) ?? builtAt.replace(/[-:.]/g, "");
+  const snapshot = JSON.stringify({ version, commit, build, builtAt });
+  return {
+    base: "./",
+    define: { __EARCHIVE_BUILD__: snapshot },
+    plugins: [
+      {
+        name: "earchive-version",
+        apply: "build",
+        generateBundle() {
+          this.emitFile({
+            type: "asset",
+            fileName: "version.json",
+            source: snapshot + "\n",
+          });
+        },
+      },
+    ],
+    build: { rolldownOptions: { input: ["index.html", "research.html"] } },
+  };
+}

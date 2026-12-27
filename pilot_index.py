@@ -1,14 +1,15 @@
 """Build the eArchive research sample from two immutable posting snapshots.
 
-Run git fetch origin text-index, then python3 pilot_index.py. This
-reads only existing Git objects. It downloads no originals and redistributes
-no OCR strings or page images. The retrieval unit is the numbered IA image,
+Run git fetch origin text-index, then python3 pilot_index.py. This reads
+pinned Git objects and the checked-in IA page corrections. It downloads no
+originals and publishes no OCR text or images. The unit is a numbered IA image,
 not a printed page number or an assertion of a distinct intellectual work.
 The manifest records the source collection and its country when known.
 Country is not the topic or place of publication. Rights to images and
 underlying texts remain with the original institutions and rights holders.
 The pinned sample does not add first-publication records to activity.json.
 """
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -129,6 +130,33 @@ def add(parts, catalog):
     return metadata, lengths, index
 
 
+def realign(metadata, lengths, index):
+    """Replace provisional text-file page breaks with IA DjVu OBJECT offsets.
+
+    Each group lists the old offsets, verified offsets, and affected terms.
+    Keep the original vocabulary and reject a patch for a different snapshot.
+    """
+    path = Path(__file__).with_name("pilot_realignments.json")
+    patch = json.loads(path.read_bytes())
+    volumes = {v["id"]: (start, v["images"]) for v, start in metadata}
+    for key, groups in patch["corrections"].items():
+        start, size = volumes[key]
+        for before, after, terms in groups:
+            if not after or sorted(set(after)) != after or after[0] < 0 or after[-1] >= size:
+                raise ValueError(f"Invalid corrected image for {key}")
+            for term in terms:
+                hits = index[term]
+                a, b = bisect_left(hits, start), bisect_left(hits, start + size)
+                if [p - start for p in hits[a:b]] != before:
+                    raise ValueError(f"Stale image correction for {key} / {term}")
+                hits[a:b] = [start + p for p in after]
+            for p in before:
+                lengths[start + p] -= len(terms)
+            for p in after:
+                lengths[start + p] += len(terms)
+    return patch["provenance"]
+
+
 def choose(metadata, lengths, target=PAGES):
     """Keep all qualifying packaged pages, then round-robin the extra volumes."""
     local, remote = [], []
@@ -183,7 +211,7 @@ def raw(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
 
 
-def publish(index, pages, volumes, remap, dest):
+def publish(index, pages, volumes, remap, dest, realignment=None):
     terms = [[] for _ in range(SHARDS)]
     for word in index:
         terms[shard(word)].append(word)
@@ -220,6 +248,8 @@ def publish(index, pages, volumes, remap, dest):
         snapshots={"main": CATALOGUE, "text-index": TEXT},
         volumes=volumes,
     )
+    if realignment:
+        manifest["realignment"] = realignment
     digest.update(raw(manifest))
     manifest["version"] = "1-" + digest.hexdigest()[:16]
     (dest / "manifest.json").write_bytes(raw(manifest))
@@ -231,10 +261,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=DEST)
     out = parser.parse_args().output
     md, sizes, postings = add(inputs(), sources())
+    corrections = realign(md, sizes, postings)
     docs, data, ids = choose(md, sizes)
     out.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as tmp:
         stage = Path(tmp)
-        publish(postings, data, docs, ids, stage)
+        publish(postings, data, docs, ids, stage, corrections)
         for path in sorted(stage.iterdir(), key=lambda p: p.name == "manifest.json"):
             path.replace(out / path.name)

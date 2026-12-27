@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.1.0
+
+- [About](https://earchive.ae/#about) shows the application version, build identifier and time in UTC. [Build metadata](https://earchive.ae/version.json) includes the full Git commit when available. Index updates have their own revision.
+- In [Settings](https://earchive.ae/#settings), toggle automatic source previews. Open a result to view available files and use the download options or the original link below. Some providers offer only a description or require permission.
+- Focus the search field to revisit up to 40 distinct searches in this browser. Repeat a search, remove one title, clear the list or pause recording. Manually saved searches are independent.
+
+[Illustrated release notes](docs/releases.en.md)
+
 ## Page search pilot
 
 [Search a sample of 100,000 pages](https://earchive.ae/research.html) drawn from 910 items in 267 collections. Choose the historical press example to find variant names of Beirut and Istanbul in newspapers from 1925–1935. Open the original scan, edit the aliases, narrow by title or collection country and export a RIS citation or a JSON search log.

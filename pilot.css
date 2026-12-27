@@ -608,3 +608,31 @@ footer.wrap {
     display: none;
   }
 }
+
+.actions .seePositions {
+  background: var(--ink);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 550;
+}
+.evidenceMark {
+  background: #ffe09c;
+  color: #292610;
+  padding-inline: 2px;
+}
+
+.card a.resultTitle {
+  color: inherit;
+  text-decoration: none;
+}
+.card a.resultTitle:hover,
+.card a.resultTitle:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.clickToPreview .card .tagline,
+.clickToPreview .card .match,
+.clickToPreview .card .meta {
+  cursor: pointer;
+}

@@ -1,0 +1,73 @@
+dialog:has(.sourceStage) {
+  width: min(95%, 880px);
+}
+.sourcePreview {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.sourceHeading {
+  display: block;
+  margin-bottom: 10px;
+}
+.sourceStage {
+  background: #eef2ee;
+  color: #143f39;
+  border-radius: 8px;
+  text-align: center;
+  overflow: hidden;
+  line-height: 2;
+}
+.sourceStage :is(img, video, audio, iframe) {
+  display: block;
+  width: 100%;
+  max-height: 64vh;
+  object-fit: contain;
+  border: 0;
+}
+.sourceStage iframe {
+  height: min(62vh, 680px);
+}
+.sourceStage pre {
+  max-height: 60vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  text-align: start;
+  font: inherit;
+  margin: 0;
+  padding: 12px;
+}
+.sourceDownloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.sourcePreview .sourceDownload {
+  background: #10483e;
+  color: #fff;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+}
+.sourcePreview a:hover {
+  text-decoration: underline;
+}
+.sourcePreview .sourceOriginal {
+  padding: 10px 0 0;
+  font-weight: bold;
+}
+.sourcePreview .sourceOriginal:first-child {
+  border: 0;
+  padding: 0;
+}
+@media (max-width: 500px) {
+  .sourcePreview {
+    margin-inline: -6px;
+    padding: 10px;
+  }
+}

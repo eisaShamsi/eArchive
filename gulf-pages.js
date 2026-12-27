@@ -65,9 +65,14 @@ function upperBound(list, value, key = (v) => v) {
   return low;
 }
 
-export function pageMatches({ pages, postings }, queries) {
+// Keep the regular catalogue's compact page-to-term map by default. Only
+// the research view requests ranges. These are 1-based inclusive positions
+// in the normalised OCR, never pixel coordinates or indexes into a quote.
+export const maxPageMatches = 300;
+export function pageMatches({ pages, postings }, queries, withOffsets = false) {
   const matches = new Map();
   for (const query of queries) {
+    const term = query.join(" ");
     const lists = query.map((t) =>
       Object.hasOwn(postings, t) ? postings[t] : [],
     );
@@ -85,18 +90,39 @@ export function pageMatches({ pages, postings }, queries) {
         })
       )
         continue;
-      const [reference, number] =
-        pages[upperBound(pages, position, (p) => p[2]) - 1];
+      const first = position - anchor;
+      const page = upperBound(pages, first, (p) => p[2]) - 1;
+      if (page < 0 || first + query.length > pages[page + 1]?.[2]) continue;
+      const [reference, number, base] = pages[page];
       if (!matches.has(reference)) matches.set(reference, new Map());
       const record = matches.get(reference);
-      if (!record.has(number)) record.set(number, query.join(" "));
+      if (!withOffsets) {
+        if (!record.has(number)) record.set(number, term);
+        continue;
+      }
+      if (!record.has(number)) record.set(number, { term, wordMatches: [] });
+      const evidence = record.get(number);
+      const start = first - base + 1;
+      if (evidence.wordMatches.length < maxPageMatches)
+        evidence.wordMatches.push({
+          term,
+          start,
+          end: start + query.length - 1,
+        });
+      else evidence.wordMatchesTruncated = true;
     }
   }
   return matches;
 }
 
 let positions;
-export async function indexedPages(sources, names, filters, signal) {
+export async function indexedPages(
+  sources,
+  names,
+  filters,
+  signal,
+  withOffsets = false,
+) {
   if (!sources.includes("agda")) return searchPages(sources, names, filters);
   positions ??= fetch("./indices/gulf-positions.bin", {
     credentials: "omit",
@@ -114,16 +140,22 @@ export async function indexedPages(sources, names, filters, signal) {
     });
   const data = await positions;
   signal?.throwIfAborted();
-  const result = searchPages(sources, names, filters, data);
+  const result = searchPages(sources, names, filters, data, withOffsets);
   if (!data) result.note += " · تعذّر تحميل فهرس الصفحات الإضافية";
   return result;
 }
 
-export function searchPages(sources, names, filters, data) {
+export function searchPages(
+  sources,
+  names,
+  filters,
+  data,
+  withOffsets = false,
+) {
   const queries = [...new Set(names.map(fold).filter(Boolean))].map((s) =>
     s.split(" "),
   );
-  const found = data ? pageMatches(data, queries) : new Map();
+  const found = data ? pageMatches(data, queries, withOffsets) : new Map();
   const items = [];
   let count = 0;
   for (const file of index) {
@@ -145,12 +177,24 @@ export function searchPages(sources, names, filters, data) {
     const passages = file.pages.map((p) => passage(p, queries)).filter(Boolean);
     const other = found.get(file.reference);
     if (other) {
-      const verified = new Set(passages.map((p) => p.page));
-      for (const [page, term] of other) {
-        if (verified.has(page)) continue;
+      const verified = new Map(passages.map((p) => [p.page, p]));
+      for (const [page, match] of other) {
+        const evidence = withOffsets ? match : { term: match };
+        const { term } = evidence;
+        if (verified.has(page)) {
+          // A short verified quote may mention only one of several
+          // occurrences. Preserve the quote's spelling and the complete set
+          // of page-relative matches from the posting lists.
+          const p = verified.get(page);
+          if (withOffsets) {
+            p.wordMatches = evidence.wordMatches;
+            if (evidence.wordMatchesTruncated) p.wordMatchesTruncated = true;
+          }
+          continue;
+        }
         const link = new URL(file.pages[0].url);
         link.search = new URLSearchParams({ search: term, page });
-        passages.push({ page, term, url: link.href });
+        passages.push({ page, ...evidence, url: link.href });
       }
     }
     if (!passages.length) continue;

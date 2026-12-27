@@ -1,3 +1,4 @@
+import { buildLabel } from "./build-info.js";
 import "@fontsource-variable/vazirmatn";
 import {
   createIcons,
@@ -14,6 +15,8 @@ import {
   ExternalLink,
   Copy,
 } from "lucide";
+import { markedExcerpt, showViewer } from "./position-links.js";
+import { attachRecentQueries } from "./recent-queries.js";
 import { analyze } from "./pilot-intent.js";
 import {
   createPilot,
@@ -23,6 +26,7 @@ import {
   ris,
 } from "./pilot-search.js";
 const $ = (s) => document.querySelector(s);
+const recentQueries = attachRecentQueries($("#query"));
 const icons = () =>
   createIcons({
     icons: {
@@ -59,17 +63,31 @@ let release,
   question = "",
   papers = [],
   gulf = [],
-  shown = 0;
+  shown = 0,
+  searchGroups = [];
 const names = new Intl.DisplayNames(["ar"], { type: "region" });
 const place = (c) => (c ? names.of(c) : "");
 async function setup() {
   const data = await tool.manifest();
   if (release) return;
   release = data;
+  $("#appVersion").textContent = buildLabel();
   $("#counts").innerHTML =
     `عيّنة البحث · <b>${fmt(data.pages)}</b> صفحة من <b>${fmt(data.volumes.length)}</b> مادة · <b>${fmt(data.sources)}</b> مجموعة من <b>${data.countries}</b> دولة وإقليماً`;
   $("#summary").textContent =
     `إصدار العيّنة ${data.version}. تضمّ كل صورة مدرجة ${data.minLength} كلمات مفهرسة مختلفة على الأقل، وقد نختار بعض الصور من المجلد. التصنيف والبلد بحسب المجموعة. المواد مستضافة لدى أرشيف الإنترنت، وملحق الخليج منفصل عن هذه الأعداد.`;
+  // The sampled pages are a subset of the scans in each bound volume.
+  fetch("./indices/pilot/locations.json")
+    .then((r) => r.json())
+    .then(({ coverage }) => {
+      if (coverage?.version !== data.version) return;
+      $("#summary").append(
+        " تتوفر إحداثيات لكلمة واحدة على الأقل في " +
+          fmt(coverage.pages) +
+          " صورة من العيّنة. يتيح العارض البحث أيضاً في بقية الصور المفهرسة داخل المادة نفسها.",
+      );
+    })
+    .catch(() => {});
   const codes = [
     ...new Set(data.volumes.map((v) => v.country).filter(Boolean)),
   ].sort((a, b) => place(a).localeCompare(place(b), "ar"));
@@ -178,24 +196,42 @@ const labelHit = (h) =>
   (h.folio ? "الورقة " + esc(h.folio) + " · " : "") +
   (h.volume.gulf && !h.folio ? "الصفحة " : "الصورة ") +
   h.page;
+// Avoid importing the settings page and its engines into the research bundle.
+function autoPreview() {
+  try {
+    return (
+      JSON.parse(localStorage.getItem("ear-settings"))?.sourcePreview !== false
+    );
+  } catch {
+    return true;
+  }
+}
+function updatePreviewMode() {
+  document.body.classList.toggle("clickToPreview", autoPreview());
+}
+updatePreviewMode();
+window.addEventListener("pageshow", updatePreviewMode);
+window.addEventListener("storage", updatePreviewMode);
 function evidence(hit, n) {
   const words = hit.labels
     .map((label) => "<bdi>" + esc(label) + "</bdi>")
     .join(" + ");
-  return `<div class="match"><div>${hit.volume.gulf ? "عبارة في النص" : "كلمات في الصورة نفسها"} · ${words}</div>
- ${hit.excerpt ? `<p dir="auto">${esc(hit.excerpt)}</p>` : ""}</div>
- <div class="actions">${link(hit.url, "فتح " + labelHit(hit) + " " + icon("external-link"))}
+  return `<div class="match" data-hit="${n}"><div>${hit.volume.gulf ? "عبارة في النص" : "كلمات في الصورة نفسها"} · ${words}</div>
+ ${hit.excerpt ? `<p dir="auto">${markedExcerpt(hit.excerpt, hit.labels)}</p>` : ""}</div>
+ <div class="actions"><button type="button" class="seePositions" data-position="${n}">${icon("search")} ${hit.volume.gulf && !hit.folio ? "مواضع النص" : "تأشير المواضع"}</button>
+ ${link(hit.url, "فتح " + labelHit(hit) + " " + icon("external-link"))}
  <button type="button" data-copy="${n}">${icon("copy")} نسخ الإحالة</button>
  <button type="button" data-ris="${n}">${icon("download")} RIS</button></div>
  ${hit.licensed ? '<p class="credit" dir="ltr">British Library, India Office Records via Qatar Digital Library · ' + link("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/", "Open Government Licence v2.0") + "</p>" : ""}`;
 }
 function card(item) {
+  const groups = searchGroups;
   const { volume: v, pages } = item;
   const el = document.createElement("article");
   el.className = "card";
   el.innerHTML = `<div class="tagline"><span class="type">${material[v.type]}</span><bdi>${esc(v.year || "دون تاريخ")}</bdi>${esc(place(v.country))}
  <span>${pages.length > 1 ? "مواضع المطابقة · " + fmt(pages.length) : "موضع واحد"}</span></div>
- <h3 dir="auto">${esc(v.title)}</h3><div class="meta">${esc(v.repository)} · <bdi>${esc(v.id)}</bdi></div>
+ <h3 dir="auto"><a class="resultTitle" href="${esc(pages[0].url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h3><div class="meta">${esc(v.repository)} · <bdi>${esc(v.id)}</bdi></div>
  ${evidence(pages[0], 0)}`;
   if (pages.length > 1) {
     const more = document.createElement("details");
@@ -223,7 +259,26 @@ function card(item) {
   }
   el.onclick = async (e) => {
     const btn = e.target.closest("button");
-    if (!btn) return;
+    if (!btn) {
+      if (
+        e.target.closest(
+          "summary, a:not(.resultTitle), .actions, textarea, .credit",
+        ) ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey ||
+        !autoPreview() ||
+        (e.detail > 0 && !window.getSelection()?.isCollapsed)
+      )
+        return;
+      e.preventDefault();
+      const index = e.target.closest("[data-hit]")?.dataset.hit ?? "0";
+      const action = el.querySelector('[data-position="' + index + '"]');
+      return showViewer(action, pages[index], groups);
+    }
+    if (btn.dataset.position !== undefined)
+      return showViewer(btn, pages[btn.dataset.position], groups);
     if (btn.dataset.ris !== undefined) {
       const hit = pages[btn.dataset.ris];
       download(
@@ -267,6 +322,7 @@ function appendResults() {
   icons();
 }
 function results(question, plan, hits, additional, failures, sampleFailed) {
+  searchGroups = plan.groups;
   papers = byVolume(hits);
   gulf = byVolume(additional);
   shown = 0;
@@ -450,11 +506,12 @@ $("#save").onclick = () =>
     "eArchive-search-" + release?.version + ".json",
     "application/json",
   );
-function ask(s) {
+function ask(s, remember = true) {
   s = s.trim().slice(0, 300);
   if (!s) return;
+  if (remember) recentQueries.record(s);
   $("#query").value = s;
-  // Only explicit deep links carry a query. Never add typed questions to history.
+  // Only explicit deep links carry a query. Keep typed questions out of the URL.
   if (
     location.hash &&
     new URLSearchParams(location.hash.slice(1)).get("q") !== s
@@ -475,7 +532,7 @@ setup().catch(() => {
 });
 function openQuery() {
   const s = new URLSearchParams(location.hash.slice(1)).get("q");
-  if (s) ask(s);
+  if (s) ask(s, false);
 }
 window.addEventListener("hashchange", openQuery);
 openQuery();

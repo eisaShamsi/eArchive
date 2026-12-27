@@ -127,6 +127,16 @@ try {
     await page.locator(".pageHits").innerText(),
     /western side of the Khor al Madfaq/,
   );
+  await links.nth(1).locator("..").locator("button").click();
+  await page.waitForSelector("#pvNote mark");
+  assert.match(await page.innerText("#pvNote"), /الكلم/);
+  await page.click("#pvClose");
+  await page.click("#close");
+  await cards.filter({ hasText: "IOR/R/15/4/3" }).locator(".item").click();
+  await page.locator('.pageHits li:has(a[href*="0x00008b"]) button').click();
+  await page.waitForSelector("#pvInk:not([hidden]) .pvCurrent");
+  assert.equal(await page.locator(".pvMark").count(), 2);
+  await page.click("#pvClose");
   await page.click("#close");
   await page.click("#editMeaning");
   assert.ok((await page.inputValue("#synonyms")).includes("Khor Midfaq"));

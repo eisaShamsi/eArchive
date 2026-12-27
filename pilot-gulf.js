@@ -1,5 +1,27 @@
 import { inScope } from "./pilot-search.js";
-import { indexedPages } from "./gulf-pages.js";
+import { indexedPages, maxPageMatches } from "./gulf-pages.js";
+
+// Several topic groups may resolve to the same spelling on one page.
+// Deduplicate overlapping aliases but retain distinct phrase lengths.
+function mergeOffsets(previous, passage) {
+  if (!passage.wordMatches && !previous?.wordMatches) return {};
+  const seen = new Map();
+  for (const match of [
+    ...(previous?.wordMatches || []),
+    ...(passage.wordMatches || []),
+  ])
+    seen.set(match.start + ":" + match.end, match);
+  return {
+    wordMatches: [...seen.values()]
+      .sort((a, b) => a.start - b.start || a.end - b.end)
+      .slice(0, maxPageMatches),
+    wordMatchesTruncated: Boolean(
+      previous?.wordMatchesTruncated ||
+      passage.wordMatchesTruncated ||
+      seen.size > maxPageMatches,
+    ),
+  };
+}
 
 // Keep the positional supplement separate from the image-level test corpus.
 // With multiple concepts, require that every group has a hit on the same folio.
@@ -18,6 +40,7 @@ export async function gulfSupplement(plan, signal) {
         [group.term, ...group.aliases],
         { from: plan.from, to: plan.to },
         signal,
+        true,
       ),
     ),
   );
@@ -39,6 +62,7 @@ export async function gulfSupplement(plan, signal) {
         if (plan.within && !inScope(v, { within: plan.within })) continue;
         matches.set(id, {
           ...p,
+          ...mergeOffsets(kept?.get(id), p),
           volume: v,
           labels: [...(kept?.get(id)?.labels || []), p.term],
         });

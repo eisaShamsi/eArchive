@@ -2310,3 +2310,26 @@ h1 {
 .pilotLink:hover {
   text-decoration: underline;
 }
+
+#preferences .previewOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.pageHits .folioPreview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin-block: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--line);
+}
+.pageHits .folioPreview img {
+  width: 100%;
+  height: min(48vh, 520px);
+  object-fit: contain;
+  display: block;
+}

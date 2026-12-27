@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0b3932" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src 'self' https://archive.org/metadata/ https://raw.githubusercontent.com/eisaShamsi/eArchive/layout-index/; img-src 'self' data: https://archive.org https://*.archive.org https://iiif.qdl.qa; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>البحث في نصوص الأرشيف | أرشيف عيسى</title>
     <link rel="icon" href="./search-mark.svg" />
@@ -199,6 +199,10 @@
         <button aria-label="إغلاق" id="close"><i data-lucide="x"></i></button>
       </div>
       <p id="summary"></p>
+      <p id="appVersion"></p>
+      <p>اضغط على نتيجة لمعاينة المصدر. يمكنك تغيير خيار «عرض المصدر داخل التطبيق» من
+        <a href="./#settings" target="_blank" rel="noopener noreferrer">التضبيطات</a>.
+        يظهر رابط الجهة الحافظة أسفل النافذة، ويعتمد توفر التنزيل على ما تتيحه تلك الجهة.</p>
       <h3>تفسير السؤال</h3>
       <p>
         تُقترح الأسماء من نسخ محلية مشتقة من
@@ -233,6 +237,18 @@
         وحقوقه قبل الاقتباس. يحفظ ملف RIS بيانات المادة وموضع الشاهد المتاح
         لاستيرادها في Zotero. يتضمن سجل البحث المُنزّل السؤال والخيارات والنتائج
         ومعرّف إصدار العينة.
+      </p>
+      <p>
+        يُحفظ آخر 40 عنوان بحث تختاره محلياً في هذا المتصفح. يمكنك حذف العناوين أو
+        إيقاف الحفظ من قائمة حقل البحث. لا تُحفظ الأسئلة الواردة من رابط مباشر
+        تلقائياً.
+      </p>
+      <h3>تأشير موضع البحث</h3>
+      <p>
+        عند معاينة المصدر أو اختيار «تأشير المواضع» يُحمَّل فهرس الإحداثيات للمادة من مستودع
+        الأرشيف، وقد تُحمّل صورة الصفحة من الجهة الحافظة. لا ترسل الأداة كلمات
+        البحث إلى تلك الخدمات. تُحدَّد إحداثيات الكلمات من القراءة الآلية وقد تخطئ.
+        إن غابت الإحداثيات، نعرض المقتطف أو رابط الصفحة المتاح.
       </p>
       <p>
         تجري المعالجة في متصفحك. يحتاج تحميل أجزاء الفهرس إلى الاتصال بالموقع.

@@ -360,6 +360,9 @@ export function setupIndexing() {
  <details class="paceHelp"><summary>كيف تُحسب السرعة وموعد الاكتمال؟</summary><p>لفهرس المكتبة البريطانية نحسب صافي السجلات المضافة خلال آخر 24 ساعة حسب الدفعات المنشورة. لا نحتسب إعادة نشر العدد نفسه زيادةً. التاريخ تقريبي بتوقيت الإمارات. يتوقف التقدير بعد يوم دون قياس جديد. لبقية الفهارس تظهر سرعة معالجة آخر دفعة مقاسة بالثانية أو الدقيقة. يشمل الاكتمال النطاق الموضّح فقط. لا نُقدّر موعدًا عند غياب الإجمالي أو عدم وجود فهرسة متدرّجة. قد تتكرر السجلات بين إجمالي المصدر ومجموعات الدول.</p></details>
  <section id="activity" aria-live="polite">جارٍ جلب حصيلة الفهرسة…</section>
  <div id="metrics"></div>
+ <details class="paceHelp"><summary>تغطية تأشير الكلمات في صور أرشيف الإنترنت</summary>
+ <p id="boxCounts" role="status"></p>
+ <p>نحسب الصورة إذا توفر موضع صالح لكلمة واحدة على الأقل. يشمل العدد صوراً خارج عيّنة البحث، وقد تغيب كلمات أو تخطئ قراءتها. لا تُحتسب المواضع سجلات جديدة. <a href="./research.html">البحث في النصوص</a></p></details>
  <details id="pressCoverage" class="paceHelp"><summary>تغطية أخبار المجتمع</summary><div></div></details>
  <div class="indexTools"><label>اسم المصدر أو البلد<input type="search" id="indexQuery" placeholder="المكتبة البريطانية، بومباي، الهند…"></label>
  <label>حالة المصدر<select id="indexMode"><option value="">كل الحالات</option>${Object.entries(
@@ -412,13 +415,50 @@ export function setupIndexing() {
       .join("");
     draw();
   }
+  async function positionCoverage() {
+    const label = $("#boxCounts");
+    for (const url of [
+      base.replace("/catalogues/", "/layout-index/") + "positions.json",
+      "./indices/pilot/locations.json",
+    ]) {
+      try {
+        const r = await fetch(url, {
+          credentials: "omit",
+          cache: "no-store",
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!r.ok) continue;
+        const index = await r.json();
+        if (
+          index.version !== 1 ||
+          !index.volumes ||
+          !Number.isSafeInteger(index.pages) ||
+          !Number.isSafeInteger(index.words)
+        )
+          continue;
+        label.textContent =
+          (url.startsWith(".") ? "النسخة المرفقة · " : "") +
+          fmt(Object.keys(index.volumes).length) +
+          " مادة · " +
+          fmt(index.pages) +
+          " صورة · " +
+          fmt(index.words) +
+          " موضع كلمة";
+        return;
+      } catch {}
+    }
+    label.textContent = "تعذّر تحميل إحصاء المواضع.";
+  }
   async function refresh() {
     if ($("#reloadIndex").disabled) return;
     $("#reloadIndex").disabled = true;
     $("#freshness").textContent = "جارٍ التحقق من آخر تحديث…";
     let failed = 0;
     const press = pressItems();
-    const activity = showActivity($("#activity"), activityBackup);
+    const activity = Promise.all([
+      showActivity($("#activity"), activityBackup),
+      positionCoverage(),
+    ]);
     try {
       if (!world.length)
         try {
