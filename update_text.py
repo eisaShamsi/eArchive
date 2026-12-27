@@ -1,9 +1,9 @@
 """Index TEI documents and public OCR by page, retaining only token postings."""
+import argparse
 import gzip
 import io
 import json
 import re
-import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 from update_catalogues import clean, fetch, pack, today, words
+import word_layout
 
 SHARDS = 128
 # One scheduled international batch, when Bombay has no pending volumes.
@@ -167,7 +168,79 @@ def pending_downloads(rows, cache, group, deadline):
             yield row, pending.pop(i)
 
 
-def run(out, data, cache=None, include_libraries=False):
+def layout_manifest(folder):
+    """Never start over when a sparse checkout fails or is incomplete."""
+    doc = json.loads((folder/'positions.json').read_text())
+    if doc.get("version") != 1 or not isinstance(doc.get("volumes"), dict):
+        raise ValueError("Unsupported layout manifest")
+    return doc["volumes"]
+
+
+def layout_backlog(meta, local, volumes, slot, limit=8):
+    """Rotate past restricted or broken scans without repeatedly trying a fixed prefix."""
+    seen = set(volumes)
+    pilot, older = [], []
+    manifest = Path("public/indices/pilot/manifest.json")
+    if manifest.exists():
+        for v in json.loads(manifest.read_text())["volumes"]:
+            key = v["id"]
+            if key not in seen and word_layout.KEY.fullmatch(key) and v.get('source') != 'frUS':
+                pilot.append((key, v["images"]))
+                seen.add(key)
+    for part in chain(meta["parts"], local["parts"]):
+        for row in part["volumes"]:
+            # Extra fields identify non-IA sources such as PDFs or diplomatic text.
+            if len(row) != 5 or row[0] == 'frUS':
+                continue
+            key = row[1]
+            if key not in seen and word_layout.KEY.fullmatch(key):
+                older.append((key, row[4]))
+                seen.add(key)
+    def rotate(rows, step):
+        offset = (slot * step) % max(len(rows), 1)
+        return rows[offset:] + rows[:offset]
+    # Prefer the interactive pilot but leave room for previously indexed books.
+    priority = max(limit-2, limit-len(older), 1)
+    first = rotate(pilot, priority)
+    rest = rotate(older, max(1, limit - min(len(first), priority)))
+    return (first[:priority] + rest + first[priority:])[:limit]
+
+
+def save_layout(folder, volumes, key, xml, pages):
+    if key in volumes:
+        return
+    try:
+        volumes[key] = word_layout.save(folder, key, xml, pages)
+    except Exception as err:
+        print('::warning::Skipped layout', key, type(err).__name__, flush=True)
+
+
+def retry_layout(folder):
+    """Optional, separate from text publication; never re-download this run's XML."""
+    volumes = layout_manifest(folder)
+    queue = json.loads((folder/'.layout-queue.json').read_text())
+    deadline = time.monotonic() + 150
+    size = 0
+    for key, count in queue[:8]:
+        if time.monotonic() + 1 >= deadline or size >= 120_000_000:
+            break
+        if key in volumes or not word_layout.KEY.fullmatch(key):
+            continue
+        time.sleep(1)
+        try:
+            xml = download(key, False)
+            if not xml:
+                continue
+            size += len(xml)
+            save_layout(folder, volumes, key, xml, count)
+            if key in volumes:
+                word_layout.store(folder, volumes)
+                print('Recovered layout', key, count, flush=True)
+        except Exception as err:
+            print('::warning::Deferred layout', key, type(err).__name__, flush=True)
+
+
+def run(out, data, cache=None, include_libraries=False, layout_dir=None):
     path=out/'text.json'
     meta=json.loads(path.read_text()) if path.exists() else {'parts':[], 'checked':{}}
     known={v[1] for part in meta['parts'] for v in part['volumes']}
@@ -175,6 +248,17 @@ def run(out, data, cache=None, include_libraries=False):
     local = json.loads(Path('local-ocr.json').read_text())
     known.update(v[1] for part in local['parts'] for v in part['volumes'])
     now=int(time.time())
+    layouts = None
+    if layout_dir is not None:
+        try:
+            layouts = layout_manifest(layout_dir)
+            # Snapshot old omissions before reading new XML. Do not stage this scratch file.
+            queue = [] if cache else layout_backlog(meta, local, layouts, now // 1200)
+            (layout_dir/'.layout-queue.json').write_text(
+                json.dumps([row for row in queue if row[0] in known]))
+        except Exception as err:
+            print('::warning::Layout checkout or backfill unavailable', type(err).__name__)
+    existing_layouts = len(layouts or {})
     queues=defaultdict(list)
     coverage = Counter(v[0] for part in meta['parts'] for v in part['volumes'])
     coverage.update(v[0] for p in local['parts'] for v in p['volumes'])
@@ -243,6 +327,8 @@ def run(out, data, cache=None, include_libraries=False):
                 if source=='frUS': pack(out/(key+'.bin'),pages)
                 volumes.append([source,key,title[:230],str(year)[:4],len(pages)])
                 size+=len(xml)
+                if layouts is not None and source != 'frUS':
+                    save_layout(layout_dir, layouts, key, xml, len(pages))
                 print(key,len(pages),flush=True)
             except Exception as e:
                 print('::warning::',key,str(e)[:160],flush=True)
@@ -259,16 +345,29 @@ def run(out, data, cache=None, include_libraries=False):
             meta['parts'].append(dict(name=name,volumes=volumes,updated=today(),shards=SHARDS))
     path.write_text(json.dumps(meta,ensure_ascii=False,indent=1)+'\n')
     if failed: print('Deferred for retry:',len(failed))
+    if layouts is not None and len(layouts) > existing_layouts:
+        try:
+            word_layout.store(layout_dir, layouts)
+            print('New volume layouts:', len(layouts) - existing_layouts)
+        except Exception as err:
+            print('::warning::Layout manifest write failed', type(err).__name__)
 
 
 if __name__=='__main__':
-    run(*(Path(p) for p in sys.argv[1:] if p != "--libraries"), include_libraries="--libraries" in sys.argv)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("data", type=Path)
+    parser.add_argument("cache", type=Path, nargs="?")
+    parser.add_argument("--libraries", action="store_true")
+    parser.add_argument("--layout-dir", type=Path)
+    args = parser.parse_args()
+    run(args.out, args.data, args.cache, args.libraries, args.layout_dir)
 
-    if "--libraries" in sys.argv:
+    if args.libraries:
         # The full-text workflow also publishes *.bin. News has an independent
         # refresh interval and must never block a completed OCR batch.
         try:
             from update_community import refresh
-            refresh(Path(sys.argv[1]))
+            refresh(args.out)
         except Exception as error:
             print("::warning::Press refresh deferred", type(error).__name__)
