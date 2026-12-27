@@ -88277,6 +88277,2715 @@
    ],
    "updated": "2026-12-27",
    "shards": 128
+  },
+  {
+   "name": "part-174",
+   "volumes": [
+    [
+     "digitallibraryindia",
+     "00bhagavatainkannada1stskandha_202003_821_F",
+     "00 Bhagavata In Kannada 1st Skandha",
+     "",
+     288
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1907_n056_feb",
+     "La belga sonorilo - Numero 056, Februaro (1907)",
+     "",
+     20
+    ],
+    [
+     "dulturk",
+     "bismarkhayathusu0001ba",
+     "Bismark : hayat- hususi ve siyasisi",
+     "1903",
+     374
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.1987.1.1",
+     "Gazette of Delhi, (2017)/58/8",
+     "1987",
+     5
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2023-10",
+     "Prime - October 2023",
+     "2023",
+     132
+    ],
+    [
+     "africanlibraries",
+     "afrikaansegedigt00afri",
+     "Afrikaanse gedigte, byeenfersameld uit wat in di laaste 30 jaar ferskyn is, 1876-1906",
+     "1906",
+     178
+    ],
+    [
+     "osulotbc",
+     "buhurdanfantezil008800",
+     "Buhurdan : fanteziler",
+     "1925",
+     88
+    ],
+    [
+     "libraryofcongress_southasia",
+     "dictionaryofengl00unse",
+     "A dictionary of the English and Malabar languages.",
+     "1786",
+     288
+    ],
+    [
+     "newspapers",
+     "00-tiempos-tandilenses",
+     "00 Tiempos Tandilenses",
+     "",
+     16
+    ],
+    [
+     "java-government-gazette-user-uploads",
+     "ddd_010247555_mpeg21",
+     "Java government gazette 26-09-1812",
+     "1812",
+     6
+    ],
+    [
+     "jcbportugalbrazil",
+     "annaesdacapitani00pinh",
+     "Annaes da capitania de S. Pedro",
+     "1819",
+     172
+    ],
+    [
+     "library_of_congress",
+     "100000clubpaperp00ring",
+     "The $100,000 club paper; a play for club women. One-act comedy",
+     "1918",
+     38
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2010-04-ar",
+     "Wings of Oman (Arabic edition) - April 2010",
+     "2010",
+     24
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761076898329",
+     "俗文化語言 / 呉昊著.",
+     "1994",
+     240
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4AESUP52RES_1886",
+     "Le Livre d'or du Salon de peinture et de sculpture : catalogue descriptif des oeuvres récompensées et des principales oeuvres hors concours. Huitième année.",
+     "1886",
+     162
+    ],
+    [
+     "kksu-ramtek-lib",
+     "AjUM_m-195-asthi-shuddhi-prayog-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 195 Asthi Shuddhi Prayog Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     9
+    ],
+    [
+     "digitallibraryindia",
+     "00kalatattvavivechanaragunathabhattaed.part2nandkishorsharmasampoorananduniversity_202003_901_Z",
+     "00 Kala Tattva Vivechana Ragunatha Bhatta Ed. Part 2 Nand Kishor Sharma Sampooranand University",
+     "",
+     308
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "BhairvashtotrShtnam58781418KaAlmira26Shlf3DevanagariTantra",
+     "Bhairva Ashtottara Shatanama_5878_1418_ka_Almira_26_Shlf_3_Devanagari -Tantra",
+     "",
+     5
+    ],
+    [
+     "bplarchindex",
+     "drawer-028-art-school-catalog-alabama-new-york",
+     "Drawer 028 Art School Catalog Alabama New York",
+     "",
+     917
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.08.15e",
+     "朝鮮日報 1920.08.15e",
+     "1920",
+     4
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.1987.7.20",
+     "Gazette of Delhi, (2017)/58/10",
+     "1987",
+     4
+    ],
+    [
+     "insurgencia-pmt",
+     "1979-revista-052",
+     "1979 - Insurgencia Popular 52 - Noviembre",
+     "1979",
+     16
+    ],
+    [
+     "newspapers",
+     "00000001_202309",
+     "Emancipación (CNT-FAI)",
+     "1937",
+     4
+    ],
+    [
+     "jcbargentina",
+     "apuentesparaunre00vill",
+     "Apuentes para un reforma de España, sin trastorno del gobierno monarquico, ni la religion.",
+     "1822",
+     84
+    ],
+    [
+     "nlmpublications",
+     "0074725.nlm.nih.gov",
+     "[John Shaw Billings centennial publications]",
+     "1965",
+     74
+    ],
+    [
+     "jcbperu",
+     "almanaqueperuano00pare",
+     "Almanaque peruano y guia de forasteros para el año bisiesto de 1820.",
+     "1819",
+     100
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2022-01",
+     "Caribbean Beat - January/February 2022 - No. 168",
+     "2022",
+     52
+    ],
+    [
+     "library_of_congress",
+     "1000assortedfact00hami",
+     "1000 assorted facts of choice information ..",
+     "1890",
+     184
+    ],
+    [
+     "jcburuguay",
+     "proclamaelgovern00mont",
+     "Proclama. El governador de Montevideo y comandante general de la Banda Oriental del Rio de La Plata a sus havitantes. : El Consejo Supremo de Regencia ha tenido á bien confiarme vuestra direccion con el mando de esta Plaza y sus d",
+     "1810",
+     12
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1827_00054",
+     "Diario de Pernambuco 1827 00054",
+     "1827",
+     4
+    ],
+    [
+     "jcbcolombia",
+     "enlacausacrimina00newg",
+     "En la causa criminal, que de oficio de la Real Justicia se há seguido contra Joseph Antonio Galan, : natural de Charalá, jurisdiccion del Socorro, y demas socios presos en ésta Real Carcel de Corthe .",
+     "1782",
+     16
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.1998.7.31",
+     "Gazette of Delhi, (2014)/56/11",
+     "1998",
+     20
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570914",
+     "Diario La Prensa 18570914",
+     "1857",
+     5
+    ],
+    [
+     "jcbfrench",
+     "adventuresoftele01fnel",
+     "The adventures of Telemachus, the son of Ulysses. By the Archbishop of Cambray. In French and English. The original carefully printed according to the best editions of France; and corrected by John Perrin. .",
+     "1787",
+     446
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "kitabdalailalkha00jizu",
+     "Kitab dala-il al-Khayrat wa shawareq al-Anwar",
+     "1464",
+     250
+    ],
+    [
+     "newspapers",
+     "000199-000009-013709122-1965-no-265",
+     "000199Советский Спорт Московский Выпуск 1965 № 265",
+     "",
+     7
+    ],
+    [
+     "mss-muslim-world",
+     "harris_060",
+     "Tašʻítā d-Yāwsep. ܬܫܥܝܬܐ ܕܝܘܣܦ",
+     "1886",
+     284
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0028",
+     "micro_IABDRC0001_0028",
+     "",
+     77
+    ],
+    [
+     "nz-beekeeping",
+     "1919_04_nzbkpr",
+     "NZ Beekeeper magazine - April 1919",
+     "1919",
+     20
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-02-17",
+     "20 Minutes Edition France 2012-02-17",
+     "2012",
+     24
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_14294928_000",
+     "Hadhā kitāb Tuḥfah-ʼi Vahbī Sünbülʹzade",
+     "1775",
+     108
+    ],
+    [
+     "library_of_congress",
+     "1000choicerecipe00mell",
+     "1000 choice recipes, mysteries and disclosures, touching every branch of business",
+     "1866",
+     120
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0013_d_1870",
+     "vadiya nambi caritra",
+     "",
+     24
+    ],
+    [
+     "Bali",
+     "aji-mas-ganda-pura-petak",
+     "Aji Mas Ganda Pura Petak",
+     "",
+     16
+    ],
+    [
+     "digitallibraryindia",
+     "01wonhyowebcollectedworksofkoreanbuddhism_391_m",
+     "01 Wonhyo Web Collected Works Of Korean Buddhism",
+     "",
+     370
+    ],
+    [
+     "corriere-della-somalia",
+     "1951.04.9-14",
+     "Il Corriere della Somalia del 9-14 aprile 1951",
+     "1951",
+     28
+    ],
+    [
+     "kingscollegelondon",
+     "b21291962",
+     "Mémoire sur le calcul des probabilités appliqué a la médecine [electronic resource]",
+     "1837",
+     140
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.1998.9.17",
+     "Gazette of Delhi, (2014)/56/12",
+     "1998",
+     12
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "the-potato-eaters-by-vincent-van-gogh-de-aardappeleters-van-vincent-van-gogh",
+     "The potato eaters by Vincent van Gogh = de aardappeleters van Vincent van Gogh",
+     "1993",
+     116
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110520_0062",
+     "Diario de Valencia 1911-05-20",
+     "1911",
+     4
+    ],
+    [
+     "ealmucollection",
+     "baishichangqingj04baij",
+     "Bai shi Changqing ji",
+     "1606",
+     132
+    ],
+    [
+     "newspapers",
+     "000199-000009-013710142-1968-no-182",
+     "Советский Спорт: Московский Выпуск 1968, № 182",
+     "",
+     8
+    ],
+    [
+     "nationalarchivesboston",
+     "charlesmagnusvlo00usci",
+     "Charles Magnus v. Louis Prang et al., USCC-MA, Oct. 1864",
+     "1864",
+     43
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol126no3julysep1997",
+     "Philippine Journal of Science",
+     "1997",
+     70
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1052656",
+     "Edison Patent 1052656",
+     "1909",
+     3
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1959-05-14-01",
+     "Government Gazette British Columbia - Part II Regulations (May 14, 1959)",
+     "1959",
+     148
+    ],
+    [
+     "library_of_congress",
+     "1000classicalcha00fris",
+     "1000 classical characters briefly described : being a concise account of every name of any importance connected with classical history",
+     "1901",
+     370
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1968-01-22",
+     "Vietnam Courier: January 22, 1968 (no. 147)",
+     "1968",
+     5
+    ],
+    [
+     "wwi-pamphlets",
+     "battleofsommefir00inbuch",
+     "The Battle of the Somme, first phase,by John Buchan.",
+     "",
+     156
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-DOCUMENTACION-008057",
+     "De Prins bezocht Aruba (24 januari 1950) - Documentacion Arubiana-Caribiana",
+     "1950",
+     1
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19330425",
+     "China Mail 1933-04-25",
+     "1933",
+     12
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofontari1883onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS",
+     "1883",
+     276
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_068",
+     "Boletín Histórico del Ejército Uruguay 068",
+     "",
+     106
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.1999.10.26",
+     "Gazette of Delhi, (2013)/11/12",
+     "1999",
+     8
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "1956homedecorato00sher",
+     "1956 home decorator and how-to-paint book : a service of your Sherwin-Williams dealer",
+     "1956",
+     44
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journaloffabiuss1862fabi",
+     "[Journal of the Fabius (Ship) on a whaling voyage, 1862 Oct 16-1865 Jan 24 ; Logbook of the California (Ship) on a whaling voyage, 1869-Dec 16-1871 Apr 23]",
+     "1862",
+     314
+    ],
+    [
+     "newspapers",
+     "000199-000009-013710142-1968-no-182_202608",
+     "Советский Спорт Московский Выпуск 1968 № 182",
+     "",
+     8
+    ],
+    [
+     "slmtradecatalogues",
+     "Barbee14330",
+     "Lawn furniture and cemetery goods : catalogue no. \"B\" 61 / Barbee Wire and Iron Works",
+     "1899",
+     104
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_061",
+     "Gazeta Krakowska. 1796, nr 61",
+     "1796",
+     8
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturalstat00unia",
+     "Agricultural statistics",
+     "1953",
+     770
+    ],
+    [
+     "library_of_congress",
+     "1000dollarsworth00bowm",
+     "1,000 [dollars] worth of useful information and valuable recipes",
+     "1857",
+     22
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-iv-nr.-61-16-ian.-1938",
+     "Romania Crestina Anul IV, Nr. 61, 16 Ian. 1938",
+     "",
+     4
+    ],
+    [
+     "Ila-thiell-letters",
+     "1952-08-21-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1952",
+     5
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti27stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1952",
+     "1952",
+     952
+    ],
+    [
+     "digitallibraryindia",
+     "02chinulwebcollectedworksofkoreanbuddhism_545_D",
+     "02 Chinul Web Collected Works Of Korean Buddhism",
+     "",
+     478
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_013_0604",
+     "هفته‌نامه نسیم جنوب، سال سیزدهم، شماره ۶۰۴، ۳۰ آبان ۱۳۸۹",
+     "2010",
+     8
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1952-1953",
+     "Report of the Governors of the University of Alberta 1952-53",
+     "1953",
+     90
+    ],
+    [
+     "californiastatelibrary",
+     "artgoutaug00unse",
+     "Art Gout Beaute (August 1928)",
+     "1928",
+     48
+    ],
+    [
+     "digitallibraryindia",
+     "02.encycreligethics.v2.artbun.hastings.selbie.1910.1_202003_973_f",
+     "02. Encyc Relig Ethics.v 2. Art Bun. Hastings. Selbie. 1910.[ 1]",
+     "",
+     933
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.1999.12.1",
+     "Gazette of Delhi, (2011)/6/18",
+     "1999",
+     1
+    ],
+    [
+     "kerala-archives",
+     "1745_Historia_Ecclesiae_Malabarica_Cum_Diamper",
+     "1745 Historia Ecclesiae Malabarica Cum Diamper",
+     "1745",
+     576
+    ],
+    [
+     "bulac",
+     "ARC.HOANG.100",
+     "Recueil factice: [Văn thơ Nôm 2]",
+     "1930",
+     185
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665904_mpeg21",
+     "Nieuwe Surinaamsche courant 16-08-1837",
+     "1837",
+     2
+    ],
+    [
+     "landsbokasafn",
+     "AEfiminningOlafs000432313v0Reyk",
+     "Æfiminning Ólafs Pjeturssonar dannebrogsmanns.",
+     "1854",
+     32
+    ],
+    [
+     "newspapers",
+     "000199-000009-013716132-1983-no-168",
+     "Советский Спорт Московский Выпуск 1983 № 168",
+     "",
+     4
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39565-1.pdf",
+     "Газета Слонімская, 36 (65) 1998",
+     "",
+     8
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-08-17",
+     "«Il Popolo Trentino» - 17 agosto 1946",
+     "1946",
+     2
+    ],
+    [
+     "sciencespo",
+     "2022-iepp-0011-avetian-vladimir",
+     "Essays in economics of discrimination and diversity",
+     "2022",
+     238
+    ],
+    [
+     "library_of_congress",
+     "1000favoritepres00john",
+     "1000 favorite prescriptionscontributed by 1000 physicians,",
+     "1923",
+     422
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20061001",
+     "HAMNET Bulletin 2006-10-01",
+     "2006",
+     5
+    ],
+    [
+     "opallibriantichi",
+     "image103TeatroOpal",
+     "Le Troiane (Lodovico Dolce)",
+     "1593",
+     129
+    ],
+    [
+     "ocul_govinfocommunity",
+     "analysisofregion00krue",
+     "An analysis of regional economic development in Ontario",
+     "1964",
+     240
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331978_mpeg21",
+     "De Curaçaosche courant 27-03-1847",
+     "1847",
+     4
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1248955",
+     "Vent'anni Unione uomini di Azione cattolica",
+     "1942",
+     31
+    ],
+    [
+     "YorkUniversity",
+     "1923atlasofworld00funk",
+     "1923 atlas of the world and gazetteer : containing new maps of the principal countries of the world and separate maps of each American state and territory, the Canadian provinces, etc. etc., accompained by individual indexes of ea",
+     "1923",
+     184
+    ],
+    [
+     "journal-bbra",
+     "jasb-volume-20-for-1897-98",
+     "Journal of the Bombay Branch of the Royal Asiatic Society, 20 - Issue 56",
+     "1898",
+     154
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2000.2.11",
+     "Gazette of Delhi, (2016)/75/46",
+     "2000",
+     15
+    ],
+    [
+     "dulhom",
+     "anatomicaltables01ches",
+     "Anatomical tables of the human body /",
+     "1796",
+     138
+    ],
+    [
+     "ncsulibraries",
+     "agromeck1913nort",
+     "Agromeck",
+     "1913",
+     302
+    ],
+    [
+     "newspapers",
+     "000199-000009-013716924-1985-no-249",
+     "Советский Спорт Московский Выпуск 1985 № 249",
+     "",
+     4
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1877",
+     "The Sydney Morning Herald 01-01-1877",
+     "1877",
+     8
+    ],
+    [
+     "carletonlibrary",
+     "carletoncovof1983carl",
+     "78th Convocation, Fall 1983",
+     "1983",
+     40
+    ],
+    [
+     "dulutl",
+     "anno199900rutg",
+     "Anno, 1999",
+     "1894",
+     68
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00394",
+     "Diário de Lisboa 1921-05-12: ano 1, n.º 31",
+     "1921",
+     8
+    ],
+    [
+     "library_of_congress",
+     "1000mixedquestio00lass",
+     "1000 mixed questions. The latest parlor game ..",
+     "1890",
+     32
+    ],
+    [
+     "pacifica",
+     "aprifolio89kpfkrich",
+     "KPFK folio",
+     "1960",
+     10
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv011p3donaldson",
+     "The polity of the Scottish church, 1560-1600",
+     "1955",
+     16
+    ],
+    [
+     "jcbargentinagazeta",
+     "gazetadebue0228181ram",
+     "Gazeta de Buenos-Ayres",
+     "1810",
+     8
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "annualreport00fiela",
+     "Annual report",
+     "2000",
+     68
+    ],
+    [
+     "digitallibraryindia",
+     "03hyujeongwebcollectedworksofkoreanbuddhism_488_l",
+     "03 Hyujeong Web Collected Works Of Korean Buddhism",
+     "",
+     414
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2000.7.15",
+     "Gazette of Delhi, (2011)/6/19",
+     "2000",
+     1
+    ],
+    [
+     "palestine-bulletin",
+     "plo-information-bulletin.1978-03-15",
+     "Palestine, PLO Information Bulletin: March 15, 1978 (vol. 4, no. 5)",
+     "1978",
+     15
+    ],
+    [
+     "johnmkellyrare",
+     "annalescatholiqu14pari",
+     "Annales catholiques : revue religieuse hebdomadaire de la France et de l'église",
+     "1871",
+     700
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd1120_004",
+     "Petition to His Most Gracious Majesty, George the Fifth, by the Grace of God of Great Britain, Ireland, and the British Dominions Beyond the Seas, King, Defender of the Faith, Emperor of India",
+     "",
+     2
+    ],
+    [
+     "newspapers",
+     "000199-000009-013718501-1990-no-55",
+     "Sovetsky Sport 1990 No. 55",
+     "",
+     4
+    ],
+    [
+     "fanfulla",
+     "fanfulla-1879-04-images",
+     "Fanfulla 1879-04",
+     "1879",
+     118
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.09.06",
+     "大眾報 (澳門) 1942.09.06",
+     "1942",
+     2
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-028",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     36
+    ],
+    [
+     "library_of_congress",
+     "1000onethebluebo00unse",
+     "1000 and One: The Blue Book of Non-Theatrical Films (1926)",
+     "1926",
+     142
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1895_021",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1895, nr 21",
+     "1895",
+     4
+    ],
+    [
+     "irishhistory",
+     "aspectsofirishqu1912broo",
+     "Aspects of the Irish question",
+     "1912",
+     272
+    ],
+    [
+     "usnavalwarcollege",
+     "generalinfor00unit",
+     "General Information Series (United States. Office of Naval Intelligence), No. III. Information from Abroad. Examples, Conclusions and Maxims of Modern Naval Tactics. General Information Series, No. IV. Information from Abroad. Pap",
+     "1884",
+     380
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "abhandlungenzur3189geol_0",
+     "Abhandlungen zur geologischen Specialkarte von Elsass-Lothringen",
+     "1875",
+     206
+    ],
+    [
+     "japan-times",
+     "japan-times-1866-05-11",
+     "The Japan Times 1866.05.11",
+     "1866",
+     8
+    ],
+    [
+     "smithsonian",
+     "1991festivalofam00fest",
+     "1991 Festival of American Folklife : June 28-July 1, July l4-July 7",
+     "1991",
+     142
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19341",
+     "El Deber. Edición N° 19341 de 29 de Diciembre de 2018.",
+     "2018",
+     24
+    ],
+    [
+     "bplill",
+     "adamsbenjaminrea00adam",
+     "[Adams, Benjamin, real estate record book] [manuscript], 1824-1841",
+     "1824",
+     86
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2001.10.1",
+     "Gazette of Delhi, (2017)/48/19",
+     "2001",
+     1
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungenders1384senc",
+     "Abhandlungen der Senckenbergischen Naturforschenden Gesellschaft",
+     "1854",
+     588
+    ],
+    [
+     "newspapers",
+     "000200-000018-ru-nlr-bibl-2035860",
+     "Alexandru Boldur Problema Basarabiei rus",
+     "",
+     56
+    ],
+    [
+     "newspaperarchive-egyptian-gazette",
+     "egyptian-gazette-1904-11-03",
+     "Egyptian Gazette (1904-11-03)",
+     "1904",
+     6
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1667",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 040-061, March 1981",
+     "1981",
+     60
+    ],
+    [
+     "thomasfisherarabic",
+     "aldurralmukhtarf00unse",
+     "al-Durr al-mukhtar fi sharh Tanwir al-absar li-Muhammad ibn Abd Allah Tamartashi al-Ghazzi, juz awwal",
+     "",
+     544
+    ],
+    [
+     "arabicislamicbookscollection",
+     "AlFurqan1",
+     "الفرقان في إبطال مقولة السنة قاضية على القرآن",
+     "",
+     307
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1872.06.03",
+     "申報 1872.06.03",
+     "1872",
+     4
+    ],
+    [
+     "library_of_congress",
+     "1000onethebluebo00unse_0",
+     "1000 and One: The Blue Book of Non-Theatrical Films (1927)",
+     "1927",
+     142
+    ],
+    [
+     "colonial-office-gb-publications",
+     "blue-book-british-guiana-1931",
+     "British Guiana Blue Book 1931; 1932",
+     "1933",
+     959
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "alba-l-1848-08_202306",
+     "Alba (L') 1848-08",
+     "1848",
+     116
+    ],
+    [
+     "jpn-brochures",
+     "11901-0409_202110",
+     "びゅう 東北DC",
+     "2021",
+     56
+    ],
+    [
+     "pakistan-first-constituent-assembly-debates",
+     "CAPD_VI_2",
+     "Constituent Assembly of Pakistan Debates - Vol VI - No. 2",
+     "1950",
+     16
+    ],
+    [
+     "british-india-and-burma",
+     "1913-jusii-v42",
+     "Journal of the United Service Institution of India Volume 42, 1913",
+     "1913",
+     689
+    ],
+    [
+     "minbao-archive",
+     "minbao-1945.11.08",
+     "民報 1945.11.08",
+     "1945",
+     2
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.10538",
+     "Finance And Revenue Accounts Of The Government Of India For The Year 1891-92",
+     "1893",
+     319
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2001.10.19",
+     "Gazette of Delhi, (2013)/11/11",
+     "2001",
+     20
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-89-134",
+     "Unclassified-FBIS Daily Report - Africa Sub-Sahara",
+     "1989",
+     25
+    ],
+    [
+     "newspapers",
+     "0003.57.01-stinecipher-junior-high-special-nov.-7-1928",
+     "The Celery Fed - Junior High Edition - Nov. 7, 1928",
+     "1928",
+     8
+    ],
+    [
+     "starr",
+     "chachitonggamcho088800",
+     "Chachi tonggam choryo sokpyon : kwon 1-8, 11-30",
+     "2025",
+     209
+    ],
+    [
+     "biblioteca-pieb",
+     "pieb_conocimiento_campesino_de_la_produccion_de_suelos_ayllus_de_qhorqa_qapaqhanaqa_y_aranzaya",
+     "Conocimiento campesino en la conservación de suelos : Ayllus de Qhorqa, Qapaqhanaqa y Aranzaya",
+     "2002",
+     167
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_160.5_A3_U515_1902",
+     "Report of the operations of the U.S. revenue steamer Nunivak on the Yukon river station, Alaska, 1899-1901",
+     "1902",
+     628
+    ],
+    [
+     "library_of_congress",
+     "1000onethebluebo00unse_1",
+     "1000 and One: The Blue Book of Non-Theatrical Films (1930)",
+     "1930",
+     158
+    ],
+    [
+     "lshtmlibrary",
+     "b21351855",
+     "The effects of arts, trades and professions and of civic states and habits of living on health and longevity [electronic resource] : with a particular reference to the trades and manufacturers of Leeds and suggestions for the remo",
+     "1831",
+     138
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1907_n057_mar",
+     "La belga sonorilo - Numero 057, Marto (1907)",
+     "",
+     16
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001932324-328797",
+     "皇清經解 一百七十八種,一千四百八卷 第8冊",
+     "1829",
+     78
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0028",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 28, 9 February 1978",
+     "1978",
+     74
+    ],
+    [
+     "madagascar-airlines-inflight",
+     "madagascar-airlines-prime-2023-11",
+     "Prime - November 2023",
+     "2023",
+     140
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2001.8.31",
+     "Gazette of Delhi, (2014)/56/13",
+     "2001",
+     26
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176909_1214",
+     "FBIS Daily Report: Near East & South Asia, Vol. V No. 129, 7 July 1987",
+     "1987",
+     64
+    ],
+    [
+     "newspapers",
+     "0003.57.02-stinecipher-junior-high-special-feb.-7-1929_20260609",
+     "The Celery Fed - Junior High Edition - Feb. 7, 1929",
+     "1929",
+     4
+    ],
+    [
+     "jcbmexicoincunables",
+     "doctrinachristia00juan",
+     "Doctrina christiana en la lengua guasteca co[n] la lengua castellana, : la guasteca correspondiente acada palabra: de guasteco: segun q[ue] se pudo tolerar en la frasis: de la lengua guasteca:",
+     "1571",
+     104
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-74217",
+     "Near East/North Africa Report No. 2020",
+     "1979",
+     68
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2010-04-en",
+     "Wings of Oman - April 2010",
+     "2010",
+     25
+    ],
+    [
+     "sindh-library",
+     "san2020-121",
+     "ڄاڻ (پاڪ ڪتاب قرآن مجيد مان ورتل)",
+     "2012",
+     240
+    ],
+    [
+     "library_of_congress",
+     "1000onethebluebo00unse_2",
+     "1000 and One: The Blue Book of Non-Theatrical Films (1935)",
+     "1935",
+     158
+    ],
+    [
+     "universityofglasgow",
+     "b21449491",
+     "A practical guide to the administration of anaesthetics [electronic resource]",
+     "1909",
+     246
+    ],
+    [
+     "canadianpamphlets",
+     "acttoamendprovis00qube",
+     "An Act to amend the provisions of the several acts relating to the incorporation of the city of Quebec",
+     "1870",
+     24
+    ],
+    [
+     "digitallibraryindia",
+     "04hwaomiwebcollectedworksofkoreanbuddhism_992_C",
+     "04 Hwaom I Web Collected Works Of Korean Buddhism",
+     "",
+     498
+    ],
+    [
+     "ubclibrary",
+     "accountofbattle00ligh",
+     "An account of the Battle of Chateauguay : being a lecture delivered at Ormstown, March, 8th, 1889",
+     "1859",
+     44
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1816-30_Dictionnaire_A767.12",
+     "Dictionnaire",
+     "1816",
+     570
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.08.16e",
+     "朝鮮日報 1920.08.16e",
+     "1920",
+     4
+    ],
+    [
+     "newspapers",
+     "00064190Images",
+     "00064190 Images",
+     "",
+     4
+    ],
+    [
+     "insurgencia-pmt",
+     "1979-revista-053",
+     "1979 - Insurgencia Popular 53 - Diciembre",
+     "1979",
+     20
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2022-03",
+     "Caribbean Beat - March/April 2022 - No. 169",
+     "2022",
+     52
+    ],
+    [
+     "nationallibraryofscotland",
+     "accountofmorganh00thom",
+     "An account of the Morgan Hospital, with a sketch of the Morgans of Dundee [i.e. John and Thomas Morgan], the scheme for the erection and endowment of the hospital, and the regulations for its government",
+     "1870",
+     82
+    ],
+    [
+     "duke_libraries",
+     "abilltobeentit00conf",
+     "A bill to be entitled \"An act to protect the Confederate States against frauds and to provide remedies against officers and employees of the government committing them.\"",
+     "1864",
+     8
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18840717",
+     "Victoria Daily Times (1884-07-17)",
+     "1884",
+     4
+    ],
+    [
+     "lincolncollection",
+     "7120090841227100haze",
+     "The twentieth presidential election",
+     "1864",
+     10
+    ],
+    [
+     "library_of_congress",
+     "1000pedagogicald00holc",
+     "1000 pedagogical dont's",
+     "1892",
+     72
+    ],
+    [
+     "uconn_libraries",
+     "accionparlamenta00pala",
+     "Acción parlamentaria del diputado socialista Alfredo L. Palacios. Mayo 1912-abril 1913",
+     "1913",
+     210
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-96-177.2",
+     "Bosnia: Civil Implementation of the Peace Agreement (96-177, v2, January 12, 1998)",
+     "1998",
+     35
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1827_00055",
+     "Diario de Pernambuco 1827 00055",
+     "1827",
+     4
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1899-04-15_N_28",
+     "Caras y Caretas (Buenos Aires) 28",
+     "1899",
+     28
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-02-20",
+     "20 Minutes Edition France 2012-02-20",
+     "2012",
+     16
+    ],
+    [
+     "newspapers",
+     "0009-interlink-headline-news",
+     "0009 Interlink Headline News",
+     "",
+     53
+    ],
+    [
+     "library_of_congress",
+     "1000questionsina00mori",
+     "1,000 questions in arithmetic, grammar, geography, geometry, history, spelling, and drawing",
+     "1893",
+     166
+    ],
+    [
+     "nz-beekeeping",
+     "1919_05_nzbkpr",
+     "NZ Beekeeper magazine - May 1919",
+     "1919",
+     20
+    ],
+    [
+     "corriere-della-somalia",
+     "1951.05.14-19",
+     "Il Corriere della Somalia del 14-19 maggio 1951",
+     "1951",
+     26
+    ],
+    [
+     "indic-manuscripts",
+     "02chinulweb_202002",
+     "02 Chinul Web",
+     "",
+     478
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110521_0063",
+     "Diario de Valencia 1911-05-21",
+     "1911",
+     4
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol126no4octdec1997",
+     "Philippine Journal of Science",
+     "1997",
+     93
+    ],
+    [
+     "palmleafmanuscripts",
+     "rasburmese42",
+     "[Untitled Burmese manual on meditation]",
+     "1819",
+     22
+    ],
+    [
+     "library_of_congress",
+     "1000waysof1000te00maso",
+     "1000 ways of 1000 teachers;",
+     "1882",
+     234
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1968-01-29",
+     "Vietnam Courier: January 29, 1968 (no. 148)",
+     "1968",
+     5
+    ],
+    [
+     "biblioteca-pentru-toti",
+     "0105-vasile-alecsandri-fintana-blanduziei-1973",
+     "0105 Fîntana Blanduziei",
+     "",
+     546
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-114114-512",
+     "Le délire chronique, son évolution. Etude clinique",
+     "1883",
+     146
+    ],
+    [
+     "digitallibraryindia",
+     "05hwaomiiwebcollectedworksofkoreanbuddhism_9_b",
+     "05 Hwaom II Web Collected Works Of Korean Buddhism",
+     "",
+     630
+    ],
+    [
+     "cardiffuniversitycollection",
+     "arg125",
+     "Edward Thomas, Household Poems: [2 Merfyn], 1-7 Apr 1916",
+     "1916",
+     1
+    ],
+    [
+     "indian-muslim-library",
+     "islam-in-south-asia",
+     "Islam In South Asia: A Short History",
+     "2008",
+     535
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19330503",
+     "China Mail 1933-05-03",
+     "1933",
+     12
+    ],
+    [
+     "japaneserarebooks",
+     "gazusaiydan12shib",
+     "Gazu saiyū dan",
+     "1803",
+     52
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2006.1.12",
+     "Gazette of Delhi, (2013)/11/10",
+     "2006",
+     5
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_069",
+     "Boletín Histórico del Ejército Uruguay 069",
+     "",
+     152
+    ],
+    [
+     "bplmanuscriptcatalog",
+     "ms-123.-worcester-to-zygman",
+     "123 Worcester-Zygman",
+     "",
+     2002
+    ],
+    [
+     "unroralhistory",
+     "BurtonCarlene",
+     "Blocking the Stewart Experience Out: An Interview with Carlene Burton",
+     "2017",
+     12
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_062",
+     "Gazeta Krakowska. 1796, nr 62",
+     "1796",
+     9
+    ],
+    [
+     "californiastatearchives",
+     "car_000330",
+     "CA State Photographic Album 11",
+     "1930",
+     306
+    ],
+    [
+     "library_of_congress",
+     "1001essaysubject00lean",
+     "1001 essay subjects",
+     "1890",
+     40
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "BSG_BSG_2006_01_191_F3BIS_6",
+     "Règlement de la bibliothèque arrêté en 1849 par le ministre de l'Instruction publique.",
+     "1849",
+     8
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-iv-nr.-62-23-ianuarie-1938",
+     "Romania Crestina Anul IV, Nr. 62, 23 Ianuarie 1938",
+     "",
+     4
+    ],
+    [
+     "pub_foreign-relations-of-the-united-states",
+     "foreignrelations0002unit_y4o3",
+     "Foreign relations of the United States",
+     "1861",
+     598
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_013_0605",
+     "هفته‌نامه نسیم جنوب، سال سیزدهم، شماره ۶۰۵، ۷ آذر ۱۳۸۹",
+     "2010",
+     8
+    ],
+    [
+     "digitallibraryindia",
+     "06.encycreligethics.v6.fichyk.hastings.selbie.gray.1914.1_202003_346_x",
+     "06. Encyc Relig Ethics.v 6. Fic Hyk. Hastings. Selbie. Gray. 1914.[ 1]",
+     "",
+     921
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_11547174_000",
+     "[Luḥot Alfonso]",
+     "1500",
+     24
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "a-amazonia-brasileira-em-foco-no-08",
+     "A Amazônia Brasileira em foco nº 08",
+     "1973",
+     101
+    ],
+    [
+     "bplscarwm",
+     "billsubmittedtoc00poor",
+     "Bill submitted to Col. Enoch Poor for supplies [manuscript]",
+     "1775",
+     2
+    ],
+    [
+     "persian-literature-gems",
+     "61fb8656-fe8a-4777-ab30-8649c1b9df34",
+     "خلاصه طلایی پاتولوژی2",
+     "",
+     188
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39566-1.pdf",
+     "Газета Слонімская, 37 (66) 1998",
+     "",
+     8
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665905_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 16-08-1837",
+     "1837",
+     2
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "1881therionews13",
+     "The Rio News",
+     "1881",
+     8
+    ],
+    [
+     "library_of_congress",
+     "1001filmsarefere00unse",
+     "1001 Films: A reference book for non-theatrical film users (1920)",
+     "1920",
+     158
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20061105",
+     "HAMNET Bulletin 2006-11-05",
+     "2006",
+     5
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010331979_mpeg21",
+     "De Curaçaosche courant 01-04-1847",
+     "1847",
+     4
+    ],
+    [
+     "kashijangamwadimath",
+     "AcGs_shri-shankara-ananda-giri-guruvara-charitra-by-chandra-shekharanand-giri-swamy-t",
+     "Shri Shankara Ananda Giri Guruvara Charitra By Chandra Shekharanand Giri Swamy Telugu Jangamwadi Math Collection",
+     "",
+     516
+    ],
+    [
+     "cubannationallibrarycollections",
+     "bc1982198202",
+     "Bibliografía Cubana 1982. Número 2. Marzo-Abril",
+     "1983",
+     198
+    ],
+    [
+     "africanlibraries",
+     "afrikaansespraak00boum",
+     "Afrikaanse spraakkuns",
+     "1925",
+     244
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-104406-361",
+     "Tārīkh-i Chelebīʹzādah ..",
+     "1153",
+     336
+    ],
+    [
+     "journal-bbra",
+     "jasb-volume-20-for-1899",
+     "Journal of the Bombay Branch of the Royal Asiatic Society, 20 - Issue 57",
+     "1899",
+     159
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_01_05_1957",
+     "The Australian Women's Weekly 01-05-1957",
+     "1957",
+     80
+    ],
+    [
+     "osulotbc",
+     "bykadamlarserisi008800",
+     "Büyük adamlar serisi",
+     "1927",
+     502
+    ],
+    [
+     "libraryofcongress_southasia",
+     "dictionaryoftelo00camp",
+     "A dictionary of the Teloogoo language, commonly termed the Gentoo, peculiar to the Hindoos of the north eastern provinces of the Indian Peninsula.",
+     "1821",
+     624
+    ],
+    [
+     "dulturk",
+     "buyukharb19141910003tu",
+     "Büyük Harb 1914-1918",
+     "1925",
+     368
+    ],
+    [
+     "library_of_congress",
+     "1001householdhin00hols",
+     "1001 household hints",
+     "1910",
+     220
+    ],
+    [
+     "statelibraryofqueensland",
+     "BookOfRulesForTheGuidanceOfEmployeesInTheServiceOfTheCommissionerForRailways",
+     "Book Of Rules For The Guidance Of Employees In The Service Of The Commissioner For Railways",
+     "1917",
+     198
+    ],
+    [
+     "the-portugal-news-user-uploads",
+     "The_Portugal_News-1033",
+     "The Portugal News - Issue 1033",
+     "2009",
+     56
+    ],
+    [
+     "digitallibraryindia",
+     "06doctrinaltreatiseswebcollectedworksofkoreanbuddhism_621_P",
+     "06 Doctrinal+ Treatises Web Collected Works Of Korean Buddhism",
+     "",
+     574
+    ],
+    [
+     "jcbportugalbrazil",
+     "annaesdacapitani01pinh",
+     "Annaes da capitania de S. Pedro",
+     "1819",
+     144
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-and-daily-evening-advertiser_1794-07-22_1",
+     "Gazette of the United States and daily evening advertiser. - 1794-07-22, 1 edition",
+     "1794",
+     4
+    ],
+    [
+     "digitallibraryindia",
+     "06.encycreligethics.v6.fichyk.hastings.selbie.gray.1914.1_202003_925_Z",
+     "06. Encyc Relig Ethics.v 6. Fic Hyk. Hastings. Selbie. Gray. 1914.[ 1]",
+     "",
+     921
+    ],
+    [
+     "tari-library-japanese-colonial-era-books",
+     "tari-scholars-123456789-24885",
+     "臺中之內地種米",
+     "1926",
+     19
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761076898337",
+     "俗文化語言 / 呉昊著.",
+     "1994",
+     248
+    ],
+    [
+     "jerusalem-dawn",
+     "jerusalem-palestinian-weekly.1983-06-24",
+     "Al Fajr – Jerusalem Palestinian Weekly: June 24, 1983 (no. 164)",
+     "1983",
+     15
+    ],
+    [
+     "kksu-ramtek-lib",
+     "ajWW_m-1954-shradh-ganapati-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 1954 Shradh Ganapati Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     87
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4AESUP52RES_1887",
+     "Le Livre d'or du Salon de peinture et de sculpture : catalogue descriptif des oeuvres récompensées et des principales oeuvres hors concours. Neuvième année.",
+     "1887",
+     156
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1942.09.07",
+     "大眾報 (澳門) 1942.09.07",
+     "1942",
+     2
+    ],
+    [
+     "newspapers",
+     "001-the-north-adams-advocate-1923_202512",
+     "The North Adams Advocate 1923",
+     "1923",
+     226
+    ],
+    [
+     "bplarchindex",
+     "drawer-029-arts-school-catalog-north-carolina-wyoming-foreign-countries",
+     "Drawer 029 Arts School Catalog North Carolina Wyoming Foreign Countries",
+     "",
+     819
+    ],
+    [
+     "dharmarthtrustjkcollectionbyegangotri",
+     "BhaktiVinod6135Alm27Shlf4Bhakti",
+     "Bhakti Vinod 6135 Alm 27 Shlf 4 Bhakti",
+     "",
+     1626
+    ],
+    [
+     "gazeta-samborska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002003_1895_022",
+     "Gazeta Samborska : dwutygodnik poświęcony sprawom miasta i obwodu. 1895, nr 22",
+     "1895",
+     4
+    ],
+    [
+     "library_of_congress",
+     "1001questionsans00hath",
+     "1001 questions and answers on the theory and practice of teaching",
+     "1886",
+     120
+    ],
+    [
+     "jcbargentina",
+     "arancelgeneralde00rode",
+     "Arancel general de los derechos de los oficiales de esta real audiencia, de los jueces ordinarios, abogados, y escribanos publicos, y reales de provincia, medidores y tasadores, y de las visitas y examenes del proto-medicato de es",
+     "1787",
+     66
+    ],
+    [
+     "nlmpublications",
+     "0074770.nlm.nih.gov",
+     "Some recent paperback books on health and medical sciences",
+     "1963",
+     24
+    ],
+    [
+     "digitallibraryindia",
+     "06kssayingsoflalleshwari_202003_29_N",
+     "06ks Sayings Of Lalleshwari",
+     "",
+     233
+    ],
+    [
+     "jcbperu",
+     "almanaqueperuano00pare_0",
+     "Almanaque peruano y guia de forasteros para el año de 1819.",
+     "1818",
+     102
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2007.11.18",
+     "Gazette of Delhi, (2013)/51/212",
+     "2007",
+     2
+    ],
+    [
+     "jcbhaiti",
+     "adresselassemble00asse",
+     "Adresse à l'Assemblée nationale,",
+     "1791",
+     12
+    ],
+    [
+     "el-deber-user-uploads",
+     "eldeber-19342",
+     "El Deber. Edición N° 19342 de 30 de Diciembre de 2018.",
+     "2018",
+     28
+    ],
+    [
+     "jcbchile",
+     "alpublicoelensay00cons",
+     "Al publico. : El ensayo que ha hecho .",
+     "1829",
+     4
+    ],
+    [
+     "newsletter-bulletin-de-l-institut-d-egypte",
+     "BIE36-1",
+     "Vol 36 Fasc. 1: Bulletin de l'Institut d'Egypte (1953-1954)",
+     "1955",
+     183
+    ],
+    [
+     "newspapers",
+     "0010-interlink-headline-news",
+     "0010 Interlink Headline News",
+     "",
+     48
+    ],
+    [
+     "jcburuguay",
+     "proclamaelgovern00mont_0",
+     "Proclama. El governador de Montevideo a los havitantes de Buenos-Ayres. En el momento de mi arribo á estas costas supe vuestra lastimosa situacion, y he sentido con vosotros el peso de vuestra desgracia. .",
+     "1810",
+     12
+    ],
+    [
+     "jcbcolombia",
+     "esposiciondeloss00bogo",
+     "Esposicion de los sentimientos de los funcionarios publicos asi nacionales como departametales y municipales, y demas habitantes de la ciudad de Bogota, hecha para ser presentada al libertador presidente de la republica",
+     "1827",
+     24
+    ],
+    [
+     "library_of_congress",
+     "1001questionsans01hath",
+     "1001 questions and answers on general history",
+     "1896",
+     150
+    ],
+    [
+     "jcbfrench",
+     "adventuresoftele02fnel_0",
+     "The adventures of Telemachus, the son of Ulysses. By the Archbishop of Cambray. In French and English. The original carefully printed according to the best editions of France; and corrected by John Perrin. .",
+     "1787",
+     378
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1851.01.26",
+     "North China Herald 1851.01.26",
+     "1851",
+     4
+    ],
+    [
+     "jcbindigenous",
+     "artedelalenguaay02torr",
+     "Arte de la lengua aymara.",
+     "1616",
+     208
+    ],
+    [
+     "arabicmanuscriptsbyu",
+     "kitabulmassabih00qutb",
+     "Kitabuʻl Massabih",
+     "1488",
+     162
+    ],
+    [
+     "muslim-world-manuscripts",
+     "ldpd_14566257_000",
+     "[Khordah Avesta]",
+     "1726",
+     358
+    ],
+    [
+     "digitallibraryindia",
+     "07.encycreligethics.v7.hymlib.hastings.selbie.gray.1915.1_202003_461_w",
+     "07. Encyc Relig Ethics.v 7. Hym Lib. Hastings. Selbie. Gray. 1915.[ 1]",
+     "",
+     865
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "alba-l-1848-09_202306",
+     "Alba (L') 1848-09",
+     "1848",
+     100
+    ],
+    [
+     "mss-muslim-world",
+     "harris_066",
+     "Dīvān. [ديوان]",
+     "1592",
+     450
+    ],
+    [
+     "buddhist-sanskrit-manuscripts",
+     "micro_IABDRC0001_0029",
+     "micro_IABDRC0001_0029",
+     "",
+     75
+    ],
+    [
+     "taiwan-panorama",
+     "taiwan-panorama-2007-05",
+     "Taiwan Panorama 台灣光華 - May 2007 - Vol. 32 No. 5",
+     "2007",
+     127
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1868",
+     "Giornale di Udine_1868-01-01",
+     "1868",
+     4
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0013_d_1961",
+     "sugriva viyajamu",
+     "",
+     21
+    ],
+    [
+     "vangoghmuseumlibrary",
+     "van-gogh-a-literary-mind",
+     "Van Gogh A Literary Mind",
+     "2009",
+     266
+    ],
+    [
+     "library_of_congress",
+     "1001questionsans02hath",
+     "1001 questions and answers on general history",
+     "1888",
+     128
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-103140-201",
+     "Exposé de la réforme de l'islamisme commencée au IIIème siècle de l'hégire par Abou-ʹl-Hasan Ali el-Ashʻari et continuée par son école : avec des extraits du texte arabe d'Ibn Asâkir",
+     "1878",
+     176
+    ],
+    [
+     "gazette-d-utrecht-utrechtsche-courant-user-uploads",
+     "ddd_010244520_mpeg21",
+     "Gazette d'Utrecht = Utrechtsche courant 10-04-1811",
+     "1811",
+     2
+    ],
+    [
+     "kingscollegelondon",
+     "b21291974_0001",
+     "Des maladies mentales [electronic resource] : considérées sous les rapports médical, hygiénique et médico-légal",
+     "1838",
+     710
+    ],
+    [
+     "ealmucollection",
+     "baishichangqingj05baij",
+     "Bai shi Changqing ji",
+     "1606",
+     108
+    ],
+    [
+     "bibliotheques-ecole-normale-superieure",
+     "ENS01_AB_00028",
+     "Registre d'emprunts des élèves. 1879-1880",
+     "",
+     576
+    ],
+    [
+     "la-belga-sonorilo-user-uploads",
+     "LaBelgaSonorilo_1907_n058_mar",
+     "La belga sonorilo - Numero 058, Marto (1907)",
+     "",
+     20
+    ],
+    [
+     "java-government-gazette-user-uploads",
+     "ddd_010247556_mpeg21",
+     "Java government gazette 29-09-1812",
+     "1812",
+     2
+    ],
+    [
+     "nationalarchivesboston",
+     "davidbanksvcharl00usci",
+     "David Banks v. Charles P. Little, USCC-MA, May 1858",
+     "1858",
+     52
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1869",
+     "Giornale di Udine_1869-01-01",
+     "1869",
+     4
+    ],
+    [
+     "oman-air-inflight",
+     "oman-air-wings-of-oman-2010-05-ar",
+     "Wings of Oman (Arabic edition) - May 2010",
+     "2010",
+     24
+    ],
+    [
+     "edison-patent",
+     "edisonpatent1055524",
+     "Edison Patent 1055524",
+     "1911",
+     3
+    ],
+    [
+     "bcgazette",
+     "bc-gazette-2-1959-05-28-01",
+     "Government Gazette British Columbia - Part II Regulations (May 28, 1959)",
+     "1959",
+     122
+    ],
+    [
+     "library_of_congress",
+     "1001testsoffoods00wile",
+     "1001 tests of foods, beverages and toilet accessories, good and otherwise; why they are so",
+     "1916",
+     388
+    ],
+    [
+     "ontariovitalstats",
+     "provinceofontari1884onta",
+     "PROVINCE OF ONTARIO - VITAL STATISTICS",
+     "1884",
+     264
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1920.08.17e",
+     "朝鮮日報 1920.08.17e",
+     "1920",
+     3
+    ],
+    [
+     "aruba-guera",
+     "BNA-DIG-DOCUMENTACION-008058",
+     "Herdenking Boy Ecury I Amigoe (6 november 1989) - Documentacion Arubiana-Caribiana",
+     "1989",
+     1
+    ],
+    [
+     "wwi-pamphlets",
+     "battleofsommesec00inbuch",
+     "The Battle of the Somme, second phase /by John Buchan.",
+     "",
+     126
+    ],
+    [
+     "newbedfordfreemaritimelogbooksandjournals",
+     "journaloffleetwi1886flee",
+     "[Journal of the Fleetwing (Bark), out of San Francisco, Calif., mastered by Henry Martin Gifford and Charles F. Gifford on a whaling voyage, 1886 Dec 10-1887 Oct 5]",
+     "1886",
+     110
+    ],
+    [
+     "insurgencia-pmt",
+     "1980-revista-054",
+     "1980 - Insurgencia Popular 54 - Enero",
+     "1980",
+     16
+    ],
+    [
+     "digitallibraryindia",
+     "071gonganiwebcollectedworksofkoreanbuddhism_979_c",
+     "07 1 Gongan I Web Collected Works Of Korean Buddhism",
+     "",
+     680
+    ],
+    [
+     "digitallibraryindia",
+     "07.encycreligethics.v7.hymlib.hastings.selbie.gray.1915.1_202003_598_W",
+     "07. Encyc Relig Ethics.v 7. Hym Lib. Hastings. Selbie. Gray. 1915.[ 1]",
+     "",
+     865
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "1968paradeofhome00home",
+     "The 1968 parade of homes",
+     "1968",
+     96
+    ],
+    [
+     "caribbean-airlines-inflight",
+     "caribbean-airlines-caribbean-beat-2022-05",
+     "Caribbean Beat - May/June 2022 - No. 170",
+     "2022",
+     52
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2007.6.27",
+     "Gazette of Delhi, (2011)/86/1",
+     "2007",
+     15
+    ],
+    [
+     "slmtradecatalogues",
+     "Barns5001",
+     "H. Barns & Sons, general iron founders, Bartholomew Street Birmingham : original manufacturers of the improved patent cast iron kitchen furniture in all its branches : Box, flanch, portable & new pattern coffee mills, cast lath & ",
+     "1822",
+     96
+    ],
+    [
+     "deliatimes",
+     "DET_19250326",
+     "Delia Times (1925-03-26)",
+     "1925",
+     8
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1870",
+     "Giornale di Udine_1870-01-01",
+     "1870",
+     4
+    ],
+    [
+     "usda-agriculturalstatistics",
+     "agriculturalstat00unib",
+     "Agricultural statistics",
+     "1954",
+     606
+    ],
+    [
+     "library_of_congress",
+     "1001testsoffoods01wile",
+     "1001 tests of foods, beverages and toilet accessories, good and otherwise; why they are so;",
+     "1914",
+     294
+    ],
+    [
+     "Ila-thiell-letters",
+     "1952-08-30-robert-e.-weslock",
+     "Letter written to Miss Ila Thiel from Robert E. Weslock",
+     "1952",
+     7
+    ],
+    [
+     "kerala-archives",
+     "1772AlphabetumGrandonicoMalabaricum",
+     "1772 Alphabetum Grandonico Malabaricum",
+     "1772",
+     157
+    ],
+    [
+     "digitallibraryindia",
+     "072gonganiiwebcollectedworksofkoreanbuddhism_542_c",
+     "07 2 Gongan II Web Collected Works Of Korean Buddhism",
+     "",
+     322
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20110718_metro_br_metro-rio",
+     "Metro Brazil - Metro Rio de Janeiro - 2011-07-18",
+     "2011",
+     16
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18570915",
+     "Diario La Prensa 18570915",
+     "1857",
+     5
+    ],
+    [
+     "bankofcanadastats",
+     "statisticalsumma1959bank",
+     "Statistical summary, 1959",
+     "1959",
+     788
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2007.9.10",
+     "Gazette of Delhi, (2014)/86/12",
+     "2007",
+     3
+    ],
+    [
+     "university_of_alberta_archives",
+     "albertauniversit00univ-1953-1954",
+     "Report of the Governors of the University of Alberta 1953-54",
+     "1954",
+     106
+    ],
+    [
+     "20-minutes-edition-france",
+     "20-minutes-edition-france-2012-02-21",
+     "20 Minutes Edition France 2012-02-21",
+     "2012",
+     16
+    ],
+    [
+     "californiastatelibrary",
+     "artgoutaug1923unse",
+     "Art Gout Beaute (August 1923)",
+     "1923",
+     32
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "287.8_j12",
+     "A. M. E. Layman",
+     "1920",
+     12
+    ],
+    [
+     "state_library_mass",
+     "1stto8thannualre00mass_1",
+     "1st to 8th Annual Report of Commissioners on Inland Fisheries and Game of Massachusetts (1866-73)",
+     "",
+     764
+    ],
+    [
+     "nz-beekeeping",
+     "1919_06_nzbkpr",
+     "NZ Beekeeper magazine - June 1919",
+     "1919",
+     23
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1872",
+     "Giornale di Udine_1872-01-01",
+     "1872",
+     4
+    ],
+    [
+     "bulac",
+     "ARC.HOANG.101",
+     "國音賦 Quốc âm phú",
+     "1943",
+     105
+    ],
+    [
+     "canadastatsreview",
+     "canadianstatisti28stat",
+     "CANADIAN STATISTICAL REVIEW, January- December 1953",
+     "1953",
+     1056
+    ],
+    [
+     "library_of_congress",
+     "100americandawno00shof",
+     "100% American; the dawn of straight thinking",
+     "1920",
+     180
+    ],
+    [
+     "corriere-della-somalia",
+     "1951.05.2-5",
+     "Il Corriere della Somalia del 2-5 maggio 1951",
+     "1951",
+     16
+    ],
+    [
+     "landsbokasafn",
+     "AEfiMinningPrest000020926v0ArniReyk",
+     "Æviminning",
+     "1831",
+     24
+    ],
+    [
+     "sciencespo",
+     "2022-iepp-0012-richter-friederike",
+     "Guns versus butter : the politics of attention in defence policy",
+     "2022",
+     309
+    ],
+    [
+     "giuseppe-grosso-library",
+     "brut.....-ma-bon",
+     "Brut... ma bon",
+     "1888",
+     51
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1946-08-18",
+     "«Il Popolo Trentino» - 18 agosto 1946",
+     "1946",
+     2
+    ],
+    [
+     "digitallibraryindia",
+     "08.encycreligethics.v8.lifdmul..hastings.selbie.gray.1916.1_202003_368_q",
+     "08. Encyc Relig Ethics.v 8. Lif D Mul.. Hastings. Selbie. Gray. 1916.[ 1]",
+     "",
+     938
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19110522_0064",
+     "Diario de Valencia 1911-05-22",
+     "1911",
+     4
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1248998",
+     "Una tara ereditaria : novella",
+     "1938",
+     36
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2008.1.14",
+     "Gazette of Delhi, (2012)/63/17",
+     "2008",
+     2
+    ],
+    [
+     "ocul_govinfocommunity",
+     "analysisofstrike00neum",
+     "An analysis of strikes in Canadian manufacturing industries",
+     "1984",
+     90
+    ],
+    [
+     "vietnam-courier",
+     "vietnam-courier.1968-02-05",
+     "Vietnam Courier: February 5, 1968 (no. 149)",
+     "1968",
+     5
+    ],
+    [
+     "philippinejournalscience",
+     "pjs00317683vol127no1janmar1998",
+     "Philippine Journal of Science",
+     "1998",
+     82
+    ],
+    [
+     "opallibriantichi",
+     "image105TeatroOpal",
+     "Aristodemo (Carlo De' Dottori)",
+     "1657",
+     165
+    ],
+    [
+     "ncsulibraries",
+     "agromeck1914nort",
+     "Agromeck",
+     "1914",
+     334
+    ],
+    [
+     "library_of_congress",
+     "100dollarsignpri00john",
+     "$100[dollar sign] prize essays. How and what to grow in the South for northern markets",
+     "1890",
+     70
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1873",
+     "Giornale di Udine_1873-01-01",
+     "1873",
+     4
+    ],
+    [
+     "hongkongdaily",
+     "NPCM19330508",
+     "China Mail 1933-05-08",
+     "1933",
+     12
+    ],
+    [
+     "YorkUniversity",
+     "1923atlasofworld00funk_0",
+     "1923 atlas of the world and gazetteer : containing new maps of the principal countries of the world and separate maps of each American state and territory, the Canadian provinces, etc. etc., accompained by individual indexes of ea",
+     "1923",
+     184
+    ],
+    [
+     "dulhom",
+     "anatomiedescript1183cruv",
+     "Anatomie descriptive /",
+     "1834",
+     576
+    ],
+    [
+     "carletonlibrary",
+     "carletoncovof1984carl",
+     "80th Convocation, Fall 1984",
+     "1984",
+     44
+    ],
+    [
+     "scottishchurchhistorysociety",
+     "rschsv011p3macnab",
+     "The beginnings of lollardy in Scotland",
+     "1955",
+     8
+    ],
+    [
+     "boletin-historico-ejercito-uruguay",
+     "BoletinHistoricoEjercitoUruguay_070",
+     "Boletín Histórico del Ejército Uruguay 070",
+     "",
+     138
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2008.10.10",
+     "Gazette of Delhi, (2011)/81/24",
+     "2008",
+     2
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1796_069",
+     "Gazeta Krakowska. 1796, nr 69",
+     "1796",
+     8
+    ],
+    [
+     "dulutl",
+     "annodomini2000or00voge",
+     "Anno domini 2000 : or, Woman's destiny",
+     "1889",
+     352
+    ],
+    [
+     "pacifica",
+     "audiocatalogaudi1976pacirich",
+     "Audiocatalog: audio reels and cassettes",
+     "",
+     64
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1874",
+     "Giornale di Udine_1874-01-01",
+     "1874",
+     4
+    ],
+    [
+     "romania-crestina-user-uploads",
+     "romania-crestina-anul-iv-nr.-63-30-ianuarie-1938",
+     "Romania Crestina Anul IV, Nr. 63, 30 Ianuarie 1938",
+     "",
+     4
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "annualreport00fielb",
+     "Annual report",
+     "2000",
+     56
+    ],
+    [
+     "johnmkellyrare",
+     "annalescatholiqu15pari",
+     "Annales catholiques : revue religieuse hebdomadaire de la France et de l'église",
+     "1871",
+     752
+    ],
+    [
+     "nasimjonoub-user-uploads",
+     "nasimjonoub_013_0606",
+     "هفته‌نامه نسیم جنوب، سال سیزدهم، شماره ۶۰۶، ۱۴ آذر ۱۳۸۹",
+     "2010",
+     8
+    ],
+    [
+     "library_of_congress",
+     "100greatbattleso01krem",
+     "100 great battles of the rebellion; a detailed account of regiments and batteries engaged--casualties, killed, wounded and missing, and the number of men in action in each regiment; also, all the battles of the revolution, war of ",
+     "1906",
+     374
+    ],
+    [
+     "nationalunionofwomenteachers",
+     "ucl_uwtd112_001",
+     "True Protection for Maternity and Childbirth",
+     "1937",
+     2
+    ],
+    [
+     "ns-reports",
+     "ns-reports_fbis-afr-95-029",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1995",
+     20
+    ],
+    [
+     "digitallibraryindia",
+     "08seondialogueswebcollectedworksofkoreanbuddhism_654_w",
+     "08 Seon Dialogues Web Collected Works Of Korean Buddhism",
+     "",
+     570
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010665906_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 17-08-1837",
+     "1837",
+     2
+    ],
+    [
+     "irishhistory",
+     "atlascyclopediao02joyc",
+     "Atlas and cyclopedia of Ireland",
+     "1900",
+     698
+    ],
+    [
+     "lbiarchives",
+     "alfredlinhardfam1318unse",
+     "Alfred Linhard Family Collection",
+     "",
+     7
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2008.10.11",
+     "Gazette of Delhi, (2011)/81/9",
+     "2008",
+     2
+    ],
+    [
+     "digitallibraryindia",
+     "08.encycreligethics.v8.lifdmul..hastings.selbie.gray.1916.1_202003_621_m",
+     "08. Encyc Relig Ethics.v 8. Lif D Mul.. Hastings. Selbie. Gray. 1916.[ 1]",
+     "",
+     938
+    ],
+    [
+     "fanfulla",
+     "fanfulla-1879-05-images",
+     "Fanfulla 1879-05",
+     "1879",
+     124
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "abhandlungenzur4190geol_0",
+     "Abhandlungen zur geologischen Specialkarte von Elsass-Lothringen",
+     "1875",
+     22
+    ],
+    [
+     "usnavalwarcollege",
+     "generalinformat1897unit",
+     "General Information Series (United States. Office of Naval Intelligence) Part 3. No. XVI. Information from Abroad. Notes on Naval Progress",
+     "1897",
+     128
+    ],
+    [
+     "gazeta-slonimskaya-user-uploads",
+     "kamunikat-39567-1.pdf",
+     "Газета Слонімская, 38 (67) 1998",
+     "",
+     12
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1875",
+     "Giornale di Udine_1875-01-01",
+     "1875",
+     4
+    ],
+    [
+     "smithsonian",
+     "1992festivalofam00fest",
+     "1992 Festival of American Folklife : June 25-June 29 ; July 2- July 5",
+     "1992",
+     150
+    ],
+    [
+     "bplill",
+     "addressbeforenew00sabi",
+     "An address before the New England Historic Genealogical Society, in the hall of the House of Representatives of Massachusetts, Tuesday, Sept. 13th, 1859. : The hundredth anniversary of the death of Major General James Wolfe, with ",
+     "1859",
+     114
+    ],
+    [
+     "library_of_congress",
+     "100henhowtogethe00wolv",
+     "$100 hen, how to get her",
+     "1912",
+     56
+    ],
+    [
+     "sarl-news",
+     "hamnetnews_20061203",
+     "HAMNET Bulletin 2006-12-03",
+     "2006",
+     4
+    ],
+    [
+     "star-of-mysore-newspaper-all-editions-user-uploads",
+     "starofmysore-newspaper-all-editions-22-06-2026",
+     "Star of Mysore Newspaper All Editions 22-06-2026",
+     "2026",
+     12
+    ],
+    [
+     "libraryofvirginia",
+     "1944ThePeanut",
+     "Peanut, The 1944",
+     "1944",
+     88
+    ],
+    [
+     "thomasfisherarabic",
+     "aldurralmukhtarf00unse_0",
+     "al-Durr al-mukhtar fi Sharh Tanwir al-absar",
+     "",
+     950
+    ],
+    [
+     "museumofcomparativezoology",
+     "abhandlungenders1431unse",
+     "Abhandlungen der Schweizerischen Paläontologischen Gesellschaft",
+     "1874",
+     36
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_01_1878",
+     "The Sydney Morning Herald 01-01-1878",
+     "1878",
+     8
+    ],
+    [
+     "toronto_public_library",
+     "actavictoriana36torouoft",
+     "Acta Victoriana, October 1912-June 1913",
+     "",
+     450
+    ],
+    [
+     "arabicislamicbookscollection",
+     "AlHubAlHaqiqi",
+     "الحب الحقيقي للنبي الكريم صلى الله عليه وسلم",
+     "",
+     16
+    ],
+    [
+     "gazetteofindia",
+     "delhi.egaz.2008.10.13",
+     "Gazette of Delhi, (2011)/16/4",
+     "2008",
+     2
+    ],
+    [
+     "newspapers",
+     "001_GiornaleUdine_01-01-1876",
+     "Giornale di Udine_1876-01-01",
+     "1876",
+     4
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05739.003.00395",
+     "Diário de Lisboa 1921-05-13: ano 1, n.º 32",
+     "1921",
+     8
+    ],
+    [
+     "mcgilluniversityarabiccalligraphy",
+     "McGillLibrary-rbsc_isl_arabic-calligraphy_020-19444",
+     "[Ḥadīth]",
+     "1201",
+     2
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176904_1668",
+     "FBIS Daily Report: Latin America, Tables of Contents, Vol. VI No. 062-083, April 1981",
+     "1981",
+     56
+    ],
+    [
+     "library_of_congress",
+     "100moneysavingco00grid",
+     "100 money-saving cottage cheese recipes, including 33 prize winners",
+     "1918",
+     32
+    ],
+    [
+     "jpn-brochures",
+     "11903-0409_202110",
+     "びゅう グランクラスの旅",
+     "2021",
+     12
+    ],
+    [
+     "colonial-office-gb-publications",
+     "blue-book-british-guiana-1936",
+     "British Guiana Blue Book 1936",
+     "1937",
+     485
+    ],
+    [
+     "digitallibraryindia",
+     "09.encycreligethics.v9.munphr.hastings.selbie.gray.1917.1_202003_183_C",
+     "09. Encyc Relig Ethics.v 9. Mun Phr. Hastings. Selbie. Gray. 1917.[ 1]",
+     "",
+     943
+    ]
+   ],
+   "updated": "2026-12-27",
+   "shards": 128
   }
  ],
  "checked": {
@@ -88938,6 +91647,88 @@
   "AlAhram1994EgyptArabic": 1798355599,
   "AlRai1998JordanArabic": 1798355599,
   "unl_ncdn_1937082101": 1798355599,
-  "AlJareedehAlRasmiyah1961JordanArabic": 1798355599
+  "AlJareedehAlRasmiyah1961JordanArabic": 1798355599,
+  "victoriadailytimes18840716": 1795850878,
+  "alpublicocomovoc00renc": 1795850878,
+  "01.encyreligethics.v1.aart.hastings.selbie.1908.1_202003_276_O": 1798356478,
+  "artedelalenguaay00torr": 1795850878,
+  "03.encycreligethics.v3.burcon.hastings.selbie.1910.1_202003_250_X": 1798356478,
+  "04.encycreligethics.v4.condram.hastings.selbie.1910.1_202003_120_u": 1798356478,
+  "04.encycreligethics.v4.condram.hastings.selbie.1910.1_202003_519_g": 1798356478,
+  "AlRai1999JordanArabic": 1798356478,
+  "ddd_010256643_mpeg21": 1798356478,
+  "0415073103encofphilosophy10vs_202003_611_x": 1798356478,
+  "ddd_010482811_mpeg21": 1798356478,
+  "delhi.egaz.2003.11.13": 1798356478,
+  "koten-2d700dc7-0bec-79ca-4dee-edb85afc5d3c": 1798356478,
+  "35.Jerome": 1798356478,
+  "05.encycreligethics.v5.dravfic.hastings.selbie.1912.1_202003_182_w": 1798356478,
+  "delhi.egaz.2003.3.10": 1798356478,
+  "CopticServiceBookdd": 1798356478,
+  "bdrc-W1FEMC030013": 1798356478,
+  "matsunami-cb2ec445-a687-31d5-2490-595b266f2e9f": 1798356478,
+  "populationsc18000029unit": 1798356478,
+  "log1206thomasperkins": 1798356478,
+  "micro_IA40242818_0034": 1798356478,
+  "1860-city-of-belleville-assessment-roll-samson-ward": 1798356478,
+  "05.encycreligethics.v5.dravfic.hastings.selbie.1912.1_202003_952_V": 1798356478,
+  "delhi.egaz.2005.4.27": 1798356478,
+  "ms-501-full": 1798356478,
+  "128a.-una-libera-e-potente-giornata-di-studi-sul-risorgimento-siciliano-1820-1861": 1798356478,
+  "14061844-wwi-v-4-468": 1798356478,
+  "001-jan.-4-1940-dec.-30-1941a": 1798356478,
+  "BifDS-B3_34": 1798356478,
+  "001-jan.-4-1940-dec.-30-1941b": 1798356478,
+  "delhi.egaz.2006.10.16": 1798356478,
+  "001-page-001": 1798356478,
+  "AlAhram1995EgyptArabic": 1798356478,
+  "unl_ncdn_1937082301": 1798356478,
+  "delhi.egaz.2006.11.13": 1798356478,
+  "001-taking-a-second-look-at-the-events-of-1989-poquoson-island-times-11-jan-1990-p.-2": 1798356478,
+  "delhi.egaz.2007.10.18": 1798356478,
+  "jwm-bound-1892.7-12": 1798356478,
+  "delhi.egaz.2007.11.19": 1798356478,
+  "AlJareedehAlRasmiyah1962JordanArabic": 1798356478,
+  "aji-palayon": 1798356478,
+  "delhi.egaz.2007.4.3": 1798356478,
+  "ddd_010331980_mpeg21": 1798356478
+ },
+ "libraryQueue": {
+  "blocks": {
+   "digitallibraryindia": [
+    1,
+    105
+   ],
+   "gazetteofindia": [
+    1,
+    8
+   ],
+   "newspapers": [
+    1,
+    8
+   ],
+   "library_of_congress": [
+    1,
+    34
+   ]
+  },
+  "offsets": {
+   "set-0/r0": 27,
+   "set-152/r0": 27,
+   "set-151/r0": 27,
+   "set-1/r0": 27
+  },
+  "rotation": {
+   "all": [
+    1,
+    54
+   ]
+  },
+  "visits": {
+   "digitallibraryindia": 1,
+   "gazetteofindia": 1,
+   "newspapers": 1,
+   "library_of_congress": 1
+  }
  }
 }
