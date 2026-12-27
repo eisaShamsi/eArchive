@@ -76,12 +76,16 @@ try {
   const errors = [],
     requests = [];
   page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("console", (e) => {
+    if (e.text().includes("Content Security Policy")) errors.push(e.text());
+  });
   page.setDefaultTimeout(15000);
   const headers = { "access-control-allow-origin": "*" };
   await page.route("**/*", async (route) => {
     const u = new URL(route.request().url());
     if (u.origin === "https://example.test" && files.has(u.pathname))
       return route.fulfill({
+        headers: { "Content-Security-Policy": "style-src 'self'" },
         body: files.get(u.pathname),
         contentType:
           u.pathname === "/"

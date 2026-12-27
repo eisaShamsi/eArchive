@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.4.1
+
+In the [page search pilot](https://earchive.ae/research.html#q=اين%20تنتشر%20قبيلة%20آل%20بوشامس؟), choose “مواضع النص” or “تأشير المواضع”, then “فتح قارئ المجلد” to read the available pages. The reader requests the file by identifier and matches search terms in your browser.
+
 ## Version 1.4.0
 
 Try the [Al Bu Shamis question](https://earchive.ae/search.html?q=اين%20تنتشر%20قبيلة%20آل%20بوشامس؟) and open the Trucial States boundary file `FO 371/140133`. Choose **فتح قارئ المجلد** (Open volume reader) and **الموضع التالي** (Next match). The reader starts with two occurrences of “Al Bu Shamis” on [page 14](https://agda.ae/ar/archives/TNA/FO/371/140133?page=14). The indexed edition has 15 occurrences across 10 pages. The archive provides machine-readable text for 44 of 55 pages. Each page links back to the original. Text © UAE National Library and Archives via the [Arabian Gulf Digital Archives](https://agda.ae/en/terms-use).

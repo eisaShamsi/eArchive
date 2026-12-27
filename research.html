@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0b3932" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'self' https://archive.org/metadata/ https://raw.githubusercontent.com/eisaShamsi/eArchive/layout-index/; img-src 'self' data: https://archive.org https://*.archive.org https://iiif.qdl.qa; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src 'self' https://archive.org/metadata/ https://archive.org/cors/ https://agda.ae/api/catalogue-archive/tna/ https://www.qdl.qa/en/archive/81055/ https://www.qdl.qa/get-transcription-page-layout/81055/ https://raw.githubusercontent.com/eisaShamsi/eArchive/layout-index/; img-src 'self' data: https://archive.org https://*.archive.org https://iiif.qdl.qa; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>البحث في نصوص الأرشيف | أرشيف عيسى</title>
     <link rel="icon" href="./search-mark.svg" />
@@ -272,7 +272,10 @@
         عند معاينة المصدر أو اختيار «تأشير المواضع» يُحمَّل فهرس الإحداثيات للمادة من مستودع
         الأرشيف، وقد تُحمّل صورة الصفحة من الجهة الحافظة. لا ترسل الأداة كلمات
         البحث إلى تلك الخدمات. تُحدَّد إحداثيات الكلمات من القراءة الآلية وقد تخطئ.
-        إن غابت الإحداثيات، نعرض المقتطف أو رابط الصفحة المتاح.
+        عند اختيار «فتح قارئ المجلد» يطلب المتصفح النص أو الصورة من الأرشيف
+        الرقمي للخليج العربي أو مكتبة قطر الرقمية بحسب مصدر المادة. إذا غاب فهرس
+        الإحداثيات، يمكن استخراجها من ملف القراءة الآلية العام لأرشيف الإنترنت.
+        إذا لم تتوفر إحداثيات موثوقة، يقتصر التأشير على النص المتاح.
       </p>
       <p>
         تجري المعالجة في متصفحك. يحتاج تحميل أجزاء الفهرس إلى الاتصال بالموقع.

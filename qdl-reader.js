@@ -22,7 +22,7 @@ function filmstrip(html, path) {
   // lazily loaded images use data-original after the initial few leaves.
   if (!json) {
     const template = document.createElement("template");
-    template.innerHTML = html;
+    template.innerHTML = html.replace(/(\s)style\s*=/gi, "$1data-qdl-style=");
     const pages = Array.from(
       template.content.querySelectorAll("a.catalogue-nav-item-img"),
       (a) => {
@@ -65,12 +65,24 @@ function filmstrip(html, path) {
 // template. Never insert the library's HTML or styles into the live page.
 function transcription(html, number) {
   const template = document.createElement("template");
-  template.innerHTML = html;
+  template.innerHTML = html.replace(/(\s)style\s*=/gi, "$1data-qdl-style=");
   const root = template.content.querySelector("#transcription-document");
-  const px = (s) => (/^\d+(?:\.\d+)?px$/.test(s) ? parseFloat(s) : NaN);
+  // The research page forbids inline CSS. Read only the four numeric
+  // coordinates as data, without applying any external style declarations.
+  function dimensions(node) {
+    const box = {};
+    for (const field of (node.getAttribute("data-qdl-style") || "").split(
+      ";",
+    )) {
+      const match = field
+        .trim()
+        .match(/^(left|top|width|height)\s*:\s*(\d+(?:\.\d+)?)px$/);
+      if (match) box[match[1]] = Number(match[2]);
+    }
+    return box;
+  }
   if (!root) return;
-  const w = px(root.style.width),
-    h = px(root.style.height);
+  const { width: w, height: h } = dimensions(root);
   if (!(w > 0 && h > 0)) return;
   const rows = [];
   let initial = true;
@@ -79,13 +91,20 @@ function transcription(html, number) {
       initial = true;
       continue;
     }
-    const style = node.style;
-    const rect = {
-      x: px(style.left),
-      y: px(style.top),
-      width: px(style.width),
-      height: px(style.height),
-    };
+    const { left: x, top: y, width, height } = dimensions(node);
+    if (!(
+      x >= 0 &&
+      y >= 0 &&
+      width > 0 &&
+      height > 0 &&
+      x + width <= w &&
+      y + height <= h
+    )) {
+      rows.push({ initial: true, id: null });
+      initial = true;
+      continue;
+    }
+    const rect = { x, y, width, height };
     const tokens = fold(node.textContent).split(" ").filter(Boolean);
     for (const token of tokens) {
       rows.push({

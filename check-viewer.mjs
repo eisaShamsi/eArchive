@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { textSource } from "./reader-links.js";
 import { chromium } from "playwright-core";
 const host = process.env.APP_URL || "http://127.0.0.1:4190";
 const browser = await chromium.launch({
@@ -95,6 +96,25 @@ try {
       .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
   );
   await photo("madfaq-mobile");
+  // The research page has its own CSP. Verify the reader can request the
+  // exact public page, without disclosing the query, even if no scan follows.
+  const qdlPage =
+    "https://www.qdl.qa/en/archive/81055/vdc_100025675356.0x00008b";
+  let requested = false;
+  await p.route(qdlPage, (r) => {
+    requested = true;
+    return r.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      body: "<html></html>",
+    });
+  });
+  await p.click("#pvNote .readVolume");
+  await p.waitForFunction(() =>
+    document
+      .querySelector("#pvNote .qdlReader .ocrStatus")
+      ?.textContent.includes("تعذّر"),
+  );
+  assert(requested);
   await p.keyboard.press("Escape");
   await p.locator(".positionView").waitFor({ state: "detached" });
   await p
@@ -105,6 +125,27 @@ try {
   await p.waitForSelector("#pvNote p bdi");
   assert.equal(await p.locator("mark").count(), 0);
   assert.match(await p.innerText("#pvNote"), /الكلم/);
+  const source = textSource(await p.getAttribute("#pvOriginal", "href"));
+  assert.equal(source.kind, "agda");
+  await p.route(source.api, (r) =>
+    r.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: {
+        data: {
+          isPublished: true,
+          pieceId: source.id,
+          language: source.lang,
+          documentType: "file",
+          pages: [
+            { pageNumber: source.page || 1, ocrToShow: "Madfaq خور المدفق" },
+          ],
+        },
+      },
+    }),
+  );
+  await p.click("#pvNote .readVolume");
+  await p.locator("#pvNote .ocrPaper mark").first().waitFor({ timeout: 8000 });
+  assert.equal(await p.locator("mark:not(.ocrPaper mark)").count(), 0);
   await p.click("#pvClose");
   if (process.env.TEST_EXTERNAL) {
     await p.setViewportSize({ width: 1280, height: 960 });
