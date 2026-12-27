@@ -1231,6 +1231,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 74.22
+  },
+  {
+   "name": "set-154",
+   "source": "mfmasouthafrica",
+   "count": 39737,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 88.0
   }
  ],
  "sources": {
@@ -1669,7 +1677,15 @@
    "count": 40000,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "mfmasouthafrica": {
+   "cursor": "",
+   "done": true,
+   "total": 39737,
+   "count": 39737,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 400
+ "turn": 401
 }
