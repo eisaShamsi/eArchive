@@ -1,5 +1,6 @@
 """Offline regression tests for reading public IA scans."""
 from collections import Counter
+import gzip
 from contextlib import chdir
 import json
 from pathlib import Path
@@ -7,7 +8,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from update_text import download, pending_downloads, press_rotation, run, unpack
+from threading import Event, Lock
+import time
+from update_text import (download, pending_downloads, press_rotation, run, unpack,
+                         DownloadWindow, Deferred, IA_WORKERS, library_candidates)
 
 
 class PublicOcr(unittest.TestCase):
@@ -33,6 +37,44 @@ class PublicOcr(unittest.TestCase):
             self.assertEqual(fetch.call_count, 1)
 
 
+    def test_never_index_restricted_or_ambiguous_edition(self):
+        xml = {'name': 'public_djvu.xml', 'size': '3'}
+        for meta, files in [
+            ({'collection': ['printdisabled']}, [xml]),
+            ({'identifier': 'other-scan'}, [xml]),
+            ({}, [xml, dict(xml, private=True)]),
+            ({}, [xml, dict(xml, name='second_djvu.xml')]),
+            ({}, [dict(xml, format='Encrypted XML')]),
+        ]:
+            with patch('update_text.fetch', return_value=json.dumps(
+                    {'metadata': meta, 'files': files})) as fetch:
+                if 'identifier' in meta:
+                    with self.assertRaisesRegex(ValueError, 'Mismatched IA item'):
+                        download('public', False)
+                else:
+                    self.assertIsNone(download('public', False))
+                fetch.assert_called_once()
+
+
+class LibraryRotation(unittest.TestCase):
+    def test_mix_press_rotation_and_thin_coverage(self):
+        with TemporaryDirectory() as tmp, chdir(tmp):
+            keys = ['old', 'next', 'more', 'thin', 'press']
+            sources = {key: [key, 'IN'] for key in keys}
+            sources['press'].append('newspaper')
+            Path('library_sources.json').write_text(json.dumps(sources))
+            parts = [dict(source=k, name=f'set-{i}', count=2) for i,k in enumerate(keys)]
+            coverage = Counter({key: 7 for key in keys if key != 'thin'})
+            def source(url, binary=False):
+                if not binary:
+                    return json.dumps({'parts': parts})
+                return gzip.compress(json.dumps([['id1','','','',''],['id2','','','','']]).encode())
+            with patch('update_text.fetch', side_effect=source), patch('update_text.time.time', return_value=0):
+                rows = list(library_candidates(coverage))
+                self.assertEqual([r[0] for r in rows[:4]], ['old','thin','press','next'])
+                self.assertEqual([r[1] for r in rows], ['id1']*4 + ['id2']*4)
+
+
 class PressRotation(unittest.TestCase):
     def test_reserve_slots_across_countries_without_losing_books(self):
         config = {"a": ["Daily", "DE", "newspaper"],
@@ -48,31 +90,65 @@ class PressRotation(unittest.TestCase):
 
 
 class OnlineBatches(unittest.TestCase):
-    def test_international_window_is_bounded_and_rate_limited(self):
-        # Model submission times independently of host CPU speed.
+    def test_window_spaces_starts_stops_on_deadline_and_reserves_bytes(self):
         now = 0
-        starts = []
-
-        def wait(seconds):
+        def advance(seconds):
             nonlocal now
             now += seconds
 
-        def submit(fn, key, diplomatic):
-            starts.append(now)
-            return key
-
-        rows = [('paper', str(i), 'Issue', 1912) for i in range(8)]
-        with patch('update_text.time') as clock, patch('update_text.ThreadPoolExecutor') as pool:
+        with patch('update_text.time') as clock:
             clock.monotonic.side_effect = lambda: now
-            clock.sleep.side_effect = wait
-            pool.return_value.__enter__.return_value.submit.side_effect = submit
-            jobs = pending_downloads(rows, None, 'international', deadline=9)
-            self.assertEqual(next(jobs), (rows[0], '0'))
-            pool.assert_called_once_with(max_workers=3)
-            self.assertEqual(starts, [1, 2, 3])
-            wait(3)  # Parsing took longer than the request interval.
-            self.assertEqual(list(jobs), [(r, r[1]) for r in rows[1:6]])
-            self.assertEqual(starts, [1, 2, 3, 6, 7, 8])
+            clock.sleep.side_effect = advance
+            w = DownloadWindow(5, 10)
+            w.start()
+            w.start()
+            self.assertEqual(now, 1)
+            w.reserve(7)
+            with self.assertRaises(Deferred):
+                w.reserve(4)
+            self.assertEqual(w.remaining, 3)
+            advance(3)
+            w.start()
+            with self.assertRaises(Deferred):
+                w.start()
+            advance(1)
+            with self.assertRaises(Deferred):
+                w.reserve(1)
+
+    def test_finish_smaller_issue_before_hung_first_request(self):
+        rows = [('paper', str(i), 'Issue', 1912) for i in range(32)]
+        release = Event()
+        started = []
+        lock = Lock()
+        def retrieve(key, diplomatic, **options):
+            with lock:
+                started.append(key)
+            if key == '0':
+                self.assertTrue(release.wait(timeout=4))
+            return key
+        with patch('update_text.download', side_effect=retrieve), patch('update_text.time.sleep'):
+            jobs = pending_downloads(rows, None, 'international', time.monotonic()+8, 500)
+            try:
+                row, job = next(jobs)
+                self.assertNotEqual(row[1], '0')
+                self.assertEqual(row[1], job.result())
+                self.assertLessEqual(len(started), IA_WORKERS)
+            finally:
+                release.set()
+            self.assertCountEqual([row]+[r for r, _ in jobs], rows)
+            self.assertCountEqual(started, [r[1] for r in rows])
+
+    def test_public_ocr_not_lost_when_layout_storage_fails(self):
+        xml = b'<BODY><OBJECT width="10" height="10"><WORD coords="1,8,9,2">A</WORD></OBJECT></BODY>'
+        with TemporaryDirectory() as tmp, patch('update_text.candidates', return_value=[]), \
+                patch('update_text.international',return_value=[('src','key','issue',1933)]), \
+                patch('update_text.download', return_value=xml), \
+                patch('word_layout.save_encoded',side_effect=OSError), patch('update_text.print'):
+            out=Path(tmp)
+            (out/'positions.json').write_text('{"version":1,"volumes":{}}')
+            run(out, out, layout_dir=out)
+            self.assertEqual(unpack(out/'part-0/97.bin'),{'a':[[0,[0]]]})
+            self.assertEqual(json.loads((out/'text.json').read_text())['checked'],{})
 
     def test_real_postings_for_expanded_and_shared_batches(self):
         xml = b'<BODY><OBJECT/><OBJECT><WORD>Orchard</WORD></OBJECT></BODY>'
@@ -80,12 +156,12 @@ class OnlineBatches(unittest.TestCase):
         def rows(source, count):
             return [(source, source+str(i), 'Volume', 1912) for i in range(count)]
 
-        for bombay, expected in ((0, 144), (1, 24)):
+        for bombay, expected in ((0, 288), (1, 72)):
             with self.subTest(bombay=bombay), TemporaryDirectory() as tmp, chdir(tmp):
                 Path('collections.json').write_text(json.dumps({'paper': ['Daily', 'NZ', 'newspaper']}))
                 Path('local-ocr.json').write_text(json.dumps({'parts': [{'volumes': rows('book', 1)}]}))
-                queue = rows('book', 150) + rows('paper', 48)
-                library = rows('book', 2) + rows('library', 48)  # Includes duplicate IDs.
+                queue = rows('book', 300) + rows('paper', 90)
+                library = rows('book', 2) + rows('library', 90)  # Includes duplicate IDs.
                 with patch('update_text.candidates', return_value=rows('bombay', bombay)), \
                      patch('update_text.international', return_value=queue), \
                      patch('update_text.library_candidates', return_value=library), \
@@ -107,7 +183,7 @@ class OnlineBatches(unittest.TestCase):
     def test_resume_with_pending_and_unavailable_volumes(self):
         rows = [('paper', key, 'Issue', 1890) for key in ('missing', 'later', 'ready')]
 
-        def retrieve(key, diplomatic):
+        def retrieve(key, diplomatic, **options):
             if key == 'later':
                 raise OSError('Temporary failure')
             if key == 'ready':

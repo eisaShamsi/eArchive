@@ -6,7 +6,8 @@ import json
 import re
 import time
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from threading import Event, Lock
 from itertools import zip_longest, chain, islice
 from pathlib import Path
 from urllib.parse import quote
@@ -17,10 +18,11 @@ import word_layout
 SHARDS = 128
 # One scheduled international batch, when Bombay has no pending volumes.
 # Keep the per-run deadline even when public OCR files arrive quickly.
-INTERNATIONAL_BATCH = (144, 700_000_000)  # volume attempts, soft XML byte cap
-LAYOUT_RETRIES = 20
-LAYOUT_RETRY_BYTES = 120_000_000
-LAYOUT_RETRY_SECONDS = 150
+INTERNATIONAL_BATCH = (288, 1_400_000_000)
+LAYOUT_RETRIES = 96
+LAYOUT_RETRY_BYTES = 480_000_000
+LAYOUT_RETRY_SECONDS = 300
+IA_WORKERS = 4
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 TEI = '{http://www.tei-c.org/ns/1.0}'
 
@@ -47,19 +49,72 @@ def documents(xml, diplomatic):
                 node.clear()
 
 
-def download(key, diplomatic, *, max_bytes=90_000_000, deadline=None):
+class Deferred(Exception):
+    """Not attempted within this window. Keep eligible for the next run."""
+
+
+class DownloadWindow:
+    """Rate-limit starts and share an XML allowance across in-flight downloads."""
+
+    def __init__(self, deadline, cap):
+        self.deadline = deadline
+        self.remaining = cap
+        self.next_start = 0
+        self.start_lock = Lock()
+        self.byte_lock = Lock()
+        self.stop = Event()
+
+    def start(self):
+        with self.start_lock:
+            now = time.monotonic()
+            if self.stop.is_set() or max(self.next_start, now) >= self.deadline:
+                raise Deferred
+            if self.next_start > now:
+                time.sleep(self.next_start - now)
+            now = time.monotonic()
+            if self.stop.is_set() or now >= self.deadline:
+                raise Deferred
+            self.next_start = now + 1
+
+    def reserve(self, size):
+        # Reserve the declared size before issuing the second request. Never
+        # treat a large item that only missed the cutoff as a failed volume.
+        with self.byte_lock:
+            if (self.stop.is_set() or time.monotonic() >= self.deadline
+                    or size > self.remaining):
+                raise Deferred
+            self.remaining -= size
+
+
+def download(key, diplomatic, *, window=None):
     if diplomatic:
         return fetch('https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/'+key+'.xml',binary=True)
     meta = json.loads(fetch('https://archive.org/metadata/'+key))
-    if str(meta['metadata'].get('access-restricted-item')).lower() == 'true':
+    info = meta['metadata']
+    if info.get('identifier', key) != key:
+        raise ValueError('Mismatched IA item')
+    def restricted(row):
+        return any(str(row.get(flag, '')).lower().strip() not in ('', 'false', '0', 'no', 'none')
+                   for flag in ('access-restricted-item', 'private', 'restricted'))
+    collections = info.get('collection', [])
+    if isinstance(collections, str):
+        collections = [collections]
+    if (restricted(info) or restricted(meta)
+            or {'inlibrary', 'printdisabled'}.intersection(collections or [])):
         return None
-    # A filename can include punctuation. Keep it a single encoded path segment.
-    file = next((f for f in meta['files'] if not f.get('private')
-                 and re.fullmatch(r'[^/\\\x00-\x1f\x7f]+_djvu\.xml', f['name'], re.I)), None)
-    if not file or not 0 < int(file['size']) <= min(max_bytes, 90_000_000):
+    # Never combine ambiguous exports or read private files, even when
+    # another metadata row with the same path claims to be public.
+    files = [f for f in meta['files'] if re.fullmatch(
+        r'[^/\\\x00-\x1f\x7f]+_djvu\.xml', f.get('name', ''), re.I)]
+    if (len(files) != 1 or restricted(files[0])
+            or re.search("encrypted|restricted", files[0].get('format', ''), re.I)):
         return None
-    if deadline is not None and time.monotonic() >= deadline:
+    file = files[0]
+    size = int(file['size'])
+    if not 0 < size <= 90_000_000:
         return None
+    if window is not None:
+        window.reserve(size)
     xml = fetch('https://archive.org/download/'+key+'/'+quote(file['name'], safe=''),binary=True)
     if len(xml)!=int(file['size']):
         raise ValueError('short OCR')
@@ -122,55 +177,83 @@ def press_rotation(queue, config, coverage, slots=18):
     return result
 
 
-def library_candidates():
-    """Rotate through published library row blocks without fetching entire catalogues."""
+def library_candidates(coverage=None):
+    """Sample distinct libraries per cycle, alternating thin and rotating sources."""
     root = "https://raw.githubusercontent.com/eisaShamsi/eArchive/library-index/"
     try:
         parts = json.loads(fetch(root+"libraries.json"))["parts"]
         sources = json.loads(Path("library_sources.json").read_text())
-        if not parts:
-            return
-        block = int(time.time()) // 1200
-        part = parts[block % len(parts)]
-        if part["source"] not in sources or not re.fullmatch(r"set-\d+", part["name"]):
-            raise ValueError("Invalid library block")
-        page = (block // len(parts)) % ((part["count"] + 4999) // 5000)
-        data = fetch(root + part["name"] + f"/r{page}.bin", binary=True)
-        for key, title, _, year, _ in json.loads(gzip.decompress(data)):
-            yield part["source"], key, title, year
+        blocks = defaultdict(list)
+        for part in parts:
+            if (part['source'] in sources and re.fullmatch(r"set-\d+", part['name'])
+                    and isinstance(part["count"], int) and part["count"] > 0):
+                blocks[part["source"]].append(part)
     except Exception as error:
         print("::warning::Library candidates unavailable:", str(error)[:120])
+        return
+    if not blocks:
+        return
+    slot = int(time.time()) // 1200
+    keys = list(blocks)
+    start = slot % len(keys)
+    keys = keys[start:] + keys[:start]
+    coverage = coverage or Counter()
+    press = [k for k in keys if len(sources[k]) > 2 and sources[k][2] in
+             ("newspaper", "magazine")]
+    # Protect a turn for older partners even if a new library has no open OCR.
+    first = [keys[0], min(keys, key=coverage.__getitem__)]
+    if press:
+        first.append(press[slot % len(press)])
+    batches = []
+    for key in list(dict.fromkeys(first + keys))[:4]:
+        parts = blocks[key]
+        part = parts[slot % len(parts)]
+        page = (slot // len(parts)) % ((part["count"] + 4999) // 5000)
+        try:
+            data = fetch(root + part["name"] + f"/r{page}.bin", binary=True)
+            batches.append([(key, item, title, year)
+                            for item, title, _, year, _ in json.loads(gzip.decompress(data))])
+        except Exception as error:
+            print("::warning::Library block unavailable:", key, str(error)[:120])
+    for turn in zip_longest(*batches):
+        yield from (row for row in turn if row)
 
 
-def pending_downloads(rows, cache, group, deadline):
-    # Let small issues download while parsing a book. Never submit more than
-    # three IA jobs ahead, and space starts even when several finish together.
-    width = 3 if not cache and group in ('bombay', 'international') else 1
+def pending_downloads(rows, cache, group, deadline, cap):
+    """Consume completed requests without waiting on a slow earlier volume.
+
+    At most four public IA jobs (metadata followed by XML) are active, and
+    one new item can start per second. Parsing happens on the calling thread.
+    """
+    width = IA_WORKERS if not cache and group in ('bombay', 'international', 'retry') else 1
+    window = DownloadWindow(deadline, cap)
+
+    def retrieve(key):
+        if cache:
+            return (cache / (key + '.xml')).read_bytes()
+        window.start()
+        return download(key, group == 'frUS', window=window)
+
+    todo = iter(rows)
+    pending = {}
     with ThreadPoolExecutor(max_workers=width) as pool:
-        pending = {}
-        next_start = time.monotonic() + 1
-        for i, row in enumerate(rows):
-            for j in range(i, min(i+width, len(rows))):
-                if j in pending:
-                    continue
-                if time.monotonic() >= deadline:
+        try:
+            while True:
+                while (len(pending) < width and window.remaining > 0
+                       and time.monotonic() < deadline):
+                    row = next(todo, None)
+                    if row is None:
+                        break
+                    pending[pool.submit(retrieve, row[1])] = row
+                if not pending:
                     return
-                key = rows[j][1]
-                if cache:
-                    pending[j] = pool.submit((cache/(key+'.xml')).read_bytes)
-                else:
-                    if next_start >= deadline:
-                        break  # Still consume jobs that fit before the cutoff.
-                    wait = next_start - time.monotonic()
-                    if wait > 0:
-                        time.sleep(wait)
-                    if time.monotonic() >= deadline:
-                        return
-                    pending[j] = pool.submit(download, key, group == 'frUS')
-                    next_start = time.monotonic() + 1
-            if i not in pending:
-                return
-            yield row, pending.pop(i)
+                ready, _ = wait(pending, return_when=FIRST_COMPLETED)
+                for job in ready:
+                    yield pending.pop(job), job
+        finally:
+            window.stop.set()
+            for job in pending:
+                job.cancel()
 
 
 def layout_manifest(folder):
@@ -188,6 +271,9 @@ def layout_backlog(meta, local, volumes, slot, limit=LAYOUT_RETRIES):
     if manifest.exists():
         priority = {v['id'] for v in json.loads(manifest.read_text())['volumes']}
     config = json.loads(Path('collections.json').read_text())
+    partners = Path('library_sources.json')
+    if partners.exists():
+        config.update(json.loads(partners.read_text()))
     pilot, bombay = [], []
     press, other = defaultdict(list), defaultdict(list)
     covered = Counter()
@@ -255,26 +341,33 @@ def retry_layout(folder):
     volumes = layout_manifest(folder)
     queue = json.loads((folder/'.layout-queue.json').read_text())
     deadline = time.monotonic() + LAYOUT_RETRY_SECONDS
-    remaining = LAYOUT_RETRY_BYTES
     seen = set(volumes)
-    for key, count in queue[:LAYOUT_RETRIES]:
-        if time.monotonic() + 1 >= deadline or remaining <= 0:
-            break
-        if key in seen or not word_layout.KEY.fullmatch(key):
-            continue
-        seen.add(key)
-        time.sleep(1)
+    rows = []
+    for key, count in queue:
+        if key not in seen and word_layout.KEY.fullmatch(key):
+            seen.add(key)
+            rows.append(('retry', key, count))
+            if len(rows) >= LAYOUT_RETRIES:
+                break
+    recovered = 0
+    for (_, key, count), job in pending_downloads(
+            rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES):
         try:
-            xml = download(key, False, max_bytes=remaining, deadline=deadline)
+            xml = job.result()
             if not xml:
                 continue
-            remaining -= len(xml)
             save_layout(folder, volumes, key, xml, count)
             if key in volumes:
+                # Keep the last complete manifest usable even if the optional
+                # step is interrupted while handling a very slow scan.
                 word_layout.store(folder, volumes)
+                recovered += 1
                 print('Recovered layout', key, count, flush=True)
+        except Deferred:
+            continue
         except Exception as err:
             print('::warning::Deferred layout', key, type(err).__name__, flush=True)
+    print('Backfilled layouts:', recovered, 'of', len(rows), 'candidates')
 
 
 def run(out, data, cache=None, include_libraries=False, layout_dir=None):
@@ -311,7 +404,7 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
     # newspaper and library opportunities together in the online rotation.
     international_batch = (72, 350_000_000) if cache else INTERNATIONAL_BATCH
     if queues.get('bombay'):
-        international_batch = (24, 350_000_000)
+        international_batch = (72, 350_000_000)
     share = international_batch[0] // 4
     if not cache and queues.get("international"):
         queues["international"] = press_rotation(
@@ -320,13 +413,14 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
     if not cache and include_libraries:
         # Leave three slots in four for the smaller collections in the rotation.
         upcoming = []
-        for row in library_candidates():
+        wanted = max(share, international_batch[0] - len(queues.get("international", ())))
+        for row in library_candidates(coverage):
             key = row[1]
             if not re.fullmatch(r"[\w.-]+",key) or key in known or meta["checked"].get(key,0)>now-30*86400:
                 continue
             known.add(key)
             upcoming.append(row)
-            if len(upcoming) == share:
+            if len(upcoming) == wanted:
                 break
         if upcoming:
             queue = queues["international"]
@@ -336,43 +430,63 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None):
                'international': international_batch}
     failed=[]
     for group,queue in queues.items():
-        errors = 0
-        deadline=time.monotonic()+900
+        errors = consecutive = 0
+        started = time.monotonic()
+        deadline = started + 900
         buckets=[defaultdict(list) for _ in range(SHARDS)]
         volumes=[]
         size=0
         limit, cap = budgets[group]
-        for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline):
-            if time.monotonic()>deadline or size>cap: break
+        for (source,key,title,year), job in pending_downloads(queue[:limit], cache, group, deadline, cap):
+            if (cache or group == 'frUS') and size >= cap:
+                break
             try:
                 xml=job.result()
+                consecutive=0
                 if not xml:
                     meta['checked'][key]=now
                     continue
-                postings=defaultdict(list)
-                pages=[]
-                for loc,heading,text in documents(xml,source=='frUS'):
-                    for term in words(text):
-                        if len(term)<=70: postings[term].append(len(pages))
-                    pages.append([loc,heading])
+                encoded = None
+                if source == 'frUS':
+                    pages = []
+                    postings = defaultdict(list)
+                    for loc, heading, text in documents(xml, True):
+                        for term in words(text):
+                            if len(term) <= 70:
+                                postings[term].append(len(pages))
+                        pages.append([loc, heading])
+                    page_count = len(pages)
+                else:
+                    postings, page_count, encoded = word_layout.index(
+                        xml, layout=layouts is not None and key not in layouts)
                 if not postings:
                     meta['checked'][key]=now
                     continue
+                if source == 'frUS':
+                    pack(out/(key+'.bin'), pages)
                 for term,hits in postings.items():
                     buckets[sum(map(ord,term))%SHARDS][term].append([len(volumes),hits])
-                if source=='frUS': pack(out/(key+'.bin'),pages)
-                volumes.append([source,key,title[:230],str(year)[:4],len(pages)])
+                volumes.append([source,key,title[:230],str(year)[:4],page_count])
                 size+=len(xml)
-                if layouts is not None and source != 'frUS':
-                    save_layout(layout_dir, layouts, key, xml, len(pages))
-                print(key,len(pages),flush=True)
+                if encoded is not None:
+                    try:
+                        layouts[key] = word_layout.save_encoded(layout_dir, key, encoded)
+                    except Exception as err:
+                        print('::warning::Skipped layout', key, type(err).__name__, flush=True)
+                print(key, page_count, flush=True)
+            except Deferred:
+                continue
             except Exception as e:
                 print('::warning::',key,str(e)[:160],flush=True)
                 meta['checked'][key]=now-29*86400  # Retry temporary failures after one day.
                 failed.append(key)
                 errors += 1
-                if errors>=6: break
-        print(group, len(volumes), 'volumes,', size, 'bytes,', errors, 'errors', flush=True)
+                consecutive += 1
+                if consecutive >= 6:
+                    break
+        print(group, len(volumes), 'volumes,', size, 'bytes,', errors, 'errors,',
+              len({row[0] for row in volumes}), 'collections,',
+              round(time.monotonic() - started, 1), 'seconds', flush=True)
         if volumes:
             name='part-'+str(len(meta['parts']))
             folder=out/name

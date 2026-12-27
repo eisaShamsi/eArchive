@@ -7,7 +7,7 @@ import { countrySources } from "./global.js";
 import { archives } from "./archives.js";
 
 import stats from "./index-stats.json" with { type: "json" };
-import { partners } from "./catalogues.js";
+import { partners, libraryInScope } from "./catalogues.js";
 import { supports } from "./research.js";
 
 const regions = new Intl.DisplayNames(["ar"], { type: "region" });
@@ -64,6 +64,9 @@ for (const [id, { country: code, publisher: name }] of Object.entries(
 }
 const pressArchives = new Set([
   ...Object.keys(outlets),
+  ...Object.keys(librarySources).filter((id) =>
+    libraryInScope(id, "community"),
+  ),
   ...Object.keys(collections).filter((k) =>
     ["newspaper", "magazine"].includes(collections[k][2]),
   ),
@@ -122,8 +125,11 @@ export function setupTargets(enabled) {
         !targets.has(id) ||
         (data.countries && !selected.countries.has(targets.get(id).code)),
     );
+    const libraryMatches = (id) =>
+      !Object.hasOwn(librarySources, id) || libraryInScope(id, scope());
     const eligible = (k) =>
       enabled(k) &&
+      (!plan || [...plan.get(k)].some(libraryMatches)) &&
       supports(k, scope(), "") &&
       (k !== "broadcast" ||
         !plan ||
@@ -141,6 +147,7 @@ export function setupTargets(enabled) {
       : data.archives?.some(
             (id) =>
               !targets.get(id).kinds.some(eligible) ||
+              !libraryMatches(id) ||
               (scope() === "community" && !pressArchives.has(id)) ||
               (broadcastGroups.has(id) && !broadcastSupports(id, scope())) ||
               (collections[id] &&

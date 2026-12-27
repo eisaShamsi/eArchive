@@ -5,6 +5,7 @@ EAL1 little-endian, gzip. Header (magic, page count, vocabulary size), then
 A posting is (token index with bit 31 marking start of line, x, y, w, h).
 Images use the same zero-based OBJECT order as the existing text index.
 """
+from collections import defaultdict
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
@@ -25,29 +26,48 @@ WORDS = re.compile(r'[^\W_]+')
 KEY = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
 
 
-@lru_cache(maxsize=160000)
+class _FoldTable(dict):
+    """Combine accent removal and Arabic folding in one translation pass."""
+    def __missing__(self, key):
+        self[key] = value = None if unicodedata.category(chr(key))[0] == 'M' else key
+        return value
+
+
+_FOLD = _FoldTable(DIGITS)
+
+
+@lru_cache(maxsize=65536)
 def tokens(value):
-    text = value.lower() if value.isascii() else ''.join(
-        c for c in normalize('NFKD', value).lower().translate(DIGITS)
-        if not unicodedata.category(c).startswith('M'))
-    return [sha256(w.encode()).digest()[:8] for w in WORDS.findall(text) if len(w) <= 70]
+    # One WORD may contain several tokens. Keep the normalized strings for
+    # page search and hash each distinct token only when writing the layout.
+    text = value.lower() if value.isascii() else normalize('NFKD', value).lower().translate(_FOLD)
+    return tuple(w for w in WORDS.findall(text) if len(w) <= 70)
 
 
-def extract(xml, expected):
-    if len(xml) > 90_000_000:
+def _parse(xml, *, searchable, layout, expected=None):
+    # Allow cached offline editions up to 90 MiB. HTTP transfers remain
+    # bounded separately at 90 million bytes.
+    if len(xml) > 90 * 1024 * 1024:
         raise ValueError('Oversize DjVu')
+    postings = defaultdict(list)
     ids, pages, ranges = {}, bytearray(), []
     count = total = width = height = 0
-    coords = None
+    coords = first_child = None
     text = []
     start_line = True
     entries = bytearray()
 
     def start(tag, attrs):
-        nonlocal width, height, start_line, coords
+        nonlocal width, height, start_line, coords, first_child
         if tag == 'WORD':
             text.clear()
+            first_child = None
             coords = attrs.get('coords', '')
+        elif coords is not None:
+            # Match ElementTree WORD.text in the text index. The existing
+            # layout format uses all character data inside the word.
+            if first_child is None:
+                first_child = len(text)
         elif tag == 'LINE':
             start_line = True
         elif tag == 'OBJECT':
@@ -62,13 +82,23 @@ def extract(xml, expected):
             entries.clear()
 
     def data(value):
-        if coords:
+        if coords is not None:
             text.append(value)
 
     def end(tag):
         nonlocal start_line, coords, count, total
         if tag == 'WORD':
             value, coords = coords, None
+            terms = tokens(''.join(text))
+            if searchable:
+                # Index regardless of missing coordinates. Repeated words
+                # need one page posting, but a box at every valid occurrence.
+                for term in terms if first_child is None else tokens(''.join(text[:first_child])):
+                    hits = postings[term]
+                    if not hits or hits[-1] != count:
+                        hits.append(count)
+            if not layout:
+                return
             try:
                 x, bottom, right, y = map(int, value.split(',')[:4])
             except (ValueError, AttributeError):
@@ -77,7 +107,7 @@ def extract(xml, expected):
             if not (0 <= x < right <= width and 0 <= y < bottom <= height):
                 start_line = True
                 return
-            for term in tokens(''.join(text)):
+            for term in terms:
                 token_id = ids.setdefault(term, len(ids))
                 entries.extend(BOX.pack(token_id | (0x80000000 if start_line else 0),
                                         x, y, right - x, bottom - y))
@@ -89,8 +119,9 @@ def extract(xml, expected):
                     ranges[-1][1] += 1
                 else:
                     ranges.append([count, count + 1])
-            pages.extend(PAGE.pack(width, height, size))
-            pages.extend(entries)
+            if layout:
+                pages.extend(PAGE.pack(width, height, size))
+                pages.extend(entries)
             count += 1
             total += size
 
@@ -101,17 +132,43 @@ def extract(xml, expected):
     parser.StartElementHandler, parser.EndElementHandler = start, end
     parser.EntityDeclHandler = no_entities
     parser.CharacterDataHandler = data
-    parser.Parse(xml, True)
-    if count != expected or not total:
+    # Bound Expat's input buffer rather than copying a whole volume per worker.
+    view = memoryview(xml)
+    for offset in range(0, len(view), 65536):
+        parser.Parse(view[offset:offset+65536], False)
+    parser.Parse(b'', True)
+    if expected is not None and (count != expected or not total):
         raise ValueError(f'Expected {expected} pages, got {count} and {total} words')
-    raw = HEADER.pack(b'EAL1', count, len(ids)) + b''.join(ids) + pages
-    return gzip.compress(raw, compresslevel=3, mtime=0), [count, total, ranges]
+    if not total:
+        return postings, count, None
+    raw = bytearray(HEADER.pack(b'EAL1', count, len(ids)))
+    for word in ids:
+        raw.extend(sha256(word.encode()).digest()[:8])
+    raw.extend(pages)
+    encoded = gzip.compress(raw, compresslevel=3, mtime=0), [count, total, ranges]
+    return postings, count, encoded
+
+
+def index(xml, layout=True):
+    """Read DjVu once. Return page postings, OBJECT count, and optional EAL1."""
+    return _parse(xml, searchable=True, layout=layout)
+
+
+def extract(xml, expected):
+    """Coordinate-only path for backfills with a known edition length."""
+    return _parse(xml, searchable=False, layout=True, expected=expected)[2]
 
 
 def save(out, key, xml, expected):
     if not KEY.fullmatch(key):
         raise ValueError('Invalid item')
-    data, details = extract(xml, expected)
+    return save_encoded(out, key, extract(xml, expected))
+
+
+def save_encoded(out, key, encoded):
+    if not KEY.fullmatch(key):
+        raise ValueError('Invalid item')
+    data, details = encoded
     if len(data) > 24_000_000:
         raise ValueError('Volume exceeds download budget')
     name = sha256(data).hexdigest()[:24]

@@ -1,3 +1,4 @@
+import librarySources from "./library_sources.json" with { type: "json" };
 import collections from "./collections.json" with { type: "json" };
 import { outlets } from "./community.js";
 import { esc } from "./sources.js";
@@ -47,7 +48,10 @@ export function pressInventory(stats, parts) {
     return byCountry.get(code);
   };
   const press = new Map();
-  for (const [source, [, country, kind]] of Object.entries(collections)) {
+  for (const [source, [, country, kind]] of Object.entries({
+    ...librarySources,
+    ...collections,
+  })) {
     if (!["newspaper", "magazine"].includes(kind)) continue;
     press.set(source, country);
     get(country).records += stats[source]?.count || 0;
@@ -58,9 +62,12 @@ export function pressInventory(stats, parts) {
       if (!row) continue;
       const [source, id, , , pages] = row;
       const outlet = outlets[source];
+      // An international newspaper archive has no country of publication.
+      // Count its files only in the overall inventory.
       const country =
-        press.get(source) || (outlet?.archiveText === true && outlet.country);
-      if (!country || !pages || seen.has(id)) continue;
+        press.get(source) ??
+        (outlet?.archiveText === true ? outlet.country : undefined);
+      if (country == null || !pages || seen.has(id)) continue;
       seen.add(id);
       const totals = get(country);
       // Standalone editions are absent from the collection manifests.
@@ -113,7 +120,7 @@ export function renderCoverage(panel, press, stats = {}, parts = []) {
     "</p>" +
     "<p>الأعداد والمجلدات الصحفية والنشرات · " +
     fmt(records) +
-    " سجلًا في الفهارس · " +
+    " سجلًا بحسب فهرس كل مصدر، وقد يتكرر العدد في أكثر من مصدر · " +
     fmt(texts) +
     " ملفًا بنص قابل للبحث. تتوفر نصوص من " +
     withText +

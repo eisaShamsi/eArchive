@@ -18,7 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Keep complete history for the ledger without downloading every
+          # scan layout, search shard and historical build on every run.
           fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /audit_day.py
+            /daily_activity.py
+            /daily.json
       - name: Count first appearances in complete branch histories
         run: |
           git worktree add --detach ../counts origin/activity

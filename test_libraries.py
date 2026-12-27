@@ -7,10 +7,23 @@ from unittest.mock import patch
 
 from audit_day import BASELINE
 from daily_activity import events
-from update_libraries import advance, budget, run, service_ad
+from update_libraries import SOURCES, advance, budget, run, service_ad
 
 
 class LibraryBatches(unittest.TestCase):
+    def test_collection_identifiers_and_press_formats(self):
+        # Smithsonian already exists in both historical indexes.
+        overlaps = SOURCES.keys() & json.loads(Path("collections.json").read_text()).keys()
+        self.assertFalse(overlaps - {"smithsonian"})
+        self.assertEqual(len(SOURCES), len({row[0] for row in SOURCES.values()}))
+        for key, (name, country, *formats) in SOURCES.items():
+            self.assertRegex(key, r"^[A-Za-z0-9_.-]+$")
+            self.assertTrue(name.strip())
+            self.assertRegex(country, r"^([A-Z]{2})?$")
+            self.assertIn(formats, [[], ["newspaper"], ["magazine"]])
+        self.assertEqual(SOURCES["arubanewspapers"][1:], ["AW", "newspaper"])
+        self.assertEqual(SOURCES["aruba-revista"][1:], ["AW", "magazine"])
+
     def test_service_ad_requires_both_service_and_phone(self):
         self.assertTrue(service_ad("شركة تنظيف في الشارقة 0500000000"))
         self.assertFalse(service_ad("دليل تأسيس شركة تنظيف"))
@@ -46,18 +59,23 @@ class LibraryBatches(unittest.TestCase):
     def test_opening_balance_and_expiry(self):
         data = {"batches": [(BASELINE, {"IA": 2000000}), (BASELINE+1, {"BL": 1500000}),
                             (BASELINE+2, {"IA": 1200000}), (BASELINE+3, {"IA": 200000})]}
-        self.assertEqual(budget(data, BASELINE+1), 12)
+        self.assertEqual(budget(data, BASELINE+1), 16)
         self.assertEqual(budget(data, BASELINE+2), 8)
         self.assertEqual(budget(data, BASELINE+3), 8)
-        self.assertEqual(budget(data, BASELINE+86402), 12)
+        self.assertEqual(budget(data, BASELINE+86402), 16)
 
     def test_expiring_burst_and_future_events(self):
         now = BASELINE + 2 * 86400
         data = {"batches": [(now-18*3600, {"IA": 1500000}),
                             (now+1, {"IA": 3000000})]}
-        self.assertEqual(budget(data, now), 12)
+        self.assertEqual(budget(data, now), 16)
         data["batches"][0] = (now-60, {"IA": 1500000})
         self.assertEqual(budget(data, now), 8)
+
+    def test_prepare_for_two_hour_expiry_before_coverage_drops(self):
+        now = BASELINE + 2 * 86400
+        data = {"batches": [(now-23*3600, {"IA": 350000}), (now-3600, {"IA": 950000})]}
+        self.assertEqual(budget(data, now), 12)
 
     @patch("update_libraries.SOURCES", {"a": [], "b": [], "c": [], "d": []})
     @patch("update_libraries.SIZE", 2)
@@ -81,22 +99,46 @@ class LibraryBatches(unittest.TestCase):
     @patch("update_libraries.SIZE", 2)
     @patch("update_libraries.time.sleep")
     @patch("update_libraries.page")
-    def test_overlap_in_two_libraries_reaches_third_and_stops(self, page, _):
+    def test_overlap_and_small_libraries_reach_fourth(self, page, _):
         def batch(key):
             return ([{"identifier": key, "title": "Sharjah"}], "", 1)
-        page.side_effect = [batch("same"), batch("same"), batch("new")]
+        page.side_effect = [batch("same"), batch("same"), batch("new"), batch("more")]
         with tempfile.TemporaryDirectory() as root:
             out = Path(root)
-            self.assertEqual(run(out, 3), 3)
+            self.assertEqual(run(out, 3), 4)
             state = json.loads((out/"libraries.json").read_text())
-            self.assertEqual([p["source"] for p in state["parts"]], ["a", "b", "c"])
-            self.assertEqual(state["turn"], 3)
-            self.assertEqual(page.call_count, 3)
+            self.assertEqual([p["source"] for p in state["parts"]], ["a", "b", "c", "d"])
+            self.assertEqual(state["turn"], 4)
+            self.assertEqual(page.call_count, 4)
             ids = set()
             for part in state["parts"]:
                 with gzip.open(out/part["name"]/"ids.bin") as f:
                     ids.update(json.load(f))
-            self.assertEqual(ids, {"same", "new"})
+            self.assertEqual(ids, {"same", "new", "more"})
+
+    @patch("update_libraries.SOURCES", {str(i): [] for i in range(10)})
+    @patch("update_libraries.time.sleep")
+    @patch("update_libraries.page")
+    def test_page_attempts_include_errors_and_rotation_continues(self, page, _):
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            page.side_effect = [OSError(), ([], "", 0), ([], "", 0), ([], "", 0)]
+            self.assertEqual(run(out, 2), 0)
+            self.assertEqual(page.call_count, 4)
+            self.assertEqual(json.loads((out/"libraries.json").read_text())["turn"], 4)
+
+    @patch("update_libraries.time.sleep")
+    @patch("update_libraries.page")
+    def test_duplicate_only_page_keeps_progress_after_failure(self, page, _):
+        row = {"identifier": "one", "title": "Dubai"}
+        page.side_effect = [([row], "next", 3), ([row], "later", 2), OSError()]
+        state = {"parts": [], "sources": {}}
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            self.assertEqual(advance(out, state, "a", 1), 1)
+            self.assertEqual(advance(out, state, "a", 2), 0)
+            self.assertEqual(state["sources"]["a"]["cursor"], "later")
+            self.assertEqual(len(state["parts"]), 1)
 
     @patch("update_libraries.time.sleep")
     @patch("update_libraries.page")

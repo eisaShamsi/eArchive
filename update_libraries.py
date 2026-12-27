@@ -23,6 +23,9 @@ def service_ad(title):
 
 SIZE = 5000
 SHARDS = 64
+DAILY_GOAL = 1_000_000
+RESERVE = 100_000
+MAX_PAGES = 16
 
 
 def page(source, cursor):
@@ -57,7 +60,7 @@ def publish(out, source, state, rows, seconds):
                                shards=SHARDS, updated=today(), seconds=round(seconds, 2)))
 
 
-def advance(out, state, source, pages, *, deadline=None):
+def advance(out, state, source, pages, *, deadline=None, load=None):
     current = state["sources"].get(source, {})
     cursor = current.get("cursor", "")
     seen = set()
@@ -71,15 +74,18 @@ def advance(out, state, source, pages, *, deadline=None):
     excluded_ads = current.get("excludedAds", 0)
     start = time.monotonic()
     for i in range(pages):
+        if i:
+            time.sleep(2)
         if deadline is not None and time.monotonic() >= deadline:
             if not i:
                 return 0  # No response yet. Keep the previous cursor unchanged.
             break
         try:
-            items, nxt, total = page(source, cursor)
+            items, nxt, total = (load or page)(source, cursor)
         except Exception:
-            if not rows:
+            if not i:
                 raise
+            # Even an all-duplicate page has a valid continuation cursor.
             print("Interrupted, saving completed pages", flush=True)
             break
         if original_total is None:
@@ -99,7 +105,6 @@ def advance(out, state, source, pages, *, deadline=None):
         print(source, i+1, len(rows), total, flush=True)
         if not cursor:
             break
-        time.sleep(2)
     if rows:
         publish(out, source, state, rows, time.monotonic()-start)
     state["sources"][source] = dict(cursor=cursor, done=not cursor, total=original_total,
@@ -124,7 +129,7 @@ def new_to_libraries(out, parts):
     return len(remaining)
 
 
-def run(out, pages=12):
+def run(out, pages=MAX_PAGES):
     # A scheduled job has 26 minutes including checkout and publication.
     # Leave room for the last in-flight request, indexing and pushing the files.
     deadline = time.monotonic() + 15 * 60
@@ -132,16 +137,25 @@ def run(out, pages=12):
     state = json.loads(path.read_text()) if path.exists() else dict(parts=[], sources={}, turn=0)
     sources = list(SOURCES)
     saved = fresh = completed = 0
+    # Allow overlap recovery without an unbounded sweep when many catalogues
+    # duplicate each other. Failed requests consume capacity too.
+    remaining = 2 * pages
+
+    def load(source, cursor):
+        nonlocal remaining
+        remaining -= 1
+        return page(source, cursor)
+
     for _ in sources:
-        if time.monotonic() >= deadline:
+        if not remaining or time.monotonic() >= deadline:
             break
         key = sources[state["turn"] % len(sources)]
         state["turn"] += 1
         if state["sources"].get(key, {}).get("done"):
             continue
         try:
-            needed = pages - fresh // SIZE
-            count = advance(out, state, key, needed, deadline=deadline)
+            needed = min(pages - fresh // SIZE, remaining)
+            count = advance(out, state, key, needed, deadline=deadline, load=load)
         except Exception as exc:
             print("::warning::", key, str(exc)[:140], flush=True)
             time.sleep(5)
@@ -151,12 +165,13 @@ def run(out, pages=12):
         completed += 1
         fresh += new_to_libraries(out, state["parts"]) if count else 0
         print("Published rows / new to library batches:", saved, fresh, flush=True)
-        # Two partner libraries can both repeat existing holdings. Try one
-        # further source only when at least two pages of fresh IDs are missing.
-        if (completed >= 3 or fresh >= pages * SIZE * .85 or
-                (completed >= 2 and pages * SIZE - fresh < 2 * SIZE)):
+        # Small collections can finish in one call. Continue across them until
+        # enough new identifiers are present or the request/time budget runs out.
+        if fresh >= pages * SIZE * .85 or not remaining:
             break
         time.sleep(2)
+    print("Catalogue page requests / library additions:", 2 * pages - remaining,
+          fresh, flush=True)
     if completed:
         return saved
     if any(not state["sources"].get(k, {}).get("done") for k in sources):
@@ -173,18 +188,18 @@ def budget(activity, now):
                if start < stamp <= now]
     recent = sum(count for _, count in batches)
     print("New IA identifiers (excluding opening balance):", recent)
-    target = 1_100_000
+    target = DAILY_GOAL + RESERVE
     if recent < target:
-        return 12
+        return MAX_PAGES
     # Plan ahead for bursts expiring from the rolling day. Two runs per hour,
     # reserving 20% for scheduling delays and 20% for overlapping holdings.
     pages = 0
-    for hours in (6, 12, 18, 24):
+    for hours in (2, 6, 12, 18, 24):
         cutoff = now - (24 - hours) * 3600
         retained = sum(count for t, count in batches if t > cutoff)
         slots = 2 * hours * .8
         pages = max(pages, math.ceil((target - retained) / (slots * SIZE * .8)))
-    return min(12, pages)
+    return min(MAX_PAGES, pages)
 
 
 if __name__ == "__main__":
@@ -193,5 +208,5 @@ if __name__ == "__main__":
         pages = budget(ledger, int(time.time()))
     except (KeyError, ValueError, TypeError, OSError, subprocess.CalledProcessError):
         print("::warning::Using standard batch size without fresh activity")
-        pages = 12
+        pages = MAX_PAGES
     run(Path(sys.argv[1]), pages)

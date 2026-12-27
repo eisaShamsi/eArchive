@@ -10,6 +10,12 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.5.0
+
+The [indexing dashboard](https://earchive.ae/#indexing) counts source identifiers first published in the trailing 24 hours. It excludes the opening balance through 25 December 2026 at 16:19:56 UTC. The scheduler anticipates expiring batches and increases the collection budget as needed. Sustaining one million additions per day depends on new identifiers and source availability. Different providers may assign distinct identifiers to the same work.
+
+Full text and coordinates have a separate pipeline. One pass over public DjVu XML produces page postings and available word positions. A regular international cycle can attempt up to 288 new items plus 96 older items missing coordinates, subject to separate time and transfer limits. Page images, words and reprocessing do not increase the daily record counter. The rotation now includes 17 additional collections of periodicals, government documents, historical newspapers and other materials.
+
 ## Version 1.4.1
 
 In the [page search pilot](https://earchive.ae/research.html#q=اين%20تنتشر%20قبيلة%20آل%20بوشامس؟), choose “مواضع النص” or “تأشير المواضع”, then “فتح قارئ المجلد” to read the available pages. The reader requests the file by identifier and matches search terms in your browser.

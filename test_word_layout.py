@@ -6,7 +6,11 @@ from pathlib import Path
 from struct import pack
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree as ET
 from xml.parsers.expat import ExpatError
+from unittest.mock import patch
+
+from update_catalogues import words
 
 import word_layout
 
@@ -45,6 +49,52 @@ class WordLayoutTests(unittest.TestCase):
         raw += pack('<IHHHH', START | 3, 3, 62, 88, 18)
         raw += pack('<IHHHH', 0, 4, 81, 76, 34)
         self.assertEqual(gzip.decompress(data), raw)
+
+    def test_single_pass_matches_text_and_layout_with_partial_coordinates(self):
+        xml = document(page("""
+            <LINE><WORD coords="1,45,99,15">Café_١٩٣٢</WORD>
+                  <WORD coords="2,61,90,47">Café</WORD>
+                  <WORD>Árbol</WORD></LINE>
+            <LINE><WORD coords="3,80,91,62">بـَهْلَى</WORD>
+                  <WORD coords="4,115,80,81">BEYROUTH!</WORD></LINE>"""),
+            page(), page('<WORD coords="bad">بَيْرُوت 北京</WORD>', width="unknown"),
+            page('<WORD coords="1,5,7,2">Caf&#233; <i>note</i></WORD>'))
+        # Independent text-only reference, including unpositioned words.
+        reference = {}
+        for n, obj in enumerate(ET.fromstring(xml).iter("OBJECT")):
+            text = ' '.join(w.text or '' for w in obj.iter("WORD"))
+            for term in words(text):
+                reference.setdefault(term, []).append(n)
+        with patch('word_layout.expat.ParserCreate', wraps=word_layout.expat.ParserCreate) as parse:
+            postings, count, encoded = word_layout.index(xml)
+            parse.assert_called_once()
+        self.assertEqual(count, 4)
+        self.assertEqual(postings, reference)
+        self.assertEqual(postings['cafe'], [0, 3])
+        self.assertEqual(encoded, word_layout.extract(xml, count))
+        self.assertEqual(encoded[1], [4, 7, [[0, 1], [3, 4]]])
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            self.assertEqual(word_layout.save_encoded(out, 'scan', encoded),
+                             word_layout.save(out, 'scan', xml, count))
+            with self.assertRaises(ValueError):
+                word_layout.save_encoded(out, '../scan', encoded)
+
+    def test_missing_layout_retains_searchable_text(self):
+        no_boxes = document(page(), page('<WORD>Only</WORD><WORD>ONLY</WORD>'))
+        self.assertEqual(word_layout.index(no_boxes), ({'only': [1]}, 2, None))
+        with patch('word_layout.gzip.compress', side_effect=AssertionError('Unexpected layout')):
+            self.assertEqual(word_layout.index(document(page(WORD)), layout=False),
+                             ({'a': [0]}, 1, None))
+
+    def test_ocr_word_split_across_input_chunks(self):
+        prefix = '<BODY><OBJECT width="100" height="200">'
+        opening = '<WORD coords="1,5,7,2">'
+        xml = (prefix + ' ' * (65536 - len(prefix + opening) - 2) +
+               opening + '北京</WORD></OBJECT></BODY>').encode()
+        postings, count, encoded = word_layout.index(xml)
+        self.assertEqual((postings, count), ({'北京': [0]}, 1))
+        self.assertEqual(encoded[1], [1, 1, [[0, 1]]])
 
     def test_page_numbering_survives_empty_pages_and_bad_dimensions(self):
         xml = document(page(), page(WORD), page(WORD), page(WORD, width=65536),

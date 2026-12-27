@@ -14,10 +14,25 @@ jobs:
     timeout-minutes: 26
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /update_libraries.py
+            /update_catalogues.py
+            /audit_day.py
+            /library_sources.json
+            /service-ads.json
       - uses: actions/checkout@v4
         with:
           ref: library-index
           path: library-data
+          # Previously published row and word shards are immutable.
+          # Only the identifier batches are needed to measure overlap.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /libraries.json
+            /set-*/ids.bin
       - name: Advance the next collection and save its cursor
         run: python3 update_libraries.py library-data
       - name: Publish searchable rows and identifier batches together
@@ -25,7 +40,12 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add libraries.json 'set-*'
+          git add libraries.json
+          # Only newly built batches have row files in the sparse worktree.
+          shopt -s nullglob
+          for rows in set-*/r0.bin; do
+            git add --sparse -- "${rows%/*}"
+          done
           if ! git diff --cached --quiet; then
             git commit -m 'Index the next library batch'
             git push origin HEAD:library-index

@@ -26,6 +26,34 @@ export const partners = {
   nl_sweden: "مكتبة السويد الوطنية",
   "national-library-china-rare-books": "كتب نادرة من مكتبة الصين الوطنية",
 };
+// A library may specialize in periodicals. Keep material filters tied
+// to the source catalogue, including when a country contains both types.
+export function libraryInScope(id, scope) {
+  const kind = librarySources[id]?.[2];
+  if (scope === "community") return kind === "newspaper" || kind === "magazine";
+  if (["newspaper", "magazine", "report"].includes(scope))
+    return kind === scope;
+  if (["book", "manuscript"].includes(scope)) return !kind;
+  return true;
+}
+
+function libraryRecord(id) {
+  const format = librarySources[id]?.[2];
+  if (format === "newspaper") return { format, category: "صحيفة" };
+  if (format === "magazine") return { format, category: "مجلة" };
+  return { category: "نسخة رقمية" };
+}
+
+function selectedLibrary(id, filters) {
+  return (
+    libraryInScope(id, filters.scope) &&
+    (!filters.allowed || filters.allowed.has(id)) &&
+    (!filters.archives?.length || filters.archives.includes(id)) &&
+    (!filters.countries?.length ||
+      filters.countries.includes(librarySources[id]?.[1]))
+  );
+}
+
 async function get(url, signal, compressed = false) {
   const r = await fetch(url, {
     credentials: "omit",
@@ -123,7 +151,7 @@ async function librarySearch(cursor, groups, signal, filters, manuscript) {
       parts: parts.filter(
         (p) =>
           Object.hasOwn(librarySources, p.source) &&
-          (!filters.allowed || filters.allowed.has(p.source)),
+          selectedLibrary(p.source, filters),
       ),
       groups,
       hits: [],
@@ -188,7 +216,7 @@ async function librarySearch(cursor, groups, signal, filters, manuscript) {
       year,
       language,
       source: partners[part.source] + " · أرشيف الإنترنت",
-      category: "نسخة رقمية",
+      ...libraryRecord(part.source),
       url: "https://archive.org/details/" + encodeURIComponent(id),
     });
   }
@@ -520,7 +548,10 @@ async function fullText(cursor, groups, signal, allowed, laws = false) {
           url: target.href,
         };
       }
-      const material = outlets[source]?.type || collections[source]?.[2];
+      const material =
+        outlets[source]?.type ||
+        collections[source]?.[2] ||
+        librarySources[source]?.[2];
       const press = ["newspaper", "magazine"].includes(material)
         ? material
         : "";
@@ -673,13 +704,15 @@ export async function expanded(
       allowed = new Set(
         [
           ...Object.keys(collections),
+          ...Object.keys(librarySources),
           ...Object.keys(outlets).filter((id) => outlets[id].archiveText),
         ].filter((id) => {
           const outlet = outlets[id];
+          const collection = collections[id] || librarySources[id];
           const type =
-            collections[id]?.[2] ||
+            collection?.[2] ||
             (outlet?.archiveText === "report" ? "report" : outlet?.type);
-          const country = collections[id]?.[1] || outlet?.country;
+          const country = collection?.[1] || outlet?.country;
           return (
             (community
               ? ["newspaper", "magazine"].includes(type) ||
@@ -838,7 +871,7 @@ export async function expanded(
           year: x.year,
           language: str(x.language),
           source: id ? partners[id] + " · أرشيف الإنترنت" : extra.partners,
-          category: "نسخة رقمية",
+          ...libraryRecord(id),
           url:
             "https://archive.org/details/" + encodeURIComponent(x.identifier),
         };

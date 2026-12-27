@@ -101,6 +101,20 @@ try {
     .locator(".recordLink")
     .evaluateAll((links) => links.map((a) => a.href));
   assert.ok(urls.every((href) => new URL(href).origin === "https://agda.ae"));
+  await p.goto(url);
+  await p.click("#toggleAdvanced");
+  await p.selectOption("#scope", "community");
+  await tick("countries", "AW");
+  await tick("archives", "aruba-revista");
+  assert.equal(
+    await p.locator("#archivesBox input[value=arubanewspapers]").count(),
+    1,
+  );
+  assert.doesNotMatch(await p.innerText("#targetSummary"), /لا يدعم/);
+  await p.selectOption("#scope", "newspaper");
+  assert.match(await p.innerText("#targetSummary"), /لا يدعم/);
+  await p.selectOption("#scope", "magazine");
+  assert.doesNotMatch(await p.innerText("#targetSummary"), /لا يدعم/);
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

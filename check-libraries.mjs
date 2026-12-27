@@ -149,3 +149,122 @@ for (const names of [
   assert.equal(rows.length, 1);
   assert.deepEqual(fetched, ["./indices/international-rows-2.bin"]);
 }
+
+// Newspaper and magazine collections share a country, and the same text
+// shard can contain both. Filter at the source and again within each shard.
+const pressSources = [
+  "arubanewspapers",
+  "aruba-revista",
+  "kb-curacaoschecourant",
+  "newspapers",
+  india,
+];
+const pressBatches = pressSources.map((source, i) => batch("set-" + i, source));
+const scans = pressSources.map((source, i) => [
+  source,
+  "edition" + i,
+  "Harbour report",
+  "1910",
+  2,
+]);
+const pack = (value) => new Response(gzipSync(JSON.stringify(value)));
+const opened = [];
+global.fetch = async (url) => {
+  if (url.endsWith("/libraries.json"))
+    return Response.json({ parts: pressBatches });
+  if (url.endsWith("/text.json"))
+    return Response.json({
+      parts: [{ name: "part-0", volumes: scans, shards: 128 }],
+    });
+  if (url.includes("/part-0/"))
+    return pack({ harbour: scans.map((_, n) => [n, [1]]) });
+  const [, part, kind] = url.match(/set-(\d+)\/([wr])\d+\.bin$/);
+  opened.push(Number(part));
+  return pack(
+    kind === "r"
+      ? [["edition" + part, "Harbour report", "Editor", "1910", "eng"]]
+      : { harbour: [0] },
+  );
+};
+const ocr = async (scope, archives, countries) =>
+  (
+    await search(
+      { kind: "fulltext", name: "OCR" },
+      "harbour",
+      new AbortController().signal,
+      "",
+      {
+        scope,
+        page: 1,
+        archives,
+        countries,
+        allowed: planFor({ archives, countries })?.get("fulltext"),
+      },
+    )
+  ).items;
+for (const [i, scope] of ["newspaper", "magazine"].entries()) {
+  assert.ok(supports("libraryIndex", scope));
+  opened.length = 0;
+  const filters = { countries: ["AW"], scope };
+  const metadata = await request("harbour", filters);
+  assert.deepEqual(
+    metadata.items.map((r) => r.format),
+    [scope],
+  );
+  assert.deepEqual([...new Set(opened)], [i]);
+  const items = await ocr(scope, pressSources, ["AW"]);
+  assert.deepEqual(
+    items.map((r) => r.format),
+    [scope],
+  );
+  assert.equal(
+    items[0].refs[0][1],
+    "https://archive.org/details/edition" + i + "/page/n1/mode/1up",
+  );
+}
+assert.equal(
+  (await request("harbour", { scope: "book", archives: ["arubanewspapers"] }))
+    .items.length,
+  0,
+);
+assert.equal(
+  (
+    await request("harbour", {
+      scope: "newspaper",
+      archives: ["aruba-revista"],
+    })
+  ).items.length,
+  0,
+);
+assert.equal(
+  (
+    await request("harbour", {
+      scope: "newspaper",
+      archives: ["newspapers"],
+      countries: ["AW"],
+    })
+  ).items.length,
+  0,
+);
+assert.deepEqual(
+  (await ocr("community", pressSources, ["CW"])).map((r) => r.format),
+  ["newspaper"],
+);
+assert.deepEqual(
+  (await ocr("newspaper", ["newspapers"])).map((r) => r.format),
+  ["newspaper"],
+);
+assert.deepEqual(await ocr("newspaper", ["aruba-revista"]), []);
+assert.deepEqual(await ocr("community", ["arubanewspapers"], ["CW"]), []);
+const { pressInventory } = await import("./press-coverage.js");
+const counts = pressInventory(
+  {
+    arubanewspapers: { count: 8 },
+    "aruba-revista": { count: 3 },
+    newspapers: { count: 25 },
+  },
+  [{ volumes: [...scans, scans[0]] }],
+);
+assert.deepEqual(counts.get("AW"), { records: 11, texts: 2 });
+assert.deepEqual(counts.get(""), { records: 25, texts: 1 });
+console.log("Press metadata, OCR, country and publication filters passed");

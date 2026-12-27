@@ -401,7 +401,7 @@ export function setupIndexing() {
     renderCoverage(
       $("#pressCoverage"),
       data.press || bundledPress,
-      data.collections,
+      { ...data.libraries.sources, ...data.collections },
       textParts(data.text.parts),
     );
     const cards = [

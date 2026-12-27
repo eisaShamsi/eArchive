@@ -40,7 +40,7 @@ class Integration(unittest.TestCase):
         rows.append(('frUS', 'diplomacy', 'Treaty', 1906))
         scans = {'good': XML, 'private': None, 'broken': XML.replace(b'coords', b'bad'),
                  'diplomacy': TEI}
-        with patch('update_text.download', side_effect=lambda k, d: scans[k]) as fetch:
+        with patch('update_text.download', side_effect=lambda k, d, **opts: scans[k]) as fetch:
             self.run_batch(rows)
             update_text.retry_layout(self.folder)
             self.assertEqual(fetch.call_count, 4)
@@ -70,7 +70,7 @@ class Integration(unittest.TestCase):
         manifest.parent.mkdir(parents=True)
         manifest.write_text(json.dumps({"volumes": [
             {"id": "old7", "images": 1}, {"id": "old7", "images": 1}]}))
-        rows = [['book', 'old'+str(i), 'Scan', 1950, 1] for i in range(35)]
+        rows = [['book', 'old'+str(i), 'Scan', 1950, 1] for i in range(120)]
         rows += [['frUS', 'tei', 'Text', 1950, 1], ['paper', 'pdf', 'PDF', 1900, 1, "a.pdf"]]
         local = {"parts": [{"volumes": rows}]}
         Path('local-ocr.json').write_text(json.dumps(local))
@@ -79,14 +79,14 @@ class Integration(unittest.TestCase):
         self.run_batch([])
         queue = json.loads((self.folder/'.layout-queue.json').read_text())
         keys = [key for key, _ in queue]
-        self.assertEqual(len(queue), 20)
-        self.assertEqual(len(set(keys)), 20)
+        self.assertEqual(len(queue), 96)
+        self.assertEqual(len(set(keys)), 96)
         self.assertEqual(keys[0], 'old7')
         self.assertFalse({'old6', 'tei', 'pdf'}.intersection(keys))
         with patch('update_text.download', return_value=XML) as fetch:
             update_text.retry_layout(self.folder)
             update_text.retry_layout(self.folder)
-            self.assertEqual(fetch.call_count, 20)
+            self.assertEqual(fetch.call_count, 96)
             self.assertTrue(all(c.args[1] is False for c in fetch.call_args_list))
         self.assertEqual(set(update_text.layout_manifest(self.folder)), set(keys) | {'old6'})
 
@@ -98,7 +98,7 @@ class Integration(unittest.TestCase):
         }))
         rows = [[s, f'{s}-{i}', '', '', 1]
                 for s in ('book', 'bombay', 'paper', 'weekly', 'review', 'record')
-                for i in range(25)]
+                for i in range(105)]
         # An unindexed pilot item must not consume a recovery slot or be
         # downloaded twice when the same item later enters a normal text run.
         manifest = Path('public/indices/pilot/manifest.json')
@@ -112,7 +112,7 @@ class Integration(unittest.TestCase):
             return [key for key, _ in update_text.layout_backlog(data, data, covered, slot)]
 
         first = batch(0)
-        self.assertEqual(len(set(first)), 20)
+        self.assertEqual(len(set(first)), 96)
         self.assertFalse({'missing', 'weekly-0'}.intersection(first))
         self.assertEqual(first[:4], ['book-12', 'review-0', 'bombay-0', 'book-0'])
         self.assertIn('paper-0', first)
@@ -130,26 +130,53 @@ class Integration(unittest.TestCase):
         queue.write_text(json.dumps([['one', 1], ['two', 1], ['three', 1]]))
         meta = json.dumps({'metadata': {}, 'files': [
             {'name': 'scan_djvu.xml', 'size': str(len(XML))}]})
-        with patch('update_text.LAYOUT_RETRY_BYTES', len(XML) + 1), \
-                patch('update_text.fetch', side_effect=[meta, XML, meta, meta]) as fetch:
+        def fetch_file(url, **options):
+            return XML if options.get("binary") else meta
+        with patch('update_text.LAYOUT_RETRY_BYTES', len(XML)+1), \
+                patch('update_text.fetch', side_effect=fetch_file) as fetch:
             update_text.retry_layout(self.folder)
-        # Two later XML downloads do not fit, though their metadata is public.
+        # Concurrent metadata must not oversubscribe the remaining XML allowance.
         self.assertEqual(fetch.call_count, 4)
-        self.assertEqual(list(update_text.layout_manifest(self.folder)), ['one'])
-        with patch('update_text.time.monotonic', side_effect=[0, 0, 0, 151, 151]), \
+        self.assertEqual(len(update_text.layout_manifest(self.folder)), 1)
+        clock = update_text.DownloadWindow(30, 1_000_000)
+        with patch('update_text.time.monotonic', return_value=31), \
                 patch('update_text.fetch', return_value=meta) as fetch:
-            update_text.retry_layout(self.folder)
-        # Even a metadata request can take us past the 150-second cutoff.
+            with self.assertRaises(update_text.Deferred):
+                update_text.download("late", False, window=clock)
         fetch.assert_called_once()
-        self.assertEqual(list(update_text.layout_manifest(self.folder)), ['one'])
+        self.assertEqual(len(update_text.layout_manifest(self.folder)), 1)
 
     def test_broken_duplicates_are_tried_once_and_batch_size_is_capped(self):
-        queue = [['broken', 1], ['broken', 1]] + [[f'old{i}', 1] for i in range(30)]
+        queue = [['broken', 1], ['broken', 1]] + [[f'old{i}', 1] for i in range(150)]
         (self.folder / '.layout-queue.json').write_text(json.dumps(queue))
         with patch('update_text.download', return_value=None) as fetch:
             update_text.retry_layout(self.folder)
-        self.assertEqual(fetch.call_count, 19)
-        self.assertEqual(len({call.args[0] for call in fetch.call_args_list}), 19)
+        self.assertEqual(fetch.call_count, 96)
+        self.assertEqual(len({call.args[0] for call in fetch.call_args_list}), 96)
+
+    def test_new_postings_do_not_delete_sparse_history(self):
+        def git(*args):
+            return subprocess.check_output(['git', *args], text=True).strip()
+        git('init', '-q')
+        Path('part-0').mkdir()
+        Path('part-0/0.bin').write_bytes(b'old')
+        Path('text.json').write_text('{}')
+        git('add', 'text.json', 'part-0/0.bin')
+        git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture')
+        git('sparse-checkout','set','--no-cone','/text.json','/community.bin')
+        self.assertFalse(Path('part-0/0.bin').exists())
+        Path('part-1').mkdir()
+        Path('part-1/0.bin').write_bytes(b'new')
+        Path('community.bin').write_bytes(b'news')
+        Path('frus123.bin').write_bytes(b'publication')
+        Path('text.json').write_text('{"parts":[]}')
+        git('add', 'text.json')
+        subprocess.run(['bash','-eo','pipefail','-c',
+                        "find . -path ./.git -prune -o -type f -name '*.bin' -print0 | "
+                        "xargs -0 -r git add --sparse --"], check=True)
+        self.assertEqual(git('show',':part-0/0.bin'),'old')
+        self.assertCountEqual(git('diff','--cached','--name-only').splitlines(),
+                              ['part-1/0.bin','text.json','community.bin','frus123.bin'])
 
     def test_sparse_publication_keeps_old_blobs(self):
         def git(*args):
