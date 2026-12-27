@@ -2291,3 +2291,22 @@ h1 {
 #grid .archivalHit .materialMark {
   height: 104px;
 }
+#discover .pilotLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 9px 15px;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.pilotLink small {
+  font-weight: 400;
+}
+.pilotLink:hover {
+  text-decoration: underline;
+}

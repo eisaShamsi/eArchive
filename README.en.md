@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Page search pilot
+
+[Search a sample of 100,000 pages](https://earchive.ae/research.html) drawn from 910 items in 267 collections. Choose the historical press example to find variant names of Beirut and Istanbul in newspapers from 1925–1935. Open the original scan, edit the aliases, narrow by title or collection country and export a RIS citation or a JSON search log.
+
+The browser requests index partitions from eArchive and performs matching locally. A scan can contain separate articles, so verify word order and context. Matches from the Gulf document supplement appear separately. This sample reuses indexed material and contributes no new records to the daily count.
+
+To rebuild, fetch the history of the `text-index` branch and run [the index builder](pilot_index.py). After starting a production preview, run `APP_URL=http://localhost:3000 npm run test:pilot`. Run `node compare-pilot.mjs` to compare query planning with the page index and ranking held constant. The 32 known pages are development checks. Assessing relevance requires independent review.
+
 ## Find records about Sharjah from 1950 to 1971
 
 1. [Search the Arabian Gulf Digital Archive for الشارقة](https://earchive.ae/?scope=records&countries=AE&archives=agda&from=1950&to=1971&q=الشارقة).

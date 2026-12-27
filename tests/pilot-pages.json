@@ -1,0 +1,405 @@
+[
+  {
+    "id": "A01",
+    "query": "هانوي",
+    "terms": [
+      "hanoi"
+    ],
+    "source": "vietnam-courier",
+    "volume": "1974-02-vietnam-courier",
+    "page": 4,
+    "url": "https://archive.org/details/1974-02-vietnam-courier/page/n4/mode/1up",
+    "question": "أين ورد اسم هانوي في نشرة فيتنام الصادرة في فبراير 1974؟"
+  },
+  {
+    "id": "A02",
+    "query": "كاتماندو",
+    "terms": [
+      "kathmandu"
+    ],
+    "source": "library-of-nepal",
+    "volume": "10331.-e-17616-history-of-nepal",
+    "page": 5,
+    "url": "https://archive.org/details/10331.-e-17616-history-of-nepal/page/n5/mode/1up",
+    "question": "ابحث عن اسم كاتماندو في كتاب تاريخ نيبال المكتوب بالإنجليزية."
+  },
+  {
+    "id": "A03",
+    "query": "إسطنبول",
+    "terms": [
+      "constantinople"
+    ],
+    "source": "journal-de-la-haye-user-uploads",
+    "volume": "ddd_010256635_mpeg21",
+    "page": 2,
+    "url": "https://archive.org/details/ddd_010256635_mpeg21/page/n2/mode/1up",
+    "question": "أين ذُكرت إسطنبول باسمها السابق في الصحافة الفرنسية الصادرة في لاهاي عام 1842؟"
+  },
+  {
+    "id": "A04",
+    "query": "مقديشو",
+    "terms": [
+      "mogadiscio"
+    ],
+    "source": "corriere-della-somalia",
+    "volume": "1950.04.1",
+    "page": 0,
+    "url": "https://archive.org/details/1950.04.1/page/n0/mode/1up",
+    "question": "أيّ صيغة إيطالية لمقديشو استُعملت على الصفحة الأولى من صحيفة صومالية سنة 1950؟"
+  },
+  {
+    "id": "A05",
+    "query": "الشارقة",
+    "terms": [
+      "shargah"
+    ],
+    "source": "digitallibraryindia",
+    "volume": "in.ernet.dli.2015.206964",
+    "page": 1849,
+    "url": "https://archive.org/details/in.ernet.dli.2015.206964/page/n1849/mode/1up",
+    "question": "أبحث عن الرسم الإنجليزي القديم لاسم الشارقة في صفحة تتطرق إلى صناعة اللؤلؤ."
+  },
+  {
+    "id": "A06",
+    "query": "أبوظبي",
+    "terms": [
+      "abuthabi"
+    ],
+    "source": "digitallibraryindia",
+    "volume": "in.ernet.dli.2015.206816",
+    "page": 170,
+    "url": "https://archive.org/details/in.ernet.dli.2015.206816/page/n170/mode/1up",
+    "question": "كيف كُتب اسم أبوظبي في وصف إنجليزي يذكر عجمان والشارقة أيضاً؟"
+  },
+  {
+    "id": "A07",
+    "query": "مسقط",
+    "terms": [
+      "مسقط",
+      "الخليج"
+    ],
+    "source": "booksbylanguage_arabic",
+    "volume": "20240628_20240628_0643",
+    "page": 50,
+    "url": "https://archive.org/details/20240628_20240628_0643/page/n50/mode/1up",
+    "question": "أيّ صفحة عربية جمعت اسم مسقط والخليج؟"
+  },
+  {
+    "id": "A08",
+    "query": "بورتو",
+    "terms": [
+      "porto"
+    ],
+    "source": "diario-de-lisboa",
+    "volume": "cc_dl_05739.003.00364",
+    "page": 3,
+    "url": "https://archive.org/details/cc_dl_05739.003.00364/page/n3/mode/1up",
+    "question": "أريد مثالاً لورود اسم بورتو في صحيفة لشبونة البرتغالية."
+  },
+  {
+    "id": "A09",
+    "query": "برشلونة",
+    "terms": [
+      "barcelona"
+    ],
+    "source": "DiarioDeValencia",
+    "volume": "DiarioDeValencia_19110318_0001",
+    "page": 2,
+    "url": "https://archive.org/details/DiarioDeValencia_19110318_0001/page/n2/mode/1up",
+    "question": "هل ورد اسم برشلونة في جريدة فالنسيا يوم 18 مارس 1911؟"
+  },
+  {
+    "id": "A10",
+    "query": "القدس",
+    "terms": [
+      "jerusalem"
+    ],
+    "source": "palestine-bulletin",
+    "volume": "plo-information-bulletin.1975-07",
+    "page": 4,
+    "url": "https://archive.org/details/plo-information-bulletin.1975-07/page/n4/mode/1up",
+    "question": "أين تظهر القدس بالإنجليزية في نشرة فلسطينية لشهر يوليو 1975؟"
+  },
+  {
+    "id": "A11",
+    "query": "مونتيفيديو",
+    "terms": [
+      "montevideo"
+    ],
+    "source": "parlamento-uruguay",
+    "volume": "ute_discusion_parlamentaria_1912",
+    "page": 2,
+    "url": "https://archive.org/details/ute_discusion_parlamentaria_1912/page/n2/mode/1up",
+    "question": "هل ذُكرت مونتيفيديو في محضر النقاش البرلماني بأوروغواي سنة 1912؟"
+  },
+  {
+    "id": "A12",
+    "query": "مانيلا",
+    "terms": [
+      "manila"
+    ],
+    "source": "govph",
+    "volume": "1911ExecutiveOrders",
+    "page": 6,
+    "url": "https://archive.org/details/1911ExecutiveOrders/page/n6/mode/1up",
+    "question": "دلّني على ذكر مانيلا في مجموعة الأوامر التنفيذية الفلبينية لعام 1911."
+  },
+  {
+    "id": "B01",
+    "query": "ابن سينا",
+    "terms": [
+      "avicenna"
+    ],
+    "source": "medicalheritagelibrary",
+    "volume": "b21963599",
+    "page": 84,
+    "url": "https://archive.org/details/b21963599/page/n84/mode/1up",
+    "question": "أين ورد ابن سينا باللاتينية في المرجع الإنجليزي للأمراض الجلدية الصادر عام 1819؟"
+  },
+  {
+    "id": "B02",
+    "query": "أبقراط",
+    "terms": [
+      "hippocrates"
+    ],
+    "source": "medicalheritagelibrary",
+    "volume": "b21963599",
+    "page": 35,
+    "url": "https://archive.org/details/b21963599/page/n35/mode/1up",
+    "question": "ابحث عن اسم أبقراط في مرجع طبي إنجليزي من أوائل القرن التاسع عشر."
+  },
+  {
+    "id": "C01",
+    "query": "الملوحة",
+    "terms": [
+      "salinity"
+    ],
+    "source": "saiab",
+    "volume": "biologyecologyof2199whit",
+    "page": 14,
+    "url": "https://archive.org/details/biologyecologyof2199whit/page/n14/mode/1up",
+    "question": "ما الموضع الذي يستعمل مصطلح الملوحة في دراسة بيولوجية بيئية باللغة الإنجليزية؟"
+  },
+  {
+    "id": "C02",
+    "query": "الزراعة",
+    "terms": [
+      "cultivation"
+    ],
+    "source": "westbengalsecretariat",
+    "volume": "wbsl.1",
+    "page": 3,
+    "url": "https://archive.org/details/wbsl.1/page/n3/mode/1up",
+    "question": "ابحث عن مصطلح فلاحة الأرض في سجلات سكرتارية البنغال الغربية."
+  },
+  {
+    "id": "C03",
+    "query": "الزلزال",
+    "terms": [
+      "seisme"
+    ],
+    "source": "haitiliberte",
+    "volume": "haiti_liberte_2010.04.07",
+    "page": 3,
+    "url": "https://archive.org/details/haiti_liberte_2010.04.07/page/n3/mode/1up",
+    "question": "هل أشارت صحيفة هايتي ليبرتي إلى الزلزال في عدد 7 أبريل 2010؟"
+  },
+  {
+    "id": "D01",
+    "query": "أبو ظبي",
+    "terms": [
+      "abu",
+      "dhabi"
+    ],
+    "source": "loc-congressional-research-service",
+    "volume": "crs-rs21852.160",
+    "page": 6,
+    "url": "https://archive.org/details/crs-rs21852.160/page/n6/mode/1up",
+    "question": "أعطني رابط الصورة السابعة من نسخة التقرير الأمريكي RS21852 التي تحمل اسم أبو ظبي."
+  },
+  {
+    "id": "D02",
+    "query": "بحر فارس جزيرة العرب",
+    "terms": [
+      "بحر",
+      "فارس",
+      "جزيرة",
+      "العرب"
+    ],
+    "source": "digitallibraryindia",
+    "volume": "in.ernet.dli.2015.488534",
+    "page": 45,
+    "url": "https://archive.org/details/in.ernet.dli.2015.488534/page/n45/mode/1up",
+    "question": "حدّد موضع اجتماع «بحر فارس» و«جزيرة العرب» في النسخة الهندية رقم 488534."
+  },
+  {
+    "id": "D03",
+    "query": "الجمارك",
+    "terms": [
+      "aduana"
+    ],
+    "source": "diariooficialuruguay",
+    "volume": "DiarioOficialUruguay_19050913",
+    "page": 10,
+    "url": "https://archive.org/details/DiarioOficialUruguay_19050913/page/n10/mode/1up",
+    "question": "أي صورة تحمل كلمة الجمارك الإسبانية في الجريدة الرسمية بأوروغواي بتاريخ 13 سبتمبر 1905؟"
+  },
+  {
+    "id": "D04",
+    "query": "البحرين العرب",
+    "terms": [
+      "البحرين",
+      "العرب"
+    ],
+    "source": "booksbylanguage_arabic",
+    "volume": "1319-1900",
+    "page": 98,
+    "url": "https://archive.org/details/1319-1900/page/n98/mode/1up",
+    "question": "أريد صفحة من فتوح البلدان في نسخة 1319هـ يظهر فيها لفظا البحرين والعرب."
+  },
+  {
+    "id": "D05",
+    "query": "دول الخليج العربية",
+    "terms": [
+      "arab",
+      "gulf",
+      "states"
+    ],
+    "source": "jerusalem-dawn",
+    "volume": "jerusalem-dawn.1982-09-10x16",
+    "page": 12,
+    "url": "https://archive.org/details/jerusalem-dawn.1982-09-10x16/page/n12/mode/1up",
+    "question": "هل حمل العدد المؤرخ في سبتمبر 1982 من جريدة الفجر المقدسية عبارة دول الخليج العربية بالإنجليزية؟"
+  },
+  {
+    "id": "D06",
+    "query": "جزيرة العرب",
+    "terms": [
+      "جزيرة",
+      "العرب"
+    ],
+    "source": "booksbylanguage_arabic",
+    "volume": "20211113_20211113_1126",
+    "page": 752,
+    "url": "https://archive.org/details/20211113_20211113_1126/page/n752/mode/1up",
+    "question": "افتح الصورة 753 من النسخة الرقمية 20211113_20211113_1126 للتحقق من تسمية جزيرة العرب."
+  },
+  {
+    "id": "E01",
+    "query": "بيروت إسطنبول",
+    "terms": [
+      "beyrouth",
+      "stamboul"
+    ],
+    "source": "hongkongdaily",
+    "volume": "NPCM19320226",
+    "page": 8,
+    "url": "https://archive.org/details/NPCM19320226/page/n8/mode/1up",
+    "question": "هل ظهر ميناءا بيروت وإسطنبول في الإعلان الملاحي نفسه في صحيفة تشاينا ميل سنة 1932؟"
+  },
+  {
+    "id": "E02",
+    "query": "الشارقة هرمز",
+    "terms": [
+      "الشارقة",
+      "هرمز"
+    ],
+    "source": "booksbylanguage_arabic",
+    "volume": "20201119_20201119_0752",
+    "page": 43,
+    "url": "https://archive.org/details/20201119_20201119_0752/page/n43/mode/1up",
+    "question": "هل عرض كتاب عُمان عبر التاريخ الشارقة وهرمز معاً في الصفحة نفسها؟"
+  },
+  {
+    "id": "E03",
+    "query": "هرمز البرتغاليين",
+    "terms": [
+      "هرمز",
+      "البرتغاليين"
+    ],
+    "source": "booksbylanguage_arabic",
+    "volume": "20201119_20201119_0746",
+    "page": 139,
+    "url": "https://archive.org/details/20201119_20201119_0746/page/n139/mode/1up",
+    "question": "ابحث عن موضع يذكر هرمز والبرتغاليين في الجزء الآخر من عُمان عبر التاريخ."
+  },
+  {
+    "id": "E04",
+    "query": "يوكوهاما لندن",
+    "terms": [
+      "yokohama",
+      "london"
+    ],
+    "source": "japan-times",
+    "volume": "japan-times-1865-09-08",
+    "page": 0,
+    "url": "https://archive.org/details/japan-times-1865-09-08/page/n0/mode/1up",
+    "question": "هل ورد اسما يوكوهاما ولندن في صفحة واحدة من صحيفة يابانية عام 1865؟"
+  },
+  {
+    "id": "E05",
+    "query": "مهرجان مسقط",
+    "terms": [
+      "muscat",
+      "festival"
+    ],
+    "source": "oman-air-inflight",
+    "volume": "oman-air-wings-of-oman-2006-vol1-en",
+    "page": 24,
+    "url": "https://archive.org/details/oman-air-wings-of-oman-2006-vol1-en/page/n24/mode/1up",
+    "question": "أين ورد مهرجان مسقط في مجلة الطيران العماني عام 2006؟"
+  },
+  {
+    "id": "E06",
+    "query": "الساحل المتصالح",
+    "terms": [
+      "trucial",
+      "oman"
+    ],
+    "source": "library_of_congress",
+    "volume": "arabiacradleofis01zwem",
+    "page": 24,
+    "url": "https://archive.org/details/arabiacradleofis01zwem/page/n24/mode/1up",
+    "question": "ما صلة وصف الساحل المتصالح باسم عُمان في كتاب إنجليزي عن الجزيرة العربية؟"
+  },
+  {
+    "id": "E07",
+    "query": "ظفار عمان",
+    "terms": [
+      "عمان",
+      "ظفار"
+    ],
+    "source": "digitallibraryindia",
+    "volume": "in.ernet.dli.2015.488620",
+    "page": 168,
+    "url": "https://archive.org/details/in.ernet.dli.2015.488620/page/n168/mode/1up",
+    "question": "في أي صفحة من النسخة الهندية اجتمع ذكر ظفار وعُمان؟"
+  },
+  {
+    "id": "E08",
+    "query": "البحرين الخليج عمان",
+    "terms": [
+      "bahrain",
+      "gulf",
+      "oman"
+    ],
+    "source": "toronto",
+    "volume": "31761115524191",
+    "page": 12,
+    "url": "https://archive.org/details/31761115524191/page/n12/mode/1up",
+    "question": "جد مرجعاً مفهرساً في تورونتو تتجاور فيه إشارات إلى البحرين والخليج وعُمان على مستوى الصفحة."
+  },
+  {
+    "id": "E09",
+    "query": "ابن سينا ابن رشد",
+    "terms": [
+      "avicenna",
+      "averroes"
+    ],
+    "source": "booksbylanguage_romanian",
+    "volume": "0-antony-flew-dictionar-de-filosofie-si-logica-pdf",
+    "page": 34,
+    "url": "https://archive.org/details/0-antony-flew-dictionar-de-filosofie-si-logica-pdf/page/n34/mode/1up",
+    "question": "أين اجتمع اسما ابن سينا وابن رشد في المعجم الروماني للفلسفة والمنطق؟"
+  }
+]

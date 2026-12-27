@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar-AE" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0b3932" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>البحث في نصوص الأرشيف | أرشيف عيسى</title>
+    <link rel="icon" href="./search-mark.svg" />
+    <link rel="stylesheet" href="./fonts/dubai.css" />
+    <link rel="stylesheet" href="./pilot.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./"
+          ><img src="./search-mark.svg" width="48" height="48" alt="" />أرشيف
+          عيسى</a
+        >
+        <a href="./"
+          >العودة إلى البحث الشامل <i data-lucide="arrow-left"></i
+        ></a>
+      </div>
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="badge">نسخة بحثية تجريبية</div>
+          <h1>البحث في <em>نصوص الأرشيف</em></h1>
+          <p>
+            اكتب سؤالاً أو أسماءً للعثور على الصفحات التي تذكرها معاً. يمكنك تعديل
+            الأسماء والفترة ونوع المادة.
+          </p>
+          <form id="question">
+            <i data-lucide="search"></i>
+            <input
+              type="search"
+              dir="auto"
+              id="query"
+              aria-label="سؤال البحث"
+              placeholder="مثلاً، صحف عن بيروت وإسطنبول من 1925 إلى 1935"
+              maxlength="300"
+              required
+              autocomplete="off"
+            />
+            <button type="submit">بحث</button>
+          </form>
+          <div class="examples">
+            <span>جرّب</span><button>ابن سينا</button
+            ><button>بيروت وإسطنبول</button><button>خور المدفق</button
+            ><button>هانوي</button>
+          </div>
+        </div>
+        <img
+          class="atlas"
+          src="./atlas.webp"
+          alt=""
+          width="1536"
+          height="1024"
+        />
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="coverage">
+        <div id="counts" aria-live="polite">جارٍ قراءة بيانات العيّنة…</div>
+        <button id="how"><i data-lucide="info"></i> كيف يعمل البحث؟</button>
+      </div>
+      <div id="feedback" role="status" aria-live="polite"></div>
+      <section id="welcome">
+        <h2>من سؤال الباحث إلى صورة الصفحة</h2>
+        <p>
+          تبحث هذه التجربة داخل عيّنة محدّدة من المطبوعات، وتعرض وثائق الخليج
+          المطابقة في قسم مستقل. لا تُرسل عبارتك إلى خدمات البحث الخارجية.
+        </p>
+        <div class="paths">
+          <button data-query="صحف عن بيروت وإسطنبول من 1925 إلى 1935">
+            <i data-lucide="newspaper"></i
+            ><strong>الصحافة التاريخية</strong>بيروت وإسطنبول في صحف
+            1925–1935<span
+              >بحث في الأعداد <i data-lucide="arrow-left"></i
+            ></span>
+          </button>
+          <button data-query="ابن سينا">
+            <i data-lucide="book-open"></i><strong>الأشخاص والمؤلفات</strong>ابن
+            سينا وتسمياته في المراجع بلغات أخرى<span
+              >تتبّع الاسم <i data-lucide="arrow-left"></i
+            ></span>
+          </button>
+          <button data-query="خور المدفق">
+            <i data-lucide="map-pin"></i><strong>المواضع الجغرافية</strong>خور
+            المدفق في ملفات الحدود البريطانية<span
+              >عرض الوثائق <i data-lucide="arrow-left"></i
+            ></span>
+          </button>
+        </div>
+      </section>
+      <section id="workspace" hidden>
+        <aside>
+          <form id="refine">
+            <div class="bar">
+              <h2><i data-lucide="sliders-horizontal"></i> فهم السؤال</h2>
+              <button type="button" id="reset">استعادة</button
+              ><button id="expand" type="button" aria-expanded="false">
+                تعديل
+              </button>
+            </div>
+            <p id="digest"></p>
+            <div id="notes"></div>
+            <p>
+              يجب أن تجتمع الموضوعات في الصفحة نفسها. يكفي تطابق تسمية واحدة لكل
+              موضوع.
+            </p>
+            <div id="groups"></div>
+            <button type="button" id="add">
+              <i data-lucide="plus"></i> إضافة موضوع
+            </button>
+            <label
+              >عنوان المادة أو معرّفها أو مجموعتها
+              <input
+                type="text"
+                dir="auto"
+                id="within"
+                placeholder="مثلاً، China Mail"
+                maxlength="200"
+              />
+            </label>
+            <small
+              >يمكنك كتابة جزء من العنوان كما ورد في الفهرس، أو تركه
+              فارغاً.</small
+            >
+            <fieldset>
+              <legend>الفترة الزمنية</legend>
+              <div class="dates">
+                <label
+                  >من سنة<input
+                    id="from"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="الأقدم"
+                /></label>
+                <label
+                  >إلى سنة<input
+                    id="to"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="الأحدث"
+                /></label>
+              </div>
+              <small
+                >سنة الإصدار أو نطاق تاريخ الملف. نستبعد غير المؤرخ عند
+                التحديد.</small
+              >
+            </fieldset>
+            <fieldset>
+              <legend>أنواع المادة</legend>
+              <div id="types"></div>
+            </fieldset>
+            <label
+              >بلد المجموعة<select id="country">
+                <option value="">جميع البلدان</option>
+              </select></label
+            >
+            <small
+              >بلد المصدر وقد يختلف عن مكان الحدث. تحديد البلد يقصر البحث على
+              عينة المطبوعات.</small
+            >
+            <label class="opt"
+              ><input type="checkbox" id="supplement" checked /> تضمين ملحق
+              الخليج عند اختيار الوثائق وجميع البلدان</label
+            >
+            <p id="warning" role="alert"></p>
+            <button class="apply" type="submit">تطبيق وإعادة البحث</button>
+          </form>
+        </aside>
+        <div class="right">
+          <div class="bar">
+            <h2 id="title">النتائج</h2>
+            <button id="save" disabled>
+              <i data-lucide="download"></i> سجلّ البحث
+            </button>
+          </div>
+          <div id="status" aria-live="polite"></div>
+          <div id="results"></div>
+          <button id="more" hidden>عرض المزيد من المواد</button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>أرشيف عيسى · البحث التجريبي</span
+      ><a href="./#indexing">حالة فهرسة الأرشيف</a>
+    </footer>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <div class="bar">
+        <h2 id="guideTitle">كيف يعمل البحث؟</h2>
+        <button aria-label="إغلاق" id="close"><i data-lucide="x"></i></button>
+      </div>
+      <p id="summary"></p>
+      <h3>تفسير السؤال</h3>
+      <p>
+        تُقترح الأسماء من نسخ محلية مشتقة من
+        <a href="https://www.geonames.org/" target="_blank" rel="noreferrer"
+          >GeoNames</a
+        >
+        بترخيص
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC BY 4.0</a
+        >
+        ومن ويكي بيانات. يمكن تغيير الأسماء والفترة ونوع المصدر وإعادة البحث.
+        راجع الأسماء القديمة حسب زمن الوثيقة.
+      </p>
+      <h3>حدود الدليل</h3>
+      <p>
+        في المطبوعات نتحقّق من كلمات كل تسمية ضمن صورة واحدة. قد تتباعد الكلمات
+        أو تقع في مقالات مختلفة. لا نثبت ترتيبها أو وقوع علاقة تاريخية بينها.
+        تزيد أولوية الصيغة الأصلية والكلمات النادرة وتطابق العنوان، وتُجمع الصور
+        تحت المادة الأم.
+      </p>
+      <p>
+        يعرض ملحق وثائق الخليج نتائج العبارات المتجاورة في النصوص المتاحة من
+        مكتبة قطر الرقمية والأرشيف الرقمي للخليج العربي. قد يقتصر النص على
+        مقتطف. يُعزل تعذّر تحميل الفهرس عن غياب النتيجة.
+      </p>
+      <h3>الاستشهاد والخصوصية</h3>
+      <p>
+        رقم الصورة هو ترتيب المسح وقد يختلف عن الصفحة المطبوعة. راجع الأصل
+        وحقوقه قبل الاقتباس. يحفظ ملف RIS بيانات المادة وموضع الشاهد المتاح
+        لاستيرادها في Zotero. يتضمن سجل البحث المُنزّل السؤال والخيارات والنتائج
+        ومعرّف إصدار العينة.
+      </p>
+      <p>
+        تجري المعالجة في متصفحك. يحتاج تحميل أجزاء الفهرس إلى الاتصال بالموقع.
+        عند فتح الأصل أو رابط التسمية تنتقل إلى الجهة الخارجية، وقد يتضمن رابط
+        الأصل كلمة المطابقة.
+      </p>
+    </dialog>
+    <script type="module" src="./pilot-ui.js"></script>
+  </body>
+</html>
