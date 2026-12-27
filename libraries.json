@@ -1335,6 +1335,14 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 28.47
+  },
+  {
+   "name": "set-167",
+   "source": "uspto",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 101.77
   }
  ],
  "sources": {
@@ -1877,7 +1885,15 @@
    "count": 20000,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "uspto": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjA5NzE3NTc2In1d",
+   "done": false,
+   "total": 409692,
+   "count": 40000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 413
+ "turn": 414
 }
