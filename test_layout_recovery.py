@@ -66,6 +66,7 @@ class ParallelScans(unittest.TestCase):
 import json,sys
 data={XML!r}
 url=sys.argv[-1]
+sys.stdout=open(sys.argv[sys.argv.index('--output')+1], 'w')
 if '/metadata/' in url:
  print(json.dumps(dict(metadata={{}}, files=[dict(name='single_djvu.xml',size=len(data))])))
 elif '/download/' in url:

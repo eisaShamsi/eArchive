@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 import time
 import unicodedata
 from urllib.parse import urlencode
@@ -32,12 +33,23 @@ def fetch(url, binary=False, *, transfer_timeout=None, **params):
         url += '?' + urlencode(params)
     # Only callers with a shared deadline opt into a bound across all
     # curl retries. A single slow scan must not delay the entire batch.
-    limits = [] if transfer_timeout is None else [
-        '--connect-timeout', '10', '--speed-limit', '1024', '--speed-time', '20']
-    raw = subprocess.check_output(['curl', '-fsSL', '--compressed', '--retry', '2',
-                                   '--max-time', '75', '--max-filesize', '90000000', *limits,
-                                   '-A', 'eArchive/1.0 (https://github.com/eisaShamsi/eArchive)', url],
-                                  timeout=transfer_timeout)
+    args = ['curl', '-fsSL', '--compressed', '--retry', '2', '--max-time', '75',
+            '--max-filesize', '90000000',
+            '-A', 'eArchive/1.0 (https://github.com/eisaShamsi/eArchive)']
+    if transfer_timeout is not None:
+        # Large OCR streams can take over 20 seconds to produce the first byte.
+        args.extend(['--connect-timeout', '10', '--speed-limit', '1024',
+                     '--speed-time', '60' if binary else '20'])
+    if transfer_timeout is not None or url.startswith('https://archive.org/download/'):
+        # curl cannot retract a partial response from a pipe before retrying.
+        # A separate seekable file per request lets curl truncate the failed
+        # attempt. The temporary directory is cleaned up even after a timeout.
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'response'
+            subprocess.run([*args, '--output', str(path), url], check=True, timeout=transfer_timeout)
+            raw = path.read_bytes()
+    else:
+        raw = subprocess.check_output([*args, url])
     return raw if binary else json.loads(raw) if params else raw.decode()
 
 

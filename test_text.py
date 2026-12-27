@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from threading import Event, Lock
 import time
+from update_catalogues import fetch as fetch_source
 from update_text import (read_scan, Issue, download, pending_downloads, press_rotation, run, unpack,
                          DownloadWindow, Deferred, IA_WORKERS, library_candidates)
 
@@ -22,6 +23,26 @@ class PublicOcr(unittest.TestCase):
         with patch('update_text.fetch', side_effect=[json.dumps(meta), b'xml']) as fetch:
             result = download('test-scan', False)
             return result, fetch
+
+    def test_interrupted_transfers_use_a_seekable_destination_and_clean_up(self):
+        paths = []
+        def transfer(args, *, check, timeout):
+            self.assertTrue(check)
+            self.assertEqual(timeout, 95)
+            path = Path(args[args.index('--output')+1])
+            paths.append(path)
+            path.write_bytes(b'partial')
+            if len(paths) == 1:
+                raise subprocess.TimeoutExpired(args, timeout)
+            path.write_bytes(b'complete')
+        with patch('update_catalogues.subprocess.run', side_effect=transfer):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                fetch_source('https://archive.org/download/item/book', binary=True, transfer_timeout=95)
+            self.assertFalse(paths[0].exists())
+            self.assertEqual(fetch_source('https://archive.org/download/item/book',
+                                          binary=True, transfer_timeout=95), b'complete')
+        self.assertNotEqual(*paths)
+        self.assertFalse(paths[1].exists())
 
     def test_bound_slow_downloads_and_leave_cutoffs_eligible(self):
         window = DownloadWindow(100, 50)
