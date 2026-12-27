@@ -145,8 +145,12 @@ def _parse(xml, *, searchable, layout, expected=None):
     for word in ids:
         raw.extend(sha256(word.encode()).digest()[:8])
     raw.extend(pages)
-    encoded = gzip.compress(raw, compresslevel=3, mtime=0), [count, total, ranges]
-    return postings, count, encoded
+    data = gzip.compress(raw, compresslevel=3, mtime=0)
+    # Python 3.11–3.12 can put the host OS in byte 9 with mtime=0. Match
+    # gzip's portable OS marker on newer runtimes before naming the blob.
+    if data[9] != 255:
+        data = b''.join((data[:9], b'\xff', memoryview(data)[10:]))
+    return postings, count, (data, [count, total, ranges])
 
 
 def index(xml, layout=True):

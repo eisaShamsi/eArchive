@@ -32,6 +32,15 @@ START = 1 << 31
 
 
 class WordLayoutTests(unittest.TestCase):
+    def test_same_blob_name_across_gzip_host_markers(self):
+        xml = document(page(WORD))
+        data, stats = word_layout.extract(xml, 1)
+        self.assertEqual(data[9], 255)
+        for os_byte in (0, 3, 255):
+            other = data[:9] + bytes([os_byte]) + data[10:]
+            with patch('word_layout.gzip.compress', return_value=other):
+                self.assertEqual(word_layout.extract(xml, 1), (data, stats))
+
     def test_wire_format_line_boundaries_and_normalization(self):
         xml = document(page("""
             <LINE><WORD coords="1,45,99,15,41">Bey&#114;outh</WORD>
