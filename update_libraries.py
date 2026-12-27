@@ -112,21 +112,49 @@ def advance(out, state, source, pages, *, deadline=None, load=None):
     return len(rows)
 
 
-def new_to_libraries(out, parts):
-    """Measure the last part's overlap without loading a whole library in RAM."""
+def new_to_libraries(out, parts, start):
+    """Read the prior identifier shards once for a group of new parts."""
     def identifiers(part):
         with gzip.open(out/part["name"]/"ids.bin") as file:
             return json.load(file)
 
-    latest = parts[-1]
-    remaining = set(identifiers(latest))
-    for prior in parts[:-1]:
-        # advance() already checks every earlier batch from this source.
-        if prior["source"] != latest["source"]:
-            remaining.difference_update(identifiers(prior))
-            if not remaining:
-                break
+    added = parts[start:]
+    remaining = {key for part in added for key in identifiers(part)}
+    for prior in parts[:start]:
+        if not remaining:
+            break
+        # advance() already checks the earlier batches of the same source.
+        if len(added) == 1 and prior["source"] == added[0]["source"]:
+            continue
+        remaining.difference_update(identifiers(prior))
     return len(remaining)
+
+
+def turns(state, sources, pages):
+    """Sample each new catalogue once without displacing the regular cursor."""
+    # Limit first pages to half the usual target, inside the request cap.
+    # A failing source must not keep occupying the same slot on every run.
+    selected = set()
+    if state["sources"] and pages >= 2:
+        start = state.get("discovery", 0) % len(sources)
+        for i in range(start, start + len(sources)):
+            key = sources[i % len(sources)]
+            if key in state["sources"]:
+                continue
+            selected.add(key)
+            state["discovery"] = (i + 1) % len(sources)
+            yield key, True
+            if len(selected) >= min(4, pages // 2):
+                break
+    # Track the next source by name when the catalogue list changes length.
+    key = state.get("nextSource")
+    start = sources.index(key) if key in sources else state["turn"]
+    for i in range(start, start + len(sources)):
+        key = sources[i % len(sources)]
+        state["turn"] += 1
+        state["nextSource"] = sources[(i + 1) % len(sources)]
+        if key not in selected and not state["sources"].get(key, {}).get("done"):
+            yield key, False
 
 
 def run(out, pages=MAX_PAGES):
@@ -146,15 +174,15 @@ def run(out, pages=MAX_PAGES):
         remaining -= 1
         return page(source, cursor)
 
-    for _ in sources:
+    measured = len(state["parts"])
+    for key, discovery in turns(state, sources, pages):
         if not remaining or time.monotonic() >= deadline:
             break
-        key = sources[state["turn"] % len(sources)]
-        state["turn"] += 1
-        if state["sources"].get(key, {}).get("done"):
-            continue
+        if not discovery and measured < len(state["parts"]):
+            fresh += new_to_libraries(out, state["parts"], measured)
+            measured = len(state["parts"])
         try:
-            needed = min(pages - fresh // SIZE, remaining)
+            needed = 1 if discovery else min(pages - fresh // SIZE, remaining)
             count = advance(out, state, key, needed, deadline=deadline, load=load)
         except Exception as exc:
             print("::warning::", key, str(exc)[:140], flush=True)
@@ -163,13 +191,20 @@ def run(out, pages=MAX_PAGES):
         path.write_text(json.dumps(state, indent=1)+'\n')
         saved += count
         completed += 1
-        fresh += new_to_libraries(out, state["parts"]) if count else 0
+        if discovery:
+            time.sleep(2)
+            continue
+        if count:
+            fresh += new_to_libraries(out, state["parts"], measured)
+            measured = len(state["parts"])
         print("Published rows / new to library batches:", saved, fresh, flush=True)
         # Small collections can finish in one call. Continue across them until
         # enough new identifiers are present or the request/time budget runs out.
         if fresh >= pages * SIZE * .85 or not remaining:
             break
         time.sleep(2)
+    if measured < len(state["parts"]):
+        fresh += new_to_libraries(out, state["parts"], measured)
     print("Catalogue page requests / library additions:", 2 * pages - remaining,
           fresh, flush=True)
     if completed:

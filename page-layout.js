@@ -232,6 +232,32 @@ function touches(a, b) {
   );
 }
 
+// Match word_layout._direction. Some newspaper OCR stores one glyph per
+// word. A column break or a change of direction must end the name.
+const glyphName =
+  /^[\u3400-\u4dbf\u4e00-\u9fff\u3041-\u3096\u30a1-\u30fa]{2,4}$/u;
+function glyphDirection(a, b) {
+  if (b.initial) return;
+  const w = Math.min(a.width, b.width);
+  const h = Math.min(a.height, b.height);
+  const right = a.x + a.width,
+    bottom = a.y + a.height;
+  const dx = b.x - right,
+    dy = b.y - bottom;
+  if (
+    dx >= -w / 2 &&
+    dx <= w &&
+    Math.min(bottom, b.y + b.height) - Math.max(a.y, b.y) >= h / 2
+  )
+    return "horizontal";
+  if (
+    dy >= -h / 2 &&
+    dy <= h &&
+    Math.min(right, b.x + b.width) - Math.max(a.x, b.x) >= w / 2
+  )
+    return "vertical";
+}
+
 function extent(book, page, i, step) {
   let word = wordAt(book, page, i);
   let left = word.x,
@@ -270,15 +296,15 @@ function wraps(book, page, i, a, b) {
 function variantsFor(list, codes) {
   const seen = new Set();
   const variants = [];
-  for (const { label, strings } of list) {
-    const tokens = strings.join(" ");
+  for (const { label, strings, glyphs } of list) {
+    const tokens = glyphs ? strings.join("") + "/glyphs" : strings.join(" ");
     if (seen.has(tokens)) continue;
     seen.add(tokens);
     const keys = strings.map((s) => codes.get(s));
     if (keys.includes(undefined)) continue;
     const needed = new Map();
     for (const id of keys) needed.set(id, (needed.get(id) || 0) + 1);
-    variants.push({ label, strings, keys, needed: [...needed] });
+    variants.push({ label, strings, keys, needed: [...needed], glyphs });
   }
   return variants;
 }
@@ -289,7 +315,7 @@ function collect(book, page, selected, variants) {
   const counts = new Map();
   for (const { id } of selected.values())
     counts.set(id, (counts.get(id) || 0) + 1);
-  for (const { label, keys, strings, needed } of variants) {
+  for (const { label, keys, strings, needed, glyphs } of variants) {
     // A single observation cannot stand in for two equal query tokens.
     if (needed.some(([id, n]) => (counts.get(id) || 0) < n)) continue;
     const matches = [];
@@ -298,10 +324,15 @@ function collect(book, page, selected, variants) {
       const words = [start];
       const boxes = [];
       let line = 0;
+      let direction;
       for (let k = 1; k < keys.length; k++) {
         const w = selected.get(i + k);
         if (!w || w.id !== keys[k]) break;
-        if (w.initial) {
+        if (glyphs) {
+          const step = glyphDirection(words[k - 1], w);
+          if (!step || (direction && direction !== step)) break;
+          direction = step;
+        } else if (w.initial) {
           if (!wraps(book, page, i + k, words[k - 1], w)) break;
           boxes.push(union(words.slice(line)));
           line = k;
@@ -322,7 +353,7 @@ function collect(book, page, selected, variants) {
       }
     }
     if (matches.length) exact.push(...matches);
-    else if (!scattered.length) {
+    else if (!glyphs && !scattered.length) {
       for (const w of selected.values()) {
         const index = keys.indexOf(w.id);
         if (index !== -1)
@@ -341,9 +372,14 @@ export async function locate(
 ) {
   signal?.throwIfAborted();
   const all = groups.map((list) =>
-    list
-      .map((label) => ({ label, strings: terms(label) }))
-      .filter((i) => i.strings.length),
+    list.flatMap((label) => {
+      const strings = terms(label);
+      if (!strings.length) return [];
+      const variants = [{ label, strings }];
+      if (strings.length === 1 && glyphName.test(strings[0]))
+        variants.push({ label, strings: [...strings[0]], glyphs: true });
+      return variants;
+    }),
   );
   if (!all.length || !book.pages.length) return [];
   const codes = await book.lookup([

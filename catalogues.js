@@ -103,7 +103,7 @@ function termGroups(queries, fold) {
 // failed bucket cannot suppress an independently verified alternative.
 function bucketReader(load, signal, unavailable) {
   const buckets = new Map();
-  return (bucket) => {
+  const read = (bucket) => {
     if (!buckets.has(bucket))
       buckets.set(
         bucket,
@@ -115,6 +115,8 @@ function bucketReader(load, signal, unavailable) {
       );
     return buckets.get(bucket);
   };
+  read.has = (bucket) => buckets.has(bucket);
+  return read;
 }
 async function matchingRecords(groups, postings) {
   const found = new Map();
@@ -369,12 +371,119 @@ function pageLink(key, pos, file) {
     return base + file + String(pos + 1).padStart(4, "0") + ".txt";
   return "https://archive.org/details/" + key + "/page/n" + pos + "/mode/1up";
 }
+// A page is credited to its first matching label. A later lookup requiring
+// every token of an earlier one plus more cannot add pages or change credit.
+// Never discard an earlier, more specific lookup in favour of a later one.
+function pageLookups(groups) {
+  const words = new Map();
+  const lookups = [];
+  for (const { label, terms } of groups) {
+    const keys = new Set(terms);
+    if (lookups.some((g) => g.terms.every((term) => keys.has(term)))) continue;
+    for (const term of terms) {
+      if (words.has(term)) continue;
+      words.set(
+        term,
+        (spellings.get(term) || [term]).map((word) => ({
+          word,
+          hash: Array.from(word).reduce((sum, c) => sum + c.codePointAt(0), 0),
+        })),
+      );
+    }
+    lookups.push({ label, terms });
+  }
+  return lookups.map(({ label, terms }) => ({
+    label,
+    terms: terms.map((term) => words.get(term)),
+  }));
+}
+
+// Keep the index's volume blocks intact. For a common word (e.g. "the")
+// only build a membership set for volumes which still have candidate pages.
+// Do not assume the page numbers or constitutional section IDs are sorted.
+function intersectPages(candidates, postings) {
+  const volumes = new Map();
+  for (const [v, pages] of postings) {
+    if (!volumes.has(v)) volumes.set(v, []);
+    volumes.get(v).push(pages);
+  }
+  const result = [];
+  for (const [v, pages] of candidates) {
+    const lists = volumes.get(v);
+    if (!lists) continue;
+    const valid =
+      pages.length > 4
+        ? new Set(lists.length === 1 ? lists[0] : lists.flat())
+        : null;
+    const hits = pages.filter((p) =>
+      valid ? valid.has(p) : lists.some((list) => list.includes(p)),
+    );
+    if (hits.length) result.push([v, hits]);
+  }
+  return result;
+}
+
+async function matchingPages(lookups, part, read, signal) {
+  const cache = new Map();
+  const known = (variants) =>
+    variants.every(({ hash }) => read.has(hash % part.shards));
+  async function postings(variants) {
+    const rows = [];
+    for (const { word, hash } of variants) {
+      const index = await read(hash % part.shards);
+      if (!Object.hasOwn(index, word)) continue;
+      for (const row of index[word])
+        if (part.volumes[row[0]] && row[1].length) rows.push(row);
+    }
+    return rows;
+  }
+  const results = await mapLimit(
+    lookups,
+    async ({ label, terms }) => {
+      const pending = [...terms];
+      let matches;
+      while (pending.length) {
+        signal?.throwIfAborted();
+        // A required short token may be in the shard just read for a long
+        // word or another language. Test it before requesting another file.
+        const [term] = pending.splice(Math.max(0, pending.findIndex(known)), 1);
+        if (!cache.has(term)) cache.set(term, postings(term));
+        const rows = await cache.get(term);
+        if (!rows.length) return [];
+        // Preserve the original first token's page order even if a cached
+        // token was checked before it. Never mutate the shared postings.
+        if (!matches) matches = rows;
+        else if (term === terms[0]) matches = intersectPages(rows, matches);
+        else matches = intersectPages(matches, rows);
+        if (!matches.length) return [];
+      }
+      return matches.map(([v, pages]) => [v, pages, label]);
+    },
+    2,
+  );
+  const seen = new Map(),
+    hits = [];
+  for (const rows of results) {
+    for (const [v, pages, label] of rows) {
+      if (!seen.has(v)) seen.set(v, new Set());
+      const used = seen.get(v);
+      for (const pos of pages) {
+        if (used.has(pos)) continue;
+        used.add(pos);
+        hits.push([part.volumes[v], pos, label]);
+      }
+    }
+  }
+  return hits;
+}
+
 async function fullText(cursor, groups, signal, filters, laws = false) {
   const root = laws
     ? base.replace("/catalogues/", "/country-index/")
     : textBase;
   const folder = laws ? root + "laws/" : root;
   if (!groups.length) return { rows: [] };
+  const lookups = pageLookups(groups);
   if (!cursor) {
     let meta;
     try {
@@ -418,25 +527,9 @@ async function fullText(cursor, groups, signal, filters, laws = false) {
             unavailable = true;
           },
         );
-        const matches = await matchingRecords(groups, async (term) => {
-          const ids = new Set();
-          for (const variant of spellings.get(term) || [term]) {
-            const bucket =
-              Array.from(variant).reduce((n, c) => n + c.codePointAt(0), 0) %
-              part.shards;
-            const index = await read(bucket);
-            if (Object.hasOwn(index, variant))
-              for (const [v, positions] of index[variant])
-                if (part.volumes[v])
-                  for (const pos of positions) ids.add(v + ":" + pos);
-          }
-          return ids;
-        });
+        const matches = await matchingPages(lookups, part, read, signal);
         if (unavailable) missing++;
-        return matches.map(([id, label]) => {
-          const [v, pos] = id.split(":").map(Number);
-          return [part.volumes[v], pos, label];
-        });
+        return matches;
       } catch (e) {
         if (signal?.aborted) throw e;
         missing++;

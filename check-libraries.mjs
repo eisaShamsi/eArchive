@@ -225,6 +225,10 @@ const pressSources = [
   "kb-curacaoschecourant",
   "newspapers",
   india,
+  "lat-pau-archive",
+  "al-jazirah-user-uploads",
+  "al-gomhuria-user-uploads",
+  "nepalbhasatexts",
 ];
 const pressBatches = pressSources.map((source, i) => batch("set-" + i, source));
 const scans = pressSources.map((source, i) => [
@@ -322,15 +326,27 @@ assert.deepEqual(
 );
 assert.deepEqual(await ocr("newspaper", ["aruba-revista"]), []);
 assert.deepEqual(await ocr("community", ["arubanewspapers"], ["CW"]), []);
+// Language and location are separate. A Chinese title published in
+// Singapore belongs to Singapore. The two Arabic collections each contain
+// newspapers from multiple countries and cannot imply one publication place.
+assert.equal((await ocr("newspaper", pressSources, ["SG"])).length, 1);
+const arabicPress = ["al-jazirah-user-uploads", "al-gomhuria-user-uploads"];
+assert.equal((await ocr("newspaper", arabicPress)).length, 2);
+assert.deepEqual(await ocr("newspaper", arabicPress, ["EG"]), []);
+assert.deepEqual(await ocr("newspaper", ["nepalbhasatexts"]), []);
 const { pressInventory } = await import("./press-coverage.js");
 const counts = pressInventory(
   {
     arubanewspapers: { count: 8 },
     "aruba-revista": { count: 3 },
     newspapers: { count: 25 },
+    "al-jazirah-user-uploads": { count: 7 },
+    "al-gomhuria-user-uploads": { count: 4 },
+    "lat-pau-archive": { count: 12 },
   },
   [{ volumes: [...scans, scans[0]] }],
 );
 assert.deepEqual(counts.get("AW"), { records: 11, texts: 2 });
-assert.deepEqual(counts.get(""), { records: 25, texts: 1 });
+assert.deepEqual(counts.get(""), { records: 36, texts: 3 });
+assert.deepEqual(counts.get("SG"), { records: 12, texts: 1 });
 console.log("Press metadata, OCR, country and publication filters passed");

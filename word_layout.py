@@ -24,6 +24,8 @@ BOX = Struct('<IHHHH')
 DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩ى', '0123456789ي', 'ـ')
 WORDS = re.compile(r'[^\W_]+')
 KEY = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
+CJK_CHAR = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\u3041-\u3096\u30a1-\u30fa]')
+_INTERRUPTED = object()  # A preceding glyph was separated by unboxed text.
 
 
 class _FoldTable(dict):
@@ -44,8 +46,40 @@ def tokens(value):
     # Most normalized OCR words already fit. Check after normalization:
     # ligatures can expand beyond the limit.
     if len(text) <= 70:
-        return tuple(WORDS.findall(text))
+        return (text,) if text.isalnum() else tuple(WORDS.findall(text))
     return tuple(w for w in WORDS.findall(text) if len(w) <= 70)
+
+
+def _direction(a, b):
+    """Follow touching glyphs left to right or top to bottom, in OCR order."""
+    x, y, right, bottom = a
+    u, v, far, low = b
+    width, height = min(right - x, far - u), min(bottom - y, low - v)
+    # At most half a glyph of overlap along the run and one glyph of gap.
+    # At least half of the smaller glyph must overlap on the other axis.
+    if (-width <= 2 * (u - right) <= 2 * width
+            and 2 * (min(bottom, low) - max(y, v)) >= height):
+        return 'horizontal'
+    if (-height <= 2 * (v - bottom) <= 2 * height
+            and 2 * (min(right, far) - max(x, u)) >= width):
+        return 'vertical'
+
+
+def _join_glyph(run, box, char, postings, page):
+    """Add only searchable suffixes. Keep each physical EAL1 box unchanged."""
+    if run and postings is not None:
+        previous, tail, direction = run
+        step = _direction(previous, box)
+        if step:
+            if direction and direction != step:
+                tail = tail[-1]
+            phrase = tail + char
+            for i in range(len(phrase) - 1):
+                hits = postings[phrase[i:]]
+                if not hits or hits[-1] != page:
+                    hits.append(page)
+            return box, phrase[-3:], step
+    return box, char, None
 
 
 def _parse(xml, *, searchable, layout, expected=None):
@@ -60,10 +94,17 @@ def _parse(xml, *, searchable, layout, expected=None):
     text = []
     start_line = True
     entries = bytearray()
+    # Keep at most three preceding glyphs. line_words is None outside a
+    # line, False for an empty marker and True once a WORD has started.
+    run = line_words = None
 
     def start(tag, attrs):
-        nonlocal width, height, start_line, coords, first_child
+        nonlocal width, height, start_line, coords, first_child, run, line_words
         if tag == 'WORD':
+            if line_words is False:
+                line_words = True
+            if run and ''.join(text).strip():
+                run = _INTERRUPTED
             text.clear()
             first_child = None
             coords = attrs.get('coords', '')
@@ -74,7 +115,10 @@ def _parse(xml, *, searchable, layout, expected=None):
                 first_child = len(text)
         elif tag == 'LINE':
             start_line = True
+            run = None
+            line_words = False
         elif tag == 'OBJECT':
+            run = line_words = None
             try:
                 width = int(attrs.get('width', 0))
                 height = int(attrs.get('height', 0))
@@ -85,15 +129,17 @@ def _parse(xml, *, searchable, layout, expected=None):
             start_line = True
             entries.clear()
 
-    def data(value):
-        if coords is not None:
-            text.append(value)
-
     def end(tag):
-        nonlocal start_line, coords, count, total
+        nonlocal start_line, coords, count, total, run, line_words
         if tag == 'WORD':
+            # A malformed nested WORD can already have closed the active
+            # word. Never treat its trailing text as another searchable word.
+            if coords is None:
+                start_line = True
+                return
             value, coords = coords, None
-            terms = tokens(''.join(text))
+            raw_word = ''.join(text)
+            terms = tokens(raw_word)
             if searchable:
                 # Index regardless of missing coordinates. Repeated words
                 # need one page posting, but a box at every valid occurrence.
@@ -113,12 +159,36 @@ def _parse(xml, *, searchable, layout, expected=None):
             if not (0 <= x < right <= width and 0 <= y < bottom <= height):
                 start_line = True
                 return
+            if line_words and (run or (terms and len(terms[-1]) == 1 and terms[-1] >= '\u3041')):
+                # Check the original WORD because tokenization strips punctuation.
+                # Only individual Han/kana glyphs need geometric matching.
+                if (len(raw_word) == 1 and raw_word >= '\u3041' and first_child is None
+                        and terms and CJK_CHAR.fullmatch(raw_word)):
+                    if run is _INTERRUPTED:
+                        start_line = True
+                    run = _join_glyph(None if start_line else run, (x, y, right, bottom),
+                                      terms[0], postings if searchable else None, count)
+                    text.clear()  # Inspect inter-word punctuation at the next WORD.
+                elif not terms:
+                    run = _INTERRUPTED
+                else:
+                    # A token such as "中。" has lost its punctuation by now.
+                    # Stop the viewer joining either edge of an ambiguous box.
+                    if run and CJK_CHAR.fullmatch(terms[0]):
+                        start_line = True
+                    run = _INTERRUPTED if CJK_CHAR.fullmatch(terms[-1]) else None
             for term in terms:
                 token_id = ids.setdefault(term, len(ids))
                 entries.extend(BOX.pack(token_id | (0x80000000 if start_line else 0),
                                         x, y, right - x, bottom - y))
                 start_line = False
+        elif tag == 'LINE':
+            run = None
+            # The hOCR converter emits an empty <LINE/> before each row.
+            if line_words:
+                line_words = None
         elif tag == 'OBJECT':
+            run = line_words = None
             size = len(entries) // BOX.size
             if size:
                 if ranges and ranges[-1][1] == count:
@@ -137,11 +207,19 @@ def _parse(xml, *, searchable, layout, expected=None):
     parser = expat.ParserCreate()
     parser.StartElementHandler, parser.EndElementHandler = start, end
     parser.EntityDeclHandler = no_entities
-    parser.CharacterDataHandler = data
+    # Coalesce fragmented text (entities, line breaks) in Expat and collect
+    # it directly. A WORD starts with a clean list, so indentation is ignored.
+    parser.buffer_text = True
+    parser.CharacterDataHandler = text.append
     # Bound Expat's input buffer rather than copying a whole volume per worker.
     view = memoryview(xml)
     for offset in range(0, len(view), 65536):
         parser.Parse(view[offset:offset+65536], False)
+        # Bound text outside words, preserving words spanning input chunks.
+        if coords is None:
+            if run and ''.join(text).strip():
+                run = _INTERRUPTED
+            text.clear()
     parser.Parse(b'', True)
     if expected is not None and (count != expected or not total):
         raise ValueError(f'Expected {expected} pages, got {count} and {total} words')

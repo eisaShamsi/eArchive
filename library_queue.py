@@ -58,6 +58,12 @@ def _select(blocks, totals, sources, coverage, state):
     # Give additional turns in proportion to each partner's row blocks. The
     # always-rotating slot above still protects very small and new catalogues.
     visits = state.setdefault('visits', {})
+    # Try one newly published catalogue before assigning extra weighted
+    # slots. Keep the general, low-coverage and periodical turns above.
+    # Parts are append-only, so the newest first appearances come last.
+    unseen = next((k for k in reversed(blocks) if k not in visits), None)
+    if unseen is not None:
+        priority.append(unseen)
     weighted = sorted(keys, key=lambda k: visits.get(k, 0) / len(blocks[k]))
     return list(dict.fromkeys(priority + weighted))[:SOURCES_PER_BATCH]
 

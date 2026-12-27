@@ -41,6 +41,20 @@ class Fixture:
 
 
 class LibraryQueue(unittest.TestCase):
+    def test_publication_adds_an_early_turn_without_restarting_rotation(self):
+        db = Fixture('abcdefg', [4])
+        db.sources['a'].append('newspaper')
+        state = {'rotation': {'all': [2, 7]}, 'visits': {'c': 1}}
+        for key in ['h', 'i']:
+            db.sources[key] = [key, '']
+            db.append(key, 2)
+        for regular, new in [('c', 'i'), ('d', 'h')]:
+            rows = db.take(state, 4, {'a': 20, 'c': 10, 'd': 10})
+            self.assertEqual(rows[0][0], regular)
+            self.assertIn(new, {r[0] for r in rows})
+            self.assertIn('a', {r[0] for r in rows})
+            self.assertLessEqual(len(db.requests), 4)
+
     def test_independent_cursors_cover_even_factors_and_row_tails(self):
         # Source, part and page counts share factors. Sampling with the same
         # clock slot for all three strands entire pages and repeats prefixes.

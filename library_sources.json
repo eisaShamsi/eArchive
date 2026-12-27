@@ -67,5 +67,19 @@
   "australian-statistics": ["أرشيف مكتب الإحصاء الأسترالي", "AU"],
   "us-fbis": ["تقارير خدمة رصد الإذاعات الأجنبية الأمريكية", "US"],
   "us_house_hearings": ["جلسات الاستماع في الكونغرس الأمريكي", "US"],
-  "uspto": ["وثائق مكتب براءات الاختراع والعلامات التجارية الأمريكي", "US"]
+  "uspto": ["وثائق مكتب براءات الاختراع والعلامات التجارية الأمريكي", "US"],
+  "al-jazirah-user-uploads": ["صحف الجزيرة · أعداد من دول عربية مختلفة", "", "newspaper"],
+  "al-gomhuria-user-uploads": ["صحف الجمهورية · أعداد من دول عربية مختلفة", "", "newspaper"],
+  "lat-pau-archive": ["صحيفة لات باو السنغافورية · 叻報", "SG", "newspaper"],
+  "kjnp-archive": ["صحيفة كيِجو نِبّو اليابانية في سيول · 京城日報", "KR", "newspaper"],
+  "shishi-xinbao-archive": ["صحيفة شي شي شين باو الصينية · 時事新報", "CN", "newspaper"],
+  "ElDiarioPalentino": ["صحيفة بالنثيا الإسبانية · El Diario Palentino", "ES", "newspaper"],
+  "correio-da-manha-newspaper": ["صحيفة ريو دي جانيرو البرازيلية · Correio da Manhã", "BR", "newspaper"],
+  "diario_cronica_buenos_aires": ["صحيفة كرونيكا الأرجنتينية · بوينس آيرس", "AR", "newspaper"],
+  "diarioelsiglomontevideo": ["صحيفة إل سيغلو في مونتيفيديو · El Siglo", "UY", "newspaper"],
+  "turk-solu-user-uploads": ["أسبوعية اليسار التركي · Türk Solu", "TR", "newspaper"],
+  "universityofpretorialibraryservices": ["مكتبة جامعة بريتوريا في جنوب إفريقيا", "ZA"],
+  "nepal-sanskrit-university": ["مجموعة جامعة نيبال للسنسكريتية", "NP"],
+  "nepalbhasatexts": ["كتب ودوريات ونقوش باللغة النوارية · Nepal Bhasa", "NP"],
+  "jcbphilippines": ["مجموعة الفلبين · مكتبة جون كارتر براون", "US"]
 }

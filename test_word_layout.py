@@ -27,6 +27,10 @@ def token_key(word):
     return sha256(word.encode()).digest()[:8]
 
 
+def glyph(text, x=0, y=0):
+    return f'<WORD coords="{x},{y+10},{x+10},{y}">{text}</WORD>'
+
+
 WORD = '<WORD coords="0,200,100,0">A</WORD>'
 START = 1 << 31
 
@@ -118,6 +122,80 @@ class WordLayoutTests(unittest.TestCase):
         postings, count, encoded = word_layout.index(xml)
         self.assertEqual((postings, count), ({'北京': [0]}, 1))
         self.assertEqual(encoded[1], [1, 1, [[0, 1]]])
+
+    def test_buffered_text_is_scoped_to_one_word_and_keeps_child_boundary(self):
+        noise = 'ignored ' * 10000
+        xml = document(page(noise + '<LINE>before'
+                            '<WORD coords="1,5,7,2">北&#20140;<i>城</i>南</WORD>'
+                            'between<WORD>نَصّ&#x661;</WORD>after</LINE>' + noise))
+        postings, count, encoded = word_layout.index(xml)
+        self.assertEqual((postings, count), ({'北京': [0], 'نص1': [0]}, 1))
+        # Layout includes child text and tails. Search keeps only WORD.text.
+        flat = document(page('<WORD coords="1,5,7,2">北京城南</WORD>'))
+        self.assertEqual(encoded, word_layout.extract(flat, 1))
+
+    def test_nested_word_tail_cannot_create_a_phantom_hit(self):
+        nested = '<WORD>' + WORD + 'trailing</WORD>'
+        postings, _, encoded = word_layout.index(document(page(nested + WORD)))
+        self.assertEqual(postings, {'a': [0]})
+        self.assertEqual(gzip.decompress(encoded[0])[-24:],
+                         pack('<IHHHH', START, 0, 0, 100, 200) * 2)
+
+    def test_split_han_and_kana_add_page_keys_without_extra_boxes(self):
+        title = '東京かな駅'
+        row = ''.join(glyph(c, i * 10) for i, c in enumerate(title))
+        column = ''.join(glyph(c, 0, i * 10) for i, c in enumerate(title))
+        xml = document(page(f'<LINE>{row}</LINE>' * 2), page(),
+                       page('<LINE/>' + column), page(glyph('東京')))
+        postings, count, encoded = word_layout.index(xml)
+        expected = {title[i:i+n]: [0, 2] for n in range(1, 5)
+                    for i in range(len(title) + 1 - n)}
+        expected['東京'] = [0, 2, 3]
+        self.assertEqual(postings, expected)
+        self.assertEqual(encoded[1], [4, 16, [[0, 1], [2, 4]]])
+        self.assertEqual(word_layout.extract(xml, count), encoded)
+        self.assertEqual(word_layout.index(xml, layout=False)[0],
+                         {**{c: [0, 2] for c in title}, '東京': [3]})
+
+    def test_glyph_join_uses_direction_alignment_gap_and_line_boundaries(self):
+        a, b = glyph('中'), glyph('国', 10)
+        for x, y in [(20, 5), (5, 0), (5, 20), (0, 5)]:
+            row = '<LINE>' + a + glyph('国', x, y) + '</LINE>'
+            self.assertIn('中国', word_layout.index(document(page(row)))[0])
+        for other in [glyph('国', 21), glyph('国', 4), glyph('国', 0, 21),
+                      glyph('国', 10, 6), glyph('国', 20, 20), glyph('国')]:
+            row = '<LINE>' + a + other + '</LINE>'
+            self.assertNotIn('中国', word_layout.index(document(page(row)))[0])
+        turn = '<LINE>' + a + b + glyph('語', 10, 10) + '</LINE>'
+        postings = word_layout.index(document(page(turn)))[0]
+        self.assertIn('中国', postings)
+        self.assertIn('国語', postings)
+        self.assertNotIn('中国語', postings)
+        for body in [a + b, '<LINE>' + a + '</LINE><LINE>' + b + '</LINE>',
+                     '<LINE/>' + a + '<LINE/>' + b, '<LINE>' + b + a + '</LINE>']:
+            self.assertNotIn('中国', word_layout.index(document(page(body)))[0])
+
+    def test_punctuation_and_missing_boxes_interrupt_only_the_glyph_run(self):
+        a, b = glyph('中'), glyph('国', 10)
+        for body in [a + glyph('。', 5) + b, a + '、' + b, a + '<WORD>字</WORD>' + b,
+                     a + glyph('，国', 10), glyph('中。') + b, a + '<WORD/>' + b]:
+            xml = document(page('<LINE>' + body + '</LINE>'))
+            postings, count, encoded = word_layout.index(xml)
+            self.assertNotIn('中国', postings)
+            self.assertEqual(word_layout.extract(xml, count), encoded)
+            self.assertEqual(gzip.decompress(encoded[0])[-12:],
+                             pack('<IHHHH', START | 1, 10, 0, 10, 10))
+        latin = glyph('A') + glyph('.', 5) + glyph('B', 10)
+        data, _ = word_layout.extract(document(page('<LINE>' + latin + '</LINE>')), 1)
+        self.assertEqual(gzip.decompress(data)[-12:], pack('<IHHHH', 1, 10, 0, 10, 10))
+
+    def test_only_single_han_or_kana_words_can_join(self):
+        for left, right in [('中', 'A'), ('A', 'B'), ('ص', 'ح'), ('한', '글'),
+                            ('中', '國人'), ('國人', '民'), ('中', '𠀀')]:
+            row = '<LINE>' + glyph(left) + glyph(right, 10) + '</LINE>'
+            self.assertNotIn(left + right, word_layout.index(document(page(row)))[0])
+        line = '<LINE>' + glyph('ガ') + glyph('キ', 10) + '</LINE>'
+        self.assertIn('カキ', word_layout.index(document(page(line)))[0])
 
     def test_page_numbering_survives_empty_pages_and_bad_dimensions(self):
         xml = document(page(), page(WORD), page(WORD), page(WORD, width=65536),

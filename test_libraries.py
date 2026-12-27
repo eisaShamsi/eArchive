@@ -7,10 +7,54 @@ from unittest.mock import patch
 
 from audit_day import BASELINE
 from daily_activity import events
-from update_libraries import SOURCES, advance, budget, run, service_ad
+from update_libraries import SOURCES, advance, budget, new_to_libraries, run, service_ad
 
 
 class LibraryBatches(unittest.TestCase):
+    @patch("update_libraries.SOURCES", dict.fromkeys("abcde"))
+    @patch("update_libraries.SIZE", 2)
+    @patch("update_libraries.time.sleep")
+    @patch("update_libraries.page")
+    def test_onboard_new_collections_and_deduplicate_before_sizing_regular_turn(self, page, _):
+        def row(key):
+            return {"identifier": key, "title": "Public issue"}
+        page.side_effect = [
+            ([row("old")], "resume", 20),
+            ([row("one"), row("old")], "more-b", 30),
+            ([row("one"), row("two")], "more-c", 30),
+            ([row("a1"), row("a2")], "p2", 19),
+            ([row("a3"), row("a4")], "p3", 17),
+            ([row("a5"), row("a6")], "p4", 15),
+        ]
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            state = {"parts": [], "sources": {}, "turn": 9, "nextSource": "a"}
+            advance(out, state, "a", 1)
+            (out/"libraries.json").write_text(json.dumps(state))
+            self.assertEqual(run(out, 4), 10)
+            state = json.loads((out/"libraries.json").read_text())
+            self.assertEqual([c.args for c in page.call_args_list[1:]],
+                             [("b", ""), ("c", ""), ("a", "resume"), ("a", "p2"), ("a", "p3")])
+            self.assertEqual(new_to_libraries(out, state["parts"], 1), 8)
+            self.assertEqual(state["sources"]["b"]["cursor"], "more-b")
+            self.assertEqual(state["nextSource"], "b")
+
+    @patch("update_libraries.SOURCES", dict.fromkeys("abcd"))
+    @patch("update_libraries.SIZE", 1)
+    @patch("update_libraries.time.sleep")
+    @patch("update_libraries.page")
+    def test_failed_new_collection_does_not_block_the_next_one(self, page, _):
+        row = lambda n: [{"identifier": n, "title": "Muscat"}]
+        page.side_effect = [OSError(), (row("a1"), "after", 10), (row("a2"), "again", 9),
+                            (row("c1"), "", 1), (row("b1"), "", 1)]
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            (out/"libraries.json").write_text(json.dumps(
+                {"parts": [], "sources": {"a": {}}, "turn": 0}))
+            self.assertEqual(run(out, 2), 2)
+            self.assertEqual(run(out, 2), 2)
+            self.assertEqual([c.args[0] for c in page.call_args_list], list("baacb"))
+
     def test_collection_identifiers_and_press_formats(self):
         # Smithsonian already exists in both historical indexes.
         overlaps = SOURCES.keys() & json.loads(Path("collections.json").read_text()).keys()

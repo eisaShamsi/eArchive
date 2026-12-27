@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.10.0
+
+Fourteen additional Internet Archive collections include ten newspaper collections and material from South Africa, Nepal and the John Carter Brown Library. Try [Montevideo in El Siglo in 1867](https://earchive.ae/search.html?scope=newspaper&language=spa&archives=diarioelsiglomontevideo&from=1867&to=1867&q=Montevideo) or [الإمارات in Al-Gomhuria in 1983](https://earchive.ae/search.html?scope=newspaper&language=ara&archives=al-gomhuria-user-uploads&from=1983&to=1983&q=الإمارات). Open a numbered image result to check the match against the scan.
+
+Page search reuses index files across alternative spellings. When OCR separates Chinese or Japanese characters on newly indexed pages, the index also records runs of two to four adjacent characters along a single horizontal or vertical line. Check the scan to confirm the reading.
+
+The indexers process new collections in stages. The daily count credits each identifier once at its first appearance after the opening balance. [Indexing status](https://earchive.ae/#indexing) tracks searchable materials and images with word positions separately.
+
 ## Version 1.9.0
 
 Search page text in the Books scope and filter by publication date and language. Try [Trucial Oman in English books from 1900](https://earchive.ae/search.html?scope=book&language=eng&archives=library_of_congress&from=1900&to=1900&q=trucial%20oman). The language describes the edition. Individual pages can be multilingual. Editions with unknown language remain available under All languages.

@@ -56,6 +56,25 @@ for (const [source, word] of [
   console.log(source, result.rows[0].url);
 }
 for (const [source, word, key] of [
+  ["al-jazirah-user-uploads", "دمشق", "AlJazirah1935SyriaArabic/page/n0/"],
+  [
+    "al-gomhuria-user-uploads",
+    "الامارات",
+    "AlGomhuria1983EgyptArabic/page/n3/",
+  ],
+  [
+    "diarioelsiglomontevideo",
+    "montevideo",
+    "ElSiglo_1867-09-29_00908/page/n0/",
+  ],
+  ["kjnp-archive", "中國", "kjnp-1910-01-07/page/n1/"],
+  ["lat-pau-archive", "二十", "lat-pau-1887.12.17/page/n0/"],
+  [
+    "shishi-xinbao-archive",
+    "十月五",
+    "shishi-xinbao-chongqing-1942.05.13/page/n3/",
+  ],
+  ["jcbphilippines", "tagala", "artedelalenguata00tota/page/n4/"],
   ["thomasfisherarabic", "الله", "adabalmuridinfia00unse/page/n22/"],
   ["fbis-reports-middle-east-africa", "egypt", "micro_IA1176908_0001/page/n6/"],
 ]) {

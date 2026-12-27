@@ -162,3 +162,124 @@ assert.deepEqual(
   ["b"],
 );
 await assert.rejects(lookup("fulltext", ["a"]), /index unavailable/);
+
+// Simulate a million pages across 32 independent parts. On 16 shards
+// "strategic" and "national" share bucket 6. The latter's absence proves
+// the English lookup empty before any request for "planning" or "policy".
+// A longer variant with all four English terms cannot add new pages.
+const shard = (word) =>
+  Array.from(word).reduce((total, c) => total + c.codePointAt(0), 0) % 16;
+const pages = Array.from({ length: 4096 }, (_, i) => i);
+const largeParts = Array.from({ length: 32 }, (_, i) => ({
+  name: "part-" + i,
+  shards: 16,
+  volumes: Array.from({ length: 8 }, (_, v) => [
+    target,
+    "unit-" + i + "-" + v,
+    "Atlas",
+    "1900",
+    pages.length,
+  ]),
+}));
+const packed = gzipSync(
+  JSON.stringify({
+    strategic: largeParts[0].volumes.map((_, v) => [v, pages]),
+  }),
+);
+const buckets = [];
+globalThis.fetch = async (url) => {
+  if (url.endsWith("/text.json")) return Response.json({ parts: largeParts });
+  buckets.push(url);
+  return url.endsWith("/6.bin") ? new Response(packed) : binary({});
+};
+const empty = await lookup("fulltext", [
+  "strategic planning national policy",
+  "التخطيط الوطني الاستراتيجي",
+  "development strategic national planning policy",
+]);
+assert.deepEqual(empty.items, []);
+assert.equal(empty.more, false);
+assert(!empty.partial);
+assert.equal(buckets.length, largeParts.length * 2);
+assert.equal(new Set(buckets).size, buckets.length);
+assert(buckets.every((url) => /\/(?:1|6)\.bin$/.test(url)));
+
+// A shared bucket can contain a required later word before the first is
+// downloaded. The first word controls order across pagination. Keep full
+// alternative labels, honour masked volumes and never merge separate pages.
+const ordered = pages.slice(0, 33).reverse();
+const byWord = {
+  national: [[0, [30]]],
+  strategic: [
+    [0, [4, ...pages]],
+    [1, [2]],
+    [2, [2]],
+  ],
+  development: [
+    [0, ordered],
+    [1, [2]],
+    [2, [3]],
+  ],
+  maskat: [[2, [5, 6]]],
+  muscat: [[2, [6]]],
+};
+const terms = ["national", "development strategic", "Muscat", "Maskat"];
+const testPart = {
+  name: "part-0",
+  shards: 16,
+  volumes: [
+    [target, "first-volume", "Atlas", "1894", pages.length],
+    ["excluded", "second-volume", "Atlas", "1895", 10],
+    [target, "third-volume", "Atlas", "1896", 10],
+  ],
+};
+buckets.length = 0;
+globalThis.fetch = async (url) => {
+  if (url.endsWith("/text.json")) return Response.json({ parts: [testPart] });
+  buckets.push(url);
+  return binary(
+    Object.fromEntries(
+      Object.entries(byWord).filter(([word]) =>
+        url.endsWith("/" + shard(word) + ".bin"),
+      ),
+    ),
+  );
+};
+const pageOne = await lookup("fulltext", terms);
+assert.equal(pageOne.items.length, 30);
+assert(pageOne.more);
+const downloads = buckets.length;
+assert.equal(new Set(buckets).size, downloads);
+const pageTwo = await search(
+  {
+    kind: "fulltext",
+    name: extra.fulltext,
+    lookups: terms,
+    cursor: pageOne.cursor,
+  },
+  terms[0],
+  new AbortController().signal,
+  "",
+  { page: 2, scope: "records", allowed: new Set([target]) },
+);
+assert(!pageTwo.more);
+assert.equal(buckets.length, downloads);
+assert.deepEqual(
+  [...pageOne.items, ...pageTwo.items].map((r) => [
+    r.fullTextQuery,
+    r.refs[0][1],
+  ]),
+  [
+    [terms[0], 30],
+    ...ordered.filter((n) => n !== 30).map((n) => [terms[1], n]),
+    [terms[2], 6],
+    [terms[2], 5],
+  ].map(([label, n]) => [
+    label,
+    "https://archive.org/details/" +
+      (label === terms[2] ? "third" : "first") +
+      "-volume/page/n" +
+      n +
+      "/mode/1up",
+  ]),
+);

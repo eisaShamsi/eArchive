@@ -84,6 +84,29 @@ const sample = (...pages) => ({
   lookup: async (list) => new Map(list.map((t) => [t, t])),
   pages: pages.map((rows, i) => ({ page: i + 1, w: 200, h: 200, rows })),
 });
+const glyphs = sample(
+  [row("中", 20, 10, 12, true), row("國", 34, 10, 12)],
+  [row("中", 20, 10, 12, true), row("國", 20, 24, 12)],
+  [row("中", 20, 10, 12, true), row("國", 60, 10, 12)],
+  [row("中", 20, 10, 12, true), row("國", 20, 24, 12, true)],
+  [row("國", 20, 10, 12, true), row("中", 32, 10, 12)],
+  [row("中國", 20, 10, 26, true)],
+  [row("中", 20, 10, 12), row("國", 32, 10, 12), row("人", 32, 22, 12)],
+);
+const chinese = await locate(glyphs, [["中國"]]);
+assert.deepEqual(
+  chinese.map((hit) => hit.page.page),
+  [1, 2, 6, 7],
+);
+assert(chinese.every((hit) => !hit.split && hit.label === "中國"));
+assert.deepEqual(chinese[1].box, { x: 20, y: 10, width: 12, height: 26 });
+assert.deepEqual(await locate(glyphs, [["中國人"]]), []);
+assert.deepEqual(
+  await locate(glyphs, [["中國"]], {
+    area: { page: 1, x: 20, y: 10, width: 12, height: 12 },
+  }),
+  [],
+);
 // The page index looks up "Muscat" under "Maskat" too. The reader must
 // identify the same token without marking the focus or a different alias.
 const context = {
