@@ -1143,6 +1143,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 105.23
+  },
+  {
+   "name": "set-143",
+   "source": "fedlink",
+   "count": 13268,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 40.52
+  },
+  {
+   "name": "set-144",
+   "source": "americana",
+   "count": 30000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 50.15
   }
  ],
  "sources": {
@@ -1218,18 +1234,18 @@
    "excludedAds": 0
   },
   "fedlink": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InVuaXRlZHN0YXRlc2dyYWQyNDViZXNsIn1d",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 393268,
-   "count": 380000,
+   "count": 393268,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IlRoZVRKQ1Bvd1dvd05vdi40MTk1OSJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFib3V0d2VhdGhlcjAwaGFycmdvb2cifV0=",
    "done": false,
    "total": 4169776,
-   "count": 424996,
+   "count": 454996,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -1559,5 +1575,5 @@
    "excludedAds": 0
   }
  },
- "turn": 264
+ "turn": 271
 }
