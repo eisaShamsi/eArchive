@@ -1663,6 +1663,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 101.91
+  },
+  {
+   "name": "set-208",
+   "source": "americana",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 114.62
+  },
+  {
+   "name": "set-209",
+   "source": "newspapers",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 14.42
   }
  ],
  "sources": {
@@ -1746,10 +1762,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFsdW1uaXJldmlld3NlcmkwNDAzY2hhcCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFuY2VzdHJ5amFuZW1hcjAwdW5rbmdvb2cifV0=",
    "done": false,
    "total": 4169776,
-   "count": 534996,
+   "count": 574996,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2079,10 +2095,10 @@
    "excludedAds": 0
   },
   "newspapers": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjE5NjYyOTRfNTk3OCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjE5NzcuMDMuMDNUYXNvdmFHYXpldGVzaVlZbDZTYXlhMjk0In1d",
    "done": false,
    "total": 3334097,
-   "count": 80000,
+   "count": 90000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2327,6 +2343,6 @@
    "excludedAds": 0
   }
  },
- "turn": 503,
- "nextSource": "newyorkpubliclibrary"
+ "turn": 552,
+ "nextSource": "gazetteofindia"
 }
