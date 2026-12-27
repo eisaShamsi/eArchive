@@ -1055,15 +1055,31 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 53.7
+  },
+  {
+   "name": "set-132",
+   "source": "booksbylanguage_romanian",
+   "count": 15600,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 66.91
+  },
+  {
+   "name": "set-133",
+   "source": "digitallibraryindia",
+   "count": 25000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 65.47
   }
  ],
  "sources": {
   "digitallibraryindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjQ0NTk4NiJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmVybmV0LmRsaS4yMDE1LjQ3OTIyNSJ9XQ==",
    "done": false,
    "total": 577466,
-   "count": 435000,
-   "updated": "2026-12-26",
+   "count": 460000,
+   "updated": "2026-12-27",
    "excludedAds": 0
   },
   "library_of_congress": {
@@ -1455,11 +1471,11 @@
    "excludedAds": 0
   },
   "booksbylanguage_romanian": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Im1lbGxvLWFudGhvbnktZGUtcnVnYWNpdW5lYS1icm9hc3RlaSJ9XQ==",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 50600,
-   "count": 35000,
-   "updated": "2026-12-26",
+   "count": 50600,
+   "updated": "2026-12-27",
    "excludedAds": 0
   },
   "booksbylanguage_swedish": {
@@ -1471,5 +1487,5 @@
    "excludedAds": 0
   }
  },
- "turn": 183
+ "turn": 209
 }
