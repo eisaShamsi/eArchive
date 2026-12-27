@@ -1431,6 +1431,118 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 163.39
+  },
+  {
+   "name": "set-179",
+   "source": "al-jazirah-user-uploads",
+   "count": 28,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.0
+  },
+  {
+   "name": "set-180",
+   "source": "al-gomhuria-user-uploads",
+   "count": 21,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.0
+  },
+  {
+   "name": "set-181",
+   "source": "lat-pau-archive",
+   "count": 5000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.09
+  },
+  {
+   "name": "set-182",
+   "source": "kjnp-archive",
+   "count": 5000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.07
+  },
+  {
+   "name": "set-183",
+   "source": "shishi-xinbao-archive",
+   "count": 5000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.06
+  },
+  {
+   "name": "set-184",
+   "source": "ElDiarioPalentino",
+   "count": 5000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.09
+  },
+  {
+   "name": "set-185",
+   "source": "correio-da-manha-newspaper",
+   "count": 5000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.16
+  },
+  {
+   "name": "set-186",
+   "source": "diario_cronica_buenos_aires",
+   "count": 5000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.11
+  },
+  {
+   "name": "set-187",
+   "source": "diarioelsiglomontevideo",
+   "count": 5000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.1
+  },
+  {
+   "name": "set-188",
+   "source": "turk-solu-user-uploads",
+   "count": 125,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.0
+  },
+  {
+   "name": "set-189",
+   "source": "universityofpretorialibraryservices",
+   "count": 2050,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.06
+  },
+  {
+   "name": "set-190",
+   "source": "nepal-sanskrit-university",
+   "count": 2556,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.11
+  },
+  {
+   "name": "set-191",
+   "source": "nepalbhasatexts",
+   "count": 228,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.01
+  },
+  {
+   "name": "set-192",
+   "source": "jcbphilippines",
+   "count": 38,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 0.0
   }
  ],
  "sources": {
@@ -1981,7 +2093,120 @@
    "count": 40000,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "al-jazirah-user-uploads": {
+   "cursor": "",
+   "done": true,
+   "total": 28,
+   "count": 28,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "al-gomhuria-user-uploads": {
+   "cursor": "",
+   "done": true,
+   "total": 21,
+   "count": 21,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "lat-pau-archive": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImxhdC1wYXUtMTkwNy4wOC4xNiJ9XQ==",
+   "done": false,
+   "total": 11569,
+   "count": 5000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "kjnp-archive": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImtqbnAtMTkyNi0xMC0wMyJ9XQ==",
+   "done": false,
+   "total": 11437,
+   "count": 5000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "shishi-xinbao-archive": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InNoaXNoaS14aW5iYW8tMTkyNi4wMS4yMiJ9XQ==",
+   "done": false,
+   "total": 13185,
+   "count": 5000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "ElDiarioPalentino": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsRGlhcmlvUGFsZW50aW5vXzE5MDAwNDA2XzA1MTU0In1d",
+   "done": false,
+   "total": 40024,
+   "count": 5000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "correio-da-manha-newspaper": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNvcnJlaW9EYU1hbmhhX1JKXzE5MTVfMDU5MTgifV0=",
+   "done": false,
+   "total": 17986,
+   "count": 5000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "diario_cronica_buenos_aires": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkRpYXJpb0Nyb25pY2FCdWVub3NBaXJlczE5NjcxMDE5X00ifV0=",
+   "done": false,
+   "total": 30000,
+   "count": 5000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "diarioelsiglomontevideo": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsU2lnbG9fMTg4My0wMS0yM18wNTM2NSJ9XQ==",
+   "done": false,
+   "total": 19516,
+   "count": 5000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "turk-solu-user-uploads": {
+   "cursor": "",
+   "done": true,
+   "total": 125,
+   "count": 125,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "universityofpretorialibraryservices": {
+   "cursor": "",
+   "done": true,
+   "total": 2050,
+   "count": 2050,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "nepal-sanskrit-university": {
+   "cursor": "",
+   "done": true,
+   "total": 2556,
+   "count": 2556,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "nepalbhasatexts": {
+   "cursor": "",
+   "done": true,
+   "total": 228,
+   "count": 228,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "jcbphilippines": {
+   "cursor": "",
+   "done": true,
+   "total": 38,
+   "count": 38,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 475
+ "turn": 475,
+ "nextSource": "kb-curacaoschecourant"
 }
