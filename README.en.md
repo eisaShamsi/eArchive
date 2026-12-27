@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.2.0
+
+- Ask a question in [page search](https://earchive.ae/research.html#q=Where%20did%20the%20Al%20Bu%20Shamis%20tribe%20live%3F). Check the subject, alternative spellings and the inferred intent. You can edit them, switch to word ranking or put a name in quotation marks to disable name expansion.
+- Expand the semantic suggestions panel to explore additional pages within the same filters. These suggestions may omit the search terms. They are excluded from the match counts and citation log.
+- [About](https://earchive.ae/#about) includes a share button and links to the Arabic and English guides in PDF, Word and Markdown.
+
+The [extended name index](public/indices/name-authority/about.json) covers 8,941 Wikidata entities and 395 former official names. Language coverage varies by source. The semantic model uses a sample of 100,000 pages. Ongoing full-text indexing feeds a larger, separate index. [Method and limits](docs/semantic-search.md).
+
 ## Version 1.1.0
 
 - [About](https://earchive.ae/#about) shows the application version, build identifier and time in UTC. [Build metadata](https://earchive.ae/version.json) includes the full Git commit when available. Index updates have their own revision.

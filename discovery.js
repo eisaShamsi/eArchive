@@ -9,6 +9,8 @@ import {
 } from "./topic-names.js";
 import { worldPlaceFor, worldPlaceById } from "./world-places.js";
 import { parseIntent, fold } from "./search-intent.js";
+import { authorityFor } from "./name-authority.js";
+import { questionIntent } from "./question-intent.js";
 const key = (s) =>
   s
     .normalize("NFKD")
@@ -199,16 +201,54 @@ export function decompose(q) {
   const clean = q
     .trim()
     .replace(
-      /^(?:أبحث عن|ابحث عن|أريد|اريد|أحتاج إلى|find me|search for)\s+/i,
+      /^(?:[أا]بحث عن|[أا]ريد(?: معرفة)?|أحتاج إلى|find me|search for)\s+/i,
       "",
     )
     .replace(
       /^(?:كتب ومراجع|كتب|مراجع|دراسات|أبحاث|ابحاث|مقالات|مصادر|معلومات|بحث|books?|articles?|studies)\s+(?:(?:تتحدث|تتناول|تبحث|تدور)\s+)?(?:عن|حول|في|on|about)\s+(?:موضوع\s+)?/i,
       "",
     );
-  const subject = (parseIntent(clean)?.subject || clean)
-    .replace(/^[«“"]|[»”"]$/g, "")
-    .trim();
+  const question = questionIntent(clean);
+  const literal = question.subject.match(
+    /^(?:"([^"]+)"|«([^»]+)»|“([^”]+)”)$/u,
+  );
+  const angle = {
+    questionFocus: question.focus,
+    entityType: question.entityType,
+  };
+  const quoted = literal && (literal[1] || literal[2] || literal[3]).trim();
+  if (quoted)
+    return {
+      ...angle,
+      subject: quoted,
+      exact: true,
+    };
+  // Keep an explicit "history of X" modifier and other established
+  // constraints. In a question the angle is a hint, not a mandatory word
+  // that would eliminate pages mentioning X without repeating the question.
+  const original = parseIntent(clean)?.subject || clean;
+  const direct = splitTopic(original);
+  if (
+    direct.group &&
+    (!question.entityType || fold(direct.subject) === fold(question.subject)) &&
+    !/[؟?]$/u.test(clean)
+  )
+    return direct;
+  if (question.focus || question.entityType) {
+    const pair =
+      question.focus === "effects"
+        ? question.subject.match(/^(.+?)\s+(?:على|في|on|and)\s+(.+)$/iu)
+        : ["comparison", "relations", "commerce"].includes(question.focus)
+          ? question.subject.match(
+              /^(.+?)\s+(?:(?:مع|مقابل|and|versus|vs|with|et|y|und)\s+|و\s*)(.+)$/iu,
+            )
+          : null;
+    if (pair) return { ...angle, subject: pair[1], focus: pair[2] };
+    return { ...angle, ...splitTopic(question.subject) };
+  }
+  return direct;
+}
+function splitTopic(subject) {
   const relation = subject.match(
     /^(?:(?:أثر|تأثير|اثر|تاثير|دور|علاقة)\s+(.+?)\s+(?:على|في)|(?:impact|effect|influence) of (.+?) on)\s+(.+)$/iu,
   );
@@ -253,7 +293,7 @@ function combine(item, place) {
   };
 }
 
-async function identify(term, preferred, signal, lang) {
+async function identify(term, preferred, signal, lang, localOnly) {
   if (!usable(term)) return { labels: {} };
   // Unvocalized Arabic collapses Oman and Amman. Keep this collision even
   // when the offline country list contains only one of the two entities.
@@ -268,9 +308,21 @@ async function identify(term, preferred, signal, lang) {
       },
       local: regional.aliases,
     };
+  const authority = await authorityFor(term, signal);
+  if (authority)
+    return {
+      labels: {},
+      local: authority.aliases,
+      historical: authority.historical,
+      entity: authority.entity,
+      ambiguous: authority.ambiguous,
+      source: authority.source,
+      links: authority.links,
+      snapshot: true,
+    };
   const place = worldPlaceFor(term, preferred, signal).catch(() => undefined);
   const offline =
-    typeof navigator === "undefined" || navigator.onLine === false;
+    localOnly || typeof navigator === "undefined" || navigator.onLine === false;
   let item = offline
     ? { labels: {} }
     : await resolve(term, preferred, signal, lang).catch(() => ({
@@ -310,6 +362,7 @@ function alternatives(main, term, lang, preferred) {
   );
   const historic = (main.historical || []).filter(usable);
   const candidates = [
+    ...(main.source ? main.local : []),
     labels[preferred],
     labels.en,
     labels.mul,
@@ -322,7 +375,7 @@ function alternatives(main, term, lang, preferred) {
     ...(main.originals || []).slice(0, 3),
     ...(variants[lang] || []).slice(0, 2),
     ...(variants.ar || []).slice(0, 1),
-    translation(term),
+    !main.source && translation(term),
     ...official.slice(0, 1),
     ...codes.map((c) => labels[c]),
     ...common,
@@ -356,8 +409,18 @@ function alternatives(main, term, lang, preferred) {
 
 export async function discover(q, language, signal) {
   const info = decompose(q);
+  if (info.exact)
+    return { ...info, aliases: [], focus: [], phrases: [], pairs: [] };
   const preferred = language2(language);
-  const lookup = (term) => identify(term, preferred, signal, info.lang);
+  // If a question has no recognized frame, keep the unresolved text out
+  // of Wikipedia and Wikidata lookups, including compound-name retries.
+  const localOnly =
+    !info.questionFocus &&
+    /[؟?]|^(?:كيف|هل|متى|من|أين|لماذا|ما|ماذا|what|how|who|where|why|when)\s/iu.test(
+      q.trim(),
+    );
+  const lookup = (term) =>
+    identify(term, preferred, signal, info.lang, localOnly);
   let [main, secondary, whole] = await Promise.all([
     lookup(info.subject),
     lookup(info.group ? "" : info.focus),
@@ -366,8 +429,14 @@ export async function discover(q, language, signal) {
   if (
     info.checkWhole &&
     (whole.entity ||
+      whole.source ||
       whole.place ||
-      (!main.entity && !secondary.entity && !main.place && !secondary.place))
+      (!main.entity &&
+        !secondary.entity &&
+        !main.place &&
+        !secondary.place &&
+        !main.source &&
+        !secondary.source))
   ) {
     info.subject = info.checkWhole;
     info.focus = "";
@@ -379,6 +448,7 @@ export async function discover(q, language, signal) {
     !info.focus &&
     !info.checkWhole &&
     !main.entity &&
+    !main.source &&
     !main.place &&
     !main.failed &&
     !main.ambiguous &&
@@ -444,9 +514,9 @@ export async function discover(q, language, signal) {
   const aliases = main.ambiguous
     ? []
     : alternatives(main, info.subject, lang, preferred);
-  const historical = aliases.filter((a) =>
-    main.historical?.some((h) => fold(h) === fold(a)),
-  );
+  const historical = aliases
+    .map((a) => main.historical?.find((h) => fold(h) === fold(a)))
+    .filter(Boolean);
   for (const name of aliases) {
     const code =
       Object.keys(main.labels).find(
@@ -473,6 +543,10 @@ export async function discover(q, language, signal) {
   ]).slice(0, 7);
   return {
     subject: info.subject,
+    questionFocus: info.questionFocus,
+    entityType: info.entityType,
+    source: main.source,
+    links: main.links,
     aliases,
     focus: aspects,
     phrases: distinct(phrases).filter((t) =>

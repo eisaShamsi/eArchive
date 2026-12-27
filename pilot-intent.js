@@ -1,5 +1,7 @@
 // Independent page-search pilot. Data comes only from packaged, same-site
 // indexes. Never fall back to discover(): that path can send the question out.
+import { questionIntent } from "./question-intent.js";
+import { authorityFor } from "./name-authority.js";
 import { fold } from "./search-intent.js";
 import { placeFor } from "./places.js";
 import { packagedTopic, usableName } from "./topic-names.js";
@@ -132,6 +134,24 @@ async function resolve(term, signal) {
   signal?.throwIfAborted();
   if (topic?.ambiguous) return { ...literal(term), ambiguous: true };
   const id = placeId || ids[topic?.entity];
+  // Retain the existing curated topic / place disambiguations. Consult the
+  // wider name authority before guessing that an unknown name is a place.
+  if (!topic?.entity && !id) {
+    const record = await authorityFor(term, signal);
+    signal?.throwIfAborted();
+    if (record) {
+      const aliases = uniqueAliases(record.aliases, term);
+      // Diacritics can fold into the same posting (Āl Bū ↔ Al Bu). Retain
+      // the original spelling in the historical note without a duplicate hit.
+      const keys = new Set(aliases.map(fold));
+      return {
+        ...record,
+        term,
+        aliases,
+        historical: record.historical.filter((v) => keys.has(fold(v))),
+      };
+    }
+  }
   const geo = id
     ? await worldPlaceById(id, "en", signal, key)
     : await worldPlaceFor(term, "en", signal);
@@ -182,14 +202,17 @@ async function resolve(term, signal) {
 
 const material = new Map(
   Object.entries({
-    book: "كتاب كتب مجلد مجلدات book books volume volumes",
-    newspaper: "صحيفة صحف جريدة جرائد newspaper newspapers",
+    book: "كتاب كتب مجلد مجلدات book books volume volumes livre livres libro libros livro livros buch bücher",
+    newspaper:
+      "صحيفة صحف جريدة جرائد newspaper newspapers journaux periódico periódicos jornal jornais zeitung zeitungen",
     magazine:
-      "مجلة مجلات دورية دوريات magazine magazines periodical periodicals journal journals",
+      "مجلة مجلات دورية دوريات magazine magazines periodical periodicals journal journals revue revues revista revistas zeitschrift zeitschriften",
     records:
-      "وثيقة وثائق مراسلة مراسلات سجل سجلات document documents records correspondence",
-    manuscript: "مخطوط مخطوطة مخطوطات manuscript manuscripts",
-    report: "تقرير تقارير report reports",
+      "وثيقة وثائق مراسلة مراسلات سجل سجلات document documents records correspondence documento documentos dokument dokumente",
+    manuscript:
+      "مخطوط مخطوطة مخطوطات manuscript manuscripts manuscrit manuscrits manuscrito manuscritos handschrift handschriften",
+    report:
+      "تقرير تقارير report reports rapport rapports informe informes bericht berichte",
   }).flatMap(([kind, names]) => names.split(" ").map((n) => [fold(n), kind])),
 );
 
@@ -203,9 +226,9 @@ function dates(text, plan, notes) {
   const prefix = "(?<![\\p{L}\\d])";
   const range = new RegExp(
     prefix +
-      "(?:(?:من|بين|from|between)\\s+)?(?:(?:عامي?|سنتي|سنة|الأعوام)\\s+)?" +
+      "(?:(?:من|بين|from|between|entre|zwischen|de|von)\\s+)?(?:(?:عامي?|سنتي|سنة|الأعوام)\\s+)?" +
       year +
-      "(?:\\s*[-–—]\\s*|\\s+(?:و|حتى|[إا]لى|and|to|through)\\s*)(?:(?:عام|سنة)\\s+)?" +
+      "(?:\\s*[-–—]\\s*|\\s+(?:و|حتى|[إا]لى|and|to|through|et|y|e|und|a|à|bis)\\s*)(?:(?:عام|سنة)\\s+)?" +
       year,
     "giu",
   );
@@ -222,7 +245,7 @@ function dates(text, plan, notes) {
   });
   const relative = new RegExp(
     prefix +
-      "(?:و(?=[ء-ي]))?(قبل|بعد|منذ|من|[إا]لى|حتى|before|after|since|from|until|through|in|في|لعام|عام|سنة)\\s+(?:(?:عام|سنة|the year)\\s+)?" +
+      "(?:و(?=[ء-ي]))?(قبل|بعد|منذ|من|[إا]لى|حتى|before|after|since|from|until|through|in|avant|après|apres|depuis|en|antes de|después de|desde|hasta|vor|nach|seit|im jahr|في|لعام|عام|سنة)\\s+(?:(?:عام|سنة|the year)\\s+)?" +
       year,
     "giu",
   );
@@ -230,19 +253,30 @@ function dates(text, plan, notes) {
     const n = +number;
     switch (word.toLowerCase()) {
       case "قبل":
+      case "avant":
+      case "antes de":
+      case "vor":
       case "before":
         return bounds(undefined, n - 1);
       case "بعد":
+      case "après":
+      case "apres":
+      case "después de":
+      case "nach":
       case "after":
         return bounds(n + 1);
       case "منذ":
       case "من":
       case "since":
+      case "depuis":
+      case "desde":
+      case "seit":
       case "from":
         return bounds(n);
       case "إلى":
       case "الى":
       case "حتى":
+      case "hasta":
       case "until":
       case "through":
         return bounds(undefined, n);
@@ -260,7 +294,7 @@ function dates(text, plan, notes) {
 const separator =
   /^(?:في|عن|حول|بشان|ضمن|بين|الي|خلال|من|and|in|on|about|between|to|from|و|[،,؛;+])$/;
 const excluding =
-  /^(?:و?(?:استبعد|استثناء|باستثناء|بدون|دون|عدا|ماعدا)|except|exclude|excluding|without|not)$/;
+  /^(?:و?(?:استبعد|استثناء|باستثناء|بدون|دون|عدا|ماعدا)|except|exclude|excluding|without|not|sans|sauf|sin|excepto|ohne|außer)$/;
 const filler =
   /^(?:اريد|اعرض|ابحث|اوجد|هات|تتناول|تذكر|تتحدث|تخص|find|show|search|give|for|the|me|لي|التي|فقط|only)$/;
 function materialFor(token) {
@@ -309,6 +343,11 @@ function parse(text, plan, literals, notes) {
     const k = fold(token) || token;
     const materialType = materialFor(token);
     const next = fold(tokens[i + 1] || "");
+    if (lastType && /^(?:sur|sobre|uber|acerca)$/.test(k)) {
+      if (k === "acerca" && next === "de") i++;
+      lastType = false;
+      continue;
+    }
     if (excluding.test(k)) {
       end();
       negative = true;
@@ -348,7 +387,12 @@ function parse(text, plan, literals, notes) {
       continue;
     }
     // Fold merges the preposition على with the person's name علي.
-    if (separator.test(k) || token.replace(/[\u064B-\u065F]/g, "") === "على") {
+    if (
+      (["comparison", "relations", "commerce"].includes(plan.focus) &&
+        /^(?:et|y|und|e|versus|vs|with|مع|مقابل)$/.test(k)) ||
+      separator.test(k) ||
+      token.replace(/[\u064B-\u065F]/g, "") === "على"
+    ) {
       end();
       if (k !== "و" && k !== "and") negative = false;
       continue;
@@ -605,7 +649,23 @@ export async function analyze(query, signal) {
     notes,
   );
   text = mention(text, plan, notes, literals);
-  const parts = parse(text, plan, literals, notes);
+  // A question frame can enclose a query or follow a source restriction.
+  // Never rewrite quoted names or the members of an explicit alternative list.
+  const explicit = /(?:^|\s)(?:أو|او|or)(?=\s|$)|\|/iu.test(text);
+  const intent = explicit
+    ? { subject: text, focus: "", entityType: "" }
+    : questionIntent(text);
+  plan.focus = intent.focus;
+  plan.entityType = intent.entityType;
+  const parts = parse(intent.subject, plan, literals, notes);
+  if (!explicit && parts.length && !parts[0].literal && !intent.focus) {
+    const nested = questionIntent(parts[0].term);
+    if (nested.focus || nested.entityType) {
+      plan.focus = nested.focus;
+      plan.entityType ||= nested.entityType;
+      parts[0].term = nested.subject;
+    }
+  }
   for (const field of ["types", "excludeTypes"])
     plan[field] = [...new Set(plan[field])];
   if (plan.types.some((t) => plan.excludeTypes.includes(t)))

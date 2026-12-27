@@ -7,6 +7,44 @@ import { gulfSupplement } from "./pilot-gulf.js";
 const packed = readFileSync("public/indices/gulf-positions.bin");
 const data = JSON.parse(gunzipSync(packed));
 
+// Both spellings occur on image 82. Preserve each occurrence but count
+// that image only once, whether or not other forms occur in the excerpt.
+const joined = "آل بوشامس";
+const split = "آل بو شامس";
+const arabic = (terms, filters = {}, positions = data) =>
+  searchPages(["agda"], terms, filters, positions, true).items.find(
+    (r) => r.author === "FO 464/36",
+  );
+const pageNumbers = (result) =>
+  result.passages.map((p) => p.page).sort((a, b) => a - b);
+assert.equal(data.pages.filter(([ref]) => ref === "FO 464/36").length, 430);
+assert.deepEqual(pageNumbers(arabic(["آل بُوشَامِس"])), [82, 96, 122, 456]);
+assert.deepEqual(pageNumbers(arabic([split])), [82, 83, 465, 466, 468, 475]);
+const union = arabic([joined, split], {
+  language: "ara",
+  from: "1955",
+  to: "1955",
+});
+assert.equal(union.language, "ara");
+assert.deepEqual(
+  pageNumbers(union),
+  [82, 83, 96, 122, 456, 465, 466, 468, 475],
+);
+assert.equal(arabic([joined], { language: "eng" }), undefined);
+assert.equal(arabic([joined], { to: "1954" }), undefined);
+assert.equal(arabic(["آل بو شامسز"]), undefined);
+const page82 = union.passages[0];
+assert.equal(page82.url, "https://agda.ae/ar/archives/TNA/FO/464/36?page=82");
+assert.match(page82.excerpt, /آل بوشامس/);
+assert.equal(page82.licensed, false);
+assert.equal(page82.wordMatches.length, 6);
+assert.deepEqual(page82.wordMatches[0], {
+  term: "ال بوشامس",
+  start: 70,
+  end: 71,
+});
+assert.equal(arabic([joined], {}, null).passages[0].page, 82);
+
 // Rarest token at the end, unequal page lengths, repeated hits, a new file
 // with the same page number and a gap between scans.
 const miniature = {
@@ -84,6 +122,15 @@ globalThis.fetch = async (path) => {
 try {
   const find = (...groups) =>
     gulfSupplement({ supplement: true, types: ["records"], groups });
+  const family = await find({ term: joined, aliases: [split, "Al Bu Shamis"] });
+  assert.equal(family.hits.length, 11);
+  const firstArabic = family.hits.find(
+    (h) => h.volume.id === "FO 464/36" && h.page === 82,
+  );
+  assert.deepEqual(
+    firstArabic.wordMatches.map((m) => m.start),
+    [47, 70, 84, 199, 206, 210],
+  );
   const sea = { term: names[0], aliases: names.slice(1) };
   const { hits } = await find(sea, sea);
   const hit = hits.find(

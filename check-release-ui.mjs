@@ -22,7 +22,14 @@ try {
   const info = await p.evaluate(
     async () => await (await fetch("./version.json")).json(),
   );
-  const label = await p.innerText(".buildLabel");
+  const label = await p.getAttribute(".buildLabel", "title");
+  const visible = await p.innerText(".buildLabel");
+  for (const s of [info.version, info.build, info.builtAt.slice(0, 10)])
+    assert(visible.includes(s));
+  assert.equal(
+    await p.getAttribute(".buildLabel time", "datetime"),
+    info.builtAt,
+  );
   assert(
     label.includes(info.build) &&
       label.includes(info.version) &&

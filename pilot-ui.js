@@ -19,6 +19,12 @@ import { markedExcerpt, showViewer } from "./position-links.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { analyze } from "./pilot-intent.js";
 import {
+  focuses,
+  rankByIntent,
+  rankExcerpts,
+  explore,
+} from "./semantic-search.js";
+import {
   createPilot,
   byVolume,
   material,
@@ -57,6 +63,9 @@ const link = (url, text) =>
 const icon = (name) => `<i data-lucide="${name}"></i>`;
 const fmt = (n) => n.toLocaleString("en-US");
 const tool = createPilot();
+const focusNames = new Map(focuses);
+for (const [key, name] of focuses)
+  $("#questionFocus").add(new Option(name, key));
 let release,
   active,
   historyRecord,
@@ -93,9 +102,12 @@ async function setup() {
   ].sort((a, b) => place(a).localeCompare(place(b), "ar"));
   for (const c of codes) $("#country").add(new Option(place(c), c));
 }
+const provenance = new WeakMap();
 function addGroup(g = { term: "", aliases: [] }) {
   const el = document.createElement("div");
   el.className = "group";
+  const { historical, place, entity, links, source } = g;
+  provenance.set(el, { historical, place, entity, links, source });
   const refs = [];
   if (/^\d+$/.test(g.place))
     refs.push(link("https://www.geonames.org/" + g.place + "/", "GeoNames ↗"));
@@ -103,16 +115,22 @@ function addGroup(g = { term: "", aliases: [] }) {
     refs.push(
       link("https://www.wikidata.org/wiki/" + g.entity, "ويكي بيانات ↗"),
     );
+  for (const [i, url] of (g.links || []).entries()) {
+    if (/^https:\/\/(?:archive\.org|agda\.ae)\//.test(url))
+      refs.push(link(url, "الشاهد " + (i + 1) + " ↗"));
+  }
   el.innerHTML = `<div class="bar"><span>الموضوع</span><button type="button" class="delete" aria-label="حذف الموضوع">${icon("x")} حذف</button></div>
  <label><input required type="text" aria-label="الموضوع" maxlength="200" dir="auto" value="${esc(g.term)}"></label>
  <label>تسميات بديلة تفصل بينها علامة |<textarea rows="${Math.min(4, Math.max(2, Math.ceil(g.aliases.join(" | ").length / 26)))}" dir="auto" maxlength="900">${esc(g.aliases.join(" | "))}</textarea></label>
  <div class="origin">${g.historical?.length ? `<small>من الأسماء التاريخية · ${g.historical.map((t) => "<bdi>" + esc(t) + "</bdi>").join("، ")}</small>` : ""}
+ ${g.source ? `<small>${esc(g.source)}</small>` : ""}
  ${refs.join(" · ")}</div>`;
   el.querySelector(".delete").onclick = () => {
     el.remove();
     changed();
   };
   el.oninput = () => {
+    provenance.delete(el);
     el.querySelector(".origin").hidden = true;
   };
   $("#groups").append(el);
@@ -126,6 +144,7 @@ function fill(plan) {
   $("#groups").replaceChildren();
   plan.groups.forEach(addGroup);
   if (!plan.groups.length) addGroup();
+  $("#questionFocus").value = plan.focus || "";
   $("#within").value = plan.within || "";
   $("#from").value = plan.from || "";
   $("#to").value = plan.to || "";
@@ -160,6 +179,7 @@ function year(id) {
 }
 function read() {
   const groups = [...document.querySelectorAll(".group")].map((el) => ({
+    ...provenance.get(el),
     term: el.querySelector("input").value.trim(),
     aliases: [
       ...new Set(
@@ -187,6 +207,7 @@ function read() {
     types,
     from,
     to,
+    focus: $("#questionFocus").value,
     country: $("#country").value,
     within: $("#within").value.trim(),
     supplement: $("#supplement").checked && !$("#supplement").disabled,
@@ -217,6 +238,7 @@ function evidence(hit, n) {
     .map((label) => "<bdi>" + esc(label) + "</bdi>")
     .join(" + ");
   return `<div class="match" data-hit="${n}"><div>${hit.volume.gulf ? "عبارة في النص" : "كلمات في الصورة نفسها"} · ${words}</div>
+ ${hit.context?.length ? `<small class="context">من كلمات السياق · ${hit.context.map((v) => "<bdi>" + esc(v) + "</bdi>").join("، ")}</small>` : ""}
  ${hit.excerpt ? `<p dir="auto">${markedExcerpt(hit.excerpt, hit.labels)}</p>` : ""}</div>
  <div class="actions"><button type="button" class="seePositions" data-position="${n}">${icon("search")} ${hit.volume.gulf && !hit.folio ? "مواضع النص" : "تأشير المواضع"}</button>
  ${link(hit.url, "فتح " + labelHit(hit) + " " + icon("external-link"))}
@@ -322,6 +344,14 @@ function appendResults() {
   icons();
 }
 function results(question, plan, hits, additional, failures, sampleFailed) {
+  // An archival citation is stronger evidence for an alias than scattered
+  // OCR tokens. Promote only pages that independently passed every filter.
+  const witnesses = new Set(plan.groups.flatMap((g) => g.links || []));
+  if (witnesses.size && plan.focus)
+    for (const list of [hits, additional])
+      list.sort(
+        (a, b) => Number(witnesses.has(b.url)) - Number(witnesses.has(a.url)),
+      );
   searchGroups = plan.groups;
   papers = byVolume(hits);
   gulf = byVolume(additional);
@@ -334,6 +364,7 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
           (g.aliases.length ? " (" + g.aliases.length + " بدائل)" : ""),
       )
       .join(" · ") +
+    (plan.focus ? " · " + focusNames.get(plan.focus) : "") +
     (plan.from || plan.to
       ? " · " + (plan.from || "…") + "–" + (plan.to || "…")
       : "") +
@@ -358,6 +389,8 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
         fmt(gulf.length),
     );
   $("#status").textContent = totals.join("  |  ") || "نتائج العيّنة غير متاحة";
+  if (!sampleFailed && !/["«»“”]/.test(question))
+    offerSuggestions(plan, hits, active.signal);
   const root = $("#results");
   root.replaceChildren();
   const heading = (t) => {
@@ -393,7 +426,8 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
     ],
     items: [...gulf, ...papers].map(({ volume, pages }) => ({
       volume,
-      pages: pages.map(({ page, labels, url, folio }) => ({
+      pages: pages.map(({ page, labels, url, folio, context }) => ({
+        context,
         page,
         labels,
         url,
@@ -402,6 +436,47 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
     })),
   };
   $("#save").disabled = sampleFailed && !additional.length;
+}
+function offerSuggestions(plan, hits, signal) {
+  const section = $("#similar"),
+    output = $("#suggestions");
+  section.hidden = false;
+  section.ontoggle = async () => {
+    if (!section.open || output.childNodes.length) return;
+    output.textContent = "جارٍ مقارنة سياق الصفحات…";
+    try {
+      const { items, unknown } = await explore(
+        plan,
+        hits,
+        release,
+        tool.positions(),
+        signal,
+      );
+      signal.throwIfAborted();
+      if (!items.length) {
+        output.textContent = unknown
+          ? "لا تتوفر بيانات دلالية كافية لكل موضوع. جرّب تسمية أخرى."
+          : "لم نجد صفحات إضافية قريبة ضمن هذا النطاق.";
+        return;
+      }
+      output.innerHTML = items
+        .map(
+          ({ volume, page, url }) =>
+            `<div>${link(url, "<bdi>" + esc(volume.title) + "</bdi> ↗")}<small>${esc(volume.repository)} · ${esc(volume.year)} · الصورة ${page}</small></div>`,
+        )
+        .join("");
+    } catch {
+      if (signal.aborted) return;
+      output.textContent = "تعذّر تحميل بيانات التشابه. يمكنك إعادة المحاولة.";
+      const retry = document.createElement("button");
+      retry.textContent = "إعادة المحاولة";
+      retry.onclick = () => {
+        output.replaceChildren();
+        section.ontoggle();
+      };
+      output.append(retry);
+    }
+  };
 }
 async function run(str, manual) {
   if (!str) return;
@@ -414,6 +489,10 @@ async function run(str, manual) {
   $("#welcome").hidden = true;
   $("#workspace").hidden = false;
   $("#results").replaceChildren();
+  $("#similar").hidden = true;
+  $("#similar").open = false;
+  $("#similar").ontoggle = null;
+  $("#suggestions").replaceChildren();
   $("#status").textContent = "";
   $("#digest").textContent = "";
   $("#more").hidden = true;
@@ -451,12 +530,24 @@ async function run(str, manual) {
       failures.push("تعذّر تحميل فهرس العيّنة. أعد البحث عند استعادة الاتصال.");
     if (extra.status === "rejected" || extra.value?.partial)
       failures.push("تعذّر فحص بعض وثائق الخليج.");
+    let hits = sample.value || [];
+    if (plan.focus && hits.length) {
+      try {
+        hits = await rankByIntent(hits, plan.focus, release, signal);
+      } catch {
+        signal.throwIfAborted();
+        failures.push(
+          "تعذّر تحميل الترتيب الدلالي للعيّنة. رُتّبت النتائج بحسب الكلمات.",
+        );
+      }
+    }
+    signal.throwIfAborted();
     $("#feedback").textContent = failures.join(" ");
     results(
       question,
       plan,
-      sample.value || [],
-      extra.value?.hits || [],
+      hits,
+      rankExcerpts(extra.value?.hits || [], plan.focus),
       failures,
       sample.status === "rejected",
     );

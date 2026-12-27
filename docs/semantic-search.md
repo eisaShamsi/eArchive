@@ -1,0 +1,20 @@
+# البحث الدلالي في نصوص الأرشيف
+
+تستخلص الواجهة موضوع البحث ومقصده من صيغ أسئلة معروفة. يمكن للباحث مراجعة الكلمات والتسميات التاريخية وتغيير المقصد والنطاق. عند التباس الاسم قد يمتنع المحرك عن توسيعه تلقائياً. لا يثبت ورود اسمين معاً وجود علاقة بينهما.
+
+1. تطابق الصفحة كلمات تسمية واحدة على الأقل لكل موضوع مطلوب. في ملحق الخليج تُفحص العبارة المتجاورة. يظل ترتيب الكلمات في عيّنة الصور بحاجة إلى مراجعة الأصل.
+2. يتغيّر ترتيب الصفحات المطابقة بحسب المقصد، مثل الموقع أو التجارة أو السيرة. تقتصر كلمات السياق المعروضة على كلمات مفهرسة في الصفحة أو المقتطف. يسبق الشاهد الذي وثّق التسمية غيره عند مطابقته قيود السؤال.
+3. يتيح الاستكشاف الدلالي البحث عن صفحات متشابهة المعنى ولو لم ترد فيها الكلمات نفسها. راجع هذه المقترحات قبل الاستشهاد. قد يعكس التشابه لغة المطبوع أو أسلوبه، وقد تخطئ القراءة الآلية.
+
+# How to reproduce the page model
+
+The research view uses same-origin index shards. The main catalogue shares the question parser and name data and can query enabled external providers. Its context tie-breaker uses available titles and excerpts. It does not run the page model over the entire catalogue.
+
+- Rebuild the extended name index using `python3 index_name_authority.py /path/to/cache`. The [snapshot notes](../public/indices/name-authority/about.json) describe the Wikidata seed, languages and historical claim criteria. An explicit archival cross-reference in [name-authority.js](../name-authority.js) links attestations to the original scans.
+- With the [pilot postings](../pilot_index.py) present, run `OPENBLAS_NUM_THREADS=3 OMP_NUM_THREADS=3 python3 semantic_index.py` using NumPy, SciPy and scikit-learn. An optional `--cache /tmp/earchive-lsa.npz` reuses the decomposition of a particular pilot snapshot. Delete that cache when changing training parameters. The application needs no Python packages at runtime.
+- The training matrix contains 163,641 alphabetic terms appearing on 10 to 32,000 distinct pages. Weight binary occurrences by inverse document frequency and L2-normalize each page. Randomized truncated SVD uses 80 factors and seed 41. Term and page vectors share the square roots of singular values. Each normalized vector is quantized to signed bytes.
+- Thirteen intent profiles use the [multilingual seed vocabulary](../semantic-concepts.json). Ridge regression projects log counts of distinct cues onto the latent page factors. Its prediction and observed words adjust the lexical ranking. The Gulf supplement uses only its visible excerpts for context. Model load failures leave the lexical results available.
+- The optional exploration panel compares complete, IDF-weighted spellings with page vectors. It downweights poorly supported variants and highly concentrated vectors. Every subject needs a projectable spelling. Take the best spelling per subject and the minimum across subjects, with a 0.48 cutoff before the intent adjustment. Retain one page per volume, up to six, excluding verified matches. Scores are relative and cannot be interpreted as probabilities.
+- Use `node check-semantic.mjs` for posting, ranking and scope checks. Run `APP_URL=http://127.0.0.1:4190 node check-semantic-ui.mjs` against a production build to check privacy, exact searches, suggestions, failure recovery, sharing and guide links.
+
+The sample and its model are versioned together. Updating the rolling full-text or coordinate branch does not change these vectors or add records to daily acquisition totals.

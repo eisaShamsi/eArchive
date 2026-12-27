@@ -1037,34 +1037,60 @@ html[data-temporary] footer:before {
 #currency {
   max-width: 100%;
 }
+dialog:has(.about) {
+  width: min(94%, 570px);
+  max-height: 94dvh;
+  padding: 16px clamp(15px, 3vw, 24px) 26px;
+}
+#aboutTitle {
+  margin: 0;
+  font-size: 23px;
+}
+dialog:has(.about) #close {
+  width: 52px;
+  border-radius: 10px;
+}
 .about {
   text-align: center;
-  padding: 18px 0;
+  padding-top: clamp(18px, 4vh, 36px);
+  --brand-ink: #0c4a43;
 }
-.about img {
-  border-radius: 14px;
+[data-theme="night"] .about {
+  --brand-ink: #f6f2df;
 }
 .about .aboutBrand {
   display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  background: #0b3932;
-  color: #fffbef;
-  --gold: #e8bd75;
-  padding: 11px 22px;
+  gap: 14px;
+  color: var(--brand-ink);
   max-width: 100%;
-  margin: 0 auto 22px;
-  border-radius: 12px;
-  font-size: clamp(21px, 6.6vw, 26px);
+  margin: 0;
+  font-size: clamp(25px, 7.8vw, 37px);
 }
 .aboutBrand span {
   white-space: nowrap;
 }
-.aboutBrand small {
+#aboutPanel .aboutBrand small {
   direction: ltr;
+  font:
+    bold 21px/1.3 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: 1.5px;
+  color: inherit;
 }
-.aboutBrand svg {
-  width: clamp(38px, 13vw, 52px);
+.about .aboutBrand svg {
+  background: #0c4a43;
+  border-radius: 22%;
+  width: clamp(58px, 18vw, 74px);
+  height: auto;
+  padding: 8px;
+  flex-shrink: 0;
+  color: #e8bd75;
+}
+.aboutCaption {
+  margin: 14px auto 26px;
+  font: bold 14px/1.5 sans-serif;
+  letter-spacing: 4px;
 }
 /* The flag is fixed artwork, independent of UI and accessibility palettes. */
 .about .uae {
@@ -1084,17 +1110,74 @@ html[data-temporary] footer:before {
 .about p {
   color: inherit;
   font-size: 1rem;
-  margin-top: 18px;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+.about .buildLabel time {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+.about .buildLabel {
+  margin: 0 0 6px;
+  color: var(--muted, #526b64);
+  font-size: 0.875rem;
 }
 .about a {
   display: block;
-  color: inherit;
+  width: fit-content;
+  border: 0;
+  margin: auto;
+  padding: 4px 0;
   overflow-wrap: anywhere;
+  text-decoration: underline;
   text-underline-offset: 4px;
 }
 .about b {
   display: block;
-  margin-top: 6px;
+  margin-top: 3px;
+}
+.about .appAddress {
+  margin-top: 20px;
+}
+#shareArchive {
+  margin: 10px auto 15px;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 11px;
+}
+#shareArchive:hover {
+  background: #568b7d18;
+}
+#shareFeedback {
+  font-size: 0.9rem;
+}
+.aboutGuide h3 {
+  display: block;
+  color: var(--brand-ink);
+  margin: 6px 0 2px;
+  font-size: clamp(24px, 6.5vw, 28px);
+  line-height: 1.4;
+}
+#aboutPanel .aboutGuide[lang="ar"] h3 {
+  font-family: Amiri, serif;
+}
+#aboutPanel .aboutGuide[lang="en"] h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 6.7vw, 32px);
+}
+.aboutGuide div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 5vw, 24px);
+  flex-wrap: wrap;
+}
+.aboutGuide div a {
+  margin: 0;
 }
 footer button {
   margin: 12px auto;

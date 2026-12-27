@@ -3,7 +3,8 @@ import { attachSourcePreview } from "./source-preview.js";
 import { attachSourceViewer } from "./position-links.js";
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
-import { discover } from "./discovery.js";
+import { decompose, discover } from "./discovery.js";
+import concepts from "./semantic-concepts.json" with { type: "json" };
 import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
 import { classifyFile } from "./file-media.js";
 import {
@@ -86,6 +87,12 @@ const nav = $("nav"),
   input = $("#hero input"),
   dialog = $("dialog");
 const recentQueries = attachRecentQueries(input);
+const pilotURL = (text) =>
+  "./research.html" + (text ? "#q=" + encodeURIComponent(text) : "");
+function syncPilotLink() {
+  for (const link of document.querySelectorAll(".pilotLink, #searchTexts"))
+    link.href = pilotURL(input.value.trim());
+}
 const types = ["الرئيسة", "الكتب", "المجلات", "المطبوعات"];
 const categories = [...new Set(catalog.map((b) => b.category))];
 nav.innerHTML =
@@ -341,6 +348,7 @@ function showMeaning() {
       ? `<div><b>${label}</b>${words.map((w) => `<bdi>${esc(w)}</bdi>`).join("")}</div>`
       : "";
   const historical = meaning.historical || [];
+  const angle = concepts[meaning.questionFocus]?.[0];
   const links = [];
   if (meaning.place && /^\d+$/.test(meaning.place))
     links.push(
@@ -350,6 +358,16 @@ function showMeaning() {
     links.push(
       `<a href="https://www.wikidata.org/wiki/${meaning.entity}" target="_blank" rel="noopener noreferrer">ويكي بيانات ↗</a>`,
     );
+  else if (meaning.source && meaning.links?.length) {
+    const labels = meaning.source.split(" · ");
+    meaning.links.forEach((url, i) => {
+      const href = safe(url);
+      if (href)
+        links.push(
+          `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(labels[i] || new URL(href).hostname)} ↗</a>`,
+        );
+    });
+  }
   const status = meaning.manual
     ? "اختياراتك"
     : [
@@ -357,6 +375,7 @@ function showMeaning() {
           "تحتمل بعض الأسماء أكثر من معنى، فلم نوسّع الاسم الملتبس",
         meaning.failed && "تعذّر جلب بعض التسميات. استُخدمت الصيغ المتاحة.",
         meaning.snapshot && "من النسخة المحلية",
+        meaning.exact && "مطابقة العبارة دون توسيع التسميات",
         ...links,
       ]
         .filter(Boolean)
@@ -366,13 +385,15 @@ function showMeaning() {
         : "لم نجد تسميات بديلة مؤكدة");
   panel.innerHTML =
     line("الموضوع", [meaning.subject]) +
+    (angle ? line("مدار السؤال", [angle]) : "") +
     line("المحور", meaning.focus) +
     line("تسميات تاريخية", historical) +
     line(
       "التسميات البديلة",
       meaning.aliases.filter((a) => !historical.includes(a)),
     ) +
-    `<div><small>${status}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>`;
+    `<div><small>${status}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>` +
+    `<div><small><a href="${esc(pilotURL(input.value.trim()))}" id="searchTexts">ابحث في نصوص الأرشيف ↗</a></small></div>`;
 }
 function applyMeaning(info) {
   meaning = info;
@@ -387,7 +408,9 @@ function applyMeaning(info) {
       phrases: info.phrases,
       queries: [
         ...new Set([
-          q,
+          ...(!info.questionFocus && !info.entityType && !info.exact
+            ? [q]
+            : []),
           info.phrases?.[0] ||
             [info.subject, info.focus[0]].filter(Boolean).join(" "),
           ...info.pairs,
@@ -396,15 +419,19 @@ function applyMeaning(info) {
       ],
     };
     intent = null;
-  } else if (info.aliases.length || info.subject !== q) {
-    const base = intent ||
-      searchIntent(info.subject) || {
-        subject: info.subject,
-        names: [],
-        phrase: false,
-      };
+  } else if (info.aliases.length || info.subject !== q || info.exact) {
+    const base = (!info.exact &&
+      (intent?.kind ? intent : searchIntent(info.subject))) || {
+      subject: info.subject,
+      names: [],
+      phrase: false,
+    };
     intent = {
       ...base,
+      // Quoted and authority names must stay together in a field. Only
+      // standalone landmark searches request the title-only view.
+      phrase: !!base.phrase && !info.questionFocus,
+      exactName: !!(base.phrase || info.exact || info.source),
       place: info.place,
       entity: info.entity,
       subject: info.subject,
@@ -418,14 +445,13 @@ async function prepare(record) {
   updating = true;
   message = "جارٍ تحديد الموضوع…";
   const timeout = setTimeout(() => run.abort("timeout"), 5000);
-  const requested = q;
   const topic =
     scope === "community"
       ? q.replace(/^أخبار المجتمع(?: (?:في|عن|من))?\s+/u, "")
       : q;
   const info = await discover(topic, language, run.signal)
     .catch(() => ({
-      subject: requested,
+      ...decompose(topic),
       aliases: [],
       focus: [],
       pairs: [],
@@ -723,7 +749,7 @@ async function online(previous, append = false) {
         : "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
     return;
   }
-  const lookup = intent?.subject || q;
+  const lookup = intent?.subject || meaning?.subject || q;
   const digits = norm(lookup).replace(/\s/g, "");
   const query = /^\d{10,13}$/.test(digits)
     ? digits
@@ -950,6 +976,7 @@ function go(
       ? searchIntent(q)
       : null;
   input.value = query;
+  syncPilotLink();
   sort = record?.sort || "";
   gradeFilter = record?.gradeFilter || "";
   sellerFilter = record?.sellerFilter || "";
@@ -1000,9 +1027,18 @@ function go(
   offset = 0;
   render();
 }
+function conceptMatch(book, cues) {
+  if (!cues) return 0;
+  const text = [book.title, book.excerpt, book.summary].join(" ");
+  return foldIntent(text)
+    .split(" ")
+    .some((word) => cues.has(word))
+    ? 1
+    : 0;
+}
 function render() {
   showMeaning();
-  const lookup = intent?.subject || q;
+  const lookup = intent?.subject || meaning?.subject || q;
   const expanded = $(".federationBar details")?.open;
   const home = page === types[0];
   $("#discover").hidden = !home;
@@ -1217,12 +1253,15 @@ function render() {
   }
   if (!sort && page === "نتائج البحث" && q) {
     const query = terms(lookup);
+    const vocabulary = concepts[meaning?.questionFocus]?.[1];
+    const cues = vocabulary && new Set(foldIntent(vocabulary).split(" "));
     list = list
       .map((book) => ({
         book,
         score: intent ? intentRank(book, intent) : relevance(book, query),
+        angle: conceptMatch(book, cues),
       }))
-      .sort((a, b) => a.score - b.score)
+      .sort((a, b) => a.score - b.score || b.angle - a.angle)
       .map((hit) => hit.book);
   }
   if (reading) list.sort((a, b) => a.readingRank - b.readingRank);
@@ -1307,19 +1346,53 @@ function render() {
     }<button data-page="الرئيسة">العودة للرئيسة</button></div>`;
   icons();
 }
+const appURL = "https://earchive.ae/";
+async function shareArchive() {
+  const feedback = $("#shareFeedback");
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "أرشيف عيسى", url: appURL });
+      return;
+    } catch (err) {
+      if (err.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(appURL);
+    feedback.textContent = "تم نسخ رابط أرشيف عيسى";
+  } catch {
+    feedback.textContent = "يمكنك نسخ رابط الموقع أعلاه يدوياً.";
+  }
+}
+function guideLinks(lang, title) {
+  return `<section class="aboutGuide" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">
+    <h3>${title}</h3>
+    <div>
+      <a href="./guides/guide.${lang}.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+      <a href="./guides/guide.${lang}.docx" download>Word</a>
+      <a href="https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.${lang}.md" target="_blank" rel="noopener noreferrer">Markdown</a>
+    </div>
+  </section>`;
+}
 function about() {
   current = null;
   dialog.setAttribute("aria-labelledby", "aboutTitle");
+  const { version, build, builtAt } = __EARCHIVE_BUILD__;
   dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
- <section class="about">
+ <section class="about" id="aboutPanel">
  <h3 class="aboutBrand" dir="rtl">${$("#brand").innerHTML}</h3>
- <p class="buildLabel">${esc(buildLabel())}</p>
+ <div class="aboutCaption" dir="ltr" lang="en">EISA ARCHIVE</div>
+ <p class="buildLabel" title="${esc(buildLabel())}">الإصدار <bdi dir="ltr">${esc(version)}</bdi> · البناء <bdi dir="ltr">${esc(build)}</bdi> · <time dir="ltr" datetime="${esc(builtAt)}">${esc(builtAt.slice(0, 10))}</time></p>
  <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
  <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b>
  <a dir="ltr" href="mailto:eisa.alshamsi@gmail.com">eisa.alshamsi@gmail.com</a></p>
- <p><a href="https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.ar.md" target="_blank" rel="noopener noreferrer">دليل المستخدم بالصور</a>
- <a href="https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.en.md" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Illustrated user guide</a></p>
+ <a class="appAddress" dir="ltr" href="${appURL}" target="_blank" rel="noopener noreferrer">earchive.ae</a>
+ <button id="shareArchive" type="button">مشاركة رابط أرشيف عيسى</button>
+ <div id="shareFeedback" role="status"></div>
+ ${guideLinks("ar", "دليل المستخدم بالعربية")}
+ ${guideLinks("en", "English user guide")}
  </section>`;
+  $("#shareArchive").onclick = shareArchive;
   icons();
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -1646,6 +1719,7 @@ $("#hero form").onsubmit = (e) => {
   $("main").scrollIntoView({ behavior: "smooth" });
 };
 input.oninput = () => {
+  syncPilotLink();
   if (
     meaning &&
     input.value.trim() !== q &&

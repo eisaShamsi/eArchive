@@ -238,7 +238,7 @@ export function createPilot(load = loadPilotFile) {
     pages = pageTable;
     return result;
   }
-  return { manifest, search };
+  return { manifest, search, positions: () => pages?.positions };
 }
 
 export function byVolume(hits) {

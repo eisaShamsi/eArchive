@@ -7,7 +7,7 @@ import { analyze } from "./pilot-intent.js";
 const requests = [];
 const originalFetch = globalThis.fetch;
 const local =
-  /^\.\/indices\/(?:world-places\/(?:names|places)-\d+|topic-names)\.bin$/;
+  /^\.\/indices\/(?:world-places\/(?:names|places)-\d+|name-authority\/(?:names|items)-\d+|topic-names)\.bin$/;
 globalThis.fetch = async (path, { signal } = {}) => {
   signal?.throwIfAborted();
   requests.push(path);

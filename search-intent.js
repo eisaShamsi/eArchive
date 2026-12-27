@@ -169,7 +169,7 @@ export function intentRank(b, intent) {
     const inTitle = includesPhrase(title, name);
     if (
       !inTitle &&
-      !(intent.phrase || intent.place || intent.entity
+      !(intent.exactName || intent.phrase || intent.place || intent.entity
         ? fields.some((field) => includesPhrase(field, name))
         : tokens(name).every((t) => contains(all, t)))
     )

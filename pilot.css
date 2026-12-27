@@ -636,3 +636,34 @@ footer.wrap {
 .clickToPreview .card .meta {
   cursor: pointer;
 }
+#similar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--pale);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+#similar summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+#similar p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 8px 0;
+}
+#suggestions > div {
+  border-top: 1px solid var(--line);
+  padding-block: 8px;
+}
+#suggestions a,
+#suggestions button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#suggestions small,
+.match .context {
+  display: block;
+}

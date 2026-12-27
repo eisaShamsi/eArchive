@@ -25,17 +25,17 @@ def words(value):
     return re.findall(r"[^\W_]+", text)
 
 
-def document(route, cache):
+def document(route, cache, language):
     key = route.replace("/", "-")
     path = cache / (key + ".json") if cache else None
     if path and path.is_file():
         response = path.read_bytes()
     else:
         time.sleep(2)
-        url = "https://agda.ae/api/catalogue-archive/" + route.lower() + "?lang=en&status=published"
+        url = f"https://agda.ae/api/catalogue-archive/{route.lower()}?lang={language}&status=published"
         response = subprocess.check_output(["curl", "--compressed", "--max-time", "45", "-fsS", url])
     data = json.loads(response)["data"]
-    if data["pieceId"] != key or not data["isPublished"]:
+    if data["pieceId"] != key or not data["isPublished"] or data["language"] != language:
         raise ValueError("Unpublished or mismatched record " + key)
     return data
 
@@ -46,10 +46,12 @@ def build(files, cache=None):
     for file in files:
         if file["source"] != "agda":
             continue
-        route = urlsplit(file["pages"][0]["url"]).path.removeprefix("/en/archives/")
-        if not re.fullmatch(r"TNA/[A-Z]+/\d+/\d+", route):
+        url = urlsplit(file["pages"][0]["url"])
+        path = re.fullmatch(r"/(ar|en)/archives/(TNA/[A-Z]+/\d+/\d+)", url.path)
+        if url.scheme != "https" or url.netloc != "agda.ae" or not path:
             raise ValueError("Unexpected catalogue path")
-        data = document(route, cache)
+        language, route = path.groups()
+        data = document(route, cache, language)
         if data["catalogueReference"] != file["reference"]:
             raise ValueError("Reference mismatch")
         expected = {p["page"]: words(p["quote"]) for p in file["pages"]}

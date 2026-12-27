@@ -50,6 +50,23 @@ export default function config() {
           });
         },
       },
+      {
+        name: "earchive-guides",
+        apply: "build",
+        generateBundle() {
+          for (const lang of ["ar", "en"])
+            for (const ext of ["pdf", "docx"]) {
+              const file = `guide.${lang}.${ext}`;
+              this.emitFile({
+                type: "asset",
+                fileName: "guides/" + file,
+                source: readFileSync(
+                  new URL("./docs/" + file, import.meta.url),
+                ),
+              });
+            }
+        },
+      },
     ],
     build: { rolldownOptions: { input: ["index.html", "research.html"] } },
   };

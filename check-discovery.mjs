@@ -1,6 +1,24 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
-import { decompose } from "./discovery.js";
+import { decompose, discover } from "./discovery.js";
+const question = "ما أصل قبيلة آل بوشامس؟";
+for (const [input, subject, angle] of [
+  [question, "آل بوشامس", "origin"],
+  ["Where did the Al Bu Shamis tribe live?", "Al Bu Shamis", "geography"],
+  ["متى تأسست شركة الهند الشرقية؟", "شركة الهند الشرقية", "chronology"],
+  ["ما تاريخ مدينة أبوظبي؟", "أبوظبي", "history"],
+]) {
+  const parsed = decompose(input);
+  assert.equal(parsed.subject, subject);
+  assert.equal(parsed.questionFocus, angle);
+}
+assert.equal(decompose("كيف أثر تغير المناخ على الزراعة؟").focus, "الزراعة");
+assert.equal(decompose("ما العلاقة بين بريطانيا والهند؟").focus, "الهند");
+assert.deepEqual((await discover(question)).aliases, [
+  "آل بو شامس",
+  "Al Bu Shamis",
+]);
+assert.deepEqual((await discover("«آل بوشامس»")).aliases, []);
 assert.equal(
   decompose("كتب ومراجع تتحدث عن تاريخ الذكاء الاصطناعي").subject,
   "الذكاء الاصطناعي",
@@ -33,7 +51,8 @@ try {
   });
   const base = process.env.APP_URL || "http://localhost:4242";
   const errors = [],
-    queries = [];
+    queries = [],
+    concepts = [];
   p.on("pageerror", (e) => {
     errors.push(e.message);
     console.log(e.message);
@@ -52,6 +71,10 @@ try {
   await p.route("**/*", (r) => {
     const u = new URL(r.request().url());
     if (u.origin === new URL(base).origin) return r.continue();
+    if (/\.(wikipedia|wikidata)\.org$/.test(u.hostname))
+      concepts.push(
+        u.searchParams.get("titles") || u.searchParams.get("search"),
+      );
     const respond = (json) =>
       r.fulfill({ json, headers: { "Access-Control-Allow-Origin": "*" } });
     if (u.hostname === "api.crossref.org") {
@@ -65,6 +88,9 @@ try {
             "تدريس تاريخ الزجاج باستخدام الذكاء الاصطناعي",
             "Artificial intelligence",
             "Machine thought history",
+            "Archive of Al Bu Shamis",
+            "Origins of Al Bu Shamis",
+            "Al Bu unrelated Shamis",
           ].map((t, i) => ({
             title: [t],
             type: "journal-article",
@@ -137,6 +163,29 @@ try {
   assert.equal(await p.inputValue("#synonyms"), "Machine thought");
   await p.fill("#hero input", "ابن خلدون");
   assert.equal(await p.inputValue("#synonyms"), "");
+  await p.goto(base + "/", { waitUntil: "domcontentloaded" });
+  queries.length = concepts.length = 0;
+  await p.fill("#hero input", question);
+  const pilot = "./research.html#q=" + encodeURIComponent(question);
+  assert.equal(await p.getAttribute(".pilotLink", "href"), pilot);
+  await p.press("#hero input", "Enter");
+  await wait();
+  assert.match(await summary(), /الأصول والنشأة/);
+  assert.match(await summary(), /Al Bu Shamis/);
+  assert.equal(await p.getAttribute("#searchTexts", "href"), pilot);
+  assert.deepEqual(concepts, []);
+  assert.ok(queries.includes("Al Bu Shamis"));
+  assert.ok(!queries.includes(question));
+  assert.deepEqual(await p.locator("#grid article strong").allTextContents(), [
+    "Origins of Al Bu Shamis",
+    "Archive of Al Bu Shamis",
+  ]);
+  queries.length = 0;
+  await p.fill("#hero input", "«آل بوشامس»");
+  await p.press("#hero input", "Enter");
+  await wait();
+  assert.deepEqual(queries, ["آل بوشامس"]);
+  assert.doesNotMatch(await summary(), /Al Bu Shamis/);
   if (process.env.LIVE) {
     for (const [term, pattern] of [
       ["ابن خلدون", /Ibn Khaldun/i],

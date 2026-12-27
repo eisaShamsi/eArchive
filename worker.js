@@ -4,9 +4,14 @@ const root = self.registration.scope;
 const assets = new Set(files.map((path) => new URL(path, root).href));
 // Download name and page indexes only as needed. A subsequent offline search
 // can use the same shards, and a new build invalidates both keys and values.
-const lazy = ["world-places", "pilot", "gulf-layout"].map(
-  (name) => new URL("indices/" + name + "/", root).href,
-);
+const lazy = [
+  "world-places",
+  "pilot",
+  "gulf-layout",
+  "semantic",
+  "name-authority",
+].map((name) => new URL("indices/" + name + "/", root).href);
+lazy.push(new URL("guides/", root).href);
 const onDemand = (url) => lazy.some((prefix) => url.startsWith(prefix));
 
 self.addEventListener("install", (event) => {
