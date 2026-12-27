@@ -20,6 +20,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /update_text.py
+            /text_summary.py
             /word_layout.py
             /update_catalogues.py
             /update_community.py
@@ -64,6 +65,10 @@ jobs:
         run: |
           test -s lists/guides.json
           gzip -t lists/bombay.bin lists/international-v2.bin
+          cp text-data/text.json "$RUNNER_TEMP/text.json"
+          if [[ "${{ steps.layout.outcome }}" == success && -s layout-data/positions.json ]]; then
+            cp layout-data/positions.json "$RUNNER_TEMP/positions.json"
+          fi
       - name: Index available pages and diplomatic documents
         run: |
           args=()
@@ -105,3 +110,5 @@ jobs:
             git commit -m 'Index word coordinates for public scans'
             git push origin HEAD:layout-index
           fi
+      - name: Summarize published text and positions separately
+        run: python3 text_summary.py
