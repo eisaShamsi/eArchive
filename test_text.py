@@ -3,6 +3,7 @@ from collections import Counter
 import gzip
 from contextlib import chdir
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,7 +11,7 @@ from unittest.mock import patch
 
 from threading import Event, Lock
 import time
-from update_text import (download, pending_downloads, press_rotation, run, unpack,
+from update_text import (read_scan, Issue, download, pending_downloads, press_rotation, run, unpack,
                          DownloadWindow, Deferred, IA_WORKERS, library_candidates)
 
 
@@ -21,6 +22,37 @@ class PublicOcr(unittest.TestCase):
         with patch('update_text.fetch', side_effect=[json.dumps(meta), b'xml']) as fetch:
             result = download('test-scan', False)
             return result, fetch
+
+    def test_bound_slow_downloads_and_leave_cutoffs_eligible(self):
+        window = DownloadWindow(100, 50)
+        with patch('update_text.time.monotonic', return_value=90), \
+             patch('update_text.fetch', return_value=b'ok') as fetch:
+            self.assertEqual(read_scan('scan', window, binary=True), b'ok')
+            fetch.assert_called_once_with('scan', transfer_timeout=30, binary=True)
+        with patch('update_text.fetch', side_effect=subprocess.TimeoutExpired('curl', 95)):
+            with patch('update_text.time.monotonic', return_value=99):
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    read_scan('scan', window)
+            with patch('update_text.time.monotonic', side_effect=[95, 110]):
+                with self.assertRaises(Deferred):
+                    read_scan('scan', window)
+
+    def test_select_public_issue_only_for_new_or_pinned_scan(self):
+        files = [{'name': name + '_djvu.xml', 'size': '3'} for name in ('other', 'May 01')]
+        files.append({'name': 'May 01_jp2.zip', 'filecount': '4'})
+        meta = json.dumps({'metadata': {'identifier': 'item'}, 'files': files})
+        window = DownloadWindow(float('inf'), 12)
+        with patch('ia_edition._default_name', return_value='May 01_0000.jpg') as head, \
+             patch('update_text.fetch', side_effect=[meta, meta, b'xml', meta, b'xml']) as get:
+            self.assertIsNone(download('item', False, window=window))
+            head.assert_not_called()
+            for window.select_issue in (True, False):
+                if not window.select_issue:
+                    window.editions = {'item': ['May 01', 'digest']}
+                self.assertEqual(download('item', False, window=window), Issue(b'xml', 'May 01', 4))
+                get.assert_called_with('https://archive.org/download/item/May%2001_djvu.xml',
+                                       transfer_timeout=95, binary=True)
+        self.assertEqual(window.remaining, 6)
 
     def test_punctuation(self):
         result, fetch = self.retrieve('Bombay (1884), Vol. 1_djvu.xml')
@@ -41,6 +73,7 @@ class PublicOcr(unittest.TestCase):
         xml = {'name': 'public_djvu.xml', 'size': '3'}
         for meta, files in [
             ({'collection': ['printdisabled']}, [xml]),
+            ({'is_dark': True}, [xml]),
             ({'identifier': 'other-scan'}, [xml]),
             ({}, [xml, dict(xml, private=True)]),
             ({}, [xml, dict(xml, name='second_djvu.xml')]),

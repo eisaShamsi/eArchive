@@ -50,7 +50,7 @@ class HocrTests(unittest.TestCase):
             xml = update_text.download('public-volume', False, window=window)
             self.assertEqual(word_layout.index(xml), word_layout.index(DJVU))
             fetch.assert_called_with('https://archive.org/download/public-volume/vol.hocr.gz',
-                                     binary=True)
+                                     transfer_timeout=95, binary=True)
         self.assertEqual(window.remaining, 0)
         with patch('update_text.fetch', return_value=json.dumps(meta)) as fetch:
             with self.assertRaises(update_text.Deferred):
@@ -91,7 +91,7 @@ class HocrTests(unittest.TestCase):
             meta = item()
             meta['files'].append(extra)
             self.assertIsNone(hocr.select(meta), extra)
-        for change in ({'private': '1'}, {'format': 'Restricted'}, {'size': '0'},
+        for change in ({'private': '1'}, {'is_dark': True}, {'format': 'Restricted'}, {'size': '0'},
                        {'size': '90000001'}, {'name': '../vol_hocr.html'}):
             meta = item()
             meta['files'][0].update(change)

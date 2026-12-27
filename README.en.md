@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.6.1
+
+When an Internet Archive item contains several issues, the indexer checks the default reader’s filename and matches its image count to the OCR page count. It records the issue name and OCR digest for later position recovery. Coverage refers to that issue alone. Transient transfer failures become eligible again after six hours. A batch deadline leaves unfinished items eligible for the next run.
+
 ## Version 1.6.0
 
 The [indexing dashboard](https://earchive.ae/#indexing) compares distinct Internet Archive scans with page-search postings against editions with saved word positions. An edition counts once when at least one image has valid positions. Some images may be blank or lack usable OCR. The daily catalogue counter counts first publications separately, excluding the opening balance.

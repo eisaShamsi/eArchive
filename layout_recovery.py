@@ -22,7 +22,7 @@ def prepare(out, layout, work):
               if key not in volumes and now < stamp <= now + 7 * 86400}
     queue = text.layout_backlog(meta, local, volumes, now // 1200, paused=paused)
     word_layout.store(work, {})
-    (work/'.layout-queue.json').write_text(json.dumps(queue))
+    text.stage_backlog(work, queue, meta)
     return dict(queue), paused
 
 
@@ -67,6 +67,29 @@ def merge(layout, work, expected, paused):
                                   sort_keys=True) + '\n')
         tmp.replace(path)
     print('Recovered prior editions:', len(additions), 'paused:', len(paused), flush=True)
+
+
+def refresh_base(layout, previous, latest):
+    """Accept only additive, non-conflicting layout updates from a concurrent publisher."""
+    base = text.layout_manifest(previous)
+    current = text.layout_manifest(layout)
+    remote = text.layout_manifest(latest)
+    for key, row in base.items():
+        if remote.get(key) != row or current.get(key) != row:
+            raise ValueError('Published layout changed')
+    for key, row in remote.items():
+        if key in current and current[key] != row:
+            raise ValueError('Conflicting editions')
+    current.update(remote)
+    paused = {}
+    for directory in (layout, latest):
+        path = directory/'retry.json'
+        if path.exists():
+            for key, expiry in json.loads(path.read_text()).items():
+                if key not in current:
+                    paused[key] = max(expiry, paused.get(key, 0))
+    word_layout.store(layout, current)
+    (layout/'retry.json').write_text(json.dumps(paused, sort_keys=True) + '\n')
 
 
 def run_parallel(out, data, libraries, layout):

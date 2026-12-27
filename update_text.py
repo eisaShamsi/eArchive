@@ -4,17 +4,21 @@ import gzip
 import io
 import json
 import re
+import subprocess
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from threading import Event, Lock
+from dataclasses import dataclass
+from hashlib import sha256
 from itertools import zip_longest, chain, islice
 from pathlib import Path
+from threading import Event, Lock
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 from update_catalogues import clean, fetch, pack, today, words
 import word_layout
 import hocr_layout
+import ia_edition
 from library_queue import iter_library, settle_library
 
 SHARDS = 128
@@ -60,6 +64,8 @@ class DownloadWindow:
 
     def __init__(self, deadline, cap, pacing=None):
         self.pacing = pacing
+        self.select_issue = False
+        self.editions = {}
         self.deadline = deadline
         self.remaining = cap
         self.next_start = 0
@@ -105,16 +111,40 @@ class DownloadWindow:
             self.remaining -= size
 
 
+@dataclass(frozen=True)
+class Issue:
+    xml: bytes
+    stem: str
+    images: int
+
+    def identity(self):
+        return [self.stem, sha256(self.xml).hexdigest()]
+
+
+def read_scan(url, window, **options):
+    if window is None:
+        return fetch(url, **options)
+    # Keep in-flight transfers a short grace period, not another full set of
+    # retries. A deadline cut-off must leave the item immediately eligible.
+    remaining = max(0, window.deadline - time.monotonic())
+    try:
+        return fetch(url, transfer_timeout=min(95, remaining + 20), **options)
+    except subprocess.TimeoutExpired as exc:
+        if time.monotonic() >= window.deadline:
+            raise Deferred from exc
+        raise
+
+
 def download(key, diplomatic, *, window=None):
     if diplomatic:
         return fetch('https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/'+key+'.xml',binary=True)
-    meta = json.loads(fetch('https://archive.org/metadata/'+key))
+    meta = json.loads(read_scan('https://archive.org/metadata/'+key, window))
     info = meta['metadata']
     if info.get('identifier', key) != key:
         raise ValueError('Mismatched IA item')
     def restricted(row):
         return any(str(row.get(flag, '')).lower().strip() not in ('', 'false', '0', 'no', 'none')
-                   for flag in ('access-restricted-item', 'private', 'restricted'))
+                   for flag in ('access-restricted-item', 'private', 'restricted', 'is_dark'))
     collections = info.get('collection', [])
     if isinstance(collections, str):
         collections = [collections]
@@ -129,8 +159,24 @@ def download(key, diplomatic, *, window=None):
         file = hocr_layout.select(meta)
         if file is None:
             return None
+    elif len(files) > 1:
+        # Existing page postings do not identify an issue. They require an
+        # independent page-by-page check before adding a multi-file layout.
+        if window is None or not (window.select_issue or key in window.editions):
+            return None
+        remaining = window.deadline - time.monotonic()
+        if remaining <= 0:
+            raise Deferred
+        try:
+            file = ia_edition.select(meta, key, files, timeout=min(12, remaining))
+        except OSError as exc:
+            if time.monotonic() >= window.deadline:
+                raise Deferred from exc
+            raise
+        if file is None:
+            return None
     else:
-        if (len(files) != 1 or restricted(files[0])
+        if (restricted(files[0])
                 or re.search("encrypted|restricted", files[0].get('format', ''), re.I)):
             return None
         file = files[0]
@@ -139,9 +185,12 @@ def download(key, diplomatic, *, window=None):
         return None
     if window is not None:
         window.reserve(size)
-    xml = fetch('https://archive.org/download/'+key+'/'+quote(file['name'], safe=''),binary=True)
-    if len(xml)!=int(file['size']):
+    url = 'https://archive.org/download/'+key+'/'+quote(file['name'], safe='')
+    xml = read_scan(url, window, binary=True)
+    if len(xml) != size:
         raise ValueError('short OCR')
+    if len(files) > 1:
+        return Issue(xml, file['name'][:-len('_djvu.xml')], ia_edition.page_count(meta, file))
     return xml if files else hocr_layout.convert(xml, meta)
 
 
@@ -205,7 +254,7 @@ def library_candidates(coverage=None, state=None):
     return iter_library(fetch, coverage, state)
 
 
-def pending_downloads(rows, cache, group, deadline, cap, pacing=None):
+def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, editions=None):
     """Consume completed requests without waiting on a slow earlier volume.
 
     At most four public IA jobs (metadata followed by XML) are active, and
@@ -213,6 +262,8 @@ def pending_downloads(rows, cache, group, deadline, cap, pacing=None):
     """
     width = IA_WORKERS if not cache and group in ('bombay', 'international', 'retry') else 1
     window = DownloadWindow(deadline, cap, pacing)
+    window.select_issue = group in ('bombay', 'international')
+    window.editions = editions or {}
 
     def retrieve(key):
         if cache:
@@ -324,10 +375,21 @@ def save_layout(folder, volumes, key, xml, pages):
         print('::warning::Skipped layout', key, type(err).__name__, flush=True)
 
 
+def stage_backlog(folder, queue, meta):
+    # Keep the public volume row format unchanged. Pin the edition separately
+    # so a later recovery cannot silently follow a changed default issue.
+    editions = meta.get('issues', {})
+    pinned = {key: editions[key] for key, _ in queue if key in editions}
+    (folder/'.layout-issues.json').write_text(json.dumps(pinned))
+    (folder/'.layout-queue.json').write_text(json.dumps(queue))
+
+
 def retry_layout(folder, pacing=None, cooldown=None):
     """Optional, separate from text publication; never re-download this run's XML."""
     volumes = layout_manifest(folder)
     queue = json.loads((folder/'.layout-queue.json').read_text())
+    pins = folder/'.layout-issues.json'
+    editions = json.loads(pins.read_text()) if pins.exists() else {}
     deadline = time.monotonic() + LAYOUT_RETRY_SECONDS
     seen = set(volumes)
     rows = []
@@ -339,9 +401,14 @@ def retry_layout(folder, pacing=None, cooldown=None):
                 break
     recovered = 0
     for (_, key, count), job in pending_downloads(
-            rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES, pacing):
+            rows, None, 'retry', deadline, LAYOUT_RETRY_BYTES, pacing, editions=editions):
         try:
             xml = job.result()
+            if key in editions or isinstance(xml, Issue):
+                if (not isinstance(xml, Issue) or xml.images != count
+                        or xml.identity() != editions.get(key)):
+                    raise ValueError('Changed issue')
+                xml = xml.xml
             if xml:
                 save_layout(folder, volumes, key, xml, count)
             if key not in volumes:
@@ -377,7 +444,7 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
             # Snapshot old omissions before reading new XML. Do not stage this scratch file.
             if pacing is None:
                 queue = [] if cache else layout_backlog(meta, local, layouts, now // 1200)
-                (layout_dir/'.layout-queue.json').write_text(json.dumps(queue))
+                stage_backlog(layout_dir, queue, meta)
         except Exception as err:
             print('::warning::Layout checkout or backfill unavailable', type(err).__name__)
     existing_layouts = len(layouts or {})
@@ -440,6 +507,9 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
                 if not xml:
                     meta['checked'][key]=now
                     continue
+                issue = xml if isinstance(xml, Issue) else None
+                if issue:
+                    xml = issue.xml
                 encoded = None
                 if source == 'frUS':
                     pages = []
@@ -453,6 +523,10 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
                 else:
                     postings, page_count, encoded = word_layout.index(
                         xml, layout=layouts is not None and key not in layouts)
+                    if issue:
+                        if not issue.images or page_count != issue.images:
+                            raise ValueError('Mismatched issue scan count')
+                        title = issue.stem if issue.stem == title else issue.stem + ' · ' + title
                 if not postings:
                     meta['checked'][key]=now
                     continue
@@ -460,6 +534,8 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
                     pack(out/(key+'.bin'), pages)
                 for term,hits in postings.items():
                     buckets[sum(map(ord,term))%SHARDS][term].append([len(volumes),hits])
+                if issue:
+                    meta.setdefault('issues', {})[key] = issue.identity()
                 volumes.append([source,key,title[:230],str(year)[:4],page_count])
                 size+=len(xml)
                 if encoded is not None:
@@ -472,7 +548,9 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
                 continue
             except Exception as e:
                 print('::warning::',key,str(e)[:160],flush=True)
-                meta['checked'][key]=now-29*86400  # Retry temporary failures after one day.
+                # A short network failure deserves an earlier second look.
+                delay = 6 * 3600 if isinstance(e, (subprocess.SubprocessError, OSError)) else 86400
+                meta['checked'][key] = now - 30 * 86400 + delay
                 failed.append(key)
                 errors += 1
                 consecutive += 1

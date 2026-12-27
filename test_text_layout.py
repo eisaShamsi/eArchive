@@ -35,6 +35,44 @@ class Integration(unittest.TestCase):
         with patch('update_text.candidates', return_value=rows):
             update_text.run(Path('.'), Path('.'), layout_dir=self.folder)
 
+    def test_issue_identity_survives_missed_layout_and_rejects_changed_default(self):
+        scan = update_text.Issue(XML, 'Issue 19', 1)
+        rows = [('paper', 'annual', 'Newspaper', 1950)]
+        with patch('update_text.download', return_value=scan), \
+             patch('word_layout.save_encoded', side_effect=OSError):
+            self.run_batch(rows)
+        meta = json.loads(Path('text.json').read_text())
+        self.assertEqual(meta['parts'][0]['volumes'], [
+            ['paper', 'annual', 'Issue 19 · Newspaper', '1950', 1]])
+        self.assertEqual(meta['issues']['annual'], scan.identity())
+        self.run_batch([])
+        for other in (XML, update_text.Issue(XML, 'Issue 20', 1),
+                      update_text.Issue(XML.replace(b'Text', b'Else'), scan.stem, 1)):
+            with patch('update_text.download', return_value=other):
+                update_text.retry_layout(self.folder)
+            self.assertEqual(update_text.layout_manifest(self.folder), {})
+        with patch('update_text.download', return_value=scan):
+            update_text.retry_layout(self.folder)
+        self.assertEqual(list(update_text.layout_manifest(self.folder)), ['annual'])
+
+    def test_issue_must_match_scan_count_before_either_index_is_written(self):
+        with patch('update_text.download', return_value=update_text.Issue(XML, 'April', 2)):
+            self.run_batch([('paper', 'annual', 'Title', 1951)])
+        meta = json.loads(Path('text.json').read_text())
+        self.assertFalse(meta['parts'])
+        self.assertNotIn('issues', meta)
+        self.assertEqual(update_text.layout_manifest(self.folder), {})
+
+    def test_timeout_retries_after_six_hours_only_if_attempted(self):
+        now = 1800000000
+        with patch('update_text.time.time', return_value=now), \
+             patch('update_text.download', side_effect=subprocess.TimeoutExpired('curl', 95)):
+            self.run_batch([('paper', 'slow', 'Title', 1951)])
+        with patch('update_text.download', side_effect=update_text.Deferred):
+            self.run_batch([('paper', 'late', 'Title', 1951)])
+        checked = json.loads(Path('text.json').read_text())['checked']
+        self.assertEqual(checked, {'slow': now - 30 * 86400 + 6 * 3600})
+
     def test_reuse_public_xml_skip_restricted_and_tei(self):
         rows = [('bombay', k, 'Scan', 1905) for k in ['good', 'good', 'private', 'broken']]
         rows.append(('frUS', 'diplomacy', 'Treaty', 1906))

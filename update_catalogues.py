@@ -27,12 +27,17 @@ QUERY = ('mediatype:texts AND (creator:("Bombay (Presidency)" OR "Bombay Governm
          '"Records of the Government of Bombay"))')
 
 
-def fetch(url, binary=False, **params):
+def fetch(url, binary=False, *, transfer_timeout=None, **params):
     if params:
         url += '?' + urlencode(params)
+    # Only callers with a shared deadline opt into a bound across all
+    # curl retries. A single slow scan must not delay the entire batch.
+    limits = [] if transfer_timeout is None else [
+        '--connect-timeout', '10', '--speed-limit', '1024', '--speed-time', '20']
     raw = subprocess.check_output(['curl', '-fsSL', '--compressed', '--retry', '2',
-                                   '--max-time', '75', '--max-filesize', '90000000',
-                                   '-A', 'eArchive/1.0 (https://github.com/eisaShamsi/eArchive)', url])
+                                   '--max-time', '75', '--max-filesize', '90000000', *limits,
+                                   '-A', 'eArchive/1.0 (https://github.com/eisaShamsi/eArchive)', url],
+                                  timeout=transfer_timeout)
     return raw if binary else json.loads(raw) if params else raw.decode()
 
 

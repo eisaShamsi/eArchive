@@ -111,6 +111,24 @@ else:
             recovery.merge(self.layout, self.work, q, paused)
         self.assertEqual(text.layout_manifest(self.layout), {'new': new})
 
+    def test_concurrent_supplement_keeps_both_publications_and_drops_resolved_retries(self):
+        prior = Path('prior')
+        prior.mkdir()
+        entry = word_layout.save(self.layout, 'a', XML, 1)
+        word_layout.store(prior, {'a': entry})
+        word_layout.store(self.layout, {'a': entry, 'b': entry})
+        word_layout.store(self.work, {'a': entry, 'c': entry})
+        (self.layout/'retry.json').write_text('{"c": 200, "other": 100}')
+        (self.work/'retry.json').write_text('{"b": 300, "later": 300, "other": 200}')
+        recovery.refresh_base(self.layout, prior, self.work)
+        self.assertEqual(set(text.layout_manifest(self.layout)), {'a', 'b', 'c'})
+        self.assertEqual(json.loads((self.layout/'retry.json').read_text()), {'later': 300, 'other': 200})
+        for invalid in ({}, {'a': entry, 'b': ['different', *entry[1:]]}):
+            word_layout.store(self.work, invalid)
+            with self.assertRaises(ValueError):
+                recovery.refresh_base(self.layout, prior, self.work)
+            self.assertEqual(set(text.layout_manifest(self.layout)), {'a', 'b', 'c'})
+
     def test_identical_content_does_not_lose_an_identifier(self):
         row = word_layout.save(self.work, 'first', XML, 1)
         word_layout.store(self.work, {'first': row, 'second': row})

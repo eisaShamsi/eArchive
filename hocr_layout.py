@@ -19,7 +19,7 @@ SCAN = re.compile(r'(_jp2\.zip|_scandata\.xml|_djvu\.xml|\.pdf)$', re.I)
 
 def _restricted(row):
     return any(str(row.get(flag, '')).strip().lower() not in ('', 'false', '0', 'no', 'none')
-               for flag in ('private', 'access-restricted-item', 'restricted'))
+               for flag in ('private', 'access-restricted-item', 'restricted', 'is_dark'))
 
 
 def _edition(meta):
