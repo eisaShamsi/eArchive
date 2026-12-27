@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.6.4
+
+Both catalogue and page searches separate requests for books and references from the topic, keeping the original question above the results. National strategic planning has multilingual search labels and a selected reading list with publisher links. The page search counts matching pages independently of these recommendations.
+
 ## Version 1.6.3
 
 For items with several issues, the indexer preserves the exact filename supplied by the archive, including leading spaces. After a temporary thumbnail server error, it can check the reader’s first page once within the original timeout. If it cannot identify the issue, highlighting remains pending.

@@ -4,6 +4,7 @@ import "./search-scope.css";
 import { attachSourceViewer, searchHeading } from "./position-links.js";
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
+import { referencesFor } from "./planning-references.js";
 import { decompose, discover } from "./discovery.js";
 import concepts from "./semantic-concepts.json" with { type: "json" };
 import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
@@ -418,7 +419,10 @@ function applyMeaning(info) {
       phrases: info.phrases,
       queries: [
         ...new Set([
-          ...(!info.questionFocus && !info.entityType && !info.exact
+          ...(!reading.formats &&
+          !info.questionFocus &&
+          !info.entityType &&
+          !info.exact
             ? [q]
             : []),
           info.phrases?.[0] ||
@@ -759,7 +763,8 @@ async function online(previous, append = false) {
         : "البحث المحلي فقط. فعّل مصادر البيانات من التضبيطات.";
     return;
   }
-  const lookup = intent?.subject || meaning?.subject || q;
+  const lookup =
+    intent?.subject || meaning?.subject || reading?.names?.[0] || q;
   const digits = norm(lookup).replace(/\s/g, "");
   const query = /^\d{10,13}$/.test(digits)
     ? digits
@@ -1064,7 +1069,8 @@ function render() {
   showMeaning();
   const context = searchContext();
   $("#resultScope").innerHTML = searchHeading(context.query);
-  const lookup = intent?.subject || meaning?.subject || q;
+  const lookup =
+    intent?.subject || meaning?.subject || reading?.names?.[0] || q;
   const expanded = $(".federationBar details")?.open;
   const home = page === types[0];
   $("#discover").hidden = !home;
@@ -1169,6 +1175,39 @@ function render() {
   if (intent) list = list.filter((b) => Number.isFinite(intentRank(b, intent)));
   if (intent?.phrase && !includeRelated)
     list = list.filter((b) => titleMatches(b, intent));
+  if (
+    page === "نتائج البحث" &&
+    !snapshot &&
+    !plan &&
+    !work &&
+    !usedOnly &&
+    meaning?.aliases.length &&
+    !meaning.exact &&
+    !meaning.focus.length &&
+    !meaning.manual &&
+    (!reading || ["literature", "topic"].includes(reading.mode))
+  ) {
+    const selected = referencesFor(meaning.subject)
+      .filter(
+        (r) =>
+          (scope === "all" || scope === r.format) &&
+          (!reading?.formats || reading.formats.includes(r.format)),
+      )
+      .map((r) => ({
+        ...normalize({ ...r, publisher: r.source }),
+        proof: "مرجع مختار للموضوع",
+        readingRank: 0,
+      }));
+    if (selected.length) {
+      const urls = new Set(selected.map((b) => b.refs[0][1].toLowerCase()));
+      list = [
+        ...selected,
+        ...list.filter(
+          (b) => !b.refs?.some(([, url]) => urls.has(url.toLowerCase())),
+        ),
+      ];
+    }
+  }
   if (page === "نتائج البحث" && (language || Object.keys(advanced).length))
     list = list.filter((b) => matchesFilters(b, { ...advanced, language }));
   if (page === "المحفوظات")

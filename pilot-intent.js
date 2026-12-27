@@ -2,7 +2,7 @@
 // indexes. Never fall back to discover(): that path can send the question out.
 import { questionIntent } from "./question-intent.js";
 import { authorityFor } from "./name-authority.js";
-import { fold } from "./search-intent.js";
+import { fold, literatureRequest, subjectVocabulary } from "./search-intent.js";
 import { placeFor } from "./places.js";
 import { packagedTopic, usableName } from "./topic-names.js";
 import { worldPlaceById, worldPlaceFor } from "./world-places.js";
@@ -27,6 +27,7 @@ const ids = { Q406: "745044", Q84: "2643743", Q878: "290557" };
 // Small bilingual subject vocabulary for historical sources. This supplements
 // exact authority names and never turns a connected entity into an alias.
 const vocab = [
+  ...Object.values(subjectVocabulary),
   ["سفن", "السفن", "سفينة", "ships", "ship", "steamers", "vessels", "navires"],
   [
     "الملاحة البحرية",
@@ -648,6 +649,14 @@ export async function analyze(query, signal) {
     plan,
     notes,
   );
+  const request = literatureRequest(text);
+  if (request) {
+    text = request.subject;
+    for (const type of ["book", "report", "journal"]) {
+      if (request.formats.includes(type))
+        plan.types.push(type === "journal" ? "magazine" : type);
+    }
+  }
   text = mention(text, plan, notes, literals);
   // A question frame can enclose a query or follow a source restriction.
   // Never rewrite quoted names or the members of an explicit alternative list.

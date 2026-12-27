@@ -8,7 +8,12 @@ import {
   usableName as usable,
 } from "./topic-names.js";
 import { worldPlaceFor, worldPlaceById } from "./world-places.js";
-import { parseIntent, fold } from "./search-intent.js";
+import {
+  parseIntent,
+  fold,
+  literatureRequest,
+  subjectLabels,
+} from "./search-intent.js";
 import { authorityFor } from "./name-authority.js";
 import { questionIntent } from "./question-intent.js";
 const key = (s) =>
@@ -198,7 +203,7 @@ const contexts = [
   ["أهمية", "importance", "importance", "Bedeutung", "importancia"],
 ];
 export function decompose(q) {
-  const clean = q
+  const clean = (literatureRequest(q)?.subject ?? q)
     .trim()
     .replace(
       /^(?:[أا]بحث عن|[أا]ريد(?: معرفة)?|أحتاج إلى|find me|search for)\s+/i,
@@ -411,6 +416,18 @@ export async function discover(q, language, signal) {
   const info = decompose(q);
   if (info.exact)
     return { ...info, aliases: [], focus: [], phrases: [], pairs: [] };
+  const labels = !info.focus && subjectLabels(info.subject);
+  if (labels) {
+    const aliases = labels.filter((s) => fold(s) !== fold(info.subject));
+    return {
+      ...info,
+      aliases,
+      focus: [],
+      phrases: [],
+      pairs: aliases,
+      snapshot: true,
+    };
+  }
   const preferred = language2(language);
   // If a question has no recognized frame, keep the unresolved text out
   // of Wikipedia and Wikidata lookups, including compound-name retries.

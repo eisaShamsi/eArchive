@@ -1,5 +1,5 @@
 import { normalize } from "./sources.js";
-import { includesPhrase } from "./search-intent.js";
+import { includesPhrase, literatureRequest } from "./search-intent.js";
 import { ranges } from "./advanced.js";
 const fold = (s) =>
   String(s || "")
@@ -50,15 +50,28 @@ export function readingPlan(q, f = {}) {
     /(?:عروبه|الهويه العربيه) (?:ل?بحر |سواحل )?(?:الخليج|للخليج|خليج فارس)/.test(
       text,
     );
-  const mode = f.within || (gulf ? "literature" : "");
+  const request = !f.subject && !f.synonyms && !f.focus && literatureRequest(q);
+  const mode = f.within || (gulf || request ? "literature" : "");
   if (!Object.hasOwn(ranges, mode)) return null;
   const preset =
     gulf && !f.subject && !f.focus && !f.synonyms && mode !== "title";
   const names = preset
     ? gulfNames
-    : [...new Set([f.subject || q, ...alternatives(f.synonyms)])];
+    : [
+        ...new Set([
+          f.subject || request?.subject || q,
+          ...alternatives(f.synonyms),
+        ]),
+      ];
   const focus = preset ? [...identity, ...naming] : alternatives(f.focus);
-  return { mode, preset, names, focus, q };
+  return {
+    mode,
+    preset,
+    names,
+    focus,
+    q,
+    ...(request && !preset ? { formats: request.formats } : {}),
+  };
 }
 const bodySources = [
   "gulfPages",
@@ -74,6 +87,8 @@ const literatureSources = [
   "google",
   "archive",
   "library",
+  "libraryIndex",
+  "globalDocs",
   "openalex",
   "crossref",
   "datacite",
@@ -189,7 +204,13 @@ export function readingEngines(engines, p, scope, enabled, plan) {
     }
     for (const lookup of [...new Set(queries)].slice(
       0,
-      expand ? (p.preset || ["gulfText", "qdl"].includes(e.kind) ? 3 : 6) : 1,
+      expand
+        ? p.preset || ["gulfText", "qdl"].includes(e.kind)
+          ? 3
+          : p.formats
+            ? 4
+            : 6
+        : 1,
     ))
       result.push({
         ...e,
@@ -238,10 +259,22 @@ function evidence(value, p) {
   return "";
 }
 export function qualify(b, p, kind) {
+  // Bundled books predate the format field. Some book catalogues also
+  // describe digitised volumes as generic records. Speeches and laws are
+  // not books even if their subject is a perfect match.
+  const format =
+    b.format || (kind === "local" && b.type === "الكتب" ? "book" : "");
+  const volume =
+    format === "records" &&
+    ["international", "libraryIndex", "fulltext", "guides", "archive"].includes(
+      kind,
+    ) &&
+    !["وثيقة دبلوماسية", "رسم هندسي", "فقرة دستورية"].includes(b.category);
+  if (p.formats && !p.formats.includes(volume ? "book" : format)) return null;
   if (
     p.mode === "literature" &&
     ["video", "image", "audio", "television", "radio", "photograph"].includes(
-      b.format,
+      format,
     )
   )
     return null;
@@ -256,7 +289,8 @@ export function qualify(b, p, kind) {
       "thesis",
       "report",
       "manual",
-    ].includes(b.format) &&
+    ].includes(format) &&
+    !volume &&
     !["international", "fulltext", "guides", "archive"].includes(kind)
   )
     return null;

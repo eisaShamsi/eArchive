@@ -18,6 +18,8 @@ import {
 import "./search-scope.css";
 import { showViewer, searchHeading } from "./position-links.js";
 import { attachRecentQueries } from "./recent-queries.js";
+import { referencesFor } from "./planning-references.js";
+import { literatureRequest } from "./search-intent.js";
 import { analyze } from "./pilot-intent.js";
 import {
   focuses,
@@ -375,7 +377,25 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
       : "") +
     (plan.country ? " · " + place(plan.country) : "") +
     (plan.within ? " · " + plan.within : "");
+  const references =
+    plan.groups.length === 1 &&
+    plan.groups[0].aliases.length &&
+    !plan.focus &&
+    !plan.country &&
+    !plan.within &&
+    !/["«»“”]/.test(question)
+      ? referencesFor(plan.groups[0].term).filter(
+          (r) =>
+            plan.types.includes(
+              r.format === "journal" ? "magazine" : r.format,
+            ) &&
+            (!plan.from || r.year >= plan.from) &&
+            (!plan.to || r.year <= plan.to),
+        )
+      : [];
   const totals = [];
+  if (references.length)
+    totals.push("المراجع المختارة " + fmt(references.length));
   if (!sampleFailed)
     totals.push(
       "العيّنة · عدد الصفحات " +
@@ -401,6 +421,30 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
     h.textContent = t;
     root.append(h);
   };
+  if (references.length) {
+    heading("كتب ومراجع مختارة للموضوع");
+    const item = (r) =>
+      `<li>${link(r.url, "<bdi>" + esc(r.title) + "</bdi>")}<small><bdi>${esc(r.author)}</bdi> · ${r.year} · <bdi>${esc(r.source)}</bdi></small>${esc(r.summary)}</li>`;
+    const preview = 3;
+    root.insertAdjacentHTML(
+      "beforeend",
+      `<p class="caption">هذه مراجع مقترحة لدراسة الموضوع. يُحسب عدد صفحات العيّنة بشكل مستقل.</p>
+      <div class="readingList"><ol>${references.slice(0, preview).map(item).join("")}</ol>
+      ${references.length > preview ? `<details><summary>عرض بقية المراجع (${fmt(references.length - preview)})</summary><ol start="${preview + 1}">${references.slice(preview).map(item).join("")}</ol></details>` : ""}</div>`,
+    );
+  }
+  if (
+    literatureRequest(question) &&
+    !plan.country &&
+    !plan.within &&
+    !plan.from &&
+    !plan.to
+  ) {
+    root.insertAdjacentHTML(
+      "beforeend",
+      `<p><a href="./search.html?q=${esc(encodeURIComponent(question))}">ابحث عن الطلب الأصلي في فهارس الكتب والمراجع</a></p>`,
+    );
+  }
   if (gulf.length) {
     heading("ملحق وثائق الخليج");
     gulf.forEach((file) => root.append(card(file)));
@@ -417,6 +461,7 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
   historyRecord = {
     question,
     plan,
+    ...(references.length ? { references } : {}),
     release: release?.version,
     retrieved: new Date().toISOString(),
     warnings: [
@@ -437,7 +482,8 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
       })),
     })),
   };
-  $("#save").disabled = sampleFailed && !additional.length;
+  $("#save").disabled =
+    sampleFailed && !additional.length && !references.length;
 }
 function offerSuggestions(plan, hits, signal) {
   const section = $("#similar"),

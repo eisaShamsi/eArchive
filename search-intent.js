@@ -32,6 +32,133 @@ export function fold(text) {
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
+// A request for a bibliography describes the output, not words required in
+// the source. Consume only a recognised leading frame, never quoted text.
+const literatureFormats = {
+  book: ["book", "ebook"],
+  study: ["journal", "research", "thesis", "report"],
+  report: ["report"],
+  reference: [
+    "book",
+    "ebook",
+    "journal",
+    "research",
+    "thesis",
+    "report",
+    "reference",
+    "manual",
+  ],
+};
+const materials = new Map(
+  Object.entries({
+    book: "كتب books",
+    study: "دراسات ابحاث بحوث مقالات articles studies papers",
+    report: "تقارير reports",
+    reference: "مراجع مصادر references sources literature",
+  }).flatMap(([kind, names]) => names.split(" ").map((n) => [n, kind])),
+);
+export function literatureRequest(text) {
+  const tokens = [...text.matchAll(/\S+/gu)];
+  const keys = tokens.map(([word]) =>
+    /^["«“\uE000]/u.test(word) ? "#" : fold(word),
+  );
+  let i = 0;
+  function take(pattern) {
+    const match = keys.slice(i).join(" ").match(pattern);
+    if (!match) return false;
+    i += match[0].trim().split(" ").length;
+    return true;
+  }
+  const command = take(
+    /^(?:(?:من فضلك |رجاء )?(?:احصر|احص|اكتب|اجمع|اعرض|اذكر|قدم|اعطني|اقترح|رشح|اوجد|ابحث|اريد|احتاج|ما هي|ما)(?: لي)?(?: عن| الي)?|(?:please )?(?:list|find|show|give|recommend)(?: me)?) /,
+  );
+  const list = take(/^(?:قايمه|حصر|a list of|bibliography of) /);
+  take(/^(?:كل|جميع|اهم|ابرز|افضل|all|the|relevant) /);
+  const first = i;
+  const kinds = new Set();
+  while (i < keys.length) {
+    const word = keys[i];
+    const bare = i === first && list ? word.replace(/^ب(?=ال)/, "") : word;
+    const kind = materials.get(bare.replace(/^ال/, ""));
+    if (!kind) break;
+    kinds.add(kind);
+    i++;
+    if (keys[i] === "و" || keys[i] === "and") {
+      if (!materials.has(keys[i + 1]?.replace(/^ال/, ""))) return null;
+      i++;
+    } else if (
+      /^و./.test(keys[i]) &&
+      materials.has(keys[i].replace(/^و(?:ال)?/, ""))
+    )
+      keys[i] = keys[i].slice(1);
+    else if (!/[،,]$/.test(tokens[i - 1][0])) break;
+  }
+  if (!kinds.size) return null;
+  take(/^(?:فقط|only) /);
+  const verb = take(
+    /^(?:(?:التي |الذي )?(?:تناقش|ناقشت|تتناول|تناولت|تبحث|بحثت|تدرس|تغطي|تشرح|تعالج|تتحدث|تحدثت|تتطرق|تطرقت|تدور|تخص|تتعلق|المتعلقه|الصادره)|(?:that |which )?(?:discuss|address|cover|examine)|discussing|covering|dealing with) /,
+  );
+  const on = take(
+    /^(?:عن|حول|بشان|بخصوص|في|الي|on|about|concerning|regarding) /,
+  );
+  const topic =
+    take(/^(?:موضوع|بموضوع|مساله|the topic of|the subject of) /) ||
+    (on && keys[i - 1] === "في" && take(/^مجال /));
+  if (!(command || list || verb || on || topic) || i >= tokens.length)
+    return null;
+  if (
+    !verb &&
+    !on &&
+    !topic &&
+    kinds.size === 1 &&
+    /^(?:ال)?(?:مصادر|sources)$/.test(keys[first])
+  )
+    return null;
+  const subject = text
+    .slice(tokens[i].index)
+    .trim()
+    .replace(/[؟?!]+$/u, "")
+    .trim();
+  if (!subject || !/[\p{L}\p{N}\uE000]/u.test(subject)) return null;
+  return {
+    subject,
+    formats: [...new Set([...kinds].flatMap((k) => literatureFormats[k]))],
+  };
+}
+
+// Equivalent labels only. Related national development literature is
+// catalogued separately and is never an automatic full-text match.
+export const subjectVocabulary = {
+  nationalStrategy: [
+    "التخطيط الوطني الاستراتيجي",
+    "التخطيط الاستراتيجي الوطني",
+    "national strategic planning",
+    "strategic national planning",
+    "التخطيط الاستراتيجي القومي",
+    "التخطيط القومي الاستراتيجي",
+    "التخطيط الاستراتيجي على المستوى الوطني",
+    "strategic planning at the national level",
+    "planification stratégique nationale",
+    "planificación estratégica nacional",
+  ],
+  nationalDevelopment: [
+    "التخطيط الإنمائي الوطني",
+    "التخطيط التنموي الوطني",
+    "التخطيط الوطني للتنمية",
+    "التخطيط للتنمية الوطنية",
+    "national development planning",
+    "planification du développement national",
+  ],
+};
+const subjectIndex = new Map(
+  Object.values(subjectVocabulary).flatMap((group) =>
+    group.map((s) => [fold(s), group]),
+  ),
+);
+export function subjectLabels(subject) {
+  return subjectIndex.get(fold(subject));
+}
+
 const prefixes = new Map();
 for (const [kind, names] of Object.entries(labels)) {
   for (const label of names.split("|")) {
@@ -81,7 +208,8 @@ const equivalents = [
 
 function subjectTerms(subject) {
   const name = fold(subject);
-  const group = equivalents.find((names) => names.includes(name));
+  const group =
+    subjectLabels(subject) || equivalents.find((names) => names.includes(name));
   const names = [
     ...new Set(
       [name, ...(group || []), translation(subject)].filter(Boolean).map(fold),
@@ -95,6 +223,9 @@ function subjectTerms(subject) {
 }
 
 export function searchIntent(text) {
+  const request = literatureRequest(text);
+  if (request)
+    return { ...subjectTerms(request.subject), formats: request.formats };
   const typed = parseIntent(text);
   if (typed) return typed;
   const subject = text
