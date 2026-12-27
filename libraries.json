@@ -1631,14 +1631,38 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 26.05
+  },
+  {
+   "name": "set-204",
+   "source": "diarioelsiglomontevideo",
+   "count": 14516,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 10.27
+  },
+  {
+   "name": "set-205",
+   "source": "digitallibraryindia",
+   "count": 12466,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 37.01
+  },
+  {
+   "name": "set-206",
+   "source": "toronto",
+   "count": 15000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 36.86
   }
  ],
  "sources": {
   "digitallibraryindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImthdGhhYm9kaGFkYXR0YXRyZXlhbWFoYXByYWJodWxhbGdvc3dhbWljaG93a2FtYmhhXzIwMjAwM182ODNfdiJ9XQ==",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 577466,
-   "count": 565000,
+   "count": 577466,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -1651,10 +1675,10 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imxlc2JvdXJyZWF1eGRlamUwMGZhYnJ1b2Z0In1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImxpZ2h0X2F1ZzE5NTIifV0=",
    "done": false,
    "total": 983021,
-   "count": 649984,
+   "count": 664984,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2247,10 +2271,10 @@
    "excludedAds": 0
   },
   "diarioelsiglomontevideo": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsU2lnbG9fMTg4My0wMS0yM18wNTM2NSJ9XQ==",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 19516,
-   "count": 5000,
+   "count": 19516,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2295,6 +2319,6 @@
    "excludedAds": 0
   }
  },
- "turn": 493,
- "nextSource": "diarioelsiglomontevideo"
+ "turn": 502,
+ "nextSource": "europeanlibraries"
 }
