@@ -1583,6 +1583,38 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 71.49
+  },
+  {
+   "name": "set-198",
+   "source": "lat-pau-archive",
+   "count": 6569,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 14.86
+  },
+  {
+   "name": "set-199",
+   "source": "kjnp-archive",
+   "count": 6437,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 11.21
+  },
+  {
+   "name": "set-200",
+   "source": "shishi-xinbao-archive",
+   "count": 8185,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 17.5
+  },
+  {
+   "name": "set-201",
+   "source": "ElDiarioPalentino",
+   "count": 20000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 23.73
   }
  ],
  "sources": {
@@ -2151,34 +2183,34 @@
    "excludedAds": 0
   },
   "lat-pau-archive": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImxhdC1wYXUtMTkwNy4wOC4xNiJ9XQ==",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 11569,
-   "count": 5000,
+   "count": 11569,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
   "kjnp-archive": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImtqbnAtMTkyNi0xMC0wMyJ9XQ==",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 11437,
-   "count": 5000,
+   "count": 11437,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
   "shishi-xinbao-archive": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InNoaXNoaS14aW5iYW8tMTkyNi4wMS4yMiJ9XQ==",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 13185,
-   "count": 5000,
+   "count": 13185,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
   "ElDiarioPalentino": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsRGlhcmlvUGFsZW50aW5vXzE5MDAwNDA2XzA1MTU0In1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsRGlhcmlvUGFsZW50aW5vXzE5NTUwMTA4XzA1NDYxX3RhcmRlIn1d",
    "done": false,
    "total": 40024,
-   "count": 5000,
+   "count": 25000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2247,6 +2279,6 @@
    "excludedAds": 0
   }
  },
- "turn": 485,
- "nextSource": "al-jazirah-user-uploads"
+ "turn": 491,
+ "nextSource": "correio-da-manha-newspaper"
 }
