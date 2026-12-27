@@ -1615,6 +1615,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 23.73
+  },
+  {
+   "name": "set-202",
+   "source": "correio-da-manha-newspaper",
+   "count": 12986,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 10.31
+  },
+  {
+   "name": "set-203",
+   "source": "diario_cronica_buenos_aires",
+   "count": 25000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 26.05
   }
  ],
  "sources": {
@@ -2215,18 +2231,18 @@
    "excludedAds": 0
   },
   "correio-da-manha-newspaper": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkNvcnJlaW9EYU1hbmhhX1JKXzE5MTVfMDU5MTgifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 17986,
-   "count": 5000,
+   "count": 17986,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
   "diario_cronica_buenos_aires": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkRpYXJpb0Nyb25pY2FCdWVub3NBaXJlczE5NjcxMDE5X00ifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 30000,
-   "count": 5000,
+   "count": 30000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2279,6 +2295,6 @@
    "excludedAds": 0
   }
  },
- "turn": 491,
- "nextSource": "correio-da-manha-newspaper"
+ "turn": 493,
+ "nextSource": "diarioelsiglomontevideo"
 }
