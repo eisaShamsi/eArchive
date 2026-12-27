@@ -1319,6 +1319,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 23.5
+  },
+  {
+   "name": "set-165",
+   "source": "us-fbis",
+   "count": 22890,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 47.03
+  },
+  {
+   "name": "set-166",
+   "source": "us_house_hearings",
+   "count": 20000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 28.47
   }
  ],
  "sources": {
@@ -1845,7 +1861,23 @@
    "count": 15000,
    "updated": "2026-12-27",
    "excludedAds": 0
+  },
+  "us-fbis": {
+   "cursor": "",
+   "done": true,
+   "total": 22890,
+   "count": 22890,
+   "updated": "2026-12-27",
+   "excludedAds": 0
+  },
+  "us_house_hearings": {
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi5ncG8uZmRzeXMuQ0hSRy0xMTJzaHJnNzY4OTgifV0=",
+   "done": false,
+   "total": 25177,
+   "count": 20000,
+   "updated": "2026-12-27",
+   "excludedAds": 0
   }
  },
- "turn": 411
+ "turn": 413
 }
