@@ -1039,6 +1039,22 @@
    "shards": 64,
    "updated": "2026-12-26",
    "seconds": 126.03
+  },
+  {
+   "name": "set-130",
+   "source": "medicalheritagelibrary",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 119.35
+  },
+  {
+   "name": "set-131",
+   "source": "booksbylanguage_german",
+   "count": 15000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 53.7
   }
  ],
  "sources": {
@@ -1175,11 +1191,11 @@
    "excludedAds": 0
   },
   "medicalheritagelibrary": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImIzMzQ4ODA1OF8wMDAyIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Im91dGxpbmVvZnBzeWNob2IwMGR1bmwifV0=",
    "done": false,
    "total": 372230,
-   "count": 305000,
-   "updated": "2026-12-26",
+   "count": 345000,
+   "updated": "2026-12-27",
    "excludedAds": 0
   },
   "smithsonian": {
@@ -1247,11 +1263,11 @@
    "excludedAds": 0
   },
   "booksbylanguage_german": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImNyaW1ldGgtaW5jLi1nZWdlbnNlaXRpZ2UtaGlsZmUtZ2VtZWluZ3V0ZXItdW5kLWRpZS1yZXZvbHV0aW9uIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Im1laGVyLWJhYmEtZGFzLWFsbGVzLXVuZC1kYXMtbmljaHRzIn1d",
    "done": false,
    "total": 247149,
-   "count": 220000,
-   "updated": "2026-12-26",
+   "count": 235000,
+   "updated": "2026-12-27",
    "excludedAds": 0
   },
   "booksbylanguage_russian": {
@@ -1455,5 +1471,5 @@
    "excludedAds": 0
   }
  },
- "turn": 167
+ "turn": 183
 }
