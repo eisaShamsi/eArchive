@@ -1559,6 +1559,30 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 104.65
+  },
+  {
+   "name": "set-195",
+   "source": "australian-statistics",
+   "count": 9221,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 17.95
+  },
+  {
+   "name": "set-196",
+   "source": "us_house_hearings",
+   "count": 5177,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 21.25
+  },
+  {
+   "name": "set-197",
+   "source": "uspto",
+   "count": 30000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 71.49
   }
  ],
  "sources": {
@@ -2079,10 +2103,10 @@
    "excludedAds": 0
   },
   "australian-statistics": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IjYyMTMwLTE5NDUtMDYifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 24221,
-   "count": 15000,
+   "count": 24221,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2095,18 +2119,18 @@
    "excludedAds": 0
   },
   "us_house_hearings": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi5ncG8uZmRzeXMuQ0hSRy0xMTJzaHJnNzY4OTgifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 25177,
-   "count": 20000,
+   "count": 25177,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
   "uspto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjA5NzE3NTc2In1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjA5ODQ5OTY2In1d",
    "done": false,
    "total": 409692,
-   "count": 40000,
+   "count": 70000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2223,6 +2247,6 @@
    "excludedAds": 0
   }
  },
- "turn": 479,
- "nextSource": "aruba-revista"
+ "turn": 485,
+ "nextSource": "al-jazirah-user-uploads"
 }
