@@ -1719,6 +1719,22 @@
    "shards": 64,
    "updated": "2026-12-27",
    "seconds": 119.58
+  },
+  {
+   "name": "set-215",
+   "source": "deutscherbundestag",
+   "count": 28766,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 66.12
+  },
+  {
+   "name": "set-216",
+   "source": "uspto",
+   "count": 15000,
+   "shards": 64,
+   "updated": "2026-12-27",
+   "seconds": 74.33
   }
  ],
  "sources": {
@@ -2215,10 +2231,10 @@
    "excludedAds": 0
   },
   "deutscherbundestag": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdlci1idC1kcnVja3NhY2hlLTE4LTEzMzMyIn1d",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 148766,
-   "count": 120000,
+   "count": 148766,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2263,10 +2279,10 @@
    "excludedAds": 0
   },
   "uspto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjA5ODQ5OTY2In1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjA5OTAzNTg4In1d",
    "done": false,
    "total": 409692,
-   "count": 70000,
+   "count": 85000,
    "updated": "2026-12-27",
    "excludedAds": 0
   },
@@ -2383,6 +2399,6 @@
    "excludedAds": 0
   }
  },
- "turn": 560,
- "nextSource": "kb-curacaoschecourant"
+ "turn": 568,
+ "nextSource": "al-jazirah-user-uploads"
 }
