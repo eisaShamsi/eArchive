@@ -894,11 +894,11 @@ export default [
     "可能相互独立的来源",
   ],
   [
-    "المؤلف أو الناشر",
-    "Author or publisher",
-    "Auteur ou éditeur",
-    "Autor o editorial",
-    "作者或出版者",
+    "المؤلف أو الجهة المنشئة",
+    "Author or creator",
+    "Auteur ou organisme créateur",
+    "Autor o entidad creadora",
+    "作者或创作机构",
   ],
   [
     "المنشأ غير محدّد",

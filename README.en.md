@@ -10,6 +10,12 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.18.1
+
+Try [Khor al Odaid](https://earchive.ae/research.html#q=Khor%20al%20Odaid) and expand the cross-check list. Three volumes of the Gazetteer carry Lorimer’s name. They retain separate citations and share one author credit when marked as supporting. An index match locates a page for inspection. Read the original image to verify the wording.
+
+On 28 December 2026, all 910 identifiers in the page-search sample matched Internet Archive catalogue records. Of these volumes, 708 have a named creator or publisher and span 86,473 of the sample’s 100,000 pages. Attribution applies to the volume. Individual articles may have different authors. The citation and RIS export include available credits. The bundled snapshot avoids sending a researcher’s query to look up credits. Run `python3 pilot_credits.py` to refresh the snapshot after updating the sample.
+
 ## Version 1.18.0
 
 Open **Cross-check** in any search category, saved items or page search. Enter a name or phrase when browsing without a query. You can extend the comparison to the available page index.

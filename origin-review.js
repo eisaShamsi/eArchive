@@ -9,13 +9,23 @@ const fold = (v) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 const missing =
-  /^(?:unknown(?: author)?|anon(?:ymous)?|various(?: authors)?|author unknown|multiple authors|inconnu|anonyme|anonimo|desconocido|unbekannt|غير (?:معروف|محدد|معلوم)|مجهول(?: المولف)?|بدون مولف|مجموعة مولفين|不详|未知|佚名|n a)$/u;
+  /^(?:unknown(?: author)?|not available|none|n d|s n|s l|s l s n|anon(?:ymous)?|various(?: authors)?|author unknown|multiple authors|inconnu|anonyme|anonimo|desconocido|unbekannt|غير (?:معروف|محدد|معلوم)|مجهول(?: المولف)?|بدون مولف|مجموعة مولفين|不详|未知|佚名|n a)$/u;
+const catalogue =
+  /^(?:google books|internet archive|open library|worldcat|crossref|wikidata|datacite|(?:نسخة رقمية )?ارشيف الانترنت|digital copy|digital collections|digitized by .*)$/u;
 function nameOf(v) {
   const s = String(v || "").trim();
-  if (!s || s.length > 220 || /(?:https?:|[\p{N}@/])/u.test(s)) return;
+  // A library authority heading can include a person's life dates. Retain
+  // those dates to distinguish namesakes, while rejecting catalogue codes.
+  const base = s.replace(
+    /[, (]+(?:[1-2]\d{3}\s*[-–]\s*(?:[1-2]\d{3})?)\)?[ .]*$/u,
+    "",
+  );
+  if (!s || s.length > 220 || /(?:https?:|[\p{N}@/])/u.test(base)) return;
   const k = fold(s);
   if (
-    missing.test(k) ||
+    missing.test(fold(base)) ||
+    catalogue.test(fold(base)) ||
+    base.length < 2 ||
     (!/\p{Script=Han}/u.test(k) && k.length < 5) ||
     k.length < 2
   )
@@ -38,12 +48,6 @@ function attribution(record) {
     record.origin === "bl.uk" ||
     record.origin === "agda.ae" ||
     [record.source, record.repository].some((v) => fold(v) === pub.key)
-  )
-    return;
-  if (
-    /^(?:google books|internet archive|open library|worldcat|crossref|wikidata|datacite|ارشيف الانترنت)$/u.test(
-      pub.key,
-    )
   )
     return;
   return { ...pub, role: "publisher" };

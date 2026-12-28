@@ -546,17 +546,24 @@ function paintBody(state) {
     const card = el("section");
     const title = link(item.url);
     title.append(original("bdi", item.title));
-    const byline = [item.source, item.author, item.year, item.reference].filter(
-      Boolean,
-    );
+    const attribution = origins.labels.get(item.id);
+    const byline = [
+      item.source,
+      attribution?.role !== "creator" && item.author,
+      item.year,
+      item.reference,
+    ].filter(Boolean);
     card.append(
       original("small", [...new Set(byline)].join(" · ")),
       title,
       el("span", item.label),
     );
-    const attribution = origins.labels.get(item.id);
     if (attribution) {
-      const source = el("small", "المؤلف أو الناشر", "ccByline");
+      const source = el(
+        "small",
+        attribution.role === "creator" ? "المؤلف أو الجهة المنشئة" : "الناشر",
+        "ccByline",
+      );
       source.append(" · ", original("bdi", attribution.name));
       if (origins.shared.has(item.id))
         source.append(" · ", el("strong", "تكرار في اسم المؤلف أو الناشر"));

@@ -162,15 +162,25 @@ export function comparisonReport(state) {
     const section = add(body, "section");
     const h = add(section, "h2", i + 1 + " · ");
     add(h, "bdi", item.title);
+    const attr = stats.history.origins.labels.get(item.id);
     add(
       section,
       "p",
-      [item.source, item.author, item.year, item.reference]
+      [
+        item.source,
+        attr?.role !== "creator" && item.author,
+        item.year,
+        item.reference,
+      ]
         .filter(Boolean)
         .join(" · "),
     ).dir = "auto";
-    const attr = stats.history.origins.labels.get(item.id);
-    if (attr) line(section, "المؤلف أو الناشر", attr.name);
+    if (attr)
+      line(
+        section,
+        attr.role === "creator" ? "المؤلف أو الجهة المنشئة" : "الناشر",
+        attr.name,
+      );
     else add(section, "small", ui("المنشأ غير محدّد"));
     if (stats.history.origins.shared.has(item.id))
       add(section, "p", ui("تكرار في اسم المؤلف أو الناشر"));

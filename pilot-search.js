@@ -1,5 +1,6 @@
 // Search the first-party, page-level pilot without sending a user query to a
 // catalogue. The posting lists contain word presence, not occurrence counts.
+import credits from "./pilot-credits.json" with { type: "json" };
 import { matches } from "./advanced.js";
 import { fold } from "./catalogue-text.js";
 
@@ -200,6 +201,16 @@ export function createPilot(load = loadPilotFile) {
         !/^https:\/\/archive\.org\/details\/[\w.%-]+$/.test(v.url)
       )
         throw Error("Invalid volume");
+      // Use the catalogue snapshot only for an exact Internet Archive ID.
+      // No user query is sent to the catalogue for attribution.
+      if (
+        v.url === "https://archive.org/details/" + v.id &&
+        Object.hasOwn(credits.records, v.id)
+      ) {
+        const labels = credits.records[v.id];
+        if (!v.author && labels.author) v.author = labels.author;
+        if (!v.publisher && labels.publisher) v.publisher = labels.publisher;
+      }
       n += v.count;
     }
     if (n !== data.pages) throw Error("Incomplete sample");
@@ -263,6 +274,7 @@ export function volumeRows(volumes) {
   return volumes.map(({ volume, pages }) => ({
     title: volume.title,
     author: volume.author,
+    publisher: volume.publisher,
     year: volume.year,
     reference: volume.id,
     source: volume.repository,
@@ -289,7 +301,9 @@ export function citation(hit) {
   const { volume: v } = hit;
   return (
     [
+      v.author,
       v.title,
+      v.publisher,
       v.year,
       v.repository,
       v.id,
@@ -310,6 +324,10 @@ export function ris(hit) {
   const fields = [
     ["TY", type],
     ["TI", v.title],
+    ...(v.author ? v.author.split(" | ").map((name) => ["AU", name]) : []),
+    ...(v.publisher
+      ? v.publisher.split(" | ").map((name) => ["PB", name])
+      : []),
     ["PY", /^\d{4}$/.test(v.year) ? v.year : null],
     ["DB", v.repository],
     ["AN", v.id],
