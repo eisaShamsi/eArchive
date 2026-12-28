@@ -1919,6 +1919,14 @@
    "shards": 64,
    "updated": "2026-12-28",
    "seconds": 112.34
+  },
+  {
+   "name": "set-240",
+   "source": "americana",
+   "count": 39999,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 60.41
   }
  ],
  "sources": {
@@ -2002,10 +2010,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFubnVhbHJlcG9ydG9mdG8xOTk4YW5kbyJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFxdzQzODIuMDAwMi4wODgudW1pY2guZWR1In1d",
    "done": false,
    "total": 4169776,
-   "count": 654995,
+   "count": 694994,
    "updated": "2026-12-28",
    "excludedAds": 0
   },
@@ -2583,6 +2591,6 @@
    "excludedAds": 0
   }
  },
- "turn": 752,
- "nextSource": "newyorkpubliclibrary"
+ "turn": 759,
+ "nextSource": "universallibrary"
 }
