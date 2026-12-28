@@ -1373,6 +1373,8 @@ function render() {
   });
   if (page === "نتائج البحث" && !snapshot && !plan && !reading) {
     const matches = inventory.filter((b) => {
+      // Opening the used-book collection without a query is a browse action.
+      if (usedOnly && !lookup.trim()) return true;
       const fields = norm(
         [b.title, b.author, b.code, ...b.refs.map((r) => r[0])].join(" "),
       );

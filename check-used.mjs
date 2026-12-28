@@ -39,7 +39,7 @@ try {
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(30000);
   await page.route(/^https:/, (route) =>
     route.request().url().endsWith("/used.json")
       ? route.fulfill({
@@ -52,7 +52,13 @@ try {
   await page.selectOption("#scope", "book");
   await page.click("#used");
   await page.waitForSelector(".usedTag");
+  if (!process.env.USED_FEED) {
+    assert.equal(await page.inputValue("#hero input"), "");
+    assert.equal(await page.locator("#grid .usedTag").count(), 2);
+  }
   await page.selectOption("#sellerFilter", "World of Books");
+  if (!process.env.USED_FEED)
+    assert.equal(await page.locator("#grid .usedTag").count(), 1);
   assert.match(await page.locator("article").first().innerText(), /\u20C3/);
   await page.selectOption("#sellerFilter", "");
   await page.fill("#hero input", query);

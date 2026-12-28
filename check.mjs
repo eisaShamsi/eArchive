@@ -6,7 +6,18 @@ const browser = await chromium.launch({
 });
 const p = await browser.newPage();
 p.on("pageerror", console.error);
-await p.goto(process.env.APP_URL ?? "http://localhost:3000");
+const appUrl = process.env.APP_URL ?? "http://localhost:3000";
+// This suite checks the built-in catalogue. Live providers may replace its
+// cards mid-click and are exercised separately in the online search tests.
+if (!process.env.LIVE && !process.env.OFFLINE_TEST) {
+  const origin = new URL(appUrl).origin;
+  await p.route("**/*", (route) =>
+    new URL(route.request().url()).origin === origin
+      ? route.continue()
+      : route.abort(),
+  );
+}
+await p.goto(appUrl);
 await p.waitForSelector("article", { timeout: 5000 });
 for (const width of [1440, 390, 320]) {
   await p.setViewportSize({ width, height: 960 });
@@ -35,7 +46,7 @@ await p.click('[data-page="روايات"]');
 assert.equal(await p.locator("article").count(), 3);
 await p.click("#about");
 assert.match(
-  await p.locator("dialog .about h3").textContent(),
+  await p.locator("dialog .about h3.aboutBrand").textContent(),
   /أرشيف عيسى[\s\S]*eArchive/,
 );
 assert.equal(await p.locator("dialog .uae").count(), 1);

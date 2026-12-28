@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.17.1
+
+Choose Books to browse used books with an empty search box. Narrow the list by seller or book condition.
+
 ## Version 1.17.0
 
 Open [Khor Madfaq](https://earchive.ae/research.html#q=خور%20المدفق), expand **Cross-check**, then select **Compare accounts and source origins**. Each quotation links to its page. Four references report a distance of 14 miles from Ras al Khaimah. Their overlapping passages count as one origin toward reviewed support. The downloadable report includes these passages and a timeline of the records, even when the displayed list is filtered.
