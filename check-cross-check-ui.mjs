@@ -1,5 +1,6 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 const root = (process.env.APP_URL || "http://127.0.0.1:4432").replace(
   /\/$/,
   "",
@@ -33,9 +34,36 @@ try {
   await cc.getByText("مصدران", { exact: true }).waitFor();
   assert.equal(await p.inputValue("#scope"), "genealogy");
   assert.equal(await p.inputValue("#familyType"), "chart");
+  const scores = cc.locator(".ccScores");
+  await scores.getByText("بانتظار شاهد مؤيد").waitFor();
+  await cc.getByText("وسّع المقارنة إلى فهرس الصفحات").click();
+  await cc.getByText("إزالة نتائج التوسيع").waitFor();
+  await cc.locator(".ccOrigin").first().waitFor();
+  assert.equal(await cc.locator(".evidenceCards section").count(), 5);
+  assert.equal(await cc.locator(".ccOrigin").count(), 2);
+  assert.equal(await scores.locator("bdi").first().textContent(), "3 / 5");
+  await cc.getByText("المقتطفات فقط", { exact: true }).click();
+  await cc.getByText("لا توجد شواهد ضمن هذا العرض.").waitFor();
+  const download = p.waitForEvent("download");
+  await cc.getByText("تنزيل تقرير المقارنة").click();
+  const report = await readFile(await (await download).path(), "utf8");
+  assert.ok(report.includes("العبارة المقارَنة") && !report.includes("<script"));
+  assert.equal((report.match(/<section>/g) || []).length, 5);
+  assert.ok(report.includes("بانتظار شاهد مؤيد") && report.includes("agda.ae"));
+  await cc.getByText("كل الشواهد", { exact: true }).click();
+  await cc.getByText("إزالة نتائج التوسيع").click();
+  await cc.getByText("مصدران", { exact: true }).waitFor();
   await cc.locator("select").nth(0).selectOption("supports");
+  await scores.getByText("1 / 5").waitFor();
   await cc.locator("select").nth(1).selectOption("disputes");
   await cc.getByText("توجد شواهد متعارضة", { exact: true }).waitFor();
+  assert.equal(await scores.locator("bdi").count(), 0);
+  const conflict = p.waitForEvent("download");
+  await cc.getByText("تنزيل تقرير المقارنة").click();
+  assert.match(
+    await readFile(await (await conflict).path(), "utf8"),
+    /توجد شواهد متعارضة/,
+  );
   await cc.locator("input").fill("الشارقة");
   await cc.locator("input").press("Enter");
   await cc.getByText("مصدر واحد", { exact: true }).waitFor();
@@ -46,6 +74,19 @@ try {
   assert.ok(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );
+  for (const code of ["en", "fr", "es", "zh"]) {
+    await p.selectOption("#uiLanguage", code);
+    await p.waitForFunction(
+      (l) => document.documentElement.lang.split("-")[0] === l,
+      code,
+    );
+    assert.doesNotMatch(await scores.innerText(), /[ء-ي]/);
+    assert.ok(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+  }
   await p.selectOption("#uiLanguage", "ar");
   await p.fill("#familyPlace", "الشارقة");
   await p.click("#searchForm button");
@@ -64,7 +105,7 @@ try {
   assert.ok((await pilot.locator("select").count()) > 0);
   assert.deepEqual(errors, []);
   console.log(
-    "Chart filters, assessment, disputes, mobile layout, English and pilot comparison passed.",
+    "Page expansion, ratings, reports, disputes, filters, mobile layout, five languages and pilot comparison passed.",
   );
 } finally {
   await b.close();

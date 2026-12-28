@@ -259,6 +259,19 @@ export function createPilot(load = loadPilotFile) {
   return { manifest, search, positions: () => pages?.positions };
 }
 
+export function volumeRows(volumes) {
+  return volumes.map(({ volume, pages }) => ({
+    title: volume.title,
+    author: volume.author,
+    year: volume.year,
+    reference: volume.id,
+    source: volume.repository,
+    language: volume.language,
+    url: pages[0].url,
+    passages: pages,
+  }));
+}
+
 export function byVolume(hits) {
   const sets = new Map();
   for (const hit of hits) {

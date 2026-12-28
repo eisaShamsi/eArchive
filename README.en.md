@@ -10,6 +10,16 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.16.0
+
+Try [comparing the Qawasim charts](https://earchive.ae/search.html?scope=genealogy&q=مشجرة%20القواسم&check=1). Choose **Include the page index** to look beyond the current filters in the comparison panel. This searches locally available page indexes for enabled Internet Archive, Qatar Digital Library and Arabian Gulf Digital Archive sources. Page hits may refer to scattered words. Open the original scan to check their order. Use the excerpts filter to focus on actual text.
+
+- **Evidence coverage** gives one point per provider up to four and one point for a matching excerpt. Multiple providers may draw on the same original.
+- **Strength of support after review** counts only the references you marked as supporting. It gives one point per supporting provider up to three, one for a supporting excerpt and one for at least three supporting references from at least two providers. Unreviewed and inconclusive records cannot raise this score.
+- A dispute, conflicting years for the same identifier or an unresolved language alert pauses both scores. The app checks nearby text for negation, questions and uncertainty in five languages. It may miss distant qualifiers or flag unrelated wording. The researcher determines factual accuracy and source independence.
+
+In [full-text search](https://earchive.ae/research.html#q=خور%20المدفق) you can switch between topics in a multi-topic search. Choose **Download comparison report** before closing the page to keep a printable HTML copy of all available evidence, links, alerts and review decisions, even if the current view only shows excerpts. The file may include your query and personal assessments.
+
 ## Version 1.15.0
 
 Open **Cross-check** above the results in any category or in full-text search. Compare a phrase across loaded records, or look up a title in other catalogues. Review each original before marking it as supporting, disputing or inconclusive. Assessments last only for the current comparison.

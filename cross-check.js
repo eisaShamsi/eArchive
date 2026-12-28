@@ -1,6 +1,13 @@
-import { evidenceFor, reviewSummary } from "./cross-evidence.js";
+import { evidenceFor } from "./cross-evidence.js";
+import {
+  assessContexts,
+  assessment,
+  assessments,
+  alerts,
+} from "./cross-review.js";
+import { saveComparison } from "./cross-report.js";
 const sessions = new WeakMap();
-const score = (stats) => stats.level + Number(stats.excerpts > 0);
+
 const levels = [
   "لا توجد شواهد مطابقة",
   "مصدر واحد",
@@ -31,6 +38,48 @@ function count(label, n) {
   const span = el("span");
   span.append(el("span", label), " ", el("bdi", n));
   return span;
+}
+function button(text, onClick, style) {
+  const control = el("button", text, style);
+  control.type = "button";
+  control.onclick = onClick;
+  return control;
+}
+function resetExpansion(state) {
+  state.request?.abort();
+  state.request = null;
+  state.extra = null;
+  state.failed = false;
+}
+function activeTerms(state) {
+  return state.claim ? [state.claim] : state.terms;
+}
+async function expandPages(state) {
+  if (state.extra || state.request) {
+    resetExpansion(state);
+    paint(state);
+    return;
+  }
+  const request = (state.request = new AbortController());
+  state.failed = false;
+  paintBody(state);
+  try {
+    const { pageWitnesses } = await import("./cross-pages.js");
+    request.signal.throwIfAborted();
+    const extra = await pageWitnesses(
+      activeTerms(state),
+      state.providers,
+      request.signal,
+    );
+    if (state.request === request) state.extra = extra;
+  } catch {
+    if (!request.signal.aborted) state.failed = true;
+  } finally {
+    if (state.request === request) {
+      state.request = null;
+      paint(state);
+    }
+  }
 }
 function createSession(host, query) {
   const details = el("details", null, "crossCheck");
@@ -64,19 +113,31 @@ function createSession(host, query) {
     details,
     body,
     clear,
+    group: 0,
+    filter: "all",
     claim: "",
     choices: new Map(),
+    reviewedText: new Map(),
     limit: 6,
   };
   if (new URLSearchParams(location.search).get("check") === "1")
     details.open = true;
-  const apply = (phrase) => {
-    if (phrase !== session.claim) {
+  const apply = (phrase, group = session.group) => {
+    if (phrase !== session.claim || group !== session.group) {
+      resetExpansion(session);
+      session.filter = "all";
+      session.group = group;
+      session.terms = session.groups[group];
       session.claim = phrase;
       session.limit = 6;
       session.choices.clear();
+      session.reviewedText.clear();
     }
     paint(session);
+  };
+  session.selectGroup = (idx) => {
+    input.value = "";
+    apply("", idx);
   };
   form.onsubmit = (e) => {
     e.preventDefault();
@@ -93,8 +154,12 @@ function createSession(host, query) {
   return session;
 }
 function paint(state) {
-  const { claim, records, terms, header, details, partial, loading } = state;
-  const stats = (state.stats = evidenceFor(records, claim ? [claim] : terms));
+  const { records, header, details, partial, loading } = state;
+  const stats = (state.stats = evidenceFor(
+    state.extra ? [...records, ...state.extra.rows] : records,
+    activeTerms(state),
+  ));
+  state.assessed = false;
   const meter = el("span", null, "sourceMeter");
   meter.setAttribute("aria-hidden", "true");
   for (let i = 0; i < 4; i++)
@@ -105,9 +170,32 @@ function paint(state) {
     meter,
     el("span", levels[stats.level]),
   );
-  if (loading || partial)
-    header.append(el("small", loading ? "جاري جمع الشواهد" : "تغطية جزئية"));
+  if (
+    loading ||
+    state.request ||
+    partial ||
+    state.extra?.partial ||
+    state.failed
+  )
+    header.append(
+      el(
+        "small",
+        loading || state.request ? "جاري جمع الشواهد" : "تغطية جزئية",
+      ),
+    );
   if (details.open) paintBody(state);
+}
+// A provider refresh may replace the excerpt under the same catalogue ID.
+// Do not apply a previous decision to a new page or newly flagged context.
+function reviewKey(item) {
+  return JSON.stringify([
+    item.url,
+    item.title,
+    item.year,
+    item.text,
+    item.warning,
+    item.mismatch,
+  ]);
 }
 function paintBody(state) {
   const { stats, body, claim, terms, choices, limit } = state;
@@ -126,7 +214,62 @@ function paintBody(state) {
     "ابحث عن العبارة في جميع المواد",
   );
   state.clear.hidden = !claim;
-  body.replaceChildren(bar, search);
+  const operations = el("div", null, "evidenceActions");
+  operations.append(search);
+  if (state.providers.length) {
+    const expand = button(
+      state.request
+        ? "إلغاء التوسيع"
+        : state.extra
+          ? "إزالة نتائج التوسيع"
+          : "وسّع المقارنة إلى فهرس الصفحات",
+      () => expandPages(state),
+      "ccSecondary",
+    );
+    operations.append(expand);
+  }
+  if (stats.items.length) {
+    const save = button(
+      "تنزيل تقرير المقارنة",
+      () => saveComparison(state),
+      "ccSecondary",
+    );
+    save.disabled = !!state.request;
+    operations.append(save);
+  }
+  body.replaceChildren(bar, operations);
+  if (state.groups.length > 1) {
+    const topics = el("div", null, "ccOptions");
+    topics.append(el("b", "الموضوع"));
+    state.groups.forEach(([term], i) => {
+      const choose = button(null, () => state.selectGroup(i));
+      choose.append(original("bdi", term));
+      choose.setAttribute("aria-pressed", String(i === state.group && !claim));
+      topics.append(choose);
+    });
+    bar.before(topics);
+  }
+  if (state.providers.length) {
+    const hint = el(
+      "small",
+      "يشمل التوسيع فهارس الصفحات المحلية للمصادر المفعّلة خارج مرشّحات البحث.",
+    );
+    body.append(hint);
+  }
+  if (state.request) body.append(el("p", "جاري جمع الشواهد"));
+  else if (state.failed)
+    body.append(
+      el("p", "تعذّر توسيع المقارنة. أعد المحاولة.", "evidenceConflict"),
+    );
+  else if (state.extra) {
+    const added = el("div", null, "evidenceStats");
+    added.append(
+      count("سجلات فهرس الصفحات قبل دمج النسخ", state.extra.rows.length),
+    );
+    if (state.extra.partial)
+      added.append(el("strong", "تغطية جزئية", "evidenceConflict"));
+    body.append(added);
+  }
   if (!stats.items.length) {
     body.append(
       el(
@@ -136,45 +279,108 @@ function paintBody(state) {
     );
     return;
   }
-  const quality = el("div", null, "evidenceStats");
+  if (!state.assessed) {
+    assessContexts(stats.items);
+    for (const item of stats.items) {
+      if (
+        choices.has(item.id) &&
+        state.reviewedText.get(item.id) !== reviewKey(item)
+      ) {
+        choices.delete(item.id);
+        state.reviewedText.delete(item.id);
+      }
+    }
+    state.assessed = true;
+  }
+  const quality = el("div", null, "ccScores");
   const review = el("div", null, "evidenceStats");
   review.setAttribute("role", "status");
-  function updateReview() {
-    const { yes, no, conflict } = reviewSummary(stats.items, choices);
-    const mismatch = stats.items.some((r) => r.mismatch);
-    quality.replaceChildren(el("b", "قوة الإسناد"));
-    if (no || mismatch) {
-      quality.append(el("strong", "تحتاج إلى مراجعة", "evidenceConflict"));
-    } else {
-      quality.append(
-        el("bdi", String(score(stats)) + " / 5"),
-        el(
-          "span",
-          "نقطة لكل جهة حتى أربع، ونقطة لورود العبارة في مقتطف. ليست نسبة لصحة المعلومة.",
-        ),
-      );
-    }
-    review.replaceChildren(
-      el("b", "مراجعتك للشواهد"),
-      count("أصول مؤيدة", yes),
-      count("أصول معارضة", no),
+  const point = (label, value, placeholder) => {
+    const box = el("div");
+    box.append(
+      el("b", label),
+      value === null
+        ? el(
+            "strong",
+            placeholder,
+            placeholder === "تحتاج إلى مراجعة" ? "evidenceConflict" : "",
+          )
+        : original("bdi", value + " / 5"),
     );
-    if (conflict)
+    return box;
+  };
+  function updateReview() {
+    const r = assessment(stats, choices);
+    quality.replaceChildren(
+      point("تغطية الشواهد", r.coverage, "تحتاج إلى مراجعة"),
+      point(
+        "قوة الإسناد بعد المراجعة",
+        r.support,
+        r.blocked ? "تحتاج إلى مراجعة" : "بانتظار شاهد مؤيد",
+      ),
+    );
+    review.replaceChildren(
+      count("تمت مراجعتها", r.reviewed),
+      count("مراجع مؤيدة", r.supporting),
+      count("جهات مؤيدة", r.yes),
+      count("جهات معارضة", r.no),
+      count("غير حاسم", r.unclear),
+    );
+    if (r.pending) review.append(count("تنبيهات للمراجعة", r.pending));
+    if (r.conflict)
       review.append(el("strong", "توجد شواهد متعارضة", "evidenceConflict"));
-    else if (yes > 1) review.append(el("strong", "تأييد من أكثر من مصدر"));
+    else if (r.yes > 1 && !r.blocked)
+      review.append(el("strong", "تأييد من أكثر من مصدر"));
   }
   updateReview();
+  const method = el("details", null, "ccMethod");
+  method.append(
+    el("summary", "كيف تُحسب الدرجات؟"),
+    el(
+      "p",
+      "نقطة لكل جهة حتى أربع، ونقطة لورود العبارة في مقتطف. ليست نسبة لصحة المعلومة.",
+    ),
+    el(
+      "p",
+      "بعد المراجعة تُمنح نقطة لكل جهة مؤيدة حتى ثلاث، ونقطة لمقتطف مؤيد، ونقطة لثلاثة مراجع مؤيدة من جهتين على الأقل.",
+    ),
+    el(
+      "p",
+      "النفي والتحفّظ إشارات لغوية محتملة. تتوقف الدرجات حتى مراجعتها، أو عند اعتراض الباحث أو اختلاف سنة المرجع نفسه.",
+    ),
+  );
+  const options = el("div", null, "ccOptions");
   const list = el("div", null, "evidenceCards");
   body.append(
     quality,
     review,
+    method,
     el(
       "p",
       "افتح الأصل قبل تقييم الشاهد. تُحفظ اختياراتك مؤقتًا لهذه المقارنة فقط.",
     ),
+    options,
     list,
   );
-  for (const item of stats.items.slice(0, limit)) {
+  const flags = (i) =>
+    i.mismatch || i.warning || choices.get(i.id) === "disputes";
+  const modes = [
+    ["all", "كل الشواهد", stats.items],
+    ["text", "المقتطفات فقط", stats.items.filter((i) => i.weight === 3)],
+    ["flags", "تنبيهات وتعارضات", stats.items.filter(flags)],
+  ];
+  const items = modes.find(([id]) => id === state.filter)[2];
+  for (const [id, text] of modes) {
+    const control = button(text, () => {
+      state.filter = id;
+      state.limit = 6;
+      paintBody(state);
+    });
+    control.setAttribute("aria-pressed", String(id === state.filter));
+    options.append(control);
+  }
+  if (!items.length) list.append(el("p", "لا توجد شواهد ضمن هذا العرض."));
+  for (const item of items.slice(0, limit)) {
     const card = el("section");
     const title = link(item.url);
     title.append(original("bdi", item.title));
@@ -186,8 +392,26 @@ function paintBody(state) {
       title,
       el("span", item.label),
     );
-    if (item.alternate) card.append(el("span", "تطابق باسم بديل"));
-    if (item.weight !== 2) card.append(original("p", item.text));
+    if (item.expanded)
+      card.append(el("small", "شواهد من فهرس الصفحات", "ccOrigin"));
+    if (item.alternate) {
+      const variant = el("span", "تطابق باسم بديل");
+      variant.append(" · ", original("bdi", item.term));
+      card.append(variant);
+    }
+    if (item.indexOnly)
+      card.append(
+        el("small", "موضع مفهرس فقط. راجع ترتيب الكلمات في صورة الصفحة."),
+      );
+    else if (item.text !== item.title)
+      card.append(original("p", item.sentence || item.text));
+    if (item.warning) {
+      const warning = el("div", null, "evidenceConflict");
+      warning.append(link(item.warning.url, alerts[item.warning.kind]));
+      if (item.warning.sentence && item.warning.sentence !== item.sentence)
+        warning.append(original("p", item.warning.sentence));
+      card.append(warning);
+    }
     if (item.mismatch)
       card.append(
         el(
@@ -216,17 +440,14 @@ function paintBody(state) {
     const actions = el("div", null, "evidenceActions");
     const select = el("select");
     select.setAttribute("aria-label", "مراجعتك للشواهد");
-    for (const [value, label] of [
-      ["", "لم أراجع"],
-      ["supports", "يؤيد"],
-      ["disputes", "يعارض"],
-      ["unclear", "غير حاسم"],
-    ])
+    for (const [value, label] of Object.entries(assessments))
       select.add(new Option(label, value));
     select.value = choices.get(item.id) || "";
     select.onchange = () => {
       choices.set(item.id, select.value);
+      state.reviewedText.set(item.id, reviewKey(item));
       updateReview();
+      if (state.filter === "flags" && !flags(item)) paintBody(state);
     };
     const lookup = item.title.trim().slice(0, 220);
     if (lookup.length >= 3)
@@ -240,7 +461,7 @@ function paintBody(state) {
     card.append(actions);
     list.append(card);
   }
-  if (limit < stats.items.length) {
+  if (limit < items.length) {
     const more = el("button", "إظهار مراجع إضافية");
     more.type = "button";
     more.onclick = () => {
@@ -254,20 +475,29 @@ export function renderCrossCheck(
   host,
   query,
   records,
-  { terms = [], partial = false, loading = false } = {},
+  { terms = [], groups, providers = [], partial = false, loading = false } = {},
 ) {
-  if (!query || !records.length) {
+  let state = sessions.get(host);
+  if (!query || (!records.length && (!providers.length || loading))) {
+    if (state) resetExpansion(state);
     host.hidden = true;
     host.replaceChildren();
     sessions.delete(host);
     return;
   }
   host.hidden = false;
-  let state = sessions.get(host);
-  if (!state || state.query !== query || !host.contains(state.details))
+  if (!state || state.query !== query || !host.contains(state.details)) {
+    if (state) resetExpansion(state);
     state = createSession(host, query);
-  state.terms = terms.filter(Boolean);
-  if (!state.terms.length) state.terms = [query];
+  }
+  const fallback = terms.filter(Boolean);
+  state.groups = groups?.length
+    ? groups
+    : [fallback.length ? fallback : [query]];
+  state.terms = state.groups[state.group] || state.groups[0];
+  if (state.providers && state.providers.join() !== providers.join())
+    resetExpansion(state);
+  state.providers = providers;
   Object.assign(state, { records, partial, loading });
   paint(state);
 }

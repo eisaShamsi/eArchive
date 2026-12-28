@@ -1,14 +1,99 @@
 import { archiveLink, textSource } from "./reader-links.js";
+import { fold } from "./search-intent.js";
 
+const digits = (s) =>
+  s
+    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 const key = (value) =>
-  String(value ?? "")
+  digits(String(value ?? ""))
     .normalize("NFKD")
     .toLowerCase()
     .replace(/[\p{M}ـ]/gu, "")
     .replace(/ى/g, "ي")
-    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
+
+function doiKey(value) {
+  if (typeof value !== "string") return;
+  let id = value.trim().replace(/^doi:\s*/i, "");
+  if (/^https?:\/\/(?:dx\.)?doi\.org\//i.test(id)) {
+    try {
+      id = decodeURIComponent(new URL(id).pathname.slice(1));
+    } catch {
+      return;
+    }
+  }
+  if (/^10\.\d{4,9}\/[^\s?#\p{Cc}]+$/u.test(id))
+    return "doi:" + id.toLowerCase();
+}
+
+// Compare only check-digit-verified book numbers. An arbitrary product code
+// with a similar length must not link unrelated publications across catalogues.
+function isbnKey(value) {
+  let number = digits(String(value ?? ""))
+    .trim()
+    .replace(/^isbn(?:[- ]?(?:10|13))?[:\s]+/i, "")
+    .replace(/[\s\p{Pd}]/gu, "")
+    .toUpperCase();
+  if (/^\d{9}[\dX]$/.test(number)) {
+    if (/^(\d)\1+$/.test(number)) return;
+    const sum = [...number].reduce(
+      (n, c, i) => n + (10 - i) * (c === "X" ? 10 : Number(c)),
+      0,
+    );
+    if (sum % 11) return;
+    number = "978" + number.slice(0, 9);
+  } else if (!/^(?:978\d|979[1-9])\d{9}$/.test(number)) return;
+  const prefix = number.slice(0, 12);
+  const sum = [...prefix].reduce(
+    (n, c, i) => n + Number(c) * (i % 2 ? 3 : 1),
+    0,
+  );
+  const canonical = prefix + ((10 - (sum % 10)) % 10);
+  if (number.length === 12 || number === canonical) return "isbn:" + canonical;
+}
+
+const googleBooks = /^(?:books|play)\.google\.(?:com|(?:co\.|com\.)?[a-z]{2})$/;
+
+function catalogueKey(url, host, path) {
+  if (host === "archive.org") {
+    const item =
+      archiveLink(url.href)?.id || path.match(/^\/download\/([\w.-]+)\//)?.[1];
+    if (item) return "ia:" + item;
+  }
+  if (host === "agda.ae") {
+    url.hostname = host;
+    const piece = textSource(url.href)?.id;
+    if (piece) return "tna:" + piece;
+  }
+  if (host === "qdl.qa") {
+    const item = path.match(/\/archive\/81055\/(vdc_[\w.]+)\/?$/i)?.[1];
+    if (item) return "qdl:" + item.toLowerCase();
+  }
+  if (/^(?:dx\.)?doi\.org$/.test(host)) return doiKey(url.href);
+  if (host === "openlibrary.org") {
+    const id = path.match(/^\/(?:works|books)\/(OL\d+[WM])(?:\/|$)/)?.[1];
+    if (id) return "ol:" + id;
+    return isbnKey(path.match(/^\/isbn\/([^/]+)/)?.[1]);
+  }
+  if (googleBooks.test(host) && /^\/(?:store\/)?books(?:\/|$)/.test(path)) {
+    const id =
+      url.searchParams.get("id") ||
+      path.match(/^\/books\/edition\/[^/]+\/([\w-]+)\/?$/)?.[1];
+    if (id && /^[\w-]+$/.test(id)) return "gbooks:" + id;
+  }
+  if (host === "cudl.lib.cam.ac.uk") {
+    const item = path.match(/^\/view\/([^/]+)(?:\/\d+)?\/?$/)?.[1];
+    if (item) return "cudl:" + item;
+  }
+  if (
+    ["europepmc.org", "pmc.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov"].includes(host)
+  ) {
+    const item = path.match(/^\/(?:pmc\/)?articles\/(PMC\d+)(?:\/|$)/i)?.[1];
+    if (item) return "pmc:" + item.toUpperCase();
+  }
+}
 
 function address(raw) {
   if (!raw) return;
@@ -18,49 +103,44 @@ function address(raw) {
     const host = url.hostname.replace(/^www\./, "");
     const original = url.href;
     const path = decodeURIComponent(url.pathname);
-    const item =
-      archiveLink(raw)?.id ||
-      (host === "archive.org" && path.match(/^\/download\/([\w.-]+)\//)?.[1]);
-    const agda = host === "agda.ae" && textSource(raw)?.id;
-    const qdl =
-      host === "qdl.qa" &&
-      path.match(/\/archive\/81055\/(vdc_[\w.]+)\/?$/i)?.[1];
     for (const k of [...url.searchParams.keys()])
       if (/^(utm_.*|fbclid|gclid)$/i.test(k)) url.searchParams.delete(k);
     url.searchParams.sort();
-    const doi = /^(?:dx\.)?doi\.org$/.test(host) && path.slice(1).toLowerCase();
-    const id = item
-      ? "ia:" + item
-      : agda
-        ? "tna:" + agda
-        : qdl
-          ? "qdl:" + qdl
-          : doi
-            ? "doi:" + doi
-            : "url:" + host + url.pathname.replace(/\/$/, "") + url.search;
+    const id =
+      catalogueKey(url, host, path) ||
+      "url:" + host + url.pathname.replace(/\/$/, "") + url.search;
+    // The Bombay collection uses text fragments in a shared publications
+    // list. The list URL itself does not identify any one of the books.
+    const shared =
+      (host === "mahaarchives.org" &&
+        /\/online-services\/publications\/?$/.test(path)) ||
+      (path === "/" && !url.search) ||
+      (/\/(?:browse|search|catalog(?:ue)?)\/?$/i.test(path) &&
+        ![...url.searchParams.keys()].some((k) =>
+          /^(?:id|record|isbn)$/i.test(k),
+        ));
     // One catalogue, including its subdomains, counts once. DOI is a
     // resolver, not a publisher. Do not treat its label as an extra source.
-    const origin = doi
+    const origin = id.startsWith("doi:")
       ? "doi.org"
       : host === "qdl.qa" || host.endsWith(".bl.uk")
         ? "bl.uk"
-        : host.match(
-            /(?:^|\.)(archive\.org|google\.[a-z.]+|loc\.gov|agda\.ae|openlibrary\.org|wikidata\.org)$/,
-          )?.[1] || host;
-    return { url: original, id, origin };
+        : googleBooks.test(host)
+          ? "google.com"
+          : host.match(
+              /(?:^|\.)(archive\.org|loc\.gov|agda\.ae|openlibrary\.org|wikidata\.org|ncbi\.nlm\.nih\.gov)$/,
+            )?.[1] || host;
+    return { url: original, id, origin, shared };
   } catch {
     return;
   }
 }
 function identifiers(row, links) {
-  const keys = links.map((l) => l.id);
-  const doi = String(row.doi || "")
-    .trim()
-    .toLowerCase()
-    .replace(/^(doi:\s*|https?:\/\/(dx\.)?doi\.org\/)/, "");
-  if (/^10\.\d{4,9}\/[^\s?#]+$/.test(doi)) keys.push("doi:" + doi);
-  const isbn = String(row.code || "").replace(/[ -]/g, "");
-  if (/^(?:\d{9}[0-9X]|97[89]\d{10})$/.test(isbn)) keys.push("isbn:" + isbn);
+  const keys = links.filter((l) => !l.shared).map((l) => l.id);
+  const doi = doiKey(row.doi) || doiKey(row.DOI);
+  if (doi) keys.push(doi);
+  const isbn = isbnKey(row.code) || isbnKey(row.isbn);
+  if (isbn) keys.push(isbn);
   for (const value of [row.reference, row.author, row.category]) {
     const ref = String(value || "")
       .trim()
@@ -72,21 +152,42 @@ function identifiers(row, links) {
     );
     if (uk) keys.push("tna:TNA-" + uk.slice(1).join("-"));
   }
-  return keys;
+  if (!keys.length)
+    keys.push(
+      "listing:" +
+        JSON.stringify([
+          links[0].id,
+          key(row.title),
+          key(row.author),
+          key(row.year),
+          key(row.reference),
+        ]),
+    );
+  return [...new Set(keys)];
 }
-function findEvidence(row, names) {
+function* evidenceFields(row) {
   // Metadata can locate a source but cannot supply a quotation from it.
-  const fields = [
-    [row.excerpt, "تطابق في المقتطف", 3],
-    ...(row.passages || [])
-      .filter((p) => p.excerpt)
-      .map((p) => [p.excerpt, "تطابق في المقتطف", 3, p.url]),
-    ...(row.passages || [])
-      .filter((p) => p.labels?.length)
-      .map((p) => [p.labels[0], "تطابق في فهرس الصفحة", 2, p.url]),
+  const passages = row.passages || [];
+  for (const p of passages)
+    if (p.excerpt) yield [p.excerpt, "تطابق في المقتطف", 3, p.url];
+  if (row.excerpt && !passages.some((p) => p.excerpt === row.excerpt))
+    yield [row.excerpt, "تطابق في المقتطف", 3];
+  // A label can mean that the words occur *somewhere* on the same page.
+  // Never turn it into an excerpt, a partial phrase or a statement of fact.
+  for (const p of passages) {
+    const terms = new Set([p.term, ...(p.labels || [])]);
+    for (const match of p.wordMatches || []) terms.add(match.term);
+    for (const term of terms)
+      if (typeof term === "string" && term)
+        yield [term, "تطابق في فهرس الصفحة", 2, p.url, true];
+  }
+  if (typeof row.pageEvidence === "string")
+    yield [row.pageEvidence, "تطابق في فهرس الصفحة", 2, row.url, true];
+  yield* [
     [row.title, "تطابق في العنوان", 2],
     [row.alternate, "تطابق في العنوان", 2],
-    [row.summary, "تطابق في وصف السجل", 1],
+    // reading.js builds its page summary from the very same index label.
+    [!row.pageEvidence && row.summary, "تطابق في وصف السجل", 1],
     ...[
       row.author,
       row.publisher,
@@ -96,29 +197,48 @@ function findEvidence(row, names) {
       row.code,
     ].map((v) => [v, "تطابق في بيانات المرجع", 1]),
   ];
-  for (const [raw, label, weight, url] of fields) {
+}
+function findEvidence(row, names) {
+  let first;
+  // Scan every available matching excerpt in the volume. A later page can
+  // qualify a statement even when the displayed page sounds unambiguous.
+  for (const [raw, label, weight, url, indexOnly] of evidenceFields(row)) {
+    if (first && weight !== 3) break;
     if (!raw) continue;
     const text = String(raw);
-    const field = key(text);
+    const field = indexOnly ? fold(digits(text)) : key(text);
     const term = names.find((t) =>
-      /\p{Script=Han}/u.test(t.key)
-        ? field.includes(t.key)
-        : (" " + field + " ").includes(" " + t.key + " "),
+      indexOnly
+        ? t.indexKey === field
+        : /\p{Script=Han}/u.test(t.key)
+          ? field.includes(t.key)
+          : (" " + field + " ").includes(" " + t.key + " "),
     );
-    if (term)
-      return {
+    if (term) {
+      const hit = {
         term: term.text,
         alternate: term.alternate,
         label,
         weight,
         text,
         url: address(url)?.url,
+        ...(indexOnly && { indexOnly: true }),
       };
+      if (weight !== 3) return hit;
+      if (!first) first = hit;
+      else (first.otherExcerpts ??= []).push(hit);
+    }
   }
+  return first;
 }
 export function evidenceFor(rows, terms) {
   const names = [...new Set(terms.filter(Boolean))]
-    .map((text, i) => ({ key: key(text), text, alternate: i > 0 }))
+    .map((text, i) => ({
+      key: key(text),
+      indexKey: fold(digits(String(text))),
+      text,
+      alternate: i > 0,
+    }))
     .filter((t) => t.key.length >= 2);
   if (!names.length)
     return { items: [], duplicates: 0, sources: 0, excerpts: 0, level: 0 };
@@ -135,28 +255,28 @@ export function evidenceFor(rows, terms) {
   for (const row of rows) {
     const hit = findEvidence(row, names);
     if (!hit) continue;
-    const links = [
-      row.url,
-      ...(row.refs || []).map((r) => r[1]),
-    ]
-      .map(address)
+    const links = [[row.source, row.url], ...(row.refs || [])]
+      .map(([name, raw]) => {
+        const link = address(raw);
+        if (link) return { ...link, name };
+      })
       .filter(Boolean);
+    if (!links.length && hit.url) links.push(address(hit.url));
     if (!links.length) continue;
+    const primary = links.find((l) => !l.shared) || links[0];
     const ids = identifiers(row, links);
     const title = key(row.title);
     const author = key(row.author);
     const similar = [];
+    // A work can have several editions. A publication year discrepancy
+    // across editions is expected, unlike a discrepancy for the same ISBN.
+    if (/^\/works\/OL\d+W$/.test(row.work))
+      similar.push("ol:" + row.work.split("/").pop());
     if (
-      title.length >= 18 &&
-      author &&
-      !ids.some((id) => id.startsWith("shelf:") || id.startsWith("tna:"))
+      (title.length >= 40 || (title.length >= 18 && author)) &&
+      !ids.some((id) => /^(?:shelf|tna|qdl|doi|isbn|listing):/.test(id))
     )
-      similar.push("work:" + title + "|" + author);
-    if (
-      title.length >= 40 &&
-      !ids.some((id) => id.startsWith("shelf:") || id.startsWith("tna:"))
-    )
-      similar.push("title:" + title);
+      similar.push("work:" + JSON.stringify([title, author, key(row.year)]));
     if (hit.weight === 3 && key(hit.text).length >= 100)
       similar.push("quote:" + key(hit.text));
     const index = hits.length;
@@ -167,12 +287,17 @@ export function evidenceFor(rows, terms) {
     }
     hits.push({
       ...hit,
-      url: hit.url || links[0].url,
+      expanded: row.fromPageCheck === true,
+      url: hit.url || primary.url,
       id: ids[0],
       ids,
-      origin: links[0].origin,
-      source: row.source || row.refs?.[0]?.[0] || links[0].origin,
-      title: row.title || links[0].origin,
+      origin: primary.origin,
+      source:
+        primary.name ||
+        links.find((l) => l.id === primary.id && l.name)?.name ||
+        row.source ||
+        primary.origin,
+      title: row.title || primary.origin,
       year: row.year,
       author: row.author,
       reference: row.reference,
@@ -189,11 +314,11 @@ export function evidenceFor(rows, terms) {
     const years = new Map();
     let mismatch = false;
     for (const item of group) {
-      if (!/^\d{4}$/.test(item.year)) continue;
+      const year = key(item.year);
+      if (!/^[1-9]\d{3}$/.test(year)) continue;
       for (const id of item.ids) {
-        if (years.has(id) && years.get(id) !== String(item.year))
-          mismatch = true;
-        years.set(id, String(item.year));
+        if (years.has(id) && years.get(id) !== year) mismatch = true;
+        years.set(id, year);
       }
     }
     const best = group.sort((a, b) => b.weight - a.weight)[0];

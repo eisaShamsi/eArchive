@@ -425,6 +425,35 @@ export async function search(engine, query, signal, key, options) {
       ),
   };
 }
+// A single display card may group providers with different dates or snippets.
+// Keep each observation paired with its source while the card is live. The
+// refs array survives card spreads and does not add fields to saved searches.
+const origins = new WeakMap();
+export function crossCheckRows(
+  cards,
+  { source = "", accept = () => true } = {},
+) {
+  const rows = [];
+  for (const card of cards) {
+    const originals = origins.get(card.refs) || [card];
+    for (const row of originals) {
+      if (!accept(row)) continue;
+      if (!source) {
+        rows.push(row);
+        continue;
+      }
+      // A saved card may only have the merged metadata. Its secondary
+      // catalogue links cannot establish who supplied the displayed text.
+      if (row.refs?.[0]?.[0] !== source) continue;
+      rows.push(
+        row.refs.length > 1
+          ? { ...row, refs: row.refs.filter(([name]) => name === source) }
+          : row,
+      );
+    }
+  }
+  return rows;
+}
 export function merge(rows) {
   const books = [];
   rows = [...rows].sort(
@@ -441,10 +470,14 @@ export function merge(rows) {
           slug(b.title) === slug(row.title) &&
           (!b.code || !row.code)),
     );
+    const original = origins.get(row.refs) || [row];
     if (!match) {
-      books.push({ ...row, refs: [...row.refs], offers: [...row.offers] });
+      const refs = [...row.refs];
+      origins.set(refs, original.slice());
+      books.push({ ...row, refs, offers: [...row.offers] });
       continue;
     }
+    origins.get(match.refs).push(...original);
     if (row.work) match.work = row.work;
     if (row.alternate) match.alternate = row.alternate;
     if (row.matchedPage && !match.passages) match.matchedPage = row.matchedPage;

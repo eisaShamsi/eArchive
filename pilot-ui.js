@@ -35,6 +35,7 @@ import {
 import {
   createPilot,
   byVolume,
+  volumeRows,
   material,
   citation,
   ris,
@@ -375,20 +376,11 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
   shown = 0;
   // One witness per volume. Keep all snippets searchable when the
   // researcher tests a narrower claim. Exclude suggested readings.
-  const records = [...gulf, ...papers].map(({ volume, pages }) => ({
-    title: volume.title,
-    author: volume.author,
-    year: volume.year,
-    reference: volume.id,
-    source: volume.repository,
-    language: volume.language,
-    url: pages[0].url,
-    passages: pages,
-  }));
+  const records = volumeRows([...gulf, ...papers]);
   if (records.length) {
     crossCheck.hidden = false;
     renderCrossCheck(crossCheck, question, records, {
-      terms: [plan.groups[0].term, ...(plan.groups[0].aliases || [])],
+      groups: plan.groups.map((g) => [g.term, ...(g.aliases || [])]),
       partial: failures.length > 0,
     });
   }

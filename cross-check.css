@@ -147,3 +147,93 @@
   padding: 0.25rem 0.55rem;
   border-radius: 0.4rem;
 }
+
+.crossCheck .ccScores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.7rem;
+  margin-block: 0.75rem;
+}
+.ccScores > div {
+  background: var(--cc-base);
+  border: 1px solid var(--cc-line);
+  padding: 0.75rem 1rem;
+  border-radius: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.ccScores bdi {
+  font-size: 1.29rem;
+  font-weight: 700;
+  direction: ltr;
+}
+.ccScores strong {
+  font-size: 0.95rem;
+}
+.crossCheck .ccMethod {
+  margin-block: 0.5rem;
+}
+.crossCheck .ccMethod summary {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.crossCheck .ccOptions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-block: 0.6rem;
+}
+.crossCheck .ccSecondary,
+.crossCheck button[aria-pressed="false"] {
+  color: inherit;
+  background: var(--cc-base);
+  border: 1px solid var(--cc-line);
+}
+.crossCheck .ccSecondary:hover,
+.crossCheck button[aria-pressed="false"]:hover {
+  border-color: currentColor;
+}
+.crossCheck button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.crossCheck .ccOptions button {
+  padding: 0.32rem 0.8rem;
+  border-radius: 2rem;
+}
+.crossCheck .evidenceActions:first-of-type {
+  padding-block: 0.5rem;
+}
+.crossCheck .evidenceConflict a {
+  color: inherit;
+}
+.crossCheck .evidenceConflict p {
+  color: inherit;
+}
+.crossCheck .evidenceActions .ccSecondary {
+  margin-block: 0.3rem;
+}
+.crossCheck .evidenceActions a:first-child {
+  margin-inline-end: auto;
+}
+.crossCheck form {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  margin-block: 1rem;
+}
+.crossCheck .evidenceCards section .evidenceActions {
+  gap: 0.5rem;
+}
+.crossCheck .ccOrigin {
+  background: var(--cc-tint);
+  padding: 0.2rem 0.65rem;
+  border-inline-start: 3px solid #b87b1c;
+  margin: 0;
+  align-self: flex-start;
+}

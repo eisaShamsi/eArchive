@@ -85,7 +85,15 @@ import {
   Settings,
 } from "lucide";
 import { prefs, setup } from "./settings.js";
-import { esc, safe, link, merge, normalize, search } from "./sources.js";
+import {
+  esc,
+  safe,
+  link,
+  merge,
+  normalize,
+  search,
+  crossCheckRows,
+} from "./sources.js";
 import catalog from "./catalog.json";
 catalog.forEach((book) => book.offers.sort((a, b) => a[1] - b[1]));
 const icons = () =>
@@ -1646,8 +1654,25 @@ function render() {
   renderCrossCheck(
     $("#resultCrossCheck"),
     page === "نتائج البحث" ? q : "",
-    list,
+    page === "نتائج البحث"
+      ? crossCheckRows(list, {
+          source: usedOnly ? "" : sourceFilter,
+          accept: (b) =>
+            matchesFilters(b, { ...advanced, language }) &&
+            (!intent?.phrase || includeRelated || titleMatches(b, intent)) &&
+            (!usedOnly ||
+              (!gradeFilter && !sellerFilter) ||
+              b.offers?.some(
+                (o) =>
+                  (!gradeFilter || o[6] === gradeFilter) &&
+                  (!sellerFilter || o[0] === sellerFilter),
+              )),
+        })
+      : [],
     {
+      providers: prefs.engines
+        .filter((e) => e.enabled && ["archive", "agda", "qdl"].includes(e.kind))
+        .map((e) => e.kind),
       terms: [
         lookup,
         ...(meaning?.aliases || reading?.names || intent?.names || []),
