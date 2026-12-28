@@ -1831,6 +1831,14 @@
    "shards": 64,
    "updated": "2026-12-28",
    "seconds": 105.45
+  },
+  {
+   "name": "set-229",
+   "source": "europeanlibraries",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 81.09
   }
  ],
  "sources": {
@@ -1859,11 +1867,11 @@
    "excludedAds": 0
   },
   "europeanlibraries": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJ1Yl9nYl94U3o3Rm5ZMmdqc0MifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImVkaW5idXJnaHJldmlldzAxZ29vZyJ9XQ==",
    "done": false,
    "total": 790043,
-   "count": 599990,
-   "updated": "2026-12-27",
+   "count": 639990,
+   "updated": "2026-12-28",
    "excludedAds": 0
   },
   "newyorkpubliclibrary": {
@@ -2495,6 +2503,6 @@
    "excludedAds": 0
   }
  },
- "turn": 668,
- "nextSource": "europeanlibraries"
+ "turn": 669,
+ "nextSource": "newyorkpubliclibrary"
 }
