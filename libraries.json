@@ -1783,6 +1783,14 @@
    "shards": 64,
    "updated": "2026-12-28",
    "seconds": 120.96
+  },
+  {
+   "name": "set-223",
+   "source": "journals",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 67.5
   }
  ],
  "sources": {
@@ -2215,11 +2223,11 @@
    "excludedAds": 0
   },
   "journals": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFyeGl2LTA3MDUuMTE3NiJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImFyeGl2LTA4MDIuMTQzNSJ9XQ==",
    "done": false,
    "total": 2342321,
-   "count": 120000,
-   "updated": "2026-12-27",
+   "count": 160000,
+   "updated": "2026-12-28",
    "excludedAds": 0
   },
   "mfmasouthafrica": {
@@ -2447,6 +2455,6 @@
    "excludedAds": 0
   }
  },
- "turn": 636,
- "nextSource": "journals"
+ "turn": 637,
+ "nextSource": "mfmasouthafrica"
 }
