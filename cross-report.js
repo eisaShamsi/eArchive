@@ -1,3 +1,4 @@
+import { comparisonPanel } from "./comparison-panel.js";
 import { ui } from "./ui-language.js";
 import { buildLabel } from "./build-info.js";
 import { alerts, assessments, assessment } from "./cross-review.js";
@@ -36,6 +37,16 @@ export function comparisonReport(state) {
     section {border-top:1px solid #97ada5;margin-top:1em;padding-top:.6em;break-inside:avoid}
     ul {padding-inline-start:1.25em} a {color:#145e51} aside {color:#8f390e}
     blockquote {margin:.5em 0; padding-inline-start:.8em; border-inline-start:3px solid #dda64d}
+    .ccAnalysis {border-block:2px solid #ddb467;margin:1.1rem 0;padding-bottom:.8rem}
+    .ccAnalysis span,.ccAnalysis bdi,.ccNumbers a,.ccTimeline small {margin-inline-end:.55rem}
+    .ccAnalysis h3 {margin:1rem 0 .4rem}
+    .ccTimeline li {padding:.35rem 0}
+    .ccTimeline small {display:block}
+    .ccPassage {break-inside:avoid;padding:.45rem .8rem;border:1px solid #d2dfd7;border-radius:8px;margin:.4rem 0}
+    .ccFinding,.ccFold {break-inside:avoid}
+    .ccAnalysis a::after {content:"  (" attr(href) ")";font-size:.78em}
+    .ccAnalysis .ccTimeline a::after,.ccAnalysis .ccConnections a::after,.ccAnalysis .ccNumbers a::after {content:""}
+    .evidenceConflict {color:#9a3524}
     @media print {body{margin:0;font-size:11pt} a{color:inherit}}
   `,
   );
@@ -68,6 +79,8 @@ export function comparisonReport(state) {
     ["تكرارات مستبعدة", stats.duplicates],
     ["مقتطفات مطابقة", stats.excerpts],
     ["تمت مراجعتها", review.reviewed],
+    ["مراجع مؤيدة", review.supporting],
+    ["غير حاسم", review.unclear],
     ["جهات مؤيدة", review.yes],
     ["جهات معارضة", review.no],
     [
@@ -99,6 +112,18 @@ export function comparisonReport(state) {
       "بعد المراجعة تُمنح نقطة لكل جهة مؤيدة حتى ثلاث، ونقطة لمقتطف مؤيد، ونقطة لثلاثة مراجع مؤيدة من جهتين على الأقل.",
     ),
   );
+  if (review.credit.count < review.supporting)
+    line(body, "بعد تجميع المراجع المترابطة", review.credit.count);
+  if (review.disagreements)
+    add(body, "aside", ui("تعارض في المقتطفات يستدعي المراجعة"));
+  add(
+    body,
+    "p",
+    ui(
+      "يُحتسب لكل مجموعة مترابطة رصيد واحد فقط. يتوقف التقييم عند تعارض قيم الحدث نفسه حتى استبعاد الشواهد غير الحاسمة من المقارنة.",
+    ),
+  );
+  comparisonPanel(body, state, true);
   stats.items.forEach((item, i) => {
     const section = add(body, "section");
     const h = add(section, "h2", i + 1 + " · ");

@@ -1,3 +1,4 @@
+import { supportingGroups, unresolved } from "./historical-comparison.js";
 import { claimContext } from "./claim-context.js";
 import { reviewSummary } from "./cross-evidence.js";
 
@@ -36,19 +37,26 @@ export function assessment(stats, choices) {
   const { yes, no, conflict } = reviewSummary(items, choices);
   const approved = items.filter((i) => choices.get(i.id) === "supports");
   const reviewed = items.filter((i) => choices.get(i.id)).length;
+  const disagreements = unresolved(stats.history, choices);
+  const credit = supportingGroups(approved, stats.history);
   const pending = items.filter(
-    (i) => i.mismatch || (i.warning && !choices.get(i.id)),
+    (i) =>
+      disagreements.has(i.id) ||
+      i.mismatch ||
+      (i.warning && !choices.get(i.id)),
   ).length;
   const blocked = Boolean(pending || no);
   // Coverage is a count of available sources, including catalogue leads.
   // Only decisions about deduplicated records can affect reviewed support.
   const coverage = Math.min(4, stats.sources) + Number(stats.excerpts > 0);
   const support =
-    Math.min(3, yes) +
+    credit.providers +
     Number(approved.some((i) => i.weight === 3)) +
-    Number(yes >= 2 && approved.length >= 3);
+    Number(credit.providers >= 2 && credit.count >= 3);
   return {
     yes,
+    credit,
+    disagreements: disagreements.size,
     no,
     conflict,
     reviewed,

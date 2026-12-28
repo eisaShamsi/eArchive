@@ -42,6 +42,10 @@ try {
   assert.equal(await cc.locator(".evidenceCards section").count(), 5);
   assert.equal(await cc.locator(".ccOrigin").count(), 2);
   assert.equal(await scores.locator("bdi").first().textContent(), "3 / 5");
+  assert.match(
+    await cc.locator(".ccAnalysis").textContent(),
+    /IOR\/L\/PS\/20\/C91\/3/,
+  );
   await cc.getByText("المقتطفات فقط", { exact: true }).click();
   await cc.getByText("لا توجد شواهد ضمن هذا العرض.").waitFor();
   const download = p.waitForEvent("download");
@@ -103,9 +107,71 @@ try {
   await pilot.locator("summary").first().click();
   await pilot.locator(".evidenceCards a").first().waitFor();
   assert.ok((await pilot.locator("select").count()) > 0);
+  const panel = pilot.locator(".ccAnalysis");
+  await panel.locator("summary").first().click();
+  const distance = panel.locator(".ccFold").first();
+  await distance.locator("summary").click();
+  assert.equal(await distance.locator(".ccFinding").count(), 4);
+  assert.equal(await panel.locator(".ccFinding").count(), 6);
+  assert.equal(await panel.locator(".ccTimeline li").count(), 8);
+  assert.match(await distance.innerText(), /بعد تجميع المراجع المترابطة\s*1/);
+  assert.equal(
+    await distance.locator('.ccFinding a[href*="page=369"]').count(),
+    1,
+  );
+  assert.equal(await panel.locator(".ccPassage blockquote").count(), 8);
+  assert.ok(
+    await p.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+  );
+  assert.equal(await panel.locator(".ccConnections li").count(), 5);
+  const firstLink = await panel
+    .locator(".ccTimeline a")
+    .first()
+    .getAttribute("href");
+  await pilot.getByText("الأقدم أولًا", { exact: true }).click();
+  assert.equal(
+    await pilot
+      .locator(".evidenceCards section a")
+      .first()
+      .getAttribute("href"),
+    firstLink,
+  );
+  const getReport = p.waitForEvent("download");
+  await pilot.getByText("تنزيل تقرير المقارنة").click();
+  const html = await readFile(await (await getReport).path(), "utf8");
+  assert.match(html, /تسلسل المراجع زمنيًا/);
+  assert.equal((html.match(/class="ccFinding"/g) || []).length, 6);
+  assert.match(html, /page=369/);
+  await p.selectOption("#uiLanguage", "en");
+  await panel
+    .getByText("Compare accounts and source origins", { exact: true })
+    .waitFor();
+  await pilot.getByText("Oldest first", { exact: true }).waitFor();
+  assert.doesNotMatch(await panel.textContent(), /[ء-ي]/);
+  await p.selectOption("#uiLanguage", "ar");
+  await p.fill("#query", "آل بوشامس");
+  await p.click("#question button");
+  await pilot.getByText("التحقّق المتقاطع", { exact: true }).waitFor();
+  if (
+    !(await pilot
+      .locator("details")
+      .first()
+      .evaluate((el) => el.open))
+  )
+    await pilot.locator("summary").first().click();
+  const branches = pilot
+    .locator(".ccFold")
+    .filter({ hasText: "عبارات الانتساب في النص" });
+  await branches.waitFor({ state: "attached" });
+  for (const page of [456, 465, 466]) {
+    const link = branches.locator('a[href*="page=' + page + '"]');
+    assert.match(await link.textContent(), new RegExp("FO 464/36.*" + page));
+  }
   assert.deepEqual(errors, []);
   console.log(
-    "Page expansion, ratings, reports, disputes, filters, mobile layout, five languages and pilot comparison passed.",
+    "Page expansion, ratings, reports, disputes, filters, mobile layout, five languages, page citations, timelines and source comparison passed.",
   );
 } finally {
   await b.close();

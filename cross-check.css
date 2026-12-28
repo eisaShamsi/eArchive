@@ -237,3 +237,139 @@
   margin: 0;
   align-self: flex-start;
 }
+.ccAnalysis {
+  background: var(--cc-base);
+  border: 1px solid var(--cc-line);
+  border-radius: 12px;
+  padding: 0.62rem 0.9rem;
+  margin-block: 0.9rem;
+}
+.ccAnalysis summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  padding: 0.38rem 0;
+}
+.ccAnalysis summary::-webkit-details-marker {
+  display: none;
+}
+.ccAnalysis summary::before {
+  content: "+";
+  font-size: 1.12em;
+  font-weight: 600;
+}
+.ccAnalysis[open] > summary::before,
+.ccFold[open] > summary::before {
+  content: "−";
+}
+.ccAnalysis > summary b {
+  margin-inline-end: auto;
+}
+.ccAnalysis > summary span {
+  font-size: 0.94em;
+}
+.ccAnalysis .ccFold {
+  border-top: 1px solid var(--cc-line);
+  padding: 0.24rem 0;
+}
+.ccAnalysis .ccFold summary {
+  font-weight: 600;
+}
+.ccAnalysis .ccFold summary bdi {
+  font-weight: 400;
+}
+.ccAnalysis .ccFold[open] {
+  padding-bottom: 0.8rem;
+}
+.ccAnalysis .ccRepeated {
+  background: var(--cc-tint);
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.55rem;
+}
+.ccAnalysis .ccNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 0.8rem;
+  flex-wrap: wrap;
+  margin-block: 0.45rem;
+}
+.ccAnalysis .ccNumbers a {
+  margin: 0;
+}
+.ccAnalysis .ccNumbers bdi {
+  font-weight: 700;
+}
+.ccAnalysis .ccFactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+}
+.ccAnalysis .ccFactGrid > div {
+  border: 1px solid var(--cc-line);
+  border-radius: 10px;
+  background: var(--cc-tint);
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+}
+.ccAnalysis blockquote {
+  font-size: 1rem;
+  line-height: 1.7;
+  text-align: start;
+  margin: 0.55rem 0;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 3px solid #b87b1c;
+}
+.ccAnalysis .ccConnections {
+  padding-inline-start: 1.5rem;
+}
+.ccAnalysis .ccConnections li {
+  padding-block: 0.25rem;
+}
+.ccAnalysis .ccConnections a {
+  display: inline;
+  margin: 0;
+}
+.ccAnalysis .ccTimeline {
+  list-style: none;
+  padding: 0;
+  max-height: 23rem;
+  overflow: auto;
+}
+.ccAnalysis .ccTimeline li {
+  padding: 0.4rem 0.85rem;
+  border-inline-start: 2px solid #b87b1c;
+  display: grid;
+  grid-template-columns: minmax(7em, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.65rem;
+}
+.ccAnalysis .ccTimeline bdi {
+  font-weight: 700;
+}
+.ccAnalysis .ccTimeline li :is(a, small) {
+  margin: 0;
+  grid-column: 2;
+}
+.ccAnalysis h3 {
+  font-size: 1.08rem;
+  margin: 0.8rem 0 0.25rem;
+}
+@media (max-width: 620px) {
+  .ccAnalysis .ccTimeline li {
+    display: flex;
+    flex-direction: column;
+  }
+  .ccAnalysis > summary b {
+    flex-basis: 80%;
+  }
+  .ccAnalysis .ccNumbers,
+  .ccAnalysis summary {
+    gap: 0.35rem 0.6rem;
+  }
+  .ccAnalysis {
+    padding: 0.48rem 0.62rem;
+  }
+}

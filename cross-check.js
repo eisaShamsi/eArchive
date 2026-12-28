@@ -1,3 +1,5 @@
+import { historicalComparison } from "./historical-comparison.js";
+import { comparisonPanel } from "./comparison-panel.js";
 import { evidenceFor } from "./cross-evidence.js";
 import {
   assessContexts,
@@ -126,6 +128,7 @@ function createSession(host, query) {
     if (phrase !== session.claim || group !== session.group) {
       resetExpansion(session);
       session.filter = "all";
+      session.showComparison = undefined;
       session.group = group;
       session.terms = session.groups[group];
       session.claim = phrase;
@@ -188,13 +191,18 @@ function paint(state) {
 // A provider refresh may replace the excerpt under the same catalogue ID.
 // Do not apply a previous decision to a new page or newly flagged context.
 function reviewKey(item) {
+  const passage = (p) => [p.url, p.page, p.term, p.weight, p.text];
   return JSON.stringify([
-    item.url,
-    item.title,
-    item.year,
-    item.text,
     item.warning,
     item.mismatch,
+    ...[item, ...item.copies].map((record) => [
+      record.title,
+      record.year,
+      record.reference,
+      record.origin,
+      passage(record),
+      record.otherExcerpts?.map(passage),
+    ]),
   ]);
 }
 function paintBody(state) {
@@ -281,6 +289,7 @@ function paintBody(state) {
   }
   if (!state.assessed) {
     assessContexts(stats.items);
+    stats.history = historicalComparison(stats.items);
     for (const item of stats.items) {
       if (
         choices.has(item.id) &&
@@ -326,10 +335,16 @@ function paintBody(state) {
       count("جهات معارضة", r.no),
       count("غير حاسم", r.unclear),
     );
+    if (r.credit.count < r.supporting)
+      review.append(count("بعد تجميع المراجع المترابطة", r.credit.count));
+    if (r.disagreements)
+      review.append(
+        el("strong", "تعارض في المقتطفات يستدعي المراجعة", "evidenceConflict"),
+      );
     if (r.pending) review.append(count("تنبيهات للمراجعة", r.pending));
     if (r.conflict)
       review.append(el("strong", "توجد شواهد متعارضة", "evidenceConflict"));
-    else if (r.yes > 1 && !r.blocked)
+    else if (r.credit.providers > 1 && !r.blocked)
       review.append(el("strong", "تأييد من أكثر من مصدر"));
   }
   updateReview();
@@ -349,12 +364,17 @@ function paintBody(state) {
       "النفي والتحفّظ إشارات لغوية محتملة. تتوقف الدرجات حتى مراجعتها، أو عند اعتراض الباحث أو اختلاف سنة المرجع نفسه.",
     ),
   );
+  method.append(
+    el(
+      "p",
+      "يُحتسب لكل مجموعة مترابطة رصيد واحد فقط. يتوقف التقييم عند تعارض قيم الحدث نفسه حتى استبعاد الشواهد غير الحاسمة من المقارنة.",
+    ),
+  );
   const options = el("div", null, "ccOptions");
   const list = el("div", null, "evidenceCards");
+  body.append(quality, review, method);
+  comparisonPanel(body, state);
   body.append(
-    quality,
-    review,
-    method,
     el(
       "p",
       "افتح الأصل قبل تقييم الشاهد. تُحفظ اختياراتك مؤقتًا لهذه المقارنة فقط.",
@@ -363,12 +383,29 @@ function paintBody(state) {
     list,
   );
   const flags = (i) =>
-    i.mismatch || i.warning || choices.get(i.id) === "disputes";
+    i.mismatch ||
+    i.warning ||
+    stats.history.conflicts.has(i.id) ||
+    choices.get(i.id) === "disputes";
   const modes = [
     ["all", "كل الشواهد", stats.items],
     ["text", "المقتطفات فقط", stats.items.filter((i) => i.weight === 3)],
     ["flags", "تنبيهات وتعارضات", stats.items.filter(flags)],
   ];
+  if (stats.history.chronology.length > 1) {
+    const order = new Map(stats.history.chronology.map(({ id }, i) => [id, i]));
+    modes.push([
+      "oldest",
+      "الأقدم أولًا",
+      stats.items
+        .slice()
+        .sort(
+          (a, b) =>
+            (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity),
+        ),
+    ]);
+  }
+  if (!modes.some(([id]) => id === state.filter)) state.filter = "all";
   const items = modes.find(([id]) => id === state.filter)[2];
   for (const [id, text] of modes) {
     const control = button(text, () => {
@@ -412,6 +449,8 @@ function paintBody(state) {
         warning.append(original("p", item.warning.sentence));
       card.append(warning);
     }
+    if (stats.history.conflicts.has(item.id))
+      card.append(el("strong", "اختلاف محتمل في الروايات", "evidenceConflict"));
     if (item.mismatch)
       card.append(
         el(

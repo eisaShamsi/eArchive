@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.17.0
+
+Open [Khor Madfaq](https://earchive.ae/research.html#q=خور%20المدفق), expand **Cross-check**, then select **Compare accounts and source origins**. Each quotation links to its page. Four references report a distance of 14 miles from Ras al Khaimah. Their overlapping passages count as one origin toward reviewed support. The downloadable report includes these passages and a timeline of the records, even when the displayed list is filtered.
+
+- The app looks for long matching passages, explicit citations to references in the results and folios from the same file. A related group can include indirect links. Check the originals to establish independence or the direction of copying. **Oldest first** uses record dates, which may span years.
+- The app compares birth, death, founding and opening years in clear single-year sentences in Arabic, English, French, Spanish and Chinese. It separates Hijri and Gregorian dates. Distance comparisons in Arabic and English require matching landmarks, directions and units. Conflicting values pause scoring. Inspect the originals before rating each reference. An inconclusive reference stays in the report and is excluded from the active comparison of values.
+- Try [Al Bu Shamis](https://earchive.ae/research.html#q=آل%20بوشامس) to inspect Arabic lineage statements on different pages of the same file. Repeated names do not establish descent. Extraction depends on available excerpts and can miss variant wording or OCR errors. The score measures the support reviewed by the researcher. It cannot establish factual accuracy.
+
 ## Version 1.16.0
 
 Try [comparing the Qawasim charts](https://earchive.ae/search.html?scope=genealogy&q=مشجرة%20القواسم&check=1). Choose **Include the page index** to look beyond the current filters in the comparison panel. This searches locally available page indexes for enabled Internet Archive, Qatar Digital Library and Arabian Gulf Digital Archive sources. Page hits may refer to scattered words. Open the original scan to check their order. Use the excerpts filter to focus on actual text.

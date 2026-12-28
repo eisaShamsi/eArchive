@@ -1,0 +1,239 @@
+// Used by the interactive review and by the static, script-free report.
+// Insert source wording and catalogue identifiers only as text.
+import { ui } from "./ui-language.js";
+
+const events = {
+  birth: "سنة الميلاد",
+  death: "سنة الوفاة",
+  founded: "سنة التأسيس",
+  opened: "سنة الافتتاح",
+  distance: "المسافة والاتجاه",
+  branch: "عبارات الانتساب في النص",
+};
+const units = { mi: "ميل", km: "كم", m: "متر" };
+const reasons = {
+  text: "تشابه نصي ممتد",
+  reference: "أوراق من الملف نفسه",
+  citation: "إحالة صريحة إلى مرجع آخر",
+};
+const cues = {
+  negated: "نفي محتمل في السياق",
+  uncertain: "سؤال أو تحفّظ محتمل",
+};
+const labels = { CE: "ميلادي", AH: "هجري" };
+const compass = {
+  N: "شمال",
+  S: "جنوب",
+  E: "شرق",
+  W: "غرب",
+  NE: "شمال شرق",
+  NW: "شمال غرب",
+  SE: "جنوب شرق",
+  SW: "جنوب غرب",
+  NNE: "شمال شمال شرق",
+  ENE: "شرق شمال شرق",
+  ESE: "شرق جنوب شرق",
+  SSE: "جنوب جنوب شرق",
+  SSW: "جنوب جنوب غرب",
+  WSW: "غرب جنوب غرب",
+  WNW: "غرب شمال غرب",
+  NNW: "شمال شمال غرب",
+};
+
+export function comparisonPanel(parent, state, report = false) {
+  const { history, items } = state.stats;
+  if (!history) return;
+  const { findings, groups, chronology } = history;
+  if (!findings.length && !groups.length && chronology.length < 2) return;
+  const records = new Map(items.map((item) => [item.id, item]));
+  const doc = parent.ownerDocument;
+  const add = (root, tag, text, style) => {
+    const node = doc.createElement(tag);
+    if (style) node.className = style;
+    if (text != null) node.textContent = report ? ui(text) : text;
+    root.append(node);
+    return node;
+  };
+  function original(root, text, tag = "bdi") {
+    const node = add(root, tag);
+    node.translate = false;
+    node.dir = "auto";
+    node.textContent = text;
+    return node;
+  }
+  function ref(root, id, url, citation) {
+    const item = records.get(id);
+    const link = add(root, "a");
+    link.href = url || item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    original(
+      link,
+      citation?.source || item.reference || item.author || item.title,
+    );
+    if (citation?.page != null) {
+      link.append(" · ");
+      add(link, "span", "صفحة");
+      link.append(" ");
+      original(link, citation.page);
+    }
+    if (citation?.title) link.title = citation.title;
+    else if (item.reference || item.author) link.title = item.title;
+    return link;
+  }
+  function count(root, label, value) {
+    const text = add(root, "span", label);
+    text.append(" ");
+    original(text, value);
+  }
+  function passage(root, id, url, sentence, citation) {
+    const box = add(root, "div", null, "ccPassage");
+    ref(box, id, url, citation);
+    original(box, sentence, "blockquote");
+  }
+  function fold(root, title, open = false) {
+    const node = add(root, report ? "div" : "details", null, "ccFold");
+    const head = add(node, report ? "h3" : "summary", title);
+    if (!report) node.open = open;
+    return [node, head];
+  }
+  const container = add(parent, report ? "div" : "details", null, "ccAnalysis");
+  const title = add(container, report ? "h2" : "summary");
+  add(title, "b", "مقارنة الروايات وأصول المصادر");
+  if (findings.length) count(title, "مسائل للمقارنة", findings.length);
+  if (groups.length) count(title, "مجموعات مترابطة", groups.length);
+  if (chronology.length > 1) count(title, "مراجع مؤرّخة", chronology.length);
+  if (!report) {
+    container.open = state.showComparison ?? history.conflicts.size > 0;
+    container.ontoggle = () => {
+      if (container.isConnected) state.showComparison = container.open;
+    };
+  }
+  if (findings.length) {
+    add(
+      container,
+      "p",
+      "تستند المقارنة إلى ألفاظ المقتطفات المتاحة. راجع هوية الأشخاص والأماكن واحتمال الخطأ في قراءة الأصل.",
+    );
+    for (const finding of findings) {
+      const [block, head] = fold(
+        container,
+        events[finding.event],
+        finding.differs,
+      );
+      const first = finding.facts[0];
+      original(head, finding.term);
+      if (finding.event === "distance") original(head, first.landmark);
+      if (first.calendar) add(head, "span", labels[first.calendar]);
+      if (finding.differs)
+        add(head, "strong", "اختلاف محتمل في الروايات", "evidenceConflict");
+      else if (finding.repeated)
+        add(head, "strong", "تتكرر القيمة في أكثر من مرجع", "ccRepeated");
+      const numbers = add(block, "div", null, "ccNumbers");
+      count(numbers, "مواضع في النص", finding.facts.length);
+      count(numbers, "مراجع متميزة", finding.references);
+      if (finding.distinct < finding.references)
+        count(numbers, "بعد تجميع المراجع المترابطة", finding.distinct);
+      if (finding.event === "branch")
+        add(
+          block,
+          "p",
+          "هذه عبارات من الوثيقة. لا يكفي تشابه الأسماء أو تكرارها لإثبات النسب.",
+        );
+      if (finding.event === "distance")
+        add(
+          block,
+          "p",
+          "تُقارَن المسافات عند تطابق المعلم والاتجاه والوحدة. قد تختلف كتابة اسم المعلم في النص المستخرج.",
+        );
+      const grid = add(block, "div", null, "ccFactGrid");
+      for (const fact of finding.facts) {
+        const card = add(grid, "div", null, "ccFinding");
+        const value = add(card, "div", null, "ccNumbers");
+        if (cues[fact.polarity])
+          add(value, "strong", cues[fact.polarity], "evidenceConflict");
+        if (fact.year) original(value, fact.year);
+        if (fact.event === "distance") {
+          if (fact.approximate) add(value, "span", "نحو");
+          original(value, fact.value);
+          add(value, "span", units[fact.unit]);
+          if (fact.direction)
+            add(value, "span", compass[fact.direction] || fact.direction);
+          original(value, fact.landmark);
+        }
+        passage(card, fact.id, fact.url, fact.sentence, fact);
+      }
+    }
+  }
+  if (groups.length) {
+    add(container, "h3", "صلة المراجع بعضها ببعض");
+    add(
+      container,
+      "p",
+      "يُعامل كل ترابط كأصل واحد عند حساب قوة الإسناد احتياطًا. قد تمر الصلة بمرجع وسيط، ولا يثبت التشابه مَن نقل عن مَن.",
+    );
+    for (const group of groups) {
+      const mixed = group.connections?.some(
+        (edge) =>
+          edge.reason !== group.reason || edge.reference !== group.reference,
+      );
+      const [block, head] = fold(
+        container,
+        mixed ? "صلة المراجع بعضها ببعض" : reasons[group.reason],
+      );
+      if (group.reference && !mixed) original(head, group.reference);
+      count(head, "مراجع متميزة", group.ids.length);
+      if (group.connections) {
+        const list = add(block, "ol", null, "ccConnections");
+        for (const edge of group.connections) {
+          const row = add(list, "li");
+          if (mixed) {
+            add(row, "span", reasons[edge.reason]);
+            if (edge.reference) original(row, edge.reference);
+            row.append(" · ");
+          }
+          const [a, b] = edge.sample || [null, edge.citedBy];
+          ref(row, edge.a, a?.url, a);
+          row.append(" ↔ ");
+          ref(row, edge.b, b?.url, b);
+        }
+      } else {
+        const links = add(block, "div", null, "ccNumbers");
+        for (const id of group.ids)
+          ref(
+            links,
+            id,
+            id === group.citedBy?.id ? group.citedBy.url : undefined,
+          );
+      }
+      if (group.citedBy) {
+        const sample = group.citedBy;
+        passage(block, sample.id, sample.url, sample.text, sample);
+      }
+      if (group.sample) {
+        const grid = add(block, "div", null, "ccFactGrid");
+        for (const sample of group.sample)
+          passage(grid, sample.id, sample.url, sample.text, sample);
+      }
+    }
+  }
+  if (chronology.length > 1) {
+    const [block] = fold(container, "تسلسل المراجع زمنيًا");
+    add(
+      block,
+      "p",
+      "التواريخ تخص السجلات وقد تمتد على سنوات. الأقدمية وحدها لا تثبت الأسبقية في رواية الحدث. تُستبعد التواريخ الملتبسة والتقريبية.",
+    );
+    const list = add(block, "ol", null, "ccTimeline");
+    for (const date of chronology) {
+      const row = add(list, "li");
+      original(
+        row,
+        date.from === date.to ? date.from : date.from + "–" + date.to,
+      );
+      const item = records.get(date.id);
+      ref(row, item.id).querySelector("bdi").textContent = item.title;
+      original(row, item.reference || item.author || item.source, "small");
+    }
+  }
+}

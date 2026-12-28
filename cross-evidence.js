@@ -169,7 +169,8 @@ function* evidenceFields(row) {
   // Metadata can locate a source but cannot supply a quotation from it.
   const passages = row.passages || [];
   for (const p of passages)
-    if (p.excerpt) yield [p.excerpt, "تطابق في المقتطف", 3, p.url];
+    if (p.excerpt)
+      yield [p.excerpt, "تطابق في المقتطف", 3, p.url, false, p.page];
   if (row.excerpt && !passages.some((p) => p.excerpt === row.excerpt))
     yield [row.excerpt, "تطابق في المقتطف", 3];
   // A label can mean that the words occur *somewhere* on the same page.
@@ -202,7 +203,9 @@ function findEvidence(row, names) {
   let first;
   // Scan every available matching excerpt in the volume. A later page can
   // qualify a statement even when the displayed page sounds unambiguous.
-  for (const [raw, label, weight, url, indexOnly] of evidenceFields(row)) {
+  for (const [raw, label, weight, url, indexOnly, page] of evidenceFields(
+    row,
+  )) {
     if (first && weight !== 3) break;
     if (!raw) continue;
     const text = String(raw);
@@ -223,6 +226,7 @@ function findEvidence(row, names) {
         text,
         url: address(url)?.url,
         ...(indexOnly && { indexOnly: true }),
+        ...(Number.isSafeInteger(page) && page >= 0 && { page }),
       };
       if (weight !== 3) return hit;
       if (!first) first = hit;
@@ -298,7 +302,7 @@ export function evidenceFor(rows, terms) {
         row.source ||
         primary.origin,
       title: row.title || primary.origin,
-      year: row.year,
+      year: row.year || row.dateRange,
       author: row.author,
       reference: row.reference,
     });
