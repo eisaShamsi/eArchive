@@ -22,7 +22,13 @@ export function assessContexts(items) {
     for (const record of [item, ...item.copies]) {
       for (const copy of [record, ...(record.otherExcerpts || [])]) {
         if (copy.indexOnly || copy.label === "تطابق في بيانات المرجع") continue;
-        const context = claimContext(copy.text, copy.term);
+        const readings = (copy.matchedTerms || [copy.term]).map((term) =>
+          claimContext(copy.text, term),
+        );
+        const context =
+          readings.find(
+            (r) => r.kind === "negated" || r.kind === "uncertain",
+          ) || readings[0];
         if (copy === item) item.sentence = context.sentence;
         if (alerts[context.kind] && !item.warning) {
           item.warning = { ...context, url: copy.url || record.url };

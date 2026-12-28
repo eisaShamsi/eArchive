@@ -37,6 +37,8 @@ export function comparisonReport(state) {
     section {border-top:1px solid #97ada5;margin-top:1em;padding-top:.6em;break-inside:avoid}
     ul {padding-inline-start:1.25em} a {color:#145e51} aside {color:#8f390e}
     blockquote {margin:.5em 0; padding-inline-start:.8em; border-inline-start:3px solid #dda64d}
+    .ccProvenance h2 span {display:block;font-size:1rem;font-weight:400}
+    .ccProvenance ul {break-inside:avoid}
     .ccAnalysis {border-block:2px solid #ddb467;margin:1.1rem 0;padding-bottom:.8rem}
     .ccAnalysis span,.ccAnalysis bdi,.ccNumbers a,.ccTimeline small {margin-inline-end:.55rem}
     .ccAnalysis h3 {margin:1rem 0 .4rem}
@@ -66,8 +68,40 @@ export function comparisonReport(state) {
   add(header, "b", "أرشيف عيسى  |  eArchive");
   add(header, "h1", doc.title);
   add(header, "small", ui(buildLabel()) + " · " + new Date().toISOString());
-  line(body, "مجال البحث", query);
-  line(body, "العبارة المقارَنة", claim || terms[0]);
+  if (query) line(body, "مجال البحث", query);
+  line(body, "العبارة المقارَنة", terms[0] || claim);
+  if (terms.length > 1) {
+    line(body, "تسميات الشواهد", terms.join(" · "));
+    const { basis, linkedTerms } = stats.history;
+    if (basis)
+      line(
+        body,
+        basis === "manual"
+          ? "تسميات ربطها الباحث"
+          : "تسميات مرتبطة بمعرّف أو مرجع موثّق",
+        linkedTerms.join(" · "),
+      );
+    else add(body, "p", ui("تُفحص كل تسمية على حدة"));
+  }
+  if (state.subject?.ambiguous)
+    add(
+      body,
+      "p",
+      ui(
+        "لن تُجمع التسميات الملتبسة تلقائيًا. يمكنك ربط الأسماء التي تحققت منها في حقل المقارنة.",
+      ),
+    );
+  if (stats.unlinked) line(body, "مواد بلا رابط مرجعي صالح", stats.unlinked);
+  if (stats.unattributed)
+    line(body, "سجلات مدمجة تعذّر إسناد مقتطفاتها", stats.unattributed);
+  if (!stats.excerpts)
+    add(
+      body,
+      "p",
+      ui(
+        "لا تتوفر مقتطفات قابلة للمقارنة. قد تفيدك بيانات الفهرس في الوصول إلى الأصل.",
+      ),
+    );
   add(body, "p", ui("يشمل التقرير كل الشواهد المتاحة وقت التنزيل."));
   if (state.extra)
     add(body, "p", ui("تشمل المقارنة سجلات من خارج مرشّحات البحث."));
@@ -135,6 +169,11 @@ export function comparisonReport(state) {
         .filter(Boolean)
         .join(" · "),
     ).dir = "auto";
+    const attr = stats.history.origins.labels.get(item.id);
+    if (attr) line(section, "المؤلف أو الناشر", attr.name);
+    else add(section, "small", ui("المنشأ غير محدّد"));
+    if (stats.history.origins.shared.has(item.id))
+      add(section, "p", ui("تكرار في اسم المؤلف أو الناشر"));
     if (item.expanded) add(section, "small", ui("شواهد من فهرس الصفحات"));
     line(section, item.label, item.term);
     if (item.indexOnly)

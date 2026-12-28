@@ -380,7 +380,7 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
   if (records.length) {
     crossCheck.hidden = false;
     renderCrossCheck(crossCheck, question, records, {
-      groups: plan.groups.map((g) => [g.term, ...(g.aliases || [])]),
+      groups: plan.groups,
       partial: failures.length > 0,
     });
   }

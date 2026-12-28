@@ -373,3 +373,51 @@
     padding: 0.48rem 0.62rem;
   }
 }
+.crossCheck .ccProvenance,
+.crossCheck .ccAliases {
+  margin-block: 0.65rem;
+  padding: 0.65rem 0.95rem;
+  background: var(--cc-base);
+  border: 1px solid var(--cc-line);
+  border-radius: 12px;
+}
+.crossCheck :is(.ccProvenance, .ccAliases) > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.85rem;
+  font-size: 1rem;
+}
+.crossCheck :is(.ccProvenance, .ccAliases) > summary::before {
+  content: "+";
+  font-size: 1.25rem;
+}
+.crossCheck :is(.ccProvenance, .ccAliases)[open] > summary::before {
+  content: "−";
+}
+.crossCheck :is(.ccProvenance, .ccAliases) > summary > b {
+  margin-inline-end: auto;
+}
+.crossCheck .ccProvenance summary bdi {
+  font-weight: bold;
+}
+.crossCheck .ccProvenance li a {
+  display: inline;
+}
+.crossCheck .ccProvenance ul {
+  max-height: 16rem;
+  overflow: auto;
+  padding-inline-start: 1.4rem;
+}
+.crossCheck .ccAliases small {
+  margin-inline-start: 0.7rem;
+}
+.crossCheck .ccAliases .ccLinked {
+  font-weight: 600;
+  border-bottom: 2px solid #ba8322;
+  padding-inline: 0.18rem;
+}
+.crossCheck .ccByline {
+  display: block;
+  margin-block: 0.12rem;
+}

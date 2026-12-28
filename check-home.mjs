@@ -88,7 +88,7 @@ try {
     assert.equal(await p.inputValue("#scope"), kind);
     assert.ok(
       await p
-        .locator("#hero input")
+        .locator("#searchForm input[type=search]")
         .evaluate((x) => document.activeElement === x),
     );
   }

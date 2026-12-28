@@ -1,4 +1,7 @@
 // Extracted statements are leads for comparison, never automatic votes.
+import { preciseMention } from "./comparison-subject.js";
+import { originReview, independentSelection } from "./origin-review.js";
+import { populationFacts } from "./population-facts.js";
 import { eventYears } from "./event-years.js";
 import { distanceFacts } from "./evidence-distance.js";
 import { sourceLineage } from "./source-lineage.js";
@@ -57,8 +60,9 @@ function branchMentions(text, term) {
   return found;
 }
 
-function compareKey(f, term) {
-  const subject = subjectKey(term);
+function compareKey(f, subject) {
+  if (f.event === "population")
+    return JSON.stringify([subject, f.event, f.calendar, f.year]);
   if (f.event === "distance")
     return JSON.stringify([
       subject,
@@ -73,7 +77,7 @@ function compareKey(f, term) {
 // Do not compare a denial with an unrelated year. Multiple positive dates
 // for an opening or foundation may describe successive historical phases.
 function conflictingWitnesses(facts) {
-  const value = (f) => (f.event === "distance" ? f.value : f.year);
+  const value = (f) => f.value ?? f.year;
   const relevant = facts.filter(
     (f) => f.event !== "branch" && f.polarity !== "uncertain",
   );
@@ -92,53 +96,68 @@ function conflictingWitnesses(facts) {
   );
 }
 
-export function historicalComparison(items) {
+export function historicalComparison(
+  items,
+  { linkedTerms = [], basis = "", ambiguous = false } = {},
+) {
+  // Only an authority lookup or explicit researcher choice links two names.
+  // Related concepts, variants for retrieval and other focus groups stay apart.
+  const linked = new Set(linkedTerms.map(subjectKey).filter(Boolean));
+  const primary = linked.values().next().value;
   const { groups, chronology } = sourceLineage(items);
   const groupById = new Map();
   for (const group of groups)
     for (const id of group.ids) groupById.set(id, group);
+  const origins = originReview(items, groups);
   const dates = new Map(chronology.map((d) => [d.id, d]));
   const byFact = new Map();
-  for (const item of items) {
+  for (const item of ambiguous ? [] : items) {
     const seen = new Set();
     for (const record of [item, ...item.copies]) {
       for (const part of [record, ...(record.otherExcerpts || [])]) {
         if (part.weight !== 3 || part.indexOnly || !part.text || !part.term)
           continue;
-        const { text, term } = part;
-        const input = [
-          ...eventYears(text, term),
-          ...distanceFacts(text, term).map((f) => ({
-            ...f,
-            event: "distance",
-          })),
-          ...branchMentions(text, term),
-        ];
-        for (const fact of input) {
-          const url = part.url || record.url;
-          const id = compareKey(fact, term);
-          const dedup = JSON.stringify([
-            id,
-            url,
-            fact.sentence,
-            fact.year,
-            fact.value,
-            fact.polarity,
-          ]);
-          if (seen.has(dedup)) continue;
-          seen.add(dedup);
-          if (!byFact.has(id))
-            byFact.set(id, { event: fact.event, term, facts: [] });
-          byFact.get(id).facts.push({
-            ...fact,
-            term,
-            id: item.id,
-            url,
-            page: part.page,
-            source: record.reference || record.author || record.title,
-            title: record.title,
-            provider: record.source,
-          });
+        const { text } = part;
+        for (const term of part.matchedTerms || [part.term]) {
+          const local = subjectKey(term);
+          const subject = linked.has(local) ? primary : local;
+          const input = [
+            ...eventYears(text, term),
+            ...populationFacts(text, term),
+            ...distanceFacts(text, term).map((f) => ({
+              ...f,
+              event: "distance",
+            })),
+            ...branchMentions(text, term),
+          ];
+          for (const fact of input) {
+            if (!preciseMention(term, fact.sentence)) continue;
+            const url = part.url || record.url;
+            const id = compareKey(fact, subject);
+            const dedup = JSON.stringify([
+              id,
+              url,
+              fact.sentence,
+              fact.year,
+              fact.value,
+              fact.polarity,
+            ]);
+            if (seen.has(dedup)) continue;
+            seen.add(dedup);
+            if (!byFact.has(id))
+              byFact.set(id, { event: fact.event, term, facts: [] });
+            byFact.get(id).facts.push({
+              ...fact,
+              term,
+              id: item.id,
+              url,
+              page: part.page,
+              source: record.reference || record.author || record.title,
+              title: record.title,
+              provider: record.source,
+              language: record.language,
+            });
+          }
         }
       }
     }
@@ -148,16 +167,26 @@ export function historicalComparison(items) {
     .map((entry) => {
       const { facts } = entry;
       const ids = new Set(facts.map((f) => f.id));
-      const distinct = new Set([...ids].map((id) => groupById.get(id) || id))
-        .size;
+      const distinct = new Set(
+        [...ids].map((id) => origins.creditById.get(id) ?? id),
+      ).size;
       const disputed = conflictingWitnesses(facts);
       const differs = disputed.size > 0;
       for (const id of disputed) conflicts.add(id);
       const repeated =
+        !differs &&
         entry.event !== "branch" &&
         new Set(facts.filter((f) => f.polarity === "stated").map((f) => f.id))
           .size > 1;
-      return { ...entry, references: ids.size, distinct, differs, repeated };
+      const variants = [...new Set(facts.map((f) => f.term))];
+      return {
+        ...entry,
+        variants,
+        references: ids.size,
+        distinct,
+        differs,
+        repeated,
+      };
     })
     .sort(
       (a, b) =>
@@ -165,7 +194,17 @@ export function historicalComparison(items) {
         b.references - a.references ||
         b.facts.length - a.facts.length,
     );
-  return { groups, groupById, chronology, dates, findings, conflicts };
+  return {
+    groups,
+    groupById,
+    chronology,
+    dates,
+    findings,
+    conflicts,
+    origins,
+    linkedTerms,
+    basis,
+  };
 }
 
 export function unresolved(history, choices) {
@@ -181,27 +220,13 @@ export function unresolved(history, choices) {
 // Credit at most one provider per possible common origin. Pick a maximum
 // matching up to the three-provider cap, independent of display order.
 export function supportingGroups(approved, history) {
-  const candidates = new Map();
-  for (const item of approved) {
-    const group = history?.groupById.get(item.id) || item.id;
-    if (!candidates.has(group)) candidates.set(group, new Set());
-    candidates.get(group).add(item.origin);
-  }
-  const selected = new Map();
-  function assign(group, visited) {
-    for (const provider of candidates.get(group)) {
-      if (visited.has(provider)) continue;
-      visited.add(provider);
-      if (!selected.has(provider) || assign(selected.get(provider), visited)) {
-        selected.set(provider, group);
-        return true;
-      }
-    }
-    return false;
-  }
-  for (const group of candidates.keys()) {
-    assign(group, new Set());
-    if (selected.size === 3) break;
-  }
-  return { count: candidates.size, providers: selected.size };
+  const result = independentSelection(
+    approved,
+    (item) =>
+      history?.origins?.creditById.get(item.id) ??
+      history?.groupById.get(item.id) ??
+      item.id,
+    3,
+  );
+  return { count: result.count, providers: result.selected.size };
 }

@@ -6,6 +6,7 @@ const fold = (word) =>
     .toLowerCase()
     .replace(/[\p{M}ـ]/gu, "")
     .replace(/ى/g, "ي")
+    .replace(/ı/g, "i")
     .replace(/[٠-٩۰-۹]/g, (n) => n.charCodeAt(0) & 15);
 
 function tokens(text) {
@@ -22,19 +23,23 @@ function tokens(text) {
 }
 
 const doubt = [
+  /\b(?:vermutlich|angeblich|moglicherweise|vielleicht|unklar|talvez|provavelmente|supostamente|alegadamente|belki|muhtemelen|iddia edildi)\b/,
+
   /(?:^| )(?:[وف]?(?:ربما|لعل|يقال|قيل|يزعم|يعتقد|يحتمل|يرجح|هل|يبدو)|غير (?:موكد|موثق|معروف)ة?|لم (?:يثبت|يتاكد)|لا (?:يعرف|يمكن الجزم)|من المحتمل|علي الارجح|قد (?:يكون|تكون|يعود|تعود|يرجع|ترجع))(?: |$)/,
   /\b(?:may(?! (?:[0-9]|day|of |to ))|might|perhaps|possibly|probably|reportedly|allegedly|rumou?red|alleged|uncertain|unconfirmed|unclear|whether|not (?:known|clear|certain|confirmed))\b/,
   /\b(?:peut etre|aurait|semble|probablement|incertain|selon la rumeur|quizas?|posiblemente|probablemente|se dice|podria|tal vez|incierto)\b/,
   /据说|據說|可能|也许|也許|大概|似乎|是否|或许|或許|传说|傳說|尚未证实|无法确认|不确定/,
 ];
 const negation = [
+  /\b(?:nicht(?! nur\b)|niemals|keineswegs|nao(?! (?:so|apenas)\b)|nenhum|nenhuma|degil|hicbir zaman|dogmadi|olmedi|kurulmadi|acilmadi|kapanmadi|yayimlanmadi)\b/,
+
   /(?:^| )[وف]?(?:لم|لن|ليس|ليست|ليسوا|لا(?! (?:شك|ريب|يزال|تزال))|غير (?:صحيح|دقيق)ة?|نفي|ينفي|انكر|دون)(?: |$)/,
   /\b(?:not(?! (?:only|just)\b)|no(?! (?:doubt|[0-9])\b)|never|cannot|(?:isn|aren|wasn|weren|didn|don|doesn|can|couldn|won|wouldn|hasn|haven|hadn) t|denied|denies|false|without)\b/,
   /\b(?:pas(?! seulement\b)|jamais|aucun|aucune|ni|sans|nunca|jamas|tampoco|ninguno|ninguna|niega|nego|falso|faux)\b/,
   /并非|並非|不是|未曾|未在|未出生|没有|沒有|并未|並未|否认|否認|不曾|不在|绝非|絕非|从未|從未|并不|並不/,
 ];
 const clauseBreak =
-  /[,،，]|\b(?:but|however|whereas|mais|pero)\b|(?:^| )(?:ولكن|لكن|بل|بينما)(?: |$)|但是|然而|不过|不過/iu;
+  /[,،，]|\b(?:but|however|whereas|mais|pero|jedoch|aber|mas|porem|fakat|ama)\b|(?:^| )(?:ولكن|لكن|بل|بينما)(?: |$)|但是|然而|不过|不過/iu;
 
 function classify(line, words, first, last) {
   const start = words[first].index,

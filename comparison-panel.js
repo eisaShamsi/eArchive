@@ -7,6 +7,9 @@ const events = {
   death: "سنة الوفاة",
   founded: "سنة التأسيس",
   opened: "سنة الافتتاح",
+  closed: "سنة الإغلاق",
+  published: "سنة النشر",
+  population: "عدد السكان",
   distance: "المسافة والاتجاه",
   branch: "عبارات الانتساب في النص",
 };
@@ -14,7 +17,8 @@ const units = { mi: "ميل", km: "كم", m: "متر" };
 const reasons = {
   text: "تشابه نصي ممتد",
   reference: "أوراق من الملف نفسه",
-  citation: "إحالة صريحة إلى مرجع آخر",
+  citation: "إحالة إلى أصل مشترك",
+  similar: "تشابه نصي مع فروق طفيفة",
 };
 const cues = {
   negated: "نفي محتمل في السياق",
@@ -44,7 +48,7 @@ export function comparisonPanel(parent, state, report = false) {
   const { history, items } = state.stats;
   if (!history) return;
   const { findings, groups, chronology } = history;
-  if (!findings.length && !groups.length && chronology.length < 2) return;
+
   const records = new Map(items.map((item) => [item.id, item]));
   const doc = parent.ownerDocument;
   const add = (root, tag, text, style) => {
@@ -97,6 +101,42 @@ export function comparisonPanel(parent, state, report = false) {
     if (!report) node.open = open;
     return [node, head];
   }
+  const { origins } = history;
+  const provenance = add(
+    parent,
+    report ? "div" : "details",
+    null,
+    "ccProvenance",
+  );
+  const intro = add(provenance, report ? "h2" : "summary");
+  add(intro, "b", "فحص استقلال المصادر");
+  count(intro, "مراجع مرشّحة للمقارنة المستقلة", origins.selected.size);
+  if (origins.shared.size)
+    count(intro, "مراجع تتشارك اسم المؤلف أو الناشر", origins.shared.size);
+  if (origins.unknown)
+    count(intro, "مراجع بلا مؤلف أو ناشر محدّد", origins.unknown);
+  add(
+    provenance,
+    "p",
+    "نختار مقتطفًا واحدًا لكل جهة وأصل محتمل، مع اشتراط وجود اسم مؤلف أو ناشر. تحقّق من استقلال الروايات بالرجوع إلى الأصول.",
+  );
+  add(
+    provenance,
+    "p",
+    "عند تكرار اسم المؤلف، أو الناشر إذا غاب المؤلف، يُحتسب رصيد واحد احتياطًا. تطابق الاسم وحده لا يثبت النقل.",
+  );
+  if (origins.selected.size) {
+    const list = add(provenance, "ul");
+    for (const id of origins.selected) {
+      const item = records.get(id);
+      const row = add(list, "li");
+      original(row, origins.labels.get(id).name);
+      row.append(" · ");
+      const source = ref(row, id, item.url);
+      source.querySelector("bdi").textContent = item.source;
+    }
+  }
+  if (!findings.length && !groups.length && chronology.length < 2) return;
   const container = add(parent, report ? "div" : "details", null, "ccAnalysis");
   const title = add(container, report ? "h2" : "summary");
   add(title, "b", "مقارنة الروايات وأصول المصادر");
@@ -123,6 +163,7 @@ export function comparisonPanel(parent, state, report = false) {
       );
       const first = finding.facts[0];
       original(head, finding.term);
+      if (finding.event === "population") original(head, first.year);
       if (finding.event === "distance") original(head, first.landmark);
       if (first.calendar) add(head, "span", labels[first.calendar]);
       if (finding.differs)
@@ -134,6 +175,17 @@ export function comparisonPanel(parent, state, report = false) {
       count(numbers, "مراجع متميزة", finding.references);
       if (finding.distinct < finding.references)
         count(numbers, "بعد تجميع المراجع المترابطة", finding.distinct);
+      if (finding.variants.length > 1) {
+        const names = add(block, "div", null, "ccNumbers");
+        add(names, "span", "تسميات الشواهد");
+        for (const variant of finding.variants) original(names, variant);
+      }
+      if (finding.event === "population")
+        add(
+          block,
+          "p",
+          "تُقارن أعداد السكان للموضع والسنة نفسيهما. راجع اختلاف حدود المكان وطريقة العدّ.",
+        );
       if (finding.event === "branch")
         add(
           block,
@@ -152,7 +204,10 @@ export function comparisonPanel(parent, state, report = false) {
         const value = add(card, "div", null, "ccNumbers");
         if (cues[fact.polarity])
           add(value, "strong", cues[fact.polarity], "evidenceConflict");
-        if (fact.year) original(value, fact.year);
+        if (finding.variants.length > 1) original(value, fact.term);
+        if (fact.event === "population")
+          original(value, Number(fact.value).toLocaleString("en-US"));
+        else if (fact.year) original(value, fact.year);
         if (fact.event === "distance") {
           if (fact.approximate) add(value, "span", "نحو");
           original(value, fact.value);
@@ -199,12 +254,12 @@ export function comparisonPanel(parent, state, report = false) {
         }
       } else {
         const links = add(block, "div", null, "ccNumbers");
-        for (const id of group.ids)
-          ref(
-            links,
-            id,
-            id === group.citedBy?.id ? group.citedBy.url : undefined,
-          );
+        for (const id of group.ids) {
+          const sample =
+            group.sample?.find((s) => s.id === id) ||
+            (id === group.citedBy?.id ? group.citedBy : undefined);
+          ref(links, id, sample?.url, sample);
+        }
       }
       if (group.citedBy) {
         const sample = group.citedBy;

@@ -431,11 +431,28 @@ export async function search(engine, query, signal, key, options) {
 const origins = new WeakMap();
 export function crossCheckRows(
   cards,
-  { source = "", accept = () => true } = {},
+  { source = "", accept = () => true, protectMerged = false } = {},
 ) {
   const rows = [];
   for (const card of cards) {
-    const originals = origins.get(card.refs) || [card];
+    const live = origins.get(card.refs);
+    // A restored composite may only have the name of the first provider.
+    // Its merged excerpt cannot be safely attributed to that catalogue.
+    const originals =
+      live ||
+      (protectMerged && card.refs?.length > 1
+        ? [
+            {
+              ...card,
+              refs: card.refs.slice(0, 1),
+              excerpt: "",
+              passages: [],
+              summary: "",
+              pageEvidence: "",
+              unattributed: true,
+            },
+          ]
+        : [card]);
     for (const row of originals) {
       if (!accept(row)) continue;
       if (!source) {

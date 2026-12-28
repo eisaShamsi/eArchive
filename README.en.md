@@ -10,6 +10,16 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.18.0
+
+Open **Cross-check** in any search category, saved items or page search. Enter a name or phrase when browsing without a query. You can extend the comparison to the available page index.
+
+- Inspect which names an authority record links. Enter verified forms such as `دبي | Dubai` to compare accounts across languages. Separate the names if they describe different subjects. Download your report first, as changing the links clears your review decisions.
+- Review excerpts from distinct channels and potential origins when an author or publisher is available. The score groups references with a shared author, or a shared publisher when the author is missing. It also checks for common citations and long passages with small transcription differences. Try [Khor Madfaq](https://earchive.ae/research.html#q=خور%20المدفق) and check the quotations and page numbers before treating a repeated distance as independent corroboration.
+- Compare years of birth, death, founding, opening, publication and closure in explicit sentences in Arabic, English, French, Spanish, Chinese, German, Portuguese and Turkish. The first seven languages also support population comparisons for the same place, year and calendar. Follow the original quotations to the sources.
+
+Conflicting values pause the scores pending review. Coverage describes the diversity of available evidence. Support reflects the researcher's judgments after grouping related sources. Text and attribution can be incomplete, and agreement alone cannot establish accuracy.
+
 ## Version 1.17.1
 
 Choose Books to browse used books with an empty search box. Narrow the list by seller or book condition.

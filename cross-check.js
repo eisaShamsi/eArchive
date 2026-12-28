@@ -1,3 +1,4 @@
+import { comparisonSubject } from "./comparison-subject.js";
 import { historicalComparison } from "./historical-comparison.js";
 import { comparisonPanel } from "./comparison-panel.js";
 import { evidenceFor } from "./cross-evidence.js";
@@ -54,7 +55,7 @@ function resetExpansion(state) {
   state.failed = false;
 }
 function activeTerms(state) {
-  return state.claim ? [state.claim] : state.terms;
+  return state.subject.terms;
 }
 async function expandPages(state) {
   if (state.extra || state.request) {
@@ -106,6 +107,10 @@ function createSession(host, query) {
       "كل درجة تمثل جهة مختلفة بعد جمع النسخ المتكررة. قد تنقل جهات مختلفة عن أصل واحد. المقياس يصف تنوع الشواهد ولا يثبت صحة المعلومة.",
     ),
     form,
+    el(
+      "small",
+      "افصل تسميات الموضوع نفسه بعلامة | لمقارنة روايات بلغات مختلفة.",
+    ),
     body,
   );
   host.replaceChildren(details);
@@ -130,7 +135,7 @@ function createSession(host, query) {
       session.filter = "all";
       session.showComparison = undefined;
       session.group = group;
-      session.terms = session.groups[group];
+      session.separate = false;
       session.claim = phrase;
       session.limit = 6;
       session.choices.clear();
@@ -158,6 +163,25 @@ function createSession(host, query) {
 }
 function paint(state) {
   const { records, header, details, partial, loading } = state;
+  const model = comparisonSubject(
+    state.groups[state.group],
+    state.claim,
+    state.separate,
+  );
+  if (
+    state.subject &&
+    JSON.stringify(state.subject) !== JSON.stringify(model)
+  ) {
+    // Separating aliases changes the interpretation, not the retrieved pages.
+    if (JSON.stringify(state.subject.terms) !== JSON.stringify(model.terms))
+      resetExpansion(state);
+    state.choices.clear();
+    state.reviewedText.clear();
+    state.filter = "all";
+    state.showComparison = undefined;
+  }
+  state.subject = model;
+  state.terms = model.terms;
   const stats = (state.stats = evidenceFor(
     state.extra ? [...records, ...state.extra.rows] : records,
     activeTerms(state),
@@ -186,12 +210,24 @@ function paint(state) {
         loading || state.request ? "جاري جمع الشواهد" : "تغطية جزئية",
       ),
     );
+  if (!state.terms.length)
+    header.replaceChildren(
+      el("b", "التحقّق المتقاطع"),
+      el("span", "تحديد الموضوع"),
+    );
   if (details.open) paintBody(state);
 }
 // A provider refresh may replace the excerpt under the same catalogue ID.
 // Do not apply a previous decision to a new page or newly flagged context.
 function reviewKey(item) {
-  const passage = (p) => [p.url, p.page, p.term, p.weight, p.text];
+  const passage = (p) => [
+    p.url,
+    p.page,
+    p.term,
+    p.matchedTerms,
+    p.weight,
+    p.text,
+  ];
   return JSON.stringify([
     item.warning,
     item.mismatch,
@@ -199,6 +235,9 @@ function reviewKey(item) {
       record.title,
       record.year,
       record.reference,
+      record.author,
+      record.publisher,
+      record.repository,
       record.origin,
       passage(record),
       record.otherExcerpts?.map(passage),
@@ -208,7 +247,14 @@ function reviewKey(item) {
 function paintBody(state) {
   const { stats, body, claim, terms, choices, limit } = state;
   if (!stats) return;
-  const phrase = claim || terms[0] || state.query;
+  state.clear.hidden = !claim;
+  if (!terms.length) {
+    body.replaceChildren(
+      el("p", "أدخل اسمًا أو عبارة لفحص ما ورد في المواد المعروضة."),
+    );
+    return;
+  }
+  const phrase = terms[0];
   const bar = el("div", null, "evidenceStats");
   bar.append(
     original("bdi", phrase),
@@ -246,10 +292,69 @@ function paintBody(state) {
     operations.append(save);
   }
   body.replaceChildren(bar, operations);
+  const { subject } = state;
+  if (terms.length > 1) {
+    const names = el("details", null, "ccAliases");
+    const summary = el("summary");
+    summary.append(
+      el("b", "مقارنة التسميات"),
+      el(
+        "span",
+        subject.basis === "authority"
+          ? "تسميات مرتبطة بمعرّف أو مرجع موثّق"
+          : subject.basis === "manual"
+            ? "تسميات ربطها الباحث"
+            : "تُفحص كل تسمية على حدة",
+      ),
+    );
+    names.append(summary);
+    const tokens = el("div", null, "ccOptions");
+    for (const term of terms) {
+      const badge = original("bdi", term);
+      if (subject.linkedTerms.includes(term)) badge.className = "ccLinked";
+      tokens.append(badge);
+    }
+    names.append(tokens);
+    if (subject.eligible) {
+      names.append(
+        button(
+          state.separate ? "استعادة الربط" : "فصل التسميات",
+          () => {
+            state.separate = !state.separate;
+            paint(state);
+            state.body.querySelector(".ccAliases").open = true;
+          },
+          "ccSecondary",
+        ),
+        el("small", "تُمسح أحكام المراجعة عند تغيير الربط."),
+      );
+    }
+    body.append(names);
+  }
+  if (subject.ambiguous)
+    body.append(
+      el(
+        "small",
+        "لن تُجمع التسميات الملتبسة تلقائيًا. يمكنك ربط الأسماء التي تحققت منها في حقل المقارنة.",
+      ),
+    );
+  if (stats.unlinked || stats.unattributed) {
+    if (stats.unlinked)
+      bar.append(count("مواد بلا رابط مرجعي صالح", stats.unlinked));
+    if (stats.unattributed)
+      bar.append(count("سجلات مدمجة تعذّر إسناد مقتطفاتها", stats.unattributed));
+    body.append(
+      el(
+        "small",
+        "تُستبعد روابط البيع وحدها والمقتطفات مجهولة المصدر من حساب الشواهد.",
+      ),
+    );
+  }
+
   if (state.groups.length > 1) {
     const topics = el("div", null, "ccOptions");
     topics.append(el("b", "الموضوع"));
-    state.groups.forEach(([term], i) => {
+    state.groups.forEach(({ term }, i) => {
       const choose = button(null, () => state.selectGroup(i));
       choose.append(original("bdi", term));
       choose.setAttribute("aria-pressed", String(i === state.group && !claim));
@@ -289,7 +394,7 @@ function paintBody(state) {
   }
   if (!state.assessed) {
     assessContexts(stats.items);
-    stats.history = historicalComparison(stats.items);
+    stats.history = historicalComparison(stats.items, state.subject);
     for (const item of stats.items) {
       if (
         choices.has(item.id) &&
@@ -301,6 +406,13 @@ function paintBody(state) {
     }
     state.assessed = true;
   }
+  if (!stats.excerpts)
+    body.append(
+      el(
+        "p",
+        "لا تتوفر مقتطفات قابلة للمقارنة. قد تفيدك بيانات الفهرس في الوصول إلى الأصل.",
+      ),
+    );
   const quality = el("div", null, "ccScores");
   const review = el("div", null, "evidenceStats");
   review.setAttribute("role", "status");
@@ -392,6 +504,19 @@ function paintBody(state) {
     ["text", "المقتطفات فقط", stats.items.filter((i) => i.weight === 3)],
     ["flags", "تنبيهات وتعارضات", stats.items.filter(flags)],
   ];
+  const { origins } = stats.history;
+  if (origins.selected.size > 1)
+    modes.push([
+      "independent",
+      "مرشّحات الاستقلال",
+      stats.items.filter((item) => origins.selected.has(item.id)),
+    ]);
+  if (stats.history.conflicts.size)
+    modes.push([
+      "different",
+      "مواضع اختلاف القيم",
+      stats.items.filter((item) => stats.history.conflicts.has(item.id)),
+    ]);
   if (stats.history.chronology.length > 1) {
     const order = new Map(stats.history.chronology.map(({ id }, i) => [id, i]));
     modes.push([
@@ -429,6 +554,14 @@ function paintBody(state) {
       title,
       el("span", item.label),
     );
+    const attribution = origins.labels.get(item.id);
+    if (attribution) {
+      const source = el("small", "المؤلف أو الناشر", "ccByline");
+      source.append(" · ", original("bdi", attribution.name));
+      if (origins.shared.has(item.id))
+        source.append(" · ", el("strong", "تكرار في اسم المؤلف أو الناشر"));
+      card.append(source);
+    } else card.append(el("small", "المنشأ غير محدّد", "ccByline"));
     if (item.expanded)
       card.append(el("small", "شواهد من فهرس الصفحات", "ccOrigin"));
     if (item.alternate) {
@@ -514,10 +647,21 @@ export function renderCrossCheck(
   host,
   query,
   records,
-  { terms = [], groups, providers = [], partial = false, loading = false } = {},
+  {
+    terms = [],
+    groups,
+    providers = [],
+    partial = false,
+    loading = false,
+    browse = false,
+    sessionKey = query,
+  } = {},
 ) {
   let state = sessions.get(host);
-  if (!query || (!records.length && (!providers.length || loading))) {
+  if (
+    (!query && !browse) ||
+    (!records.length && (!providers.length || loading))
+  ) {
     if (state) resetExpansion(state);
     host.hidden = true;
     host.replaceChildren();
@@ -525,15 +669,23 @@ export function renderCrossCheck(
     return;
   }
   host.hidden = false;
-  if (!state || state.query !== query || !host.contains(state.details)) {
+  if (
+    !state ||
+    state.query !== query ||
+    state.sessionKey !== sessionKey ||
+    !host.contains(state.details)
+  ) {
     if (state) resetExpansion(state);
     state = createSession(host, query);
+    state.sessionKey = sessionKey;
   }
   const fallback = terms.filter(Boolean);
   state.groups = groups?.length
-    ? groups
-    : [fallback.length ? fallback : [query]];
-  state.terms = state.groups[state.group] || state.groups[0];
+    ? groups.map((g) =>
+        Array.isArray(g) ? { term: g[0], aliases: g.slice(1) } : g,
+      )
+    : [{ term: fallback[0] || query, aliases: fallback.slice(1) }];
+  if (!state.groups[state.group]) state.group = 0;
   if (state.providers && state.providers.join() !== providers.join())
     resetExpansion(state);
   state.providers = providers;

@@ -1,5 +1,6 @@
 import { archiveLink, textSource } from "./reader-links.js";
 import { fold } from "./search-intent.js";
+import { preciseMention } from "./comparison-subject.js";
 
 const digits = (s) =>
   s
@@ -121,15 +122,24 @@ function address(raw) {
         ));
     // One catalogue, including its subdomains, counts once. DOI is a
     // resolver, not a publisher. Do not treat its label as an extra source.
-    const origin = id.startsWith("doi:")
-      ? "doi.org"
-      : host === "qdl.qa" || host.endsWith(".bl.uk")
-        ? "bl.uk"
-        : googleBooks.test(host)
-          ? "google.com"
-          : host.match(
-              /(?:^|\.)(archive\.org|loc\.gov|agda\.ae|openlibrary\.org|wikidata\.org|ncbi\.nlm\.nih\.gov)$/,
-            )?.[1] || host;
+    // An archived capture retains the original site's publishing channel.
+    // The date of the capture remains part of the individual reference.
+    const capture =
+      host === "web.archive.org" &&
+      path.match(
+        /^\/web\/\d{4,14}(?:[a-z]+_)?\/https?:\/\/([a-z0-9.-]+)(?:[:/]|$)/i,
+      );
+    const origin = capture
+      ? capture[1].toLowerCase().replace(/^www\./, "")
+      : id.startsWith("doi:")
+        ? "doi.org"
+        : host === "qdl.qa" || host.endsWith(".bl.uk")
+          ? "bl.uk"
+          : googleBooks.test(host)
+            ? "google.com"
+            : host.match(
+                /(?:^|\.)(archive\.org|loc\.gov|agda\.ae|openlibrary\.org|wikidata\.org|ncbi\.nlm\.nih\.gov)$/,
+              )?.[1] || host;
     return { url: original, id, origin, shared };
   } catch {
     return;
@@ -210,16 +220,22 @@ function findEvidence(row, names) {
     if (!raw) continue;
     const text = String(raw);
     const field = indexOnly ? fold(digits(text)) : key(text);
-    const term = names.find((t) =>
+    const matches = names.filter((t) =>
       indexOnly
         ? t.indexKey === field
         : /\p{Script=Han}/u.test(t.key)
           ? field.includes(t.key)
-          : (" " + field + " ").includes(" " + t.key + " "),
+          : (" " + field + " ").includes(" " + t.key + " ") &&
+            (t.key !== "عمان" ||
+              !/[ُّ]/u.test(t.text) ||
+              preciseMention(t.text, text)),
     );
+    const term = matches[0];
     if (term) {
       const hit = {
         term: term.text,
+        ...(weight === 3 &&
+          matches.length > 1 && { matchedTerms: matches.map((t) => t.text) }),
         alternate: term.alternate,
         label,
         weight,
@@ -246,6 +262,7 @@ export function evidenceFor(rows, terms) {
     .filter((t) => t.key.length >= 2);
   if (!names.length)
     return { items: [], duplicates: 0, sources: 0, excerpts: 0, level: 0 };
+  let unlinked = 0;
   const hits = [];
   const parent = [];
   const byId = new Map();
@@ -266,7 +283,10 @@ export function evidenceFor(rows, terms) {
       })
       .filter(Boolean);
     if (!links.length && hit.url) links.push(address(hit.url));
-    if (!links.length) continue;
+    if (!links.length) {
+      unlinked++;
+      continue;
+    }
     const primary = links.find((l) => !l.shared) || links[0];
     const ids = identifiers(row, links);
     const title = key(row.title);
@@ -276,13 +296,22 @@ export function evidenceFor(rows, terms) {
     // across editions is expected, unlike a discrepancy for the same ISBN.
     if (/^\/works\/OL\d+W$/.test(row.work))
       similar.push("ol:" + row.work.split("/").pop());
+    // A shared quotation links sources in sourceLineage but cannot identify
+    // a work. In particular, two records can disagree on subsequent pages.
+    // Only use the title heuristic if the additional excerpts agree too.
     if (
       (title.length >= 40 || (title.length >= 18 && author)) &&
       !ids.some((id) => /^(?:shelf|tna|qdl|doi|isbn|listing):/.test(id))
     )
-      similar.push("work:" + JSON.stringify([title, author, key(row.year)]));
-    if (hit.weight === 3 && key(hit.text).length >= 100)
-      similar.push("quote:" + key(hit.text));
+      similar.push(
+        "work:" +
+          JSON.stringify([
+            title,
+            author,
+            key(row.year),
+            hit.otherExcerpts?.map((p) => p.text.trim()),
+          ]),
+      );
     const index = hits.length;
     parent.push(index);
     for (const id of [...ids, ...similar]) {
@@ -304,6 +333,10 @@ export function evidenceFor(rows, terms) {
       title: row.title || primary.origin,
       year: row.year || row.dateRange,
       author: row.author,
+      publisher: row.publisher,
+      repository: row.repository,
+      language: row.language,
+      format: row.format,
       reference: row.reference,
     });
   }
@@ -339,6 +372,8 @@ export function evidenceFor(rows, terms) {
   return {
     items,
     sources,
+    unlinked,
+    unattributed: rows.filter((row) => row.unattributed).length,
     level: Math.min(4, sources),
     duplicates: hits.length - items.length,
     excerpts: items.filter((h) => h.weight === 3).length,

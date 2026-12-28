@@ -1,3 +1,4 @@
+import { searchSubjects } from "./comparison-subject.js";
 import { renderCrossCheck } from "./cross-check.js";
 import "./cross-check.css";
 import {
@@ -1653,35 +1654,58 @@ function render() {
   const partial = [...archiveStatus.values()].some((status) =>
     status.includes("تعذّر"),
   );
+  const isSearch = page === "نتائج البحث";
+  const isSaved = page === "المحفوظات";
+  const browse =
+    isSaved ||
+    (isSearch &&
+      (!q ||
+        family?.browse ||
+        (scope === "community" && foldIntent(q) === "اخبار المجتمع")));
+  const checking = isSearch || isSaved;
   renderCrossCheck(
     $("#resultCrossCheck"),
-    page === "نتائج البحث" ? q : "",
-    page === "نتائج البحث"
+    checking && !browse ? q : "",
+    checking
       ? crossCheckRows(list, {
-          source: usedOnly ? "" : sourceFilter,
+          source: isSearch && !usedOnly ? sourceFilter : "",
           accept: (b) =>
-            matchesFilters(b, { ...advanced, language }) &&
-            (!intent?.phrase || includeRelated || titleMatches(b, intent)) &&
-            (!usedOnly ||
-              (!gradeFilter && !sellerFilter) ||
-              b.offers?.some(
-                (o) =>
-                  (!gradeFilter || o[6] === gradeFilter) &&
-                  (!sellerFilter || o[0] === sellerFilter),
-              )),
+            isSaved ||
+            (matchesFilters(b, { ...advanced, language }) &&
+              (!intent?.phrase || includeRelated || titleMatches(b, intent)) &&
+              (!usedOnly ||
+                (!gradeFilter && !sellerFilter) ||
+                b.offers?.some(
+                  (o) =>
+                    (!gradeFilter || o[6] === gradeFilter) &&
+                    (!sellerFilter || o[0] === sellerFilter),
+                ))),
+          protectMerged: true,
         })
       : [],
     {
+      browse,
+      sessionKey: checking ? [page, scope, q, usedOnly].join("|") : "",
       providers: prefs.engines
         .filter((e) => e.enabled && ["archive", "agda", "qdl"].includes(e.kind))
         .map((e) => e.kind),
-      terms: [
-        lookup,
-        ...(meaning?.aliases || reading?.names || intent?.names || []),
-        ...(family && !family.exact ? familySpellings(lookup) : []),
-      ],
+      groups: browse
+        ? [{ term: "" }]
+        : searchSubjects({
+            lookup,
+            meaning,
+            intent,
+            reading,
+            context,
+            spellings: family && !family.exact ? familySpellings(lookup) : [],
+          }),
       loading: searching,
-      partial: partial || !!unavailable.size,
+      partial:
+        isSearch &&
+        (partial ||
+          !!unavailable.size ||
+          !!partialSources.size ||
+          (!snapshot && nextPages.length > 0)),
     },
   );
   const passages = list.reduce(

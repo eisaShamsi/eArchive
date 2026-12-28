@@ -633,6 +633,17 @@ export async function discover(q, language, signal) {
     questionFocus: info.questionFocus,
     entityType: info.entityType,
     source: main.source,
+    // Do not link search-only translations to a historical entity.
+    authorityAliases: aliases.filter((a) =>
+      [
+        ...Object.values(main.labels || {}),
+        ...Object.values(main.variants || {}).flat(),
+        ...(main.historical || []),
+        ...(main.official || []),
+        ...(main.originals || []),
+        ...(main.local || []),
+      ].includes(a),
+    ),
     links: main.links,
     aliases,
     focus: aspects,

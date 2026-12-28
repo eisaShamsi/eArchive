@@ -99,6 +99,19 @@ try {
     await p.locator('#grid a.recordLink[href*="archive.org"]').count(),
     0,
   );
+  // No active query is required when comparing a saved collection.
+  await p.locator("#grid .save").first().click();
+  await p.click("#saved");
+  await cc.locator("summary").first().click();
+  await cc
+    .getByText("أدخل اسمًا أو عبارة لفحص ما ورد في المواد المعروضة.")
+    .waitFor();
+  await cc.locator("input").fill("القواسم | Qawasim");
+  await cc.locator("input").press("Enter");
+  await cc.locator(".ccAliases summary").click();
+  assert.equal(await cc.locator(".ccLinked").count(), 2);
+  await cc.locator(".ccProvenance").waitFor();
+  assert.ok((await cc.locator("select").count()) > 0);
   await p.goto(root + "/research.html", { waitUntil: "domcontentloaded" });
   await p.waitForSelector("#uiLanguage");
   await p.fill("#query", "خور المدفق");
@@ -142,6 +155,8 @@ try {
   await pilot.getByText("تنزيل تقرير المقارنة").click();
   const html = await readFile(await (await getReport).path(), "utf8");
   assert.match(html, /تسلسل المراجع زمنيًا/);
+  assert.match(html, /فحص استقلال المصادر/);
+  assert.match(html, /تسميات مرتبطة بمعرّف أو مرجع موثّق/);
   assert.equal((html.match(/class="ccFinding"/g) || []).length, 6);
   assert.match(html, /page=369/);
   await p.selectOption("#uiLanguage", "en");
