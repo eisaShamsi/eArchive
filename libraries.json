@@ -2039,6 +2039,14 @@
    "shards": 64,
    "updated": "2026-12-28",
    "seconds": 166.39
+  },
+  {
+   "name": "set-255",
+   "source": "dutchgovernmentdocuments",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 111.38
   }
  ],
  "sources": {
@@ -2503,10 +2511,10 @@
    "excludedAds": 0
   },
   "dutchgovernmentdocuments": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImdtYi0yMDE2LTUxNDIifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImdtYi0yMDE2LTg4OTY1In1d",
    "done": false,
    "total": 440256,
-   "count": 225000,
+   "count": 265000,
    "updated": "2026-12-28",
    "excludedAds": 0
   },
@@ -2703,6 +2711,6 @@
    "excludedAds": 0
   }
  },
- "turn": 888,
- "nextSource": "arubanewspapers"
+ "turn": 890,
+ "nextSource": "thammasat_university"
 }
