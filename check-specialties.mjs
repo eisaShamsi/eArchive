@@ -27,6 +27,11 @@ try {
       page: 1,
       allowed,
     });
+  const charts = await run("genealogy", "Dinzenhofer", new Set(["familyhistorylibrary"]));
+  assert.ok(charts.items.some(item => item.refs[0][1].endsWith("/28genealogischet00dinz")));
+  const familyQuery = new URL(endpoint("archive", "test", "test", { scope: "genealogy", page: 1 })).searchParams.get("q");
+  assert.match(familyQuery, /genealogical chart/);
+  assert.match(familyQuery, /image/);
   assert.equal(Object.keys(specialties).length, 15);
   for (const scope of Object.keys(specialties)) {
     assert.ok(supports("international", scope) && supports("archive", scope));

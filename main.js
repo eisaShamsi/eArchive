@@ -572,6 +572,7 @@ const examples = {
 };
 function syncDomains() {
   const kind = scopeMenu.value;
+  $("#familySources").hidden = kind !== "genealogy";
   $("#searchForm input").placeholder =
     kind === "community"
       ? "اسم أو مدينة أو مناسبة… اتركه فارغًا لعرض الأخبار"

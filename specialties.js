@@ -26,9 +26,9 @@ const fields = {
   ],
   genealogy: [
     "الأنساب والسجلات السكانية",
-    ["أونتاريو", "تعداد", "أسرة"],
-    "texts",
-    "collection:us_census OR subject:genealogy OR subject:census OR title:أنساب OR title:تعداد",
+    ["شجرة العائلة", "مشجرات الأنساب", "أونتاريو", "تعداد", "أسرة"],
+    "texts image",
+    `collection:us_census OR subject:genealogy OR subject:census OR title:أنساب OR title:تعداد OR title:الأنساب OR title:مشجر OR title:"شجرة العائلة" OR title:"سجلات المواليد" OR title:"family tree" OR title:"family history" OR title:"genealogical chart" OR title:"pedigree chart" OR title:"parish registers" OR title:"arbre généalogique" OR title:"árbol genealógico" OR title:族谱 OR title:家譜 OR collection:bpllfhc OR collection:familyhistorylibrary`,
   ],
   diplomacy: [
     "الأرشيف الدبلوماسي",
@@ -121,6 +121,8 @@ export const topicsArabic = {
   فانكوفر: "Vancouver",
   الهند: "India",
   أونتاريو: "Ontario",
+  "شجرة العائلة": "family tree",
+  "مشجرات الأنساب": "genealogical chart",
   تعداد: "census",
   أسرة: "family",
   "العلاقات الخارجية": "foreign relations",

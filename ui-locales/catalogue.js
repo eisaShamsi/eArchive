@@ -807,4 +807,10 @@ export default [
     "Buscar en textos de archivo ↗",
     "搜索档案全文 ↗",
   ],
+  ["مصادر الأنساب وأشجار العائلات", "Genealogy and family tree sources", "Sources généalogiques et arbres familiaux", "Fuentes de genealogía y árboles familiares", "家谱与族谱资源"],
+  ["سجلات التعداد والمواليد والزواج والوفيات", "Census, birth, marriage and death records", "Recensements et registres de naissance, de mariage et de décès", "Censos y registros de nacimiento, matrimonio y defunción", "人口普查和出生、婚姻及死亡记录"],
+  ["مخططات النسب وأشجار العائلات", "Pedigree charts and family trees", "Tableaux de filiation et arbres généalogiques", "Cuadros de ascendencia y árboles genealógicos", "世系图与家谱"],
+  ["استعن بالأشجار التشاركية للعثور على قرائن، ثم تحقّق من كل صلة بسجل أصلي. احمِ خصوصية الأحياء. تفتح الروابط مواقع خارجية وقد يتطلب الاطلاع تسجيلًا أو رسومًا.", "Use shared trees as leads. Verify each relationship against original records and protect living people’s privacy. External sites may require registration or fees.", "Vérifiez chaque lien des arbres collaboratifs dans les actes originaux et protégez la vie privée des personnes en vie. Les sites externes peuvent exiger une inscription ou des frais.", "Verifica los parentescos de los árboles colaborativos en documentos originales y protege la privacidad de las personas vivas. Los sitios externos pueden exigir registro o pago.", "协作家谱仅供参考。请用原始记录核实亲属关系，并保护在世者的隐私。外部网站可能需要注册或付费。"],
+  ["شجرة العائلة", "Family tree", "Arbre familial", "Árbol familiar", "家谱图"],
+  ["مشجرات الأنساب", "Genealogical charts", "Tableaux généalogiques", "Cuadros genealógicos", "族谱图"],
 ];
