@@ -1,5 +1,6 @@
 import { getDocument, GlobalWorkerOptions, TextLayer } from "pdfjs-dist";
-import { matchingRanges } from "./position-links.js";
+import { rangeMatcher } from "./position-links.js";
+import { highlightTools, matchLabels } from "./highlight-tools.js";
 import "./pdf-reader.css";
 
 // The production assets live beside the application, including when served
@@ -9,7 +10,7 @@ const assets = new URL(
   document.baseURI,
 ).href;
 GlobalWorkerOptions.workerSrc = assets + "build/pdf.worker.min.mjs";
-const limit = 500;
+const batchSize = 500;
 
 // PDF writers sometimes emit one RTL glyph per item in left-to-right
 // paint order. Restore reading order within a single horizontal line,
@@ -48,10 +49,44 @@ function orderRuns(items) {
 
 // Keep offsets in the unmodified text runs. A word can be split between
 // fonts, and one occurrence can occupy multiple lines of a printed page.
-async function readText(page, labels, signal) {
+function readingText(items) {
+  const offsets = [];
+  let text = "",
+    previous,
+    left,
+    right;
+  for (const item of items) {
+    if (item.str.trim()) {
+      const x = item.transform[4],
+        end = x + item.width;
+      // PDF.js often emits a plain space across a column gutter and a
+      // single newline across a large vertical gap. Both would make false
+      // phrases. Only apply the geometry rule to horizontal text runs.
+      const horizontal = !item.transform[1] && !item.transform[2];
+      let reset = true;
+      if (previous && horizontal) {
+        const em = Math.max(item.height, previous.height);
+        const dy = Math.abs(item.transform[5] - previous.transform[5]);
+        const newLine = dy > em * 0.6;
+        const gap = Math.max(x - right, left - end);
+        const separate = em > 0 && (dy > em * 2.25 || gap > em * 2);
+        if (separate) text += "\n\n";
+        else if (newLine && !text.endsWith("\n")) text += "\n";
+        reset = newLine || separate;
+      }
+      left = reset ? x : Math.min(x, left);
+      right = reset ? end : Math.max(end, right);
+      previous = horizontal ? item : null;
+    }
+    offsets.push(text.length);
+    text += item.str + (item.hasEOL ? "\n" : "");
+  }
+  return { text, offsets };
+}
+
+async function readText(page, signal) {
   const reader = page.streamTextContent().getReader();
   const content = { items: [], styles: Object.create(null) };
-  const offsets = [];
   let size = 0;
   try {
     while (true) {
@@ -64,7 +99,7 @@ async function readText(page, labels, signal) {
         if (typeof item.str !== "string") continue;
         if (size + item.str.length > 300000 || content.items.length >= 20000) {
           await reader.cancel();
-          return { ranges: [], unavailable: true };
+          return { unavailable: true };
         }
         size += item.str.length;
         content.items.push(item);
@@ -74,20 +109,16 @@ async function readText(page, labels, signal) {
     reader.releaseLock();
   }
   orderRuns(content.items);
-  let text = "";
-  for (const item of content.items) {
-    offsets.push(text.length);
-    text += item.str + (item.hasEOL ? "\n" : "");
-  }
+  const { text, offsets } = readingText(content.items);
   return {
     content,
     offsets,
+    text,
     hasText: /[\p{L}\p{N}]/u.test(text),
-    ranges: matchingRanges(text, labels, limit),
   };
 }
 
-async function drawText(container, viewport, { content, offsets, ranges }) {
+async function drawText(container, viewport, { content }) {
   if (!content) return [];
   const layer = new TextLayer({
     container,
@@ -100,12 +131,19 @@ async function drawText(container, viewport, { content, offsets, ranges }) {
   container.style.setProperty("--pdf-scale", scale);
   container.style.width = viewport.rawDims.pageWidth * scale + "px";
   container.style.height = viewport.rawDims.pageHeight * scale + "px";
+  return layer.textDivs;
+}
+
+// Reuse the existing glyph layer and canvas when a researcher changes
+// the query. Clear old marks without modifying the source or its offsets.
+function paintText(divs, { content, offsets }, ranges) {
   const matches = ranges.map(() => []);
   let first = 0;
-  for (const [i, div] of layer.textDivs.entries()) {
+  for (const [i, div] of divs.entries()) {
     const str = content.items[i].str,
       start = offsets[i],
       end = start + str.length;
+    if (div.childElementCount) div.textContent = str;
     while (first < ranges.length && ranges[first].end <= start) first++;
     if (
       !div.parentNode ||
@@ -128,7 +166,7 @@ async function drawText(container, viewport, { content, offsets, ranges }) {
     parts.append(str.slice(pos));
     div.replaceChildren(parts);
   }
-  return matches.filter((group) => group.length);
+  return matches;
 }
 
 async function drawPage(page, data, signal) {
@@ -154,12 +192,12 @@ async function drawPage(page, data, signal) {
   try {
     await render.promise;
     signal.throwIfAborted();
-    const groups = await drawText(
+    const divs = await drawText(
       paper.querySelector(".pdfText"),
       viewport,
       data,
     );
-    return { paper, groups };
+    return { paper, divs };
   } finally {
     signal.removeEventListener("abort", cancel);
     page.cleanup();
@@ -211,6 +249,7 @@ export async function createPdfReader({ url, page, labels = [], signal }) {
       <button type="button" class="pdfPlus" aria-label="تكبير">+</button>
     </div>
     <div class="pdfMatches">
+      <button type="button" class="pdfFindPrev">الموضع السابق</button>
       <button type="button" class="pdfFind">الموضع التالي</button>
       <button type="button" class="pdfToggle" aria-pressed="true">إخفاء التظليل</button>
     </div>
@@ -222,7 +261,19 @@ export async function createPdfReader({ url, page, labels = [], signal }) {
       status = get("Status");
     input.max = pages;
     get("Total").textContent = "من " + pages;
-    get("Matches").hidden = !labels.length;
+    const tools = highlightTools({
+      labels,
+      scan: false,
+      onChange: ({ mode, labels }) => {
+        if (signal.aborted) return;
+        targets = matchLabels(labels, mode);
+        matches = rangeMatcher(targets, mode);
+        remark();
+      },
+    });
+    get("Matches").before(tools.element);
+    let targets = matchLabels(tools.labels, tools.mode),
+      matches = rangeMatcher(targets, tools.mode);
     let current = initial,
       active = 0,
       groups = [],
@@ -230,12 +281,17 @@ export async function createPdfReader({ url, page, labels = [], signal }) {
       busy = false,
       resume,
       paper,
+      pageText,
+      divs,
+      ranges = [],
+      batchStart,
       pageNote;
+    const selected = () => groups[active - batchStart] || [];
     function center() {
       if (!paper?.clientWidth) return;
       paper.lastElementChild.style.transform =
         "scale(" + paper.clientWidth / paper.firstElementChild.width + ")";
-      const hit = groups[active]?.[0];
+      const hit = selected()[0];
       if (!hit) return;
       const a = hit.getBoundingClientRect(),
         b = view.getBoundingClientRect();
@@ -248,76 +304,133 @@ export async function createPdfReader({ url, page, labels = [], signal }) {
       input.disabled = busy || pages === 1;
       get("Prev").disabled = busy || current === 1;
       get("Next").disabled = busy || current === pages;
-      get("Find").disabled = busy || (pages === 1 && groups.length < 2);
-      get("Toggle").hidden = !groups.length;
+      tools.element.hidden = pages === 1 && !pageText?.hasText;
+      tools.element.inert = busy;
+      get("Matches").hidden = !targets.length || tools.element.hidden;
+      get("FindPrev").disabled = get("Find").disabled =
+        busy || (pages === 1 && ranges.length < 2);
+      get("Toggle").hidden = !ranges.length;
       get("Minus").disabled = zoom === 1;
       get("Plus").disabled = zoom === 4;
     }
     function select(index) {
-      for (const mark of groups[active] || [])
-        mark.classList.remove("pdfCurrent");
+      selected()[0]?.removeAttribute("aria-current");
+      for (const mark of selected()) mark.classList.remove("pdfCurrent");
       active = index;
-      for (const mark of groups[active] || []) mark.classList.add("pdfCurrent");
-      status.textContent = groups.length
+      // Bound the number of live marks, not the number of reachable hits.
+      const start = Math.floor(active / batchSize) * batchSize;
+      if (start !== batchStart) {
+        batchStart = start;
+        groups = paintText(
+          divs,
+          pageText,
+          ranges.slice(start, start + batchSize),
+        );
+      }
+      for (const mark of selected()) mark.classList.add("pdfCurrent");
+      selected()[0]?.setAttribute("aria-current", "true");
+      const batch =
+        ranges.length > batchSize
+          ? " · المعروض " +
+            (batchStart + 1) +
+            "–" +
+            (batchStart + groups.length)
+          : "";
+      const missing = selected().length
+        ? ""
+        : " · تعذّر تعيين الموضع على الصورة";
+      status.textContent = ranges.length
         ? "الصفحة " +
           current +
           " · الموضع " +
           (index + 1) +
           " من " +
-          groups.length +
-          (groups.length === limit ? " المعروضة" : "")
+          ranges.length +
+          batch +
+          missing
         : pageNote;
       center();
     }
     async function read(n) {
       signal.throwIfAborted();
       const pg = await doc.getPage(n);
-      const data = await readText(pg, labels, signal);
+      // A page with an unreadable text stream can still be displayed.
+      // Skip it during a search and count it as unexamined.
+      const data = await readText(pg, signal).catch(() => {
+        signal.throwIfAborted();
+        return { failed: true };
+      });
       return { pg, data };
     }
-    async function show(n, source) {
+    async function show(n, source, direction = 1) {
       const { pg, data } = source || (await read(n));
       const result = await drawPage(pg, data, signal);
       signal.throwIfAborted();
       current = n;
       input.value = n;
-      resume = null;
       paper = result.paper;
-      groups = result.groups;
+      divs = result.divs;
+      pageText = data;
       view.replaceChildren(paper);
       view.scrollTop = view.scrollLeft = 0;
-      pageNote = data.unavailable
-        ? "نص الصفحة كبير جدًا للتأشير. يمكنك قراءة الصورة."
-        : !data.hasText
-          ? "لا يتوفر نص قابل للبحث في هذه الصفحة."
-          : labels.length
-            ? "لم نجد العبارة في نص هذه الصفحة."
-            : "الصفحة " + current;
-      select(0);
+      remark(direction);
+    }
+    function remark(direction = 1) {
+      resume = null;
+      batchStart = null;
+      groups = [];
+      ranges = pageText.hasText ? [...matches(pageText.text)] : [];
+      const nextPageHint =
+        pages > 1 ? " استخدم أزرار المواضع للبحث في بقية الملف." : "";
+      pageNote = pageText.failed
+        ? "تعذّرت قراءة نص الصفحة. يمكنك مراجعة الصورة." + nextPageHint
+        : pageText.unavailable
+          ? "نص الصفحة كبير جدًا للتأشير. يمكنك قراءة الصورة."
+          : !pageText.hasText
+            ? "لا يتوفر نص قابل للبحث في هذه الصفحة." + nextPageHint
+            : targets.length
+              ? "لم نجد تطابقًا في نص هذه الصفحة." + nextPageHint
+              : "الصفحة " + current;
+      select(direction < 0 && ranges.length ? ranges.length - 1 : 0);
       controls();
     }
-    async function seek() {
-      if (active + 1 < groups.length) return select(active + 1);
-      // Walk at most 20 pages per click. Continue from the last page
-      // checked, without moving the user away from the current source.
-      let offset = resume || 1;
+    async function seek(direction = 1) {
+      const adjacent = active + direction;
+      if (adjacent >= 0 && adjacent < ranges.length) {
+        resume = null;
+        return select(adjacent);
+      }
+      // Scan up to 20 pages at a time. Direction changes and new queries
+      // start from the displayed page, never from a stale continuation.
+      const continuing = resume?.direction === direction;
+      let offset = continuing ? resume.offset : 1;
+      let skipped = continuing ? resume.skipped : Number(!pageText.hasText);
       const end = Math.min(pages, offset + 20);
       for (; offset < end; offset++) {
-        const n = ((current - 1 + offset) % pages) + 1;
+        const n = ((current - 1 + direction * offset + pages) % pages) + 1;
         status.textContent = "جارٍ البحث في الصفحة " + n;
         const found = await read(n);
-        if (found.data.ranges.length) return show(n, found);
+        if (found.data.hasText && !matches(found.data.text).next().done)
+          return show(n, found, direction);
+        if (!found.data.hasText) skipped++;
         found.pg.cleanup();
       }
       if (offset < pages) {
-        resume = offset;
+        resume = { direction, offset, skipped };
+        const label = direction > 0 ? "الموضع التالي" : "الموضع السابق";
         status.textContent =
-          "لم يظهر تطابق في الصفحات المفحوصة. اضغط «الموضع التالي» لمتابعة البحث.";
+          "لم يظهر تطابق في الصفحات المفحوصة. اضغط «" +
+          label +
+          "» لمتابعة البحث.";
       } else {
         resume = null;
-        select(0);
-        if (!groups.length)
-          status.textContent = "لم نجد تطابقًا في النص المتاح للبحث في الملف.";
+        select(direction > 0 || !ranges.length ? 0 : ranges.length - 1);
+        if (!ranges.length)
+          status.textContent =
+            "لم نجد تطابقًا في النص المتاح للبحث في الملف." +
+            (skipped
+              ? " صفحات تعذّر فحص نصها " + skipped + " من " + pages + "."
+              : "");
       }
     }
     async function run(action) {
@@ -349,7 +462,8 @@ export async function createPdfReader({ url, page, labels = [], signal }) {
         input.blur();
       }
     };
-    get("Find").onclick = () => run(seek);
+    get("FindPrev").onclick = () => run(() => seek(-1));
+    get("Find").onclick = () => run(() => seek(1));
     get("Toggle").onclick = () => {
       const off = pane.classList.toggle("pdfUnmarked");
       get("Toggle").setAttribute("aria-pressed", String(!off));
@@ -366,8 +480,8 @@ export async function createPdfReader({ url, page, labels = [], signal }) {
     await show(initial);
     if (
       page == null &&
-      labels.length &&
-      !groups.length &&
+      targets.length &&
+      !ranges.length &&
       pages > 1 &&
       pages <= 12
     )

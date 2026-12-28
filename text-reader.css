@@ -89,6 +89,8 @@
   outline-offset: 1px;
 }
 .ocrVolume pre.ocrPaper.ocrPlain mark {
+  border-bottom: 0;
+  outline: none;
   background: transparent;
   color: inherit;
 }
@@ -117,4 +119,15 @@
   .ocrVolume :is(button, select) {
     padding: 6px 8px;
   }
+}
+
+.ocrVolume .ocrJump input {
+  width: 6.3em;
+  max-width: 100%;
+  padding: 5px 7px;
+  background: white;
+  color: #103f38;
+  border: 1px solid #97ada8;
+  border-radius: 8px;
+  font: inherit;
 }

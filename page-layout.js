@@ -227,7 +227,10 @@ function touches(a, b) {
   const height = Math.max(a.height, b.height);
   return (
     !b.initial &&
-    Math.abs(a.y + a.height / 2 - b.y - b.height / 2) < height &&
+    // Some OCR dumps omit a line-start flag. A mere one-pixel overlap
+    // between baselines does not establish that words are on one line.
+    Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) >=
+      0.25 * Math.min(a.height, b.height) &&
     Math.max(b.x - a.x - a.width, a.x - b.x - b.width) < height * 2.3
   );
 }
@@ -293,29 +296,77 @@ function wraps(book, page, i, a, b) {
   return overlap >= narrower * 0.2;
 }
 
+// Use the same lookup for all modes. In particular, fragment matching may
+// never depend on having found the other words in the book's dictionary.
+function queryForms(label, mode) {
+  const strings = terms(label);
+  if (!strings.length) return [];
+  const forms = [];
+  const add = (name, words, split) => {
+    forms.push({ label: name, strings: words, split });
+    if (words.length === 1 && glyphName.test(words[0]))
+      forms.push({ label: name, strings: [...words[0]], split, glyphs: true });
+    // An Arabic preposition or conjunction often shares the OCR box with
+    // the first word. Match that whole token; never approximate its bounds.
+    if (mode === "phrase") return;
+    const first = words[0];
+    const article = /^ال[ء-ي]{3,}$/u.test(first);
+    if (!/^[ء-ي]{4,}$/u.test(first) && !(words.length > 1 && first === "ال"))
+      return;
+    for (const joined of [
+      "و" + first,
+      "ب" + first,
+      "ف" + first,
+      article ? "ل" + first.slice(1) : "ل" + first,
+    ]) {
+      const variant = [joined, ...words.slice(1)];
+      forms.push({ label: variant.join(" "), strings: variant, split });
+    }
+  };
+  if (mode === "words" && strings.length > 1) {
+    for (const token of new Set(strings)) {
+      // Never turn a multi-character name into isolated CJK glyphs.
+      if (
+        /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]$/u.test(token)
+      )
+        continue;
+      add(token, [token], true);
+    }
+    if (!forms.length && glyphName.test(strings.join("")))
+      add(label, [strings.join("")], false);
+  } else add(label, strings, false);
+  return forms;
+}
 function variantsFor(list, codes) {
-  const seen = new Set();
-  const variants = [];
-  for (const { label, strings, glyphs } of list) {
+  const seen = new Map();
+  for (const { label, strings, glyphs, split } of list) {
     const tokens = glyphs ? strings.join("") + "/glyphs" : strings.join(" ");
-    if (seen.has(tokens)) continue;
-    seen.add(tokens);
+    // Prefer an independently requested name over the same token as
+    // part of another name. Never double-count overlapping aliases.
+    if (seen.has(tokens) && (split || !seen.get(tokens).split)) continue;
     const keys = strings.map((s) => codes.get(s));
     if (keys.includes(undefined)) continue;
     const needed = new Map();
     for (const id of keys) needed.set(id, (needed.get(id) || 0) + 1);
-    variants.push({ label, strings, keys, needed: [...needed], glyphs });
+    seen.set(tokens, {
+      label,
+      strings,
+      keys,
+      needed: [...needed],
+      glyphs,
+      split,
+    });
   }
-  return variants;
+  return [...seen.values()];
 }
 
-function collect(book, page, selected, variants) {
+function collect(book, page, selected, variants, mode) {
   const exact = [],
     scattered = [];
   const counts = new Map();
   for (const { id } of selected.values())
     counts.set(id, (counts.get(id) || 0) + 1);
-  for (const { label, keys, strings, needed, glyphs } of variants) {
+  for (const { label, keys, strings, needed, glyphs, split } of variants) {
     // A single observation cannot stand in for two equal query tokens.
     if (needed.some(([id, n]) => (counts.get(id) || 0) < n)) continue;
     const matches = [];
@@ -344,6 +395,9 @@ function collect(book, page, selected, variants) {
         // Focus on the complete occurrence. Paint only its per-line boxes.
         const wrapped = boxes.length > 1;
         matches.push({
+          first: i,
+          last: i + keys.length - 1,
+          ...(split && { split: true }),
           page,
           label,
           boxes,
@@ -353,35 +407,76 @@ function collect(book, page, selected, variants) {
       }
     }
     if (matches.length) exact.push(...matches);
-    else if (!glyphs && !scattered.length) {
-      for (const w of selected.values()) {
+    else if (mode === "auto" && !glyphs && !scattered.length) {
+      for (const [i, w] of selected) {
         const index = keys.indexOf(w.id);
         if (index !== -1)
-          scattered.push({ page, label: strings[index], box: w, split: true });
+          scattered.push({
+            first: i,
+            last: i,
+            page,
+            label: strings[index],
+            box: w,
+            split: true,
+          });
       }
     }
   }
   return exact.length ? exact : scattered;
+}
+
+// A single occurrence of "New York" cannot supply separate evidence for
+// "New York" and "York". For each subset of subjects store the earliest
+// end of a disjoint set of matches. Mirror that scan for the latest start.
+// There are at most six groups in a research plan (64 subsets).
+function independent(hits) {
+  if (hits.length < 2) return hits;
+  const all = (1 << hits.length) - 1;
+  function ends(reverse) {
+    const ordered = hits
+      .flatMap((group, n) =>
+        group.map(({ first, last }) => ({
+          bit: 1 << n,
+          start: reverse ? -last : first,
+          end: reverse ? -first : last,
+        })),
+      )
+      .sort((a, b) => a.end - b.end);
+    const limits = new Array(all + 1).fill(Infinity);
+    limits[0] = -Infinity;
+    for (const { bit, start, end } of ordered) {
+      for (let set = 0; set < all; set++) {
+        if (!(set & bit) && limits[set] < start && limits[set | bit] > end)
+          limits[set | bit] = end;
+      }
+    }
+    return limits;
+  }
+  const left = ends(false);
+  if (left[all] === Infinity) return [];
+  const right = ends(true);
+  return hits.map((group, n) =>
+    group.filter(({ first, last }) => {
+      const others = all ^ (1 << n);
+      for (let prior = others; ; prior = (prior - 1) & others) {
+        if (left[prior] < first && -right[others ^ prior] > last) return true;
+        if (!prior) return false;
+      }
+    }),
+  );
 }
 // Preserve AND across research subjects. Mark separate terms as such when
 // the source lacks a consecutive phrase, rather than joining distant words.
 export async function locate(
   book,
   groups,
-  { from = 1, to = Infinity, area, signal } = {},
+  { from = 1, to = Infinity, area, signal, mode = "auto" } = {},
 ) {
   signal?.throwIfAborted();
+  if (!groups.length || groups.length > 6 || !book.pages.length) return [];
   const all = groups.map((list) =>
-    list.flatMap((label) => {
-      const strings = terms(label);
-      if (!strings.length) return [];
-      const variants = [{ label, strings }];
-      if (strings.length === 1 && glyphName.test(strings[0]))
-        variants.push({ label, strings: [...strings[0]], glyphs: true });
-      return variants;
-    }),
+    list.flatMap((label) => queryForms(label, mode)),
   );
-  if (!all.length || !book.pages.length) return [];
   const codes = await book.lookup([
     ...new Set(all.flatMap((v) => v.flatMap((u) => u.strings))),
   ]);
@@ -396,11 +491,11 @@ export async function locate(
       continue;
     const words = selectWords(book, p, ids, area);
     if (!words.size) continue;
-    const hits = choices.map((group) => collect(book, p, words, group));
+    const hits = choices.map((group) => collect(book, p, words, group, mode));
     if (hits.some((l) => !l.length)) continue;
     const distinct = new Map();
-    for (const [group, results] of hits.entries())
-      for (const h of results) {
+    for (const [group, results] of independent(hits).entries())
+      for (const { first, last, ...h } of results) {
         const key = (h.boxes || [h.box])
           .map(({ x, y, width, height }) => [x, y, width, height].join(","))
           .join(";");

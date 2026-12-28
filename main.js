@@ -1169,7 +1169,13 @@ function searchContext() {
   const aliases = meaning?.aliases || intent?.names || reading?.names || [];
   const groups = [{ term, aliases }];
   if (meaning?.focus?.length)
-    groups.push({ term: meaning.focus[0], aliases: meaning.focus.slice(1) });
+    groups.push({
+      term: meaning.focus[0],
+      aliases: meaning.focus.slice(1),
+      paired: ["effects", "relations", "commerce", "comparison"].includes(
+        meaning.questionFocus,
+      ),
+    });
   return {
     query: q,
     groups,

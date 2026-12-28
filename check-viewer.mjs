@@ -61,6 +61,13 @@ try {
   );
   assert.match(await p.innerText("#pvTitlePage"), /138/);
   assert.equal(await p.locator("#pvInk .pvMark").count(), 2);
+  await p.fill("#pvJump", "4");
+  await p.press("#pvJump", "Enter");
+  assert.equal(await p.innerText("#pvCursor"), "4 / 5");
+  await p.fill("#pvJump", "9");
+  await p.press("#pvJump", "Enter");
+  assert.equal(await p.inputValue("#pvJump"), "4");
+  await p.click("#pvPrev");
   await p.click("#pvFit");
   await p.click("#pvDraw");
   await p.locator("#pvSheet").scrollIntoViewIfNeeded();

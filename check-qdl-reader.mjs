@@ -165,6 +165,29 @@ try {
       .locator(".pvCurrent")
       .evaluate((node) => parseFloat(node.style.top) > 65),
   );
+  await page.getByText("الموضع السابق").click();
+  assert.equal(
+    await page.locator(".pvCurrent").evaluate((n) => n.style.left),
+    "16.75%",
+  );
+  await page.click(".hlTools > summary");
+  await page.selectOption(".hlMode", "words");
+  await page.waitForFunction(
+    () => document.querySelectorAll(".pvMark").length === 4,
+  );
+  await page.check(".hlSingle");
+  assert.equal(await page.locator(".pvMark:visible").count(), 1);
+  await page.fill(".hlTerm", "nonexistent");
+  await page.click(".hlApply");
+  await status.filter({ hasText: "لم نطابق" }).waitFor();
+  assert.equal(await page.locator(".pvMark").count(), 0);
+  await page.click(".hlReset");
+  await page.locator(".pvCurrent").waitFor();
+  assert.equal(await page.locator(".pvMark:visible").count(), 2);
+  assert.equal(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    380,
+  );
   await page.getByText("تكبير الصورة").click();
   assert.ok(
     await page

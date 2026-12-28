@@ -3,39 +3,124 @@ import { spellings } from "./ocr-spellings.js";
 import { fold } from "./search-intent.js";
 import { esc } from "./sources.js";
 
-// Split on word boundaries while retaining punctuation and diacritics in
-// the original snippet. Never put raw OCR or query HTML into the DOM.
-export function matchingRanges(value, labels, limit = 3000) {
-  value = String(value ?? "");
-  if (!labels?.length) return [];
-  const variants = [...new Set(labels.map(fold))]
-    .map((t) => t.split(" ").filter(Boolean))
-    .filter((a) => a.length)
-    .sort((a, b) => b.length - a.length);
-  if (!variants.length) return [];
-  // A text preview can span a whole volume. Retain just enough lookahead
-  // for the longest name and bound the number of DOM nodes, not the text.
-  const tokens = value.matchAll(/[\p{L}\p{N}\p{M}]+/gu);
-  const words = [];
-  const ranges = [];
-  while (ranges.length < limit) {
-    while (words.length < variants[0].length) {
-      const m = tokens.next().value;
-      if (!m) break;
-      const v = fold(m[0]);
-      if (v) words.push({ v, i: m.index, end: m.index + m[0].length });
+// Keep source UTF-16 offsets even when folding a letter changes its length.
+// An OCR document may contain thousands of pages. Compile the aliases once
+// and keep at most a phrase's lookahead while reading each page separately.
+export function rangeMatcher(labels, mode = "auto") {
+  const glyph = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+  const splitGlyphs = labels?.some((label) => glyph.test(label));
+  const tokens = splitGlyphs
+    ? /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]\p{M}*|(?:(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])[\p{L}\p{N}\p{M}])+/gu
+    : /[\p{L}\p{N}\p{M}]+/gu;
+  const root = new Map();
+  for (const label of labels || []) {
+    let branch = root;
+    for (const [token] of fold(label).matchAll(tokens)) {
+      if (!branch.has(token)) branch.set(token, new Map());
+      branch = branch.get(token);
     }
-    if (!words.length) break;
-    const phrase = variants.find((v) => v.every((s, j) => s === words[j]?.v));
-    if (!phrase) {
-      words.shift();
-      continue;
-    }
-    const start = words[0].i;
-    const end = words[phrase.length - 1].end;
-    ranges.push({ start, end });
-    words.splice(0, phrase.length);
+    if (branch !== root) branch.set(null, true);
   }
+  return function* matches(value) {
+    if (!root.size) return;
+    const source = String(value ?? "");
+    const input = source.matchAll(tokens);
+    const words = [];
+    let previous;
+    function wordAt(i) {
+      while (i >= words.length) {
+        const token = input.next().value;
+        if (!token) return;
+        const v = /^[a-zA-Z0-9]+$/u.test(token[0])
+          ? token[0].toLowerCase()
+          : fold(token[0]);
+        if (!v) continue;
+        const start = token.index,
+          end = start + token[0].length;
+        const gap = previous == null ? "" : source.slice(previous, start);
+        previous = end;
+        words.push({
+          v,
+          start,
+          end,
+          // One printed line break is legitimate. Never span a paragraph,
+          // column separator, page break, or long gap of unreadable data.
+          boundary:
+            gap.length > 32 ||
+            /\f|\u2029|\n[^\S\n]*\n/u.test(gap) ||
+            (splitGlyphs && glyph.test(v) && /[，。！？]/u.test(gap)),
+          join:
+            /^(?:\u00ad|[-‐]\s*\n)\s*$/u.test(gap) &&
+            /^\p{Script=Latin}/u.test(v),
+        });
+      }
+      return words[i];
+    }
+    while (wordAt(0)) {
+      const first = words[0];
+      let best;
+      function attempt(firstWord, start, requirePhrase = false) {
+        let branch = root;
+        for (let j = 0; branch; j++) {
+          const next = wordAt(j);
+          if (!next || (j && next.boundary)) break;
+          const word = j === 0 ? firstWord : next.v;
+          let child = branch.get(word);
+          // When OCR splits a word over lines, recover only a complete
+          // requested form. Preserve the hyphen and newline on the page.
+          if (/\p{Script=Latin}$/u.test(word)) {
+            const rest = wordAt(j + 1);
+            if (rest?.join && !rest.boundary) {
+              const joined = branch.get(word + rest.v);
+              if (joined) {
+                child = joined;
+                j++;
+              }
+            }
+          }
+          if (!child) break;
+          if (
+            child.has(null) &&
+            (!requirePhrase || j > 0) &&
+            (!best || j + 1 > best.count)
+          )
+            best = { start, end: words[j].end, count: j + 1 };
+          if (child.size === 1 && child.has(null)) break;
+          branch = child;
+        }
+      }
+      attempt(first.v, first.start);
+      // Arabic conjunctions and prepositions attach to the first word.
+      // Keep a two-letter stem (e.g. آل) only with its following name.
+      if (mode !== "phrase" && /^[وفبل](?:[ء-ي]{4,}|ال)$/u.test(first.v)) {
+        const raw = source.slice(first.start, first.end);
+        const prefix = raw.match(/^[وفبل][\p{M}ـ]*/u)?.[0];
+        if (prefix)
+          attempt(
+            first.v.slice(1),
+            first.start + prefix.length,
+            first.v.length === 3,
+          );
+        if (/^لل[ء-ي]{3}/u.test(first.v))
+          attempt("ا" + first.v.slice(1), first.start);
+      }
+      if (!best) {
+        words.shift();
+        continue;
+      }
+      yield { start: best.start, end: best.end };
+      words.splice(0, best.count);
+    }
+  };
+}
+
+export function matchingRanges(value, labels, limit = 3000) {
+  const ranges = [];
+  if (limit > 0)
+    for (const range of rangeMatcher(labels)(value)) {
+      ranges.push(range);
+      if (ranges.length >= limit) break;
+    }
   return ranges;
 }
 export function markedExcerpt(value, labels) {
@@ -139,14 +224,32 @@ function passageLabels(pages) {
   return [...names.values()];
 }
 
+// A supplied modifier such as "history of" can be dropped. Both sides
+// of an explicit comparison or relationship remain real research topics.
+// Recover only the pair actually used for the posting, without guessing
+// where two labels in a compound phrase begin or end.
+function pageGroups(label, groups, query) {
+  if (groups?.[1]?.paired) {
+    const [left, right] = groups;
+    const key = fold(label);
+    for (const a of [left.term, ...left.aliases])
+      for (const b of [right.term, ...right.aliases])
+        if (key === fold(a + " " + b))
+          return [a, b].map((name) => pageGroup(name, [], query));
+  }
+  return [pageGroup(label, groups, query)];
+}
+
 export function sourceLabels(record, { groups, query, labels }) {
   if (record.passages?.length) {
     const verified = passageLabels(record.passages);
     if (verified.length) return verified;
   }
   if (!record.fullTextQuery) return labels;
-  const { term, aliases } = pageGroup(record.fullTextQuery, groups, query);
-  return [term, ...aliases];
+  return pageGroups(record.fullTextQuery, groups, query).flatMap((g) => [
+    g.term,
+    ...g.aliases,
+  ]);
 }
 
 export function attachSourceViewer(dialog, b, preview, query, groups = []) {
@@ -219,12 +322,13 @@ export function attachSourceViewer(dialog, b, preview, query, groups = []) {
     ? "تأشير المواضع في الصورة " + page
     : "البحث وتأشير المواضع داخل المجلد";
   const matched = b.fullTextQuery
-    ? [pageGroup(b.fullTextQuery, groups, query)]
+    ? pageGroups(b.fullTextQuery, groups, query)
     : groups;
   const hit = {
     page,
     url,
     labels: matched.map((g) => g.term),
+    quoted: /["«»“”]/u.test(query),
     volume: { id, title: b.title },
   };
   btn.type = "button";

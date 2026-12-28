@@ -151,6 +151,46 @@ try {
       assert(boxes[i][2] < 0.1);
     }
   }
+  const inline = p.locator(".inlinePage");
+  await inline.locator("summary").click();
+  await inline.locator(".hlMode").selectOption("words");
+  await p.waitForFunction(
+    () => document.querySelectorAll(".inlineInk .pvMark").length === 4,
+  );
+  assert.equal(await inline.locator(".pvFragment").count(), 4);
+  await inline.locator(".hlSingle").check();
+  await inline.locator(".hlColor").selectOption("cyan");
+  assert.equal(await inline.locator(".pvMark:visible").count(), 1);
+  assert.equal(
+    await inline
+      .locator(".pvCurrent")
+      .evaluate((el) => getComputedStyle(el).outlineColor),
+    "rgb(0, 62, 96)",
+  );
+  assert(await inline.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  await inline.locator(".hlMode").selectOption("phrase");
+  await inline.locator(".hlTerm").fill("Al Morrah");
+  await inline.locator(".hlApply").click();
+  await p.waitForFunction(() =>
+    document.querySelector(".inlineCaption").textContent.includes("Al Morrah"),
+  );
+  assert.equal(await marks.count(), 1);
+  await inline.locator(".hlTerm").fill("notinthescan");
+  await inline.locator(".hlTerm").press("Enter");
+  await p.waitForFunction(() =>
+    document.querySelector(".inlineCaption").textContent.includes("لم نحدّد"),
+  );
+  assert.equal(await inline.locator(".pvMark").count(), 0);
+  assert(await inline.locator("img").isVisible());
+  await plainHeading("dialog[open]");
+  await inline.locator(".hlReset").click();
+  await marks.first().waitFor();
+  assert.equal(await marks.count(), 2);
+  assert.equal(await inline.locator(".hlMode").inputValue(), "auto");
+  assert(!(await inline.locator(".hlSingle").isChecked()));
+  await inline.locator(".zoom").click();
+  assert(await inline.locator(".inlineZoom").isVisible());
+  await inline.locator("summary").click();
   await p.click(".inlineTools .toggle");
   assert.equal(await marks.first().isVisible(), false);
   await p.click(".inlineTools .toggle");
@@ -164,6 +204,38 @@ try {
   await plainHeading("#pvScope");
   assert.equal(await p.locator("#pvInk .pvCurrent").count(), 2);
   assert.equal(await p.innerText("#pvCursor"), "1 / 1");
+  await p.click("#pvOptions summary");
+  assert.equal(await p.inputValue("#pvOptions .hlColor"), "cyan");
+  assert(
+    await p
+      .locator("#pvReader")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  );
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async () => {
+          throw Error("denied");
+        },
+      },
+    }),
+  );
+  await p.click("#pvCopy");
+  await p.locator("#pvCitation").waitFor();
+  const citation = await p.inputValue("#pvCitation");
+  assert.match(citation, /959/);
+  assert.match(citation, /Al Bu Shamis/);
+  assert.match(citation, /page\/n958/);
+  assert(!citation.includes(question));
+  await p.selectOption("#pvOptions .hlMode", "words");
+  await p.waitForFunction(
+    () => document.querySelector("#pvCursor").textContent === "1 / 4",
+  );
+  assert(await p.locator("#pvCitation").isHidden());
+  await p.press("#pvViewport", "Enter");
+  assert.equal(await p.innerText("#pvCursor"), "2 / 4");
+  await p.press("#pvViewport", "Shift+Enter");
+  assert.equal(await p.innerText("#pvCursor"), "1 / 4");
   await p.click("#pvClose");
   await p.click("#close");
   layout = bad;

@@ -2,8 +2,7 @@ import { addQdlReader } from "./qdl-reader.js";
 import "./source-preview.css";
 import { safe } from "./sources.js";
 import { textSource, archiveLink } from "./reader-links.js";
-import { addTextReader } from "./text-reader.js";
-import { markedExcerpt } from "./position-links.js";
+import { addTextReader, renderTextFile } from "./text-reader.js";
 import { publisherDownload } from "./local-ocr.js";
 import { fileKind } from "./file-media.js";
 import { archiveDownloads } from "./archive-downloads.js";
@@ -131,20 +130,11 @@ async function documentPreview({ kind, url }, stage, download, signal, labels) {
     new URL(url).pathname.split("/").pop() ||
     (pdf ? "document.pdf" : "document.txt");
   if (!pdf) {
-    const pre = element("pre");
+    const pane = element("div", "ocrVolume");
     const value = await blob.text();
     signal.throwIfAborted();
-    pre.innerHTML = markedExcerpt(value, labels);
-    pre.dir = "auto";
-    if (!signal.aborted) {
-      stage.replaceChildren(pre);
-      const first = pre.querySelector("mark");
-      if (first)
-        pre.scrollTop =
-          first.getBoundingClientRect().top -
-          pre.getBoundingClientRect().top -
-          pre.clientHeight / 3;
-    }
+    stage.replaceChildren(pane);
+    renderTextFile(pane, value, labels);
     return;
   }
   const page = new URL(url).hash.match(/^#page=\d{1,7}$/i)?.[0] || "";

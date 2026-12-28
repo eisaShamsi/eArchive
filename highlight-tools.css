@@ -1,0 +1,210 @@
+/* The same disclosure works in the wide preview and in the narrow
+   volume sidebar. Never apply the palette to titles or metadata. */
+details.hlTools {
+  display: block;
+  box-sizing: border-box;
+  background: #f5f9f7;
+  color: #103f38;
+  border: 1px solid #cbded6;
+  border-radius: 10px;
+  margin-block: 8px;
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+details.hlTools [hidden],
+details.hlTools[hidden] {
+  display: none !important;
+}
+details.hlTools > summary {
+  display: list-item;
+  cursor: pointer;
+  font-weight: 700;
+  color: #103f38;
+  background: transparent;
+  list-style: revert;
+  padding: 9px 12px;
+  margin: 0;
+}
+details.hlTools > summary::marker {
+  color: #257065;
+}
+.hlTools .hlFields,
+.hlTools .hlCustom {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  align-items: end;
+  padding: 4px 12px 8px;
+  gap: 8px 12px;
+}
+.hlTools .hlCustom {
+  display: flex;
+  flex-wrap: wrap;
+}
+.hlTools .hlCustom label {
+  flex: 1 1 140px;
+}
+.hlTools .hlFields label,
+.hlTools .hlCustom label {
+  color: #103f38;
+  font-size: 15px;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  text-align: start;
+}
+details.hlTools .hlFields label.hlCheck {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  color: #184d43;
+  cursor: pointer;
+  gap: 7px;
+}
+details.hlTools .hlCheck input {
+  appearance: auto;
+  margin: 0;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  accent-color: #0c4a40;
+}
+details.hlTools :is(select, input.hlTerm, button) {
+  font: inherit;
+  border: 1px solid #9eb8ac;
+  border-radius: 7px;
+  background: #fff;
+  color: #113d36;
+  padding: 5px 8px;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
+}
+details.hlTools select {
+  appearance: auto;
+  text-overflow: ellipsis;
+}
+details.hlTools button {
+  cursor: pointer;
+  width: auto;
+}
+details.hlTools .hlCustom .hlApply {
+  background: #0c4a40;
+  border-color: #0c4a40;
+  color: white;
+  padding-inline: 16px;
+}
+details.hlTools .hlCustom .hlApply:hover {
+  background: #175f52;
+  color: white;
+}
+details.hlTools button.hlReset {
+  margin: 0 12px 10px;
+  font-weight: 600;
+  max-width: calc(100% - 24px);
+}
+details.hlTools p.hlHelp {
+  margin: 1px 12px 9px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #425c54;
+  text-align: start;
+}
+details.hlTools :is(select, button, input, summary):focus-visible {
+  outline: 3px solid #166c75;
+  outline-offset: 1px;
+}
+:is(#pvReader, .inlinePage, .qdlReader, .ocrVolume, .pdfReader):has(
+  .hlTools[data-color="cyan"]
+) {
+  --hl-bg: #9ae9f4;
+  --hl-active: #42e1f6;
+  --hl-border: #075f77;
+  --hl-ring: #003e60;
+  --hl-scan: #22d3ee59;
+  --hl-focus: #28daffa6;
+}
+:is(#pvReader, .inlinePage, .qdlReader, .ocrVolume, .pdfReader):has(
+  .hlTools[data-color="high"]
+) {
+  --hl-bg: #ffef7d;
+  --hl-active: #fff200;
+  --hl-border: #111;
+  --hl-ring: #111;
+  --hl-scan: #fff20052;
+  --hl-focus: #fff20091;
+}
+:is(#pvReader, .inlinePage, .qdlReader):has(.hlTools)
+  :is(.inlineInk, #pvInk)
+  .pvMark {
+  background: var(--hl-scan, #ffce1b80);
+  border-color: var(--hl-border, #8b600d);
+}
+:is(#pvReader, .inlinePage, .qdlReader):has(.hlTools)
+  :is(.inlineInk, #pvInk)
+  .pvCurrent {
+  outline-color: var(--hl-ring, #a8440e);
+  background: var(--hl-focus, #ffbf1699);
+}
+:is(#pvReader, .inlinePage, .qdlReader):has(.hlTools[data-color="high"])
+  :is(.inlineInk, #pvInk)
+  .pvCurrent {
+  mix-blend-mode: normal;
+  outline-width: 3px;
+  box-shadow: 0 0 0 5px white;
+  background: transparent;
+}
+:is(#pvReader, .inlinePage, .qdlReader):has(.hlTools)
+  :is(.inlineInk, #pvInk)
+  .pvFragment {
+  border-style: dashed;
+}
+:is(#pvReader, .inlinePage, .qdlReader):has(.hlTools.hlOnly)
+  :is(.inlineInk, #pvInk)
+  .pvMark:not(.pvCurrent) {
+  display: none;
+}
+.ocrVolume:has(.hlTools) pre.ocrPaper:not(.ocrPlain) mark {
+  background: var(--hl-bg, #ffe193);
+  border-bottom-color: var(--hl-border, #965323);
+  color: #12241f;
+}
+.ocrVolume:has(.hlTools) pre.ocrPaper:not(.ocrPlain) mark[aria-current] {
+  background: var(--hl-active, #ffcf62);
+  outline-color: var(--hl-ring, #994614);
+}
+.ocrVolume:has(.hlTools.hlOnly) pre.ocrPaper mark:not([aria-current]) {
+  color: inherit;
+  background: transparent;
+  border-color: transparent;
+  outline: none;
+}
+.pdfReader:not(.pdfUnmarked):has(.hlTools) .pdfText mark {
+  background: var(--hl-bg, #ffe088);
+  box-shadow: 0 1px var(--hl-border, #905012);
+}
+.pdfReader:not(.pdfUnmarked):has(.hlTools) .pdfText mark.pdfCurrent {
+  background: var(--hl-active, #ffcc58);
+  box-shadow: 0 3px var(--hl-ring, #a8440e);
+}
+.pdfReader:not(.pdfUnmarked):has(.hlTools.hlOnly)
+  .pdfText
+  mark:not(.pdfCurrent) {
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 540px) {
+  .hlTools .hlFields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+    gap: 6px;
+  }
+}

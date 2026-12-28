@@ -144,3 +144,10 @@ dialog:has(.sourceStage) {
   display: block;
   position: absolute;
 }
+.inlinePage .inlineSheet.inlineZoom {
+  width: 210%;
+  max-width: none;
+}
+.inlinePage > .hlTools {
+  margin: 8px;
+}

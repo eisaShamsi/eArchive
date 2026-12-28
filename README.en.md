@@ -10,6 +10,17 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.12.0
+
+Open a result and expand **Highlight options** (خيارات التأشير) in the source preview or volume reader. A question such as “Where did the Al Bu Shamis tribe live?” stays intact above the result. The reader marks the corresponding name inside the source, including line-wrapped forms such as “Āl Bū Shāmis”. Select a single name variant or search within the source, then reset to the original terms.
+
+- **Automatic** recognizes common Arabic prefixes, including «والبحرين» for «البحرين». On scans with coordinates, if the words occur separately without a continuous phrase, the reader can show the individual words with dashed outlines.
+- **Contiguous phrase** requires adjacent words in order and accounts for diacritics. **Any word** lets you explore individual tokens. Separate hits do not establish that the entire phrase occurs.
+- Change the color or show only the current hit. The browser saves the color locally. Step between hits or jump by number in text and volume readers. Focus the volume image and press `Enter` for the next hit or `Shift + Enter` for the previous one.
+- Restrict a volume search to a range of images or draw a region on the page. **Copy position reference** includes the title, image number, folio when available, search label and source URL. Hit numbering is specific to the current search. Image numbers may differ from printed page numbers.
+
+Available controls depend on accessible text or coordinates aligned with the scan. If the PDF reader finds no match in a batch of 20 pages, press the navigation button again to continue. OCR may be inaccurate. Check the original before citing it. The source link remains available when a position cannot be verified.
+
 ## Version 1.11.0
 
 The engine identifies both subjects in questions such as “What impact did climate change have on agriculture?” It pairs labels in the same language and protects conjunctions inside quoted titles. The catalogue and [page search](https://earchive.ae/research.html) share 536 distinct labels for 60 research concepts across ten languages.

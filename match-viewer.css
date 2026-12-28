@@ -387,3 +387,36 @@ dialog.positionView {
   width: 100%;
   height: auto;
 }
+.pvPosition {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 12px 10px;
+  font-size: 14px;
+}
+#pvCitation {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #9eb8ac;
+  border-radius: 7px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 8rem;
+  padding: 8px;
+}
+#pvViewport:focus-visible {
+  outline: 3px solid #337565;
+  outline-offset: -3px;
+}
+.positionView #pvGo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.positionView #pvJump {
+  width: 6em;
+  flex: 1;
+}

@@ -2,6 +2,7 @@ import { addQdlReader } from "./qdl-reader.js";
 import { archiveDownloads } from "./archive-downloads.js";
 import { textSource } from "./reader-links.js";
 import { addTextReader } from "./text-reader.js";
+import { highlightTools } from "./highlight-tools.js";
 import { locate } from "./page-layout.js";
 import { layoutFor, paintMatch, aligned, region } from "./scan-marks.js";
 import { searchHeading } from "./position-links.js";
@@ -38,6 +39,7 @@ export async function openPositions(hit, originalGroups, query) {
      <button id="pvFit">الصفحة كاملة</button><button id="pvFocus">موضع البحث</button>
      <button id="pvMinus" aria-label="تصغير">−</button><button id="pvPlus" aria-label="تكبير">+</button><button id="pvToggle" aria-pressed="true">إخفاء التظليل</button>
     </div>
+    <div id="pvOptions"></div>
     <div class="pvLayout">
      <div class="pvCanvas">
       <div id="pvMessage" role="status"></div>
@@ -45,6 +47,11 @@ export async function openPositions(hit, originalGroups, query) {
        <div id="pvSheet"><img id="pvScan" draggable="false" referrerpolicy="no-referrer" alt="صورة من المصدر"><div id="pvInk"></div></div>
       </div>
       <p class="pvCaption" id="pvCaption" aria-live="polite"></p>
+      <div class="pvPosition">
+       <button type="button" id="pvCopy" disabled>نسخ مرجع الموضع</button>
+       <span id="pvCopied" aria-live="polite"></span>
+       <textarea id="pvCitation" dir="auto" readonly aria-label="مرجع الموضع للنسخ" hidden></textarea>
+      </div>
      </div>
      <div class="pvSide">
       <form id="pvFind">
@@ -57,7 +64,8 @@ export async function openPositions(hit, originalGroups, query) {
         <div class="pvRow"><input type="number" required min="1" id="pvFrom" aria-label="من الصورة"><span>–</span><input type="number" required min="1" id="pvTo" aria-label="إلى الصورة"><button type="submit">تطبيق</button></div>
        </div>
       </form>
-      <p id="pvStats"></p>
+      <p id="pvStats" role="status"></p>
+      <label id="pvGo" hidden>انتقل إلى الموضع <input id="pvJump" type="number" dir="ltr" min="1" inputmode="numeric"></label>
       <div id="pvList"></div>
      </div>
     </div>
@@ -117,10 +125,27 @@ export async function openPositions(hit, originalGroups, query) {
     zoom = 1,
     serial = 0,
     focusMode = "hit",
-    filter = groups;
+    filter = groups,
+    filtered = groups;
   const viewport = $("Viewport"),
     sheet = $("Sheet"),
     ink = $("Ink");
+  const tools = highlightTools({
+    labels: groups.flat(),
+    scan: true,
+    custom: false,
+    initialMode: /["«»“”]/u.test(query) ? "phrase" : "auto",
+    onChange: ({ selected, labels }) => {
+      filtered = selected ? [labels] : filter;
+      const current = scan?.page;
+      search(
+        current,
+        false,
+        current >= $("From").valueAsNumber && current <= $("To").valueAsNumber,
+      );
+    },
+  });
+  $("Options").append(tools.element);
   const note = $("Note");
   const downloadPage = $("DownloadPage");
   const showPageDownload = (page) => {
@@ -326,7 +351,40 @@ export async function openPositions(hit, originalGroups, query) {
       zoom * mult,
     );
   }
+  function clearReference() {
+    $("Copied").textContent = "";
+    $("Citation").hidden = true;
+    $("Citation").value = "";
+  }
+  $("Copy").onclick = async () => {
+    const found = hits[active];
+    if (!found || ink.hidden) return;
+    const ref = [
+      hit.volume.title,
+      pageLabel(found.page),
+      (found.split ? "كلمة منفردة" : "تسمية البحث") + " · " + found.label,
+      "الموضع " +
+        hits.slice(0, active + 1).filter((h) => h.page === found.page).length +
+        " في الصورة ضمن البحث الحالي",
+      found.page.url,
+    ].join("\n");
+    clearReference();
+    try {
+      await navigator.clipboard.writeText(ref);
+      if (hits[active] === found)
+        $("Copied").textContent = "نُسخ المرجع مع رابط الصفحة الأصلية.";
+    } catch {
+      if (hits[active] !== found) return;
+      $("Copied").textContent = "انسخ المرجع من الحقل.";
+      const field = $("Citation");
+      field.value = ref;
+      field.hidden = false;
+      field.focus();
+      field.select();
+    }
+  };
   function summary() {
+    clearReference();
     const f = hits[active],
       cap = $("Caption");
     cap.replaceChildren();
@@ -344,11 +402,15 @@ export async function openPositions(hit, originalGroups, query) {
         cap.append(" · تظهر أول 500 علامة والموضع المحدد.");
     } else
       cap.textContent = "لا يوجد موضع محدد على هذه الصورة ضمن النطاق الحالي.";
-    if (scan.partial) cap.append(" · التغطية مقتصرة على المقتطف المتاح.");
+    if (scan?.partial) cap.append(" · التغطية مقتصرة على المقتطف المتاح.");
     $("Cursor").textContent = active + 1 + " / " + number(hits.length);
+    $("Go").hidden = hits.length < 2;
+    $("Jump").max = hits.length;
+    $("Jump").value = f ? active + 1 : "";
     $("Next").disabled = !hits.length || active === hits.length - 1;
     $("Prev").disabled = active <= 0;
     $("Focus").disabled = !f;
+    $("Copy").disabled = !f || ink.hidden;
     const list = $("List");
     list.replaceChildren();
     const first = Math.max(0, Math.min(active - 3, hits.length - 10));
@@ -388,6 +450,7 @@ export async function openPositions(hit, originalGroups, query) {
       image.replaceWith(next);
       image = next;
       ink.hidden = true;
+      $("Copy").disabled = true;
       status.textContent = "جارٍ فتح صورة المصدر…";
       $("Draw").disabled = true;
       const fail = () => {
@@ -403,6 +466,7 @@ export async function openPositions(hit, originalGroups, query) {
         if (!aligned(next, page)) return fail();
         status.textContent = "";
         ink.hidden = false;
+        $("Copy").disabled = !hits[active];
         $("Draw").disabled = false;
       };
       next.src = page.image;
@@ -416,7 +480,7 @@ export async function openPositions(hit, originalGroups, query) {
   async function search(
     startPage = scan?.page || hit.page,
     keep = false,
-    initial = false,
+    stayOnPage = false,
   ) {
     const ticket = ++serial;
     const from = $("From").valueAsNumber,
@@ -427,7 +491,8 @@ export async function openPositions(hit, originalGroups, query) {
     }
     drawMode(false);
     try {
-      const next = await locate(book, filter, {
+      const next = await locate(book, filtered, {
+        mode: tools.mode,
         from,
         to,
         area: scope,
@@ -435,30 +500,43 @@ export async function openPositions(hit, originalGroups, query) {
       });
       if (signal.aborted || ticket !== serial) return;
       hits = next;
-      $("Names").textContent = filter.map((g) => g[0]).join(" + ");
+      $("Names").textContent = filtered.map((g) => g[0]).join(" + ");
       const shown = book.pages.filter(
         (p) =>
           p.page >= from && p.page <= to && (!scope || scope.page === p.page),
       );
-      const pages = new Set(hits.map((h) => h.page));
+      const pages = new Map();
+      let fragments = 0;
+      for (const hit of hits) {
+        pages.set(hit.page, (pages.get(hit.page) || 0) + 1);
+        if (hit.split) fragments++;
+      }
+      for (const [i, p] of book.pages.entries()) {
+        const n = pages.get(p);
+        const text = pageLabel(p) + (n ? " · " + number(n) + " موضع" : "");
+        if ($("Choose").options[i].text !== text)
+          $("Choose").options[i].text = text;
+      }
       $("Stats").textContent =
         "المواضع " +
         number(hits.length) +
         " · الصور المطابقة " +
         number(pages.size) +
         " من " +
-        number(shown.length);
+        number(shown.length) +
+        (fragments ? " · منها كلمات منفردة " + number(fragments) : "");
       const target = shown.find((p) => p.page === startPage);
       const same = findIndex(target);
-      // A clicked result must not silently open a different image.
-      if (initial && (!target || same < 0)) {
+      // Keep the clicked image visible even if a new filter excludes its hits.
+      if (stayOnPage && (!target || same < 0)) {
         if (target) navigate(-1, target);
         else {
           link.href = hit.url;
           $("Reader").hidden = true;
         }
-        msg.textContent =
-          "تعذّر تحديد موضع مطابق على هذه الصورة. تحقّق من الأصل أو جرّب صيغة أخرى.";
+        msg.textContent = hits.length
+          ? "لا مطابقة بهذه الخيارات على الصورة المحددة. اختر موضعًا من القائمة لعرضه في صورة أخرى."
+          : "تعذّر تحديد موضع مطابق على هذه الصورة. تحقّق من الأصل أو جرّب صيغة أخرى.";
         if (!target) withoutPositions("لم تتوفر إحداثيات للصورة المطلوبة.");
         return;
       }
@@ -476,8 +554,13 @@ export async function openPositions(hit, originalGroups, query) {
         msg.textContent =
           "لم تظهر مطابقة ضمن النطاق المحدد. وسّع النطاق أو غيّر العبارة.";
     } catch (err) {
-      if (!signal.aborted)
-        msg.textContent = "تعذّر مطابقة الإحداثيات. يمكنك فتح الأصل.";
+      if (signal.aborted || ticket !== serial) return;
+      hits = [];
+      active = -1;
+      ink.replaceChildren();
+      $("Stats").textContent = "";
+      if (scan) summary();
+      msg.textContent = "تعذّر مطابقة الإحداثيات. يمكنك فتح الأصل.";
     }
   }
   function point(e) {
@@ -534,6 +617,27 @@ export async function openPositions(hit, originalGroups, query) {
   $("Focus").onclick = focus;
   $("Prev").onclick = () => navigate(active - 1);
   $("Next").onclick = () => navigate(active + 1);
+  const jump = $("Jump");
+  jump.onchange = () => {
+    const index = jump.valueAsNumber - 1;
+    if (Number.isInteger(index) && hits[index]) navigate(index);
+    else jump.value = active < 0 ? "" : active + 1;
+  };
+  jump.onkeydown = (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    e.stopPropagation();
+    jump.blur();
+  };
+  // Keyboard navigation is local to the focused page, never the search box.
+  viewport.onkeydown = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.key !== "Enter") return;
+    e.preventDefault();
+    $(e.shiftKey ? "Prev" : "Next").click();
+  };
+  viewport.setAttribute("aria-keyshortcuts", "Enter Shift+Enter");
+  viewport.title =
+    "انتقال إلى الموضع التالي بمفتاح Enter وإلى السابق بمفتاح Shift + Enter";
   $("Minus").onclick = () => adjust(0.7);
   $("Plus").onclick = () => adjust(1.4);
   $("Toggle").onclick = () => {
@@ -557,7 +661,9 @@ export async function openPositions(hit, originalGroups, query) {
     $("To").value = book.pages.at(-1).page;
   }
   $("Reset").onclick = () => {
-    filter = groups;
+    filter = filtered = groups;
+    tools.setLabels(groups.flat());
+    tools.reset(false);
     $("Scope").innerHTML = searchHeading(query);
     $("Query").value = "";
     resetScope();
@@ -581,7 +687,10 @@ export async function openPositions(hit, originalGroups, query) {
         (+$("From").value !== scope.page || +$("To").value !== scope.page)
       )
         scope = null;
-      filter = next;
+      filter = filtered = next;
+      if (/["«»“”]/u.test(q))
+        tools.element.querySelector(".hlMode").value = "phrase";
+      tools.setLabels(filter.flat());
       $("Scope").innerHTML = searchHeading(q || query);
       search();
     } catch {

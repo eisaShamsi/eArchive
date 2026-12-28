@@ -1,4 +1,5 @@
 import { fold } from "./catalogue-text.js";
+import { highlightTools } from "./highlight-tools.js";
 import { locate } from "./page-layout.js";
 import { aligned, paintMatch } from "./scan-marks.js";
 import { boundedText } from "./text-reader.js";
@@ -163,10 +164,11 @@ export function addQdlReader(host, url, labels = [], signal) {
   list.setAttribute("aria-label", "رقم الصورة");
   nav.append(prev, list, next);
   const tools = el("div", null, "ocrTools");
-  const jump = el("button", "الموضع التالي"),
+  const previous = el("button", "الموضع السابق"),
+    jump = el("button", "الموضع التالي"),
     toggle = el("button", "إخفاء التأشير");
   const zoom = el("button", "تكبير الصورة");
-  tools.append(jump, toggle, zoom);
+  tools.append(previous, jump, toggle, zoom);
   const viewport = el("div", null, "qdlViewport");
   viewport.dir = "ltr";
   viewport.tabIndex = 0;
@@ -189,13 +191,27 @@ export function addQdlReader(host, url, labels = [], signal) {
   host.append(button, pane, link);
   pane.hidden = nav.hidden = tools.hidden = viewport.hidden = true;
   button.setAttribute("aria-expanded", "false");
-  let pages, controller;
+  let pages, controller, find;
+  const options = labels.length
+    ? highlightTools({
+        labels,
+        scan: true,
+        initialMode: "phrase",
+        onChange: () => find?.(),
+      })
+    : null;
+  if (options) {
+    options.element.hidden = true;
+    tools.before(options.element);
+  }
   signal?.addEventListener("abort", () => controller?.abort(), { once: true });
 
   // Nothing is fetched until the reader opens. Only the displayed page
   // is requested, and search terms and variants never leave the device.
   async function show(index) {
     controller?.abort();
+    find = null;
+    if (options) options.element.hidden = true;
     const request = (controller = new AbortController());
     const limited = AbortSignal.any([
       request.signal,
@@ -248,7 +264,7 @@ export function addQdlReader(host, url, labels = [], signal) {
       sheet.append(img, ink);
       viewport.hidden = tools.hidden = false;
       viewport.scrollTop = viewport.scrollLeft = 0;
-      jump.hidden = toggle.hidden = true;
+      previous.hidden = jump.hidden = toggle.hidden = true;
       status.textContent = labels.length
         ? "جارٍ مطابقة الكلمات داخل الصورة…"
         : "";
@@ -264,19 +280,21 @@ export function addQdlReader(host, url, labels = [], signal) {
         pages: [page],
         lookup: async (terms) => new Map(terms.map((t) => [t, t])),
       };
-      const hits = (
-        await locate(book, [labels], { signal: request.signal })
-      ).filter((hit) => !hit.split);
-      request.signal.throwIfAborted();
-      if (!hits.length) {
-        status.textContent =
-          "لم نطابق عبارة البحث أو بدائلها في نص هذه الصورة. قد يخطئ التعرّف الضوئي على الكلمات.";
-        return;
-      }
-      let active = 0;
+      let active = 0,
+        hits = [],
+        ticket = 0;
       function draw() {
         ink.replaceChildren();
-        hits.forEach((hit, i) => paintMatch(ink, hit, i === active));
+        if (!hits.length) {
+          status.textContent =
+            "لم نطابق التسمية بهذه الخيارات في الصورة. جرّب صيغة أخرى أو راجع الأصل.";
+          previous.hidden = jump.hidden = toggle.hidden = true;
+          return;
+        }
+        toggle.hidden = false;
+        for (const h of hits.slice(0, 500))
+          if (h !== hits[active]) paintMatch(ink, h, false);
+        paintMatch(ink, hits[active], true);
         const rect = hits[active].box;
         viewport.scrollTop =
           ((rect.y + rect.height / 2) * sheet.clientHeight) / page.h -
@@ -289,11 +307,19 @@ export function addQdlReader(host, url, labels = [], signal) {
           (active + 1) +
           " من " +
           hits.length +
-          " في هذه الصورة. تحقّق من الأصل.";
-        jump.hidden = ink.hidden || hits.length < 2;
+          " في هذه الصورة · " +
+          (hits[active].split ? "كلمة منفردة · " : "") +
+          hits[active].label +
+          ". تحقّق من الأصل.";
+        previous.hidden = jump.hidden = ink.hidden || hits.length < 2;
+        toggle.setAttribute("aria-pressed", String(!ink.hidden));
         toggle.textContent = ink.hidden ? "إظهار التأشير" : "إخفاء التأشير";
       }
-      ink.hidden = toggle.hidden = false;
+      options.element.hidden = false;
+      previous.onclick = () => {
+        active = (active + hits.length - 1) % hits.length;
+        draw();
+      };
       jump.onclick = () => {
         active = (active + 1) % hits.length;
         draw();
@@ -302,7 +328,25 @@ export function addQdlReader(host, url, labels = [], signal) {
         ink.hidden = !ink.hidden;
         draw();
       };
-      draw();
+      find = async () => {
+        const current = ++ticket;
+        ink.replaceChildren();
+        previous.hidden = jump.hidden = toggle.hidden = true;
+        try {
+          const found = await locate(book, [options.labels], {
+            mode: options.mode,
+            signal: request.signal,
+          });
+          if (request.signal.aborted || current !== ticket) return;
+          hits = found;
+          active = 0;
+          draw();
+        } catch {
+          if (!request.signal.aborted && current === ticket)
+            status.textContent = "تعذّرت مطابقة النص مع الصورة. جرّب صيغة أخرى.";
+        }
+      };
+      await find();
     } catch {
       if (!request.signal.aborted) {
         request.abort();

@@ -139,6 +139,20 @@ try {
   const groups = scan.groups.map((g) => [g.term, ...g.aliases]);
   assert.deepEqual(groups, [labels]);
   assert.equal(scan.hit.page, 2);
+  const paired = attachSourceViewer(
+    { querySelector: () => null },
+    { ...record, fullTextQuery: "climate change agriculture" },
+    true,
+    "كيف أثّر تغير المناخ على الزراعة؟",
+    [
+      { term: "تغير المناخ", aliases: ["climate change"] },
+      { term: "الزراعة", aliases: ["agriculture"], paired: true },
+    ],
+  );
+  assert.deepEqual(
+    paired.groups.map((g) => g.term),
+    ["climate change", "agriculture"],
+  );
   const found = await locate(
     sample(
       [row("muscat", 10, 5, 50)],
@@ -245,6 +259,105 @@ assert.match(
   markedExcerpt("<b>حِصْن بهلاء</b>", ["حصن بهلاء"]),
   /^&lt;b&gt;<mark[^>]*>حِصْن بهلاء<\/mark>&lt;\/b&gt;$/,
 );
+// A phrase is a contiguous spatial match. Asking for individual words
+// is explicit and works even when the other words never occur in the book.
+const phrase = { mode: "phrase" };
+const words = { mode: "words" };
+assert.deepEqual(await locate(book, [["north sea"]], phrase), []);
+assert.deepEqual(
+  (await locate(book, query, phrase)).map((h) => h.page.page),
+  [1],
+);
+assert.deepEqual(await locate(book, [["North missing"]]), []);
+const partial = await locate(book, [["North missing"]], words);
+assert.deepEqual(
+  partial.map((h) => [h.label, h.split, h.box.x]),
+  [["north", true, 10]],
+);
+assert.deepEqual(
+  await locate(book, [["North missing"]], { ...words, area }),
+  [],
+);
+assert.deepEqual(
+  await locate(book, [["North missing"], ["absent"]], words),
+  [],
+);
+assert.deepEqual(
+  (await locate(book, [["North missing", "north"]], words)).map((h) => h.split),
+  [undefined],
+);
+assert.deepEqual(await locate(sample(latin, arabic), names, phrase), wrapped);
+assert.ok(
+  (await locate(sample(latin, arabic), names, words)).every((h) => h.split),
+);
+assert.deepEqual(await locate(glyphs, [["中國"]], words), chinese);
+assert.deepEqual(await locate(glyphs, [["中國人"]], words), []);
+assert.deepEqual(await locate(glyphs, [["中 國 人"]], words), []);
+
+// Adjacent Arabic conjunctions and prepositions are a single OCR token.
+// Keep the original coordinates and distinguish these from lexical stems.
+const prefixed = sample([
+  row("والبحرين", 130, 10, 54, true),
+  row("بالبحرين", 80, 10, 45),
+  row("للبحرين", 30, 10, 42),
+  row("البحريني", 130, 27, 52, true),
+  row("مواطن", 74, 27, 48),
+  row("وال", 145, 47, 26, true),
+  row("بوشامس", 75, 47, 65),
+]);
+assert.deepEqual(
+  (await locate(prefixed, [["البحرين"]])).map((h) => h.label).sort(),
+  ["والبحرين", "بالبحرين", "للبحرين"].sort(),
+);
+assert.deepEqual(await locate(prefixed, [["البحرين"]], phrase), []);
+assert.deepEqual(await locate(prefixed, [["واطن"]]), []);
+assert.deepEqual(
+  (await locate(prefixed, [["آل بوشامس"]])).map((h) => h.box),
+  [{ x: 75, y: 47, width: 96, height: 12 }],
+);
+assert.deepEqual(await locate(prefixed, [["آل بوشامس"]], phrase), []);
+
+// Independent subjects still require separate evidence on this page. A
+// label nested inside another may not double as a second occurrence.
+const ny = [row("new", 10, 20, 20), row("york", 32, 20, 22)];
+const cityNames = [["New York"], ["York"]];
+for (const mode of ["auto", "phrase"]) {
+  assert.deepEqual(await locate(sample(ny), cityNames, { mode }), []);
+  assert.deepEqual(
+    (
+      await locate(sample([...ny, row("york", 64, 20, 28)]), cityNames, {
+        mode,
+      })
+    ).map((h) => [h.group, h.box.x]),
+    [
+      [0, 10],
+      [1, 64],
+    ],
+  );
+}
+// Almost touching consecutive baselines with no line-start flag.
+const adjacentLines = sample([ny[0], { ...ny[1], y: 31 }]);
+assert.deepEqual(await locate(adjacentLines, [["New York"]], phrase), []);
+const separateWords = await locate(adjacentLines, [["New York"]]);
+assert.equal(separateWords.length, 2);
+assert.ok(separateWords.every((h) => h.split));
+const shared = [["New York"], ["York City"]];
+assert.deepEqual(await locate(sample([ny[1]]), shared, words), []);
+const repeated = [["York"], ["York"], ["York"]];
+assert.deepEqual(
+  await locate(sample([ny[1], row("york", 66, 20, 22)]), repeated),
+  [],
+);
+assert.equal(
+  (
+    await locate(
+      sample([ny[1], row("york", 66, 20, 22), row("york", 104, 20, 22)]),
+      repeated,
+    )
+  ).length,
+  3,
+);
+
 const restore = globalThis.fetch;
 const external =
   "https://raw.githubusercontent.com/eisaShamsi/eArchive/layout-index/";
@@ -284,9 +397,25 @@ try {
       { x: 3228, y: 665, width: 221, height: 66 },
       { x: 787, y: 800, width: 292, height: 66 },
     ]);
+    const exactOccurrence = await locate(gazetteer, names, {
+      ...phrase,
+      from: 959,
+      to: 959,
+    });
+    assert.deepEqual(exactOccurrence, occurrences);
     for (const test of tests) {
       const volume = sources.volumes.find((v) => v.id === test.volume);
       const item = await loadBook(volume, signal);
+      if (test.id === "D04") {
+        // Futuh al-Buldan, 1319 AH. Attached prepositions have their own
+        // complete boxes in this edition. Leave them out in phrase mode.
+        const strict = await locate(item, [["البحرين"]], phrase);
+        const auto = await locate(item, [["البحرين"]]);
+        assert.equal(strict.length, 11);
+        assert.equal(auto.length, 16);
+        assert.equal(auto.filter((h) => h.label === "بالبحرين").length, 4);
+        assert.equal(auto.filter((h) => h.label === "والبحرين").length, 1);
+      }
       const page = test.page + 1;
       const matches = await locate(
         item,
