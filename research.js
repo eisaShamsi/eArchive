@@ -61,6 +61,8 @@ const cite = {
 };
 export function supports(kind, scope, work) {
   if (work || scope === "translations") return kind === "library";
+  if (scope === "genealogy" && ["agda", "british", "qdl"].includes(kind))
+    return true;
   if (kind === "community")
     return ["all", "community", "newspaper", "magazine", "journal"].includes(
       scope,

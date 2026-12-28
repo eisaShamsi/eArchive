@@ -1,3 +1,4 @@
+import { familyResults } from "./genealogy.js";
 import baseline from "./progress.json" with { type: "json" };
 import { communitySearch } from "./community.js";
 import { fold, libraryWords, preparedRows } from "./catalogue-text.js";
@@ -299,6 +300,20 @@ function record(kind, row, lang) {
 const manuscript =
   /(?:\b(?:mss?|manuscripts?|handschrift|codex|manuscrits?|manuscrito|manoscritto)\b|مخطوط|قسم المخطوطات|département des manuscrits)/i;
 async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
+  const family = scope === "genealogy";
+  if (family && !["international", "agda", "british"].includes(kind))
+    return { rows: [] };
+  const familyCollections =
+    family && kind === "international"
+      ? new Set(
+          Object.keys(collections).filter(
+            (id) =>
+              collections[id][2] === "genealogy" &&
+              (!options.allowed || options.allowed.has(id)),
+          ),
+        )
+      : null;
+  if (familyCollections && !familyCollections.size) return { rows: [] };
   // Avoid normalizing the entire international catalogue for one named collection.
   const selected =
     kind === "international" && options.allowed?.size === 1
@@ -352,9 +367,11 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
         return value.blocks
           ? preparedRows(
               value,
-              tokens,
+              // Family spelling variants and material cues may not be in
+              // the block vocabulary. Only open the selected family collections.
+              familyCollections ? [""] : tokens,
               alternate,
-              options.allowed,
+              familyCollections || options.allowed,
               signal,
               options,
             )
@@ -369,6 +386,26 @@ async function lookup(kind, text, page, scope, lang, signal, cursor, options) {
     index = valid.length === 1 ? valid[0] : valid[0].concat(valid[1]);
   }
   signal.throwIfAborted();
+  if (family) {
+    const records = [];
+    if (!cursor)
+      for (const { row } of index) {
+        if (familyCollections && !familyCollections.has(row[0])) continue;
+
+        const b = record(kind, row, lang);
+        if (familyCollections) {
+          b.reference = row[1];
+          if (/^[0-9]{4}_census$/.test(row[0])) b.familyKind = "census";
+          if (row[0] === "ontariovitalstats") b.summary = "Ontario · أونتاريو";
+        } else {
+          b.familyKind = "mention";
+          if (kind === "british" || row[6] === "file") b.format = "genealogy";
+          b.dateRange = b.publisher;
+        }
+        records.push(b);
+      }
+    return { ...familyResults(records, text, options, cursor), partial };
+  }
   const hits =
     cursor ||
     index.filter(
@@ -473,7 +510,7 @@ export async function federatedSearch(engine, text, signal, options) {
   if (localKinds.includes(kind))
     return lookup(kind, text, page, scope, lang, signal, engine.cursor, {
       ...options,
-      lookups: engine.lookups,
+      lookups: engine.lookups || options.lookups,
     });
   if (kind === "gulfText") {
     const result = await request(

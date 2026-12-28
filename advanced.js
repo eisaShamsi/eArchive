@@ -1,3 +1,4 @@
+import { familyFields, familyTypes } from "./family-query.js";
 const digit = (s) =>
   String(s ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const fold = (s) =>
@@ -70,6 +71,7 @@ export const ranges = {
   literature: "الموضوع في الكتب والمراجع والدراسات",
 };
 export const fields = [
+  ...familyFields,
   "from",
   "to",
   "author",
@@ -89,6 +91,8 @@ export function readFilters(input) {
         0,
         ["synonyms", "focus"].includes(k) ? 700 : k === "subject" ? 240 : 120,
       );
+    if (k === "familyMode" && v !== "exact") continue;
+    if (k === "familyType" && !Object.hasOwn(familyTypes, v)) continue;
     if (k === "within" && !Object.hasOwn(ranges, v)) continue;
     if (v && (!["from", "to"].includes(k) || (/^\d{1,4}$/.test(v) && +v > 0)))
       state[k] = v;
@@ -143,6 +147,9 @@ export function matches(b, { language, from, to, author, publisher, title }) {
 }
 export function describe(f = {}) {
   return [
+    f.familyType && familyTypes[f.familyType],
+    f.familyPlace && "المكان «" + f.familyPlace + "»",
+    f.familyMode && "عبارة متطابقة",
     f.within && ranges[f.within],
     f.synonyms && "تسميات بديلة «" + f.synonyms + "»",
     f.focus && "محور البحث «" + f.focus + "»",

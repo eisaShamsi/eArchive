@@ -1,3 +1,4 @@
+import { familyCatalogue, familyMatcher, familyKind } from "./genealogy.js";
 import { catalogueRequest } from "./catalogue-request.js";
 import { serviceAd } from "./service-ads.js";
 import { classifyFile } from "./file-media.js";
@@ -118,6 +119,9 @@ export function normalize(x) {
     author,
     code,
     format,
+    ...(format === "genealogy" || x.familyKind === "mention"
+      ? { familyKind: familyKind(x) }
+      : {}),
     condition: used ? "used" : "",
     category:
       (x.format === "image" ? "صورة" : clean(x.category)) ||
@@ -141,6 +145,7 @@ export function normalize(x) {
     excerpt: clean(x.excerpt),
     alternate: clean(x.alternate),
     repository: clean(x.repository),
+    ...(x.reference ? { reference: clean(x.reference) } : {}),
     matchedPage:
       Number.isSafeInteger(x.matchedPage) && x.matchedPage > 0
         ? x.matchedPage
@@ -154,6 +159,16 @@ export function normalize(x) {
 }
 export async function search(engine, query, signal, key, options) {
   const { page, scope, work, country } = options;
+  if (engine.kind === "genealogyIndex") {
+    const { rows, more, cursor } = await familyCatalogue(
+      engine.providers,
+      query,
+      options,
+      engine.cursor,
+    );
+    signal.throwIfAborted();
+    return { items: rows.map(normalize).filter(Boolean), more, cursor };
+  }
   if (Object.hasOwn(mediaEngines, engine.kind)) {
     const { rows, more } = await mediaSearch(
       engine.kind,
@@ -392,6 +407,10 @@ export async function search(engine, query, signal, key, options) {
     rows.length > 0 &&
     page * 20 < total &&
     !["apple", "json"].includes(engine.kind);
+  if (scope === "genealogy" && engine.kind === "archive") {
+    const score = familyMatcher(query, options);
+    rows = rows.filter((row) => score(row) >= 0);
+  }
   const source =
     engine.kind === "apple"
       ? engine.name + " · " + country.toUpperCase()

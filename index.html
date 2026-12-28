@@ -92,12 +92,26 @@
               aria-label="البحث"
             /><button>بحث</button>
           </form>
+          <div id="familyFilters" class="scopeBar" hidden>
+            <select id="familyType" aria-label="نوع مصدر الأنساب">
+              <option value="">كل مصادر الأنساب</option>
+            </select>
+            <input id="familyPlace" type="text" form="searchForm" dir="auto" maxlength="120" aria-label="مكان ورود الاسم" placeholder="المكان في السجل (اختياري)" />
+            <select id="familyMode" aria-label="مطابقة الاسم">
+              <option value="">الاسم وصيغه البديلة</option>
+              <option value="exact">عبارة متطابقة</option>
+            </select>
+          </div>
           <div id="popular">
             <span>جرّب البحث عن</span>
             <button id="used" hidden>كتب مستعملة</button>
           </div>
           <details id="familySources" hidden>
             <summary>مصادر الأنساب وأشجار العائلات</summary>
+            <strong>المشجّرات والوثائق الخليجية</strong>
+            <a translate="no" dir="ltr" target="_blank" rel="noopener noreferrer" href="https://www.qdl.qa/en/archive/81055/vdc_100023876399.0x000016">Qatar Digital Library</a>
+            <a translate="no" dir="ltr" target="_blank" rel="noopener noreferrer" href="https://agda.ae/ar/archives">AGDA</a>
+            <a translate="no" dir="ltr" target="_blank" rel="noopener noreferrer" href="https://searcharchives.bl.uk/">British Library</a>
             <strong>سجلات التعداد والمواليد والزواج والوفيات</strong>
             <a translate="no" dir="ltr" target="_blank" rel="noopener noreferrer" href="https://www.archives.gov/research/census">US National Archives</a>
             <a translate="no" dir="ltr" target="_blank" rel="noopener noreferrer" href="https://www.digitalarkivet.no/en/">Digitalarkivet</a>
@@ -258,6 +272,7 @@
       </div>
       <section hidden id="meaning" aria-label="تفسير عبارة البحث"></section>
       <div id="online" role="status"></div>
+      <div id="resultCrossCheck" hidden></div>
       <div id="grid"></div>
       <button hidden id="more">عرض المزيد</button>
       <section id="journeys" aria-labelledby="journeysTitle" hidden>

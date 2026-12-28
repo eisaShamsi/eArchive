@@ -1,3 +1,13 @@
+import { renderCrossCheck } from "./cross-check.js";
+import "./cross-check.css";
+import {
+  familyFields,
+  familyRequest,
+  familyTypes,
+  familySpellings,
+} from "./family-query.js";
+import { familyMatcher, familyLabel } from "./genealogy.js";
+import { authorityFor } from "./name-authority.js";
 import { setupUILanguage, ui } from "./ui-language.js";
 import { pausedUntil } from "./catalogue-request.js";
 import { buildLabel } from "./build-info.js";
@@ -349,6 +359,7 @@ async function loadInventory() {
 for (const [id, label] of Object.entries(ranges))
   $("#within").add(new Option(label, id));
 let reading = null,
+  family = null,
   meaning = null,
   detecting = false;
 const meaningFields = ["subject", "synonyms", "focus"];
@@ -472,6 +483,23 @@ function applyMeaning(info) {
     };
   }
 }
+async function prepareFamily(record) {
+  const run = (controller = new AbortController());
+  detecting = updating = true;
+  const subject = family.subject || q;
+  const stop = setTimeout(() => run.abort("timeout"), 3500);
+  const info =
+    family.exact || family.browse
+      ? null
+      : await authorityFor(subject, run.signal).catch(() => null);
+  clearTimeout(stop);
+  if (controller !== run) return;
+  detecting = updating = false;
+  meaning = { subject, aliases: [], focus: [], exact: family.exact, ...info };
+  if (reading) reading.names = [...new Set([subject, ...meaning.aliases])];
+  online(record);
+  render();
+}
 async function prepare(record) {
   const run = (controller = new AbortController());
   detecting = true;
@@ -512,6 +540,8 @@ let advanced = {},
   loaded = [];
 const scopeMenu = $("#scope"),
   languageMenu = $("#language");
+for (const [value, label] of Object.entries(familyTypes))
+  $("#familyType").add(new Option(label, value));
 scopeMenu.innerHTML = Object.entries(scopes)
   .map(([k, v]) => `<option value="${k}">${v}</option>`)
   .join("");
@@ -572,13 +602,17 @@ const examples = {
 };
 function syncDomains() {
   const kind = scopeMenu.value;
-  $("#familySources").hidden = kind !== "genealogy";
+  $("#familySources").hidden = $("#familyFilters").hidden =
+    kind !== "genealogy";
+  if (kind !== "genealogy") for (const k of familyFields) $("#" + k).value = "";
   $("#searchForm input").placeholder =
-    kind === "community"
-      ? "اسم أو مدينة أو مناسبة… اتركه فارغًا لعرض الأخبار"
-      : kind === "webhistory"
-        ? "عنوان موقع مثل uae.gov.ae أو كلمات من عنوان مجموعة"
-        : "عنوان، مؤلف، موضوع أو رقم مرجعي…";
+    kind === "genealogy"
+      ? "اسم شخص أو عائلة أو قبيلة أو رقم مرجعي…"
+      : kind === "community"
+        ? "اسم أو مدينة أو مناسبة… اتركه فارغًا لعرض الأخبار"
+        : kind === "webhistory"
+          ? "عنوان موقع مثل uae.gov.ae أو كلمات من عنوان مجموعة"
+          : "عنوان، مؤلف، موضوع أو رقم مرجعي…";
   const used = $("#used");
   used.hidden = kind !== "book";
   document
@@ -761,9 +795,20 @@ async function online(previous, mode = "initial") {
           );
   if (!q) return;
   const requestPlan = reading;
+  const familyOptions = family && {
+    ...advanced,
+    language,
+    familyRequest: family,
+    lookups: meaning?.aliases || reading?.names || [],
+  };
+  const nameMentions =
+    family &&
+    !family.browse &&
+    (!(advanced.familyType || family.type) ||
+      advanced.familyType === "mention");
   // A saved page is searchable even if the live catalogue is unavailable.
   // Derive access from the enabled providers after applying archive filters.
-  if (!append && ["all", "records"].includes(scope)) {
+  if (!append && (["all", "records"].includes(scope) || nameMentions)) {
     const providers = engines
       .filter((e) => ["agda", "qdl"].includes(e.kind))
       .map((e) => e.kind);
@@ -774,6 +819,29 @@ async function online(previous, mode = "initial") {
         providers,
         page: 1,
       });
+  }
+  if (!append && family) {
+    const providers = engines
+      .filter((e) => ["archive", "qdl", "agda", "british"].includes(e.kind))
+      .map((e) => e.kind);
+    // QDL has a reviewed local selection. Do not issue a general catalogue
+    // query under a family-specific material filter.
+    engines = engines.filter(
+      (e) =>
+        e.kind !== "qdl" &&
+        (nameMentions || !["agda", "british"].includes(e.kind)),
+    );
+    if (providers.length && advanced.familyType !== "mention")
+      engines.unshift({
+        kind: "genealogyIndex",
+        providers,
+        name: "مشجّرات ومصادر الأنساب العربية والخليجية",
+        page: 1,
+      });
+    if (advanced.familyType === "mention")
+      engines = engines.filter((e) =>
+        ["agda", "british", "gulfPages"].includes(e.kind),
+      );
   }
   if (!append)
     engines = readingEngines(
@@ -827,6 +895,7 @@ async function online(previous, mode = "initial") {
   if (!navigator.onLine && !previous)
     engines = engines.filter(
       (e) =>
+        e.kind === "genealogyIndex" ||
         e.kind === "gulfPages" ||
         localKinds.includes(e.kind) ||
         ["reading", "bibliography"].includes(e.kind),
@@ -859,17 +928,33 @@ async function online(previous, mode = "initial") {
   message = retry
     ? "جارٍ إعادة المحاولة للطلبات المتعثّرة…"
     : "جارٍ البحث في الفهارس والمصادر المفعّلة…";
-  const accept = (items, kind) =>
-    requestPlan
+  const accept = (items, kind) => {
+    if (familyOptions && kind === "gulfPages") {
+      items = items.map((b) => ({ ...b, familyKind: "mention" }));
+      if (familyOptions.familyPlace) {
+        const place = familyMatcher("", {
+          ...familyOptions,
+          familyRequest: { browse: true },
+        });
+        items = items.filter((b) => place(b) >= 0);
+      }
+    }
+    return requestPlan
       ? items.map((b) => qualify(b, requestPlan, kind)).filter(Boolean)
       : intent
         ? items.filter((b) => Number.isFinite(intentRank(b, intent)))
         : items;
+  };
   // Display verified excerpts before the first network round trip. Replace
   // them with the positional results for the same files once loaded.
   const local =
     !previous && !append && engines.find((e) => e.kind === "gulfPages");
-  const names = requestPlan?.names || intent?.names || [query];
+  const names = requestPlan?.names ||
+    intent?.names || [
+      query,
+      ...(family ? meaning?.aliases || [] : []),
+      ...(family && !family.exact ? familySpellings(query) : []),
+    ];
   if (local) {
     provisionalPages = accept(
       searchPages(local.providers, names, { ...advanced, language }).items,
@@ -940,6 +1025,7 @@ async function online(previous, mode = "initial") {
                   work,
                   language,
                   ...advanced,
+                  ...familyOptions,
                   questionFocus:
                     !meaning?.manual && !meaning?.exact
                       ? meaning?.questionFocus
@@ -1060,6 +1146,19 @@ function go(
   const config = record || options;
   includeRelated = false;
   scope = config.scope || "all";
+  const parsed =
+    p === "نتائج البحث" && !config.work && !used && familyRequest(query);
+  if (
+    scope === "all" &&
+    !new URLSearchParams(location.search).has("check") &&
+    parsed.type &&
+    !record &&
+    !config.advanced?.within &&
+    !config.advanced?.archives &&
+    !config.advanced?.countries
+  )
+    scope = "genealogy";
+  family = scope === "genealogy" && parsed ? parsed : null;
   if (scope === "all" && /^اخبار المجتمع(?: |$)/.test(foldIntent(query)))
     scope = "community";
   work = config.work || "";
@@ -1067,9 +1166,16 @@ function go(
   scopeMenu.value = scope;
   syncDomains();
   advanced = readFilters(config.advanced || {});
+  if (!family) for (const k of familyFields) delete advanced[k];
+  if (family?.type && !advanced.familyType && !advanced.subject)
+    advanced.familyType = family.type;
+  if (family && advanced.subject) family = { subject: advanced.subject };
+  if (family && advanced.familyMode === "exact") family.exact = true;
   worksOnly = false;
   if (!options.submitted || query !== q) {
     inferred = {};
+    if (family?.type && !config.advanced?.familyType)
+      inferred.familyType = family.type;
     const request =
       !record && !work && p === "نتائج البحث" && literatureRequest(query);
     if (request?.language && !language)
@@ -1083,7 +1189,7 @@ function go(
   targets.restore(advanced);
   for (const key of fields) $("#" + key).value = advanced[key] || "";
   $("#filterError").textContent = "";
-  expand(Object.keys(advanced).length > 0);
+  expand(Object.keys(advanced).some((k) => !familyFields.includes(k)));
   showLanguage(language);
   sourceFilter = "";
   archiveStatus = new Map();
@@ -1110,9 +1216,16 @@ function go(
   message = "";
   page = p;
   q = query;
-  reading = page === "نتائج البحث" && !work ? readingPlan(q, advanced) : null;
+  reading =
+    page === "نتائج البحث" && !work && (!family || advanced.within)
+      ? readingPlan(family?.subject || q, advanced)
+      : null;
   intent =
-    page === "نتائج البحث" && scope !== "community" && !work && !reading
+    !family &&
+    page === "نتائج البحث" &&
+    scope !== "community" &&
+    !work &&
+    !reading
       ? searchIntent(q)
       : null;
   input.value = query;
@@ -1134,6 +1247,7 @@ function go(
         focus: reading.focus,
         manual: true,
       };
+    else if (family && record?.meaning && !update) meaning = record.meaning;
     else if (record?.meaning && !update) applyMeaning(record.meaning);
   }
   if (record && !update) message = "نتائج محفوظة بتاريخ " + stamp(record.time);
@@ -1148,7 +1262,7 @@ function go(
       /\p{L}/u.test(q) &&
       !/^https?:|^10\.\d+\//i.test(q)
     )
-      prepare(record);
+      family ? prepareFamily(record) : prepare(record);
     else online(record);
   }
   const here = new URL(location.href);
@@ -1390,6 +1504,9 @@ function render() {
 
     onlineBox.innerHTML =
       `<div class="conditions"><b><span>${scopes[scope]}</span> <span data-language="${esc(language)}">${esc(language ? languageName(language) : "")}</span> <span>${esc(describe(advanced))}</span> <span translate="no">${esc(targetNames(advanced))}</span></b>${!reading && !plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      (family
+        ? "<p>ورود الاسم قرينة للبحث. تحقّق من صلة القرابة بالرجوع إلى الأصل، فقد تتشابه الأسماء.</p>"
+        : "") +
       (reading?.preset
         ? "<p>عروبة الخليج وهويته العربية · تشمل التسميات الخليج العربي وخليج فارس والخليج الفارسي وArabian Gulf وPersian Gulf. تظهر دراسات التسمية بعد المطابقات المباشرة. يمكن تخصيص المحور في البحث المتقدم.</p>"
         : "") +
@@ -1489,6 +1606,17 @@ function render() {
     });
   }
   if (reading) list.sort((a, b) => a.readingRank - b.readingRank);
+  if (family && !sort && !reading) {
+    const score = familyMatcher(q, {
+      ...advanced,
+      familyRequest: family,
+      lookups: meaning?.aliases,
+    });
+    const ranks = new Map(
+      list.map((b) => [b, (b.familyKind === "mention" ? -20 : 0) + score(b)]),
+    );
+    list.sort((a, b) => ranks.get(b) - ranks.get(a));
+  }
   if (sort)
     list.sort((a, b) =>
       sort === "name"
@@ -1514,6 +1642,20 @@ function render() {
   const searching = page === "نتائج البحث" && updating;
   const partial = [...archiveStatus.values()].some((status) =>
     status.includes("تعذّر"),
+  );
+  renderCrossCheck(
+    $("#resultCrossCheck"),
+    page === "نتائج البحث" ? q : "",
+    list,
+    {
+      terms: [
+        lookup,
+        ...(meaning?.aliases || reading?.names || intent?.names || []),
+        ...(family && !family.exact ? familySpellings(lookup) : []),
+      ],
+      loading: searching,
+      partial: partial || !!unavailable.size,
+    },
   );
   const passages = list.reduce(
     (n, item) => n + (item.passages?.length || 0),
@@ -1564,8 +1706,8 @@ function render() {
       .map(
         (b) => `<article${b.passages ? ' class="archivalHit"' : ""}>
  <button class="item" data-id="${esc(b.id)}">
- <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
- <strong dir="auto">${esc(b.title)}</strong>${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}${contextNotes.has(b) ? `<small class="contextNote">${esc(contextNotes.get(b))}</small>` : ""}<span class="author">${esc(b.author)}</span>
+ <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</span></span>
+ ${family && (b.format !== "genealogy" || b.cover) ? `<small class="familyLabel">${esc(familyLabel(b))}</small>` : ""}<strong dir="auto">${esc(b.title)}</strong>${family && b.alternate ? `<small dir="auto">${esc(b.alternate)}</small>` : ""}${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}${contextNotes.has(b) ? `<small class="contextNote">${esc(contextNotes.get(b))}</small>` : ""}<span class="author">${esc(b.author)}</span>
  <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
  </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
@@ -1737,7 +1879,7 @@ function detail(b) {
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  ${searchHeading(context.query)}
- <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span><p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ <div class="info"><div class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span><p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
@@ -1943,6 +2085,8 @@ $("#hero form").onsubmit = (e) => {
   const raw = Object.fromEntries(
     fields.map((k) => [k, $("#" + k).value.trim()]),
   );
+  if (scopeMenu.value !== "genealogy")
+    for (const k of familyFields) delete raw[k];
   const selected = readFilters({ ...raw, ...targets.read() });
   let error = targets.validate();
   if ((raw.from && !selected.from) || (raw.to && !selected.to))
@@ -1955,6 +2099,10 @@ $("#hero form").onsubmit = (e) => {
     selected.title ||
     selected.author ||
     selected.publisher ||
+    selected.familyPlace ||
+    (selected.familyType &&
+      selected.familyType !== "mention" &&
+      familyTypes[selected.familyType]) ||
     (scopeMenu.value === "community" ? "أخبار المجتمع" : "");
   if (!phrase && !error) error = "أدخل عبارة بحث أو عنوانًا أو مؤلفًا أو ناشرًا.";
   if (error) {

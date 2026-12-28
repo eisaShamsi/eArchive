@@ -1,3 +1,4 @@
+import { familyLabel } from "./genealogy.js";
 import { fileKind } from "./file-media.js";
 import {
   createElement,
@@ -109,7 +110,7 @@ const labels = {
   aerial: "صورة جوية",
   patents: "براءة اختراع",
   government: "سجل حكومي",
-  genealogy: "سجل سكاني",
+  genealogy: "مادة من مجموعات الأنساب",
   diplomacy: "وثيقة دبلوماسية",
   war: "وثيقة عسكرية",
   oral: "تاريخ شفوي",
@@ -176,6 +177,11 @@ export function materialMark(b) {
     }
     marks.set(kind, glyph.outerHTML);
   }
-  const label = categories.get(b.category) === kind ? b.category : labels[kind];
+  const label =
+    kind === "genealogy"
+      ? familyLabel(b)
+      : categories.get(b.category) === kind
+        ? b.category
+        : labels[kind];
   return `<span class="fallback materialMark" data-material="${kind}"><span>${marks.get(kind)}</span><b>${label}</b></span>`;
 }

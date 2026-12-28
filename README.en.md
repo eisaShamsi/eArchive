@@ -10,6 +10,18 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.15.0
+
+Open **Cross-check** above the results in any category or in full-text search. Compare a phrase across loaded records, or look up a title in other catalogues. Review each original before marking it as supporting, disputing or inconclusive. Assessments last only for the current comparison.
+
+The evidence score awards one point per provider up to four and one point for a matching excerpt. Record identifiers, canonical links and text similarity help group duplicates. Different repositories may share one underlying source. The score measures available evidence and cannot establish the truth of a claim. A dispute or a year mismatch for the same identifier suspends the score.
+
+### Genealogy and population records
+
+Try [Qawasim family charts](https://earchive.ae/search.html?scope=genealogy&q=مشجرة%20القواسم) and enter Sharjah in the place field. Choose a record type or require a matching phrase. Search [Al Bu Shamis](https://earchive.ae/search.html?scope=genealogy&q=Al%20Bu%20Shamis) to inspect name occurrences. Verify relationships against the original documents.
+
+The selection includes 118 Internet Archive titles, 39 Qatar Digital Library entries, 28 Arabian Gulf Digital Archive records and 10 British Library records. Of these, 65 are charts or files containing genealogical tables. Records can overlap existing indexes and do not increase daily acquisition counts. Descriptions include catalogue metadata and editorial search terms. Scan and full-text availability varies by source.
+
 ## Version 1.13.0
 
 Choose **Interface language** in the header of either search page or under **Settings → Appearance**. Arabic is the default. English, French, Spanish and Simplified Chinese are also available. The layout direction follows your choice, which is saved in your browser when local storage is available.

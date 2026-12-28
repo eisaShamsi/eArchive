@@ -1,3 +1,4 @@
+import crossCheck from "./ui-locales/cross-check.js";
 // Presentation only. Search plans, database keys and exported sources use
 // their original values regardless of the language of the controls.
 import { storage } from "./storage.js";
@@ -25,6 +26,7 @@ const literal = new Map(),
   patterns = [];
 const slot = /\{(\d+)\}/g;
 export const translations = [
+  ...crossCheck,
   ...catalogue,
   ...tools,
   ...research,
@@ -208,9 +210,9 @@ const protectedContent = [
   ".resultQuote",
   ".item strong",
   ".item .author",
-  ".item .book",
+  ".item .book:not(.familyBook)",
   "#recordTitle",
-  ".info .book",
+  ".info .book:not(.familyBook)",
   "dialog p[dir=auto]",
   ".match p",
   ".meta",

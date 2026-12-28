@@ -17,12 +17,14 @@ import {
   Copy,
 } from "lucide";
 import "./search-scope.css";
+import "./cross-check.css";
 import { showViewer, searchHeading } from "./position-links.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { referencesFor } from "./planning-references.js";
 import { literatureRequest } from "./search-intent.js";
 import { languageName, languageOptions, matches } from "./advanced.js";
 import { referenceButton } from "./reference-button.js";
+import { renderCrossCheck } from "./cross-check.js";
 import { analyze } from "./pilot-intent.js";
 import {
   focuses,
@@ -39,6 +41,10 @@ import {
 } from "./pilot-search.js";
 const $ = (s) => document.querySelector(s);
 const recentQueries = attachRecentQueries($("#query"));
+const crossCheck = document.createElement("div");
+crossCheck.id = "pilotCrossCheck";
+crossCheck.hidden = true;
+$("#results").before(crossCheck);
 const icons = () =>
   createIcons({
     icons: {
@@ -367,6 +373,25 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
   papers = byVolume(hits);
   gulf = byVolume(additional);
   shown = 0;
+  // One witness per volume. Keep all snippets searchable when the
+  // researcher tests a narrower claim. Exclude suggested readings.
+  const records = [...gulf, ...papers].map(({ volume, pages }) => ({
+    title: volume.title,
+    author: volume.author,
+    year: volume.year,
+    reference: volume.id,
+    source: volume.repository,
+    language: volume.language,
+    url: pages[0].url,
+    passages: pages,
+  }));
+  if (records.length) {
+    crossCheck.hidden = false;
+    renderCrossCheck(crossCheck, question, records, {
+      terms: [plan.groups[0].term, ...(plan.groups[0].aliases || [])],
+      partial: failures.length > 0,
+    });
+  }
   // Separate the user's literal terms from translatable labels and counts.
   const digest = $("#digest");
   digest.replaceChildren();
@@ -571,6 +596,8 @@ async function run(str, manual) {
   $("#resultScope").hidden = false;
   $("#resultScope").innerHTML = searchHeading(str);
   $("#results").replaceChildren();
+  crossCheck.hidden = true;
+  crossCheck.replaceChildren();
   $("#similar").hidden = true;
   $("#similar").open = false;
   $("#similar").ontoggle = null;

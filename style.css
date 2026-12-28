@@ -2382,3 +2382,19 @@ h1 {
 #familySources strong { display: block; margin-block-start: .7rem; }
 #familySources a { display: inline-block; color: #f1c578; margin-inline-end: 1rem; text-decoration: none; border-block-end: 1px solid currentColor; margin-block: .2rem; }
 #familySources p { font-size: .95rem; }
+
+#familyFilters[hidden] {display:none}
+#familyFilters {margin-block: 14px}
+#familyFilters > * {flex: 1 1 11rem; min-width:0; font-size:1rem;}
+#familyFilters input {
+  padding: 7px 12px;
+  background: #ffffff0d;
+  border: 1px solid #ffffff57;
+  border-radius: 9px;
+  color: white;
+  font-family:inherit;
+}
+#familyFilters input::placeholder {color:#e1e9e4}
+#grid .familyLabel {display:block; font-weight:bold; color:var(--green); margin-block: .5rem .2rem}
+#grid .familyLabel + strong {margin-top:0}
+[data-theme="night"] #grid .familyLabel {color:var(--gold)}

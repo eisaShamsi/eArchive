@@ -26,7 +26,7 @@ const fields = {
   ],
   genealogy: [
     "الأنساب والسجلات السكانية",
-    ["شجرة العائلة", "مشجرات الأنساب", "أونتاريو", "تعداد", "أسرة"],
+    ["مشجرة القواسم", "آل بو فلاح", "بني ياس", "مشجرات الأنساب", "أونتاريو"],
     "texts image",
     `collection:us_census OR subject:genealogy OR subject:census OR title:أنساب OR title:تعداد OR title:الأنساب OR title:مشجر OR title:"شجرة العائلة" OR title:"سجلات المواليد" OR title:"family tree" OR title:"family history" OR title:"genealogical chart" OR title:"pedigree chart" OR title:"parish registers" OR title:"arbre généalogique" OR title:"árbol genealógico" OR title:族谱 OR title:家譜 OR collection:bpllfhc OR collection:familyhistorylibrary`,
   ],
