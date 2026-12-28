@@ -10,6 +10,16 @@ const reference = Object.keys(globalDocs)
   .map((k) => k.slice(2));
 const regions = new Intl.DisplayNames(["ar"], { type: "region" });
 
+export function regionLabel(code) {
+  return `<span data-region="${esc(code)}">${esc(regions.of(code))}</span>`;
+}
+function regionList(codes) {
+  return [...codes]
+    .sort((a, b) => regions.of(a).localeCompare(regions.of(b), "ar"))
+    .map(regionLabel)
+    .join("، ");
+}
+
 export function coverage(items) {
   const countries = new Map();
   const urls = new Set();
@@ -131,24 +141,14 @@ export function renderCoverage(panel, press, stats = {}, parts = []) {
       ? "<p>تغطية بنشرات أو مصادر إخبارية أخرى فقط (" +
         onlyNews.length +
         ") · " +
-        esc(
-          onlyNews
-            .map((code) => regions.of(code))
-            .sort((a, b) => a.localeCompare(b, "ar"))
-            .join("، "),
-        ) +
+        regionList(onlyNews) +
         "</p>"
       : "") +
     (missing.length
       ? "<p>بانتظار أول مادة محلية (" +
         missing.length +
         ") · " +
-        esc(
-          missing
-            .map((c) => regions.of(c))
-            .sort((a, b) => a.localeCompare(b, "ar"))
-            .join("، "),
-        ) +
+        regionList(missing) +
         "</p>"
       : "") +
     "<ul>" +
@@ -165,7 +165,7 @@ export function renderCoverage(panel, press, stats = {}, parts = []) {
           '<li><a href="./search.html?' +
           esc(params.toString()) +
           '">' +
-          esc(regions.of(code)) +
+          regionLabel(code) +
           " (" +
           c.count +
           ")</a><small>صحف " +

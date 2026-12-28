@@ -13,14 +13,15 @@
     <link rel="icon" href="./search-mark.svg" />
     <link rel="stylesheet" href="./fonts/dubai.css" />
     <link rel="stylesheet" href="./pilot.css" />
+    <link rel="stylesheet" href="./ui-language.css" />
   </head>
   <body>
     <header>
       <div class="wrap top">
-        <a class="brand" href="./"
-          ><img src="./search-mark.svg" width="48" height="48" alt="" />أرشيف
-          عيسى</a
-        >
+        <a href="./" class="brand" lang="ar" dir="rtl" translate="no" aria-label="أرشيف عيسى">
+          <img src="./brand-quill.svg" width="52" height="52" alt="" />
+          <span>أرشيف عيسى<small lang="en" dir="ltr">eArchive</small></span>
+        </a>
         <a href="./"
           >العودة إلى البحث الشامل <i data-lucide="arrow-left"></i
         ></a>
@@ -211,7 +212,7 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>أرشيف عيسى · البحث التجريبي</span
+      <span><bdi lang="ar" translate="no">أرشيف عيسى</bdi> · <span>البحث التجريبي</span></span
       ><a href="./#indexing">حالة فهرسة الأرشيف</a>
     </footer>
     <dialog id="guide" aria-labelledby="guideTitle">

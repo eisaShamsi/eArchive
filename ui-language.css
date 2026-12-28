@@ -1,0 +1,305 @@
+/* Both search pages share the language control. Source text keeps its own direction. */
+header .uiLocale {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: inherit;
+  border-radius: 10px;
+  border: 1px solid #ffffff55;
+  padding-inline: 10px 6px;
+  font:
+    500 15px/1.4 Dubai,
+    system-ui,
+    sans-serif;
+}
+header .uiLocale:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+header .uiLocale svg {
+  color: var(--gold);
+  width: 18px;
+  height: 18px;
+}
+header .uiLocale select {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  outline: none;
+  font: inherit;
+  padding: 0;
+  min-width: 0;
+  min-height: 39px;
+  width: auto;
+  cursor: pointer;
+}
+header .uiLocale option {
+  background: #fff;
+  color: #103b32;
+}
+.uiPreference span {
+  display: block;
+}
+/* One bilingual wordmark on both search pages, independent of UI direction. */
+header .top .brand {
+  flex: none;
+  gap: 8px;
+  text-align: center;
+  white-space: nowrap;
+  font:
+    700 26px/1.25 Dubai,
+    "Vazirmatn Variable",
+    sans-serif;
+  color: #fffaf0;
+  text-decoration: none;
+}
+header .brand small {
+  display: block;
+  font:
+    400 15px/1.25 Dubai,
+    sans-serif;
+  letter-spacing: 2.4px;
+  color: #e8bd75;
+}
+header .brand img {
+  height: auto;
+  flex: none;
+}
+html[dir="ltr"] .intro h1 {
+  font-size: clamp(36px, 4.1vw, 61px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+html[dir="ltr"]
+  :is(
+    .item,
+    .card h3,
+    .chips button,
+    #archives .archiveCard h3,
+    #indexing th,
+    #indexing td,
+    #indexing caption
+  ) {
+  text-align: start;
+}
+html[dir="ltr"] .menu div {
+  right: 0;
+  left: auto;
+}
+html[dir="ltr"] #grid .save {
+  left: auto;
+  right: 10px;
+}
+html[dir="ltr"] a b {
+  margin-inline: auto 0;
+}
+html[dir="ltr"] .top .lucide-arrow-left {
+  transform: scaleX(-1);
+}
+html[dir="ltr"] nav {
+  gap: clamp(12px, 1.5vw, 28px);
+}
+html[dir="ltr"] #popular {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+html[dir="ltr"] #hero .scopeBar select {
+  min-width: 0;
+  max-width: 36%;
+  text-overflow: ellipsis;
+}
+html[dir="ltr"] #hero .scopeBar #language {
+  max-width: 29%;
+}
+html[dir="ltr"] #hero .scopeBar {
+  gap: 8px;
+}
+html[dir="ltr"]
+  :is(
+    .domains button,
+    #extraDomains button,
+    .fields label,
+    .bar,
+    .row,
+    #preferences
+  ) {
+  overflow-wrap: anywhere;
+}
+#searchForm input,
+#question input {
+  min-width: 0;
+}
+@media (max-width: 1160px) {
+  header .top:has(nav) {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+    gap: 3px;
+  }
+  header .top nav {
+    order: 3;
+    width: 100%;
+    height: 47px;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 700px) {
+  header .uiLocale {
+    font-size: 14px;
+    padding-inline: 7px 4px;
+    gap: 3px;
+  }
+  header .uiLocale select {
+    min-height: 35px;
+  }
+  header .top:has(a.brand) {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  header .top a.brand ~ a:last-child {
+    justify-content: flex-end;
+  }
+  header .top .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  header .brand img {
+    width: 42px;
+  }
+  header .brand small {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+  html[dir="ltr"] #hero .hero img {
+    left: auto;
+    right: 0;
+  }
+  html[dir="ltr"] .intro h1 {
+    font-size: clamp(26px, 6.8vw, 38px);
+  }
+  html[dir="ltr"] #hero h1 {
+    width: 66%;
+  }
+  html[dir="ltr"] .top nav {
+    gap: 6px;
+    font-size: clamp(12px, 3vw, 15px);
+  }
+  html[dir="ltr"] #hero .scopeBar select {
+    width: auto;
+    flex: 1;
+  }
+  html[dir="ltr"] #hero .scopeBar {
+    gap: 5px;
+  }
+  html[dir="ltr"] #toggleAdvanced {
+    white-space: normal;
+  }
+  html[dir="ltr"] #searchForm button {
+    padding-inline: 12px;
+    min-width: 0;
+  }
+}
+@media (max-width: 530px) {
+  header .top a.brand ~ a:last-child {
+    width: 100%;
+  }
+  header .tools #saved {
+    font-size: 0;
+    gap: 0;
+    padding: 7px;
+  }
+  header .top nav {
+    gap: 5px;
+    height: auto;
+    min-height: 43px;
+  }
+  header .top nav :is(a, button) {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    min-height: 42px;
+  }
+  header .top nav #cats {
+    gap: 2px;
+  }
+  html[dir="ltr"] #hero .scopeBar #toggleAdvanced {
+    max-width: 30%;
+    line-height: 1.25;
+  }
+  html[dir="ltr"] #hero .scopeBar #toggleAdvanced svg {
+    display: none;
+  }
+}
+@media (max-width: 395px) {
+  header .top .brand {
+    gap: 3px;
+    font-size: 17px;
+  }
+  header .top .brand img {
+    width: 34px;
+  }
+  header .uiLocale svg {
+    display: none;
+  }
+  header .top .tools {
+    gap: 2px;
+  }
+  header .tools #settings {
+    padding: 5px;
+  }
+  header .top nav #cats svg {
+    display: none;
+  }
+  html[dir="ltr"] .top nav {
+    gap: 4px;
+    font-size: 11px;
+  }
+}
+html[dir="ltr"] :is(.pilotLink, #journeys a, .cost) .lucide-arrow-left {
+  transform: scaleX(-1);
+}
+@media (max-width: 530px) {
+  html[dir="ltr"] #hero .scopeBar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  html[dir="ltr"] #hero .scopeBar :is(#scope, #language) {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 7px;
+  }
+  html[dir="ltr"] #hero .scopeBar #toggleAdvanced {
+    grid-column: span 2;
+    max-width: 100%;
+    justify-self: start;
+    padding: 2px;
+  }
+  html[dir="ltr"] #hero .scopeBar #toggleAdvanced svg {
+    display: block;
+  }
+  html[dir="ltr"] #hero h1 {
+    width: 64%;
+  }
+  html[dir="ltr"] #hero .hero img {
+    width: 31%;
+  }
+}
+
+#preferences .fields {
+  align-items: flex-end;
+}
+@media (max-width: 640px) {
+  #preferences .fields:has(.uiPreference) {
+    flex-wrap: wrap;
+  }
+  #preferences .fields .uiPreference {
+    flex-basis: 100%;
+  }
+}
+html[dir="ltr"] #controls :is(.lucide-arrow-left, .lucide-arrow-right) {
+  transform: scaleX(-1);
+}

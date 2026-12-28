@@ -1,4 +1,5 @@
-import {storage as localStorage} from "./storage.js";
+import { ui } from "./ui-language.js";
+import { storage as localStorage } from "./storage.js";
 const load = (src) =>
   new Promise((resolve, reject) => {
     const s = document.createElement("script");
@@ -226,7 +227,7 @@ export function setupCloud(box, backup, restore) {
     location.reload();
   };
   $("#write").onclick = run(async () => {
-    if (confirm("استبدال النسخة السحابية بمحتوى هذا الجهاز؟"))
+    if (confirm(ui("استبدال النسخة السحابية بمحتوى هذا الجهاز؟")))
       await session(backup());
   });
   $("#read").onclick = run(async () => restore(await session()));

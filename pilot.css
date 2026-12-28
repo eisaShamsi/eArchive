@@ -98,10 +98,6 @@ footer {
   font-size: 16px;
   color: #ebefeb;
 }
-.brand {
-  font-weight: bold;
-  font-size: 24px;
-}
 .hero {
   padding-block: 31px 36px;
   display: grid;
@@ -525,14 +521,6 @@ footer.wrap {
   }
   .top {
     padding-block: 12px;
-  }
-  .brand {
-    font-size: 20px;
-    gap: 1px;
-  }
-  .brand img {
-    width: 36px;
-    height: 36px;
   }
   .top > a:last-child {
     font-size: 14px;

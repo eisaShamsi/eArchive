@@ -106,7 +106,19 @@ const nations = Array.from(countrySources, ([key, { name, code }]) => {
   };
 });
 function card(
-  { name, url, place, desc, pattern, engine, catalogue, id, category, key },
+  {
+    name,
+    url,
+    place,
+    desc,
+    pattern,
+    engine,
+    catalogue,
+    id,
+    category,
+    key,
+    codes,
+  },
   value,
 ) {
   const integrated =
@@ -139,8 +151,12 @@ function card(
     target && category !== "custom"
       ? `<button class="pinArchive" data-source="${esc(target)}" data-label="${esc(name)}">${prefs.engines.some((e) => e.url === target) ? "تعديل الرابط" : "تثبيت الرابط"}</button>`
       : "";
-  return `<section class="archiveCard"><small>${esc(place)} · ${tag}</small>
- <h3 dir="auto">${esc(name)}</h3><p>${esc(desc)}${id && url ? ` · <bdi>${esc(new URL(url).hostname)}</bdi>` : ""}</p>
+  const code = codes.find((c) => ar.of(c) === place);
+  const locationLabel = code
+    ? `<span data-region="${esc(code)}">${esc(place)}</span>`
+    : `<span>${esc(place)}</span>`;
+  return `<section class="archiveCard"><small>${locationLabel} · <span>${tag}</span></small>
+ <h3 dir="auto" translate="no">${esc(name)}</h3><p><span>${esc(desc)}</span>${id && url ? ` · <bdi>${esc(new URL(url).hostname)}</bdi>` : ""}</p>
  <div>${key && integrated ? '<a href="' + esc(engine === "broadcast" ? broadcastLink(key, value) : engine === "community" ? communityURL(key, value) : browseCountry(key, value)) + '">' + (value ? "بحث في المجموعة" : "تصفّح المجموعة") + "</a>" : ""}${url ? external(url, "فتح الموقع") : ""}${catalogue ? external(catalogue, "تصفّح الوثائق") : ""}${pattern && value ? external(link({ url: pattern }, value), "بحث في الفهرس") : ""}${id ? external("https://www.wikidata.org/wiki/" + id, "بطاقة المؤسسة") : ""}${pin}</div></section>`;
 }
 export function setupArchives() {

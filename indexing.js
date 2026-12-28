@@ -4,7 +4,7 @@ import {
   renderPositions,
 } from "./position-coverage.js";
 import "./position-coverage.css";
-import { renderCoverage } from "./press-coverage.js";
+import { regionLabel, renderCoverage } from "./press-coverage.js";
 import { outlets, communityURL, pressItems } from "./community.js";
 import bundledPress from "./community.json" with { type: "json" };
 import access from "./bombay-access.json" with { type: "json" };
@@ -62,6 +62,7 @@ function rows(data, world, parts) {
       samples: meta.samples,
       incremental: meta.incremental,
       limited: meta.limited,
+      region: meta.region,
       name,
       info,
       url,
@@ -83,6 +84,7 @@ function rows(data, world, parts) {
         {
           ...fallback.collections[id],
           ...data.collections[id],
+          region: country,
           seconds:
             data.collections[id]?.seconds ||
             (data.collections[id]?.count === fallback.collections[id]?.count
@@ -208,6 +210,7 @@ function rows(data, world, parts) {
             : ""),
       {
         count: items.length,
+        region: o.country,
         updated: check?.lastSuccess?.slice(0, 10) || bundledPress.updated,
       },
     );
@@ -248,7 +251,10 @@ function rows(data, world, parts) {
       safe(url) || "https://www.wikidata.org/wiki/" + id,
       regions.of(code) +
         (count ? " · روابط مقتنيات من ويكي بيانات" : " · دليل المؤسسات"),
-      count ? { count, updated: data.holdings.updated } : {},
+      {
+        region: code,
+        ...(count ? { count, updated: data.holdings.updated } : {}),
+      },
     );
   }
   const coverage = parts.map((p) => ({
@@ -342,6 +348,15 @@ function rows(data, world, parts) {
   return list.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }
 function line(r) {
+  // Keep country names separate from translated status text and publisher names.
+  const info = r.region
+    ? r.info
+        .split(" · ")
+        .map((part) =>
+          part === regions.of(r.region) ? regionLabel(r.region) : esc(part),
+        )
+        .join("<span> · </span>")
+    : esc(r.info);
   const percent =
     r.total > 0 && r.count <= r.total ? (100 * r.count) / r.total : null;
   const href = safe(r.url);
@@ -351,12 +366,12 @@ function line(r) {
   <small>قيّد المصدر الوصول إلى النص عند التحقق في <bdi>${esc(access.checked)}</bdi>. تظل بيانات السجلات متاحة.</small>
   <ul>${r.limited.map(([key, title]) => `<li><a target="_blank" rel="noopener noreferrer" href="https://archive.org/details/${encodeURIComponent(key)}"><bdi>${esc(title)}</bdi></a></li>`).join("")}</ul></details>`
     : "";
-  return `<tr><th scope="row">${href ? '<a rel="noopener noreferrer" target="_blank" href="' + esc(href) + '"><bdi>' + esc(r.name) + "</bdi></a>" : esc(r.name)}<small>${esc(r.info)}</small>${limits}</th>
+  return `<tr><th scope="row">${href ? '<a rel="noopener noreferrer" target="_blank" href="' + esc(href) + '"><bdi>' + esc(r.name) + "</bdi></a>" : esc(r.name)}<small>${info}</small>${limits}</th>
  <td data-key="الحالة"><span class="state ${r.kind}">${labels[r.kind]}</span></td>
  <td data-key="الإجمالي">${fmt(r.total)}</td><td data-key="المفهرس">${fmt(r.count)}</td>
  <td data-key="الإنجاز">${percent === null ? "—" : '<span dir="ltr">' + esc(completionLabel(percent)) + '</span><progress aria-label="نسبة الإنجاز" max="100" value="' + percent + '"></progress>'}</td>
- <td data-key="سرعة الفهرسة"><bdi>${esc(speed)}</bdi>${r.incremental && r.kind !== "done" ? "<small>الهدف اليومي 1,000,000 سجل</small>" : ""}</td>
- <td data-key="الاكتمال المتوقع"><bdi>${esc(eta)}</bdi></td>
+ <td data-key="سرعة الفهرسة"><bdi data-ui-text>${esc(speed)}</bdi>${r.incremental && r.kind !== "done" ? "<small>الهدف اليومي 1,000,000 سجل</small>" : ""}</td>
+ <td data-key="الاكتمال المتوقع"><bdi data-ui-text>${esc(eta)}</bdi></td>
  <td data-key="آخر تحديث"><bdi>${esc(r.updated || "—")}</bdi></td></tr>`;
 }
 export function setupIndexing() {

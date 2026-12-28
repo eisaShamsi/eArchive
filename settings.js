@@ -1,3 +1,4 @@
+import { ui } from "./ui-language.js";
 import { mediaEngines } from "./media.js";
 import { extra } from "./catalogues.js";
 import { federation } from "./federation.js";
@@ -372,7 +373,7 @@ export function setup() {
   };
   $("#cancel").onclick = () => (form.hidden = true);
   $("#reset").onclick = () => {
-    if (confirm("استبدال القائمة الحالية بالمصادر الأصلية؟")) {
+    if (confirm(ui("استبدال القائمة الحالية بالمصادر الأصلية؟"))) {
       prefs.engines = defaults.map((e) => ({ ...e }));
       apply();
       draw();
@@ -385,7 +386,7 @@ export function setup() {
   $("#engines").onclick = (e) => {
     const { edit: i, del } = e.target.dataset;
     if (i != null) edit(+i);
-    if (del != null && confirm("حذف هذا المصدر؟")) {
+    if (del != null && confirm(ui("حذف هذا المصدر؟"))) {
       prefs.engines.splice(+del, 1);
       apply();
       draw();
@@ -427,7 +428,9 @@ export function setup() {
       const config = valid(data.settings);
       if (
         !confirm(
-          "استبدال المحفوظات والمظهر والمحركات بهذه النسخة؟ راجع المصادر المستوردة قبل تشغيلها.",
+          ui(
+            "استبدال المحفوظات والمظهر والمحركات بهذه النسخة؟ راجع المصادر المستوردة قبل تشغيلها.",
+          ),
         )
       )
         return;

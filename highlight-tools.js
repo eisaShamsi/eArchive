@@ -48,6 +48,8 @@ export function highlightTools({
     mode = get("Mode"),
     color = get("Color"),
     input = get("Term");
+  // Keep the source labels before the interface translates the live options.
+  const modeNames = Array.from(mode.options, (option) => option.text);
   mode.value = initialMode;
   if (!custom) {
     get("Custom").remove();
@@ -72,7 +74,7 @@ export function highlightTools({
     describe();
   }
   function describe() {
-    const summary = ["خيارات التأشير", mode.selectedOptions[0].text];
+    const summary = ["خيارات التأشير", modeNames[mode.selectedIndex]];
     if (term || variant.value !== "") summary.push(term || active()[0]);
     element.querySelector("summary").textContent = summary.join(" · ");
     const help =

@@ -7,6 +7,7 @@ import { locate } from "./page-layout.js";
 import { layoutFor, paintMatch, aligned, region } from "./scan-marks.js";
 import { searchHeading } from "./position-links.js";
 import { analyze } from "./pilot-intent.js";
+import { ui } from "./ui-language.js";
 import "./match-viewer.css";
 
 // A viewer instance belongs to one document. Closing cancels all in-flight
@@ -361,11 +362,14 @@ export async function openPositions(hit, originalGroups, query) {
     if (!found || ink.hidden) return;
     const ref = [
       hit.volume.title,
-      pageLabel(found.page),
-      (found.split ? "كلمة منفردة" : "تسمية البحث") + " · " + found.label,
-      "الموضع " +
-        hits.slice(0, active + 1).filter((h) => h.page === found.page).length +
-        " في الصورة ضمن البحث الحالي",
+      ui(pageLabel(found.page)),
+      ui(found.split ? "كلمة منفردة" : "تسمية البحث") + " · " + found.label,
+      ui(
+        "الموضع " +
+          hits.slice(0, active + 1).filter((h) => h.page === found.page)
+            .length +
+          " في الصورة ضمن البحث الحالي",
+      ),
       found.page.url,
     ].join("\n");
     clearReference();

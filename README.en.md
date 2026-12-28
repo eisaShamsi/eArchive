@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.13.0
+
+Choose **Interface language** in the header of either search page or under **Settings → Appearance**. Arabic is the default. English, French, Spanish and Simplified Chinese are also available. The layout direction follows your choice, which is saved in your browser when local storage is available.
+
+The **أرشيف عيسى** wordmark, gold quill and **eArchive** subtitle stay together in every interface language.
+
+The **Material language** filter is independent. You can use the French interface to search Arabic publications. Your query, source titles and document text keep their original language.
+
 ## Version 1.12.0
 
 Open a result and expand **Highlight options** (خيارات التأشير) in the source preview or volume reader. A question such as “Where did the Al Bu Shamis tribe live?” stays intact above the result. The reader marks the corresponding name inside the source, including line-wrapped forms such as “Āl Bū Shāmis”. Select a single name variant or search within the source, then reset to the original terms.

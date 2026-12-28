@@ -105,7 +105,8 @@ export function positionInventory(scans, layouts) {
   };
 }
 
-const fmt = (n) => "<bdi>" + n.toLocaleString("en-US") + "</bdi>";
+// Keep counts with their message so each language can reorder them.
+const fmt = (n) => n.toLocaleString("en-US");
 export function renderPositions(panel, scans, layouts, sample) {
   if (scans && layouts && !sample) {
     try {

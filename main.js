@@ -1,3 +1,4 @@
+import { setupUILanguage, ui } from "./ui-language.js";
 import { pausedUntil } from "./catalogue-request.js";
 import { buildLabel } from "./build-info.js";
 import { attachSourcePreview } from "./source-preview.js";
@@ -94,6 +95,7 @@ const icons = () =>
     },
   });
 const $ = (s) => document.querySelector(s);
+const brandMarkup = $("#brand").innerHTML;
 const icon = (name) => `<i data-lucide="${name}"></i>`;
 const nav = $("nav"),
   grid = $("#grid"),
@@ -624,7 +626,9 @@ function showLanguage(code) {
 }
 languageMenu.onchange = () => {
   if (languageMenu.value === "other") {
-    const code = prompt("أدخل رمز اللغة من ثلاثة أحرف وفق ISO 639-2 مثل jpn")
+    const code = prompt(
+      ui("أدخل رمز اللغة من ثلاثة أحرف وفق ISO 639-2 مثل jpn"),
+    )
       ?.trim()
       .toLowerCase();
     showLanguage(/^[a-z]{3}$/.test(code) ? code : "");
@@ -1379,12 +1383,12 @@ function render() {
     const selector = (id, name, i) =>
       `<select id="${id}" aria-label="${name}"><option value="">${name}</option>${[...new Set(offers.map((o) => o[i]).filter(Boolean))].map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select>`;
     const filters = usedOnly
-      ? selector("gradeFilter", "كل الحالات", 6) +
+      ? selector("gradeFilter", "كل درجات الحالة", 6) +
         selector("sellerFilter", "كل المتاجر", 0)
       : "";
 
     onlineBox.innerHTML =
-      `<div class="conditions"><b>${scopes[scope]} ${esc(language ? Array.from(languageMenu.options).find((o) => o.value === language)?.textContent || language : "")} ${esc(describe(advanced))} ${esc(targetNames(advanced))}</b>${!reading && !plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
+      `<div class="conditions"><b><span>${scopes[scope]}</span> <span data-language="${esc(language)}">${esc(language ? languageName(language) : "")}</span> <span>${esc(describe(advanced))}</span> <span translate="no">${esc(targetNames(advanced))}</span></b>${!reading && !plan && (scope === "all" || scope === "book") ? `<button data-condition="all" aria-pressed="${!usedOnly}">الكل</button><button data-condition="used" aria-pressed="${usedOnly}">مستعمل (${count})</button>${filters}` : ""}</div>` +
       (reading?.preset
         ? "<p>عروبة الخليج وهويته العربية · تشمل التسميات الخليج العربي وخليج فارس والخليج الفارسي وArabian Gulf وPersian Gulf. تظهر دراسات التسمية بعد المطابقات المباشرة. يمكن تخصيص المحور في البحث المتقدم.</p>"
         : "") +
@@ -1612,7 +1616,7 @@ function about() {
   const { version, build, builtAt } = __EARCHIVE_BUILD__;
   dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
  <section class="about" id="aboutPanel">
- <h3 class="aboutBrand" dir="rtl">${$("#brand").innerHTML}</h3>
+ <h3 class="aboutBrand" dir="rtl" lang="ar" translate="no">${brandMarkup}</h3>
  <div class="aboutCaption" dir="ltr" lang="en">EISA ARCHIVE</div>
  <p class="buildLabel" title="${esc(buildLabel())}">الإصدار <bdi dir="ltr">${esc(version)}</bdi> · البناء <bdi dir="ltr">${esc(build)}</bdi> · <time dir="ltr" datetime="${esc(builtAt)}">${esc(builtAt.slice(0, 10))}</time></p>
  <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
@@ -1732,7 +1736,7 @@ function detail(b) {
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  ${searchHeading(context.query)}
- <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle">${esc(b.title)}</h2>${esc(b.author)}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ <div class="info"><div class="book">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span><p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
@@ -1814,7 +1818,8 @@ document.onclick = (e) => {
       navigator.clipboard
         ?.writeText(url)
         .then(() => (btn.textContent = "تم نسخ الرابط"))
-        .catch(() => prompt("رابط المصدر", url)) ?? prompt("رابط المصدر", url);
+        .catch(() => prompt(ui("رابط المصدر"), url)) ??
+        prompt(ui("رابط المصدر"), url);
     return;
   }
   if (btn.id === "editions" || btn.id === "translations") {
@@ -1837,10 +1842,10 @@ document.onclick = (e) => {
     return recall(records[+btn.dataset.updateSearch], true);
   if (btn.dataset.deleteSearch != null) {
     const r = records[+btn.dataset.deleteSearch];
-    if (confirm("حذف البحث المحفوظ «" + r.q + "»؟"))
+    if (confirm(ui("حذف البحث المحفوظ «" + r.q + "»؟")))
       forgetSearch(r)
         .then(render)
-        .catch(() => alert("تعذّر حذف البحث."));
+        .catch(() => alert(ui("تعذّر حذف البحث.")));
     return;
   }
   if (btn.dataset.condition) {
@@ -1925,7 +1930,7 @@ document.onclick = (e) => {
       localStorage.webSaved = JSON.stringify(stored);
       localStorage.saved = JSON.stringify(saved);
     } catch {
-      alert("تعذّر حفظ القائمة على هذا الجهاز.");
+      alert(ui("تعذّر حفظ القائمة على هذا الجهاز."));
     }
     render();
     if (dialog.open) detail(book);
@@ -2042,3 +2047,5 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     .register("./sw.js", { updateViaCache: "none" })
     .catch(console.warn);
 }
+
+setupUILanguage();

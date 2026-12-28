@@ -1,3 +1,4 @@
+import { setupUILanguage } from "./ui-language.js";
 import { buildLabel } from "./build-info.js";
 import "@fontsource-variable/vazirmatn";
 import {
@@ -261,7 +262,7 @@ function card(item) {
   const { volume: v, pages } = item;
   const el = document.createElement("article");
   el.className = "card";
-  el.innerHTML = `<div class="tagline"><span class="type">${material[v.type]}</span><bdi>${esc(v.year || "دون تاريخ")}</bdi>${esc(place(v.country))}
+  el.innerHTML = `<div class="tagline"><span class="type">${material[v.type]}</span><bdi data-ui-text>${esc(v.year || "دون تاريخ")}</bdi><span data-region="${esc(v.country)}">${esc(place(v.country))}</span>
  <span>${pages.length > 1 ? "مواضع المطابقة · " + fmt(pages.length) : "موضع واحد"}</span></div>
  <h3 dir="auto"><a class="resultTitle" href="${esc(pages[0].url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h3><div class="meta">${esc(v.repository)} · <bdi>${esc(v.id)}</bdi></div>
  ${evidence(pages[0], 0)}`;
@@ -366,24 +367,37 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
   papers = byVolume(hits);
   gulf = byVolume(additional);
   shown = 0;
-  $("#digest").textContent =
-    plan.groups
-      .map(
-        (g) =>
-          g.term +
-          (g.aliases.length ? " (" + g.aliases.length + " بدائل)" : ""),
-      )
-      .join(" · ") +
-    (plan.focus ? " · " + focusNames.get(plan.focus) : "") +
-    (plan.from || plan.to
-      ? " · " + (plan.from || "…") + "–" + (plan.to || "…")
-      : "") +
-    (plan.types.length < Object.keys(material).length
-      ? " · " + plan.types.map((t) => material[t]).join("، ")
-      : "") +
-    (plan.language ? " · " + languageName(plan.language) : "") +
-    (plan.country ? " · " + place(plan.country) : "") +
-    (plan.within ? " · " + plan.within : "");
+  // Separate the user's literal terms from translatable labels and counts.
+  const digest = $("#digest");
+  digest.replaceChildren();
+  function addPart(text, data = {}, separator = " · ") {
+    if (!text) return;
+    if (digest.childNodes.length) digest.append(separator);
+    const span = document.createElement("span");
+    span.textContent = text;
+    Object.assign(span.dataset, data);
+    digest.append(span);
+    return span;
+  }
+  for (const group of plan.groups) {
+    const term = addPart(group.term);
+    if (term) {
+      term.translate = false;
+      term.dir = "auto";
+    }
+    if (group.aliases.length)
+      addPart("(" + group.aliases.length + " بدائل)", {}, " ");
+  }
+  if (plan.focus) addPart(focusNames.get(plan.focus));
+  if (plan.from || plan.to)
+    addPart((plan.from || "…") + "–" + (plan.to || "…"));
+  if (plan.types.length < Object.keys(material).length)
+    for (const [i, t] of plan.types.entries())
+      addPart(material[t], {}, i ? "، " : " · ");
+  if (plan.language)
+    addPart(languageName(plan.language), { language: plan.language });
+  if (plan.country) addPart(place(plan.country), { region: plan.country });
+  if (plan.within) addPart(plan.within).translate = false;
   const references =
     plan.groups.length === 1 &&
     plan.groups[0].aliases.length &&
@@ -682,9 +696,10 @@ $("#question").onsubmit = (e) => {
   e.preventDefault();
   ask($("#query").value);
 };
-document
-  .querySelectorAll(".examples button,[data-query]")
-  .forEach((b) => (b.onclick = () => ask(b.dataset.query || b.textContent)));
+document.querySelectorAll(".examples button,[data-query]").forEach((b) => {
+  const example = b.dataset.query || b.textContent;
+  b.onclick = () => ask(example);
+});
 icons();
 setup().catch(() => {
   $("#counts").textContent = "تعذّر تحميل بيانات العيّنة.";
@@ -695,3 +710,5 @@ function openQuery() {
 }
 window.addEventListener("hashchange", openQuery);
 openQuery();
+
+setupUILanguage();

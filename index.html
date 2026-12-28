@@ -7,7 +7,7 @@
     <link rel="manifest" href="./app.webmanifest" />
     <link rel="apple-touch-icon" href="./icon-180.png?v=quill03" />
     <link rel="icon" href="./icon-192.png?v=quill03" />
-    <title>أرشيف عيسى | eArchive</title>
+    <title translate="no" lang="ar">أرشيف عيسى | eArchive</title>
     <link
       rel="preload"
       href="/fonts/DubaiW23-Regular.woff2"
@@ -24,28 +24,14 @@
     />
     <link rel="stylesheet" href="/fonts/dubai.css" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./ui-language.css" />
   </head>
   <body>
     <header>
       <div class="wrap top">
-        <button id="brand" aria-label="أرشيف عيسى">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 64 64"
-            fill="currentColor"
-            aria-hidden="true"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          >
-            <path d="M8 62C13 36 37 25 51 10C43 21 28 33 24 41Q12 55 8 62Z" />
-            <path
-              d="M17 36Q19 15 55 2Q50 32 30 33L40 27Q54 19 55 2Q35 19 17 36Z"
-            />
-            <path
-              d="M25 41C37 27 46 37 54 16C50 39 37 35 25 41M11 49Q6 34 18 23Q13 35 16 40Z"
-            />
-          </svg>
-          <span>أرشيف عيسى<small>eArchive</small></span>
+        <button id="brand" class="brand" lang="ar" dir="rtl" translate="no" aria-label="أرشيف عيسى">
+          <img src="./brand-quill.svg" width="52" height="52" alt="" />
+          <span>أرشيف عيسى<small lang="en" dir="ltr">eArchive</small></span>
         </button>
         <nav></nav>
         <div class="tools">
@@ -101,6 +87,7 @@
             <i data-lucide="search"></i
             ><input
               type="search"
+              dir="auto"
               placeholder="عنوان، مؤلف، موضوع أو رقم مرجعي…"
               aria-label="البحث"
             /><button>بحث</button>
@@ -282,7 +269,7 @@
       </section>
     </main>
     <footer>
-      أرشيف عيسى &nbsp; · &nbsp; eArchive · الإمارات العربية المتحدة
+      <span><bdi lang="ar" translate="no">أرشيف عيسى</bdi> · <bdi translate="no">eArchive</bdi> · <span>الإمارات العربية المتحدة</span></span>
       <a class="directoryLink" href="#archives">دليل الأرشيفات</a
       ><a class="directoryLink" href="#indexing">حالة الفهرسة</a
       ><a class="directoryLink" href="https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.ar.md" target="_blank" rel="noopener noreferrer">دليل المستخدم</a

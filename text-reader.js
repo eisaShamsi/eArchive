@@ -111,6 +111,7 @@ function render(pane, pages, source, labels, preferred) {
     <button type="button" class="ocrHide" aria-pressed="true">إخفاء التظليل</button>
   </div>
   <pre class="ocrPaper" dir="auto" tabindex="0"></pre>
+  <p class="ocrEmpty" hidden>لم ينشر الأرشيف نصًا لهذه الصفحة. يمكنك فتح الصورة الأصلية.</p>
   <a class="ocrOriginal" target="_blank" rel="noopener noreferrer"></a>
   <small class="ocrCredit"></small>`;
   const find = (c) => pane.querySelector("." + c);
@@ -178,11 +179,10 @@ function render(pane, pages, source, labels, preferred) {
         content.append(p.text.slice(from, a), mark);
         from = b;
       }
-      content.append(
-        p.text.trim()
-          ? p.text.slice(from)
-          : "لم ينشر الأرشيف نصًا لهذه الصفحة. يمكنك فتح الصورة الأصلية.",
-      );
+      // Keep interface notices separate from the original transcription.
+      paper.hidden = !p.text.trim();
+      find("ocrEmpty").hidden = !paper.hidden;
+      content.append(p.text.slice(from));
       paper.replaceChildren(content);
       if (p.url) find("ocrOriginal").href = p.url;
       paper.scrollTop = 0;

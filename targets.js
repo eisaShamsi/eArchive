@@ -193,6 +193,10 @@ export function setupTargets(enabled) {
     const title = (id) =>
       key === "countries" ? countries.get(id) : targets.get(id)?.name;
     draw.push(() => {
+      const region = new Intl.DisplayNames(
+        [document.documentElement.lang || "ar"],
+        { type: "region" },
+      );
       const filter = fold(q.value),
         nodes = [];
       for (const { id, name, code, search } of all) {
@@ -210,7 +214,14 @@ export function setupTargets(enabled) {
           !selected.countries.has(code)
         )
           continue;
-        if (!fold(name + " " + search + " " + id).includes(filter)) continue;
+        const country = key === "countries" ? id : code;
+        const local =
+          filter && /^[A-Z]{2}$/.test(country) ? region.of(country) : "";
+        if (
+          filter &&
+          !fold([name, search, id, local].join(" ")).includes(filter)
+        )
+          continue;
         const label = document.createElement("label"),
           input = document.createElement("input");
         input.type = "checkbox";
@@ -236,6 +247,7 @@ export function setupTargets(enabled) {
         ...[...set].map((id) => {
           const b = document.createElement("button");
           b.type = "button";
+          if (key === "countries") b.dataset.region = id;
           b.textContent = (title(id) || id) + " ×";
           b.onclick = () => {
             set.delete(id);
