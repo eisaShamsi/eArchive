@@ -2047,6 +2047,22 @@
    "shards": 64,
    "updated": "2026-12-28",
    "seconds": 111.38
+  },
+  {
+   "name": "set-256",
+   "source": "NASA_NTRS_Archive",
+   "count": 6288,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 12.77
+  },
+  {
+   "name": "set-257",
+   "source": "uspto",
+   "count": 35000,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 100.09
   }
  ],
  "sources": {
@@ -2527,10 +2543,10 @@
    "excludedAds": 0
   },
   "NASA_NTRS_Archive": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik5BU0FfTlRSU19BcmNoaXZlXzIwMTcwMDA1NTI4In1d",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 246288,
-   "count": 240000,
+   "count": 246288,
    "updated": "2026-12-28",
    "excludedAds": 0
   },
@@ -2591,10 +2607,10 @@
    "excludedAds": 0
   },
   "uspto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjEwNTcyNTUyIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjEwNjExOTE0In1d",
    "done": false,
    "total": 409692,
-   "count": 205000,
+   "count": 240000,
    "updated": "2026-12-28",
    "excludedAds": 0
   },
@@ -2711,6 +2727,6 @@
    "excludedAds": 0
   }
  },
- "turn": 890,
- "nextSource": "thammasat_university"
+ "turn": 900,
+ "nextSource": "al-jazirah-user-uploads"
 }
