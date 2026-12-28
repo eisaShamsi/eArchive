@@ -1,146 +1,366 @@
+<img src="images/guide-118/earchive.png" width="188" alt="أرشيف عيسى | eArchive">
+
 # eArchive user guide
 
-[العربية](guide.ar.md) · [PDF](guide.en.pdf) · [Word](guide.en.docx)
+Version 1.18.1 · 28 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
 
-Search books, manuscripts, documents, newspapers, magazines, maps, photographs and recordings through a single Arabic interface. Open [eArchive](https://earchive.ae/) to get started. You don’t need an account.
+Open [eArchive](https://earchive.ae/) to search books, archival records, newspapers, manuscripts, maps, photographs and recordings. This guide shows how to locate a passage, compare accounts and save references. You can start without an account.
 
-![The eArchive home page and search box](images/cover.jpg)
+![Choose the interface language at the top of the page and the language of the material beside the search box.](images/guide-118/en-home.png)
 
-In this guide, you’ll search for Sharjah in documents from 1950 to 1971, open a document from 1968 and save your search for later.
+*Choose the interface language at the top of the page and the language of the material beside the search box.*
 
-**Page guide**
+For your first search, enter **Sharjah**. Leave **All materials** and **All languages** selected, then choose **Search**. Open a result that mentions Sharjah and check its date. Try narrowing the years or opening the scanned page to read the passage in context.
 
-Search and scope 2–4 • Results and documents 5–6 • Archives and news 7–8 • Saved items and books 9–10 • Coverage and settings 11–12
+> **Choosing a language**
+>
+> The interface supports Arabic, English, French, Spanish and Simplified Chinese. Select English to follow these examples. Source titles and excerpts keep their original language.
 
-The screenshots show the Arabic interface. Result counts and prices change as sources update their data.
+## Contents
 
-## Start with a name or topic
+- [Turn a question into a search](#part2)
+- [Narrow results and export references](#part3)
+- [Open and cite a document](#part4)
+- [Search within pages](#part5)
+- [Highlight words on a scan](#part6)
+- [Trace families and lineages](#part7)
+- [Compare names across languages](#part8)
+- [Check source independence](#part9)
+- [Review conflicting accounts](#part10)
+- [Read scores and save your report](#part11)
+- [Find an archive or library](#part12)
+- [Find local stories and historical issues](#part13)
+- [Save items and repeat searches](#part14)
+- [Compare book editions and prices](#part15)
+- [Read indexing figures](#part16)
+- [Change settings and move saved items](#part17)
 
-1. Enter **الشارقة** (Sharjah) in the search box. You can also enter an author’s name, a book title or a reference number.
-2. For your first search, keep **All materials** (جميع المواد) and **All languages** (كل اللغات) selected. Choose **Search** (بحث).
+<a id="part2"></a>
 
-![The search box with الشارقة entered, ready to search](images/query.jpg)
+## Turn a question into a search
 
-3. To browse one category, open **All categories** (كل المجالات) and choose Archival documents or Newspapers and issues, for example. Select All materials again to broaden your search.
+Ask “Where does the Al Bu Shamis tribe live?” Check which name eArchive picked out. A record may mention the tribe without identifying where its members lived.
 
-![The expanded list of categories for choosing a type of material](images/domains.jpg)
+![In Advanced search, add historical spellings of a place name.](images/guide-118/en-advanced.png)
 
-**Explore the archive** Try one of the Archive tours (جولات في الأرشيف) on the home page to open a preset search.
+*In Advanced search, add historical spellings of a place name.*
 
-## Refine the topic and alternative names
+1. Open **Advanced search** or **Edit subject and names**. Enter **Khaur al Madfaq** under **Main subject**. Use **Focus** for an aspect such as trade.
 
-Names can vary across Arabic and foreign-language documents. Review the alternatives eArchive suggests when available.
+2. Under **Alternative names**, enter **Khor al Madfaq | Khor Midfaq**. Remove spellings that refer to another place.
 
-![Choosing a search scope and entering the topic and alternative names](images/advanced.jpg)
+3. Choose **Titles only** for works with the name in their titles or **Available full text only** for mentions within documents. Select **Apply and search**.
 
-1. Open **Advanced search** (بحث متقدم) or choose **Edit topic and names** (تعديل الموضوع والتسميات) above the results.
-2. Enter الشارقة under **Main topic** (الموضوع الأساسي). Edit **Alternative names** (تسميات بديلة) to include الشارجة, Sharjah and Sharga. Separate each form with |.
-3. For a broad search, choose **Topic in title, summary and text**. Choose **Titles only** for works with the name in the title.
-4. Choose **Within available texts only** to find mentions in the body of a document, or **Topic in books, references and studies** to find reference works.
+> **Finding studies**
+>
+> Try [national strategic planning](https://earchive.ae/search.html?within=literature&q=National%20strategic%20planning) under **Books, references and studies**. Read the abstracts to assess relevance.
 
-**If a name is ambiguous** Add context such as الشرطة (police) under Search focus (محور البحث). Choose Restore automatic detection (استعادة التعرّف التلقائي) to return to the app’s suggestions.
+<a id="part3"></a>
 
-## Choose a country, archive and date range
+## Narrow results and export references
 
-1. In **Advanced search**, find الإمارات العربية المتحدة (United Arab Emirates) in the country list and select it.
-2. Enter AGDA in the archive list and select **Arabian Gulf Digital Archive** (الأرشيف الرقمي للخليج العربي). Look for a check mark beside its name.
+Try [Sharjah from 1950 to 1971](https://earchive.ae/search.html?scope=records&countries=AE&archives=agda&from=1950&to=1971&q=Sharjah) to see how country, archive and date filters work together.
 
-![Selecting the UAE and the Arabian Gulf Digital Archive and setting the date range](images/filter.jpg)
+![Cross-check appears above the results for national strategic planning.](images/guide-118/en-results.png)
 
-3. Enter 1950 in **From year** (من سنة) and 1971 in **To year** (إلى سنة). Leave Search focus blank for a broad search on Sharjah. Choose **Apply and search** (تطبيق وبحث).
-4. If you know the document, add part of its title or its reference number. If you get too few results, remove one filter at a time, starting with the date.
+*Cross-check appears above the results for national strategic planning.*
 
-**Date filters** A year range can exclude undated records even when the document falls within the period you want.
+1. Use **Restore automatic detection** to clear any manual names. In **Advanced search**, choose the United Arab Emirates and the Arabian Gulf Digital Archive (AGDA). Set **From year** to 1950 and **To year** to 1971. Select **Apply and search**. Sort by year.
 
-## Review the results and search coverage
+2. Open **Search scope and source status**. Results can change as catalogues respond. Retry unavailable sources or use **Load more sources** when offered.
 
-![Names used in the search, source controls and options for refreshing the results](images/results.jpg)
+3. Return to the planning example. Choose **References only** where available, then **Download references (RIS)** to export eligible results across pages. Import the file into Zotero and check each entry.
 
-1. Check the topic and names above the results. This example returned 43 results when we took the screenshot.
-2. Open **Source** (المصدر) to limit the results to one provider. Use the sort menu to change their order.
-3. Open **Search scope and source status** (نطاق البحث وحالة المصادر) to see which sources responded. If **Fetch more sources** (جلب المزيد من المصادر) appears, select it to expand the results.
-4. Open the card for **الشارقة: لائحة الشرطة** (Sharjah: Police Regulation). If the order has changed, search for reference FCO 8/121.
+> **If results are scarce**
+>
+> Remove the year limits first. They can exclude undated records and later publications describing earlier events.
 
-**Another example** For Bahla Fort, check that بهلا (Bahla) appears with قلعة (fort) in the title and description. Remove any alternative name that points to another location and search again.
+<a id="part4"></a>
 
-## Verify and cite a document
+## Open and cite a document
 
-![The police regulation record with its English title and reference number](images/detail.jpg)
+Find the 1968 Sharjah police regulation in the results. Check that the title, year and reference **FCO 8/121** agree with the archive record.
 
-1. Check that **الشارقة: لائحة الشرطة** matches the year 1968, reference FCO 8/121 and English title Sharjah: Police Regulation.
-2. Under **Source links** (روابط المصادر), select the archive name to open the original record. Choose **Copy source link** (نسخ رابط المصدر) to add it to your notes.
-3. Record the archive name, title, year, reference number, link and date you accessed the record. Include the page number when quoting the text.
+![The search query “Sharjah” appears above the original title, reference and year.](images/guide-118/en-record.jpg)
 
-**Before quoting** Compare the extracted text with the page image. Automated text recognition can misread names and numbers. You may need permission to view the original.
+*The search query “Sharjah” appears above the original title, reference and year.*
 
-## Use the archive directory
+1. Select the result title. The details window shows your **Search query** at the top. Read the description and check digital availability.
 
-Open the [Archives and libraries directory](https://earchive.ae/#archives) to find an institution or search several catalogues at once.
+2. Choose **Open volume reader** when available or preview the document. Check the file format, size and terms of use before downloading.
 
-![Directory filters, the unified search box and archive cards](images/directory.jpg)
+3. Under **Source links**, choose **Copy source link**. Record the archive, title, year, reference, folio or page and access date.
 
-1. To find an institution, enter بومباي (Bombay) in **Filter directory** (تصفية الدليل) or choose a country and source type. Select **Open website** (فتح الموقع) to visit the institution’s site.
-2. To find documents, enter الشارقة in **Catalogue search phrase** (عبارة البحث في الفهارس) and choose **Search integrated archives** (بحث موحّد في الأرشيفات المدمجة).
-3. To add a site to your sources, choose **Pin link** (تثبيت الرابط) on its card, then save your choice in Settings.
+> **If the reader is missing**
+>
+> Choose **Open original source** and follow the reference. Some archives require permission to view scans.
 
-**How the two searches differ** Directory filters change which institution cards you see. Unified search covers the integrated sources you’ve enabled. Some cards offer only an external link.
+<a id="part5"></a>
 
-## Find community news
+## Search within pages
 
-1. On the home page, choose **Community news** (أخبار المجتمع) from the material type menu. Enter تخرج (graduation), a city or the name of a local figure. Choose **Search** (بحث).
+Use [Search archive texts](https://earchive.ae/research.html#q=Khaur%20al%20Madfaq) to locate a passage in a sample of indexed pages and a Gulf documents supplement. The general search covers additional material.
 
-![The results toolbar with Community news selected](images/community.jpg)
+![The result for Khaur al Madfaq links to File 0255 Boundaries and the relevant scan.](images/guide-118/en-pilot.png)
 
-2. Add a country and date range in Advanced search. Open a result and check the publication name, publication date and link to the story or page.
-3. For a complete historical issue, choose **Newspapers and issues** (الصحف وأعدادها) or **Magazines and issues** (المجلات وأعدادها). Enter the publication name and year. Use the full-text search scope to find a word on indexed pages.
+*The result for Khaur al Madfaq links to File 0255 Boundaries and the relevant scan.*
 
-**If you can’t find a story** Widen the date range and try a different spelling. One record may cover a volume with many issues. Some stories have only a headline and link.
+1. Enter **Khaur al Madfaq**. Open **Query interpretation**, then **Edit**. Use **Add topic** to require two subjects on one page. **Research focus** affects ranking.
 
-## Save an item or a search
+2. Adjust the dates as needed. For the Gulf supplement, select documents and **All countries**, keep the supplement enabled and choose **Apply and search again**.
 
-1. To save a document, select the bookmark icon on its card or in the details view. Open **Saved items** (المحفوظات) at the top of the page to find it again.
-2. To keep your search criteria, choose **Save search** (حفظ البحث) on the results toolbar, then open **Saved history** (السجل المحفوظ).
+3. Expand **Other matches in this item** to compare pages. Save the location with **Copy citation** or **RIS**.
 
-![The saved Sharjah search with the date range, source and option to refresh results](images/history.jpg)
+> **Related passages**
+>
+> Choose **Explore pages with similar meaning**. Read suggested pages carefully because the exact wording may differ.
 
-3. Choose **Refresh results** (تحديث النتائج) beside a saved search to run it again with the same criteria. Wait for the source requests to finish before reviewing the results.
-4. To remove a search, check that you’ve selected the right one, then choose **Delete** (حذف) beside it.
+<a id="part6"></a>
 
-**Why does Saved items show zero?** Saved searches have their own section. You can save a search even if you haven’t bookmarked any items.
+## Highlight words on a scan
 
-## Compare prices for copies of a book
+In the [Khaur al Madfaq results](https://earchive.ae/research.html#q=Khaur%20al%20Madfaq), find **IOR/R/15/4/3**. Choose **Highlight matches** and open image 128.
 
-![The book card for كل أزرق السماء and offers for new print copies](images/book.jpg)
+![The historical spelling appears on folio 64r, image 128, in the Qatar Digital Library.](images/guide-118/en-highlight.png)
 
-1. Open a book marked **Compare prices** (قارن الأسعار), such as كل أزرق السماء in the archive’s featured selections.
-2. Check the author, edition and ISBN if available. Compare copies in the same format and condition.
-3. Review the price, currency and offer date. Follow the store link to check availability and shipping costs before buying.
+*The historical spelling appears on folio 64r, image 128, in the Qatar Digital Library.*
 
-**If there’s no price** The record may contain only bibliographic information. Follow the source links to find a copy to read or check the publication details.
+1. Open **Highlight options**. Start with **Automatic**. Choose **Contiguous phrase only** for consecutive words in order or **Any word in the phrase** for scattered matches.
 
-## Understand indexing status
+2. Choose a spelling or **Search within this item**. Change the colour or show only the current match. Use **Select area** or **Image range** where available.
 
-Open [Indexing status](https://earchive.ae/#indexing) and check when the figures were last measured.
+3. Choose **Copy match citation** and check the printed folio. Click the image in the highlight viewer. Press Enter for the next match or Shift + Enter for the previous one.
 
-![An example showing the new record count and the time of measurement](images/status.jpg)
+> **Missing highlights**
+>
+> Some scans lack word coordinates. Inspect the original and try another spelling.
 
-1. The counter shows new record identifiers added in the last 24 hours, excluding the initial import. Open **Record breakdown and calculation method** (توزيع السجلات وطريقة الحساب) for details.
-2. Expand **Community news** (أخبار المجتمع) to compare the number of local stories with the counts of issue and volume records and files with searchable text.
+<a id="part7"></a>
 
-![Press coverage by country and type of material available](images/press.jpg)
+## Trace families and lineages
 
-**Reading the percentages** A local news story from a country tells you little about how much of its historical press is available. Each collection’s completion percentage applies only to its stated scope.
+Start with the [Qasimi family in Sharjah](https://earchive.ae/search.html?scope=genealogy&familyType=chart&familyPlace=Sharjah&q=Qasimi) or select **Genealogy and population records**. Decide whether you need a chart, a record of an event or a mention of a name.
 
-## Customise the interface and transfer saved items
+![The Qasimi chart is indexed under the spelling “Qāsimi” in the 1915 Gazetteer.](images/guide-118/en-family.png)
 
-1. Use the gear icon to open [Settings](https://earchive.ae/#settings). Choose a theme and font, review your enabled search sources and save the changes.
+*The Qasimi chart is indexed under the spelling “Qāsimi” in the 1915 Gazetteer.*
 
-![Choosing a theme and font in the Appearance section](images/settings.jpg)
+1. Enter **Qasimi**, select **Family tree or pedigree chart**, enter **Sharjah** for the place and choose **Name and variants**.
 
-2. Under **Backup and cloud** (النسخ الاحتياطي والسحابة), choose **Download a copy** (تنزيل نسخة). Keep the JSON file somewhere private before switching devices or clearing your browser data.
+2. Try **Exact phrase** to distinguish similar names. For wider coverage, remove the place or broaden the record type.
 
-![Downloading a backup and restoring it on another device](images/backup.jpg)
+3. Note the original spelling, relatives, relationships, place and date. Check an independent birth, marriage or death record.
 
-3. On the other device, open the same section, choose **Restore file** (استعادة ملف) and select your backup. Review imported sources before enabling them again. Check that your saved items appear.
+> **Before confirming a relationship**
+>
+> In the [Al Bu Shamis search](https://earchive.ae/research.html#q=Al%20Bu%20Shamis), open page 82 of **FO 464/36**. Compare other matches in this file. A repeated name cannot establish kinship. Protect living people’s privacy.
 
-**Your privacy** By default, your browser stores saved items locally. Connected sources you’ve enabled may receive your search terms. Avoid entering sensitive information.
+<a id="part8"></a>
+
+## Compare names across languages
+
+Start with [Khaur al Madfaq](https://earchive.ae/research.html#q=Khaur%20al%20Madfaq) and open **Cross-check**. It compares loaded results in all 37 search categories, full-text search and **Saved**.
+
+![The linked names returned six distinct references from two providers.](images/guide-118/en-compare.png)
+
+*The linked names returned six distinct references from two providers.*
+
+1. Choose one claim and one subject. If multiple names appear, open **Compare names** to see which spellings a reference or identifier links.
+
+2. For the same place, enter **Khaur al Madfaq | خور المدفق**. Verify both names before you select **Compare evidence**. Use **Unlink names** to check each separately.
+
+3. **Include the page index** can add evidence outside your filters. Choose **Excerpts only** to read available passages.
+
+> **Save your work**
+>
+> Download the report before changing the phrase or links. These changes clear your review decisions.
+
+<a id="part9"></a>
+
+## Check source independence
+
+Open [Khor al Odaid](https://earchive.ae/research.html#q=Khor%20al%20Odaid) and expand **Cross-check**. Choose **Oldest first** and look for Lorimer. Choose **Show more references** if you cannot see all three volumes.
+
+![Two 1915 volumes share an author. Each has its own link and page index match.](images/guide-118/en-origin.png)
+
+*Two 1915 volumes share an author. Each has its own link and page index match.*
+
+1. Expand **Check source independence**. Where available, **Potentially independent sources** lists attributed excerpts, with one per provider and possible origin.
+
+2. Check the author or creator, then the publisher if the author is missing. Repeated names count once for support. Two libraries may hold the same work.
+
+3. Open **Compare accounts and source origins**. Check file numbers, shared citations and similar passages. Follow references back to the earliest available account.
+
+> **A count of zero**
+>
+> Index matches can lack excerpts or named authors. Read the scans before drawing conclusions.
+
+<a id="part10"></a>
+
+## Review conflicting accounts
+
+An Arabic record gives 1920 as the birth year. An English biography gives 1921. Compare places and relatives before linking the names.
+
+![This fictional example shows each year alongside the original wording.](images/guide-118/en-conflict.png)
+
+*This fictional example shows each year alongside the original wording.*
+
+1. Check that both excerpts describe a birth using the same calendar. Look for negation, uncertainty and misread digits.
+
+2. Choose **Supports**, **Contradicts** or **Inconclusive**. Leave unchecked records at **Not reviewed**. Inconclusive evidence stays in the report and leaves the active comparison.
+
+3. Preserve unresolved accounts and seek another record. Different opening dates may reflect separate phases.
+
+> **Automatic comparison**
+>
+> eArchive checks explicit birth, death, founding, opening, publication and closure dates in Arabic, English, French, Spanish, Chinese, German, Portuguese and Turkish. In the first seven languages, a population comparison requires the place, year (CE) and count in one sentence.
+
+<a id="part11"></a>
+
+## Read scores and save your report
+
+Open the [planning search](https://earchive.ae/search.html?within=literature&check=1&q=National%20strategic%20planning). Check how many providers contributed evidence and how much support remains after review.
+
+![Two providers without a matching excerpt give 2/5 for coverage. Support awaits review.](images/guide-118/en-score.jpg)
+
+*Two providers without a matching excerpt give 2/5 for coverage. Support awaits review.*
+
+1. **Evidence coverage** awards one point per provider up to four, plus one for a matching excerpt.
+
+2. **Strength of support after review** groups related sources. Count one point per supporting provider up to three, one for a supporting excerpt and one for at least three supporting origins across multiple providers.
+
+3. Contradictions, conflicting dates or values and language alerts can pause scoring.
+
+4. **Download comparison report** saves all available evidence and decisions as HTML. Read it offline and follow links online.
+
+> **Before sharing**
+>
+> Review your query and decisions. Scores cannot establish whether a claim is true.
+
+<a id="part12"></a>
+
+## Find an archive or library
+
+Open the [archive and library directory](https://earchive.ae/#archives) if you know which institution might hold a document or need to check a catalogue directly.
+
+![The first field filters institutions. The second searches for material in their catalogues.](images/guide-118/en-directory.jpg)
+
+*The first field filters institutions. The second searches for material in their catalogues.*
+
+1. Enter **AGDA** in **Filter directory**. Narrow the country or source type as needed. Read an institution’s entry to see which collections you can access.
+
+2. Enter **Sharjah** in **Catalogue search terms**. **Search all integrated archives** sends the query to all enabled integrated archives, even when the directory shows a single country.
+
+3. To keep a particular catalogue handy, choose **Pin link** and save it in Settings.
+
+> **External catalogues**
+>
+> A link can open the institution’s search page. If the scan is unavailable, use the reference number to request a copy. Check reproduction terms.
+
+<a id="part13"></a>
+
+## Find local stories and historical issues
+
+Select **Community news** in the material menu. Try [graduation](https://earchive.ae/search.html?scope=community&q=graduation), a city such as **Dubai** or a person’s name. Refine the country and period in Advanced search.
+
+![News cards show the headline, periodical and publication date when available.](images/guide-118/en-community.jpg)
+
+*News cards show the headline, periodical and publication date when available.*
+
+1. Open the original article. Record the date of the event and the publication date separately. A report may appear a day later.
+
+2. To look for a complete issue, choose **Newspapers and issues** or **Magazines and issues**. Search by title and year. Verify the masthead, issue number and printed page.
+
+3. Try spelling variants in full-text search. Faded ink or adjacent columns can cause transcription errors. Check the scan.
+
+> **Repeated stories**
+>
+> Compare bylines and agency credits. If three papers repeat a single release, trace it to that common origin and seek an independent account.
+
+<a id="part14"></a>
+
+## Save items and repeat searches
+
+Click the empty search field to see earlier searches. Type part of a name to narrow the list, then select an entry.
+
+![Control whether new phrases are stored in Recent searches.](images/guide-118/en-recent.jpg)
+
+*Control whether new phrases are stored in Recent searches.*
+
+1. The browser keeps up to 40 phrases locally. Turn off **Save new searches** to stop recording them or use **Clear list** to remove previous entries.
+
+2. Select the bookmark on a card to keep that item in **Saved**. To keep a query with its filters, choose **Save search** on the results page.
+
+![The saved Sharjah search retains the years, country and archive.](images/guide-118/en-saved.jpg)
+
+*The saved Sharjah search retains the years, country and archive.*
+
+3. Open **Saved**, then **Saved searches**. Choose **Refresh results** to repeat the search. Counts can change as indexes grow.
+
+> **Zero saved items**
+>
+> Check your saved searches. You can save a query without bookmarking a record.
+
+<a id="part15"></a>
+
+## Compare book editions and prices
+
+Choose **Books and editions** to search by title or author. To browse available second-hand copies, try **Used books** without entering a query.
+
+![Refine the list of used books by condition and seller.](images/guide-118/en-used.png)
+
+*Refine the list of used books by condition and seller.*
+
+1. Select a condition and seller. Open a card and compare the author, translator, publisher, year, edition and **ISBN** where available.
+
+2. Choose **Compare prices** when offered. Compare copies with similar bindings, condition and number of volumes. Change the display currency under **Prices and currency** in Settings.
+
+3. Open the seller’s page to check the current description, price, availability and shipping charges. Listings can change between visits.
+
+> **Citing a page**
+>
+> Check the printed page in the copy you consulted and cite that edition. Another edition of the same title can have different pagination.
+
+<a id="part16"></a>
+
+## Read indexing figures
+
+Open [Indexing](https://earchive.ae/#indexing) and check the measurement time. Look for notices about earlier or incomplete data before quoting any totals.
+
+![This example shows an earlier measurement from 26 December 2026. Check the page for updated figures.](images/guide-118/en-status.jpg)
+
+*This example shows an earlier measurement from 26 December 2026. Check the page for updated figures.*
+
+1. The counter compares new record identifiers in the last 24 hours, excluding the initial import, with a daily target of one million. Open **Record breakdown and counting method** for details.
+
+2. One record can describe an entire volume. Check indexed text coverage for searchability and word coordinates for highlights on scans.
+
+3. Expand **Community news**. Compare stories with issue records, volume records and searchable files. Read each collection’s scope before comparing completion rates.
+
+> **Missing a name**
+>
+> A scan may still lack indexed text. Search by volume title or reference, check its printed index and consult the holding institution’s catalogue.
+
+<a id="part17"></a>
+
+## Change settings and move saved items
+
+Open [Settings](https://earchive.ae/#settings) using the gear icon. Under **Appearance**, choose your interface language, theme and font. Save your changes.
+
+![Choose what happens when you open a result.](images/guide-118/en-settings.png)
+
+*Choose what happens when you open a result.*
+
+1. Under **Opening search results**, enable **Preview sources in the app**. Your browser may contact the holding institution to load a file. With previews off, the source link remains available.
+
+2. Before clearing browser data or changing devices, open **Backups and cloud storage**. Choose **Download backup** and store the **JSON** file privately.
+
+![Use the restore option on the destination device.](images/guide-118/en-backup.jpg)
+
+*Use the restore option on the destination device.*
+
+3. Back up the destination device first. Choose **Restore from file** and select the backup. Check saved items and review imported sources before enabling them.
+
+> **Privacy and version**
+>
+> Enabled sources may receive search terms. Avoid sensitive details. Open **About** to find the version, build and guides.
