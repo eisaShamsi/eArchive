@@ -1823,6 +1823,14 @@
    "shards": 64,
    "updated": "2026-12-28",
    "seconds": 99.36
+  },
+  {
+   "name": "set-228",
+   "source": "toronto",
+   "count": 39999,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 105.45
   }
  ],
  "sources": {
@@ -1843,11 +1851,11 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Im1lbGlrZWxtdGVrYWxlMDBlbXNldW9mdCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Im9iaWF6YW5ub3N0aXN2b2IwMGJyZXNfMCJ9XQ==",
    "done": false,
    "total": 983021,
-   "count": 689984,
-   "updated": "2026-12-27",
+   "count": 729983,
+   "updated": "2026-12-28",
    "excludedAds": 0
   },
   "europeanlibraries": {
@@ -2487,6 +2495,6 @@
    "excludedAds": 0
   }
  },
- "turn": 651,
- "nextSource": "al-jazirah-user-uploads"
+ "turn": 668,
+ "nextSource": "europeanlibraries"
 }
