@@ -225,6 +225,31 @@ function includes(s, value) {
   const needle = fold(value);
   return needle && includesPhrase(s, needle);
 }
+// Both topics must occur independently, including when one is a
+// substring of the other. Check a complete occurrence on either side.
+function separate(passage, topic, aspect) {
+  const a = fold(topic),
+    b = fold(aspect);
+  for (
+    let start = passage.indexOf(a);
+    start >= 0;
+    start = passage.indexOf(a, start + 1)
+  ) {
+    const end = start + a.length;
+    const first = passage.lastIndexOf(" ", start) + 1;
+    const space = passage.indexOf(" ", end);
+    const last = space < 0 ? passage.length : space;
+    // Test the complete surrounding tokens, so a substring such as
+    // "port" in "report" is never counted as an independent mention.
+    if (!includesPhrase(passage.slice(first, last), a)) continue;
+    if (
+      includesPhrase(passage.slice(0, start), b) ||
+      includesPhrase(passage.slice(end), b)
+    )
+      return true;
+  }
+  return false;
+}
 function evidence(value, p) {
   const line = fold(value);
   if (!line) return "";
@@ -251,10 +276,12 @@ function evidence(value, p) {
   const words = line.split(" ");
   for (let start = 0; start < words.length; start += 24) {
     const passage = words.slice(start, start + 48).join(" ");
-    const topic = p.names.find((n) => includes(passage, n));
-    if (!topic) continue;
-    const aspect = p.focus.find((n) => includes(passage, n));
-    if (aspect) return topic + " · " + aspect;
+    const topics = p.names.filter((n) => includes(passage, n));
+    if (!topics.length) continue;
+    const aspects = p.focus.filter((n) => includes(passage, n));
+    for (const topic of topics)
+      for (const aspect of aspects)
+        if (separate(passage, topic, aspect)) return topic + " · " + aspect;
   }
   return "";
 }

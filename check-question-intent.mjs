@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { decompose } from "./discovery.js";
 import { analyze } from "./pilot-intent.js";
-import { questionIntent } from "./question-intent.js";
+import { questionIntent, questionPair } from "./question-intent.js";
 
 // Check intent and subject independently of which pages happen to be in
 // the sample. Names, including their original spelling, must survive intact.
@@ -72,12 +73,90 @@ for (const [query, subject, focus, entityType = ""] of [
   ["How has X been affected by Y?", "How has X been affected by Y?", ""],
   ["How did X not affect Y?", "How did X not affect Y?", ""],
   ["من هو؟", "من هو؟", ""],
+  ["من فضلك، ما المقصود بالتّعليم؟", "التّعليم", "definition"],
+  [
+    "هل يمكنك توضيح أين تنتشر قبيلة آل بوشامس؟",
+    "آل بوشامس",
+    "geography",
+    "tribe",
+  ],
+  [
+    "ما أبرز العوامل التي ساهمت في ازدهار تجارة اللؤلؤ؟",
+    "ازدهار تجارة اللؤلؤ",
+    "causes",
+  ],
+  [
+    "ما هو تاريخ تأسيس جامعة القاهرة؟",
+    "جامعة القاهرة",
+    "chronology",
+    "organization",
+  ],
+  ["من الذي أسس جامعة القاهرة؟", "جامعة القاهرة", "origin", "organization"],
+  ["ما أوجه التشابه والاختلاف بين دبي والشارقة؟", "دبي والشارقة", "comparison"],
+  ["ما مدى تأثير المناخ على المحاصيل؟", "المناخ على المحاصيل", "effects"],
+  [
+    "What do recent studies say about food security?",
+    "food security",
+    "definition",
+  ],
+  [
+    "What factors contributed to the growth of Dubai?",
+    "growth of Dubai",
+    "causes",
+  ],
+  [
+    "What is known about the history of the United Nations?",
+    "United Nations",
+    "history",
+  ],
+  ["How has agriculture evolved over time?", "agriculture", "history"],
+  ["Quels sont les effets du tourisme ?", "tourisme", "effects"],
+  ["¿Cómo ha evolucionado la agricultura?", "agricultura", "history"],
+  ["How does X not differ from Y?", "How does X not differ from Y?", ""],
+  ["How does X or Y compare with Z?", "How does X or Y compare with Z?", ""],
+  ["How does X differ from?", "How does X differ from?", ""],
+  [
+    "«ما مدى تأثير المناخ على المحاصيل؟»",
+    "«ما مدى تأثير المناخ على المحاصيل؟»",
+    "",
+  ],
 ])
   assert.deepEqual(
     questionIntent(query),
     { subject, focus, entityType },
     query,
   );
+
+// A conjunction in a title must never separate the two subjects.
+for (const [focus, subject, expected] of [
+  [
+    "comparison",
+    "“War and Peace” and “Anna Karenina”",
+    ["“War and Peace”", "“Anna Karenina”"],
+  ],
+  [
+    "relations",
+    "«وثائق ودراسات» و«كتب وأبحاث»",
+    ["«وثائق ودراسات»", "«كتب وأبحاث»"],
+  ],
+  ["effects", '"Life on Earth" on climate', ['"Life on Earth"', "climate"]],
+  ["effects", "التعليم في «أفريقيا وآسيا»", ["التعليم", "«أفريقيا وآسيا»"]],
+  ["effects", "علي بن أبي طالب على الأدب", ["علي بن أبي طالب", "الأدب"]],
+  [
+    "relations",
+    "أرشيف وثائق تاريخية ومخطوطات",
+    ["أرشيف وثائق تاريخية", "مخطوطات"],
+  ],
+  ["commerce", "دبي وَالشارقة", ["دبي", "الشارقة"]],
+  ["comparison", "الشارقة مقابل دبي", ["الشارقة", "دبي"]],
+  ["comparison", "Rome et Le Havre", ["Rome", "Le Havre"]],
+  ["effects", "oil and gas on trade", ["oil and gas", "trade"]],
+  ["comparison", "سجل وثائق تاريخية", undefined],
+  ["history", "India and Oman", undefined],
+  ["comparison", "“War and Peace”", undefined],
+  ["comparison", "India and ", undefined],
+])
+  assert.deepEqual(questionPair(subject, focus), expected, subject);
 
 const original = globalThis.fetch;
 const requests = [];
@@ -157,6 +236,66 @@ try {
   assert.deepEqual(terms(await analyze("ما العلاقة بين الشارقة ودبي؟")), [
     "الشارقة",
     "دبي",
+  ]);
+  // Both search paths should agree on the angle and the required subjects.
+  for (const [question, angle, expected] of [
+    [
+      "ما هي أهم الأسباب التي أدت إلى اندلاع الحرب العالمية الأولى؟",
+      "causes",
+      ["الحرب العالمية الأولى"],
+    ],
+    [
+      "أريد أن أعرف ما أثر التغير المناخي على الزراعة؟",
+      "effects",
+      ["التغير المناخي", "الزراعة"],
+    ],
+    ["كيف يختلف التعليم عن التدريب؟", "comparison", ["التعليم", "التدريب"]],
+    [
+      "What impact did climate change have on agriculture?",
+      "effects",
+      ["climate change", "agriculture"],
+    ],
+    [
+      "Could you explain how climate change affects agriculture?",
+      "effects",
+      ["climate change", "agriculture"],
+    ],
+    [
+      "What are the similarities and differences between India and Oman?",
+      "comparison",
+      ["India", "Oman"],
+    ],
+    [
+      "What does research reveal about how climate change affects agriculture?",
+      "effects",
+      ["climate change", "agriculture"],
+    ],
+    ["How does wheat differ from barley?", "comparison", ["wheat", "barley"]],
+    ["How did agriculture change over time?", "history", ["agriculture"]],
+  ]) {
+    const main = decompose(question);
+    const fullText = await analyze(question);
+    assert.equal(main.questionFocus, angle, question);
+    assert.equal(fullText.focus, angle, question);
+    assert.deepEqual(
+      [main.subject, main.focus].filter(Boolean),
+      expected,
+      question,
+    );
+    assert.deepEqual(terms(fullText), expected, question);
+  }
+  const titleQuestion = "How does “War and Peace” compare to “Anna Karenina”?";
+  const titles = await analyze(titleQuestion);
+  const pair = decompose(titleQuestion);
+  assert.deepEqual([pair.subject, pair.focus], terms(titles));
+  assert.ok(pair.literalSubject && pair.literalFocus);
+  const mixed = decompose("ما الفرق بين «آل بوشامس» وبني ياس؟");
+  assert.deepEqual([mixed.subject, mixed.focus], ["آل بوشامس", "بني ياس"]);
+  assert.ok(mixed.literalSubject && !mixed.literalFocus);
+  assert.equal(titles.focus, "comparison");
+  assert.deepEqual(titles.groups, [
+    { term: "War and Peace", aliases: [], historical: [] },
+    { term: "Anna Karenina", aliases: [], historical: [] },
   ]);
   await assert.rejects(analyze("أين تقع قلعة بهلا؟", AbortSignal.abort()), {
     name: "AbortError",

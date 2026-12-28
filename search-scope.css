@@ -51,3 +51,11 @@ dialog .searchScope > strong {
   outline-style: dashed;
   background: #fcda684d;
 }
+#grid .item .contextNote {
+  margin-block: 0.35rem;
+  font-weight: 600;
+  white-space: normal;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-align: start;
+}

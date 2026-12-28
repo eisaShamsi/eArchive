@@ -470,11 +470,62 @@ async function matchingPages(lookups, part, read, signal) {
       for (const pos of pages) {
         if (used.has(pos)) continue;
         used.add(pos);
-        hits.push([part.volumes[v], pos, label]);
+        hits.push([part.volumes[v], pos, label, !!part.local]);
       }
     }
   }
   return hits;
+}
+
+// Optional, same-site side index. Rank only already-intersected local
+// pages. Keep their original order on ties, cancellation, or missing data.
+let lastContext;
+async function rankScans(hits, focus, groups, signal) {
+  const notes = new Map();
+  if (!focus || !hits.some((hit) => hit[3])) return notes;
+  try {
+    const { cueFilter } = await import("./context-ranking.js");
+    const cue = cueFilter(
+      focus,
+      groups.map((g) => g.label),
+    );
+    if (!cue) return notes;
+    const index =
+      lastContext?.focus === focus
+        ? lastContext
+        : await get(
+            "./indices/semantic/ocr-" + focus + ".bin",
+            signal
+              ? AbortSignal.any([signal, AbortSignal.timeout(1200)])
+              : AbortSignal.timeout(1200),
+            true,
+          );
+    if (index.focus !== focus || !index.records) return notes;
+    lastContext = index;
+    for (const hit of hits) {
+      const [[, id], pos, , local] = hit;
+      if (!local || !Object.hasOwn(index.records, id)) continue;
+      const terms = index.records[id][pos];
+      if (!Array.isArray(terms)) continue;
+      const seen = new Set(),
+        words = [];
+      for (const word of terms) {
+        const key = cue(word.replaceAll("ة", "ه"));
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          words.push(word);
+          if (words.length === 3) break;
+        }
+      }
+      if (words.length) notes.set(hit, { focus, words });
+    }
+    const count = (h) => notes.get(h)?.words.length || 0;
+    if (notes.size) hits.sort((a, b) => count(b) - count(a));
+  } catch {
+    signal?.throwIfAborted();
+    notes.clear();
+  }
+  return notes;
 }
 
 async function fullText(cursor, groups, signal, filters, laws = false) {
@@ -542,6 +593,7 @@ async function fullText(cursor, groups, signal, filters, laws = false) {
   }
   if (missing && missing === parts.length && !hits.length)
     throw Error("text index unavailable");
+  const notes = await rankScans(hits, filters.questionFocus, groups, signal);
   const docs = new Map();
   const rows = await mapLimit(
     hits.slice(0, 30),
@@ -675,7 +727,12 @@ async function fullText(cursor, groups, signal, filters, laws = false) {
     },
   );
   return {
-    rows: rows.map((row, i) => ({ ...row, fullTextQuery: hits[i][2] })),
+    rows: rows.map((row, i) => ({
+      ...row,
+      fullTextQuery: hits[i][2],
+      ...(filters.questionFocus && hits[i][3] && { scanVolume: hits[i][0][1] }),
+      ...(notes.has(hits[i]) && { pageContext: notes.get(hits[i]) }),
+    })),
     partial: !!(cursor.offline || missing),
     cursor: {
       parts,

@@ -209,6 +209,8 @@ export async function search(engine, query, signal, key, options) {
             return {
               ...row,
               fullTextQuery,
+              ...(x.scanVolume && { scanVolume: x.scanVolume }),
+              ...(x.pageContext && { pageContext: x.pageContext }),
               proof:
                 (engine.kind === "lawText"
                   ? "كلمات في الفقرة"

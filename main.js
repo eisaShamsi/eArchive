@@ -13,6 +13,7 @@ import { bibliography } from "./bibliography.js";
 import { referenceButton } from "./reference-button.js";
 import { referencesFor } from "./planning-references.js";
 import { decompose, discover } from "./discovery.js";
+import { rankResults } from "./context-ranking.js";
 import concepts from "./semantic-concepts.json" with { type: "json" };
 import { readingPlan, readingEngines, qualify, readLocal } from "./reading.js";
 import { classifyFile } from "./file-media.js";
@@ -22,6 +23,7 @@ import {
   intentRank,
   titleMatches,
   fold as foldIntent,
+  subjectLabels,
 } from "./search-intent.js";
 import { domainIcons, materialMark } from "./material-icons.js";
 import { broadcastRequests } from "./broadcast.js";
@@ -395,7 +397,8 @@ function showMeaning() {
           "تحتمل بعض الأسماء أكثر من معنى، فلم نوسّع الاسم الملتبس",
         meaning.failed && "تعذّر جلب بعض التسميات. استُخدمت الصيغ المتاحة.",
         meaning.snapshot && "من النسخة المحلية",
-        meaning.exact && "مطابقة العبارة دون توسيع التسميات",
+        meaning.exact &&
+          "بحث دون توسيع التسميات. في الصفحات المفهرسة بالكلمات فقط، تحقّق من ترتيبها في الأصل.",
         ...links,
       ]
         .filter(Boolean)
@@ -454,7 +457,12 @@ function applyMeaning(info) {
       // Quoted and authority names must stay together in a field. Only
       // standalone landmark searches request the title-only view.
       phrase: !!base.phrase && !info.questionFocus,
-      exactName: !!(base.phrase || info.exact || info.source),
+      exactName: !!(
+        base.phrase ||
+        info.exact ||
+        info.source ||
+        subjectLabels(info.subject)
+      ),
       place: info.place,
       entity: info.entity,
       subject: info.subject,
@@ -927,6 +935,10 @@ async function online(previous, mode = "initial") {
                   work,
                   language,
                   ...advanced,
+                  questionFocus:
+                    !meaning?.manual && !meaning?.exact
+                      ? meaning?.questionFocus
+                      : undefined,
                   allowed: plan?.get(engine.kind),
                   page: engine.page,
                   country: engine.country,
@@ -1149,15 +1161,6 @@ function go(
   }
   offset = 0;
   render();
-}
-function conceptMatch(book, cues) {
-  if (!cues) return 0;
-  const text = [book.title, book.excerpt, book.summary].join(" ");
-  return foldIntent(text)
-    .split(" ")
-    .some((word) => cues.has(word))
-    ? 1
-    : 0;
 }
 function searchContext() {
   if (page !== "نتائج البحث" || !q)
@@ -1460,18 +1463,19 @@ function render() {
       };
     }
   }
+  const contextNotes = new Map();
   if (!sort && page === "نتائج البحث" && q) {
     const query = terms(lookup);
-    const vocabulary = concepts[meaning?.questionFocus]?.[1];
-    const cues = vocabulary && new Set(foldIntent(vocabulary).split(" "));
-    list = list
-      .map((book) => ({
-        book,
-        score: intent ? intentRank(book, intent) : relevance(book, query),
-        angle: conceptMatch(book, cues),
-      }))
-      .sort((a, b) => a.score - b.score || b.angle - a.angle)
-      .map((hit) => hit.book);
+    const ranked = rankResults(
+      list,
+      meaning,
+      (book) => (intent ? intentRank(book, intent) : relevance(book, query)),
+      !!intent?.kind,
+    );
+    list = ranked.map(({ book, note }) => {
+      if (note) contextNotes.set(book, note);
+      return book;
+    });
   }
   if (reading) list.sort((a, b) => a.readingRank - b.readingRank);
   if (sort)
@@ -1550,7 +1554,7 @@ function render() {
         (b) => `<article${b.passages ? ' class="archivalHit"' : ""}>
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book">${cover(b)}</span></span>
- <strong dir="auto">${esc(b.title)}</strong>${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}<span class="author">${esc(b.author)}</span>
+ <strong dir="auto">${esc(b.title)}</strong>${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}${contextNotes.has(b) ? `<small class="contextNote">${esc(contextNotes.get(b))}</small>` : ""}<span class="author">${esc(b.author)}</span>
  <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
  </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )

@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import {
+  fold,
   intentRank,
   parseIntent,
   searchIntent,
+  subjectByLanguage,
+  subjectLabels,
+  subjectVocabulary,
   titleMatches,
 } from "./search-intent.js";
+import { discover } from "./discovery.js";
+import { analyze } from "./pilot-intent.js";
+
 for (const query of [
   "مسلسل اشحفان",
   "سيناريو مسلسل إشحفان",
@@ -87,3 +94,48 @@ for (const query of ["قلعة بهلا", "قلعة بهلاء", "«قلعة ب�
   assert.equal(intentRank(other, intent), Infinity);
   assert.equal(titleMatches({ ...other, fullTextQuery: query }, intent), false);
 }
+
+// Every spelling must lead back to one and the same concept after folding.
+// A short query budget should still reach the other primary language.
+for (const labels of Object.values(subjectVocabulary)) {
+  const forms = subjectByLanguage(labels[0]);
+  assert.deepEqual(labels.slice(0, 2), [forms.ar[0], forms.en[0]]);
+  for (const name of labels) {
+    assert.equal(subjectLabels(name), labels, name);
+    assert.equal(subjectByLanguage(name), forms, name);
+    const other = fold(name) === fold(forms.en[0]) ? forms.ar[0] : forms.en[0];
+    assert.ok(searchIntent(name)?.names.includes(fold(other)), name);
+    assert.ok((await discover(name)).aliases.includes(other), name);
+    const { groups } = await analyze(name);
+    assert.equal(groups.length, 1, name);
+    assert.ok(groups[0].aliases.includes(other), name);
+  }
+}
+assert.ok(subjectByLanguage("الزراعة").fr.includes("agriculture"));
+assert.ok(subjectByLanguage("الزراعة").en.includes("agriculture"));
+assert.equal(subjectByLanguage("security"), undefined);
+assert.equal(subjectLabels("تاريخ التجارة البحرية"), undefined);
+assert.equal(searchIntent("unknown"), null);
+
+for (const [query, target, unrelated] of [
+  ["كتب عن التنقيب عن النفط", "Petroleum exploration", "Oil extraction"],
+  ["الطاقة المتجددة", "Renewable energy", "Solar energy"],
+  ["الأمن الغذائي", "Food security", "Food safety"],
+  ["الأمن المائي", "Water security", "Water scarcity"],
+  ["اللؤلؤ المستزرع", "Cultured pearls", "Imitation pearls"],
+  [
+    "التخطيط الوطني الإستراتيجي",
+    "National strategic planning",
+    "National development planning",
+  ],
+  ["ÉNERGIE SOLAIRE", "الطاقة الشمسية", "الطاقة المتجددة"],
+  ["Klimawandel", "تغيّر المناخ", "الاحتباس الحراري"],
+]) {
+  const intent = searchIntent(query);
+  assert.ok(titleMatches({ title: target }, intent), query);
+  assert.equal(intentRank({ title: unrelated }, intent), Infinity, query);
+}
+
+const quoted = "«إدارة المياه»";
+assert.deepEqual((await discover(quoted)).aliases, []);
+assert.deepEqual((await analyze(quoted)).groups[0].aliases, []);

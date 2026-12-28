@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 
 import { bucket, createPilot, decode, inScope } from "./pilot-search.js";
 import {
@@ -72,6 +72,13 @@ try {
   // Each displayed cue needs independent evidence in this same OCR page.
   for (const word of top.context)
     assert.ok((await postings(word)).has(top.id), word);
+  const [self] = await rankByIntent(
+    [{ ...top, labels: top.context }],
+    plan.focus,
+    info,
+    signal,
+  );
+  assert.deepEqual(self.context, []);
 
   // Exercise every profile against real page IDs (incl. shard/version sizes).
   for (const [focus] of focuses) {
@@ -92,12 +99,29 @@ try {
     [3, 2, 0],
   );
   assert.ok(excerpts.every((e) => !Object.hasOwn(e, "context")));
+  assert.deepEqual(
+    rankExcerpts(
+      [{ ...excerpts[2], labels: ["TRADE commerce"] }],
+      plan.focus,
+    )[0].context,
+    ["goods"],
+  );
 
   // A subject, not an authority name. Suggestions may omit the noun. They
   // must be separate, respect scope and link to the actual scanned image.
   const exact = await postings(term);
   const { items } = await explore(plan, ranked, info, positions, signal);
   assert.ok(items.length > 0 && items.length <= 6);
+  const warm = requests.length;
+  const repeat = await explore(
+    plan,
+    [...ranked].reverse(),
+    info,
+    positions,
+    signal,
+  );
+  assert.deepEqual(repeat.items, items);
+  assert.equal(requests.length, warm);
   assert.equal(new Set(items.map((x) => x.volume.id)).size, items.length);
   for (const [i, item] of items.entries()) {
     assert.ok(!verified.has(item.id) && !exact.has(item.id));
@@ -150,6 +174,62 @@ try {
     name: "AbortError",
   });
   assert.ok(requests.length > 0);
+
+  // Two independent axes in a miniature index make the expected ordering
+  // explicit. Repeated witnesses favor page 4 over the slightly closer page
+  // 3, but may never rescue page 5, which only matches the second topic.
+  const row = (x, y) => Buffer.alloc(80).fill(x, 0, 10).fill(y, 10, 20);
+  const witness = row(95, 66);
+  const rows = [
+    witness,
+    witness,
+    witness,
+    row(100, -64),
+    witness,
+    row(20, 125),
+  ];
+  const fixture = {
+    version: "semantic-test",
+    pages: rows.length,
+    volumes: rows.map((_, base) => ({
+      id: String(base),
+      base,
+      count: 1,
+      url: "test",
+    })),
+  };
+  const terms = {
+    topic: [1, row(100, 0).toString("base64")],
+    region: [1, row(0, 100).toString("base64")],
+  };
+  globalThis.fetch = async () =>
+    new Response(
+      gzipSync(
+        JSON.stringify({
+          version: fixture.version,
+          dim: 80,
+          terms,
+          vectors: Buffer.concat(rows).toString("base64"),
+        }),
+      ),
+    );
+  const topic = { term: "موضوع", aliases: ["topic", "TOPIC"] };
+  const region = { term: "region" };
+  const suggest = async (groups, n) => {
+    const known = Array.from({ length: n }, (_, id) => ({ id }));
+    const result = await explore(
+      { groups },
+      known,
+      fixture,
+      rows.map(() => 0),
+      signal,
+    );
+    return result.items.map((x) => x.id);
+  };
+  assert.deepEqual(await suggest([topic], 2), [3, 2, 4]);
+  assert.deepEqual(await suggest([topic], 3), [4, 3]);
+  assert.deepEqual(await suggest([topic, region], 3), [4]);
+  assert.deepEqual(await suggest([region, topic], 3), [4]);
   console.log(
     "Semantic checks passed.",
     focuses.length,

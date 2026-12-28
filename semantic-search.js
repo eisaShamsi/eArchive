@@ -8,6 +8,9 @@ const DIM = 80,
   SHARDS = 128,
   BLOCK = 4096;
 const cache = new Map();
+// The 100,000-page pilot needs 25 blocks. Keep decoded signed bytes
+// (~8 MB) apart from dictionaries, so alias lookups do not evict scans.
+const matrices = new Map();
 export const focuses = Object.entries(concepts).map(([key, [label]]) => [
   key,
   label,
@@ -16,28 +19,49 @@ export const focuses = Object.entries(concepts).map(([key, [label]]) => [
 function unpack(data, size) {
   const raw = atob(data);
   if (raw.length !== size) throw Error("Vector size mismatch");
-  return Int8Array.from(raw, (c) => c.charCodeAt(0));
+  const bytes = new Int8Array(size);
+  for (let i = 0; i < size; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
 }
 
-async function load(info, name, signal) {
+async function load(info, name, signal, rows = 0) {
   signal?.throwIfAborted();
-  const key = info.version + "/" + name;
-  if (cache.has(key)) return cache.get(key);
+  const store = rows ? matrices : cache;
+  const key = info.version + "/" + info.pages + "/" + name;
+  if (store.has(key)) return store.get(key);
   const r = await fetch("./indices/semantic/" + name + ".bin", {
     credentials: "omit",
     referrerPolicy: "no-referrer",
     signal,
   });
   if (!r.ok) throw Error("Unavailable semantic index");
-  const data = await new Response(
+  let data = await new Response(
     r.body.pipeThrough(new DecompressionStream("gzip")),
   ).json();
   signal?.throwIfAborted();
   if (data.version !== info.version || data.dim !== DIM)
     throw Error("Stale semantic index");
-  if (cache.size >= 36) cache.delete(cache.keys().next().value);
-  cache.set(key, data);
+  if (rows) {
+    const matrix = unpack(data.vectors, rows * DIM);
+    const norms = new Float64Array(rows);
+    for (let i = 0; i < rows; i++) {
+      let sum = 0;
+      for (let j = i * DIM; j < (i + 1) * DIM; j++) sum += matrix[j] ** 2;
+      norms[i] = Math.sqrt(sum);
+    }
+    data = { matrix, norms };
+  }
+  if (store.size >= (rows ? 25 : 36)) store.delete(store.keys().next().value);
+  store.set(key, data);
   return data;
+}
+
+// A topic can itself contain a focus cue (e.g. "pearl trade"). Repeating
+// it does not independently support the requested angle of research.
+function additionalCues(hit, cues) {
+  if (!hit.labels?.length || !cues.length) return cues;
+  const topic = new Set(fold(hit.labels.join(" ")).split(" "));
+  return cues.filter((word) => !topic.has(word));
 }
 
 async function context(info, focus, signal) {
@@ -53,7 +77,7 @@ export async function rankByIntent(hits, focus, info, signal) {
   if (!hits.length || !Object.hasOwn(concepts, focus)) return hits;
   const { scores, cues } = await context(info, focus, signal);
   const ranked = hits.map((hit) => {
-    const words = cues[hit.id] || [];
+    const words = additionalCues(hit, cues[hit.id] || []);
     const prediction = scores[hit.id] / 127;
     const boost = 1 + 0.22 * prediction + 0.19 * Math.min(4, words.length);
     return { ...hit, score: hit.score * boost, context: words };
@@ -69,7 +93,10 @@ export function rankExcerpts(hits, focus) {
   return hits
     .map((hit) => {
       const words = new Set(fold(hit.excerpt || "").split(" "));
-      const context = [...words].filter((w) => vocabulary.has(w)).slice(0, 4);
+      const context = additionalCues(
+        hit,
+        [...words].filter((w) => vocabulary.has(w)),
+      ).slice(0, 4);
       return { ...hit, context };
     })
     .sort((a, b) => b.context.length - a.context.length);
@@ -89,11 +116,17 @@ async function pooled(keys, visit, signal) {
 // Project each complete spelling independently. Missing terms must not
 // collapse an unknown name to just its title, prefix or a common surname.
 async function project(groups, info, signal) {
-  const queries = groups.map((g) =>
-    [g.term, ...(g.aliases || [])].map((label) => [
-      ...new Set(fold(label).split(" ").filter(Boolean)),
-    ]),
-  );
+  const queries = groups.map((g) => {
+    // Averaging a spelling's unique terms is order-independent. Repeated
+    // translations or alternate punctuation must not add matrix scans.
+    const unique = new Map();
+    for (const label of [g.term, ...(g.aliases || [])]) {
+      const tokens = [...new Set(fold(label).split(" ").filter(Boolean))];
+      const key = [...tokens].sort().join(" ");
+      if (tokens.length && !unique.has(key)) unique.set(key, tokens);
+    }
+    return [...unique.values()];
+  });
   const needed = new Map();
   for (const word of queries.flat(2)) {
     const n = bucket(word, SHARDS);
@@ -161,51 +194,87 @@ export async function explore(plan, hits, info, positions, signal) {
   const blocks = new Map();
   for (const volume of info.volumes) {
     if (!inScope(volume, plan)) continue;
-    for (let id = volume.base; id < volume.base + volume.count; id++) {
-      if (matches.has(id)) continue;
-      const n = Math.floor(id / BLOCK);
+    const end = volume.base + volume.count;
+    for (let n = Math.floor(volume.base / BLOCK); n * BLOCK < end; n++) {
       if (!blocks.has(n)) blocks.set(n, []);
-      blocks.get(n).push({ id, volume });
+      blocks.get(n).push(volume);
     }
   }
-  const best = new Map();
+  const matricesInScope = new Map();
   await pooled(
     [...blocks.keys()],
     async (n) => {
-      const data = await load(info, "p" + n, signal);
-      const matrix = unpack(
-        data.vectors,
-        Math.min(BLOCK, info.pages - n * BLOCK) * DIM,
-      );
-      for (const { id, volume } of blocks.get(n)) {
-        const offset = (id % BLOCK) * DIM;
-        let norm = 0;
-        for (let k = offset; k < offset + DIM; k++) norm += matrix[k] ** 2;
-        if (!norm) continue;
-        const scores = queries.map((v) =>
-          bestCosine(v, matrix, offset, Math.sqrt(norm)),
-        );
-        const similarity = Math.min(...scores);
-        if (similarity < 0.48) continue;
-        const score =
-          similarity + (focus ? (0.08 * focus.scores[id]) / 127 : 0);
-        const old = best.get(volume.id);
-        if (old && (old.score > score || (old.score === score && old.id < id)))
-          continue;
-        const pos = positions[id];
-        if (!Number.isSafeInteger(pos) || pos < 0) throw Error("Invalid image");
-        best.set(volume.id, {
-          id,
-          volume,
-          page: pos + 1,
-          score,
-          url: volume.url + "/page/n" + pos + "/mode/1up",
-        });
-      }
+      const rows = Math.min(BLOCK, info.pages - n * BLOCK);
+      matricesInScope.set(n, await load(info, "p" + n, signal, rows));
     },
     signal,
   );
   signal?.throwIfAborted();
+  const verified = new Float64Array(DIM),
+    background = new Float64Array(DIM);
+  let witnesses = 0;
+  const candidates = [];
+  // Walk in index order so parallel download timing cannot affect ties.
+  for (const [n, volumes] of blocks) {
+    const { matrix, norms } = matricesInScope.get(n);
+    for (const volume of volumes) {
+      const start = Math.max(volume.base, n * BLOCK);
+      const end = Math.min(volume.base + volume.count, (n + 1) * BLOCK);
+      for (let id = start; id < end; id++) {
+        const row = id % BLOCK,
+          offset = row * DIM,
+          norm = norms[row];
+        if (!norm) continue;
+        const matched = matches.has(id);
+        if (matched) witnesses++;
+        else {
+          let similarity = Infinity;
+          for (const query of queries) {
+            similarity = Math.min(
+              similarity,
+              bestCosine(query, matrix, offset, norm),
+            );
+            if (similarity < 0.48) break;
+          }
+          if (similarity < 0.48) continue;
+          candidates.push({ id, volume, similarity });
+        }
+        const target = matched ? verified : background;
+        for (let j = 0; j < DIM; j++) target[j] += matrix[offset + j] / norm;
+      }
+    }
+  }
+
+  // Positive relevance feedback only after every subject meets the original
+  // cutoff. Discount directions common to the candidate pool (e.g. language
+  // or newspaper layout). No single page can steer the suggestions.
+  const length = Math.hypot(...verified);
+  const feedback =
+    witnesses >= 3 && length && candidates.length
+      ? verified.map(
+          (value, i) => value / length - background[i] / candidates.length,
+        )
+      : null;
+  const best = new Map();
+  for (const { id, volume, similarity } of candidates) {
+    let score = similarity + (focus ? (0.08 * focus.scores[id]) / 127 : 0);
+    if (feedback) {
+      const { matrix, norms } = matricesInScope.get(Math.floor(id / BLOCK));
+      const row = id % BLOCK;
+      const affinity = bestCosine([feedback], matrix, row * DIM, norms[row]);
+      score += Math.min(0.3, 0.5 * affinity);
+    }
+    if (best.get(volume.id)?.score >= score) continue;
+    const pos = positions[id];
+    if (!Number.isSafeInteger(pos) || pos < 0) throw Error("Invalid image");
+    best.set(volume.id, {
+      id,
+      volume,
+      page: pos + 1,
+      score,
+      url: volume.url + "/page/n" + pos + "/mode/1up",
+    });
+  }
   return {
     items: [...best.values()]
       .sort((a, b) => b.score - a.score || a.id - b.id)

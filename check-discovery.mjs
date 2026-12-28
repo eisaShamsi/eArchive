@@ -91,6 +91,12 @@ try {
             "Archive of Al Bu Shamis",
             "Origins of Al Bu Shamis",
             "Al Bu unrelated Shamis",
+            "Agriculture and climate change",
+            "Impact of climate change on farming",
+            "Effects of climate change on agriculture",
+            "Effects of climate change",
+            "Impact of agriculture",
+            "نتائج تغير المناخ على الزراعة",
           ].map((t, i) => ({
             title: [t],
             type: "journal-article",
@@ -180,6 +186,21 @@ try {
     "Origins of Al Bu Shamis",
     "Archive of Al Bu Shamis",
   ]);
+  assert.deepEqual(await p.locator("#grid .contextNote").allTextContents(), [
+    "سياق السؤال في العنوان · Origins",
+  ]);
+  queries.length = 0;
+  await p.fill("#hero input", "كيف أثر تغير المناخ على الزراعة؟");
+  await p.press("#hero input", "Enter");
+  await wait();
+  assert.ok(queries.includes("climate change agriculture"));
+  assert.ok(queries.every((q) => !q.includes("كيف")));
+  const ordered = await p.locator("#grid article strong").allTextContents();
+  assert.equal(ordered.length, 4);
+  assert.equal(ordered.at(-1), "Agriculture and climate change");
+  assert.equal(await p.locator("#grid .contextNote").count(), 3);
+  assert.equal(await p.evaluate(() => document.body.scrollWidth), 375);
+  assert.deepEqual(concepts, []);
   queries.length = 0;
   await p.fill("#hero input", "«آل بوشامس»");
   await p.press("#hero input", "Enter");

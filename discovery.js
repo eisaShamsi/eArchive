@@ -13,9 +13,10 @@ import {
   fold,
   literatureRequest,
   subjectLabels,
+  subjectByLanguage,
 } from "./search-intent.js";
 import { authorityFor } from "./name-authority.js";
-import { questionIntent } from "./question-intent.js";
+import { questionIntent, questionPair } from "./question-intent.js";
 const key = (s) =>
   s
     .normalize("NFKD")
@@ -228,6 +229,7 @@ export function decompose(q) {
       subject: quoted,
       exact: true,
     };
+  if (subjectLabels(clean)) return { subject: clean };
   // Keep an explicit "history of X" modifier and other established
   // constraints. In a question the angle is a hint, not a mandatory word
   // that would eliminate pages mentioning X without repeating the question.
@@ -240,15 +242,24 @@ export function decompose(q) {
   )
     return direct;
   if (question.focus || question.entityType) {
-    const pair =
-      question.focus === "effects"
-        ? question.subject.match(/^(.+?)\s+(?:على|في|on|and)\s+(.+)$/iu)
-        : ["comparison", "relations", "commerce"].includes(question.focus)
-          ? question.subject.match(
-              /^(.+?)\s+(?:(?:مع|مقابل|and|versus|vs|with|et|y|und)\s+|و\s*)(.+)$/iu,
-            )
-          : null;
-    if (pair) return { ...angle, subject: pair[1], focus: pair[2] };
+    if (subjectLabels(question.subject))
+      return { ...angle, subject: question.subject };
+    const pair = questionPair(question.subject, question.focus);
+    if (pair) {
+      // Quoting one side protects just that name. Keep the other side
+      // eligible for expansion and never split a title at its own "and".
+      const unquote = (s) =>
+        s.replace(/^(?:"([^"]+)"|«([^»]+)»|“([^”]+)”)$/u, "$1$2$3").trim();
+      const [subject, focus] = pair.map(unquote);
+      if (subject && focus)
+        return {
+          ...angle,
+          subject,
+          focus,
+          ...(subject !== pair[0] && { literalSubject: true }),
+          ...(focus !== pair[1] && { literalFocus: true }),
+        };
+    }
     return { ...angle, ...splitTopic(question.subject) };
   }
   return direct;
@@ -314,9 +325,14 @@ async function identify(term, preferred, signal, lang, localOnly) {
       local: regional.aliases,
     };
   const authority = await authorityFor(term, signal);
-  if (authority)
+  if (authority) {
+    // Curated authorities store spellings, not a labels dictionary.
+    // Keep their order and prefer the input form for its own script.
+    const labels = {};
+    for (const name of [term, ...authority.aliases])
+      labels[script(name)] ??= name;
     return {
-      labels: {},
+      labels,
       local: authority.aliases,
       historical: authority.historical,
       entity: authority.entity,
@@ -325,6 +341,7 @@ async function identify(term, preferred, signal, lang, localOnly) {
       links: authority.links,
       snapshot: true,
     };
+  }
   const place = worldPlaceFor(term, preferred, signal).catch(() => undefined);
   const offline =
     localOnly || typeof navigator === "undefined" || navigator.onLine === false;
@@ -356,6 +373,9 @@ async function identify(term, preferred, signal, lang, localOnly) {
 }
 
 function alternatives(main, term, lang, preferred) {
+  if (main.literal) return [];
+  if (main.vocabulary)
+    return subjectLabels(term).filter((s) => fold(s) !== fold(term));
   const codes = priority(lang, preferred);
   const labels = main.labels;
   const variants = main.variants || {};
@@ -436,19 +456,41 @@ export async function discover(q, language, signal) {
     /[؟?]|^(?:كيف|هل|متى|من|أين|لماذا|ما|ماذا|what|how|who|where|why|when)\s/iu.test(
       (literatureRequest(q)?.subject || q).trim(),
     );
-  const lookup = (term) =>
-    identify(term, preferred, signal, info.lang, localOnly);
+  // Look up each side independently, retaining the language of every
+  // equivalent. A French spelling cannot be identified by script alone.
+  const lookup = (term) => {
+    const forms = term && subjectByLanguage(term);
+    if (!forms) return identify(term, preferred, signal, info.lang, localOnly);
+    return {
+      vocabulary: true,
+      snapshot: true,
+      labels: Object.fromEntries(
+        Object.entries(forms).map(([l, names]) => [l, names[0]]),
+      ),
+      variants: forms,
+    };
+  };
   let [main, secondary, whole] = await Promise.all([
-    lookup(info.subject),
-    lookup(info.group ? "" : info.focus),
-    lookup(info.checkWhole),
+    info.literalSubject ? { labels: {}, literal: true } : lookup(info.subject),
+    info.literalFocus
+      ? { labels: {}, literal: true }
+      : lookup(info.group ? "" : info.focus),
+    info.checkWhole &&
+    subjectByLanguage(info.subject) &&
+    subjectByLanguage(info.focus) &&
+    !subjectLabels(info.checkWhole)
+      ? {}
+      : lookup(info.checkWhole),
   ]);
   if (
     info.checkWhole &&
-    (whole.entity ||
+    (whole.vocabulary ||
+      whole.entity ||
       whole.source ||
       whole.place ||
-      (!main.entity &&
+      (!main.vocabulary &&
+        !secondary.vocabulary &&
+        !main.entity &&
         !secondary.entity &&
         !main.place &&
         !secondary.place &&
@@ -464,6 +506,7 @@ export async function discover(q, language, signal) {
   if (
     !info.focus &&
     !info.checkWhole &&
+    !main.vocabulary &&
     !main.entity &&
     !main.source &&
     !main.place &&
@@ -534,21 +577,6 @@ export async function discover(q, language, signal) {
   const historical = aliases
     .map((a) => main.historical?.find((h) => fold(h) === fold(a)))
     .filter(Boolean);
-  for (const name of aliases) {
-    const code =
-      Object.keys(main.labels).find(
-        (c) => main.labels[c] === name && secondary.labels[c],
-      ) || script(name);
-    const aspect =
-      secondary.labels[code] || (info.focus && code === lang ? info.focus : "");
-    if (aspect) focus.push(aspect);
-    if (!info.focus || aspect)
-      pairs.push(
-        info.group
-          ? related(code, name, aspect)
-          : [name, aspect].filter(Boolean).join(" "),
-      );
-  }
   const aspects = distinct([
     ...focus,
     ...alternatives(
@@ -557,7 +585,49 @@ export async function discover(q, language, signal) {
       script(info.focus || ""),
       preferred,
     ),
-  ]).slice(0, 7);
+  ]).slice(0, 9);
+  const variants = [];
+  const hasAspect = new Set(aspects.map(fold));
+  for (const name of [info.subject, ...aliases]) {
+    if (!info.focus) {
+      if (name !== info.subject) pairs.push(name);
+      continue;
+    }
+    // A spelling can be shared by multiple languages (e.g. agriculture).
+    // Try one primary pair per language before alternate spellings. Do not
+    // spend the first requests on every possible cross-language product.
+    const languages = Object.keys(main.labels).filter(
+      (code) =>
+        main.labels[code] === name ||
+        main.variants?.[code]?.includes(name) ||
+        (name === info.subject &&
+          main.variants?.[code]?.some((v) => fold(v) === fold(name))),
+    );
+    if (!languages.length) languages.push(script(name));
+    for (const code of languages) {
+      const primary =
+        secondary.labels[code] ||
+        (secondary.source && aspects.find((s) => script(s) === code)) ||
+        (info.literalFocus || (!secondary.vocabulary && code === lang)
+          ? info.focus
+          : "");
+      if (!primary) continue;
+      const choices = distinct([
+        primary,
+        ...(secondary.variants?.[code] || []),
+      ]);
+      for (const aspect of choices) {
+        if (!hasAspect.has(fold(aspect))) continue;
+        if (name === info.subject && aspect === info.focus) continue;
+        const pair = info.group
+          ? related(code, name, aspect)
+          : name + " " + aspect;
+        const alternate =
+          (main.vocabulary && main.labels[code] !== name) || aspect !== primary;
+        (alternate ? variants : pairs).push(pair);
+      }
+    }
+  }
   return {
     subject: info.subject,
     questionFocus: info.questionFocus,
@@ -569,9 +639,7 @@ export async function discover(q, language, signal) {
     phrases: distinct(phrases).filter((t) =>
       [info.subject, ...aliases].some((a) => t.includes(a)),
     ),
-    pairs: distinct(pairs).filter((pair) =>
-      aliases.some((a) => pair.includes(a)),
-    ),
+    pairs: [...new Set([...pairs, ...variants])].slice(0, 12),
     entity: main.entity,
     place: main.place,
     historical,

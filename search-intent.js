@@ -1,5 +1,6 @@
 import { translation } from "./media.js";
 import { language3 } from "./advanced.js";
+import subjects from "./research-subjects.json" with { type: "json" };
 
 const labels = {
   television:
@@ -269,37 +270,31 @@ export function literatureRequest(text) {
   };
 }
 
-// Equivalent labels only. Related national development literature is
-// catalogued separately and is never an automatic full-text match.
-export const subjectVocabulary = {
-  nationalStrategy: [
-    "التخطيط الوطني الاستراتيجي",
-    "التخطيط الاستراتيجي الوطني",
-    "national strategic planning",
-    "strategic national planning",
-    "التخطيط الاستراتيجي القومي",
-    "التخطيط القومي الاستراتيجي",
-    "التخطيط الاستراتيجي على المستوى الوطني",
-    "strategic planning at the national level",
-    "planification stratégique nationale",
-    "planificación estratégica nacional",
-  ],
-  nationalDevelopment: [
-    "التخطيط الإنمائي الوطني",
-    "التخطيط التنموي الوطني",
-    "التخطيط الوطني للتنمية",
-    "التخطيط للتنمية الوطنية",
-    "national development planning",
-    "planification du développement national",
-  ],
-};
+// Keep equivalents grouped by language for multi-topic queries. In the flat
+// list, lead with an Arabic and an English label before spending the bounded
+// lookup budget on spelling variants. A spelling may serve multiple languages.
+export const subjectVocabulary = Object.fromEntries(
+  Object.entries(subjects).map(([id, byLanguage]) => [
+    id,
+    [
+      ...new Set([
+        byLanguage.ar[0],
+        byLanguage.en[0],
+        ...Object.values(byLanguage).flat(),
+      ]),
+    ],
+  ]),
+);
 const subjectIndex = new Map(
-  Object.values(subjectVocabulary).flatMap((group) =>
-    group.map((s) => [fold(s), group]),
+  Object.entries(subjectVocabulary).flatMap(([id, group]) =>
+    group.map((s) => [fold(s), id]),
   ),
 );
 export function subjectLabels(subject) {
-  return subjectIndex.get(fold(subject));
+  return subjectVocabulary[subjectIndex.get(fold(subject))];
+}
+export function subjectByLanguage(subject) {
+  return subjects[subjectIndex.get(fold(subject))];
 }
 
 const prefixes = new Map();
@@ -375,7 +370,10 @@ export function searchIntent(text) {
     .trim()
     .replace(/^[«“"]|[»”"]$/g, "")
     .trim();
-  if (!fold(subject).includes(" ") || /^[0-9٠-٩ -]+$/.test(subject))
+  if (
+    (!fold(subject).includes(" ") && !subjectLabels(subject)) ||
+    /^[0-9٠-٩ -]+$/.test(subject)
+  )
     return null;
   return subjectTerms(subject);
 }

@@ -40,28 +40,7 @@ const vocab = [
     "sailing",
     "navigation maritime",
   ],
-  ["اللؤلؤ المستزرع", "cultured pearls", "cultivated pearls"],
-  [
-    "اللؤلؤ الصناعي الياباني",
-    "اللؤلؤ الاصطناعي الياباني",
-    "Japanese artificial pearls",
-    "Japanese imitation pearls",
-  ],
-  ["تجارة اللؤلؤ", "pearl trade", "pearl trading", "commerce des perles"],
-  [
-    "صيد اللؤلؤ",
-    "الغوص على اللؤلؤ",
-    "pearl diving",
-    "pearl fisheries",
-    "pearl fishing",
-  ],
   ["اللؤلؤ", "لؤلؤ", "pearls", "pearl", "perles"],
-  [
-    "اللؤلؤ الصناعي",
-    "اللؤلؤ الاصطناعي",
-    "artificial pearls",
-    "imitation pearls",
-  ],
   [
     "الخليج العربي",
     "بحر الخليج",
@@ -82,20 +61,6 @@ const vocab = [
   ],
   ["أبوظبي", "أبو ظبي", "Abu Dhabi"],
   ["الشارقة", "الشارجة", "Sharjah", "Sharga", "Charjah"],
-  [
-    "تغير المناخ",
-    "التغير المناخي",
-    "التغيرات المناخية",
-    "climate change",
-    "changement climatique",
-  ],
-  ["الزراعة", "زراعة", "agriculture", "farming", "agricultura"],
-  [
-    "الذكاء الاصطناعي",
-    "ذكاء اصطناعي",
-    "artificial intelligence",
-    "intelligence artificielle",
-  ],
   ["ابن رشد", "Averroes", "Ibn Rushd"],
 ];
 const words = new Map(

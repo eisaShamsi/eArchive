@@ -6,52 +6,60 @@ import { fold } from "./search-intent.js";
 const heads = [
   [
     "comparison",
-    /^(?:ما (?:هو )?الفرق بين|قارن(?: بين)?|مقارنه بين|(?:what (?:is|are) (?:the )?)?differences? between) /,
-    /^(?:compare|comparer|comparar|vergleiche) /,
+    /^(?:ما هو الفرق بين|قارن(?: بين)?|مقارنه بين|(?:what (?:is|are) (?:the )?)?differences? between) /,
+    /^(?:(?:ما (?:هي )?)?(?:اوجه (?:(?:الشبه|التشابه)(?: والاختلاف)?|الاختلاف)|الفروق|الاختلافات|الفرق) بين|(?:similarities(?: and differences)?|differences and similarities) between) /,
+    /^(?:compare|comparer|comparar|vergleiche|differences entre|diferencias entre|unterschiede zwischen) /,
   ],
   [
     "population",
-    /^(?:كم (?:يبلغ )?(?:عدد|تعداد) (?:سكان|افراد|ابناء)|عدد سكان|تعداد سكان|population (?:of|de)) /,
+    /^(?:كم (?:يبلغ )?(?:عدد|تعداد) (?:سكان|افراد|ابناء)|(?:ما )?(?:عدد|تعداد) سكان|population (?:of|de)) /,
     /^(?:how many people live in|poblacion de|einwohnerzahl von) /,
   ],
   [
     "origin",
-    /^(?:من اين (?:جاءت?|اتي|اتت|ينحدر|تنحدر|ينحدرون|تعود اصول)|اين (?:نشات?|بدات?|تاسست?)) /,
+    /^(?:من اين (?:جاءت?|اتي|اتت|ينحدر|تنحدر|ينحدرون|تعود اصول|تعود جذور)|اين (?:نشات?|بدات?|تاسست?)) /,
     /^(?:(?:ما )?(?:ال)?(?:اصل|اصول|نسب|منشا|نشاه|بدايات)|الي اين يرجع نسب|الي من (?:يرجع|يعود) نسب) /,
     /^(?:origins? of|ancestry of|(?:l_)?origine (?:de|du|des)|origen de|origem de|ursprung von) /,
-    /^(?:woher (?:kommt|stammt)) /,
+    /^(?:woher (?:kommt|stammt)|من (?:الذي |التي )?(?:اسست?|انشات?)|who (?:founded|established)) /,
   ],
   [
     "geography",
     /^(?:اين (?:كانت? |هي |هو )?(?:تقع|يقع|يسكن|تسكن|سكنت?|يعيش|تعيش|عاشت?|يقطن|تقطن|تنتشر|ينتشر|انتشرت?|توجد|يوجد|تتواجد|يتواجد|تستوطن|استوطنت?|موطن|موقع)) /,
     /^(?:في اي (?:منطقه|بلد|دوله|مكان) (?:تقع|يقع|تعيش|تنتشر|يسكن|تسكن|توجد|يوجد)|(?:ما |اين )?(?:مناطق (?:انتشار|وجود|سكن)|موطن|ديار|جغرافيا|موقع|التوزيع الجغرافي)) /,
+    /^(?:اين (?:يتركز|تتركز|يتمركز|تتمركز|اماكن انتشار)|(?:ما )?(?:النطاق الجغرافي|اماكن (?:انتشار|وجود))|geographic(?:al)? distribution of) /,
     /^(?:اين (?:كانت?|هي|هو)|where (?:does|do|did|is|are|was|were)|(?:location|geography|distribution) of) /,
     /^(?:ou (?:est|sont|se trouve|se trouvent|vit|vivent|habitent)|donde (?:esta|estan|se encuentra|viven|vive)) /,
     /^(?:onde (?:fica|esta|vivem)|wo (?:liegt|liegen|lebt|leben|befindet sich|ist)) /,
   ],
   [
     "chronology",
+    /^(?:(?:متي|في اي (?:عام|سنه)) (?:تم|جري) (?:تاسيس|انشاء|افتتاح|بناء|توقيع)|(?:ما )?تاريخ (?:تاسيس|انشاء|افتتاح|بناء|توقيع|ميلاد|وفاه)) /,
+    /^(?:date of (?:the )?(?:founding|establishment|opening|birth|death) of|in (?:which|what) year (?:did|was|were)) /,
     /^(?:متي (?:تاسست?|نشات?|بدات?|انتهت?|بنيت?|وقعت?|ظهرت?|ولدت?|توفيت?|كانت?)|في اي (?:عام|سنه) (?:تاسست?|نشات?|بدات?|وقعت?)) /,
     /^(?:when (?:was|were|did|does|is)|date of|quand (?:est|a ete)|cuando (?:fue|se fundo)) /,
     /^(?:wann wurde) /,
   ],
   [
     "causes",
-    /^(?:(?:ما (?:هي )?)?(?:اهم )?العوامل التي (?:ادت|تودي) الي|what factors (?:led to|caused)) /,
+    /^(?:ما (?:هي )?)?(?:(?:اهم|ابرز) )?(?:العوامل|الاسباب) التي (?:(?:ادت|تودي|افضت) الي|(?:ساهمت?|اسهمت?|تسببت?) في|كانت وراء) /,
+    /^(?:what|which) (?:(?:key|main|major) )?factors (?:led to|caused|contributed to|explained|drove) /,
+    /^(?:(?:ما )?(?:اهم|ابرز) (?:الاسباب|الدوافع)|(?:main|major|key|underlying|primary) (?:causes?|reasons?) (?:of|for)) /,
     /^(?:لماذا (?:حدثت?|وقعت?|حصلت?|بدات?|نشات?|ظهرت?|اندلعت?|تراجعت?|انهارت?)|(?:ما )?(?:ال)?(?:اسباب|سبب|دوافع)) /,
-    /^(?:ما الذي (?:ادي الي|سبب)|what (?:caused|led to|explains)|why (?:did|do|does|is|was|were|are)) /,
+    /^(?:ما الذي (?:ادي الي|سبب)|what (?:causes?|caused|led to|explains)|why (?:did|do|does|is|was|were|are)) /,
     /^(?:(?:causes?|reasons?) (?:of|for|de|du)|causas de|ursachen (?:von|der)|pourquoi) /,
     /^(?:por que) /,
   ],
   [
     "effects",
+    /^(?:(?:ما )?(?:مدي|حجم) (?:تاثير|اثر)|(?:ما )?(?:اهم|ابرز) (?:الاثار(?= المترتبه | .+ علي )|النتايج|التداعيات)|(?:main|major|key) (?:effects|impacts|consequences) of) /,
     /^(?:كيف (?:ساهمت?|اسهمت?)|ما (?:كان |هو )?(?:اثر|تاثير)|what (?:is|was) the influence of) /,
     /^(?:كيف (?:اثرت?|يوثر|توثر|انعكست?)|ما اثار|اثار (?=.+ علي )|(?:ما )?(?:ال)?(?:اثر|تاثير|تاثيرات|نتايج|تداعيات|عواقب|انعكاسات)) /,
-    /^(?:(?:effects?|impacts?|consequences?) (?:of|de|du|des)|(?:consecuencias|efectos|impacto) de) /,
+    /^(?:(?:effects?|effets?|impacts?|consequences?) (?:of|de|du|des)|(?:consecuencias|efectos|impacto) de) /,
     /^(?:folgen (?:von|der)) /,
   ],
   [
     "history",
+    /^(?:(?:ما )?الخلفيه التاريخيه عن|(?:historical background|historical development|historical context) of|como (?:ha evolucionado|evoluciono)|historische entwicklung (?:von|der|des)) /,
     /^(?:لمحه (?:تاريخيه )?عن|نبذه تاريخيه عن|كيف (?:تطورت?|نشات?|تغيرت?)|(?:ما )?(?:تاريخ|تطور)) /,
     /^(?:(?:history|development|evolution) of|(?:l_histoire|histoire|historia) (?:de|du|des|del)) /,
     /^(?:geschichte (?:von|der|des)) /,
@@ -59,6 +67,7 @@ const heads = [
   [
     "relations",
     /^(?:(?:ما )?دور|role of|ما (?:هي )?(?:الصله|العلاقه) بين|(?:العلاقات|العلاقه|علاقات|الصله) بين) /,
+    /^(?:(?:ما )?الارتباط بين|(?:connections?|links?|correlation) between) /,
     /^(?:(?:relationship|relations|ties) between|relations entre|relaciones entre|beziehungen zwischen) /,
   ],
   [
@@ -78,13 +87,76 @@ const heads = [
   ],
   [
     "definition",
+    /^(?:ما الذي (?:تكشفه|تقوله|توضحه)|ماذا (?:تقول|تكشف|توضح)) (?:الابحاث|الدراسات|المراجع|المصادر|الوثايق|السجلات)(?: (?:السابقه|الحديثه|التاريخيه|الارشيفيه))? (?:عن|حول) /,
+    /^what (?:do|does) (?:the )?(?:(?:existing|recent|previous|historical|archival) )?(?:research|literature|studies|sources|documents|records) (?:say|tell us|reveal|show) about /,
     /^(?:ما (?:الذي نعرفه عن|(?:هو )?مفهوم)|ماذا نعرف عن|what (?:is known about|do we know about|is meant by)) /,
-    /^(?:(?:ما الذي تقوله|ماذا تقول) (?:الابحاث|الدراسات|المراجع) (?:عن|حول)|what (?:do|does) (?:the )?(?:research|literature|studies) say about) /,
     /^(?:ما (?:هو|هي|معني|تعريف|المقصود ب)|ماذا (?:يعني|تعني)|من هم|عرف|(?:what|who) (?:is|are|was|were)) /,
-    /^(?:meaning of|definition (?:of|de)|define|qu_est_ce que|quell?es? (?:est|sont)) /,
+    /^(?:meaning of|definition (?:of|de)|define|qu_est_ce que|quel(?:le)?s? (?:est|sont)) /,
     /^(?:cual(?:es)? (?:es|son)|que (?:es|significa)|was (?:ist|bedeutet)|o que e) /,
   ],
 ];
+
+// In each pattern the captures are the question prefix and the two
+// subjects. Match the folded tokens only. A quoted phrase is a single
+// opaque token, so a verb inside a title can never become the separator.
+const pairs = [
+  ["effects", /^(how (?:do|does|did)) (.+?) (?:affect|influence|impact) (.+)$/],
+  [
+    "effects",
+    /^(how (?:has|have|had)) (.+?) (?:affected|influenced|impacted) (.+)$/,
+  ],
+  ["effects", /^(how) (.+?) (?:affects|influences|impacts) (.+)$/],
+  [
+    "effects",
+    /^(what (?:impact|effect|influence) (?:did|does|do)) (.+?) have on (.+)$/,
+  ],
+  [
+    "comparison",
+    /^(how (?:does|do|did)) (.+?) (?:differ from|compare (?:to|with)) (.+)$/,
+  ],
+  ["comparison", /^(كيف (?:يختلف|تختلف|اختلفت?)) (.+?) عن (.+)$/, "مقابل"],
+];
+
+// Split only outside quotes. Keep UTF-16 offsets unchanged so both
+// subjects can be sliced from the original, including literal markers.
+export function questionPair(subject, focus) {
+  const effects = focus === "effects";
+  if (!effects && !["comparison", "relations", "commerce"].includes(focus))
+    return;
+  subject = subject.trim();
+  const masked = subject.replace(/"[^"]*"|«[^»]*»|“[^”]*”/gu, (title) =>
+    "#".repeat(title.length),
+  );
+  if (/["«»“”]/u.test(masked)) return;
+  const explicit = effects
+    ? /^(?:على|في|on|sur|sobre)$/iu
+    : /^(?:مع|مقابل|versus|vs|with)$/iu;
+  const conjunction = effects ? /^and$/iu : /^(?:and|et|y|und|e|و)$/iu;
+  let separate, attached;
+  for (const { 0: token, index } of masked.matchAll(/\S+/gu)) {
+    if (!index) continue;
+    // Preserve the distinction between the name علي and preposition على.
+    const word = token.replace(/\p{M}/gu, "");
+    const end = index + token.length;
+    if (end < masked.length && explicit.test(word))
+      return [subject.slice(0, index).trim(), subject.slice(end).trim()];
+    if (end < masked.length && conjunction.test(word))
+      separate ??= [index, end];
+    // An attached Arabic و is less reliable than a separate conjunction.
+    // A lexical و in a common archive noun belongs to the word.
+    const prefix = !effects && token.match(/^و\p{M}*(?=[\p{Script=Arabic}#])/u);
+    if (
+      prefix &&
+      !/^(?:وثايق|وثيقه|وزاره|وزير|وكاله|ولايه|وادي|واحه|وطن|وقف|واحد|واحده)$/.test(
+        fold(word),
+      )
+    )
+      attached ??= [index, index + prefix[0].length];
+  }
+  const split = separate ?? attached;
+  if (split)
+    return [subject.slice(0, split[0]).trim(), subject.slice(split[1]).trim()];
+}
 
 // Keep identifying words of an institution or landmark (e.g. شركة الهند
 // الشرقية, Bank of England). The geographic and name authorities need them.
@@ -131,55 +203,78 @@ export function questionIntent(text) {
     start += n;
     return true;
   }
-  // Keep both entities required in a transitive question. Limit rewriting
-  // to an unambiguous verb between two non-empty subjects, outside quotes.
-  if (/^how (?:do|does|did|has|have|had) /.test(key())) {
-    const action = /^h/.test(keys[1])
-      ? /^(?:affected|influenced|impacted)$/
-      : /^(?:affect|influence|impact)$/;
-    const verb = keys.findIndex((k, i) => i > 2 && action.test(k));
-    if (
-      verb > 2 &&
-      verb < end - 1 &&
-      !keys.slice(2, verb).some((k) => /^(?:not|never|been)$/.test(k))
-    ) {
-      const left = text.slice(tokens[2].index, tokens[verb].index).trim();
-      const right = text
-        .slice(tokens[verb + 1].index)
-        .replace(/[?!]+$/u, "")
-        .trim();
-      return {
-        subject: left + " and " + right,
-        focus: "effects",
-        entityType: "",
-      };
-    }
+  // A polite request can wrap a more specific question. Keep the original
+  // text if no supported question or entity follows the introductory words.
+  const polite = take(/^(?:من فضلك|لو سمحت|يرجي|please) /);
+  const lead =
+    take(
+      /^(?:هل (?:يمكنك?|تستطيع) (?:(?:ان )?(?:تشرح|توضح|تخبرني)|شرح|توضيح)(?: لي)?(?: عن)?|هل (?:تتوفر|هناك) معلومات (?:عن|حول)) /,
+    ) ||
+    take(
+      /^(?:ابحث عن|(?:اريد )?ان اعرف|اريد معرفه|اخبرني عن|اشرح لي|وضح لي|(?:can|could|would) you (?:explain|describe|tell me(?: about)?)|tell me(?: about)?|explain|parlez moi de) /,
+    );
+  function slice(first, last) {
+    return text
+      .slice(
+        tokens[first].index,
+        tokens[last - 1].index + tokens[last - 1][0].length,
+      )
+      .replace(/[؟?!]+$/u, "")
+      .trim();
   }
-  // In Arabic the preposition ب is commonly attached to the noun.
-  // Remove just that prefix in an explicit definition question, keeping
-  // diacritics, case, and any quote around the subject.
-  const meaning = text.match(
-    /^\s*(?:ما\s+(?:هو\s+)?المقصود|ماذا\s+نعني)\s+ب[ـ\p{M}]*\s*(.+?)\s*[؟?!]*\s*$/u,
-  );
-  if (meaning && /[\p{L}\p{N}]/u.test(meaning[1]))
-    return { subject: meaning[1], focus: "definition", entityType: "" };
   // Keep uppercase articles in place names (Le Havre, Los Angeles).
   function article() {
     if (/^(?:the|la|le|les|el|los|las|die|der|das)$/.test(tokens[start][0]))
       start += Number(end - start > 1);
   }
   // An introductory question may contain another, more specific cue.
-  const lead = take(
-    /^(?:ابحث عن|اريد معرفه|اخبرني عن|tell me about|please explain|explain|parlez moi de) /,
-  );
   for (let i = 0; i < 2; i++) {
+    const frame = key();
+    const ambiguous = keys.some(
+      (word) => !word || /^(?:not|never|been|no|لم|لا|لن|or|او)$/.test(word),
+    );
+    // Require an explicit time cue with "change" to keep names such as
+    // "climate change" intact.
+    const timeline = frame.match(
+      /^how (?:did|has|have|had) (.+?) (?:(?:evolved?|develop(?:ed)?)(?: over time)?|changed? over time)$/,
+    );
+    if (timeline && !ambiguous)
+      return {
+        subject: slice(start + 2, start + 2 + timeline[1].split(" ").length),
+        focus: "history",
+        entityType: "",
+      };
+    for (const [angle, pattern, join = "and"] of pairs) {
+      const match = frame.match(pattern);
+      if (!match) continue;
+      // Do not turn a passive or negated question into a positive assertion.
+      if (ambiguous) return original;
+      const left = start + match[1].split(" ").length;
+      const middle = left + match[2].split(" ").length;
+      const right = end - match[3].split(" ").length;
+      return {
+        subject: [slice(left, middle), join, slice(right, end)].join(" "),
+        focus: angle,
+        entityType: "",
+      };
+    }
+    // In Arabic the preposition ب is commonly attached to the noun.
+    // Remove just that prefix in an explicit definition question, keeping
+    // diacritics, case, and any quote around the subject.
+    const meaning = text
+      .slice(tokens[start].index)
+      .match(
+        /^\s*(?:ما\s+(?:هو\s+)?المقصود|ماذا\s+نعني)\s+ب[ـ\p{M}]*\s*(.+?)\s*[؟?!]*\s*$/u,
+      );
+    if (meaning && /[\p{L}\p{N}]/u.test(meaning[1]))
+      return { subject: meaning[1], focus: "definition", entityType: "" };
     const match = heads.find(([, ...patterns]) => patterns.some(take));
     if (!match) break;
     focus = match[0];
     if (focus !== "definition") break;
     article();
   }
-  if (focus || lead) article();
+  if (focus || lead || polite) article();
 
   if (focus === "causes") take(/^(?:اندلاع|حدوث|نشوب) /);
   if (focus === "definition" && take(/^اثار /)) focus = "effects";
@@ -233,13 +328,7 @@ export function questionIntent(text) {
   if (focus === "biography" && entityType !== "person") focus = "definition";
   if (!focus && !entityType) return original;
   return {
-    subject: text
-      .slice(
-        tokens[start].index,
-        tokens[end - 1].index + tokens[end - 1][0].length,
-      )
-      .replace(/[؟?!]+$/u, "")
-      .trim(),
+    subject: slice(start, end),
     focus,
     entityType,
   };

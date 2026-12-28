@@ -10,6 +10,12 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.11.0
+
+The engine identifies both subjects in questions such as “What impact did climate change have on agriculture?” It pairs labels in the same language and protects conjunctions inside quoted titles. The catalogue and [page search](https://earchive.ae/research.html) share 536 distinct labels for 60 research concepts across ten languages.
+
+Results can show the context words found in a title, excerpt, summary or indexed scan. In page search, matching pages within the selected scope help rank additional suggestions. Suggestions remain separate from lexical matches. Check the original for phrase order and for evidence of a relationship. See [methods and evaluation](docs/semantic-search.md).
+
 ## Version 1.10.0
 
 Fourteen additional Internet Archive collections include ten newspaper collections and material from South Africa, Nepal and the John Carter Brown Library. Try [Montevideo in El Siglo in 1867](https://earchive.ae/search.html?scope=newspaper&language=spa&archives=diarioelsiglomontevideo&from=1867&to=1867&q=Montevideo) or [الإمارات in Al-Gomhuria in 1983](https://earchive.ae/search.html?scope=newspaper&language=ara&archives=al-gomhuria-user-uploads&from=1983&to=1983&q=الإمارات). Open a numbered image result to check the match against the scan.
