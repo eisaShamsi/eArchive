@@ -2071,6 +2071,22 @@
    "shards": 64,
    "updated": "2026-12-28",
    "seconds": 168.69
+  },
+  {
+   "name": "set-259",
+   "source": "europeanlibraries",
+   "count": 39998,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 166.62
+  },
+  {
+   "name": "set-260",
+   "source": "americana",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-28",
+   "seconds": 31.88
   }
  ],
  "sources": {
@@ -2099,10 +2115,10 @@
    "excludedAds": 0
   },
   "europeanlibraries": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Im5vdXZlYXVyZWN1ZWlsZzAybXVyaGdvb2cifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InNlcnZpZGlvLWNoaS1jZXJjYS1ub24tdHJvdmEifV0=",
    "done": false,
    "total": 790043,
-   "count": 719988,
+   "count": 759986,
    "updated": "2026-12-28",
    "excludedAds": 0
   },
@@ -2154,10 +2170,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImF0YWJvdWtpcmFuZGFjcjAxcmFpbmdvb2cifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImF0dGlkaWxlb25lMDFjYXRoIn1d",
    "done": false,
    "total": 4169776,
-   "count": 734993,
+   "count": 744993,
    "updated": "2026-12-28",
    "excludedAds": 0
   },
@@ -2735,6 +2751,6 @@
    "excludedAds": 0
   }
  },
- "turn": 917,
- "nextSource": "europeanlibraries"
+ "turn": 925,
+ "nextSource": "universallibrary"
 }
