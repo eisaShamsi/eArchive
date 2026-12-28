@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.20.0
+
+- Try [What is the relationship between Sultan bin Salim and Ras al Khaimah?](https://earchive.ae/research.html#q=What%20is%20the%20relationship%20between%20Sultan%20bin%20Salim%20and%20Ras%20al%20Khaimah%3F) and open **Cross-check → Historical context of the relationship**. Among 31 candidate pages in the sample and Gulf supplement, one excerpt identifies him as ruler. [Page 77](https://www.qdl.qa/en/archive/81055/vdc_100023807432.0x00004e) describes a 1937 boundary claim in a file dated around 1953. Establishing when his rule began requires separate evidence.
+- Try [When did King Faisal visit Dubai?](https://earchive.ae/search.html?check=1&q=When%20did%20King%20Faisal%20visit%20Dubai%3F). The title of FO 371/185570 mentions a visit. The catalogue dates the file to 1966. Consult the original for the date of the visit.
+- Filter by **Dated passages** or **Text excerpts**. Follow each link to the source and page when available. The downloaded comparison includes all matches regardless of the display filter. Check personal identities and source independence before drawing conclusions.
+
+The indexing worker can start the next download while processing OCR and word positions within the existing rate and byte limits. Transient publication failures allow up to two retries of the same index commit.
+
 ## Version 1.19.0
 
 - Search for [Khor al Odaid](https://earchive.ae/research.html#q=Khor%20al%20Odaid) or [خور العديد](https://earchive.ae/research.html#q=خور%20العديد). Both searches locate the same 62 pages across eight volumes and files in the page sample and Gulf supplement. Put the phrase in quotes, such as `"Khor al Odaid"`, to turn off name expansion.

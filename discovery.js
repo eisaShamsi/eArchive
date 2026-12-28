@@ -1,3 +1,4 @@
+import { archivalHeadings } from "./archival-headings.js";
 import { placeFor } from "./places.js";
 import { language2 } from "./advanced.js";
 import { translation } from "./media.js";
@@ -220,6 +221,7 @@ export function decompose(q) {
   );
   const angle = {
     questionFocus: question.focus,
+    ...(question.event && { event: question.event }),
     entityType: question.entityType,
   };
   const quoted = literal && (literal[1] || literal[2] || literal[3]).trim();
@@ -574,11 +576,21 @@ export async function discover(q, language, signal) {
   const aliases = main.ambiguous
     ? []
     : alternatives(main, info.subject, lang, preferred);
+  const paired =
+    info.focus && (info.event || info.questionFocus === "relations");
+  if (paired && !info.literalSubject && !main.ambiguous) {
+    const known = new Set([info.subject, ...aliases].map(fold));
+    for (const form of archivalHeadings(info.subject))
+      if (!known.has(fold(form))) aliases.push(form);
+  }
   const historical = aliases
     .map((a) => main.historical?.find((h) => fold(h) === fold(a)))
     .filter(Boolean);
   const aspects = distinct([
     ...focus,
+    ...(paired && !info.literalFocus && !secondary.ambiguous
+      ? archivalHeadings(info.focus)
+      : []),
     ...alternatives(
       secondary,
       info.focus || "",
@@ -631,6 +643,7 @@ export async function discover(q, language, signal) {
   return {
     subject: info.subject,
     questionFocus: info.questionFocus,
+    ...(info.event && { event: info.event }),
     entityType: info.entityType,
     source: main.source,
     // Do not link search-only translations to a historical entity.

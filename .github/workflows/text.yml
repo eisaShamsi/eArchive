@@ -24,6 +24,7 @@ jobs:
             /hocr_layout.py
             /ia_edition.py
             /update_text.py
+            /publish_index.py
             /text_summary.py
             /word_layout.py
             /update_catalogues.py
@@ -91,7 +92,7 @@ jobs:
           find . -path ./.git -prune -o -type f -name '*.bin' -print0 | xargs -0 -r git add --sparse --
           if ! git diff --cached --quiet; then
             git commit -m 'Advance public full-text coverage'
-            git push origin HEAD:text-index
+            python3 ../publish_index.py text-index
           fi
 
       - name: Publish word positions without staging sparse deletions
@@ -126,7 +127,7 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m 'Index word coordinates for public scans'
-            git push origin HEAD:layout-index
+            python3 ../publish_index.py layout-index
           fi
       - name: Summarize published text and positions separately
         run: python3 text_summary.py

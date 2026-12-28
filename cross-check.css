@@ -421,3 +421,24 @@
   display: block;
   margin-block: 0.12rem;
 }
+
+.ccRelations .ccFinding {
+  margin: 0.55rem 0;
+  background: var(--cc-base);
+  border-inline-start: 3px solid var(--cc-line);
+  padding: 0.3rem 0.9rem;
+  border-radius: 0.4rem;
+}
+.ccRelations .ccFinding:has(.ccContextYear) {
+  border-inline-start-color: #bb8636;
+}
+.ccRelations .ccContextYear {
+  font-size: 1.12em;
+}
+.ccRelations .ccFinding blockquote {
+  padding: 0;
+  border: 0;
+}
+.ccRelations .ccFinding .ccNumbers:last-child {
+  font-size: 0.91em;
+}

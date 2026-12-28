@@ -11,9 +11,39 @@ from unittest.mock import patch
 
 from threading import Event, Lock
 import time
+from publish_index import publish
 from update_catalogues import fetch as fetch_source
 from update_text import (read_scan, Issue, download, pending_downloads, press_rotation, run, unpack,
                          DownloadWindow, Deferred, IA_WORKERS, library_candidates)
+
+
+class IndexPublication(unittest.TestCase):
+    # Never run Git in these tests, including on the failure paths.
+    def test_interrupted_upload_retries_same_branch_without_force(self):
+        for branch in ('text-index', 'layout-index'):
+            failed = subprocess.CompletedProcess([], 1, 'error: RPC failed; HTTP 408 curl 22')
+            accepted = subprocess.CompletedProcess([], 0, 'Everything up-to-date')
+            with patch('publish_index.subprocess.run', side_effect=[failed, accepted]) as run, \
+                    patch('publish_index.time.sleep') as sleep, patch('publish_index.print'):
+                publish(branch)
+            self.assertEqual([c.args[0] for c in run.call_args_list],
+                             [['git', 'push', 'origin', 'HEAD:refs/heads/' + branch]] * 2)
+            sleep.assert_called_once_with(10)
+
+    def test_bounded_publication_retries_and_rejections(self):
+        for message, attempts in [('returned error: 502', 3), ('Connection reset by peer', 3),
+                                  ('HTTP 403', 1), ('[rejected] non-fast-forward', 1),
+                                  ('[remote rejected] HTTP 503', 1), ('unknown error', 1)]:
+            failure = subprocess.CompletedProcess([], 1, message)
+            with patch('publish_index.subprocess.run', return_value=failure) as run, \
+                    patch('publish_index.time.sleep') as sleep, patch('publish_index.print'):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    publish('layout-index')
+                self.assertEqual(run.call_count, attempts)
+                self.assertEqual(sleep.call_count, attempts - 1)
+        with patch('publish_index.subprocess.run') as run, self.assertRaises(ValueError):
+            publish('main')
+        run.assert_not_called()
 
 
 class PublicOcr(unittest.TestCase):
@@ -144,6 +174,42 @@ class PressRotation(unittest.TestCase):
 
 
 class OnlineBatches(unittest.TestCase):
+    def test_keep_four_slots_busy_during_parse_without_exceeding_the_byte_budget(self):
+        rows = [('paper', str(i), 'Issue', 1933) for i in range(14)]
+        window = DownloadWindow(float('inf'), 10 * (IA_WORKERS + 1))
+        started = []
+        filled = Event()
+        lock = Lock()
+
+        def transfer(key, diplomatic, *, window):
+            window.reserve(10)
+            with lock:
+                started.append(key)
+                if len(started) == IA_WORKERS + 1:
+                    filled.set()
+            return key
+
+        with patch('update_text.time.sleep'), patch('update_text.download', side_effect=transfer):
+            jobs = pending_downloads(rows, None, 'international', window.deadline, window.remaining,
+                                     window=window, prefetch=True)
+            first = next(jobs)
+            # The caller is still processing the first completed scan.
+            # Only the one vacated slot may be filled before the next yield.
+            self.assertTrue(filled.wait(timeout=3))
+            self.assertEqual(len(started), IA_WORKERS + 1)
+            results = [first, *jobs]
+        self.assertCountEqual([row[1] for row, _ in results], started)
+        self.assertTrue(all(row[1] == job.result() for row, job in results))
+        self.assertEqual(window.remaining, 0)
+
+    def test_stopping_early_only_prefetches_one_additional_scan(self):
+        rows = [('paper', str(i), 'Issue', 1933) for i in range(60)]
+        with patch('update_text.time.sleep'), patch('update_text.download', return_value=b'xml') as get:
+            stream = pending_downloads(rows, None, 'international', float('inf'), 500, prefetch=True)
+            next(stream)
+            stream.close()
+            self.assertLessEqual(get.call_count, IA_WORKERS + 1)
+
     def test_window_spaces_starts_stops_on_deadline_and_reserves_bytes(self):
         now = 0
         def advance(seconds):

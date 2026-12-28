@@ -25,7 +25,11 @@ function mergeOffsets(previous, passage) {
 
 // Keep the positional supplement separate from the image-level test corpus.
 // With multiple concepts, require that every group has a hit on the same folio.
-export async function gulfSupplement(plan, signal) {
+export async function gulfSupplement(
+  plan,
+  signal,
+  providers = ["agda", "qdl"],
+) {
   if (
     plan.country ||
     !plan.supplement ||
@@ -36,7 +40,7 @@ export async function gulfSupplement(plan, signal) {
   const groups = await Promise.all(
     plan.groups.map((group) =>
       indexedPages(
-        ["agda", "qdl"],
+        providers,
         [group.term, ...group.aliases],
         { from: plan.from, to: plan.to, language: plan.language },
         signal,

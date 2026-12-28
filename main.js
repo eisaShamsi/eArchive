@@ -1314,9 +1314,11 @@ function searchContext() {
     groups.push({
       term: meaning.focus[0],
       aliases: meaning.focus.slice(1),
-      paired: ["effects", "relations", "commerce", "comparison"].includes(
-        meaning.questionFocus,
-      ),
+      paired:
+        !!meaning.event ||
+        ["effects", "relations", "commerce", "comparison"].includes(
+          meaning.questionFocus,
+        ),
     });
   return {
     query: q,
@@ -1700,6 +1702,7 @@ function render() {
     {
       browse,
       sessionKey: checking ? [page, scope, q, usedOnly].join("|") : "",
+      event: meaning?.event,
       providers: prefs.engines
         .filter((e) => e.enabled && ["archive", "agda", "qdl"].includes(e.kind))
         .map((e) => e.kind),

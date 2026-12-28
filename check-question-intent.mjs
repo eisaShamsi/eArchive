@@ -284,6 +284,115 @@ try {
     );
     assert.deepEqual(terms(fullText), expected, question);
   }
+  for (const [q, first, second, event] of [
+    [
+      "ما العلاقة بين سلطان بن سالم ورأس الخيمة؟",
+      "سلطان بن سالم",
+      "رأس الخيمة",
+    ],
+    ["ما العلاقة بين الملك فيصل ودبي؟", "الملك فيصل", "دبي"],
+    [
+      "What is the relationship between Sultan bin Salim and Ras al Khaimah?",
+      "Sultan bin Salim",
+      "Ras al Khaimah",
+    ],
+    [
+      "متى زار الشيخ زايد بن سلطان آل نهيان دبي؟",
+      "الشيخ زايد بن سلطان آل نهيان",
+      "دبي",
+      "visit",
+    ],
+    ["متى زار ابن بطوطة رأس الخيمة؟", "ابن بطوطة", "رأس الخيمة", "visit"],
+    ["متى سافر ابن بطوطة إلى دلهي؟", "ابن بطوطة", "دلهي", "travel"],
+    [
+      "متى اجتمع سلطان بن سالم مع الشيخ علي؟",
+      "سلطان بن سالم",
+      "الشيخ علي",
+      "meeting",
+    ],
+    ["متى وقّع الملك فيصل معاهدة جدة؟", "الملك فيصل", "معاهدة جدة", "signature"],
+    ["متى أقام ابن سينا في الري؟", "ابن سينا", "الري", "residence"],
+    [
+      "When did Sultan bin Salim visit Dubai?",
+      "Sultan bin Salim",
+      "Dubai",
+      "visit",
+    ],
+    [
+      "In which year did Ibn Battuta travel to Delhi?",
+      "Ibn Battuta",
+      "Delhi",
+      "travel",
+    ],
+    [
+      "When did Ibn Battuta meet Muhammad bin Tughluq?",
+      "Ibn Battuta",
+      "Muhammad bin Tughluq",
+      "meeting",
+    ],
+    [
+      "When did Britain sign the Treaty of Jeddah?",
+      "Britain",
+      "Treaty of Jeddah",
+      "signature",
+    ],
+    ["When was Ibn Sina born in Afshana?", "Ibn Sina", "Afshana", "birth"],
+    ["When did Ibn Sina die in Hamadan?", "Ibn Sina", "Hamadan", "death"],
+    [
+      "Quand Ibn Battûta a-t-il visité Dubaï ?",
+      "Ibn Battûta",
+      "Dubaï",
+      "visit",
+    ],
+    [
+      "¿Cuándo llegó Vasco da Gama a Calicut?",
+      "Vasco da Gama",
+      "Calicut",
+      "arrival",
+    ],
+    ["Wann reiste Goethe nach Italien?", "Goethe", "Italien", "travel"],
+    ["Quando Darwin visitou Salvador?", "Darwin", "Salvador", "visit"],
+    ["郑和何时访问印度？", "郑和", "印度", "visit"],
+  ]) {
+    const main = decompose(q);
+    const pilot = await analyze(q);
+    assert.equal(questionIntent(q).event, event, q);
+    assert.equal(main.event, event, q);
+    assert.equal(main.questionFocus, event ? "chronology" : "relations", q);
+    assert.deepEqual([main.subject, main.focus], [first, second], q);
+    assert.deepEqual(terms(pilot), [first, second], q);
+    assert.equal(pilot.focus, main.questionFocus, q);
+    assert.equal(pilot.event, event, q);
+  }
+  const signature = decompose("متى وقّع علي على معاهدة جدة؟");
+  assert.deepEqual([signature.subject, signature.focus], ["علي", "معاهدة جدة"]);
+  const literalEvent = "When did “Ali and Fatima” visit “New York”?";
+  const held = decompose(literalEvent);
+  assert.ok(held.literalSubject && held.literalFocus);
+  const exactVisit = await analyze(literalEvent);
+  assert.deepEqual(terms(exactVisit), ["Ali and Fatima", "New York"]);
+  assert.ok(exactVisit.groups.every((g) => g.aliases.length === 0));
+  const limited = await analyze(
+    "وثائق عن متى زار الشيخ زايد دبي من ١٩٥٠ إلى ١٩٧٠ باستثناء الصحف",
+  );
+  assert.deepEqual(terms(limited), ["الشيخ زايد", "دبي"]);
+  assert.deepEqual(
+    [limited.from, limited.to, limited.types, limited.excludeTypes],
+    [1950, 1970, ["records"], ["newspaper"]],
+  );
+  for (const q of [
+    "When did Ibn Sina never visit Baghdad?",
+    "When did Ali or Ahmad visit Dubai?",
+    "When did Ali visit?",
+    "When did he meet her?",
+    "When did Macbeth sign up?",
+    "متى زار حاكم دبي؟",
+    "متى زار علي أو محمد دبي؟",
+    "«متى زار الرحالة دبي؟»",
+    "When was the United Nations founded?",
+  ]) {
+    assert.equal(questionIntent(q).event, undefined, q);
+  }
   const titleQuestion = "How does “War and Peace” compare to “Anna Karenina”?";
   const titles = await analyze(titleQuestion);
   const pair = decompose(titleQuestion);

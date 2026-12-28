@@ -117,17 +117,92 @@ const pairs = [
   ["comparison", /^(كيف (?:يختلف|تختلف|اختلفت?)) (.+?) عن (.+)$/, "مقابل"],
 ];
 
+// Time questions with two explicit participants. Each pattern captures
+// the frame prefix, left name and right name. In verb-first questions
+// don't guess where a compound personal name ends: require a preposition,
+// a marked object, a quoted name, or a recognizable destination suffix.
+const datedPairs = [
+  [
+    "visit",
+    /^(when did|in (?:which|what) year did) (.+?) (?:first )?visit (.+)$/,
+  ],
+  [
+    "travel",
+    /^(when did|in (?:which|what) year did) (.+?) (?:travel|go|sail|journey|move) to (.+)$/,
+  ],
+  [
+    "arrival",
+    /^(when did|in (?:which|what) year did) (.+?) (?:arrive (?:in|at)|reach) (.+)$/,
+  ],
+  [
+    "meeting",
+    /^(when did|in (?:which|what) year did) (.+?) meet (?:with )?(.+)$/,
+  ],
+  [
+    "residence",
+    /^(when did|in (?:which|what) year did) (.+?) (?:live|settle|reside) in (.+)$/,
+  ],
+  ["birth", /^(when was|in (?:which|what) year was) (.+?) born in (.+)$/],
+  ["death", /^(when did|in (?:which|what) year did) (.+?) die in (.+)$/],
+  [
+    "signature",
+    /^(when did|in (?:which|what) year did) (.+?) sign (?!up |in |out |on |off )(?:the )?(.+)$/,
+  ],
+  [
+    "visit",
+    /^((?:متي|في اي (?:عام|سنه)) زارت?|cuando visito) (.+?) (#|دبي|الشارقه|ابوظبي|ابو ظبي|راس الخيمه|ام القيوين|عجمان|الفجيره|مسقط|الكويت|الدوحه|البحرين|قطر|جده|الرياض|القاهره|بيروت|بغداد|طهران|استانبول|اسطنبول|القدس|لندن|باريس|dubai|londres|paris|(?:مدينه|اماره|دوله|جزيره|ميناء) .+)$/,
+  ],
+  ["visit", /^((?:متي|في اي (?:عام|سنه)) زارت?) (#) (.+)$/],
+  ["visit", /^(متي (?:كانت )?زياره|ما تاريخ زياره) (.+?) الي (.+)$/],
+  [
+    "travel",
+    /^((?:متي|في اي (?:عام|سنه)) (?:سافر|توجه|رحل|هاجر|انتقل)ت?) (.+?) الي (.+)$/,
+  ],
+  ["arrival", /^((?:متي|في اي (?:عام|سنه)) وصلت?) (.+?) الي (.+)$/],
+  ["meeting", /^(متي (?:اجتمعت?|التقي|التقت|قابلت?)) (.+?) مع (.+)$/],
+  ["residence", /^(متي (?:سكن|اقام|استقر|عاش)ت?) (.+?) في (.+)$/],
+  ["birth", /^(متي ولدت?) (.+?) في (.+)$/],
+  ["death", /^(متي (?:توفي|مات)ت?) (.+?) في (.+)$/],
+  [
+    "signature",
+    /^(متي وقعت?) (.+?) ((?:معاهده|اتفاقيه|وثيقه|ميثاق|اعلان) .+|#)$/,
+  ],
+  ["visit", /^(quand) (.+?) a(?:_t_(?:il|elle))? visite (.+)$/],
+  ["meeting", /^(quand) (.+?) a(?:_t_(?:il|elle))? rencontre (.+)$/],
+  ["signature", /^(quand) (.+?) a(?:_t_(?:il|elle))? signe (.+)$/],
+  ["arrival", /^(quand) (.+?) est(?:_(?:il|elle))? arrivee? a (.+)$/],
+  ["arrival", /^(cuando llego) (.+?) a (.+)$/],
+  ["travel", /^(cuando viajo) (.+?) a (.+)$/],
+  ["meeting", /^(cuando se reunio) (.+?) con (.+)$/],
+  ["visit", /^(cuando) (.+?) visito (.+)$/],
+  ["visit", /^(quando) (.+?) visitou (.+)$/],
+  ["travel", /^(wann reiste) (.+?) nach (.+)$/],
+];
+
+function dated(event, a, b) {
+  return { subject: a + " + " + b, focus: "chronology", entityType: "", event };
+}
+
 // Split only outside quotes. Keep UTF-16 offsets unchanged so both
 // subjects can be sliced from the original, including literal markers.
 export function questionPair(subject, focus) {
   const effects = focus === "effects";
-  if (!effects && !["comparison", "relations", "commerce"].includes(focus))
+  if (
+    !effects &&
+    !["comparison", "relations", "commerce", "chronology"].includes(focus)
+  )
     return;
   subject = subject.trim();
   const masked = subject.replace(/"[^"]*"|«[^»]*»|“[^”]*”/gu, (title) =>
     "#".repeat(title.length),
   );
   if (/["«»“”]/u.test(masked)) return;
+  if (focus === "chronology") {
+    const split = masked.indexOf(" + ");
+    if (split > 0 && split === masked.lastIndexOf(" + "))
+      return [subject.slice(0, split), subject.slice(split + 3)];
+    return;
+  }
   const explicit = effects
     ? /^(?:على|في|on|sur|sobre)$/iu
     : /^(?:مع|مقابل|versus|vs|with)$/iu;
@@ -181,6 +256,19 @@ const kinds = [
 
 export function questionIntent(text) {
   const original = { subject: text, focus: "", entityType: "" };
+  const han = text
+    .trim()
+    .match(
+      /^(\p{Script=Han}{2,24})(?:何时|什么时候)(访问|前往|抵达|签署)(\p{Script=Han}{2,24})[？?]?$/u,
+    );
+  if (han && !/[不未没或]/u.test(text))
+    return dated(
+      { 访问: "visit", 前往: "travel", 抵达: "arrival", 签署: "signature" }[
+        han[2]
+      ],
+      han[1],
+      han[3],
+    );
   const tokens = Array.from(
     text.matchAll(/"[^"]+"|«[^»]+»|“[^”]+”|\uE000\d+\uE001|\S+/gu),
   );
@@ -233,6 +321,45 @@ export function questionIntent(text) {
     const ambiguous = keys.some(
       (word) => !word || /^(?:not|never|been|no|لم|لا|لن|or|او)$/.test(word),
     );
+    if (end - start <= 32)
+      for (const [event, pattern] of datedPairs) {
+        const match = frame.match(pattern);
+        if (!match) continue;
+        const participants = match.slice(2).join(" ");
+        if (
+          /^(?:he|she|they|it|we|you|i|who|the|king|queen|sheikh|الشيخ|حاكم|الملك|الامير|هو|هي|من)$/.test(
+            match[2],
+          ) ||
+          /^(?:there|it|him|her|them|with|to|in|the|up|out|on|off|في|الي|مع)$/.test(
+            match[3],
+          )
+        )
+          return original;
+        if (
+          ambiguous ||
+          /(?:^| )(?:and|or|never|didn_t|not|either|without|pas|jamais|ou|und|oder|et|y|o|nao|و|او|لم|لن|غير|دون|before|after|between|visit|travel)(?: |$)/.test(
+            participants,
+          ) ||
+          (event !== "signature" &&
+            /(?:^| )\d{3,4}(?: |$)/.test(participants)) ||
+          /[|+]/.test(text)
+        )
+          return original;
+        const left = start + match[1].split(" ").length;
+        const middle = left + match[2].split(" ").length;
+        const right = end - match[3].split(" ").length;
+        // Folded علي also spells the name Ali. Remove only the literal
+        // preposition in "وقّع علي على معاهدة ...".
+        const prep =
+          event === "signature" &&
+          tokens[middle - 1][0].replace(/\p{M}/gu, "") === "على";
+        if (prep && left + 1 >= middle) return original;
+        return dated(
+          event,
+          slice(left, prep ? middle - 1 : middle),
+          slice(right, end),
+        );
+      }
     // Require an explicit time cue with "change" to keep names such as
     // "climate change" intact.
     const timeline = frame.match(

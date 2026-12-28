@@ -1,4 +1,5 @@
 import { comparisonSubject } from "./comparison-subject.js";
+import { historicalLinks } from "./historical-links.js";
 import { historicalComparison } from "./historical-comparison.js";
 import { comparisonPanel } from "./comparison-panel.js";
 import { evidenceFor } from "./cross-evidence.js";
@@ -73,6 +74,7 @@ async function expandPages(state) {
       activeTerms(state),
       state.providers,
       request.signal,
+      state.claim ? undefined : state.groups,
     );
     if (state.request === request) state.extra = extra;
   } catch {
@@ -185,6 +187,7 @@ function paint(state) {
   const stats = (state.stats = evidenceFor(
     state.extra ? [...records, ...state.extra.rows] : records,
     activeTerms(state),
+    !state.claim && state.groups.length === 2,
   ));
   state.assessed = false;
   const meter = el("span", null, "sourceMeter");
@@ -395,6 +398,12 @@ function paintBody(state) {
   if (!state.assessed) {
     assessContexts(stats.items);
     stats.history = historicalComparison(stats.items, state.subject);
+    if (!state.claim && state.groups.length === 2)
+      stats.relationship = historicalLinks(
+        stats.items,
+        state.groups,
+        state.event,
+      );
     for (const item of stats.items) {
       if (
         choices.has(item.id) &&
@@ -662,6 +671,7 @@ export function renderCrossCheck(
     loading = false,
     browse = false,
     sessionKey = query,
+    event,
   } = {},
 ) {
   let state = sessions.get(host);
@@ -687,15 +697,27 @@ export function renderCrossCheck(
     state.sessionKey = sessionKey;
   }
   const fallback = terms.filter(Boolean);
+  const previousGroups = state.groups;
   state.groups = groups?.length
     ? groups.map((g) =>
         Array.isArray(g) ? { term: g[0], aliases: g.slice(1) } : g,
       )
     : [{ term: fallback[0] || query, aliases: fallback.slice(1) }];
+  if (
+    !state.claim &&
+    previousGroups &&
+    (previousGroups.length === 2 || state.groups.length === 2) &&
+    JSON.stringify(previousGroups) !== JSON.stringify(state.groups)
+  ) {
+    resetExpansion(state);
+    state.choices.clear();
+    state.reviewedText.clear();
+    state.showRelations = undefined;
+  }
   if (!state.groups[state.group]) state.group = 0;
   if (state.providers && state.providers.join() !== providers.join())
     resetExpansion(state);
   state.providers = providers;
-  Object.assign(state, { records, partial, loading });
+  Object.assign(state, { records, partial, loading, event });
   paint(state);
 }

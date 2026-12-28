@@ -173,7 +173,9 @@ function expanded(on) {
   $("#expand").textContent = on ? "طيّ" : "تعديل";
   $("#expand").setAttribute("aria-expanded", String(on));
 }
+let requestedEvent;
 function fill(plan) {
+  requestedEvent = plan.event;
   $("#groups").replaceChildren();
   plan.groups.forEach(addGroup);
   if (!plan.groups.length) addGroup();
@@ -241,6 +243,11 @@ function read() {
     types,
     from,
     to,
+    event:
+      $("#questionFocus").value === "chronology" &&
+      [...document.querySelectorAll(".group")].every((el) => provenance.has(el))
+        ? requestedEvent
+        : undefined,
     focus: $("#questionFocus").value,
     country: $("#country").value,
     language: $("#publicationLanguage").value,
@@ -399,6 +406,7 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
     crossCheck.hidden = false;
     renderCrossCheck(crossCheck, question, records, {
       groups: plan.groups,
+      event: plan.event,
       partial: failures.length > 0,
     });
   }

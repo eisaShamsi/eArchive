@@ -251,7 +251,47 @@ function findEvidence(row, names) {
   }
   return first;
 }
-export function evidenceFor(rows, terms) {
+// Keep the original field boundaries for pair review. An index hit is never
+// a quotation, even when both terms matched the same page of the scan.
+function contextFields(row, url) {
+  const fields = [];
+  if (row.unattributed) return fields;
+  for (const p of row.passages || []) {
+    const link = p.url ? address(p.url)?.url : url;
+    if (!link) continue;
+    const page =
+      Number.isSafeInteger(p.page) && p.page >= 0 ? p.page : undefined;
+    if (p.excerpt)
+      fields.push({
+        kind: "excerpt",
+        text: String(p.excerpt),
+        page,
+        url: link,
+      });
+    if (page != null) {
+      const labels = [
+        ...new Set(
+          [
+            p.term,
+            ...(p.labels || []),
+            ...(p.wordMatches || []).map((m) => m.term),
+          ].filter(Boolean),
+        ),
+      ];
+      if (labels.length > 1)
+        fields.push({ kind: "index", labels, page, url: link });
+    }
+  }
+  if (row.excerpt && !row.passages?.some((p) => p.excerpt === row.excerpt))
+    fields.push({ kind: "excerpt", text: String(row.excerpt), url });
+  for (const title of [row.title, row.alternate])
+    if (title) fields.push({ kind: "title", text: String(title), url });
+  if (row.summary && !row.pageEvidence)
+    fields.push({ kind: "summary", text: String(row.summary), url });
+  return fields;
+}
+
+export function evidenceFor(rows, terms, paired = false) {
   const names = [...new Set(terms.filter(Boolean))]
     .map((text, i) => ({
       key: key(text),
@@ -320,6 +360,7 @@ export function evidenceFor(rows, terms) {
     }
     hits.push({
       ...hit,
+      ...(paired && { context: contextFields(row, primary.url) }),
       expanded: row.fromPageCheck === true,
       url: hit.url || primary.url,
       id: ids[0],

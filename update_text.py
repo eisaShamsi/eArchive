@@ -70,6 +70,7 @@ class DownloadWindow:
         self.languages = {}
         self.deadline = deadline
         self.remaining = cap
+        self.started = 0
         self.byte_misses = 0
         self.next_start = 0
         self.start_lock = Lock()
@@ -103,6 +104,7 @@ class DownloadWindow:
             if self.stop.is_set() or now >= self.deadline:
                 raise Deferred('stopped' if self.stop.is_set() else 'deadline')
             self.next_start = now + 1
+            self.started += 1
 
     def reserve(self, size):
         # Reserve the declared size before issuing the second request. Never
@@ -278,11 +280,13 @@ def release_capacity(work, attempted, remaining):
 
 
 def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, editions=None,
-                      window=None, capacity=None):
+                      window=None, capacity=None, prefetch=False):
     """Consume completed requests without waiting on a slow earlier volume.
 
     At most four public IA jobs (metadata followed by XML) are active, and
-    one new item can start per second. Parsing happens on the calling thread.
+    one new item can start per second. A foreground scan can replace one
+    completed job while the caller processes its XML. Never buffer a second
+    batch of completed files or change the shared deadline and allowances.
     """
     width = IA_WORKERS if not cache and group in ('bombay', 'international', 'retry') else 1
     window = window or DownloadWindow(deadline, cap, pacing)
@@ -299,7 +303,9 @@ def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, edition
     pending = {}
     shortest_first = False
     scheduled = 0
+    granted = cap
     limit = INTERNATIONAL_BATCH[0] if capacity else float('inf')
+    completed = None
     with ThreadPoolExecutor(max_workers=width) as pool:
         try:
             while True:
@@ -311,6 +317,7 @@ def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, edition
                     capacity = None
                     if 0 <= slots <= LAYOUT_RETRIES and 0 <= extra <= LAYOUT_RETRY_BYTES:
                         with window.byte_lock:
+                            granted += extra
                             window.remaining += extra
                             if extra:
                                 # A previous size miss may fit the larger allowance.
@@ -338,14 +345,30 @@ def pending_downloads(rows, cache, group, deadline, cap, pacing=None, *, edition
                         break
                     pending[pool.submit(retrieve, row[1])] = row
                     scheduled += 1
+                if completed is not None:
+                    yield completed
+                    completed = None
+                    continue
                 if not pending:
                     if group == 'retry':
                         print('Backfill OCR bytes reserved:', cap - window.remaining, 'of', cap,
                               'consecutive size misses:', window.byte_misses, flush=True)
+                    elif prefetch:
+                        print('Fresh scans started:', window.started, 'of', scheduled,
+                              'scheduled; OCR bytes reserved:', granted - window.remaining,
+                              'of', granted, flush=True)
                     return
                 ready, _ = wait(pending, return_when=FIRST_COMPLETED)
-                for job in ready:
-                    yield pending.pop(job), job
+                # Pick the oldest *finished* item. Draining the entire ready
+                # set first left downloaders idle during parsing and gzip.
+                job = next(j for j in pending if j in ready)
+                completed = (pending.pop(job), job)
+                del ready, job
+                if not prefetch or width == 1:
+                    yield completed
+                    completed = None
+                # Otherwise refill the vacant slot before handing off this
+                # one item. Even when the budget just closed it must be read.
         finally:
             window.stop.set()
             for job in pending:
@@ -587,6 +610,7 @@ def run(out, data, cache=None, include_libraries=False, layout_dir=None, *, paci
         sources = set()
         for (source,key,title,year), job in pending_downloads(
                 queue[:limit], cache, group, deadline, cap, window=window,
+                prefetch=group == 'international' and not cache,
                 capacity=capacity if group == 'international' else None):
             if (cache or group == 'frUS') and size >= cap:
                 break

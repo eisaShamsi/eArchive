@@ -1,7 +1,8 @@
 // Independent page-search pilot. Data comes only from packaged, same-site
 // indexes. Never fall back to discover(): that path can send the question out.
+import { archivalHeadings } from "./archival-headings.js";
 import { language3 } from "./advanced.js";
-import { questionIntent } from "./question-intent.js";
+import { questionIntent, questionPair } from "./question-intent.js";
 import { authorityFor } from "./name-authority.js";
 import { fold, literatureRequest, subjectVocabulary } from "./search-intent.js";
 import { placeFor } from "./places.js";
@@ -464,7 +465,7 @@ async function expandPart(part, signal) {
   if (part.literal || part.or) return [literal(part.term)];
   const whole = await resolve(part.term, signal);
   const known = (g) => g.ambiguous || g.place || g.entity || g.aliases.length;
-  if (known(whole)) return [whole];
+  if (part.whole || known(whole)) return [whole];
   if (part.afterSeparator && /^و\p{L}/u.test(part.term)) {
     const withoutConjunction = await resolve(part.term.slice(1), signal);
     if (known(withoutConjunction)) return [withoutConjunction];
@@ -540,6 +541,8 @@ function mention(text, plan, notes, literals) {
   )
     i = 2;
   if (!i) return text;
+  if (keys[0] === "متي" && /^اجتمعت?$/.test(keys[1]) && keys.includes("مع"))
+    return text;
   if (/^(?:ذكر|ورود)$/.test(keys[i])) i++;
   if (/^(?:اسم|اسما|اسمي|مصطلح|كلمه|عباره|تسميه|لفظ)$/.test(keys[i])) i++;
   if (i >= tokens.length) return text;
@@ -599,6 +602,34 @@ function mention(text, plan, notes, literals) {
   return target.join(" ");
 }
 
+// Respect the two names explicitly separated by the question parser,
+// including Arabic attached و even when neither name is in a dictionary.
+// Don't divide an unrecognized compound name again during alias discovery.
+function participants(intent, literals) {
+  if (!intent.event && intent.focus !== "relations") return;
+  const pair = questionPair(intent.subject, intent.focus);
+  if (!pair || pair.some((s) => !s)) return;
+  const parts = [];
+  for (const side of pair) {
+    const token = side.match(/^\uE000(\d+)\uE001$/u);
+    if (token) {
+      parts.push({ term: literals[Number(token[1])], literal: true });
+      continue;
+    }
+    // Leave additional source filters, exclusions and mixed literal
+    // phrases to the ordinary parser.
+    if (
+      side.includes("\uE000") ||
+      side
+        .split(/\s+/)
+        .some((word) => materialFor(word) || excluding.test(fold(word)))
+    )
+      return;
+    parts.push({ term: side, whole: true });
+  }
+  return parts;
+}
+
 export async function analyze(query, signal) {
   signal?.throwIfAborted();
   const plan = { types: [], excludeTypes: [], groups: [], notes: [] };
@@ -637,13 +668,19 @@ export async function analyze(query, signal) {
     : questionIntent(text);
   plan.focus = intent.focus;
   plan.entityType = intent.entityType;
-  const parts = parse(intent.subject, plan, literals, notes);
+  if (intent.event) plan.event = intent.event;
+  const parts =
+    participants(intent, literals) ||
+    parse(intent.subject, plan, literals, notes);
   if (!explicit && parts.length && !parts[0].literal && !intent.focus) {
     const nested = questionIntent(parts[0].term);
     if (nested.focus || nested.entityType) {
       plan.focus = nested.focus;
       plan.entityType ||= nested.entityType;
-      parts[0].term = nested.subject;
+      if (nested.event) plan.event = nested.event;
+      const pair = participants(nested, literals);
+      if (pair) parts.splice(0, 1, ...pair);
+      else parts[0].term = nested.subject;
     }
   }
   for (const field of ["types", "excludeTypes"])
@@ -672,6 +709,25 @@ export async function analyze(query, signal) {
           last.aliases.includes(v),
         );
       } else plan.groups.push(...values);
+    });
+  }
+  // Attested headings help retrieve pairs but do not change the
+  // authority's definition of an entity, explicit OR lists or quoted text.
+  if (
+    !explicit &&
+    plan.groups.length === 2 &&
+    parts.length === 2 &&
+    (plan.event || plan.focus === "relations")
+  ) {
+    plan.groups.forEach((g, i) => {
+      if (parts[i].literal || g.ambiguous) return;
+      const extra = archivalHeadings(g.term);
+      if (!extra.length) return;
+      const aliases = uniqueAliases([...g.aliases, ...extra], g.term);
+      if (aliases.length > g.aliases.length) {
+        g.authorityAliases ??= g.aliases;
+        g.aliases = aliases;
+      }
     });
   }
   if (plan.groups.length > 6) {

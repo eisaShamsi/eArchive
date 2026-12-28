@@ -12,6 +12,14 @@
 
 يفضّل الترتيب وجود كلمات السياق قرب موضوع البحث في الحقل نفسه. في النصوص الممسوحة التي لا تتضمن مواضع الكلمات، يقتصر الدليل على ورود الكلمات في الوحدة المفهرسة نفسها. قد تكون تلك الوحدة صورة أو صفحة أو نص مجلد. قدّم البحث الحرفي بين علامتي اقتباس لإيقاف التوسّع في التسميات، وتحقق من ترتيب الكلمات في الصورة.
 
+## تتبّع موضوعين عبر الزمن في الإصدار 1.20.0
+
+ابدأ بسؤال عن العلاقة بين اسمين، أو استخدم علامة الجمع في البحث داخل النصوص مثل `سلطان بن سالم + رأس الخيمة`. عند تعدد معاني الاسم ضعه بين علامتي اقتباس لحصر صيغ البحث. تقتصر التوسعة على الأسماء المتاحة وقد تفوتها كتابات أخرى.
+
+يفصل العرض بين المقتطف، وعنوان الفهرس، والوصف، ومطابقة الكلمات في فهرس الصفحة. يميّز المحرّك صيغًا محددة للزيارة والسفر والوصول والإقامة واللقاء والتوقيع والميلاد والوفاة. تظهر كذلك إشارات إلى المناصب والمطالبات بالسيادة. لا تكفي الإشارة إلى منصب لتحديد مدته، ولا تثبت المطالبة بالسيادة تحققها. افتح الصورة لفحص صياغة النص وهوية المذكور. لا تضيف هذه الإشارات أصوات تأييد تلقائية.
+
+يرتب العرض مواضع الحدث المطلوب أولًا ثم العبارات الأخرى، ويعرض السنوات الميلادية والهجرية في مجموعتين دون تحويل. يتجاهل السنوات المتعددة والمدى الزمني عند استخراج سنة مفردة. يظل مرشّح فترة البحث متعلقًا بتاريخ المادة.
+
 ## الأسماء وقرائن الهوية في الإصدار 1.19.0
 
 عند البحث عن «خور العديد» يسترجع فهرس الصفحات أيضًا الصيغتين Khor al Odaid وKhawr al ‘Udayd. يعود الربط إلى [معرّف المكان 290620](https://www.geonames.org/290620/) وعنوان الصورة ثنائي اللغة في الأرشيف الرقمي للخليج العربي، رقم `NA-NA-0042-00000194`. لا يوسّع المحرّك «العديد» وحدها إلى اسم الخور. يمكن للباحث كتابة `"خور العديد"` لتعطيل التسميات البديلة.
@@ -21,6 +29,12 @@
 # How to reproduce the page model
 
 The research view uses same-origin index shards. The main catalogue shares the question parser and name data and can query enabled external providers. The main catalogue uses a separate context ranking step. It never applies latent page scores to the entire catalogue.
+
+### Reviewing two topics in 1.20.0
+
+The two-topic panel checks each original catalogue field and each excerpt separately. Page postings can establish a shared page. Only a phrase from the same sentence can supply relationship wording. The panel displays that wording unchanged, flags possible negation or uncertainty and keeps the record date separate. It sorts requested event types first, then other cues and co-mentions. Each group orders contextual years within each calendar. A single labelled date provides context only. Unmarked years before 1500 and sentences containing several candidate years stay undated. Text filters work on a bounded set of patterns, so distant mentions, other languages, noisy OCR and long passages may be missed. Review the source before inferring any relationship.
+
+Run `node check-question-intent.mjs`, `node check-archival-headings.mjs` and `node check-historical-links.mjs`. With the built application running, `APP_URL=http://localhost:4432 node check-historical-links-ui.mjs` exercises the five interfaces, mobile layout, reference dates, filters and report export.
 
 ### Place and family names in 1.19.0
 

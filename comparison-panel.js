@@ -13,6 +13,18 @@ const events = {
   distance: "المسافة والاتجاه",
   branch: "عبارات الانتساب في النص",
 };
+const actions = {
+  visit: "زيارة",
+  travel: "سفر",
+  arrival: "وصول",
+  residence: "إقامة",
+  meeting: "لقاء",
+  signature: "توقيع",
+  birth: "ميلاد",
+  death: "وفاة",
+  role: "منصب أو صفة",
+  claim: "مطالبة بالسيادة",
+};
 const units = { mi: "ميل", km: "كم", m: "متر" };
 const reasons = {
   text: "تشابه نصي ممتد",
@@ -100,6 +112,115 @@ export function comparisonPanel(parent, state, report = false) {
     const head = add(node, report ? "h3" : "summary", title);
     if (!report) node.open = open;
     return [node, head];
+  }
+  const pair = state.stats.relationship;
+  if (pair) {
+    const box = add(
+      parent,
+      report ? "div" : "details",
+      null,
+      "ccAnalysis ccRelations",
+    );
+    const head = add(box, report ? "h2" : "summary");
+    add(head, "b", "السياق التاريخي للعلاقة");
+    const names = add(head, "span");
+    original(names, pair.topics[0]);
+    names.append(" · ");
+    original(names, pair.topics[1]);
+    count(head, "مواضع في النص والفهرس", pair.rows.length);
+    if (!report) {
+      box.open = state.showRelations ?? true;
+      box.ontoggle = () => {
+        if (box.isConnected) state.showRelations = box.open;
+      };
+    }
+    if (pair.ambiguous)
+      add(
+        box,
+        "p",
+        "تحتمل التسمية أكثر من معنى. حدّد المقصود قبل تفسير العلاقة.",
+      );
+    if (!pair.rows.length)
+      add(
+        box,
+        "p",
+        "لم أجد الاسمين معًا في جملة أو صفحة واحدة ضمن الشواهد المتاحة.",
+      );
+    else {
+      add(
+        box,
+        "p",
+        "السنوات من العبارات المعروضة. قد تصف حدثًا آخر في السياق. تاريخ المرجع مستقل، وورود الاسمين معًا لا يثبت العلاقة.",
+      );
+      const kinds = {
+        excerpt: "مقتطف من النص",
+        title: "عنوان في الفهرس",
+        summary: "وصف في الفهرس",
+        index: "ورود في فهرس الصفحة فقط",
+      };
+      const container = add(box, "div");
+      const menu = report ? null : add(container, "div", null, "ccOptions");
+      const list = add(container, "div", null, "ccRelationList");
+      const modes = [
+        ["جميع المواضع", pair.rows],
+        ...(pair.requested
+          ? [
+              [
+                actions[pair.requested],
+                pair.rows.filter((f) => f.event === pair.requested),
+              ],
+            ]
+          : []),
+        ["عبارات تصف العلاقة", pair.rows.filter((f) => f.event)],
+        ["مقتطفات من النص", pair.rows.filter((f) => f.kind === "excerpt")],
+        ["عبارات مؤرّخة", pair.rows.filter((f) => f.year)],
+      ];
+      const draw = (mode = 0, limit = 5) => {
+        const rows = modes[mode][1];
+        if (!report)
+          Array.from(menu.children).forEach((btn, i) =>
+            btn.setAttribute("aria-pressed", String(mode === i)),
+          );
+        list.replaceChildren();
+        if (!rows.length) add(list, "small", "لا توجد شواهد ضمن هذا العرض.");
+        for (const f of rows.slice(0, report ? rows.length : limit)) {
+          const card = add(list, "div", null, "ccFinding");
+          const info = add(card, "div", null, "ccNumbers");
+          if (f.year) {
+            const date = add(info, "strong", null, "ccContextYear");
+            add(date, "span", "سنة في السياق");
+            date.append(" ");
+            original(date, f.year);
+            date.append(" ");
+            add(date, "span", labels[f.calendar]);
+          }
+          if (f.event) add(info, "b", actions[f.event]);
+          else if (f.kind !== "index")
+            add(info, "b", "ورود الاسمين في الجملة نفسها");
+          add(info, "span", kinds[f.kind]);
+          if (cues[f.polarity])
+            add(info, "strong", cues[f.polarity], "evidenceConflict");
+          if (f.sentence) original(card, f.sentence, "blockquote");
+          const cite = add(card, "div", null, "ccNumbers");
+          ref(cite, f.id, f.url, f);
+          if (f.recordYear) count(cite, "تاريخ المرجع", f.recordYear);
+        }
+        if (!report && rows.length > limit) {
+          const more = add(list, "button", "عرض مواضع إضافية", "ccSecondary");
+          more.type = "button";
+          more.onclick = () => draw(mode, limit + 10);
+        }
+      };
+      if (!report)
+        for (const [i, [label, rows]] of modes.entries()) {
+          if (!label) continue;
+          const button = add(menu, "button");
+          button.type = "button";
+          count(button, label, rows.length);
+          button.onclick = () => draw(i);
+        }
+      draw();
+    }
   }
   const { origins } = history;
   const provenance = add(
