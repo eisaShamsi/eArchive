@@ -70,7 +70,146 @@ try {
   );
   const names = await p.locator(".archiveCard h3").allTextContents();
   assert.ok(names.includes("مجلة فرع بومباي للجمعية الآسيوية الملكية"));
+  assert.ok(names.includes("أعمال الجمعية الجغرافية لبومباي · 1836–1846"));
   assert.ok(!names.some((n) => n.includes("AGDA")));
+
+  // Alternate names are local directory filters only. Hold one old
+  // request while a second filter resolves, then release it out of order.
+  const requests = [];
+  function observe(request) {
+    if (["fetch", "xhr"].includes(request.resourceType()))
+      requests.push(new URL(request.url()));
+  }
+  p.on("request", observe);
+  const filter = p.locator("#archiveFilter");
+  const note = p.locator("#archiveAliases");
+  const ready = () =>
+    p.waitForSelector('#archiveList[aria-busy="false"]', { state: "attached" });
+  await filter.fill("");
+  const shard = "**/indices/name-authority/names-*.bin";
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  await p.route(
+    shard,
+    async (route) => {
+      await gate;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const old = p.waitForRequest(shard);
+  await filter.fill("Peking");
+  await old;
+  await filter.fill("Bombay");
+  await bombay.waitFor();
+  release();
+  const wiki = note.locator('a[href="https://www.wikidata.org/wiki/Q1156"]');
+  await wiki.waitFor();
+  assert.match(await note.innerText(), /مومباي|بومباي/);
+  assert.equal(await bombay.count(), 1);
+  assert.equal(await p.evaluate(() => document.body.scrollWidth), 360);
+  await p.selectOption("#archiveCountry", "JP");
+  assert.equal(await p.locator(".archiveCard").count(), 0);
+  assert.ok(await note.isHidden());
+  await p.selectOption("#archiveCountry", "IN");
+  await p.selectOption("#archiveMode", "integrated");
+  assert.equal(await bombay.count(), 1);
+  assert.equal(await wiki.count(), 1);
+  await p.selectOption("#archiveMode", "countries");
+  assert.equal(await bombay.count(), 0);
+  await p.selectOption("#archiveMode", "all");
+  await p.selectOption("#archiveCountry", "");
+  for (const q of ["Bombay", "Mumbai", "मुंबई", "مومباي"]) {
+    await filter.fill(q);
+    await wiki.waitFor();
+    assert.equal(await bombay.count(), 1);
+    assert.deepEqual(
+      (await p.locator(".archiveCard h3").allTextContents()).sort(),
+      [...names].sort(),
+      q,
+    );
+  }
+  // Cape Town Etc is a literal hit. It should precede an earlier featured
+  // entry matched through the Arabic alias, with no duplicate cards.
+  await filter.fill("Cape Town");
+  await note.waitFor();
+  assert.match(
+    await p.locator(".archiveCard h3").first().innerText(),
+    /Cape Town Etc/,
+  );
+  assert.match(await p.innerText("#archiveList"), /جامعة كيب تاون/);
+  for (const [q, source, title] of [
+    [
+      "京都",
+      "https://www.geonames.org/1857910/",
+      "Kyoto City Library of Historical Documents",
+    ],
+    [
+      "كيوتو",
+      "https://www.wikidata.org/wiki/Q34600",
+      "Kyoto City Library of Historical Documents",
+    ],
+    [
+      "Peking",
+      "https://www.wikidata.org/wiki/Q956",
+      "Beijing Municipal Archives",
+    ],
+    [
+      "بكين",
+      "https://www.wikidata.org/wiki/Q956",
+      "Beijing Municipal Archives",
+    ],
+    [
+      "Leningrad",
+      "https://www.wikidata.org/wiki/Q656",
+      "Saint-Petersburg central State archives",
+    ],
+    ["Ceylon", "https://www.geonames.org/1227603/", "Daily News"],
+  ]) {
+    await filter.fill(q);
+    await note.locator(`a[href="${source}"]`).waitFor();
+    assert.ok((await p.innerText("#archiveList")).includes(title), q);
+    if (source.includes("geonames.org"))
+      assert.ok(
+        await note
+          .locator('a[href="https://creativecommons.org/licenses/by/4.0/"]')
+          .isVisible(),
+      );
+  }
+  await p.fill("#archiveTerm", "documents & maps");
+  const originalQuery = await p
+    .locator('.archiveCard a[href*="search.html?"]')
+    .first()
+    .getAttribute("href");
+  assert.equal(
+    new URL(originalQuery, base).searchParams.get("q"),
+    "documents & maps",
+  );
+  await filter.fill("Espagne");
+  assert.match(
+    await p.innerText("#archiveList"),
+    /Biblioteca Nacional de España/,
+  );
+  await filter.fill("عمان");
+  await ready();
+  assert.ok(await note.isHidden());
+  const before = requests.length;
+  for (const q of ['"Bombay"', "«Bombay»", "Bombay | Kyoto", "Bombay مومباي"]) {
+    await filter.fill(q);
+    assert.equal(await p.getAttribute("#archiveList", "aria-busy"), "false");
+    assert.equal(await bombay.count(), 0, q);
+    assert.ok(await note.isHidden());
+  }
+  assert.equal(requests.length, before);
+  p.off("request", observe);
+  for (const url of requests) {
+    assert.equal(url.origin, new URL(base).origin);
+    assert.match(
+      url.pathname,
+      /\/indices\/(?:name-authority|world-places)\/(?:names|items|places)-\d+\.bin$/,
+    );
+    assert.equal(url.search, "");
+  }
   await p.fill("#archiveFilter", "المكتبة البريطانية");
   await p.fill("#archiveTerm", "عمان & Muscat");
   assert.equal(
@@ -83,7 +222,7 @@ try {
     "عمان & Muscat",
   );
   await p.click("#newArchive");
-  await p.fill("[name=label]", "اختبار");
+  await p.fill("[name=label]", "اختبار مومبايات");
   await p.fill("[name=url]", "https://example.org/");
   await p.click("#editor button:first-child");
   await p.click("#preferences .directoryLink[href='#archives']");
@@ -91,6 +230,13 @@ try {
   assert.equal(
     await p.locator(".archiveCard a").getAttribute("href"),
     "https://example.org/",
+  );
+  await filter.fill("Bombay");
+  await ready();
+  assert.equal(
+    await p.locator(".archiveCard").count(),
+    0,
+    "no partial aliases",
   );
   await p.click("#archives [data-page]");
   await p.selectOption("#scope", "manuscript");

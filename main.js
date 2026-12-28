@@ -2,6 +2,7 @@ import { searchSubjects } from "./comparison-subject.js";
 import { renderCrossCheck } from "./cross-check.js";
 import "./cross-check.css";
 import {
+  familyAliases,
   familyFields,
   familyRequest,
   familyTypes,
@@ -425,7 +426,7 @@ function showMeaning() {
       ]
         .filter(Boolean)
         .join(" · ") ||
-      (meaning.aliases.length
+      (meaning.aliases.length || localFamilyNames().length
         ? "تسميات من الفهرس"
         : "لم نجد تسميات بديلة مؤكدة");
   panel.innerHTML =
@@ -435,7 +436,9 @@ function showMeaning() {
     line("تسميات تاريخية", historical) +
     line(
       "التسميات البديلة",
-      meaning.aliases.filter((a) => !historical.includes(a)),
+      [...new Set([...meaning.aliases, ...localFamilyNames()])].filter(
+        (a) => !historical.includes(a),
+      ),
     ) +
     `<div><small>${status}</small><button type="button" id="editMeaning">تعديل الموضوع والتسميات</button></div>` +
     `<div><small><a href="${esc(pilotURL(input.value.trim()))}" id="searchTexts">ابحث في نصوص الأرشيف ↗</a></small></div>`;
@@ -491,6 +494,12 @@ function applyMeaning(info) {
       names: [...new Set([...base.names, ...names.map(foldIntent)])],
     };
   }
+}
+// Headings are local retrieval hints. Keep them separate from the names
+// we can link as one entity or submit to external catalogues.
+function localFamilyNames() {
+  if (!family || family.exact || family.browse || meaning?.manual) return [];
+  return familyAliases(family.subject);
 }
 async function prepareFamily(record) {
   const run = (controller = new AbortController());
@@ -962,7 +971,10 @@ async function online(previous, mode = "initial") {
     intent?.names || [
       query,
       ...(family ? meaning?.aliases || [] : []),
-      ...(family && !family.exact ? familySpellings(query) : []),
+      ...(family && !family.exact && !meaning?.manual
+        ? familySpellings(query)
+        : []),
+      ...localFamilyNames(),
     ];
   if (local) {
     provisionalPages = accept(
@@ -1295,7 +1307,9 @@ function searchContext() {
     return { query: "", groups: [], labels: [] };
   const term = meaning?.subject || intent?.subject || reading?.names?.[0] || q;
   const aliases = meaning?.aliases || intent?.names || reading?.names || [];
-  const groups = [{ term, aliases }];
+  const groups = [
+    { term, aliases: [...new Set([...aliases, ...localFamilyNames()])] },
+  ];
   if (meaning?.focus?.length)
     groups.push({
       term: meaning.focus[0],
@@ -1697,7 +1711,10 @@ function render() {
             intent,
             reading,
             context,
-            spellings: family && !family.exact ? familySpellings(lookup) : [],
+            spellings:
+              family && !family.exact && !meaning?.manual
+                ? [...familySpellings(lookup), ...localFamilyNames()]
+                : [],
           }),
       loading: searching,
       partial:
@@ -1971,7 +1988,9 @@ document.onclick = (e) => {
     go(p || (btn.id === "saved" ? "المحفوظات" : types[0]));
   if (btn.id === "editMeaning" && meaning) {
     $("#subject").value = meaning.subject;
-    $("#synonyms").value = meaning.aliases.join(" | ");
+    $("#synonyms").value = [
+      ...new Set([...meaning.aliases, ...localFamilyNames()]),
+    ].join(" | ");
     $("#focus").value = meaning.focus.join(" | ");
     expand(true);
     $("#advanced").scrollIntoView({ block: "start" });

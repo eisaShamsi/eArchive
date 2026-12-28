@@ -10,6 +10,14 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.19.0
+
+- Search for [Khor al Odaid](https://earchive.ae/research.html#q=Khor%20al%20Odaid) or [خور العديد](https://earchive.ae/research.html#q=خور%20العديد). Both searches locate the same 62 pages across eight volumes and files in the page sample and Gulf supplement. Put the phrase in quotes, such as `"Khor al Odaid"`, to turn off name expansion.
+- Try [Qawasim family tree](https://earchive.ae/search.html?scope=genealogy&q=Qawasim%20family%20tree&check=1) and expand the cross-check to the page index. The search includes headings such as القواسم and Qāsimi Family. The local catalogue now recognises alternative headings for eleven Gulf families and tribes. Verify any claim of kinship against the original document.
+- In the [archive directory](https://earchive.ae/#archives), try Bombay, Mumbai or मुंबई. Direct matches appear first. You can see which alternative names added results and where the names came from. The filter recognises country names in all five interface languages.
+
+The local name index now covers 137,073 places, including 82,427 newly listed geographic features. Coverage varies by region. [Indexing status](https://earchive.ae/#indexing) counts archival records and searchable pages separately.
+
 ## Version 1.18.1
 
 Try [Khor al Odaid](https://earchive.ae/research.html#q=Khor%20al%20Odaid) and expand the cross-check list. Three volumes of the Gazetteer carry Lorimer’s name. They retain separate citations and share one author credit when marked as supporting. An index match locates a page for inspection. Read the original image to verify the wording.

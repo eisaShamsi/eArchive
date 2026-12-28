@@ -1,4 +1,5 @@
 import {
+  familyAliases,
   familyKey as key,
   familyRequest,
   familyTypes,
@@ -86,6 +87,10 @@ export function familyMatcher(query, options = {}) {
   const type = options.familyType || req.type;
   const exact = req.exact || options.familyMode === "exact";
   const subject = key(req.subject);
+  const headings =
+    exact || options.subject || options.synonyms || options.focus
+      ? []
+      : familyAliases(req.subject).map(key);
   const names = exact
     ? [subject]
     : [
@@ -106,11 +111,12 @@ export function familyMatcher(query, options = {}) {
       !(type === "register" && (kind in vital || kind === "census"))
     )
       return -1;
-    const title = key([row.title, row.alternate].join(" "));
+    const titles = [key(row.title), key(row.alternate)];
+    const summary = key(row.summary);
     const fields = [
-      title,
+      ...titles,
       key(row.author),
-      key(row.summary),
+      summary,
       key(row.category),
       key(row.reference),
       key(row.year),
@@ -125,14 +131,23 @@ export function familyMatcher(query, options = {}) {
     const bonus = kind === req.type ? 10 : 0;
     if (req.browse) return bonus;
     if (!subject) return -1;
-    if (within(title, subject)) return 8 + bonus;
+    if (titles.some((t) => within(t, subject))) return 8 + bonus;
     if (fields.some((t) => within(t, subject))) return 6 + bonus;
     if (exact) return -1;
+    // Match complete family headings in descriptive fields. The author
+    // of an unrelated chart may have the same name as the requested family.
+    if (headings.length) {
+      if (headings.some((n) => titles.some((t) => within(t, n))))
+        return 5 + bonus;
+      if (headings.some((n) => within(summary, n))) return 4 + bonus;
+    }
     const folded = fields.map(variants);
-    if (names.some((n) => within(folded[0], n))) return 5 + bonus;
+    if (names.some((n) => within(folded[0], n) || within(folded[1], n)))
+      return 5 + bonus;
     if (names.some((n) => folded.some((t) => within(t, n)))) return 4 + bonus;
     // All terms must occur as complete words. Never reduce a compound
     // family name to a single common particle or match Smith in Smithson.
+    if (headings.length) return -1;
     const terms = variants(subject).split(" ");
     return terms.length > 1 &&
       terms.every((n) => folded.some((t) => within(t, n)))

@@ -121,8 +121,26 @@ const provenance = new WeakMap();
 function addGroup(g = { term: "", aliases: [] }) {
   const el = document.createElement("div");
   el.className = "group";
-  const { historical, place, entity, links, source } = g;
-  provenance.set(el, { historical, place, entity, links, source });
+  const {
+    historical,
+    place,
+    entity,
+    links,
+    source,
+    authorityAliases,
+    ambiguous,
+    exact,
+  } = g;
+  provenance.set(el, {
+    historical,
+    place,
+    entity,
+    links,
+    source,
+    authorityAliases,
+    ambiguous,
+    exact,
+  });
   const refs = [];
   if (/^\d+$/.test(g.place))
     refs.push(link("https://www.geonames.org/" + g.place + "/", "GeoNames ↗"));

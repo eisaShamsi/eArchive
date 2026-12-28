@@ -39,8 +39,18 @@ try {
   await cc.getByText("وسّع المقارنة إلى فهرس الصفحات").click();
   await cc.getByText("إزالة نتائج التوسيع").waitFor();
   await cc.locator(".ccOrigin").first().waitFor();
-  assert.equal(await cc.locator(".evidenceCards section").count(), 5);
-  assert.equal(await cc.locator(".ccOrigin").count(), 2);
+  // The extra spellings retrieve page mentions, without asserting lineage.
+  assert.match(await cc.locator(".ccAliases").textContent(), /Qawasim/);
+  assert.equal(await cc.locator(".ccLinked").count(), 0);
+  assert.equal(await cc.locator(".evidenceCards section").count(), 6);
+  const more = cc.getByText("إظهار مراجع إضافية", { exact: true });
+  while (await more.count()) await more.click();
+  assert.equal(await cc.locator(".evidenceCards section").count(), 16);
+  assert.equal(await cc.locator(".ccOrigin").count(), 13);
+  assert.match(
+    await cc.locator(".evidenceCards").innerText(),
+    /FO 371\/114648/,
+  );
   assert.equal(await scores.locator("bdi").first().textContent(), "3 / 5");
   assert.match(
     await cc.locator(".ccAnalysis").textContent(),
@@ -52,7 +62,8 @@ try {
   await cc.getByText("تنزيل تقرير المقارنة").click();
   const report = await readFile(await (await download).path(), "utf8");
   assert.ok(report.includes("العبارة المقارَنة") && !report.includes("<script"));
-  assert.equal((report.match(/<section>/g) || []).length, 5);
+  assert.equal((report.match(/<section>/g) || []).length, 16);
+  assert.ok(report.includes("Qawasim") && report.includes("FO 371/114648"));
   assert.ok(report.includes("بانتظار شاهد مؤيد") && report.includes("agda.ae"));
   await cc.getByText("كل الشواهد", { exact: true }).click();
   await cc.getByText("إزالة نتائج التوسيع").click();

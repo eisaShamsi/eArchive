@@ -113,3 +113,65 @@ export function familySpellings(name) {
   ];
   return [...new Set(forms)].filter((form) => form !== name);
 }
+
+// Retrieval vocabulary from the paired titles and reviewed descriptions in
+// genealogy/qdl.json, IOR/L/PS/20/C91/3. Folios identify the source of each
+// heading. Modern spellings (e.g. Qawasim) are search aids, not assertions
+// of descent. Never expand a personal surname or join a branch to its tribe.
+const familyHeadings = [
+  // f 2A, also IOR/L/PS/20/C57 f 5 and IOR/R/15/6/50 f 45
+  [
+    "آل بو سعيد",
+    "آل بوسعيد",
+    "آل بوسعيدي",
+    "آل بو سعيدي",
+    "Al Bū Sa’īdi",
+    "Al Bu Saidi",
+    "Al Bu Said",
+  ],
+  // ff 4 and 9. Keep the family qualifier on the singular Qāsimi.
+  [
+    "القواسم",
+    "آل القاسمي",
+    "أسرة القاسمي",
+    "Qawasim",
+    "Al Qawasim",
+    "Qāsimi Family",
+  ],
+  // ff 5 and 6A list Bani Yas separately in parentheses.
+  ["بني ياس", "بنو ياس", "Bani Yās", "Banu Yas"],
+  ["آل بو فلاح", "آل بوفلاح", "Al Bū Falāh", "Albu Falah"],
+  [
+    "آل بو فلاسة",
+    "آل بوفلاسة",
+    "Al Bū Falāsah",
+    "Al Bu Falasa",
+    "Albu Falasah",
+  ],
+  ["آل بو خريبان", "آل بوخريبان", "Al Bū Kharaiban"], // f 8A
+  ["آل ثاني", "Āl Thāni"], // f 10A
+  ["آل خليفة", "Āl Khalīfah", "Al Khalifa"], // ff 11, 12A, 12B
+  // f 13, also IOR/R/15/5/18 ff 144 and 148 in genealogy/gulf.json
+  [
+    "آل صباح",
+    "آل الصباح",
+    "Al Sabah",
+    "Āl Subāh",
+    "As-Subah family",
+    "Subah Family",
+  ],
+  ["آل سعود", "Āl Sa’ūd", "Al Saud"], // ff 14–18
+  ["آل رشيد", "Āl Rashid"], // f 19
+];
+const headingsByName = new Map();
+for (const headings of familyHeadings)
+  for (const name of headings) headingsByName.set(familyKey(name), headings);
+// Accept the romanization of «آل القاسمي» on input only. Do not look for
+// the personal surname "Al Qasimi" when a researcher searches for Qawasim.
+headingsByName.set("al qasimi", headingsByName.get("qawasim"));
+
+export function familyAliases(name) {
+  if (/^["«“].*["»”]$/u.test(String(name ?? "").trim())) return [];
+  const key = familyKey(name);
+  return (headingsByName.get(key) || []).filter((n) => familyKey(n) !== key);
+}
