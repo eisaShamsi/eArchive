@@ -2,7 +2,7 @@
 
 # eArchive user guide
 
-Version 1.27.0 · 29 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
+Version 1.28.0 · 29 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
 
 Use [eArchive](https://earchive.ae/) to find books, documents and newspapers, compare accounts and cite sources. If you have an identifier or PDF, start in [Research library](https://earchive.ae/#library). You can work without an account.
 
@@ -29,6 +29,7 @@ Try **Sharjah** with **All materials** and **All languages** selected. Choose **
 - [Create citations and footnotes](#part23)
 - [Cite directly in Microsoft Word](#part28)
 - [Update citations in a Word file](#part29)
+- [Correct a citation locator](#part30)
 - [Check how a course uses a source](#part24)
 - [Turn a question into a search](#part2)
 - [Narrow results and export references](#part3)
@@ -268,6 +269,26 @@ If you correct a source or change citation styles, you can update a copy on your
 > **If the update stops**
 >
 > Check that every source is present in the project and that identifiers and editions match. If you edited text inside a field, keep your edits and try the original copy.
+
+<a id="part30"></a>
+
+## Correct a citation locator
+
+To correct a page number, preview the [updatable Word file](https://earchive.ae/word.html?lang=en#refresh) in your browser or the task pane. Files exported with this option in 1.27.0 still work. Citations inserted at the cursor need manual edits.
+
+![In this example the cited page changes from 42 to 45.](images/guide-128/en-locator.png)
+
+*In this example the cited page changes from 42 to 45.*
+
+1. After the preview, expand **Edit citation locators**. Choose the work under **Source in document**. The list follows the order of the original document.
+
+2. Choose a page, chapter, section, volume or paragraph. Enter the printed number or range. To undo location edits for every source, choose **Reset all locators**.
+
+3. Select **Preview changes** again. Check the citation and footnote against the source, then choose **Download updated copy**.
+
+> **Working in Word**
+>
+> In the task pane, select **Open Word document**. The pane reads the file when you choose **Preview changes**. Preview again after any edits. Choose **Open copy in Word** if available, then save the new document under a new name. The original stays intact. If Word cannot read the file, use **File on this device** or the browser.
 
 <a id="part24"></a>
 

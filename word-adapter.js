@@ -1,5 +1,5 @@
-// The task pane needs only formatted citation runs. It never reads document
-// text, enumerates files or sends a project to a remote formatting service.
+// Inserting at the cursor only needs formatted runs. Reading an open file
+// for a linked review is a separate, user-initiated action in word-snapshot.
 import { citationRows } from "./citation-rows.js";
 import { reduceLibrary } from "./library-store.js";
 import { MAX_RIS_BYTES, parseRIS } from "./ris-import.js";

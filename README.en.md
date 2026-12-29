@@ -10,7 +10,15 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
-## Version 1.27.0 · Review and update citations in a Word document
+## Version 1.28.0 · Correct a citation locator after export
+
+If you find a quotation on page 45, load your project and preview the linked Word file. Expand **Edit citation locators**, select the reference in document order and correct its page number or range. You can also cite a chapter, section, volume or paragraph. Preview again to check the citation and footnote before saving a copy. This works with linked exports from version 1.27.0 onward.
+
+In compatible Word task panes, choose **Open Word document** to read a local snapshot when you request a preview. The add-in checks the document again before creating a copy. If the manuscript changed, review it again. Choose **Open copy in Word** and save the new document under a new name, or download a copy in the browser.
+
+[Illustrated walkthrough](docs/guide.en.md#part30) · [Add-in compatibility and setup](docs/word.en.md)
+
+## Version 1.27.0 · Review and update linked citations in a Word document
 
 When you find a missing publication date or a journal asks for a different citation style, you can update a copy in your browser. Select **Updatable Word file** when exporting up to 200 references. A regular Word download remains the default.
 

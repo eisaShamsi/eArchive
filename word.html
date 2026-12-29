@@ -173,7 +173,15 @@
         <p class="hint" data-refresh="intro"></p>
         <div id="refreshTools" hidden>
           <p id="matchingProject"></p>
-          <label
+          <label id="sourceRow" hidden
+            ><span data-refresh="documentSource"></span>
+            <select id="documentSource">
+              <option value="file" data-refresh="device"></option>
+              <option value="word" data-refresh="current"></option>
+            </select>
+          </label>
+          <p class="hint" id="wordHint" data-refresh="wordHint" hidden></p>
+          <label id="fileRow"
             ><span><span data-refresh="choose"></span> · 20 MiB</span>
             <input
               id="manuscript"
@@ -185,6 +193,31 @@
             ><select id="updateStyle">
               <option value="" data-refresh="retain"></option></select
           ></label>
+          <details id="locatorEditor" hidden>
+            <summary data-refresh="editLocators"></summary>
+            <label>
+              <span data-refresh="documentReference"></span>
+              <select id="locatorRef" dir="auto"></select>
+            </label>
+            <div class="pinpoint">
+              <label
+                ><span data-label="locator"></span
+                ><select id="locatorKind"></select
+              ></label>
+              <label
+                ><span data-label="locationValue"></span
+                ><input id="locatorValue" maxlength="90" dir="auto"
+              /></label>
+            </div>
+            <div class="actions">
+              <span class="hint" id="originalMark"></span>
+              <button
+                id="resetMarks"
+                data-refresh="resetMarks"
+                disabled
+              ></button>
+            </div>
+          </details>
           <button
             class="primary"
             id="reviewDoc"
@@ -195,11 +228,19 @@
           <div id="reviewList"></div>
           <div id="reviewSave" hidden>
             <p class="hint" data-refresh="caution"></p>
-            <button
-              id="saveDoc"
-              data-refresh="saveCopy"
-              class="primary"
-            ></button>
+            <div class="actions">
+              <button
+                id="openCopy"
+                hidden
+                data-refresh="openCopy"
+                class="primary"
+              ></button>
+              <button
+                id="saveDoc"
+                data-refresh="saveCopy"
+                class="primary"
+              ></button>
+            </div>
           </div>
         </div>
       </section>

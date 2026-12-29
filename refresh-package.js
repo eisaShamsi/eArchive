@@ -367,16 +367,36 @@ function packageData(files) {
   };
 }
 
-export async function openPackage(file) {
+// A second Office snapshot may use different timestamps, ZIP order or
+// compression. Ignore only Office document properties: the newest package
+// supplies those parts on save, including any edits to author information.
+function sameSnapshot(before, after) {
+  for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (key === "docProps/core.xml" || key === "docProps/app.xml") continue;
+    const x = before[key],
+      y = after[key];
+    if (!x || !y || x.length !== y.length) return false;
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+  }
+  return true;
+}
+async function partsOf(file) {
+  check(file.size <= maxPacked, "tooLarge");
+  check(file.size > 0);
+  const data = new Uint8Array(await file.arrayBuffer());
+  check(data.length === file.size);
+  return readParts(data);
+}
+export async function openPackage(file, previous) {
   try {
-    check(file.size <= maxPacked, "tooLarge");
-    check(file.size > 0);
-    const data = new Uint8Array(await file.arrayBuffer());
-    check(data.length === file.size);
-    return packageData(readParts(data));
+    const parts = await partsOf(file);
+    if (previous) check(sameSnapshot(await partsOf(previous), parts), "stale");
+    return packageData(parts);
   } catch (error) {
     if (
-      ["tooLarge", "protected", "conflict", "unlinked"].includes(error?.message)
+      ["tooLarge", "protected", "conflict", "unlinked", "stale"].includes(
+        error?.message,
+      )
     )
       throw error;
     throw Error("invalid");
