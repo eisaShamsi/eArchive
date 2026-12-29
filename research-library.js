@@ -17,6 +17,7 @@ import {
   NotebookPen,
   HardDrive,
 } from "lucide";
+import { citationButton } from "./citations.js";
 import { messages } from "./ui-locales/library.js";
 import { readLibrary, mutateLibrary } from "./library-store.js";
 import { cleanRecord, libraryRIS } from "./library-records.js";
@@ -344,6 +345,11 @@ async function saveTo(raw, editing = false) {
     m.error(err);
   }
 }
+export function libraryActions(book) {
+  const actions = document.createDocumentFragment();
+  actions.append(libraryButton(book), citationButton([book]));
+  return actions;
+}
 export function libraryButton(book) {
   const b = button(
     t("saveTo"),
@@ -646,6 +652,7 @@ function card(item, paths) {
   if (item.note) meta.append(auto("p", "libNote", item.note));
   actions.append(
     button(t("edit"), () => saveTo(r, true), "libLink libEdit", NotebookPen),
+    citationButton([r]),
     button(
       t("remove"),
       () => manage("remove", item),
@@ -704,6 +711,7 @@ function displayList(p) {
     "libLink",
     X,
   );
+  const cite = citationButton(() => displayed.map((i) => i.record), true);
   function paint() {
     displayed = matches(
       p,
@@ -711,7 +719,7 @@ function displayList(p) {
       paths.keys(),
     );
     count.textContent = t("count") + " · " + displayed.length;
-    exp.disabled = !displayed.length;
+    cite.disabled = exp.disabled = !displayed.length;
     clear.hidden = !(folder || query || tag);
     results.replaceChildren(
       ...displayed.slice(0, limit).map((i) => card(i, paths)),
@@ -754,7 +762,7 @@ function displayList(p) {
   };
   list.append(
     group("libFilters", search, filter, order),
-    group("libRow libStats", count, group("libActions", clear, exp)),
+    group("libRow libStats", count, group("libActions", clear, cite, exp)),
     results,
   );
   paint();

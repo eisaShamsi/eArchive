@@ -10,6 +10,19 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.24.0 · Academic citations
+
+Choose **Cite** on a book, an academic reference or a full-text match. To cite a set of sources, filter a project in the Research library and select **Cite references**. Formatting runs locally in the browser without an account or separate application.
+
+1. Choose APA 7, MLA 9, Chicago 18 author–date, Harvard, IEEE or Vancouver for in-text citations and the bibliography.
+2. Select a source and optionally enter a page or range, chapter, section, volume or paragraph. Scan numbers and archival folios remain separate from printed pages. Manual locators apply to the current dialog.
+3. Copy an in-text citation, a footnote or the full bibliography, or download the current output as text. Standalone footnotes follow Chicago 18. Vancouver uses a number in the text and the pinpoint remains in the note.
+4. Download **Word** for a document with in-text citations, editable native footnotes and a bibliography. **CSL-JSON** preserves source metadata and locators without personal project notes or tags.
+
+Several leaves of an identified archival file can share one bibliography entry while retaining individual scan links in their notes. Check the original names, dates and folios before publication and follow your institution’s style requirements. See [CSL sources and licenses](csl/README.md).
+
+To run the citation checks against a local production preview, start the built site on port 4592 and run `npm run test:citations`. Set `APP_URL` to use another port.
+
 ## Version 1.23.0 · Research library
 
 Open a result and choose **Save to project**. Select an existing project or create one. You can also open **Research library** and add a reference **From bookmarks**. Supported sources include books, documents, full-text page matches, course readings, journals and research linked to academic institutions.

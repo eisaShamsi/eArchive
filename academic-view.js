@@ -1,7 +1,7 @@
 import { loadJournals, journalBrief } from "./academic-journals.js";
 import journalCounts from "./academic-journal-counts.json" with { type: "json" };
 import { openAlexAbstract } from "./federation.js";
-import { libraryButton } from "./research-library.js";
+import { libraryActions } from "./research-library.js";
 import { esc, safe } from "./sources.js";
 import { locales } from "./ui-language.js";
 import { academic, sectors } from "./ui-locales/academic.js";
@@ -315,7 +315,7 @@ async function research(details, page = 1) {
         abstracts.set(button, record);
         container.append(button);
       }
-      container.append(libraryButton(record));
+      container.append(libraryActions(record));
     }
     if (results.length && page * 8 < Math.min(10000, meta?.count || 0))
       next.insertAdjacentHTML(
@@ -384,11 +384,11 @@ export function setupAcademic(openRecord) {
         const el = results.children[start + i];
         if (journals)
           el.querySelector(".academicLinks").append(
-            libraryButton(journalRecord(card)),
+            libraryActions(journalRecord(card)),
           );
         else
           el.querySelectorAll("section").forEach((section, j) => {
-            section.append(libraryButton(workRecord(card.items[j])));
+            section.append(libraryActions(workRecord(card.items[j])));
           });
       });
     }

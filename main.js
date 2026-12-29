@@ -1,3 +1,4 @@
+import { citationButton } from "./citations.js";
 import {
   attachSummary,
   clearSummaries,
@@ -28,7 +29,7 @@ import {
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { bibliography } from "./bibliography.js";
-import { setupLibrary, libraryButton } from "./research-library.js";
+import { setupLibrary, libraryActions } from "./research-library.js";
 import { referenceButton } from "./reference-button.js";
 import { referencesFor } from "./planning-references.js";
 import { decompose, discover } from "./discovery.js";
@@ -1365,7 +1366,13 @@ function referenceControls(list) {
     };
     actions.append(toggle);
   }
-  actions.append(referenceButton(records));
+  actions.append(
+    citationButton(() => {
+      const editions = new Map(list.map((row) => [row.id, row]));
+      return records.map((row) => editions.get(row.id) || row);
+    }, true),
+    referenceButton(records),
+  );
   if (!worksOnly) return list;
   const ids = new Set(records.map((r) => r.id));
   return list.filter((b) => ids.delete(b.id));
@@ -2015,7 +2022,7 @@ function detail(b) {
  ${marketplace(b.code || b.title, b.condition === "used")}`;
   dialog
     .querySelector(".row")
-    .insertBefore(libraryButton(b), dialog.querySelector(".row .save"));
+    .insertBefore(libraryActions(b), dialog.querySelector(".row .save"));
   if (b.citation) {
     const button = referenceButton([b]);
     button.id = "exportRecord";

@@ -1,5 +1,6 @@
+import { citationButton } from "./citations.js";
 import { attachSummary, setupSummaries } from "./summary-language.js";
-import { libraryButton } from "./research-library.js";
+import { libraryActions } from "./research-library.js";
 import { setupUILanguage } from "./ui-language.js";
 import { buildLabel } from "./build-info.js";
 import "@fontsource-variable/vazirmatn";
@@ -295,7 +296,7 @@ function appendEvidence(parent, hit, n) {
   const { volume, page, folio, url } = hit;
   parent
     .querySelector(`[data-ris="${n}"]`)
-    .after(libraryButton({ volume, page, folio, url }));
+    .after(libraryActions({ volume, page, folio, url }));
 }
 function card(item) {
   const groups = searchGroups,
@@ -519,9 +520,12 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
     );
     root.querySelectorAll(".referenceSummary").forEach((el, i) => {
       attachSummary(el, references[i]);
-      el.after(libraryButton(references[i]));
+      el.after(libraryActions(references[i]));
     });
-    root.append(referenceButton(references, "تنزيل المراجع المختارة"));
+    root.append(
+      citationButton(references, true),
+      referenceButton(references, "تنزيل المراجع المختارة"),
+    );
   }
   if (literatureRequest(question) && !plan.country && !plan.within) {
     const params = new URLSearchParams({ q: question });
