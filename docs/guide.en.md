@@ -2,7 +2,7 @@
 
 # eArchive user guide
 
-Version 1.26.0 · 29 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
+Version 1.27.0 · 29 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
 
 Use [eArchive](https://earchive.ae/) to find books, documents and newspapers, compare accounts and cite sources. If you have an identifier or PDF, start in [Research library](https://earchive.ae/#library). You can work without an account.
 
@@ -28,6 +28,7 @@ Try **Sharjah** with **All materials** and **All languages** selected. Choose **
 - [Review possible duplicates](#part27)
 - [Create citations and footnotes](#part23)
 - [Cite directly in Microsoft Word](#part28)
+- [Update citations in a Word file](#part29)
 - [Check how a course uses a source](#part24)
 - [Turn a question into a search](#part2)
 - [Narrow results and export references](#part3)
@@ -245,6 +246,28 @@ Choose **Word add-in** in the library or open [Word setup](https://earchive.ae/w
 > **What updates automatically**
 >
 > Word numbers its native footnotes. The citation text and bibliography stay as inserted. Keep the same set and order for numeric styles. With WordApi older than 1.5, copy the preview into a footnote manually.
+
+<a id="part29"></a>
+
+## Update citations in a Word file
+
+If you correct a source or change citation styles, you can update a copy on your device. The text you wrote outside the citation fields stays intact.
+
+![Changing the in-text style from APA 7 to MLA 9 keeps the footnotes in Chicago 18.](images/guide-127/en-refresh.png)
+
+*Changing the in-text style from APA 7 to MLA 9 keeps the footnotes in Chicago 18.*
+
+1. Open **Academic citations** for up to 200 references. Enter page numbers if needed. Select **Updatable Word file** and choose **Download Word file**. Keep the original.
+
+2. Open [Update a Word file](https://earchive.ae/word.html?lang=en#refresh). Choose **Read local library** or **Open JSON or RIS**. Select the project containing all the original references with your corrections.
+
+3. Select **Choose DOCX** and open the file you exported, up to 20 MiB. Keep the original style or choose another, then select **Preview changes**.
+
+4. Check the citations, footnotes and bibliography. Choose **Download updated copy**. Formatting inside the fields may reset. The original file stays unchanged.
+
+> **If the update stops**
+>
+> Check that every source is present in the project and that identifiers and editions match. If you edited text inside a field, keep your edits and try the original copy.
 
 <a id="part24"></a>
 

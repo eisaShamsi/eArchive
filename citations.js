@@ -10,20 +10,17 @@ import {
 import { messages } from "./ui-locales/citations.js";
 import { citationRows } from "./citation-rows.js";
 
-const languages = ["ar", "en", "fr", "es", "zh"];
+import {
+  languages,
+  names,
+  processor,
+  citationSheet,
+} from "./citation-sheet.js";
+import { refreshLabels } from "./ui-locales/refresh.js";
 const language = () =>
   languages.includes(document.documentElement.lang.split("-")[0])
     ? document.documentElement.lang.split("-")[0]
     : "en";
-const names = {
-  apa: "APA 7",
-  mla: "MLA 9",
-  chicago: "Chicago 18 · Author–Date",
-  harvard: "Harvard · Cite Them Right 12",
-  ieee: "IEEE",
-  vancouver: "Vancouver · NLM",
-};
-const noteName = "Chicago 18";
 const preference = "ear-citation-style";
 const label = (key) => messages[key][languages.indexOf(language())];
 const node = (tag, cls = "", text) => {
@@ -127,39 +124,6 @@ new MutationObserver(() => {
   attributeFilter: ["lang"],
 });
 
-// Load the CSL processor only on demand. Reuse it across edits in this
-// dialog, then release the worker and its in-memory references on close.
-function processor() {
-  let worker,
-    sequence = 0;
-  const pending = new Map();
-  function clear() {
-    worker?.terminate();
-    worker = undefined;
-    for (const { reject } of pending.values()) reject(Error("Stopped"));
-    pending.clear();
-  }
-  function send(payload) {
-    if (!worker) {
-      worker = new Worker(new URL("./citation-worker.js", import.meta.url), {
-        type: "module",
-      });
-      worker.onerror = clear;
-      worker.onmessage = ({ data: { id, error, result } }) => {
-        const request = pending.get(id);
-        pending.delete(id);
-        if (error) request?.reject(Error("CSL"));
-        else request?.resolve(result);
-      };
-    }
-    return new Promise((resolve, reject) => {
-      const id = ++sequence;
-      pending.set(id, { resolve, reject });
-      worker.postMessage({ ...payload, id });
-    });
-  }
-  return { send, clear };
-}
 export function openCitations(records) {
   const lang = language(),
     t = (k) => messages[k][languages.indexOf(lang)];
@@ -296,6 +260,25 @@ export function openCitations(records) {
   );
   const toolrow = group("citeTools", copy, all, status);
   const footer = group("citeFooter", word, textFile, json);
+  const rt = (key) => refreshLabels[key][languages.indexOf(lang)];
+  const updatable = node("input", "citeLinked");
+  updatable.type = "checkbox";
+  const choice = node("label");
+  choice.append(updatable, node("span", "", rt("linked")));
+  const options = group("citeDocOptions", choice);
+  const tips = node("p", "citeHint", rt("hint") + " ");
+  tips.append(link(rt("refresh"), "./word.html?lang=" + lang + "#refresh"));
+  options.append(tips);
+  tips.hidden = true;
+  updatable.onchange = () => {
+    tips.hidden = !updatable.checked;
+  };
+  const overLimit = rows.length > 200;
+  if (overLimit) {
+    updatable.disabled = true;
+    tips.textContent = rt("tooLarge");
+    tips.hidden = false;
+  }
   const credit = group(
     "citeCredit",
     link(
@@ -318,6 +301,7 @@ export function openCitations(records) {
     help,
     output,
     toolrow,
+    options,
     footer,
     node("p", "citePolicy", t("review") + " " + t("local")),
     credit,
@@ -463,6 +447,8 @@ export function openCitations(records) {
   }
   async function saveWord() {
     const run = revision;
+    const linked = updatable.checked;
+    updatable.disabled = true;
     word.disabled = true;
     status.textContent = t("busy");
     try {
@@ -473,40 +459,24 @@ export function openCitations(records) {
         import("./citation-docx.js"),
       ]);
       if (!d.open || run !== revision) return;
-      const file = citationDocx({
-        lang,
-        title: t("docTitle"),
-        subtitle:
-          t("subtitle") +
-          " · " +
-          names[key] +
-          "     " +
-          t("notes") +
-          " · " +
-          noteName,
-        headings: {
-          citations: t("citations"),
-          bibliography: t("bibliography"),
-        },
-        entries: inText.entries.map((e, i) => ({
-          title: e.title,
-          citation: e.formatted,
-          citationRich: e.rich,
-          note: notes.entries[i].formatted,
-          noteRich: notes.entries[i].rich,
-        })),
-        bibliography: inText.bibliography,
-        bibliographyRich: inText.bibliographyRich,
-      });
+      const sheet = citationSheet(lang, key, inText, notes);
+      const file = linked
+        ? await (
+            await import("./refresh-docx.js")
+          ).linkedDocx(sheet, rows, marks, key)
+        : citationDocx(sheet);
+      if (!d.open || run !== revision) return;
       download(
-        "citations.docx",
+        linked ? "linked.docx" : "citations.docx",
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         file,
       );
       status.textContent = "";
     } catch {
-      if (d.open && run === revision) status.textContent = t("failure");
+      if (d.open && run === revision)
+        status.textContent = linked ? rt("linkFailed") : t("failure");
     } finally {
+      updatable.disabled = overLimit;
       if (run === revision) word.disabled = false;
     }
   }

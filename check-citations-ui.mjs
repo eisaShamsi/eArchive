@@ -119,6 +119,12 @@ try {
   assert.match(notes, /<w:footnote w:id="1"/);
   assert.match(notes, /<w:footnoteRef\/>/);
   assert.match(notes, /95/);
+  assert.ok(!doc["customXml/item1.xml"]);
+  await dialog.locator(".citeLinked").check();
+  await noOverflow();
+  const linked = unzipSync(await download("citeWord"));
+  assert.match(strFromU8(linked["word/document.xml"]), /eArchive:1:inline-0/);
+  assert.match(strFromU8(linked["customXml/item1.xml"]), /95/);
   await close(dialog);
   await saveToLibrary("education", true);
 

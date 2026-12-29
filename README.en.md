@@ -10,6 +10,16 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.27.0 · Review and update citations in a Word document
+
+When you find a missing publication date or a journal asks for a different citation style, you can update a copy in your browser. Select **Updatable Word file** when exporting up to 200 references. A regular Word download remains the default.
+
+Open **Update a Word file**, load your current project and select the linked DOCX (up to 20 MiB). Choose a style, compare the current and proposed text, then download a new copy. eArchive matches references even when the project order changes and keeps your citation locators. Word numbers the Chicago 18 footnotes.
+
+Files are processed locally. A missing or ambiguous reference or a manual text edit inside a managed field stops the update. Keep the original and your project. Only files exported with the new option support updates. Pasted text and direct insertions from the Word task pane remain manually editable.
+
+[Illustrated Word instructions](docs/word.en.md) · [User guide](docs/guide.en.md)
+
 ## Version 1.26.0 · From a reading list to a document
 
 Open **Research library** and select a project and optionally a folder.

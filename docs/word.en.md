@@ -27,10 +27,24 @@ The eArchive task pane inserts an in-text citation, a native footnote or a bibli
 
 Place the cursor and choose **Insert in Word**. If text is selected, insertion follows it. Use Word’s Undo command to remove an insertion. Check the document before retrying an interrupted request.
 
+## Update citations in a copy of a Word document
+
+Starting with eArchive 1.27.0, you can correct a reference in your project or change citation styles and download an updated copy of your document. You can do this in your browser without installing the Word add-in.
+
+1. Open **Academic citations** for up to 200 references. Choose a style and enter page numbers where needed. Select **Updatable Word file**, then **Download Word file**. Keep the original.
+2. To try it out, open a copy in a compatible version of Word. Add a sentence in a separate paragraph outside the citation fields. Save the copy as DOCX, keeping the content controls and embedded XML data intact.
+3. Open [Update a Word file](https://earchive.ae/word.html?lang=en#refresh). Choose **Read local library** or **Open JSON or RIS** to load the latest reference data. Select the project containing all the original references.
+4. Choose the DOCX you saved, up to 20 MiB. The original style is selected by default. Try switching from APA to MLA and compare the current and proposed text in the preview.
+5. Download the new copy. Check that your sentence is intact and review the page numbers, footnotes and bibliography. The file you opened stays unchanged. Manual formatting inside updated fields may reset.
+
+If you edited the text inside a citation field, eArchive stops to protect your edits. Return to a copy with the original field text and make the correction in the project. If a reference is missing, has multiple matches or belongs to a different group of works, check the project, identifiers and editions. To change the set of references, create a new export.
+
+Only DOCX files exported with **Updatable Word file** selected can be updated this way. Ordinary documents, PDFs and scans are unsupported. The file stores the locators you entered and opaque fingerprints for matching sources. It does not include your library or private notes.
+
 ## Scope and privacy
 
 WordApi 1.1 or newer is required for direct citation and bibliography insertion. The pane loads Office.js from Microsoft. Your browser reads files locally. eArchive sends no project, attachment or document content to a citation service. The pane uses bibliographic fields, leaving project notes and annotations out of insertions. Word and your organization’s storage policies apply to anything inserted.
 
-Imported projects are temporary snapshots. Reload the file after changes. Citations are editable text, and footnotes are native Word notes. They do not synchronize, renumber citations across independent selections, or update an existing bibliography. Review and replace outdated text manually. The XML manifest and browser workflow were tested with a simulated Office host. Confirm compatibility in your Word installation before using it for a manuscript.
+Imported projects are temporary snapshots. Reload the reference data after changes. There is no live synchronization. Text you copy or add with **Insert in Word** stays editable and requires manual updates. Word numbers native footnotes. eArchive does not renumber citations across independent selections. The XML manifest and insertion workflow were tested with a simulated Office host. Confirm compatibility in your Word installation before using it for a manuscript.
 
 [Microsoft’s guide to sideloading on the web](https://learn.microsoft.com/office/dev/add-ins/testing/sideload-office-add-ins-for-testing)
