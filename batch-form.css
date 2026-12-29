@@ -1,0 +1,73 @@
+dialog.libDialog.batchDialog {
+  width: min(94vw, 760px);
+}
+.batchDialog :is(.libBody, .batchReview, .batchList, .batchRow) {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.batchDialog .batchPages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.batchPages p {
+  grid-column: 1/-1;
+}
+.batchDialog :is(.batchActions, .batchCheck) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.batchActions {
+  flex-wrap: wrap;
+}
+.batchCheck {
+  font-weight: 700;
+  cursor: pointer;
+}
+.batchDialog input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--lib-ink);
+}
+.batchList {
+  max-height: 42vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.batchRow {
+  padding: 12px;
+  background: var(--lib-soft);
+  border-radius: 12px;
+}
+.batchRow summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.batchRow .libField {
+  margin-top: 8px;
+}
+.batchPrinted {
+  line-height: 1.65;
+}
+.batchStatus:empty {
+  display: none;
+}
+.batchStatus {
+  font-weight: bold;
+}
+.batchDialog .batchActions .libBtn {
+  white-space: normal;
+  max-width: 100%;
+}
+@media (max-width: 560px) {
+  .batchActions .libBtn {
+    flex: 1 1 40%;
+    padding: 6px;
+  }
+  .batchDialog .batchList {
+    max-height: 54vh;
+  }
+}

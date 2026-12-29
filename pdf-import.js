@@ -2,11 +2,11 @@ import { parseIdentifier } from "./identifier-import.js";
 
 export const MAX_PDF_BYTES = 50 * 1024 * 1024;
 
-const clean = (s) =>
+const clean = (s, limit = 1500) =>
   typeof s !== "string" && typeof s !== "number"
     ? ""
     : String(s)
-        .slice(0, 1500)
+        .slice(0, limit)
         .normalize("NFKC")
         .replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069]/gu, " ")
         .replace(/[\u200b-\u200f\ufeff\u00ad]/gu, "")
@@ -40,7 +40,7 @@ function useful(...values) {
   return "";
 }
 
-function scanIdentifiers(lines, add) {
+export function scanIdentifiers(lines, add) {
   for (const raw of lines) {
     const line = digits(raw).replace(/[‐‑‒–—−]/gu, "-");
     for (const [value] of line.matchAll(/\b10\.\d{4,9}\/[^\s<>"'،؛?#]+/giu)) {
@@ -89,7 +89,10 @@ function describe({ info, metadata }, pages, pageCount) {
   function meta(key) {
     const v = metadata?.get(key) ?? custom.get(key);
     return Array.isArray(v)
-      ? v.map(clean).filter(Boolean).join(" | ")
+      ? v
+          .map((item) => clean(item))
+          .filter(Boolean)
+          .join(" | ")
       : clean(v);
   }
   const lines = [];
@@ -163,7 +166,7 @@ function describe({ info, metadata }, pages, pageCount) {
 // PDF.js resolves bidi within each text run, but a writer can store runs
 // (including spaces) in physical order. Reverse a clearly RTL line only
 // when the glyphs progress from left to right. Preserve numeric runs.
-function joinLine(parts) {
+function joinLine(parts, full) {
   const words = parts.filter((p) => /\p{L}/u.test(p.str));
   if (
     words.length > 1 &&
@@ -182,10 +185,10 @@ function joinLine(parts) {
     value += p.str;
     prev = p;
   }
-  return clean(value);
+  return clean(value, full ? value.length : 1500);
 }
 
-async function textLines(page, signal) {
+async function textLines(page, signal, full = false) {
   const reader = page.streamTextContent().getReader();
   const lines = [];
   let size = 0,
@@ -193,7 +196,7 @@ async function textLines(page, signal) {
     line = [],
     previous;
   function flush() {
-    const s = joinLine(line);
+    const s = joinLine(line, full);
     if (s) lines.push(s);
     line = [];
     previous = null;
@@ -208,6 +211,7 @@ async function textLines(page, signal) {
         size += item.str.length;
         if (++items > 8000 || size > 32000 || lines.length >= 240) {
           await reader.cancel();
+          if (full) throw Error("batchLimit");
           flush();
           return lines;
         }
@@ -265,7 +269,7 @@ async function cited(doc, pages, own, signal) {
 // Only bytes from the selected file are parsed. No remote document URL,
 // attachment, annotation action or PDF script is opened. Worker support
 // files are served by the same installation as the PDF reader.
-export async function extractPdfReference(file, { signal } = {}) {
+async function withPdf(file, signal, read, identify = false) {
   signal?.throwIfAborted();
   if (!file || !file.size || !file.arrayBuffer) throw Error("pdfInvalid");
   if (file.size > MAX_PDF_BYTES) throw Error("pdfLimit");
@@ -276,12 +280,15 @@ export async function extractPdfReference(file, { signal } = {}) {
     signal?.throwIfAborted();
     if (!/%PDF-\d\.\d/.test(new TextDecoder().decode(bytes.subarray(0, 1024))))
       throw Error("pdfInvalid");
-    // PDF.js transfers the byte buffer to its worker; identify the exact
-    // file before that transfer so reimports do not need a saved copy.
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const fileKey = Array.from(new Uint8Array(digest), (b) =>
-      b.toString(16).padStart(2, "0"),
-    ).join("");
+    // PDF.js transfers the original bytes to a worker. Batch scans don't
+    // identify the source file because their records are separate works.
+    let fileKey;
+    if (identify) {
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      fileKey = Array.from(new Uint8Array(digest), (b) =>
+        b.toString(16).padStart(2, "0"),
+      ).join("");
+    }
     const { getDocument, GlobalWorkerOptions } = await import("pdfjs-dist");
     signal?.throwIfAborted();
     let support = {};
@@ -308,23 +315,10 @@ export async function extractPdfReference(file, { signal } = {}) {
     signal?.addEventListener("abort", close, { once: true });
     const doc = await task.promise;
     if (!doc.numPages) throw Error("pdfInvalid");
-    const meta = await doc.getMetadata();
-    const pages = [];
-    for (let n = 1; n <= Math.min(doc.numPages, 2); n++) {
-      signal?.throwIfAborted();
-      pages.push(await textLines(await doc.getPage(n), signal));
-    }
-    const record = describe(meta, pages, doc.numPages);
-    const citedIdentifiers = await cited(
-      doc,
-      pages,
-      record.identifiers,
-      signal,
-    );
-    signal?.throwIfAborted();
-    return { ...record, fileKey, citedIdentifiers };
+    return await read(doc, fileKey);
   } catch (err) {
     signal?.throwIfAborted();
+    if (["range", "batchLimit"].includes(err?.message)) throw err;
     throw Error(
       err.name === "PasswordException" ? "pdfPassword" : "pdfInvalid",
       { cause: err },
@@ -333,4 +327,49 @@ export async function extractPdfReference(file, { signal } = {}) {
     signal?.removeEventListener("abort", close);
     await close();
   }
+}
+
+// Consume one page at a time rather than retaining text from an entire book.
+export async function scanPdfPages(file, { signal, from = 1, to, onPage }) {
+  return withPdf(file, signal, async (doc) => {
+    const last = to ?? doc.numPages;
+    if (
+      !Number.isInteger(from) ||
+      !Number.isInteger(last) ||
+      from < 1 ||
+      from > last ||
+      last > doc.numPages
+    )
+      throw Error("range");
+    for (let n = from; n <= last; n++) {
+      signal?.throwIfAborted();
+      const lines = await textLines(await doc.getPage(n), signal, true);
+      onPage(lines, n, last);
+    }
+  });
+}
+
+export async function extractPdfReference(file, { signal } = {}) {
+  return withPdf(
+    file,
+    signal,
+    async (doc, fileKey) => {
+      const meta = await doc.getMetadata();
+      const pages = [];
+      for (let n = 1; n <= Math.min(doc.numPages, 2); n++) {
+        signal?.throwIfAborted();
+        pages.push(await textLines(await doc.getPage(n), signal));
+      }
+      const record = describe(meta, pages, doc.numPages);
+      const citedIdentifiers = await cited(
+        doc,
+        pages,
+        record.identifiers,
+        signal,
+      );
+      signal?.throwIfAborted();
+      return { ...record, fileKey, citedIdentifiers };
+    },
+    true,
+  );
 }

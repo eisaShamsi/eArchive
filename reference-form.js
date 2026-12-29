@@ -1,4 +1,5 @@
 import { labels } from "./ui-locales/import.js";
+import { projectLabels } from "./ui-locales/projects.js";
 import { messages } from "./ui-locales/library.js";
 import { parseIdentifier, resolveIdentifier } from "./identifier-import.js";
 import { cleanRecord, referenceIndex } from "./library-records.js";
@@ -185,6 +186,13 @@ export function referenceForm(m, { language, pdf, project, folder, save }) {
         action(messages.cancel[language], m.close),
       ),
     );
+    const keep = node("input", "refKeep");
+    keep.type = "checkbox";
+    if (pdf && !isCited) {
+      const label = node("label", "checkProject");
+      label.append(keep, node("span", "", projectLabels.keep[language]));
+      form.insertBefore(label, duplicate);
+    }
     const collect = () => {
       const data = { ...base };
       for (const [key, el] of Object.entries(controls))
@@ -212,7 +220,7 @@ export function referenceForm(m, { language, pdf, project, folder, save }) {
       if (!record) return fail(Error("required"));
       submit.disabled = true;
       try {
-        await save(record);
+        await save(record, keep.checked ? input.files[0] : undefined);
       } catch (err) {
         fail(err);
         submit.disabled = false;

@@ -89,6 +89,8 @@ export default function config() {
         },
       },
     ],
-    build: { rolldownOptions: { input: ["index.html", "research.html"] } },
+    build: {
+      rolldownOptions: { input: ["index.html", "research.html", "word.html"] },
+    },
   };
 }

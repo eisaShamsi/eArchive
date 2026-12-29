@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>أرشيف عيسى | eArchive · Word</title>
+    <link rel="icon" href="./word-32.png" />
+    <link rel="stylesheet" href="./fonts/dubai.css" />
+    <link rel="stylesheet" href="./word.css" />
+    <script>
+      // The public setup page and its citation previews need no Microsoft SDK.
+      if (new URLSearchParams(location.search).get("office") === "1") {
+        window.wordReady = new Promise((resolve) => {
+          const sdk = document.createElement("script");
+          sdk.src =
+            "https://appsforoffice.microsoft.com/lib/1/hosted/office.js";
+          sdk.async = false;
+          sdk.onload = () => {
+            try {
+              Office.onReady().then(resolve, () => resolve(null));
+            } catch {
+              resolve(null);
+            }
+          };
+          sdk.onerror = () => resolve(null);
+          document.head.append(sdk);
+        });
+      }
+    </script>
+    <script type="module" src="./word.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand" dir="rtl">
+        <img src="./word-64.png" alt="" width="48" height="48" />
+        <div>أرشيف عيسى<small>eArchive</small></div>
+      </div>
+      <select id="language" dir="ltr" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="zh">简体中文</option>
+      </select>
+    </header>
+    <main>
+      <h1 data-label="heading"></h1>
+      <p id="host" role="status"></p>
+      <section id="install">
+        <h2 data-label="setup"></h2>
+        <ol>
+          <li data-label="first"></li>
+          <li data-label="second"></li>
+          <li data-label="third"></li>
+        </ol>
+        <div class="actions">
+          <a
+            class="primary"
+            href="./word.xml"
+            download="word.xml"
+            data-label="download"
+          ></a>
+          <a
+            id="instructions"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-label="help"
+          ></a>
+        </div>
+      </section>
+      <section>
+        <h2 data-label="load"></h2>
+        <p data-label="guide"></p>
+        <div class="actions">
+          <button id="open" class="primary" data-label="open"></button>
+          <input id="file" type="file" accept=".json,.ris" hidden />
+          <button id="local" data-label="local"></button>
+        </div>
+        <p class="hint" data-label="privacy"></p>
+        <p id="status" role="status"></p>
+        <div id="projectTools" hidden>
+          <label
+            ><span data-label="project"></span
+            ><select id="project"></select
+          ></label>
+          <label
+            ><span data-label="search"></span
+            ><input id="search" type="search" dir="auto"
+          /></label>
+          <div class="actions">
+            <button id="all" data-label="allMatches"></button>
+            <button id="clear" data-label="clearSelection"></button>
+          </div>
+          <p id="count" role="status"></p>
+          <div id="results"></div>
+          <button id="more" data-label="more" hidden></button>
+        </div>
+      </section>
+      <section id="format" hidden>
+        <h2 data-label="output"></h2>
+        <label
+          ><span data-label="mode"></span
+          ><select id="mode">
+            <option value="inline" data-label="inline"></option>
+            <option value="notes" data-label="notes"></option>
+            <option
+              value="bibliography"
+              data-label="bibliography"
+            ></option></select
+        ></label>
+        <label id="styleRow"
+          ><span data-label="style"></span
+          ><select id="style" dir="ltr">
+            <option value="apa">APA 7</option>
+            <option value="mla">MLA 9</option>
+            <option value="chicago">Chicago 18 · Author–Date</option>
+            <option value="harvard">Harvard · Cite Them Right 12</option>
+            <option value="ieee">IEEE</option>
+            <option value="vancouver">Vancouver · NLM</option>
+          </select></label
+        >
+        <p id="noteStyle" hidden>Chicago 18</p>
+        <div id="single">
+          <label
+            ><span data-label="source"></span
+            ><select id="active"></select
+          ></label>
+          <div class="pinpoint">
+            <label
+              ><span data-label="locator"></span
+              ><select id="label">
+                <option value="page" data-label="page"></option>
+                <option value="chapter" data-label="chapter"></option>
+                <option value="section" data-label="section"></option>
+                <option value="volume" data-label="volume"></option>
+                <option
+                  value="paragraph"
+                  data-label="paragraph"
+                ></option></select
+            ></label>
+            <label
+              ><span data-label="locationValue"></span
+              ><input id="location" dir="auto" maxlength="90"
+            /></label>
+          </div>
+        </div>
+        <p class="hint" id="numbering" data-label="numbering" hidden></p>
+        <h3 data-label="preview"></h3>
+        <div id="preview" aria-live="polite"></div>
+        <p id="compat" data-label="compat" hidden></p>
+        <div class="actions">
+          <button
+            id="insert"
+            class="primary"
+            data-label="insert"
+            hidden
+            disabled
+          ></button>
+          <button id="copy" data-label="copy" disabled></button>
+        </div>
+        <p id="feedback" role="status"></p>
+        <p class="hint" data-label="limits"></p>
+      </section>
+      <footer>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="./#library"
+          data-label="title"
+        ></a
+        ><a
+          href="./citation-licenses.txt"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-label="licenses"
+        ></a>
+      </footer>
+    </main>
+  </body>
+</html>

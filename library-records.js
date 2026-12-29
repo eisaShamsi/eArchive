@@ -95,6 +95,8 @@ function identity(r) {
     base = ["chapter", r.isbn, r.title.normalize("NFC"), r.author, r.firstPage];
   else if (r.isbn) base = ["isbn", r.isbn];
   else if (r.fileKey) base = ["pdf", r.fileKey];
+  else if (r.rawReference && !r.url && r.id === undefined)
+    base = ["printed", r.rawReference.normalize("NFKC").toLowerCase()];
   else {
     let canonical = "";
     if (r.url) {
@@ -155,7 +157,9 @@ export function cleanRecord(input) {
       : "";
   const code = text(b.code, 64) || text(b.isbn, 64);
   const number = isbn(b.isbn) || isbn(code);
-  if (!refs.length && !number && id === null && !fileKey) return null;
+  const rawReference = text(b.rawReference, 3000);
+  if (!refs.length && !number && id === null && !fileKey && !rawReference)
+    return null;
 
   const brief =
     Array.isArray(b.brief) && b.brief.length === 5
@@ -222,6 +226,7 @@ export function cleanRecord(input) {
     }
   }
   if (pubmed) record.pmid = pubmed;
+  if (rawReference) record.rawReference = rawReference;
   if (fileKey) record.fileKey = fileKey;
   if (id !== null) record.id = id;
   if (brief.length && brief.every(Boolean)) record.brief = brief;

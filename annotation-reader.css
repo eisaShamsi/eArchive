@@ -1,0 +1,371 @@
+dialog.annReader {
+  --ann-bg: #fff;
+  --ann-soft: #f1f6f2;
+  --ann-line: #d5e1da;
+  --ann-ink: #113f37;
+  --ann-muted: #48645e;
+  color: var(--ann-ink);
+  background: var(--ann-bg);
+  width: min(96vw, 1380px);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  font:
+    16px/1.5 Dubai,
+    sans-serif;
+  box-shadow: 0 14px 80px #041a1540;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.annReader::backdrop {
+  background: #061e19ae;
+}
+[data-theme="night"] dialog.annReader {
+  --ann-bg: #132a24;
+  --ann-soft: #203a34;
+  --ann-line: #406158;
+  --ann-ink: #fff8e7;
+  --ann-muted: #c8dccf;
+}
+.annReader[open] {
+  display: flex;
+  flex-direction: column;
+}
+.annReader :is(.annHeader, .annTools, .annActions, .annGroup, .annColors) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.annHeader {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--ann-line);
+}
+.annHeader > svg {
+  color: var(--gold, #d09842);
+  flex: none;
+}
+.annReader h2.annTitle {
+  font:
+    700 19px/1.5 Dubai,
+    sans-serif;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin: 0 6px;
+}
+.annReader .annHeader .citeBtn {
+  flex: none;
+}
+.annReader .annGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 28%);
+  min-height: 0;
+  flex: 1;
+}
+.annDocument {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+}
+.annTools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+}
+.annReader .annGroup {
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.annReader :is(.annBtn, .annPage, .annComment) {
+  font: inherit;
+  color: inherit;
+  background: var(--ann-bg);
+  border: 1px solid var(--ann-line);
+  border-radius: 10px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 9px;
+  margin: 0;
+  min-height: 38px;
+}
+.annReader .annBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  flex: none;
+}
+.annReader .annBtn svg {
+  width: 18px;
+  height: 18px;
+}
+.annReader .annBtn:not(:disabled):hover {
+  background: var(--ann-soft);
+  border-color: var(--ann-muted);
+}
+.annReader .annPrimary,
+.annReader .annPrimary:not(:disabled):hover {
+  background: #0c473d;
+  color: #fff;
+  border-color: transparent;
+  font-weight: 700;
+}
+.annReader .annPrimary:not(:disabled):hover {
+  background: #135d50;
+}
+.annReader :disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+.annReader :focus-visible {
+  outline: 3px solid #cb913b;
+  outline-offset: -3px;
+}
+.annReader .annPage {
+  width: 60px;
+  text-align: center;
+  appearance: textfield;
+  flex: none;
+}
+.annReader .annPage::-webkit-inner-spin-button {
+  appearance: none;
+}
+.annTotal,
+.annZoom {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.annZoom {
+  min-width: 43px;
+  text-align: center;
+}
+.annReader .annViewport {
+  background: #dce6e1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+  padding: 10px;
+  border-block: 1px solid var(--ann-line);
+}
+.annReader .pdfPaper {
+  background: white;
+  box-shadow: 0 1px 6px #03201629;
+  max-width: none;
+}
+.annReader .pdfPaper canvas {
+  max-width: none;
+  user-select: none;
+}
+.annReader .pdfText,
+.annReader .pdfText > span {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.annReader .pdfText ::selection {
+  background: #42b9cc77;
+  color: transparent;
+}
+.annReader .pdfText br::selection {
+  background: transparent;
+}
+.annReader [data-color="gold"] {
+  --swatch: #ffd360;
+}
+.annReader [data-color="green"] {
+  --swatch: #74e3a8;
+}
+.annReader [data-color="blue"] {
+  --swatch: #86c7fc;
+}
+.annReader [data-color="rose"] {
+  --swatch: #f6a3bd;
+}
+.annMarks {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.annMark {
+  position: absolute;
+  background: var(--swatch);
+  opacity: 0.75;
+}
+.annCurrent {
+  opacity: 0.9;
+  box-shadow: inset 0 -2px #0a524c;
+}
+.annReader p.annStatus {
+  font:
+    15px/1.5 Dubai,
+    sans-serif;
+  color: var(--ann-muted);
+  padding: 9px 14px;
+  margin: 0;
+}
+.annReader .annSide {
+  background: var(--ann-soft);
+  border-inline-start: 1px solid var(--ann-line);
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.annSide h3 {
+  font:
+    700 19px/1.5 Dubai,
+    sans-serif;
+  margin: 0 0 12px;
+}
+.annReader p.annEmpty {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ann-muted);
+}
+.annCard {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--ann-bg);
+  border: 1px solid var(--ann-line);
+  border-inline-start: 5px solid var(--swatch);
+  margin-bottom: 10px;
+}
+.annReader .annActions {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.annReader .annCard .annBtn {
+  min-height: 34px;
+  padding: 5px 7px;
+  border-color: transparent;
+}
+.annReader .annCard .annJump {
+  font-weight: 700;
+  margin-inline-end: auto;
+}
+.annReader .annDelete {
+  color: #b44331;
+}
+[data-theme="night"] .annReader .annDelete {
+  color: #ffaea6;
+}
+.annReader .annQuote {
+  margin: 8px 0;
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.annReader .annSide > .annQuote {
+  padding: 10px 13px;
+  background: var(--ann-bg);
+  border-radius: 10px;
+  max-height: 10em;
+  overflow: auto;
+}
+.annReader p.annMemo {
+  margin: 10px 0 0;
+  font-size: 15px;
+  white-space: pre-wrap;
+  border-top: 1px solid var(--ann-line);
+  color: var(--ann-muted);
+  padding-top: 8px;
+}
+.annReader .annColors {
+  margin: 14px 0;
+}
+.annReader .annSwatch,
+.annReader .annSwatch:not(:disabled):hover {
+  background: var(--swatch);
+  border-radius: 50%;
+  width: 36px;
+  min-height: 36px;
+  color: #103e36;
+  padding: 0;
+  border: 1px solid #113f3722;
+}
+.annReader .annSwatch[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #113f37;
+}
+.annReader .annSwatch[aria-pressed="false"] svg {
+  visibility: hidden;
+}
+.annReader .annField {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.annReader .annComment {
+  display: block;
+  box-sizing: border-box;
+  font-weight: 400;
+  resize: vertical;
+  width: 100%;
+  margin-top: 6px;
+}
+@media (max-width: 810px) {
+  dialog.annReader {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .annReader .annGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 61%) minmax(0, 1fr);
+  }
+  .annReader .annHeader,
+  .annReader .annTools {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .annReader .annSide {
+    border: 0;
+    border-top: 1px solid var(--ann-line);
+    padding: 10px 14px;
+  }
+  .annReader .annGroup {
+    gap: 4px;
+  }
+  .annReader .annBtn {
+    padding: 6px 8px;
+    min-height: 36px;
+  }
+  .annReader .annPage {
+    width: 48px;
+    padding: 5px;
+    min-height: 35px;
+  }
+  .annReader .annViewport {
+    padding: 5px;
+  }
+  .annReader p.annStatus {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+  .annReader h2.annTitle {
+    margin: 0;
+    font-size: 17px;
+  }
+  .annReader .annHighlight {
+    flex: 1 0 max-content;
+    white-space: nowrap;
+  }
+  .annReader .annSide > .annQuote {
+    max-height: 5em;
+  }
+}
+@media (max-height: 520px) and (min-width: 640px) {
+  .annReader .annGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 32%);
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
