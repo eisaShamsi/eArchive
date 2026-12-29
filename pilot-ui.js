@@ -1,3 +1,4 @@
+import { attachSummary, setupSummaries } from "./summary-language.js";
 import { setupUILanguage } from "./ui-language.js";
 import { buildLabel } from "./build-info.js";
 import "@fontsource-variable/vazirmatn";
@@ -501,7 +502,7 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
   if (references.length) {
     heading("كتب ومراجع مختارة للموضوع");
     const item = (r) =>
-      `<li>${link(r.url, "<bdi>" + esc(r.title) + "</bdi>")}<small><bdi>${esc(r.author)}</bdi> · ${r.year} · <bdi>${esc(r.source)}</bdi></small>${esc(r.summary)}</li>`;
+      `<li>${link(r.url, "<bdi>" + esc(r.title) + "</bdi>")}<small><bdi>${esc(r.author)}</bdi> · ${r.year} · <bdi>${esc(r.source)}</bdi></small><span class="referenceSummary" translate="no"></span></li>`;
     const preview = 3;
     root.insertAdjacentHTML(
       "beforeend",
@@ -509,6 +510,9 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
       <div class="readingList"><ol>${references.slice(0, preview).map(item).join("")}</ol>
       ${references.length > preview ? `<details><summary>عرض بقية المراجع (${fmt(references.length - preview)})</summary><ol start="${preview + 1}">${references.slice(preview).map(item).join("")}</ol></details>` : ""}</div>`,
     );
+    root
+      .querySelectorAll(".referenceSummary")
+      .forEach((el, i) => attachSummary(el, references[i]));
     root.append(referenceButton(references, "تنزيل المراجع المختارة"));
   }
   if (literatureRequest(question) && !plan.country && !plan.within) {
@@ -757,3 +761,4 @@ window.addEventListener("hashchange", openQuery);
 openQuery();
 
 setupUILanguage();
+setupSummaries();

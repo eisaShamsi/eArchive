@@ -4,11 +4,28 @@
 
 [![The Arabic search interface of eArchive](docs/images/cover.jpg)](https://earchive.ae/)
 
-Developed in the United Arab Emirates, eArchive brings together books, manuscripts, historical records, newspapers, magazines, maps, photographs, audio and video in one Arabic search interface. Researchers and readers can follow a result to its original source whenever a link is available.
+Developed in the United Arab Emirates, eArchive brings together books, manuscripts, historical records, newspapers, magazines, maps, photographs, audio and video in a search interface available in five languages. Researchers and readers can follow a result to its original source whenever a link is available.
 
 You can trace a city through a government record, a historical map and a newspaper story even when the sources spell its name differently. Review the alternative names the app finds across languages, edit them, then filter by date, country, archive or material type. You can also search the text of indexed pages where available.
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
+
+## Version 1.21.0
+
+Available summaries follow your choice of Arabic, English, French, Spanish or Simplified Chinese. Original titles and cross-check evidence stay in the source language. Try switching languages in the [national strategic planning reading list](https://earchive.ae/research.html#q=national%20strategic%20planning).
+
+Built-in translations take priority, followed by locally available browser models. When needed, eArchive sends the public summary text from selected catalogues to Google Translate. You can turn this off under **Settings → Opening search results → Translate public summaries online**. Machine translations are labelled and can be compared with the original. If a model is unavailable or the service fails, you can open the original and retry.
+
+[![A book assigned in two MIT courses](docs/images/academic.en.png)](https://earchive.ae/#academic?tab=works&q=9780262550420)
+
+Open the [Academic archive](https://earchive.ae/#academic) from the main menu. Search by name or acronym and filter by country, source type or sector, including [defence](https://earchive.ae/#academic?sector=defense), [military studies](https://earchive.ae/#academic?sector=military), [security and policing](https://earchive.ae/#academic?sector=security) and [economics](https://earchive.ae/#academic?sector=economics). One institution can appear in several sectors.
+
+- The directory contains 32,170 records across 223 countries and regions. It combines 32,143 active and inactive education records from [ROR](https://github.com/ror-community/ror-data) under CC0 with 78 selected links, 51 joined by verified ROR identifiers. Research units can overlap with their parent institutions. “Inferred from name” indicates tentative sector suggestions. Many records have no identified sector.
+- Open **Affiliated research** on a record with a ROR identifier to find works by affiliated authors via OpenAlex. This sends the institution ID when opened and any topic you submit in that form. Service limits can apply. Teaching use requires separate course evidence.
+- [Readings and publications](https://earchive.ae/#academic?tab=works) includes a sample of 105 reading entries in 21 MIT, Yale and LSE courses, plus 20 publications including [UAE National Defence College magazine issues](https://earchive.ae/#academic?tab=works&org=ndc-ae). Search [9780262550420](https://earchive.ae/#academic?tab=works&q=9780262550420) to compare assignments in two courses. Reading status applies to that course and term and may cover only a chapter. Exact title and author matches appear together with each edition and locator preserved.
+- [University archives](https://earchive.ae/#academic?tab=archives) lists 113 links from the Wikidata archive directory. Access restrictions may apply. Record and link counts do not measure full-text coverage or reliability.
+
+Rebuild the pinned directory with `python3 index_academic.py` or pass the release ZIP as an argument. Run `node check-academic.mjs`, `node check-academic-ui.mjs`, and `node check-summary-language.mjs` with `APP_URL` set to the local server.
 
 ## Version 1.20.0
 

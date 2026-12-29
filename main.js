@@ -1,3 +1,8 @@
+import {
+  attachSummary,
+  clearSummaries,
+  setupSummaries,
+} from "./summary-language.js";
 import { searchSubjects } from "./comparison-subject.js";
 import { renderCrossCheck } from "./cross-check.js";
 import "./cross-check.css";
@@ -53,6 +58,7 @@ import {
 } from "./advanced.js";
 import { setupIndexing } from "./indexing.js";
 import { coverage, localKinds } from "./federation.js";
+import { setupAcademic, showAcademicMatches } from "./academic-view.js";
 import { setupArchives } from "./archive-view.js";
 import { shops } from "./shops.js";
 import { groupOffers, lookupTitle, sameBook } from "./comparison.js";
@@ -133,9 +139,13 @@ const categories = [...new Set(catalog.map((b) => b.category))];
 nav.innerHTML =
   `<button data-page="الرئيسة">الرئيسة</button>
   <a href="#archives">دليل الأرشيفات</a>
+  <a href="#academic">الأرشيف الأكاديمي</a>
   <a href="#indexing">حالة الفهرسة</a>` +
   `<div class="menu"><button id="cats" aria-expanded="false">التصنيفات ${icon("chevron-down")}</button><div hidden>${[...types.slice(1), ...categories].map((t) => `<button data-page="${t}">${t}</button>`).join("")}</div></div><button id="navAbout">حول</button>`;
 const menu = $(".menu div");
+const onPanel = () =>
+  ["#archives", "#settings", "#indexing"].includes(location.hash) ||
+  /^#academic(?:\?|$)/.test(location.hash);
 let page = types[0],
   q = "",
   intent = null,
@@ -266,6 +276,9 @@ try {
   for (const b of JSON.parse(localStorage.webSaved || "[]")) {
     const clean = normalize({ ...b, url: b.refs[0][1], source: b.refs[0][0] });
     if (clean && clean.id === b.id) {
+      // Only locally saved provider records carry this flag. Cloud restore
+      // and custom JSON catalogue imports both strip it.
+      if (b.publicSummary === true && clean.summary) clean.publicSummary = true;
       clean.refs = b.refs.filter((r) => safe(r[1]));
       clean.offers = b.offers.filter(
         (o) =>
@@ -1227,8 +1240,7 @@ function go(
   usedOnly = !plan && used;
   limit = 30;
   gradeFilter = sellerFilter = "";
-  if (["#archives", "#settings", "#indexing"].includes(location.hash))
-    location.hash = "";
+  if (onPanel()) location.hash = "";
   controller?.abort();
   controller = null;
   detecting = false;
@@ -1351,6 +1363,18 @@ function referenceControls(list) {
 }
 function render() {
   showMeaning();
+  showAcademicMatches(
+    page === "نتائج البحث" &&
+      ["all", "center", "military", "reference"].includes(scope) &&
+      !plan &&
+      !usedOnly &&
+      !snapshot &&
+      !work &&
+      !language &&
+      !Object.keys(advanced).length
+      ? q
+      : "",
+  );
   const context = searchContext();
   $("#resultScope").innerHTML = searchHeading(context.query);
   const lookup =
@@ -1861,6 +1885,7 @@ function stopComparison() {
   comparisonStatus = "";
 }
 dialog.addEventListener("close", stopComparison);
+dialog.addEventListener("close", () => clearSummaries(dialog));
 async function compareTitle(book) {
   stopComparison();
   const run = (comparisonRun = new AbortController());
@@ -1912,6 +1937,7 @@ async function compareTitle(book) {
 }
 const labels = { new: "ورقي جديد", used: "ورقي مستعمل", ebook: "إلكتروني" };
 function detail(b) {
+  clearSummaries(dialog);
   const context = searchContext();
   const highlightTerms = sourceLabels(b, context);
   dialog.setAttribute("aria-labelledby", "recordTitle");
@@ -1952,10 +1978,10 @@ function detail(b) {
  ${searchHeading(context.query)}
  <div class="info"><div class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span><p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
- ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p>يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو. <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
+ ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p><span id="plotSummary" translate="no">يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو.</span> <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
  ${b.passages ? pageLinks(b.passages) : b.excerpt ? `<p dir="auto">${esc(b.excerpt)}</p>` : ""}
- ${b.summary ? `<p dir="auto">${esc(b.summary)}</p>` : ""}
+ ${b.summary ? '<div id="recordSummary" aria-live="polite" translate="no"></div>' : ""}
  ${b.matchedPage && !b.passages ? `<p>أول صفحة مطابقة بحسب الفهرس · ${b.matchedPage}</p>` : ""}
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "روابط المصادر"}</h3>
  ${isBook ? `<button id="compareTitle" ${comparisonRun ? "disabled" : ""}>بحث عن جميع النسخ والأسعار</button><p role="status">${esc(comparisonStatus || (updating ? "جارٍ البحث في المصادر…" : ""))}</p>` : ""}
@@ -1968,6 +1994,14 @@ function detail(b) {
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.work ? '<button id="editions">عرض الطبعات بكل اللغات</button>' : b.type === "الكتب" ? '<button id="translations">البحث عن ترجمات</button>' : ""}
  ${marketplace(b.code || b.title, b.condition === "used")}`;
+  const plot = dialog.querySelector("#plotSummary");
+  if (plot) attachSummary(plot, { summary: plot.textContent });
+  if (b.summary)
+    attachSummary(
+      dialog.querySelector("#recordSummary"),
+      b,
+      () => prefs.onlineSummaries,
+    );
   const scan = attachSourceViewer(
     dialog,
     b,
@@ -2226,6 +2260,10 @@ document.onkeydown = (e) => {
   }
 };
 setupArchives();
+setupAcademic((source) => {
+  const record = normalize(source, "openalex");
+  if (record) detail(record);
+});
 setupIndexing();
 setup();
 initializeHistory().then(() => {
@@ -2236,10 +2274,7 @@ const requested = new URLSearchParams(location.search)
   .get("q")
   ?.trim()
   .slice(0, 240);
-if (
-  requested &&
-  !["#settings", "#archives", "#indexing"].includes(location.hash)
-) {
+if (requested && !onPanel()) {
   const params = new URLSearchParams(location.search);
   const target = params.get("scope");
   go("نتائج البحث", requested, false, null, false, {
@@ -2255,8 +2290,7 @@ refresh();
 window.addEventListener("hashchange", () => {
   if (location.hash === "#about") return about();
   if (dialog.open && !current) dialog.close();
-  if (["#settings", "#archives", "#indexing"].includes(location.hash))
-    controller?.abort();
+  if (onPanel()) controller?.abort();
   else if (page === "نتائج البحث")
     go(page, q, usedOnly, snapshot, false, searchState());
   else render();
@@ -2271,3 +2305,4 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 }
 
 setupUILanguage();
+setupSummaries();

@@ -1175,13 +1175,6 @@ export default [
     "正文中的短语",
   ],
   [
-    "مقتطف من النص",
-    "Text excerpt",
-    "Extrait du texte",
-    "Fragmento del texto",
-    "文本摘录",
-  ],
-  [
     "تطابق في صفحة الملف",
     "Match on a page in the file",
     "Correspondance sur une page du fichier",

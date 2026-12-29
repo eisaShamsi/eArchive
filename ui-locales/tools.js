@@ -1,4 +1,18 @@
 export default [
+  [
+    "ترجمة الملخصات العامة عبر الإنترنت",
+    "Translate public summaries online",
+    "Traduire les résumés publics en ligne",
+    "Traducir resúmenes públicos en línea",
+    "在线翻译公开摘要",
+  ],
+  [
+    "يعرض التطبيق الملخص بلغة الواجهة. عند تعذّر الترجمة محليًا، يُرسل نص الملخص من الفهارس العامة إلى ترجمة Google. أوقف الخيار للاكتفاء بالترجمة المحلية.",
+    "Summaries follow the interface language. When local translation is unavailable, the summary text from public catalogues is sent to Google Translate. Turn this off to use local translation only.",
+    "Les résumés suivent la langue de l’interface. Si la traduction locale est indisponible, le texte du résumé issu des catalogues publics est envoyé à Google Traduction. Désactivez cette option pour traduire uniquement sur l’appareil.",
+    "Los resúmenes se muestran en el idioma de la interfaz. Si la traducción local no está disponible, el texto del resumen de catálogos públicos se envía al Traductor de Google. Desactiva esta opción para usar solo la traducción local.",
+    "摘要使用界面语言。本地无法翻译时，公开目录中的摘要文本将发送至 Google 翻译。关闭此选项以仅使用本地翻译。",
+  ],
   // Appearance and source preferences
   [
     "العودة للأرشيف ←",

@@ -34,6 +34,7 @@ const fonts = {
 export const prefs = {
   theme: "classic",
   sourcePreview: true,
+  onlineSummaries: true,
   currency: "AED",
   revision: 16,
   font: "default",
@@ -179,6 +180,7 @@ export function valid(config) {
     revision: 16,
     font: config.font,
     sourcePreview: config.sourcePreview !== false,
+    onlineSummaries: config.onlineSummaries !== false,
     engines: engines.map(({ name, enabled, kind, url }) => {
       if (
         typeof name !== "string" ||
@@ -235,6 +237,8 @@ export function setup() {
  <section><h3>فتح نتائج البحث</h3>
  <label class="previewOption"><input type="checkbox" id="sourcePreview" aria-describedby="previewHint">عرض المصدر داخل التطبيق</label>
  <p id="previewHint">عند الضغط على نتيجة، تظهر معاينة الملف المتاح مع خيارات تنزيله ورابط الأصل. قد يتصل المتصفح بالجهة الحافظة لتحميل الملف. عند الإيقاف يمكنك فتح المصدر من رابطِه أو اختيار تأشير المواضع يدوياً.</p>
+ <label class="previewOption"><input type="checkbox" id="onlineSummaries" aria-describedby="onlineHint">ترجمة الملخصات العامة عبر الإنترنت</label>
+ <p id="onlineHint">يعرض التطبيق الملخص بلغة الواجهة. عند تعذّر الترجمة محليًا، يُرسل نص الملخص من الفهارس العامة إلى ترجمة Google. أوقف الخيار للاكتفاء بالترجمة المحلية.</p>
  <a class="directoryLink" href="./research.html">البحث في نصوص الأرشيف ↗</a></section>
  <section><h3>الأسعار والعملة</h3><label>عملة العرض والمقارنة<select id="currency">${options(choices)}</select></label>
  <p>التحويل تقريبي. يظهر السعر الأصلي في تفاصيل الكتاب، وتبقى العملات غير المدعومة كما هي.</p><p>أسعار الصرف من Frankfurter · <span id="rateDate">${rateDate()}</span></p></section>
@@ -258,6 +262,13 @@ export function setup() {
  <small id="help"></small><div class="actions"><button>حفظ</button><button type="button" id="cancel">إلغاء</button></div></form>
  </section><section id="cloud"></section><button id="aboutPrefs">حول التطبيق</button>`;
   const $ = (s) => panel.querySelector(s);
+  const online = $("#onlineSummaries");
+  online.checked = prefs.onlineSummaries;
+  online.onchange = () => {
+    prefs.onlineSummaries = online.checked;
+    apply();
+    window.dispatchEvent(new Event("summary-preferences"));
+  };
   const preview = $("#sourcePreview");
   preview.checked = prefs.sourcePreview;
   preview.onchange = () => {
@@ -268,6 +279,9 @@ export function setup() {
     if (event.key !== key) return;
     try {
       const updated = JSON.parse(event.newValue);
+      online.checked = prefs.onlineSummaries =
+        updated?.onlineSummaries !== false;
+      window.dispatchEvent(new Event("summary-preferences"));
       preview.checked = prefs.sourcePreview = updated?.sourcePreview !== false;
     } catch {}
   });
@@ -282,17 +296,22 @@ export function setup() {
     panel.hidden = !on;
     const browsing = location.hash === "#archives";
     document.querySelector("#archives").hidden = !browsing;
+    const academic = /^#academic(?:\?|$)/.test(location.hash);
+    document.querySelector("#academic").hidden = !academic;
     const tracking = location.hash === "#indexing";
     document.querySelector("#indexing").hidden = !tracking;
     document.querySelector("#advanced").hidden =
       on ||
       browsing ||
+      academic ||
       tracking ||
       document
         .querySelector("#toggleAdvanced")
         .getAttribute("aria-expanded") !== "true";
-    document.querySelector("#hero").hidden = on || browsing || tracking;
-    document.querySelector("main").hidden = on || browsing || tracking;
+    document.querySelector("#hero").hidden =
+      on || browsing || academic || tracking;
+    document.querySelector("main").hidden =
+      on || browsing || academic || tracking;
     if (on) window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", route);
@@ -435,7 +454,11 @@ export function setup() {
       )
         return;
       config.engines.forEach((e) => (e.enabled = false));
-      localStorage.webSaved = JSON.stringify(data.books);
+      // Imports cannot grant permission to transmit externally supplied text.
+      config.onlineSummaries = prefs.onlineSummaries;
+      localStorage.webSaved = JSON.stringify(data.books, (key, value) =>
+        key === "publicSummary" ? undefined : value,
+      );
       localStorage.saved = JSON.stringify(
         data.saved.filter((i) => Number.isInteger(i) || typeof i === "string"),
       );
