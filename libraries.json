@@ -2383,6 +2383,30 @@
    "shards": 64,
    "updated": "2026-12-29",
    "seconds": 95.1
+  },
+  {
+   "name": "set-298",
+   "source": "dutchgovernmentdocuments",
+   "count": 15256,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 60.18
+  },
+  {
+   "name": "set-299",
+   "source": "uspto",
+   "count": 9692,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 19.89
+  },
+  {
+   "name": "set-300",
+   "source": "americana",
+   "count": 20000,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 40.12
   }
  ],
  "sources": {
@@ -2466,10 +2490,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJvd2RvaW5hbHVtbmltYWczMjE5Ym93ZCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJyb3duZmllbGRzMDBzdGF0In1d",
    "done": false,
    "total": 4169776,
-   "count": 869993,
+   "count": 889993,
    "updated": "2026-12-29",
    "excludedAds": 0
   },
@@ -2847,10 +2871,10 @@
    "excludedAds": 0
   },
   "dutchgovernmentdocuments": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IndzYi0yMDE1LTI4NDUifV0=",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 440256,
-   "count": 425000,
+   "count": 440256,
    "updated": "2026-12-29",
    "excludedAds": 0
   },
@@ -2927,10 +2951,10 @@
    "excludedAds": 0
   },
   "uspto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjEwODE3Mjg5In1d",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 409692,
-   "count": 400000,
+   "count": 409692,
    "updated": "2026-12-29",
    "excludedAds": 0
   },
@@ -3047,6 +3071,6 @@
    "excludedAds": 0
   }
  },
- "turn": 1303,
- "nextSource": "arubanewspapers"
+ "turn": 1340,
+ "nextSource": "universallibrary"
 }
