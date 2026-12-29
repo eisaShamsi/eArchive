@@ -238,6 +238,34 @@ export function reduceLibrary(previous, action, { seed = "0", now = 0 } = {}) {
       }
       break;
     }
+    case "importRecords": {
+      check(Array.isArray(action.records) && action.records.length > 0);
+      const folderIds = memberships(
+        action.folderId ? [action.folderId] : [],
+        new Set(folders.map((f) => f.id)),
+      );
+      // Recheck inside the same IndexedDB transaction. Another tab may
+      // have saved a record while the import preview was open.
+      const ids = new Set(items.map((i) => i.id));
+      const keys = new Set(items.map((i) => i.record.key));
+      result.imported = 0;
+      for (const raw of action.records) {
+        const record = recordOf(raw);
+        if (keys.has(record.key)) continue;
+        keys.add(record.key);
+        items.push({
+          id: fresh("i", ids),
+          record,
+          added: now,
+          tags: [],
+          note: "",
+          priority: "normal",
+          folderIds: [...folderIds],
+        });
+        result.imported++;
+      }
+      break;
+    }
     case "createProject":
     case "save": {
       const record = recordOf(action.record);

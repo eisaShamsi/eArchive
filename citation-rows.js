@@ -20,6 +20,8 @@ function documentKey(r, item) {
       item.issued,
       ...common,
     ]);
+  if (item.type === "chapter" && !item.DOI)
+    return cleanRecord({ ...r, page: "", folio: "" }).key;
   if (item.DOI || item.ISBN)
     return JSON.stringify([item.DOI?.toLowerCase() || item.ISBN, ...common]);
   // When a single viewer URL represents several scans, retain its work

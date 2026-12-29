@@ -58,6 +58,10 @@ function identity(r) {
   // Page and edition locators still distinguish hits within one publication.
   let base;
   if (r.doi) base = ["doi", r.doi.toLowerCase()];
+  // The ISBN of a chapter belongs to its parent book. Do not collapse
+  // different contributions into that book or into one another.
+  else if (r.isbn && r.format === "chapter")
+    base = ["chapter", r.isbn, r.title.normalize("NFC"), r.author, r.firstPage];
   else if (r.isbn) base = ["isbn", r.isbn];
   else {
     let canonical = "";
@@ -166,6 +170,18 @@ export function cleanRecord(input) {
     page: text(input.page ?? input.pageNumber ?? (input.matchedPage || ""), 60),
     folio: text(input.folio, 60),
   };
+  if (["chapter", "journal", "magazine", "newspaper"].includes(record.format)) {
+    for (const key of [
+      "containerTitle",
+      "publicationVolume",
+      "issueNumber",
+      "firstPage",
+      "lastPage",
+    ]) {
+      const value = text(b[key], key === "containerTitle" ? 512 : 48);
+      if (value) record[key] = value;
+    }
+  }
   if (id !== null) record.id = id;
   if (brief.length && brief.every(Boolean)) record.brief = brief;
   // Preserve the verified, family-name-first forms for curated editions.
@@ -188,6 +204,10 @@ const kinds = new Map(
     book: "BOOK",
     ebook: "EBOOK",
     manual: "BOOK",
+    chapter: "CHAP",
+    webpage: "ELEC",
+    patents: "PAT",
+    datasets: "DATA",
     report: "RPRT",
     thesis: "THES",
     serial: "JFULL",
@@ -219,6 +239,11 @@ function ris(r) {
   };
   add("TY", kinds.get(r.format) || "GEN");
   add("TI", r.title);
+  add(r.format === "journal" ? "JO" : "T2", r.containerTitle);
+  add("VL", r.publicationVolume);
+  add("IS", r.issueNumber);
+  add("SP", r.firstPage);
+  add("EP", r.lastPage);
   for (const name of (r.citation?.author || r.author).split(" | "))
     add("AU", name);
   add("A4", r.citation?.translator || r.translator);

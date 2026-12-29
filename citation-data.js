@@ -166,7 +166,7 @@ export function toCslItem(record, id) {
   if (record.language)
     item.language = language2(record.language) || text(record.language);
 
-  if (item.type === "article-journal") {
+  if (item.type === "article-journal" && !record.containerTitle) {
     // Some curated reading lists supply the full journal citation as one
     // string, for example "Long Range Planning, 14(4), 76–89".
     const journal =
@@ -179,6 +179,17 @@ export function toCslItem(record, id) {
       item.page = journal[4];
       if (publisher === source) delete item.publisher;
     }
+  }
+  // RIS can supply just a journal name and issue, or a book chapter
+  // with printed pagination. Preserve each known field independently.
+  if (record.containerTitle)
+    item["container-title"] = text(record.containerTitle);
+  if (record.publicationVolume) item.volume = text(record.publicationVolume);
+  if (record.issueNumber) item.issue = text(record.issueNumber);
+  if (record.firstPage) {
+    item.page = text(record.firstPage);
+    if (record.lastPage && record.firstPage !== record.lastPage)
+      item.page += "–" + text(record.lastPage);
   }
   // Scan indexes, folios and course assignments are citation locators, not
   // printed page spans. Preserve them in CSL's designated custom data field.

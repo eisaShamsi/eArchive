@@ -12,6 +12,10 @@ Explore community news, bookmark items, save searches to run again later and com
 
 ## Version 1.24.0 · Academic citations
 
+Create or open a project in **Research library**. Open the desired folder, choose **Import RIS**, review the entries and click **Import selected**. Repeated imports preserve existing notes and tags. Duplicate checks cover the entire project and distinguish recorded editions and scan locations.
+
+The browser reads UTF-8 RIS files locally, up to 2 MiB and 1,000 entries per file. Each entry needs a title and a valid DOI, ISBN or HTTPS link. Import skips personal notes, attachments and tags. Use the library's JSON backup for complete projects with folders and personal annotations.
+
 Choose **Cite** on a book, an academic reference or a full-text match. To cite a set of sources, filter a project in the Research library and select **Cite references**. Formatting runs locally in the browser without an account or separate application.
 
 1. Choose APA 7, MLA 9, Chicago 18 author–date, Harvard, IEEE or Vancouver for in-text citations and the bibliography.
