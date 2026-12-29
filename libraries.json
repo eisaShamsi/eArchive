@@ -2335,6 +2335,22 @@
    "shards": 64,
    "updated": "2026-12-29",
    "seconds": 73.5
+  },
+  {
+   "name": "set-292",
+   "source": "toronto",
+   "count": 13023,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 39.93
+  },
+  {
+   "name": "set-293",
+   "source": "americana",
+   "count": 30000,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 58.7
   }
  ],
  "sources": {
@@ -2355,10 +2371,10 @@
    "excludedAds": 0
   },
   "toronto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Indvcmxkam91cm5hbDE5OTcwMTA0dG9ybyJ9XQ==",
-   "done": false,
+   "cursor": "",
+   "done": true,
    "total": 983021,
-   "count": 969981,
+   "count": 983004,
    "updated": "2026-12-29",
    "excludedAds": 0
   },
@@ -2418,10 +2434,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJsYWNrYmVhdXR5aGlzZ3IwMHNld2VpYWxhIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJvd2RvaW5hbHVtbmltYWczMjE5Ym93ZCJ9XQ==",
    "done": false,
    "total": 4169776,
-   "count": 839993,
+   "count": 869993,
    "updated": "2026-12-29",
    "excludedAds": 0
   },
@@ -2999,6 +3015,6 @@
    "excludedAds": 0
   }
  },
- "turn": 1232,
- "nextSource": "al-jazirah-user-uploads"
+ "turn": 1257,
+ "nextSource": "universallibrary"
 }
