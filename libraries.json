@@ -2575,6 +2575,14 @@
    "shards": 64,
    "updated": "2026-12-29",
    "seconds": 133.62
+  },
+  {
+   "name": "set-322",
+   "source": "gazetteofindia",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 101.38
   }
  ],
  "sources": {
@@ -2999,10 +3007,10 @@
    "excludedAds": 0
   },
   "gazetteofindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmdhemV0dGUua2VyYWxhX25ldy4yMDA5LTExLTI0LnBhcnQzX2xhbmRfY2xyX2xhLW5vdF9lcm5ha3VsYW1fZGlzdCJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmdhemV0dGUua2VyYWxhY29tcG9zZS4yMDI1LTA0LTMwLmV4dHJhb3JkaW5hcnktMzk3MTcifV0=",
    "done": false,
    "total": 893144,
-   "count": 610000,
+   "count": 650000,
    "updated": "2026-12-29",
    "excludedAds": 0
   },
@@ -3239,6 +3247,6 @@
    "excludedAds": 0
   }
  },
- "turn": 1714,
- "nextSource": "gazetteofindia"
+ "turn": 1715,
+ "nextSource": "journals"
 }
