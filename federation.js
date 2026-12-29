@@ -637,12 +637,6 @@ export async function federatedSearch(engine, text, signal, options) {
     signal,
   );
   const rows = data.results.flatMap((x) => {
-    const abstract = [];
-    for (const [word, positions] of Object.entries(
-      x.abstract_inverted_index || {},
-    ))
-      for (const i of positions)
-        if (Number.isSafeInteger(i) && i >= 0 && i < 1500) abstract[i] = word;
     const locations = x.locations || [];
     const location =
       locations.find(
@@ -655,7 +649,7 @@ export async function federatedSearch(engine, text, signal, options) {
     return [
       {
         title: x.title,
-        summary: abstract.join(" "),
+        summary: openAlexAbstract(x),
         doi: x.doi,
         author: x.authorships
           ?.slice(0, 6)
@@ -678,4 +672,16 @@ export async function federatedSearch(engine, text, signal, options) {
     ];
   });
   return { rows, more: page * 20 < Math.min(data.meta.count, 10000) };
+}
+
+export function openAlexAbstract(record) {
+  const words = [];
+  for (const [word, positions] of Object.entries(
+    record.abstract_inverted_index || {},
+  )) {
+    if (!Array.isArray(positions)) continue;
+    for (const i of positions)
+      if (Number.isSafeInteger(i) && i >= 0 && i < 1500) words[i] = word;
+  }
+  return words.join(" ").trim();
 }

@@ -1,0 +1,350 @@
+[
+  {
+    "id": "ndc-ae",
+    "ar": "كلية الدفاع الوطني الإماراتية",
+    "en": "National Defence College, UAE",
+    "country": "AE",
+    "sectors": ["defense", "military", "security", "government"],
+    "aliases": ["NDC", "National Defense College", "كلية الدفاع الوطني"],
+    "type": "publications",
+    "url": "https://www.ndc.ac.ae/research/magazines"
+  },
+  {
+    "id": "rabdan",
+    "ror": "02ap92826",
+    "ar": "أكاديمية ربدان",
+    "en": "Rabdan Academy",
+    "country": "AE",
+    "sectors": ["security", "defense", "engineering"],
+    "aliases": ["RA", "أكاديمية ربدان في أبوظبي"],
+    "type": "institution",
+    "url": "https://ra.ac.ae/en/research"
+  },
+  {
+    "id": "dubai-police",
+    "ror": "01zvnr827",
+    "ar": "أكاديمية شرطة دبي",
+    "en": "Dubai Police Academy",
+    "country": "AE",
+    "sectors": ["security", "law"],
+    "aliases": ["DPA", "كلية شرطة دبي", "Dubai Police College"],
+    "type": "institution",
+    "url": "https://www.dubaipolice.ac.ae/"
+  },
+  {
+    "id": "eif",
+    "ar": "معهد الإمارات المالي",
+    "en": "Emirates Institute of Finance",
+    "country": "AE",
+    "sectors": ["economics"],
+    "aliases": ["EIF", "EIBFS", "Emirates Institute for Banking and Financial Studies", "معهد الإمارات للدراسات المصرفية والمالية"],
+    "type": "courses",
+    "url": "https://eif.gov.ae/eif-training/"
+  },
+  {
+    "id": "nauss",
+    "ror": "049c46160",
+    "ar": "جامعة نايف العربية للعلوم الأمنية",
+    "en": "Naif Arab University for Security Sciences",
+    "country": "SA",
+    "sectors": ["security", "law"],
+    "aliases": ["NAUSS", "أكاديمية نايف العربية للعلوم الأمنية"],
+    "type": "institution",
+    "url": "https://nauss.edu.sa/"
+  },
+  {
+    "id": "fa-sa",
+    "ar": "الأكاديمية المالية",
+    "en": "The Financial Academy",
+    "country": "SA",
+    "sectors": ["economics"],
+    "aliases": ["الأكاديمية المالية السعودية", "Saudi Financial Academy"],
+    "type": "institution",
+    "url": "https://fa.gov.sa/"
+  },
+  {
+    "id": "erf",
+    "ar": "منتدى البحوث الاقتصادية",
+    "en": "Economic Research Forum",
+    "country": "EG",
+    "sectors": ["economics", "social"],
+    "aliases": ["ERF"],
+    "type": "publications",
+    "url": "https://erf.org.eg/publications/"
+  },
+  {
+    "id": "kaiptc",
+    "ror": "05ax1zq53",
+    "ar": "مركز كوفي عنان الدولي للتدريب على حفظ السلام",
+    "en": "Kofi Annan International Peacekeeping Training Centre",
+    "country": "GH",
+    "sectors": ["security", "military", "diplomacy"],
+    "aliases": ["KAIPTC", "مركز كوفي أنان"],
+    "type": "publications",
+    "url": "https://www.kaiptc.org/research/publications/"
+  },
+  {
+    "id": "aerc",
+    "ar": "ائتلاف البحوث الاقتصادية الأفريقية",
+    "en": "African Economic Research Consortium",
+    "country": "KE",
+    "sectors": ["economics"],
+    "aliases": ["AERC", "Consortium pour la recherche économique en Afrique", "CREA"],
+    "type": "repository",
+    "url": "https://publication.aercafricalibrary.org/"
+  },
+  {
+    "id": "ipstc",
+    "ar": "المركز الدولي للتدريب على دعم السلام",
+    "en": "International Peace Support Training Centre",
+    "country": "KE",
+    "sectors": ["military", "security", "diplomacy"],
+    "aliases": ["IPSTC"],
+    "type": "institution",
+    "url": "https://www.ipstc.org/"
+  },
+  {
+    "id": "usnwc",
+    "ror": "01hehsy63",
+    "ar": "كلية الحرب البحرية الأمريكية",
+    "en": "U.S. Naval War College",
+    "country": "US",
+    "sectors": ["military", "defense", "history"],
+    "aliases": ["USNWC", "United States Naval War College", "الكلية الحربية البحرية الأمريكية"],
+    "type": "archive",
+    "url": "https://usnwc.edu/Research-and-Wargaming/Research-Centers/US-Naval-War-College-Archives"
+  },
+  {
+    "id": "usma",
+    "ror": "01jepya76",
+    "ar": "الأكاديمية العسكرية الأمريكية في ويست بوينت",
+    "en": "United States Military Academy",
+    "country": "US",
+    "sectors": ["military", "defense"],
+    "aliases": ["USMA", "West Point", "وست بوينت"],
+    "type": "library",
+    "url": "https://www.usmalibrary.org/"
+  },
+  {
+    "id": "john-jay",
+    "ror": "01p9rc392",
+    "ar": "كلية جون جاي للعدالة الجنائية بجامعة مدينة نيويورك",
+    "en": "John Jay College of Criminal Justice, City University of New York",
+    "country": "US",
+    "sectors": ["security", "law", "social"],
+    "aliases": ["CUNY", "Lloyd Sealy Library", "مكتبة لويد سيلي"],
+    "type": "library",
+    "url": "https://www.lib.jjay.cuny.edu/home"
+  },
+  {
+    "id": "hbs",
+    "ar": "كلية هارفارد للأعمال",
+    "en": "Harvard Business School",
+    "country": "US",
+    "sectors": ["economics"],
+    "aliases": ["HBS", "Baker Library", "مكتبة بيكر", "كلية هارفارد لإدارة الأعمال"],
+    "type": "library",
+    "url": "https://www.library.hbs.edu/"
+  },
+  {
+    "id": "nber",
+    "ar": "المكتب الوطني للبحوث الاقتصادية",
+    "en": "National Bureau of Economic Research",
+    "country": "US",
+    "sectors": ["economics"],
+    "aliases": ["NBER", "المكتب القومي للبحوث الاقتصادية"],
+    "type": "publications",
+    "url": "https://www.nber.org/papers"
+  },
+  {
+    "id": "jibc",
+    "ror": "0459wqp13",
+    "ar": "معهد العدالة في كولومبيا البريطانية",
+    "en": "Justice Institute of British Columbia",
+    "country": "CA",
+    "sectors": ["security", "law"],
+    "aliases": ["JIBC"],
+    "type": "library",
+    "url": "https://www.jibc.ca/library"
+  },
+  {
+    "id": "cpc-ca",
+    "ror": "00xr74y40",
+    "ar": "كلية الشرطة الكندية",
+    "en": "Canadian Police College",
+    "country": "CA",
+    "sectors": ["security"],
+    "aliases": ["CPC", "Collège canadien de police", "CCP"],
+    "type": "institution",
+    "url": "https://cpc-ccp.gc.ca/"
+  },
+  {
+    "id": "esg-br",
+    "ar": "المدرسة العليا للحرب في البرازيل",
+    "en": "Brazilian War College",
+    "country": "BR",
+    "sectors": ["defense", "military", "security"],
+    "aliases": ["ESG", "Escola Superior de Guerra"],
+    "type": "publications",
+    "url": "https://www.gov.br/esg/pt-br/centrais-de-conteudo/publicacoes"
+  },
+  {
+    "id": "defence-academy-uk",
+    "ror": "03myaza48",
+    "ar": "أكاديمية الدفاع بالمملكة المتحدة",
+    "en": "Defence Academy of the United Kingdom",
+    "country": "GB",
+    "sectors": ["defense", "military"],
+    "aliases": ["Defence Academy", "أكاديمية الدفاع البريطانية"],
+    "type": "courses",
+    "url": "https://www.da.mod.uk/courses/"
+  },
+  {
+    "id": "rusi",
+    "ar": "المعهد الملكي للخدمات المتحدة لدراسات الدفاع والأمن",
+    "en": "Royal United Services Institute for Defence and Security Studies",
+    "country": "GB",
+    "sectors": ["defense", "security", "military"],
+    "aliases": ["RUSI", "المعهد الملكي للخدمات الموحدة"],
+    "type": "publications",
+    "url": "https://www.rusi.org/explore-our-research/publications"
+  },
+  {
+    "id": "cam-crim",
+    "ar": "معهد علم الجريمة بجامعة كامبريدج",
+    "en": "Institute of Criminology, University of Cambridge",
+    "country": "GB",
+    "sectors": ["law", "security", "social"],
+    "aliases": ["Radzinowicz Library", "مكتبة رادزينوفيتش", "معهد علم الإجرام"],
+    "type": "library",
+    "url": "https://www.crim.cam.ac.uk/library"
+  },
+  {
+    "id": "lse",
+    "ror": "0090zs177",
+    "ar": "كلية لندن للاقتصاد والعلوم السياسية",
+    "en": "London School of Economics and Political Science",
+    "country": "GB",
+    "sectors": ["economics", "social", "government"],
+    "aliases": ["LSE", "British Library of Political and Economic Science", "مدرسة لندن للاقتصاد"],
+    "type": "library",
+    "url": "https://www.lse.ac.uk/library"
+  },
+  {
+    "id": "fhs-se",
+    "ror": "04mj8af82",
+    "ar": "جامعة الدفاع السويدية",
+    "en": "Swedish Defence University",
+    "country": "SE",
+    "sectors": ["defense", "military", "security"],
+    "aliases": ["Försvarshögskolan", "FHS", "Anna Lindh Library", "مكتبة آنا ليند"],
+    "type": "library",
+    "url": "https://www.fhs.se/en/anna-lindh-library.html"
+  },
+  {
+    "id": "unibw-m",
+    "ror": "05kkv3f82",
+    "ar": "جامعة القوات المسلحة الألمانية في ميونخ",
+    "en": "University of the Bundeswehr Munich",
+    "country": "DE",
+    "sectors": ["military", "defense", "engineering", "technology"],
+    "aliases": ["Universität der Bundeswehr München", "UniBw M", "جامعة الجيش الألماني في ميونيخ"],
+    "type": "courses",
+    "url": "https://www.unibw.de/home-en/studies/courses-of-study"
+  },
+  {
+    "id": "cepol",
+    "ar": "وكالة الاتحاد الأوروبي للتدريب على إنفاذ القانون",
+    "en": "European Union Agency for Law Enforcement Training",
+    "country": "HU",
+    "sectors": ["security", "law"],
+    "aliases": ["CEPOL", "European Police College", "كلية الشرطة الأوروبية"],
+    "type": "publications",
+    "url": "https://www.cepol.europa.eu/publications"
+  },
+  {
+    "id": "bis-fsi",
+    "ar": "معهد الاستقرار المالي ببنك التسويات الدولية",
+    "en": "Financial Stability Institute, Bank for International Settlements",
+    "country": "CH",
+    "sectors": ["economics", "government"],
+    "aliases": ["FSI", "BIS", "بنك التسويات الدولي"],
+    "type": "publications",
+    "url": "https://www.bis.org/about/fsi/publications"
+  },
+  {
+    "id": "iese",
+    "ror": "00v9d4z37",
+    "ar": "كلية إدارة الأعمال بجامعة نافارا",
+    "en": "IESE Business School, University of Navarra",
+    "country": "ES",
+    "sectors": ["economics"],
+    "aliases": ["IESE", "Instituto de Estudios Superiores de la Empresa", "Universidad de Navarra"],
+    "type": "library",
+    "url": "https://www.iese.edu/library/"
+  },
+  {
+    "id": "ndu-pk",
+    "ror": "045vxh980",
+    "ar": "جامعة الدفاع الوطني الباكستانية",
+    "en": "National Defence University, Pakistan",
+    "country": "PK",
+    "sectors": ["defense", "military", "security", "diplomacy"],
+    "aliases": ["NDU Islamabad", "Journal of Contemporary Studies", "جامعة الدفاع الوطني في إسلام آباد"],
+    "type": "publications",
+    "url": "https://jcs.ndu.edu.pk/site"
+  },
+  {
+    "id": "mp-idsa",
+    "ar": "معهد مانوهار باريكار للدراسات والتحليلات الدفاعية",
+    "en": "Manohar Parrikar Institute for Defence Studies and Analyses",
+    "country": "IN",
+    "sectors": ["defense", "security", "diplomacy"],
+    "aliases": ["MP-IDSA", "IDSA", "Institute for Defence Studies and Analyses"],
+    "type": "publications",
+    "url": "https://idsa.in/publications"
+  },
+  {
+    "id": "iim-a",
+    "ror": "02egcpy68",
+    "ar": "المعهد الهندي للإدارة في أحمد آباد",
+    "en": "Indian Institute of Management Ahmedabad",
+    "country": "IN",
+    "sectors": ["economics"],
+    "aliases": ["IIMA", "IIM Ahmedabad", "Vikram Sarabhai Library"],
+    "type": "library",
+    "url": "https://library.iima.ac.in/"
+  },
+  {
+    "id": "nids-jp",
+    "ar": "المعهد الوطني الياباني للدراسات الدفاعية",
+    "en": "National Institute for Defense Studies, Japan",
+    "country": "JP",
+    "sectors": ["defense", "military", "history"],
+    "aliases": ["NIDS", "防衛研究所", "المعهد الوطني للدراسات الدفاعية"],
+    "type": "publications",
+    "url": "https://www.nids.mod.go.jp/english/publication/index.html"
+  },
+  {
+    "id": "kdi-school",
+    "ror": "035g89j34",
+    "ar": "كلية السياسات العامة والإدارة بمعهد التنمية الكوري",
+    "en": "KDI School of Public Policy and Management",
+    "country": "KR",
+    "sectors": ["government", "economics"],
+    "aliases": ["KDI국제정책대학원", "Korea Development Institute School", "KDIS"],
+    "type": "library",
+    "url": "https://library.kdischool.ac.kr/"
+  },
+  {
+    "id": "unsw-canberra",
+    "ror": "0125wpx05",
+    "ar": "جامعة نيو ساوث ويلز في كانبرا بأكاديمية قوات الدفاع الأسترالية",
+    "en": "UNSW Canberra at the Australian Defence Force Academy",
+    "country": "AU",
+    "sectors": ["military", "defense", "engineering", "technology"],
+    "aliases": ["ADFA", "University of New South Wales Canberra", "Academy Library", "أكاديمية الدفاع الأسترالية"],
+    "type": "library",
+    "url": "https://www.unsw.edu.au/canberra/library"
+  }
+]

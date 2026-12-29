@@ -2398,3 +2398,24 @@ h1 {
 #grid .familyLabel {display:block; font-weight:bold; color:var(--green); margin-block: .5rem .2rem}
 #grid .familyLabel + strong {margin-top:0}
 [data-theme="night"] #grid .familyLabel {color:var(--gold)}
+
+#recordSummary {
+  margin-block: 18px;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--gold);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#recordSummary p {
+  margin: 5px 0;
+  white-space: pre-line;
+  text-align: start;
+}
+#recordSummary button,
+#recordSummary summary {
+  margin: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+#recordSummary small {color:var(--muted,#48635b)}

@@ -1,3 +1,4 @@
+import { academic } from "./ui-locales/academic.js";
 import crossCheck from "./ui-locales/cross-check.js";
 // Presentation only. Search plans, database keys and exported sources use
 // their original values regardless of the language of the controls.
@@ -26,6 +27,8 @@ const literal = new Map(),
   patterns = [];
 const slot = /\{(\d+)\}/g;
 export const translations = [
+  academic.name,
+  academic.materials,
   ...crossCheck,
   ...catalogue,
   ...tools,

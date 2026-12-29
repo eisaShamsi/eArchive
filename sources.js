@@ -69,7 +69,23 @@ const slug = (s) =>
     .normalize("NFKC")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, "");
-export function normalize(x) {
+// Only catalogue descriptions from built-in public providers qualify for
+// online translation. Never trust an opt-in field supplied by a custom API.
+const publicDescriptions = new Set([
+  "archive",
+  "google",
+  "crossref",
+  "datacite",
+  "nasa",
+  "openalex",
+  "agda",
+  "gulfText",
+  "cambridge",
+  "oxford",
+  "nara",
+  "globalDocs",
+]);
+export function normalize(x, provider) {
   const title = clean(x.title),
     author = clean(x.author),
     code = clean(x.code).replace(/[^0-9X]/g, "");
@@ -140,6 +156,9 @@ export function normalize(x) {
     publisher: clean(x.publisher),
     ...(x.doi ? { doi: clean(x.doi) } : {}),
     dateRange: clean(x.dateRange),
+    ...(publicDescriptions.has(provider) && x.summary
+      ? { publicSummary: true }
+      : {}),
     summary:
       typeof x.summary === "string" ? x.summary.trim().slice(0, 6000) : "",
     excerpt: clean(x.excerpt),
@@ -179,7 +198,7 @@ export async function search(engine, query, signal, key, options) {
     return {
       more,
       items: rows
-        .map((x) => normalize({ ...x, source: engine.name }))
+        .map((x) => normalize({ ...x, source: engine.name }, engine.kind))
         .filter(Boolean),
     };
   }
@@ -197,27 +216,30 @@ export async function search(engine, query, signal, key, options) {
       partial,
       items: rows
         .map((x) => {
-          const row = normalize({
-            ...x,
-            dateRange: [
-              "agda",
-              "gulfText",
-              "british",
-              "blIndex",
-              "oxford",
-            ].includes(engine.kind)
-              ? x.publisher
-              : x.dateRange,
-            format:
-              x.format ||
-              (engine.kind === "libraryIndex" && scope === "book"
-                ? "book"
-                : scope === "manuscript"
-                  ? "manuscript"
-                  : "records"),
-            source:
-              engine.kind === "gulfText" ? x.source : x.source || engine.name,
-          });
+          const row = normalize(
+            {
+              ...x,
+              dateRange: [
+                "agda",
+                "gulfText",
+                "british",
+                "blIndex",
+                "oxford",
+              ].includes(engine.kind)
+                ? x.publisher
+                : x.dateRange,
+              format:
+                x.format ||
+                (engine.kind === "libraryIndex" && scope === "book"
+                  ? "book"
+                  : scope === "manuscript"
+                    ? "manuscript"
+                    : "records"),
+              source:
+                engine.kind === "gulfText" ? x.source : x.source || engine.name,
+            },
+            engine.kind,
+          );
           if (!row) return null;
           if (["guides", "fulltext", "lawText"].includes(engine.kind)) {
             const fullTextQuery = x.fullTextQuery || query;
@@ -418,7 +440,7 @@ export async function search(engine, query, signal, key, options) {
   return {
     more,
     items: rows
-      .map((x) => normalize({ ...x, source }))
+      .map((x) => normalize({ ...x, source }, engine.kind))
       .filter(Boolean)
       .filter(
         (x) => engine.kind !== "json" || scope === "all" || scope === x.format,
@@ -512,8 +534,11 @@ export function merge(rows) {
       match.fullTextQuery = row.fullTextQuery;
       if (row.proof) match.proof = row.proof;
     }
-    if (row.summary && (row.matchedPage || !match.summary))
+    if (row.summary && (row.matchedPage || !match.summary)) {
       match.summary = row.summary;
+      if (row.publicSummary) match.publicSummary = true;
+      else delete match.publicSummary;
+    }
     for (const key of ["refs", "offers"])
       for (const entry of row[key])
         if (

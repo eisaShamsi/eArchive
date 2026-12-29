@@ -1,0 +1,1825 @@
+[
+  {
+    "institution": "mit",
+    "course": "11.401",
+    "title": "Introduction to Housing, Community, and Economic Development",
+    "ar": "مدخل إلى الإسكان والتنمية المجتمعية والاقتصادية",
+    "term": "Fall 2015",
+    "year": 2015,
+    "sectors": [
+      "economics",
+      "government",
+      "social"
+    ],
+    "url": "https://ocw.mit.edu/courses/11-401-introduction-to-housing-community-and-economic-development-fall-2015/pages/readings/",
+    "readings": [
+      {
+        "work": "Planning Local Economic Development: Theory and Practice",
+        "author": "Blakely & Leigh",
+        "status": "required",
+        "locator": "Required Texts [LB] · 2013",
+        "isbn": "9781412960939"
+      },
+      {
+        "work": "The Just City",
+        "author": "Susan Fainstein",
+        "status": "required",
+        "locator": "Required Texts [SF] · Sessions 1–2 · Ch. 1–3, 5–6",
+        "isbn": "9780801446559"
+      },
+      {
+        "work": "The New Geography of Jobs",
+        "author": "Enrico Moretti",
+        "status": "required",
+        "locator": "Required Texts [EM] · 2012",
+        "isbn": "9780547750118"
+      },
+      {
+        "work": "Toward the Healthy City: People, Places and the Politics of Urban Planning",
+        "author": "Jason Corburn",
+        "status": "required",
+        "locator": "Required Texts [JC] · 2009",
+        "isbn": "9780262513074",
+        "brief": [
+          "يستعرض جيسون كوربورن تعاون الجهات الحكومية والسكان في منطقة خليج سان فرانسيسكو لدراسة أثر الإسكان والتطوير العقاري في الصحة. ويقترح إشراك السكان في قرارات التخطيط ومتابعة آثارها الصحية.",
+          "Jason Corburn examines how public agencies and community groups in the San Francisco Bay Area connect housing and property development to health. He proposes involving residents in planning decisions and tracking health outcomes over time.",
+          "Jason Corburn étudie comment les organismes publics et les associations locales de la baie de San Francisco relient logement, projets immobiliers et santé. Il propose d’associer les habitants aux décisions d’urbanisme et d’en suivre les effets sur la santé.",
+          "Jason Corburn estudia cómo los organismos públicos y los colectivos vecinales de la bahía de San Francisco relacionan la vivienda y los proyectos inmobiliarios con la salud. Propone que los vecinos participen en las decisiones urbanísticas y que se evalúen sus efectos en la salud a lo largo del tiempo.",
+          "杰森·科伯恩考察了旧金山湾区政府机构和社区团体如何共同研究住房及房地产开发对健康的影响。他建议让居民参与城市规划决策，并持续跟踪这些决策对健康的影响。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262513074/toward-the-healthy-city/"
+      },
+      {
+        "work": "Places, Regions, Territories",
+        "author": "David Harvey",
+        "status": "required",
+        "locator": "Session 2 · Cosmopolitanism and the Geographies of Freedom · Ch. 8 · pp. 166–201",
+        "isbn": "9780231148467"
+      },
+      {
+        "work": "Planning and Poverty: An Uneasy Relationship",
+        "author": "Michael B. Teitz & Karen Chapple",
+        "status": "required",
+        "locator": "Session 2 · Policy, Planning, and People · pp. 205–223",
+        "isbn": "9780812222395"
+      }
+    ]
+  },
+  {
+    "institution": "mit",
+    "course": "14.75",
+    "title": "Political Economy and Economic Development",
+    "ar": "الاقتصاد السياسي والتنمية الاقتصادية",
+    "term": "Fall 2012",
+    "year": 2012,
+    "sectors": [
+      "economics",
+      "government"
+    ],
+    "url": "https://ocw.mit.edu/courses/14-75-political-economy-and-economic-development-fall-2012/pages/readings/",
+    "readings": [
+      {
+        "work": "Hit or Miss? The Effect of Assassinations on Institutions and War",
+        "author": "Benjamin F. Jones & Benjamin A. Olken",
+        "status": "required",
+        "locator": "Session 2 · Read · pp. 55–87",
+        "brief": [
+          "في ورقة العمل رقم 13102 الصادرة عن المكتب الوطني للبحوث الاقتصادية (NBER) عام 2007، يقارن الباحثان نتائج محاولات اغتيال قادة دول بين عامي 1875 و2004. ويدرسان التغيّر اللاحق في المؤسسات السياسية وشدة النزاعات محدودة النطاق.",
+          "In NBER Working Paper 13102 (2007), the authors compare the outcomes of assassination attempts on national leaders between 1875 and 2004. They examine subsequent changes in political institutions and the intensity of small-scale conflicts.",
+          "Dans le document de travail du NBER nº 13102 de 2007, les auteurs comparent les résultats de tentatives d’assassinat de dirigeants nationaux entre 1875 et 2004. Ils étudient ensuite l’évolution des institutions politiques et de l’intensité des conflits de faible ampleur.",
+          "En el documento de trabajo n.º 13102 del NBER, de 2007, los autores comparan los resultados de los intentos de asesinato de dirigentes nacionales entre 1875 y 2004. Examinan los cambios posteriores en las instituciones políticas y en la intensidad de los conflictos de pequeña escala.",
+          "在美国国家经济研究局（NBER）2007年第13102号工作论文中，作者比较了1875年至2004年间各国领导人遇刺和暗杀未遂两类事件，考察了此后政治制度和小规模冲突强度的变化。"
+        ],
+        "briefSource": "https://www.nber.org/papers/w13102"
+      },
+      {
+        "work": "The Colonial Origins of Comparative Development: An Empirical Investigation",
+        "author": "Daron Acemoglu, Simon Johnson et al.",
+        "status": "required",
+        "locator": "Session 3 · Read · pp. 1369–1401",
+        "brief": [
+          "تستخدم ورقة العمل رقم 7771 الصادرة عن المكتب الوطني للبحوث الاقتصادية (NBER) عام 2000 بيانات وفيات الأوروبيين في المستعمرات من القرن السابع عشر إلى التاسع عشر. ويقدّر الباحثون أن اختلاف المؤسسات يفسّر نحو ثلاثة أرباع الفروق في دخل الفرد بين المستعمرات السابقة.",
+          "NBER Working Paper 7771 (2000) uses European mortality records from colonies in the 17th to 19th centuries. The authors estimate that institutional differences account for about three quarters of the variation in income per person across former colonies.",
+          "Le document de travail du NBER nº 7771 de 2000 s’appuie sur les données de mortalité des Européens dans les colonies du XVIIᵉ au XIXᵉ siècle. Selon les auteurs, les différences institutionnelles expliquent environ les trois quarts des écarts de revenu par habitant entre anciennes colonies.",
+          "El documento de trabajo n.º 7771 del NBER, de 2000, utiliza datos de mortalidad de europeos en las colonias entre los siglos XVII y XIX. Los autores estiman que las diferencias institucionales explican cerca de tres cuartas partes de la variación de la renta por habitante entre antiguas colonias.",
+          "美国国家经济研究局（NBER）2000年第7771号工作论文采用了17至19世纪欧洲人在殖民地的死亡率数据。作者估计，制度差异可以解释前殖民地之间约四分之三的人均收入差异。"
+        ],
+        "briefSource": "https://www.nber.org/papers/w7771"
+      },
+      {
+        "work": "The Persistent Effects of Peru’s Mining Mita",
+        "author": "Melissa Dell",
+        "status": "required",
+        "locator": "Session 4 · Read · pp. 1863–1903"
+      },
+      {
+        "work": "The Elusive Quest for Growth: Economists’ Adventures and Misadventures in the Tropics",
+        "author": "William Easterly",
+        "status": "additional",
+        "locator": "Optional Background Readings · 2002",
+        "isbn": "9780262550420",
+        "brief": [
+          "يراجع وليام إيسترلي تجارب المساعدات الخارجية والاستثمار في التعليم وإعفاء الدول من الديون. ويعزو تعثر هذه السياسات في تحفيز النمو إلى إغفال الحوافز التي توجه قرارات الأفراد والحكومات والمانحين.",
+          "William Easterly revisits foreign aid, investment in education and debt relief. He argues that these policies fell short of their growth targets because they overlooked how individuals, governments and donors respond to incentives.",
+          "William Easterly revient sur l’aide extérieure, l’investissement dans l’éducation et l’allégement de la dette. Il attribue leurs résultats décevants en matière de croissance à une prise en compte insuffisante des incitations qui guident les particuliers, les gouvernements et les donateurs.",
+          "William Easterly revisa la ayuda exterior, la inversión en educación y el alivio de la deuda. Sostiene que estas políticas incumplieron sus metas de crecimiento porque ignoraron cómo responden a los incentivos las personas, los gobiernos y los donantes.",
+          "威廉·伊斯特利回顾了对外援助、教育投资和债务减免的实践。他认为，这些政策忽视了个人、政府和援助方对激励机制的反应，因而未能实现预期的增长目标。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262550420/the-elusive-quest-for-growth/"
+      },
+      {
+        "work": "Controlling Corruption",
+        "author": "Robert Klitgaard",
+        "status": "additional",
+        "locator": "Optional Background Readings · 1991",
+        "isbn": "9780520074088",
+        "brief": [
+          "يستخلص روبرت كليتغارد من خمس دراسات حالة إطارًا لتصميم سياسات مكافحة الفساد. ويناقش متى يكون إنشاء هيئة متخصصة مناسبًا وكيف تُنسّق التدابير الداخلية والخارجية.",
+          "Robert Klitgaard draws on five case studies to develop a framework for anti-corruption policy. He considers when to establish a dedicated agency and how to combine internal and external measures.",
+          "Robert Klitgaard s’appuie sur cinq études de cas pour proposer un cadre de lutte contre la corruption. Il examine quand créer une agence spécialisée et comment articuler les mesures internes et externes.",
+          "Robert Klitgaard se basa en cinco estudios de caso para proponer un marco de políticas contra la corrupción. Examina cuándo conviene crear un organismo especializado y cómo combinar medidas internas y externas.",
+          "罗伯特·克利特加德通过五个案例提出制定反腐政策的框架，讨论何时适合设立专门机构，以及如何协调内部与外部措施。"
+        ],
+        "briefSource": "https://www.ucpress.edu/books/controlling-corruption/paper"
+      },
+      {
+        "work": "Economic Gangsters: Corruption, Violence, and the Poverty of Nations",
+        "author": "Raymond Fisman & Edward Miguel",
+        "status": "additional",
+        "locator": "Optional Background Readings · 2010",
+        "isbn": "9780691144696"
+      }
+    ]
+  },
+  {
+    "institution": "mit",
+    "course": "14.73",
+    "title": "The Challenge of World Poverty",
+    "ar": "تحدي الفقر في العالم",
+    "term": "Spring 2011",
+    "year": 2011,
+    "sectors": [
+      "economics",
+      "social",
+      "education",
+      "health"
+    ],
+    "url": "https://ocw.mit.edu/courses/14-73-the-challenge-of-world-poverty-spring-2011/pages/readings/",
+    "readings": [
+      {
+        "work": "Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty",
+        "author": "Abhijit Banerjee & Esther Duflo",
+        "status": "required",
+        "locator": "Required Textbook · 2011",
+        "isbn": "9781586487980"
+      },
+      {
+        "work": "The Great Bengal Famine",
+        "author": "Amartya Sen",
+        "status": "required",
+        "locator": "Lecture 4 · Poverty and Famines · 1983",
+        "isbn": "9780198284635"
+      },
+      {
+        "work": "Droughts, Floods and Food",
+        "author": "Paul Krugman",
+        "status": "additional",
+        "locator": "Lecture 4 · The New York Times · 6 February 2011"
+      },
+      {
+        "work": "Improving Health Care Delivery in India: Udaipur Case Study",
+        "author": "Abhijit Banerjee & Esther Duflo",
+        "status": "required",
+        "locator": "Lecture 7"
+      },
+      {
+        "work": "The Elusive Quest for Growth: Economists’ Adventures and Misadventures in the Tropics",
+        "author": "William Easterly",
+        "status": "required",
+        "locator": "Lecture 9 · “Educated for What?” · 2002",
+        "isbn": "9780262550420",
+        "brief": [
+          "يراجع وليام إيسترلي تجارب المساعدات الخارجية والاستثمار في التعليم وإعفاء الدول من الديون. ويعزو تعثر هذه السياسات في تحفيز النمو إلى إغفال الحوافز التي توجه قرارات الأفراد والحكومات والمانحين.",
+          "William Easterly revisits foreign aid, investment in education and debt relief. He argues that these policies fell short of their growth targets because they overlooked how individuals, governments and donors respond to incentives.",
+          "William Easterly revient sur l’aide extérieure, l’investissement dans l’éducation et l’allégement de la dette. Il attribue leurs résultats décevants en matière de croissance à une prise en compte insuffisante des incitations qui guident les particuliers, les gouvernements et les donateurs.",
+          "William Easterly revisa la ayuda exterior, la inversión en educación y el alivio de la deuda. Sostiene que estas políticas incumplieron sus metas de crecimiento porque ignoraron cómo responden a los incentivos las personas, los gobiernos y los donantes.",
+          "威廉·伊斯特利回顾了对外援助、教育投资和债务减免的实践。他认为，这些政策忽视了个人、政府和援助方对激励机制的反应，因而未能实现预期的增长目标。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262550420/the-elusive-quest-for-growth/"
+      },
+      {
+        "work": "The Primacy of Education",
+        "author": "Anne Case",
+        "status": "required",
+        "locator": "Lecture 9 · Understanding Poverty · 2006",
+        "isbn": "9780195305203"
+      }
+    ]
+  },
+  {
+    "institution": "mit",
+    "course": "17.42",
+    "title": "Causes and Prevention of War",
+    "ar": "أسباب الحروب وسبل منعها",
+    "term": "Spring 2018",
+    "year": 2018,
+    "sectors": [
+      "defense",
+      "military",
+      "security",
+      "diplomacy",
+      "history"
+    ],
+    "url": "https://ocw.mit.edu/courses/17-42-causes-and-prevention-of-war-spring-2018/pages/readings/",
+    "readings": [
+      {
+        "work": "German Foreign Policy, 1871–1914",
+        "author": "Imanuel Geiss",
+        "status": "listed",
+        "locator": "Readings [G] · 1979",
+        "isbn": "9780710083036"
+      },
+      {
+        "work": "The Pacific War, 1931–1945: A Critical Perspective on Japan’s Role in World War II by a Leading Japanese Scholar",
+        "author": "Saburō Ienaga",
+        "status": "listed",
+        "locator": "Readings [I] · 1978",
+        "isbn": "9780394734965"
+      },
+      {
+        "work": "Every War Must End",
+        "author": "Fred Charles Iklé",
+        "status": "listed",
+        "locator": "Readings [IK] · Revised edition · 2005",
+        "isbn": "9780231136679"
+      },
+      {
+        "work": "History of the Peloponnesian War",
+        "author": "Thucydides",
+        "status": "listed",
+        "locator": "Readings [T] · Rex Warner translation · 1972",
+        "isbn": "9780140440393"
+      },
+      {
+        "work": "War, Peace, and International Politics",
+        "author": "David W. Ziegler",
+        "status": "listed",
+        "locator": "Sessions 2–3 · [Z] · Ch. 15 · 2nd ed.",
+        "isbn": "9780316984935"
+      }
+    ]
+  },
+  {
+    "institution": "mit",
+    "course": "17.40",
+    "title": "American Foreign Policy: Past, Present, and Future",
+    "ar": "السياسة الخارجية الأمريكية في الماضي والحاضر والمستقبل",
+    "term": "Fall 2017",
+    "year": 2017,
+    "sectors": [
+      "diplomacy",
+      "security",
+      "defense",
+      "history"
+    ],
+    "url": "https://ocw.mit.edu/courses/17-40-american-foreign-policy-past-present-and-future-fall-2017/pages/readings/",
+    "readings": [
+      {
+        "work": "Strategies of Containment: A Critical Appraisal of American National Security Policy during the Cold War",
+        "author": "John Lewis Gaddis",
+        "status": "listed",
+        "locator": "Readings [G] · 2005",
+        "isbn": "9780195174472"
+      },
+      {
+        "work": "America’s Longest War: The United States and Vietnam, 1950-1975",
+        "author": "George C. Herring",
+        "status": "listed",
+        "locator": "Readings [H] · 5th ed. · 2013",
+        "isbn": "9780073513256"
+      },
+      {
+        "work": "Thirteen Days: A Memoir of the Cuban Missile Crisis",
+        "author": "Robert F. Kennedy",
+        "status": "listed",
+        "locator": "Readings [K] · 1999",
+        "isbn": "9780393318340"
+      },
+      {
+        "work": "American Foreign Relations: A History, Volume 2: Since 1895",
+        "author": "Thomas G. Paterson, J. Garry Clifford, Robert Brigham et al.",
+        "status": "listed",
+        "locator": "Readings [P] · 8th ed. · 2014",
+        "isbn": "9781285433332"
+      },
+      {
+        "work": "The Rise and Fall of the Great Powers",
+        "author": "Paul Kennedy",
+        "status": "listed",
+        "locator": "Session 2 · Tables 6, 17, 18, 30, 31, 35 and Chart 2",
+        "isbn": "9780679720195"
+      }
+    ]
+  },
+  {
+    "institution": "mit",
+    "course": "21H.001",
+    "title": "How to Stage a Revolution",
+    "ar": "كيف تُصنع الثورات؟",
+    "term": "Fall 2013",
+    "year": 2013,
+    "sectors": [
+      "history",
+      "law",
+      "social"
+    ],
+    "url": "https://ocw.mit.edu/courses/21h-001-how-to-stage-a-revolution-fall-2013/pages/readings/",
+    "readings": [
+      {
+        "work": "The Battle for Egypt: Dispatches From the Revolution",
+        "author": "Yasmine El Rashidi",
+        "status": "listed",
+        "locator": "Sessions R1 and E1 · Ch. 1–5"
+      },
+      {
+        "work": "The Birth of the Republic, 1763–89",
+        "author": "Edmund S. Morgan",
+        "status": "listed",
+        "locator": "Session 2 · Ch. 3–4",
+        "isbn": "9780226537580"
+      },
+      {
+        "work": "An Economic Interpretation of the United States Constitution",
+        "author": "Charles Austin Beard",
+        "status": "recommended",
+        "locator": "Session 2 · Recommended Readings · 1921"
+      },
+      {
+        "work": "Tom Paine and Revolutionary America",
+        "author": "Eric Foner",
+        "status": "recommended",
+        "locator": "Session 2 · Recommended Readings · 1976",
+        "isbn": "9780195019865"
+      },
+      {
+        "work": "The Anti Federalists: Critics of the Constitution, 1781–1788",
+        "author": "Jackson Turner Main",
+        "status": "recommended",
+        "locator": "Session 2 · Recommended Readings · 1974",
+        "isbn": "9780393007602"
+      },
+      {
+        "work": "American Scripture: Making the Declaration of Independence",
+        "author": "Pauline Maier",
+        "status": "recommended",
+        "locator": "Session 2 · Recommended Readings · 1998",
+        "isbn": "9780679779087"
+      },
+      {
+        "work": "Common Sense",
+        "author": "Thomas Paine",
+        "status": "listed",
+        "locator": "Session 4 · Reprint Services Corporation",
+        "isbn": "9780781247184"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "HIST 116",
+    "title": "The American Revolution",
+    "ar": "الثورة الأمريكية",
+    "term": "Spring 2010",
+    "year": 2010,
+    "sectors": [
+      "history",
+      "government"
+    ],
+    "url": "https://oyc.yale.edu/history/hist-116",
+    "readings": [
+      {
+        "work": "Common Sense",
+        "author": "Thomas Paine",
+        "status": "listed",
+        "locator": "Texts · Penguin · 1982"
+      },
+      {
+        "work": "The Federalist Papers",
+        "author": "Alexander Hamilton, James Madison & John Jay",
+        "status": "listed",
+        "locator": "Texts · Penguin · 1987"
+      },
+      {
+        "work": "The Minutemen and Their World",
+        "author": "Robert A. Gross",
+        "status": "listed",
+        "locator": "Texts · Farrar, Straus & Giroux · 2001"
+      },
+      {
+        "work": "The Radicalism of the American Revolution",
+        "author": "Gordon S. Wood",
+        "status": "listed",
+        "locator": "Texts · Knopf · 1992"
+      },
+      {
+        "work": "The American Revolution: A History",
+        "author": "Gordon S. Wood",
+        "status": "additional",
+        "locator": "Texts · Optional · Modern Library · 2002"
+      }
+    ]
+  },
+  {
+    "institution": "mit",
+    "course": "21H.301",
+    "title": "The Ancient World: Greece",
+    "ar": "العالم القديم في اليونان",
+    "term": "Fall 2004",
+    "year": 2004,
+    "sectors": [
+      "history",
+      "arts"
+    ],
+    "url": "https://ocw.mit.edu/courses/21h-301-the-ancient-world-greece-fall-2004/pages/readings/",
+    "readings": [
+      {
+        "work": "Greece In the Making, 1200-479 BC",
+        "author": "Robin Osborne",
+        "status": "listed",
+        "locator": "Lecture 6 · pp. 40–51",
+        "isbn": "9780415035835"
+      },
+      {
+        "work": "The Greek World 479-323 BC",
+        "author": "Simon Hornblower",
+        "status": "listed",
+        "locator": "Textbooks · 3rd ed. · 2002",
+        "isbn": "9780415153447"
+      },
+      {
+        "work": "The Iliad",
+        "author": "Homer",
+        "status": "listed",
+        "locator": "Lecture 2 · Ch. 1–2, 6, 9 · Robert Fagles translation",
+        "isbn": "9780670835102"
+      },
+      {
+        "work": "Histories",
+        "author": "Herodotus",
+        "status": "listed",
+        "locator": "Lecture 4 · pp. 3–5, 124–128 · Aubrey de Selincourt translation",
+        "isbn": "9780140446388"
+      },
+      {
+        "work": "History of the Peloponnesian War",
+        "author": "Thucydides",
+        "status": "listed",
+        "locator": "Lecture 4 · pp. 39–42 · Rex Warner translation · 1954",
+        "isbn": "9780140440393"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "CLCV 205",
+    "title": "Introduction to Ancient Greek History",
+    "ar": "مدخل إلى تاريخ اليونان القديمة",
+    "term": "Fall 2007",
+    "year": 2007,
+    "sectors": [
+      "history"
+    ],
+    "url": "https://oyc.yale.edu/classics/clcv-205",
+    "readings": [
+      {
+        "work": "Ancient Greece",
+        "author": "Pomeroy, Burstein, Donlan & Roberts",
+        "status": "listed",
+        "locator": "Texts · Oxford University Press · 1999"
+      },
+      {
+        "work": "Problems in Ancient History",
+        "author": "Donald Kagan",
+        "status": "listed",
+        "locator": "Texts · The Ancient Near East and Greece · 2nd ed. · Vol. 1 · 1975"
+      },
+      {
+        "work": "The Histories",
+        "author": "Herodotus",
+        "status": "listed",
+        "locator": "Texts"
+      },
+      {
+        "work": "The Peloponnesian War",
+        "author": "Thucydides",
+        "status": "listed",
+        "locator": "Texts"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "HIST 202",
+    "title": "European Civilization, 1648-1945",
+    "ar": "الحضارة الأوروبية من 1648 إلى 1945",
+    "term": "Fall 2008",
+    "year": 2008,
+    "sectors": [
+      "history",
+      "social"
+    ],
+    "url": "https://oyc.yale.edu/history/hist-202",
+    "readings": [
+      {
+        "work": "Ordinary Men",
+        "author": "Christopher Browning",
+        "status": "listed",
+        "locator": "Texts · Harper Perennial · 1998"
+      },
+      {
+        "work": "A History of Modern Europe: From the Renaissance to the Present",
+        "author": "John Merriman",
+        "status": "listed",
+        "locator": "Texts · W. W. Norton & Company · 2nd ed. · 2004"
+      },
+      {
+        "work": "Homage to Catalonia",
+        "author": "George Orwell",
+        "status": "listed",
+        "locator": "Texts · Harvest Books · 1980"
+      },
+      {
+        "work": "Sites of Memory, Sites of Mourning: The Great War in European Cultural History",
+        "author": "Jay Winter",
+        "status": "listed",
+        "locator": "Texts · Cambridge University Press · 1998"
+      },
+      {
+        "work": "Germinal",
+        "author": "Emile Zola",
+        "status": "listed",
+        "locator": "Texts · Penguin Books · 2004"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "PLSC 114",
+    "title": "Introduction to Political Philosophy",
+    "ar": "مدخل إلى الفلسفة السياسية",
+    "term": "Fall 2006",
+    "year": 2006,
+    "sectors": [
+      "government",
+      "law",
+      "social"
+    ],
+    "url": "https://oyc.yale.edu/political-science/plsc-114",
+    "readings": [
+      {
+        "work": "Republic",
+        "author": "Plato",
+        "status": "listed",
+        "locator": "Lectures 4–6"
+      },
+      {
+        "work": "Politics",
+        "author": "Aristotle",
+        "status": "listed",
+        "locator": "Lectures 7–9"
+      },
+      {
+        "work": "The Prince",
+        "author": "Machiavelli",
+        "status": "listed",
+        "locator": "Lectures 10–11"
+      },
+      {
+        "work": "Leviathan",
+        "author": "Thomas Hobbes",
+        "status": "listed",
+        "locator": "Lectures 12–14"
+      },
+      {
+        "work": "Second Treatise of Government",
+        "author": "John Locke",
+        "status": "listed",
+        "locator": "Texts"
+      },
+      {
+        "work": "Democracy in America",
+        "author": "Alexis de Tocqueville",
+        "status": "listed",
+        "locator": "Texts"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "ECON 159",
+    "title": "Game Theory",
+    "ar": "نظرية الألعاب",
+    "term": "Fall 2007",
+    "year": 2007,
+    "sectors": [
+      "economics",
+      "social"
+    ],
+    "url": "https://oyc.yale.edu/economics/econ-159",
+    "readings": [
+      {
+        "work": "Thinking Strategically",
+        "author": "A. Dixit & B. Nalebuff",
+        "status": "listed",
+        "locator": "Texts · Norton · 1991"
+      },
+      {
+        "work": "Strategy: An Introduction to Game Theory",
+        "author": "J. Watson",
+        "status": "listed",
+        "locator": "Texts · Norton · 2002"
+      },
+      {
+        "work": "Strategies and Games: Theory And Practice",
+        "author": "P.K. Dutta",
+        "status": "listed",
+        "locator": "Texts · MIT · 1999"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "ECON 252",
+    "title": "Financial Markets (2011)",
+    "ar": "الأسواق المالية في عام 2011",
+    "term": "Spring 2011",
+    "year": 2011,
+    "sectors": [
+      "economics"
+    ],
+    "url": "https://oyc.yale.edu/economics/econ-252",
+    "readings": [
+      {
+        "work": "Foundations of Financial Markets and Institutions",
+        "author": "Frank J. Fabozzi, Franco Modigliani, Frank J. Jones & Michael G. Ferri",
+        "status": "listed",
+        "locator": "Main texts · 4th ed. · 2010"
+      },
+      {
+        "work": "Other People's Money and How the Bankers Use It",
+        "author": "Louis D. Brandeis",
+        "status": "listed",
+        "locator": "Course Packet · 1971"
+      },
+      {
+        "work": "Principles of Corporate Finance",
+        "author": "Richard Brealey, Stuart C. Myers & Franklin Allen",
+        "status": "listed",
+        "locator": "Course Packet · 8th ed. · 2005"
+      },
+      {
+        "work": "Lombard Street: A Description of the Money Market",
+        "author": "Walter Bagehot",
+        "status": "listed",
+        "locator": "Course Packet · 1873"
+      },
+      {
+        "work": "The Gospel of Wealth and Other Timely Essays",
+        "author": "Andrew Carnegie",
+        "status": "listed",
+        "locator": "Course Packet · 1901"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "EVST 255",
+    "title": "Environmental Politics and Law",
+    "ar": "السياسة البيئية والقانون",
+    "term": "Spring 2010",
+    "year": 2010,
+    "sectors": [
+      "environment",
+      "law",
+      "government"
+    ],
+    "url": "https://oyc.yale.edu/environmental-studies/evst-255",
+    "readings": [
+      {
+        "work": "A Question of Intent",
+        "author": "David Kessler",
+        "status": "listed",
+        "locator": "Texts · Public Affairs · 2002"
+      },
+      {
+        "work": "The Omnivore's Dilemma",
+        "author": "Michael Pollan",
+        "status": "listed",
+        "locator": "Texts · Penguin · 2007"
+      },
+      {
+        "work": "Green Intelligence",
+        "author": "John Wargo",
+        "status": "listed",
+        "locator": "Texts · Yale University Press · 2009"
+      },
+      {
+        "work": "Understanding Environmental Law",
+        "author": "Philip Weinberg & Kevin Reilly",
+        "status": "listed",
+        "locator": "Texts · Lexis Nexis Press · 2nd ed. · 2008"
+      }
+    ]
+  },
+  {
+    "institution": "yale",
+    "course": "RLST 145",
+    "title": "Introduction to the Old Testament (Hebrew Bible)",
+    "ar": "مدخل إلى العهد القديم والكتاب المقدس العبري",
+    "term": "Fall 2006",
+    "year": 2006,
+    "sectors": [
+      "religion",
+      "history"
+    ],
+    "url": "https://oyc.yale.edu/religious-studies/rlst-145",
+    "readings": [
+      {
+        "work": "The Jewish Study Bible: Featuring the Jewish Publication Society Tanakh Translation",
+        "author": "Adele Berlin & Marc Zvi Brettler (eds.)",
+        "status": "listed",
+        "locator": "Texts · Oxford University Press · 2004"
+      },
+      {
+        "work": "The Ancient Near East, Volume 1: An Anthology of Texts and Pictures",
+        "author": "James B. Pritchard (ed.)",
+        "status": "listed",
+        "locator": "Texts · Princeton University Press · 1958"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR205",
+    "title": "International Security",
+    "ar": "الأمن الدولي",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "security",
+      "defense",
+      "military",
+      "diplomacy"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR205.htm",
+    "readings": [
+      {
+        "work": "Rationalist explanations for war",
+        "author": "James Fearon",
+        "status": "listed",
+        "locator": "Indicative reading · International Organization 49(3) · 1995 · pp. 379–414"
+      },
+      {
+        "work": "The postcolonial moment in security studies",
+        "author": "Tarak Barkawi & Mark Laffey",
+        "status": "listed",
+        "locator": "Indicative reading · Review of International Studies 32(2) · 2006 · pp. 329–352"
+      },
+      {
+        "work": "The role of practice in the development of military masculinities",
+        "author": "Hannah C. Hale",
+        "status": "listed",
+        "locator": "Indicative reading · Gender, Work, and Organization 19(6) · 2012 · pp. 699–722"
+      },
+      {
+        "work": "The extraordinary relationship between peacekeeping and peace",
+        "author": "Barbara F. Walter, Lise Morje Howard & V. Page Fortna",
+        "status": "listed",
+        "locator": "Indicative reading · British Journal of Political Science 51(4) · 2021 · pp. 1705–1722"
+      },
+      {
+        "work": "The power of local ties: popular participation in the Rwandan Genocide",
+        "author": "Lee Ann Fujii",
+        "status": "listed",
+        "locator": "Indicative reading · Security Studies 17(3) · 2008 · pp. 568–597"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR206",
+    "title": "International Political Economy",
+    "ar": "الاقتصاد السياسي الدولي",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "economics",
+      "diplomacy",
+      "government"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR206.htm",
+    "readings": [
+      {
+        "work": "Routledge Handbook of International Political Economy (IPE)",
+        "author": "M. Blyth (ed.)",
+        "status": "listed",
+        "locator": "Indicative reading · Basic references"
+      },
+      {
+        "work": "Global Political Economy",
+        "author": "J. Ravenhill (ed.)",
+        "status": "listed",
+        "locator": "Indicative reading · Basic references"
+      },
+      {
+        "work": "States and Markets",
+        "author": "S. Strange",
+        "status": "listed",
+        "locator": "Indicative reading · Basic references"
+      },
+      {
+        "work": "Global Political Economy: Contemporary Theories",
+        "author": "R. Palan",
+        "status": "listed",
+        "locator": "Indicative reading · Basic references"
+      },
+      {
+        "work": "International Political Economy",
+        "author": "J. Frieden & D. Lake",
+        "status": "listed",
+        "locator": "Indicative reading · Basic references"
+      },
+      {
+        "work": "International Political Economy",
+        "author": "T. Oatley",
+        "status": "listed",
+        "locator": "Indicative reading · Basic references"
+      },
+      {
+        "work": "Analyzing the Global Political Economy",
+        "author": "A. Walter & G. Sen",
+        "status": "listed",
+        "locator": "Indicative reading · Basic references"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "GV100",
+    "title": "Introduction to Political Theory",
+    "ar": "مدخل إلى النظرية السياسية",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "government",
+      "law",
+      "social"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/GV/2026_GV100.htm",
+    "readings": [
+      {
+        "work": "Republic",
+        "author": "Plato",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "Politics",
+        "author": "Aristotle",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "The Prince",
+        "author": "Machiavelli",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "Leviathan",
+        "author": "Thomas Hobbes",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "On Liberty",
+        "author": "J. S. Mill",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "The Origins of Totalitarianism",
+        "author": "H. Arendt",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "Perpetual Peace",
+        "author": "Kant",
+        "status": "listed",
+        "locator": "Indicative reading"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR202",
+    "title": "Foreign Policy Analysis 1",
+    "ar": "تحليل السياسة الخارجية 1",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "government",
+      "diplomacy"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR202.htm",
+    "readings": [
+      {
+        "work": "Foreign Policy Analysis",
+        "author": "K. Brummer & K. Oppermann",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford University Press · 2024"
+      },
+      {
+        "work": "Foreign Policy Analysis: A Toolbox",
+        "author": "Jean-Frédéric Morin & Jonathan Paquin",
+        "status": "listed",
+        "locator": "Indicative reading · Springer · 2018"
+      },
+      {
+        "work": "Foreign Policy Analysis: Classic and Contemporary Theory",
+        "author": "Valerie Hudson & Benjamin Day",
+        "status": "listed",
+        "locator": "Indicative reading · Rowman & Littlefield · 2019"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR100",
+    "title": "International Relations: Theories, Concepts and Debates",
+    "ar": "العلاقات الدولية ومناقشة نظرياتها ومفاهيمها",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "diplomacy",
+      "government"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR100.htm",
+    "readings": [
+      {
+        "work": "The globalization of world politics: an introduction to international relations",
+        "author": "John Baylis, Steve Smith & Patricia Owens",
+        "status": "listed",
+        "locator": "Indicative reading · 9th ed. · 2023"
+      },
+      {
+        "work": "International Relations Theories: Discipline and Diversity",
+        "author": "Tim Dunne, Milja Kurki & Steve Smith (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · 5th ed. · 2020"
+      },
+      {
+        "work": "International Relations Theory Today",
+        "author": "Ken Booth & Steve Smith (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · 2nd ed. · 2016"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR200",
+    "title": "International Political Ideas: From Theory to Practice",
+    "ar": "الفكر السياسي الدولي من النظرية إلى التطبيق",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "diplomacy",
+      "history",
+      "social"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR200.htm",
+    "readings": [
+      {
+        "work": "Representations of the Intellectual",
+        "author": "E. Said",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "On Violence",
+        "author": "H. Arendt",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "The Wretched of the Earth",
+        "author": "F. Fanon",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "International Political Thought: A Historical Introduction",
+        "author": "E. Keene",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "International Relations and Non-Western Thought",
+        "author": "R. Shilliam",
+        "status": "listed",
+        "locator": "Indicative reading"
+      },
+      {
+        "work": "The Futurism of Young Asia",
+        "author": "B. K. Sarkar",
+        "status": "listed",
+        "locator": "Indicative reading"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR334",
+    "title": "European Defence and Security",
+    "ar": "الدفاع والأمن الأوروبيان",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "defense",
+      "security",
+      "diplomacy"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR334.htm",
+    "readings": [
+      {
+        "work": "Security in the New Europe",
+        "author": "Andrew Cottey",
+        "status": "listed",
+        "locator": "Indicative reading · Andrew Cottey"
+      },
+      {
+        "work": "Security and Defence Policy in the European Union",
+        "author": "Jolyon Howorth",
+        "status": "listed",
+        "locator": "Indicative reading · Jolyon Howorth"
+      },
+      {
+        "work": "The Elusive Quest for European Security: From EDC to CFSP",
+        "author": "Simon Duke",
+        "status": "listed",
+        "locator": "Indicative reading · Simon Duke"
+      },
+      {
+        "work": "The United States and European Security",
+        "author": "Paul Gebhard",
+        "status": "listed",
+        "locator": "Indicative reading · Paul Gebhard"
+      },
+      {
+        "work": "Nato and the Future of European Security",
+        "author": "Sean Kay",
+        "status": "listed",
+        "locator": "Indicative reading · Sean Kay"
+      },
+      {
+        "work": "The United States and European Defence",
+        "author": "Stanley Sloan",
+        "status": "listed",
+        "locator": "Indicative reading · Stanley Sloan"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR335",
+    "title": "Strategic Aspects of International Relations I",
+    "ar": "الأبعاد الاستراتيجية للعلاقات الدولية 1",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "military",
+      "defense",
+      "history",
+      "diplomacy"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR335.htm",
+    "readings": [
+      {
+        "work": "The Evolution of Strategy: Thinking War from Antiquity to the Present",
+        "author": "Beatrice Heuser",
+        "status": "listed",
+        "locator": "Indicative reading · Cambridge University Press · 2010"
+      },
+      {
+        "work": "Military Strategy: A Global History",
+        "author": "Jeremy Black",
+        "status": "listed",
+        "locator": "Indicative reading · Yale University Press · 2020"
+      },
+      {
+        "work": "Clausewitz & Contemporary War",
+        "author": "Antulio J. Echevarria II",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford · 2007"
+      },
+      {
+        "work": "The Strategy Bridge: theory for practice",
+        "author": "Colin S. Gray",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford · 2010"
+      },
+      {
+        "work": "Deciphering Sun Tzu: How to read The Art of War",
+        "author": "Derek M.C. Yuen",
+        "status": "listed",
+        "locator": "Indicative reading · Hurst · 2014"
+      },
+      {
+        "work": "Ethics and Military Strategy in the 21st Century: Moving beyond Clausewitz",
+        "author": "George Lucas",
+        "status": "listed",
+        "locator": "Indicative reading · Routledge · 2020"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR355",
+    "title": "Economic Diplomacy",
+    "ar": "الدبلوماسية الاقتصادية",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "economics",
+      "diplomacy",
+      "law"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR355.htm",
+    "readings": [
+      {
+        "work": "The new economic diplomacy: decision-making and negotiation in international economic relations",
+        "author": "Stephen Woolcock",
+        "status": "listed",
+        "locator": "Indicative reading · 5th ed. · Routledge · 2025"
+      },
+      {
+        "work": "The continent of international law: Explaining agreement design",
+        "author": "Barbara Koremenos",
+        "status": "listed",
+        "locator": "Indicative reading · Cambridge University Press · 2016"
+      },
+      {
+        "work": "The Uses and Abuses of Weaponized Interdependence",
+        "author": "Daniel W. Drezner, Henry Farrell & Abraham L. Newman (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · Brookings Institution Press · 2021"
+      },
+      {
+        "work": "Economic Diplomacy",
+        "author": "Maaike Okano-Heijmans",
+        "status": "listed",
+        "locator": "Indicative reading · The SAGE Handbook of Diplomacy · 2016 · pp. 552–563"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "IR315",
+    "title": "International Relations of the Middle East",
+    "ar": "العلاقات الدولية للشرق الأوسط",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "diplomacy",
+      "history",
+      "government"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/IR/2026_IR315.htm",
+    "readings": [
+      {
+        "work": "Making the Arab World: Nasser, Qutb, and the Clash That Shaped the Middle East",
+        "author": "Fawaz A. Gerges",
+        "status": "recommended",
+        "locator": "Indicative reading · Strongly advised before the course · Gerges"
+      },
+      {
+        "work": "The Middle East in International Relations: Power, Politics and Ideology",
+        "author": "F. Halliday",
+        "status": "recommended",
+        "locator": "Indicative reading · Strongly advised before the course · Halliday"
+      },
+      {
+        "work": "A Most Masculine State: Gender, Politics and Religion in Saudi Arabia",
+        "author": "Madawi al-Rasheed",
+        "status": "recommended",
+        "locator": "Indicative reading · Strongly advised before the course · al-Rasheed"
+      },
+      {
+        "work": "The Superpowers and the Middle East: Regional and International Politics",
+        "author": "Fawaz A. Gerges",
+        "status": "recommended",
+        "locator": "Indicative reading · Strongly advised before the course · Gerges"
+      },
+      {
+        "work": "International relations of the Middle East",
+        "author": "Louise Fawcett",
+        "status": "recommended",
+        "locator": "Indicative reading · Strongly advised before the course · Fawcett"
+      },
+      {
+        "work": "Over-stating the Arab State: politics and society in the Middle East",
+        "author": "Nazih Ayubi",
+        "status": "listed",
+        "locator": "Indicative reading · Course readings · Ayubi"
+      },
+      {
+        "work": "The State in the Middle East and North Africa",
+        "author": "Lisa Anderson",
+        "status": "listed",
+        "locator": "Indicative reading · Course readings · Comparative Politics · October 1987"
+      },
+      {
+        "work": "The Foreign Policies of Middle East States",
+        "author": "R. Hinnebusch & A. Ehteshami (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · Course readings · Hinnebusch & Ehteshami"
+      },
+      {
+        "work": "The Foreign Policies of Arab States",
+        "author": "B. Korany & A. Dessouki (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · Course readings · Korany & Dessouki"
+      },
+      {
+        "work": "Popular Politics in the Making of the Middle East",
+        "author": "John Chalcraft",
+        "status": "listed",
+        "locator": "Indicative reading · Course readings · Chalcraft"
+      },
+      {
+        "work": "Sectarianism in Iraq: Antagonistic Visions of Unity",
+        "author": "Fanar Haddad",
+        "status": "listed",
+        "locator": "Indicative reading · Course readings · Haddad"
+      },
+      {
+        "work": "Contending Visions of the Middle East: The History and Politics of Orientalism",
+        "author": "Z. Lockman",
+        "status": "listed",
+        "locator": "Indicative reading · Course readings · Lockman"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "SP373",
+    "title": "Policing, Security and Globalisation",
+    "ar": "العمل الشرطي والأمن والعولمة",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "security",
+      "law",
+      "government"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/SP/2026_SP373.htm",
+    "readings": [
+      {
+        "work": "Policing the Globe: Criminalization and crime control in international relations",
+        "author": "P. Andreas & E. Nadelmann",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford University Press · 2006"
+      },
+      {
+        "work": "Police reform and the dismantling of legal estrangement",
+        "author": "M. C. Bell",
+        "status": "listed",
+        "locator": "Indicative reading · The Yale Law Journal 126(7) · 2017 · p. 2054"
+      },
+      {
+        "work": "The politics of the police",
+        "author": "B. Bowling, R. Reiner & J.W. Sheptycki",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford University Press · 2019"
+      },
+      {
+        "work": "The Sage Handbook of Global Policing",
+        "author": "B. Bradford, B. Jauregui, I. Loader & J. Steinberg (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · Sage · 2016"
+      },
+      {
+        "work": "The Policing Web",
+        "author": "J.-P. Brodeur",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford University Press · 2010"
+      },
+      {
+        "work": "Settling institutional uncertainty: Policing Chicago and New York, 1877–1923",
+        "author": "J. Koehler & T. Cheng",
+        "status": "listed",
+        "locator": "Indicative reading · Criminology 61(3) · 2023 · pp. 518–545"
+      },
+      {
+        "work": "Policing: Key Readings",
+        "author": "T. Newburn (ed.)",
+        "status": "listed",
+        "locator": "Indicative reading · Willan · 2004"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "GV263",
+    "title": "Public Policy Analysis",
+    "ar": "تحليل السياسات العامة",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "government",
+      "social"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/GV/2026_GV263.htm",
+    "readings": [
+      {
+        "work": "The Politics of Policymaking",
+        "author": "Arjen Boin & Martin Lodge",
+        "status": "listed",
+        "locator": "Indicative reading · Boin & Lodge · 2024"
+      },
+      {
+        "work": "Public Policy",
+        "author": "Christoph Knill & Jale Tosun",
+        "status": "listed",
+        "locator": "Indicative reading · Macmillan · 2020"
+      },
+      {
+        "work": "Handbook on Policy, Process and Governing",
+        "author": "Hal Colebatch & Robert Hoppe",
+        "status": "listed",
+        "locator": "Indicative reading · Edward Elgar · 2018"
+      },
+      {
+        "work": "Understanding Public Policy. Theories and Issues",
+        "author": "P. Cairney",
+        "status": "listed",
+        "locator": "Indicative reading · Palgrave · 2019"
+      },
+      {
+        "work": "Policy Analysis for the Real World",
+        "author": "B.W. Hogwood & A.L. Gunn",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford University Press · 1984"
+      },
+      {
+        "work": "Agendas, Alternatives and Public Policies",
+        "author": "J.W. Kingdon",
+        "status": "listed",
+        "locator": "Indicative reading · 2nd ed. · HarperCollins · 1995"
+      },
+      {
+        "work": "How to Do Public Policy",
+        "author": "A. Hassel & K. Wegrich",
+        "status": "listed",
+        "locator": "Indicative reading · Hassel & Wegrich · 2022"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "EH211",
+    "title": "Africa and the World Economy, 1500-2000",
+    "ar": "أفريقيا والاقتصاد العالمي من 1500 إلى 2000",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "history",
+      "economics"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/EH/2026_EH211.htm",
+    "readings": [
+      {
+        "work": "A History of Modern Africa",
+        "author": "R.J. Reid",
+        "status": "listed",
+        "locator": "Indicative reading · General overview · 2009"
+      },
+      {
+        "work": "Africans: The History of a Continent",
+        "author": "J. Iliffe",
+        "status": "listed",
+        "locator": "Indicative reading · General overview · 1995"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "EH209",
+    "title": "The Family Economy in History: 1260 to the present day",
+    "ar": "اقتصاد الأسرة عبر التاريخ منذ عام 1260",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "history",
+      "economics",
+      "social"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/EH/2026_EH209.htm",
+    "readings": [
+      {
+        "work": "The Industrious Revolution: consumer behaviour and the household economy, 1650 to the present",
+        "author": "Jan de Vries",
+        "status": "listed",
+        "locator": "Indicative reading · Cambridge University Press · 2008"
+      },
+      {
+        "work": "Food, energy and the creation of industriousness",
+        "author": "Craig Muldrew",
+        "status": "listed",
+        "locator": "Indicative reading · Cambridge University Press · 2011"
+      },
+      {
+        "work": "Childhood and Child Labour in the British Industrial Revolution",
+        "author": "Jane Humphries",
+        "status": "listed",
+        "locator": "Indicative reading · Cambridge University Press · 2010"
+      },
+      {
+        "work": "Family standards of living over the long-run, England 1280-1850",
+        "author": "Sara Horrell, Jane Humphries & Jacob Weisdorf",
+        "status": "listed",
+        "locator": "Indicative reading · Past and Present · 2019"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "EH237",
+    "title": "Research Methods in Economic History",
+    "ar": "مناهج البحث في التاريخ الاقتصادي",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "history",
+      "economics"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/EH/2026_EH237.htm",
+    "readings": [
+      {
+        "work": "History in Practice",
+        "author": "L. Jordanova",
+        "status": "listed",
+        "locator": "Indicative reading · Jordanova · 2000"
+      },
+      {
+        "work": "Making History Count",
+        "author": "C.H. Feinstein & M. Thomas",
+        "status": "listed",
+        "locator": "Indicative reading · Feinstein & Thomas · 2002"
+      },
+      {
+        "work": "History by Numbers",
+        "author": "P. Hudson",
+        "status": "listed",
+        "locator": "Indicative reading · Hudson · 2000"
+      },
+      {
+        "work": "Collider Bias in Economic History Research",
+        "author": "E.B. Schneider",
+        "status": "listed",
+        "locator": "Indicative reading · Explorations in Economic History · 2020"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "EH307",
+    "title": "The Economic History of South Asia, 1600-2000",
+    "ar": "التاريخ الاقتصادي لجنوب آسيا من 1600 إلى 2000",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "history",
+      "economics"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/EH/2026_EH307.htm",
+    "readings": [
+      {
+        "work": "An Economic History of India",
+        "author": "Bishnupriya Gupta",
+        "status": "listed",
+        "locator": "Indicative reading · 1 · 2025"
+      },
+      {
+        "work": "The Economy of Modern India",
+        "author": "B.R. Tomlinson",
+        "status": "listed",
+        "locator": "Indicative reading · 2 · 2013"
+      },
+      {
+        "work": "The Economic History of India",
+        "author": "Tirthankar Roy",
+        "status": "listed",
+        "locator": "Indicative reading · 3 · 2020"
+      },
+      {
+        "work": "A New Economic History of Colonial India",
+        "author": "Latika Chaudhary et al. (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · 4 · 2016"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "GY327",
+    "title": "Global Environmental Governance",
+    "ar": "الحوكمة البيئية العالمية",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "environment",
+      "government",
+      "diplomacy"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/GY/2026_GY327.htm",
+    "readings": [
+      {
+        "work": "Advances in International Environmental Politics",
+        "author": "M.M. Betsill, K. Hochstetler & D. Stevis (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · 2nd ed. · Palgrave Macmillan · 2014"
+      },
+      {
+        "work": "Earth System Governance: World Politics in the Anthropocene",
+        "author": "F. Biermann",
+        "status": "listed",
+        "locator": "Indicative reading · MIT Press · 2014"
+      },
+      {
+        "work": "The Origins of the Syrian Conflict: Climate Change and Human Security",
+        "author": "M. Daoudy",
+        "status": "listed",
+        "locator": "Indicative reading · Cambridge University Press · 2020"
+      },
+      {
+        "work": "Great Powers, Climate Change and Global Environmental Responsibilities",
+        "author": "R. Falkner & B. Buzan (eds.)",
+        "status": "listed",
+        "locator": "Indicative reading · Oxford University Press · 2022"
+      }
+    ]
+  },
+  {
+    "institution": "lse",
+    "course": "EH221",
+    "title": "Boom and Bust: Macroeconomic History of the Modern World",
+    "ar": "الازدهار والكساد في تاريخ الاقتصاد الكلي الحديث",
+    "term": "2026/27",
+    "year": 2026,
+    "sectors": [
+      "economics",
+      "history"
+    ],
+    "url": "https://www.lse.ac.uk/resources/calendar/courseGuides/EH/2026_EH221.htm",
+    "readings": [
+      {
+        "work": "The Media is the Measure: Technical Change and Employment, 1909–49",
+        "author": "M. Alexopoulos & J.S. Cohen",
+        "status": "listed",
+        "locator": "Indicative reading · 2016 · pp. 792–810"
+      },
+      {
+        "work": "Measuring Economic Policy Uncertainty",
+        "author": "S.R. Baker, N. Bloom & S.J. Davis",
+        "status": "listed",
+        "locator": "Indicative reading · Quarterly Journal of Economics 131 · 2016 · pp. 1593–1636"
+      },
+      {
+        "work": "Nominal Wage Stickiness and Aggregate Supply in the Great Depression",
+        "author": "B.S. Bernanke & K. Carey",
+        "status": "listed",
+        "locator": "Indicative reading · Quarterly Journal of Economics 111 · 1996 · pp. 853–883"
+      },
+      {
+        "work": "Discretionary Tax Changes and the Macroeconomy: New Narrative Evidence from the United Kingdom",
+        "author": "J. Cloyne",
+        "status": "listed",
+        "locator": "Indicative reading · American Economic Review 103 · 2013 · pp. 1507–1528"
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "POLS1005",
+    "title": "Introduction to International Relations Foundations and Concepts",
+    "ar": "مدخل إلى أسس العلاقات الدولية ومفاهيمها",
+    "term": "First Semester 2025",
+    "year": 2025,
+    "sectors": [
+      "diplomacy",
+      "government"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/POLS1005",
+    "readings": [
+      {
+        "work": "World Politics: Interests, Interactions, and Institutions",
+        "author": "Jeffry A. Frieden, David A. Lake & Kenneth A. Schultz",
+        "status": "required",
+        "locator": "Prescribed Texts · International Student 5th ed. · W.W. Norton & Company · 2022"
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "POLS2094",
+    "title": "International Political Economy",
+    "ar": "الاقتصاد السياسي الدولي",
+    "term": "First Semester 2025",
+    "year": 2025,
+    "sectors": [
+      "economics",
+      "diplomacy"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/POLS2094",
+    "readings": [
+      {
+        "work": "Issues of International Political Economy",
+        "author": "Mark Hallerberg, Jeffrey Kucik & Bumba Mukherjee",
+        "status": "required",
+        "locator": "Prescribed Texts · Oxford University Press · 2019"
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "POLS2133",
+    "title": "Global Cooperation and Institutions",
+    "ar": "التعاون العالمي والمؤسسات الدولية",
+    "term": "First Semester 2025",
+    "year": 2025,
+    "sectors": [
+      "diplomacy",
+      "law",
+      "government"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/POLS2133",
+    "readings": [
+      {
+        "work": "International Organizations: Politics, Law, Practice",
+        "author": "Ian Hurd",
+        "status": "required",
+        "locator": "Prescribed Texts · 3rd ed. · Cambridge University Press · 2018"
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "MATH1013",
+    "title": "Mathematics and Applications 1",
+    "ar": "الرياضيات وتطبيقاتها 1",
+    "term": "First and Second Semesters 2025",
+    "year": 2025,
+    "sectors": [
+      "science"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/MATH1013",
+    "readings": [
+      {
+        "work": "Linear Algebra",
+        "author": "David Lay",
+        "status": "required",
+        "locator": "Prescribed Texts · 4th ed. or later"
+      },
+      {
+        "work": "Essential Calculus",
+        "author": "James Stewart",
+        "status": "required",
+        "locator": "Prescribed Texts · 2nd ed."
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "MATH1014",
+    "title": "Mathematics and Applications 2",
+    "ar": "الرياضيات وتطبيقاتها 2",
+    "term": "First and Second Semesters 2025",
+    "year": 2025,
+    "sectors": [
+      "science"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/MATH1014",
+    "readings": [
+      {
+        "work": "Linear Algebra",
+        "author": "David Lay",
+        "status": "required",
+        "locator": "Prescribed Texts · 3rd ed. or later"
+      },
+      {
+        "work": "Essential Calculus",
+        "author": "James Stewart",
+        "status": "required",
+        "locator": "Prescribed Texts · 2nd ed."
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "COMP1100",
+    "title": "Programming as Problem Solving",
+    "ar": "حل المشكلات بالبرمجة",
+    "term": "First and Second Semesters 2025",
+    "year": 2025,
+    "sectors": [
+      "technology",
+      "science"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/COMP1100",
+    "readings": [
+      {
+        "work": "Haskell: The Craft of Functional Programming",
+        "author": "Simon Thompson",
+        "status": "required",
+        "locator": "Prescribed Texts · 3rd ed. · Addison Wesley · 2011"
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "COMP1730",
+    "title": "Programming for Scientists",
+    "ar": "البرمجة للعلماء",
+    "term": "First and Second Semesters 2025",
+    "year": 2025,
+    "sectors": [
+      "science",
+      "technology"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/COMP1730",
+    "readings": [
+      {
+        "work": "Think Python: How to think like a computer scientist",
+        "author": "Allan Downey",
+        "status": "recommended",
+        "locator": "Preliminary Reading · We recommend · 2nd ed. · O’Reilly · 2015",
+        "isbn": "9781491939369"
+      },
+      {
+        "work": "Introduction to Scientific Programming with Python",
+        "author": "Joakim Sundnes",
+        "status": "recommended",
+        "locator": "Preliminary Reading · We recommend · Springer · 2020"
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "MATH1115",
+    "title": "Advanced Mathematics and Applications 1",
+    "ar": "الرياضيات المتقدمة وتطبيقاتها 1",
+    "term": "First Semester 2025",
+    "year": 2025,
+    "sectors": [
+      "science"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/MATH1115",
+    "readings": [
+      {
+        "work": "Elementary Linear Algebra: Applications Version",
+        "author": "Anton & Rorres",
+        "status": "required",
+        "locator": "Prescribed Texts · Applications Version"
+      },
+      {
+        "work": "Calculus",
+        "author": "Spivak",
+        "status": "required",
+        "locator": "Prescribed Texts · Spivak"
+      }
+    ]
+  },
+  {
+    "institution": "anu",
+    "course": "MATH1116",
+    "title": "Advanced Mathematics and Applications 2",
+    "ar": "الرياضيات المتقدمة وتطبيقاتها 2",
+    "term": "Second Semester 2025",
+    "year": 2025,
+    "sectors": [
+      "science"
+    ],
+    "url": "https://programsandcourses.anu.edu.au/2025/course/MATH1116",
+    "readings": [
+      {
+        "work": "Linear Algebra Done Right",
+        "author": "Sheldon Axler",
+        "status": "required",
+        "locator": "Prescribed Texts · 3rd ed."
+      }
+    ]
+  }
+]
