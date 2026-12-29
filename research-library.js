@@ -18,6 +18,10 @@ import {
   FileSearch,
   FileUp,
   HardDrive,
+  Paperclip,
+  Files,
+  CopyCheck,
+  FileText,
 } from "lucide";
 import { citationButton } from "./citations.js";
 import { messages } from "./ui-locales/library.js";
@@ -26,6 +30,11 @@ import { cleanRecord, libraryRIS } from "./library-records.js";
 import { MAX_RIS_BYTES, parseRIS } from "./ris-import.js";
 import { referenceForm } from "./reference-form.js";
 import { labels as importLabels } from "./ui-locales/import.js";
+import { labels as batchLabels } from "./ui-locales/batch.js";
+import { projectLabels } from "./ui-locales/projects.js";
+import { attachmentForm, duplicatesForm } from "./project-tools.js";
+import { batchForm } from "./batch-form.js";
+const tool = (k) => projectLabels[k][locale()];
 
 const locale = () =>
   Math.max(
@@ -492,10 +501,11 @@ function addReference(p, target, pdf) {
     pdf,
     project: p,
     folder: target,
-    async save(record) {
+    async save(record, file) {
       const result = await mutateLibrary({
         type: "importRecords",
         records: [record],
+        file,
         projectId: p.id,
         folderId: target?.id,
       });
@@ -505,6 +515,28 @@ function addReference(p, target, pdf) {
       m.close();
       panel.querySelector(".libStatus").textContent =
         t("saved") + " " + record.title;
+    },
+  });
+}
+function importBatch(p, target) {
+  const language = locale();
+  const m = modal(batchLabels.batch[language]);
+  batchForm(m, {
+    language,
+    project: p,
+    folder: target,
+    async save(records) {
+      const result = await mutateLibrary({
+        type: "importRecords",
+        projectId: p.id,
+        folderId: target?.id,
+        records,
+      });
+      choose(p.id, target?.id);
+      apply(result.state);
+      m.close();
+      panel.querySelector(".libStatus").textContent =
+        t("imported") + " · " + result.imported;
     },
   });
 }
@@ -638,7 +670,12 @@ function restore() {
     m.close();
     panel.querySelector(".libStatus").textContent = t("restored");
   });
-  f.append(el("p", "", t("restoreAsk")), field("backup", file), actions);
+  f.append(
+    el("p", "", t("restoreAsk")),
+    el("p", "libHint", tool("backupPdf")),
+    field("backup", file),
+    actions,
+  );
 }
 
 const fold = (s) =>
@@ -683,6 +720,11 @@ function matches(p, keys, orderedIds) {
             r.isbn,
             ...r.issn,
             ...r.aliases,
+            r.rawReference,
+            ...(i.attachments || []).flatMap((f) => [
+              f.name,
+              ...f.annotations.flatMap((a) => [a.quote, a.comment]),
+            ]),
             ...i.tags,
             i.note,
           ].join(" "),
@@ -796,8 +838,37 @@ function card(item, paths) {
     );
   if (badges.childNodes.length) meta.append(badges);
   if (item.note) meta.append(auto("p", "libNote", item.note));
+  if (r.rawReference) {
+    const raw = el("details", "libAbstract");
+    raw.append(
+      el("summary", "", tool("raw")),
+      auto("p", "libHint", r.rawReference),
+    );
+    meta.append(raw);
+  }
+  const marks = item.attachments?.reduce((s, f) => s + f.annotations.length, 0);
+  const attachmentTitle = [
+    tool("files"),
+    item.attachments?.length,
+    marks ? tool("marks") + " " + marks : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   actions.append(
     button(t("edit"), () => saveTo(r, true), "libLink libEdit", NotebookPen),
+    button(
+      attachmentTitle,
+      () =>
+        attachmentForm(modal(tool("files")), {
+          language: locale(),
+          project: project(),
+          item,
+          apply,
+          download,
+        }),
+      "libLink libAttachments",
+      Paperclip,
+    ),
     citationButton([r]),
     button(
       t("remove"),
@@ -1013,6 +1084,15 @@ function render() {
   } else {
     const main = el("div", "libMain"),
       current = p.folders.find((f) => f.id === folder);
+    const word = el("a", "libBtn libLink libWord");
+    word.href = "./word.html?lang=" + ["ar", "en", "fr", "es", "zh"][locale()];
+    word.target = "_blank";
+    word.rel = "noopener noreferrer";
+    word.append(
+      icon(FileText),
+      el("span", "", tool("word")),
+      icon(ExternalLink),
+    );
     main.append(
       group(
         "libRow libProject",
@@ -1038,6 +1118,29 @@ function render() {
             "libImport",
             Upload,
           ),
+          button(
+            batchLabels.batch[locale()],
+            () => importBatch(p, current),
+            "libBatch",
+            Files,
+          ),
+        ),
+        group(
+          "libActions libManagement",
+          button(
+            tool("duplicates"),
+            () =>
+              duplicatesForm(modal(tool("duplicates")), {
+                project: p,
+                language: locale(),
+                apply,
+                paths: new Map(folderOptions(p)),
+                backup,
+              }),
+            "libLink libDuplicates",
+            CopyCheck,
+          ),
+          word,
         ),
       ),
     );
@@ -1045,7 +1148,16 @@ function render() {
     main.append(displayList(p));
     panel.append(group("libLayout", rail(p), main));
   }
-  panel.append(group("libPrivacy", icon(HardDrive), el("p", "", t("local"))));
+  const hasFiles = state.projects.some((p) =>
+    p.items.some((i) => i.attachments?.length),
+  );
+  panel.append(
+    group(
+      "libPrivacy",
+      icon(HardDrive),
+      el("p", "", t("local") + (hasFiles ? " " + tool("backupPdf") : "")),
+    ),
+  );
 }
 function apply(next) {
   epoch++;

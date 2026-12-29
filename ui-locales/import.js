@@ -29,11 +29,11 @@ export const labels = {
     "PDF 文件，最多 50 MiB",
   ],
   local: [
-    "يُقرأ الملف على جهازك وتُحفظ بيانات المرجع فقط. عند جلب البيانات يُرسل المعرّف المحدّد فقط إلى الفهرس الخارجي.",
-    "The PDF stays on your device. Only reference data is saved. Looking up a record sends only the selected ID to the catalogue.",
-    "Le PDF reste sur votre appareil. Seule la notice est enregistrée. La recherche transmet uniquement l’identifiant choisi au catalogue.",
-    "El PDF permanece en el dispositivo. Solo se guarda la ficha. La consulta envía únicamente el identificador elegido al catálogo.",
-    "PDF 仅在本机读取，只保存文献记录。查询时仅向目录服务发送所选标识符。",
+    "يُقرأ الملف على جهازك ويمكنك اختيار حفظ نسخة منه مع المرجع. عند جلب البيانات يُرسل المعرّف المحدّد فقط إلى الفهرس الخارجي.",
+    "The PDF stays on your device. Attaching a copy is optional. Looking up a record sends only the selected ID to the catalogue.",
+    "Le PDF reste sur votre appareil. La pièce jointe est facultative. La recherche transmet uniquement l’identifiant choisi au catalogue.",
+    "El PDF permanece en el dispositivo. Adjuntar una copia es opcional. La consulta envía únicamente el identificador elegido al catálogo.",
+    "PDF 仅在本机读取，可选择保留附件。查询时仅向目录服务发送所选标识符。",
   ],
   identifier: [
     "معرّف واحد أو رابط DOI أو PubMed",

@@ -10,6 +10,20 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.26.0 · From a reading list to a document
+
+Open **Research library** and select a project and optionally a folder.
+
+- **Import references in bulk** accepts one DOI, ISBN or PMID per line, pasted or read from a single-column UTF-8 TXT or CSV file up to 1 MiB. Select the entries to look up. External catalogue requests send individual identifiers, up to 50 per batch of lookups.
+- Choose a text-based PDF up to 50 MiB to scan its **bibliography** for up to 1,000 entries. The app looks for section headings throughout the file. Specify a PDF page range if needed. Check entry boundaries and proposed metadata, especially for multi-column layouts. Entries without identifiers retain the printed text for review.
+- **PDF attachments** store a local copy when requested. Open an attachment, select text, choose a highlight color and add a comment. Return to a highlighted passage, copy a quote or search comments in the project. Verify quotes against the original page when PDF text encoding is unreliable.
+- **Review duplicates** suggests matching pairs within the project. Choose a primary record and preview the result. Confirm to fill missing data and combine notes, tags, folder memberships and attachments. Back up first.
+- Install the [Microsoft Word add-in](docs/word.en.md) in a compatible Word environment to insert an in-text citation, native footnote or bibliography at the cursor. Browser preview and Word document export are also available.
+
+**Backups** include project data, annotations, highlight positions and file fingerprints in JSON. Store your original PDFs separately and reattach the same files after restoring the library. Browser storage is local. Citation exports omit private notes.
+
+With the development server running, use `APP_URL=http://127.0.0.1:3000 npm run test:projects` and `APP_URL=http://127.0.0.1:3000 npm run test:annotations`.
+
 ## Version 1.25.0 · Import references
 
 In **Research library**, create or select a project and optionally open a folder. Review the work type, title, authors and publication details before saving a reference. It is then available for citations, footnotes and bibliographies.

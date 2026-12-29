@@ -1,0 +1,129 @@
+.projectTools .libBody,
+.attItem,
+.attConfirm,
+.mergeOption,
+.mergePreview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.projectTools .libBody {
+  padding-top: 12px;
+}
+.projectTools .libHint {
+  font-size: 0.94em;
+}
+.projectTools :is(.attItem, .mergeOption, .mergePreview) {
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  align-content: start;
+  gap: 6px;
+}
+.attItem .libNote {
+  margin-block: 6px;
+}
+.attItem .attRemove {
+  color: var(--lib-danger);
+  margin-inline-start: auto;
+}
+.checkProject {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 9px;
+}
+.checkProject input {
+  accent-color: var(--lib-ink);
+  height: 19px;
+  width: 19px;
+  flex-shrink: 0;
+}
+.projectTools .attPicker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.projectTools .attPicker input {
+  max-width: 100%;
+}
+.projectTools .libBody > .libHint {
+  padding: 0;
+}
+.projectTools [role="status"]:empty {
+  display: none;
+}
+dialog.libDialog.libCompare {
+  width: min(94vw, 840px);
+}
+.libCompare .pairSelect {
+  font: inherit;
+  color: var(--lib-ink);
+  background: var(--lib-paper);
+  border-radius: 9px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  width: 100%;
+}
+.libCompare .mergeRecords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.libCompare .mergeOption {
+  cursor: pointer;
+}
+.libCompare .mergeOption:has(input:checked) {
+  border-color: var(--lib-ink);
+  background: var(--lib-soft);
+}
+.libCompare .mergePreview {
+  border-inline-start: 4px solid var(--lib-gold);
+}
+.libCompare .mergePreview b {
+  color: var(--lib-gold);
+}
+.libProject .libActions:not(.libTitleBar) {
+  gap: 8px;
+}
+#library .libProject {
+  align-items: stretch;
+  flex-direction: column;
+}
+#library .libProject .libTitleBar {
+  margin: 0;
+}
+#library .libManagement {
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+#library .libManagement .libBtn {
+  min-height: 36px;
+  padding-block: 3px;
+}
+#library .libWord {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+@media (max-width: 550px) {
+  .projectTools .attPicker,
+  .libCompare .mergeRecords {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #library .libProject .libActions:not(.libTitleBar) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #library .libProject .libActions:not(.libTitleBar) .libBtn {
+    justify-content: center;
+    white-space: normal;
+    line-height: 1.4;
+    padding-inline: 6px;
+  }
+  #library .libProject .libBatch {
+    grid-column: 1/-1;
+  }
+}

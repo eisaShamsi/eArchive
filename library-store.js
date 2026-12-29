@@ -1,5 +1,13 @@
-import { createStore, get, update } from "idb-keyval";
+import { createStore, get, promisifyRequest } from "idb-keyval";
 import { cleanRecord, referenceIndex } from "./library-records.js";
+import {
+  validateFiles,
+  validateMarks,
+  storedFiles,
+  addFile,
+  fileKey,
+} from "./library-files.js";
+import { mergedItem } from "./library-duplicates.js";
 
 // One document in a separate database keeps every change atomic, including
 // removing a folder and its memberships. Existing bookmarks are independent.
@@ -65,10 +73,22 @@ function unique(seen, value) {
   seen.add(value);
   return value;
 }
+// Property insertion order can change during backup validation.
+function snapshot(value) {
+  return JSON.stringify(value, (_, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(
+          Object.keys(v)
+            .sort()
+            .map((k) => [k, v[k]]),
+        )
+      : v,
+  );
+}
 
 // Parse the entire backup before merging anything. Rebuild the object from
 // allowed fields only. Folder and item identifiers are local to their project.
-function parseLibrary(value) {
+function parseLibrary(value, restoring) {
   check(value?.version === 1 && Array.isArray(value.projects));
   const projectIds = new Set(),
     names = new Set();
@@ -117,15 +137,18 @@ function parseLibrary(value) {
         priority: priority(item.priority),
         folderIds: memberships(item.folderIds, parents),
         added: item.added,
+        ...(item.attachments === undefined
+          ? {}
+          : { attachments: validateFiles(item.attachments, restoring) }),
       };
     });
     return { id: p.id, name: title, folders, items };
   });
   return { version: 1, projects };
 }
-function validated(value) {
+function validated(value, restoring = false) {
   try {
-    return parseLibrary(value);
+    return parseLibrary(value, restoring);
   } catch {
     throw new LibraryError("invalid");
   }
@@ -173,7 +196,7 @@ export function reduceLibrary(previous, action, { seed = "0", now = 0 } = {}) {
     return value;
   }
   if (action.type === "restore") {
-    const incoming = validated(action.data);
+    const incoming = validated(action.data, true);
     const names = new Set(projects.map((p) => canonical(p.name)));
     for (const p of incoming.projects) {
       p.id = fresh("p", projectIds);
@@ -240,6 +263,7 @@ export function reduceLibrary(previous, action, { seed = "0", now = 0 } = {}) {
     }
     case "importRecords": {
       check(Array.isArray(action.records) && action.records.length > 0);
+      if (action.file) check(action.records.length === 1);
       const folderIds = memberships(
         action.folderId ? [action.folderId] : [],
         new Set(folders.map((f) => f.id)),
@@ -262,6 +286,7 @@ export function reduceLibrary(previous, action, { seed = "0", now = 0 } = {}) {
           priority: "normal",
           folderIds: [...folderIds],
         });
+        if (action.file) addFile(items.at(-1), record.fileKey, action.file);
         result.imported++;
       }
       break;
@@ -293,6 +318,52 @@ export function reduceLibrary(previous, action, { seed = "0", now = 0 } = {}) {
       result.existing = !!existing;
       break;
     }
+    case "attach":
+    case "detach":
+    case "annotate": {
+      const item = items.find((i) => i.id === action.itemId);
+      check(item, "missing");
+      if (action.type === "attach") {
+        addFile(item, action.hash, action.file);
+        break;
+      }
+      const file = item.attachments?.find((f) => f.hash === action.hash);
+      check(file, "missing");
+      check(
+        snapshot(file.annotations) === snapshot(action.expected),
+        "conflict",
+      );
+      if (action.type === "detach") {
+        item.attachments.splice(item.attachments.indexOf(file), 1);
+        if (!item.attachments.length) delete item.attachments;
+      } else {
+        check(file.available, "missing");
+        file.annotations = validateMarks(action.annotations);
+      }
+      break;
+    }
+    case "merge": {
+      const [first, second] = [action.primary, action.secondary].map(
+        (prior) => {
+          const current = items.find((i) => i.id === prior?.id);
+          check(current && snapshot(current) === snapshot(prior), "conflict");
+          return current;
+        },
+      );
+      check(first !== second);
+      const merged = mergedItem(first, second);
+      check(
+        !items.some(
+          (i) =>
+            i !== first && i !== second && i.record.key === merged.record.key,
+        ),
+        "conflict",
+      );
+      items[items.indexOf(first)] = merged;
+      items.splice(items.indexOf(second), 1);
+      result.itemId = merged.id;
+      break;
+    }
     case "remove": {
       const index = items.findIndex((i) => i.id === action.itemId);
       check(index >= 0, "missing");
@@ -314,21 +385,60 @@ export async function readLibrary() {
   }
   return value === undefined ? empty() : validated(value);
 }
+export async function readAttachment(hash) {
+  const file = await get(fileKey(hash), db);
+  check(file instanceof Blob, "missing");
+  return file;
+}
 export async function mutateLibrary(action) {
-  let result;
   try {
     const seed = crypto.getRandomValues(new Uint32Array(4)).join("-");
-    await update(
-      key,
-      (previous) => {
-        result = reduceLibrary(previous, action, { seed, now: Date.now() });
-        return result.state;
-      },
-      db,
+    // Keep binary data out of the project document. Reclaim bytes only
+    // after the last live reference is removed, in the same transaction.
+    return await db(
+      "readwrite",
+      (store) =>
+        new Promise((resolve, reject) => {
+          const request = store.get(key);
+          const done = promisifyRequest(store.transaction);
+          let result;
+          done.then(() => resolve(result), reject);
+          request.onsuccess = () => {
+            try {
+              const previous = request.result;
+              result = reduceLibrary(previous, action, {
+                seed,
+                now: Date.now(),
+              });
+              if (
+                action.type === "attach" ||
+                (action.file && result.imported)
+              ) {
+                const hash = action.hash ?? action.records[0].fileKey;
+                store.put(
+                  action.file.slice(0, action.file.size, "application/pdf"),
+                  fileKey(hash),
+                );
+              }
+              if (["remove", "detach", "deleteProject"].includes(action.type)) {
+                const keep = storedFiles(result.state);
+                for (const hash of storedFiles(previous))
+                  if (!keep.has(hash)) store.delete(fileKey(hash));
+              }
+              store.put(result.state, key);
+            } catch (err) {
+              reject(err);
+              store.transaction.abort();
+            }
+          };
+        }),
     );
-    return result;
   } catch (error) {
-    if (error instanceof LibraryError) throw error;
+    if (
+      error instanceof LibraryError ||
+      ["attached", "conflict", "mergeLimit", "invalid"].includes(error.message)
+    )
+      throw error;
     throw new LibraryError("storage");
   }
 }

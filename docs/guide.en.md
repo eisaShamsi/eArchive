@@ -2,7 +2,7 @@
 
 # eArchive user guide
 
-Version 1.25.0 · 29 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
+Version 1.26.0 · 29 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
 
 Use [eArchive](https://earchive.ae/) to find books, documents and newspapers, compare accounts and cite sources. If you have an identifier or PDF, start in [Research library](https://earchive.ae/#library). You can work without an account.
 
@@ -22,8 +22,12 @@ Try **Sharjah** with **All materials** and **All languages** selected. Choose **
 - [Add a reference by identifier](#part19)
 - [Extract details from a PDF](#part20)
 - [Follow references cited in a PDF](#part21)
+- [Import a list of references](#part25)
+- [Highlight and comment on an attachment](#part26)
 - [Import and export a set of references](#part22)
+- [Review possible duplicates](#part27)
 - [Create citations and footnotes](#part23)
+- [Cite directly in Microsoft Word](#part28)
 - [Check how a course uses a source](#part24)
 - [Turn a question into a search](#part2)
 - [Narrow results and export references](#part3)
@@ -48,7 +52,7 @@ Try **Sharjah** with **All materials** and **All languages** selected. Choose **
 
 Open [Research library](https://earchive.ae/#library) and choose **New project**. Name it after your research question. For a study of memoirs, for example, you might create folders for authors and periods.
 
-![Choose a project and folder before adding or importing a reference.](images/guide-125/en-library.png)
+![Choose a project and folder before adding or importing a reference.](images/guide-126/en-library.png)
 
 *Choose a project and folder before adding or importing a reference.*
 
@@ -88,7 +92,7 @@ In a [library project](https://earchive.ae/#library), choose **Add by ID**. Ente
 
 Choose **Import PDF** in the destination project. Select one PDF of up to 50 MiB on your device. The browser reads the file locally.
 
-![This sample PDF illustrates what the browser can read from file properties and the first two pages.](images/guide-125/en-pdf.png)
+![This sample PDF illustrates what the browser can read from file properties and the first two pages.](images/guide-126/en-pdf.png)
 
 *This sample PDF illustrates what the browser can read from file properties and the first two pages.*
 
@@ -96,7 +100,7 @@ Choose **Import PDF** in the destination project. Select one PDF of up to 50 MiB
 
 2. If you see several IDs, select the correct **Document ID** yourself. Choose **No ID** if none matches. To check a catalogue, choose **Look up**. Only the selected identifier is sent.
 
-3. Correct missing or inaccurate fields and choose **Save reference**. Keep your PDF separately. The library saves the reference without attaching the file.
+3. Correct the fields. To attach the original, check **Keep a copy of the PDF with this reference in this browser** before choosing **Save reference**. Leave it unchecked for details only.
 
 > **Scanned or locked files**
 >
@@ -122,6 +126,46 @@ If an article is relevant to your topic, follow its citations to the original so
 >
 > A bibliography may start earlier, exist only as a scan or contain no identifiers. Copy a legible identifier into **Add by ID**, or search by the title and author.
 
+<a id="part25"></a>
+
+## Import a list of references
+
+In the destination project or folder, choose **Import references in bulk**. Use up to 1,000 entries. Paste one DOI, ISBN or PMID per line or choose a single-column UTF-8 TXT or CSV file up to 1 MiB.
+
+![Review the list locally before sending any selected identifiers to catalogues.](images/guide-126/en-batch.png)
+
+*Review the list locally before sending any selected identifiers to catalogues.*
+
+1. For a PDF bibliography, choose a PDF with selectable text up to 50 MiB. Leave the page fields blank for automatic detection, or enter the first and last PDF page numbers yourself.
+
+2. Choose **Preview locally**. Compare entries with the original, then use **Look up selected** for up to 50 identifiers at a time. Repeat for the next group. **Stop** keeps completed results for review.
+
+3. Correct titles, authors and dates. Select the records to keep and choose **Save selected ready entries**. Check your project before starting another list.
+
+> **When an entry has no ID**
+>
+> Check the extracted text against the printed reference. Lines can split or join on multi-column pages. Only accept a record whose details you verified.
+
+<a id="part26"></a>
+
+## Highlight and comment on an attachment
+
+On a reference card, open **PDF attachments** and choose **Attach PDF** if needed. Choose **Read and annotate**. This example uses page 1 of a sample document about coastal archives.
+
+![The highlight marks the quotation. The private comment suggests checking the customs ledger.](images/guide-126/en-annotations.png)
+
+*The highlight marks the quotation. The private comment suggests checking the customs ledger.*
+
+1. Select a passage on a single page. Compare the extracted quotation with the page, especially when the PDF combines letters or has several columns. Image-only pages may lack selectable text.
+
+2. Choose a highlight colour, add a private comment and select **Save quotation**. Reopen the quotation to return to its page. The highlight follows the page when you zoom.
+
+3. Copy the quotation or edit the comment. Keep the author’s words separate from your interpretation. Check the printed page number before citing.
+
+> **Keep your originals**
+>
+> The library’s JSON backup includes quotations, comments, highlight positions and file fingerprints. Store the PDFs separately. After restoring, attach the exact original files. A new scan or a resaved PDF can have a different fingerprint.
+
 <a id="part22"></a>
 
 ## Import and export a set of references
@@ -142,6 +186,26 @@ Use RIS to move references between applications. To transfer a PDF record withou
 >
 > Two chapters can share a book’s ISBN. Check their titles and page ranges. RIS import skips personal notes, tags and attachments. Existing project notes stay in place.
 
+<a id="part27"></a>
+
+## Review possible duplicates
+
+Choose **Review duplicates** in a project. A matching title, author and year can point to the same work or different editions. This example uses two fictional records.
+
+![Compare sources and publishers before deciding which record should supply the main fields.](images/guide-126/en-duplicates.png)
+
+*Compare sources and publishers before deciding which record should supply the main fields.*
+
+1. Compare each proposed pair. Check identifiers, language, publisher, edition and page numbers. If a match is uncertain, leave the records separate.
+
+2. Choose **Use as primary** for the record you trust. Check **Merged record preview**. The primary record supplies conflicting details and the other fills missing fields.
+
+3. Check the confirmation box and choose **Merge references** only after checking the preview. The combined record retains folders, tags, notes and annotations.
+
+> **Before merging**
+>
+> Back up the project and keep your original PDFs. A merge replaces two records in this project. If the records changed during review, reopen them and compare the new details.
+
 <a id="part23"></a>
 
 ## Create citations and footnotes
@@ -161,6 +225,26 @@ Choose **Cite** beside one source or filter a project and choose **Cite referenc
 > **Choose a file**
 >
 > **Download Word file** creates editable footnotes and a bibliography. **CSL-JSON** carries source details and locations without project notes or tags.
+
+<a id="part28"></a>
+
+## Cite directly in Microsoft Word
+
+Choose **Word add-in** in the library or open [Word setup](https://earchive.ae/word.html?lang=en). To use a separate Word document instead, choose **Download Word file** in the citation window.
+
+![Download word.xml to install the task pane. The browser also supports preview and copy.](images/guide-126/en-word.png)
+
+*Download word.xml to install the task pane. The browser also supports preview and copy.*
+
+1. In Word for the web, open an editable document. Under **Home**, choose **Add-ins**, then **More Add-ins** and **Upload My Add-in**. Select word.xml. If uploads are disabled, contact your Microsoft 365 administrator.
+
+2. Open eArchive in Word and choose **Open JSON or RIS**. Use a library backup or RIS export if **Read local library** finds nothing. Word can use separate storage. Choose a project and up to 200 references.
+
+3. Choose an in-text citation, footnote or bibliography. Select the active source and page for a single citation. Review the preview, place the cursor and choose **Insert in Word**. Insertion follows any selected text.
+
+> **What updates automatically**
+>
+> Word numbers its native footnotes. The citation text and bibliography stay as inserted. Keep the same set and order for numeric styles. With WordApi older than 1.5, copy the preview into a footnote manually.
 
 <a id="part24"></a>
 
