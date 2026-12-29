@@ -2263,6 +2263,14 @@
    "shards": 64,
    "updated": "2026-12-29",
    "seconds": 89.48
+  },
+  {
+   "name": "set-283",
+   "source": "uspto",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 77.22
   }
  ],
  "sources": {
@@ -2807,10 +2815,10 @@
    "excludedAds": 0
   },
   "uspto": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjEwNzExMDgxIn1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Imdvdi51c3B0by5wYXRlbnRzLmFwcGxpY2F0aW9uLjEwNzY2NzU4In1d",
    "done": false,
    "total": 409692,
-   "count": 320000,
+   "count": 360000,
    "updated": "2026-12-29",
    "excludedAds": 0
   },
@@ -2927,6 +2935,6 @@
    "excludedAds": 0
   }
  },
- "turn": 1139,
- "nextSource": "thammasat_university"
+ "turn": 1149,
+ "nextSource": "al-jazirah-user-uploads"
 }
