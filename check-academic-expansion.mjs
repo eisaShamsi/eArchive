@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
+import { intentRank, searchIntent } from "./search-intent.js";
 import { localSummary } from "./summary-language.js";
 import { emiratiBooks, matchesEmiratiBook } from "./emirati-books.js";
 import { entries, groupWorks, findAcademic } from "./academic-data.js";
@@ -87,6 +88,19 @@ assert.equal(
     .length,
   6,
 );
+for (const [query, count] of [
+  ["Sultan bin Muhammad Al Qasimi", 20],
+  ["Mohammed bin Rashid", 6],
+  ["الشيخ محمد بن راشد آل مكتوم", 6],
+  ["My Early Life", 1],
+]) {
+  const intent = searchIntent(query);
+  const hits = emiratiBooks.filter(
+    (b) =>
+      matchesEmiratiBook(b.id, query) && Number.isFinite(intentRank(b, intent)),
+  );
+  assert.equal(hits.length, count, query);
+}
 console.log(
   "Journal identities, source links, local summaries and book editions passed",
   serials.length,
@@ -165,7 +179,11 @@ try {
     await p.press("#hero input", "Enter");
     await p.waitForSelector(".item[data-id='" + id + "']");
   }
-  assert.equal(journalRequests, 0, "A book ISBN should not trigger an ISSN lookup");
+  assert.equal(
+    journalRequests,
+    0,
+    "A book ISBN should not trigger an ISSN lookup",
+  );
   await p.goto(root + "/#academic?tab=journals&q=2812-5509");
   await p.waitForSelector("#academic [data-reload]");
   offline = false;
