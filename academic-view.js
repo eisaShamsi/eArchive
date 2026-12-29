@@ -94,7 +94,8 @@ function filters(materials, rows, state) {
           [...new Set(rows.map((r) => r.year))].sort((a, b) => b - a),
           "yearFilter",
           String,
-        )
+        ) +
+        select("access", ["brief", "pdf"], "access")
       : ""
   }
   <button type="reset">${t("reset")}</button>
@@ -142,13 +143,22 @@ function evidence(r) {
   <div><strong>${t(r.status)}</strong> · ${isolate(display(r.org))}</div>
   <div>${label.map(isolate).join(" · ")}</div>
   <small>${isolate(r.locator)}${r.isbn ? " · " + isolate("ISBN " + r.isbn) : ""}</small>
-  ${external(r.url, t(course ? "readingList" : "source"))}
+  ${Object.values(r.pdf || {}).includes(r.url) ? "" : external(r.url, t(course ? "readingList" : "source"))}
+  ${r.pdf ? `<div class="academicDownloads">${r.pdf.ar ? external(r.pdf.ar, t("arabicPdf")) : ""}${r.pdf.en ? external(r.pdf.en, t("englishPdf")) : ""}</div>` : ""}
  </section>`;
 }
 function workCard({ items, organizations }) {
   const { author, work } = items[0];
+  // A course can assign a chapter. Keep the whole-work summary separate
+  // from the evidence for each specific reading and edition.
+  const item = items.find((r) => r.brief);
+  const brief = item
+    ? `<p class="workSummary" lang="${locales[language()]}">${esc(item.brief[language()])}</p>
+    ${item.briefSource ? external(item.briefSource, t("summarySource")) : ""}`
+    : "";
   return `<article class="academicWork">
    <div><h3>${isolate(work)}</h3>${author ? isolate(author) : ""}
+   ${brief}
    ${items.length > 1 ? `<p>${t("guide")} · ${organizations} &nbsp; ${t("instances")} · ${items.length}</p>` : ""}
    <a class="academicTitle" href="./search.html?q=${encodeURIComponent(work)}">${t("compare")}</a></div>
    <div>${items.map(evidence).join("")}</div>
@@ -269,12 +279,12 @@ export function setupAcademic(openRecord) {
     );
     $("#academicMore").hidden = limit >= cards.length;
   }
-  function update() {
+  function update(keepPage = false) {
     const values = Object.fromEntries(new FormData($(".academicFilters")));
     values.q = values.q.trim().slice(0, 240);
     state = { tab: archive ? "archives" : materials ? "works" : "", ...values };
     history.replaceState(history.state, "", hashFor(state));
-    limit = batch;
+    if (!keepPage || !limit) limit = batch;
     draw();
     const common = { sector: state.sector, country: state.country, q: state.q };
     for (const link of panel.querySelectorAll(
@@ -288,7 +298,7 @@ export function setupAcademic(openRecord) {
       });
     }
   }
-  async function route() {
+  async function route(keepPage = false) {
     const token = ++active;
     cancel();
     if (!onPage()) return;
@@ -298,7 +308,7 @@ export function setupAcademic(openRecord) {
     archive = state.tab === "archives";
     materials = state.tab === "works";
     state.q = (state.q || "").slice(0, 240);
-    window.scrollTo(0, 0);
+    if (!keepPage) window.scrollTo(0, 0);
     if (archive && !archives) {
       panel.textContent = t("loading");
       try {
@@ -338,7 +348,7 @@ export function setupAcademic(openRecord) {
    <p id="academicStats" role="status"></p>
    <div id="academicResults" class="${materials ? "academicWorks" : "academicOrgs"}"></div>
    <button id="academicMore">${t("more")}</button>`;
-    update();
+    update(keepPage);
   }
   panel.addEventListener("input", (e) => {
     if (!e.target.closest(".academicFilters")) return;
@@ -385,9 +395,9 @@ export function setupAcademic(openRecord) {
     } else if (button.dataset.next)
       research(button.closest("details"), Number(button.dataset.next));
   });
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => route());
   const observer = new MutationObserver(() => {
-    if (onPage()) route();
+    if (onPage()) route(true);
   });
   observer.observe(document.documentElement, {
     attributes: true,

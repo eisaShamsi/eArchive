@@ -160,7 +160,47 @@ for (const r of entries) {
   assert.ok(
     nonempty(r.work) && nonempty(r.locator) && Number.isInteger(r.year),
   );
-  assert.ok(("." + official(r.url)).endsWith("." + official(r.org.url)), r.url);
+  const host = official(r.url);
+  assert.ok(
+    ("." + host).endsWith("." + official(r.org.url)) ||
+      (r.institution === "anu" &&
+        r.course &&
+        host === "programsandcourses.anu.edu.au"),
+    r.url,
+  );
+  if (r.brief) {
+    assert.equal(r.brief.length, 5);
+    assert.ok(r.brief.every(nonempty));
+    for (const [i, script] of [
+      /\p{Script=Arabic}/u,
+      /\p{Script=Latin}/u,
+      /\p{Script=Latin}/u,
+      /\p{Script=Latin}/u,
+      /\p{Script=Han}/u,
+    ].entries())
+      assert.match(r.brief[i], script);
+    if (r.course) assert.ok(r.briefSource);
+    if (r.briefSource)
+      assert.ok(
+        [
+          "mitpress.mit.edu",
+          "ucpress.edu",
+          "nber.org",
+          "cms.ndc.ac.ae",
+          "kaiptc.org",
+        ].includes(official(r.briefSource)),
+      );
+  }
+  if (r.pdf) {
+    for (const [lang, href] of Object.entries(r.pdf)) {
+      assert.ok(["ar", "en"].includes(lang));
+      assert.ok(
+        ("." + official(href)).endsWith("." + official(r.org.url)),
+        href,
+      );
+    }
+    assert.ok(r.briefSource.startsWith(r.pdf.en + "#page="));
+  }
   if (r.course) {
     assert.match(r.status, /^(required|recommended|additional|listed)$/);
     assert.ok(nonempty(r.author) && terms[r.work]?.every(nonempty), r.work);
@@ -204,6 +244,48 @@ const issues = findAcademic(entries, {
 assert.ok(issues.length > 1 && issues.every((r) => r.status === "published"));
 assert.equal(groupWorks(issues).length, issues.length);
 
+assert.equal(issues.length, 13);
+assert.ok(issues.every((r) => r.pdf && r.brief));
+unique(issues.flatMap((r) => Object.values(r.pdf)));
+assert.deepEqual(
+  findAcademic(entries, { access: "pdf", org: "ndc-ae" }),
+  issues,
+);
+assert.equal(findAcademic(entries, { access: "pdf", org: "kaiptc" }).length, 1);
+assert.equal(
+  findAcademic(entries, { org: "qu", q: "فايز شاهين" })[0].status,
+  "published",
+);
+const summaries = findAcademic(entries, { access: "brief" });
+assert.ok(groupWorks(summaries).length >= 84);
+assert.ok(summaries.every((r) => r.brief));
+for (const q of [
+  "التزييف العميق",
+  "والتزييف العميق",
+  "deepfakes",
+  "hypertrucages",
+  "falsificaciones digitales",
+  "深度伪造",
+]) {
+  const found = findAcademic(entries, { q, org: "ndc-ae" });
+  assert.deepEqual(
+    found.map((r) => r.year),
+    [2025],
+    q,
+  );
+}
+assert.equal(
+  findAcademic([{ ...mit, words: "الهندسة" }], { q: "الهند" }).length,
+  0,
+);
+assert.equal(
+  findAcademic(entries, { org: "anu", q: "POLS2094", kind: "required" }).length,
+  1,
+);
+assert.equal(
+  findAcademic(entries, { org: "lse", q: "IR315", kind: "recommended" }).length,
+  5,
+);
 // A duplicate syllabus is not a second institution. Preserve editions and roles.
 const hobbes = entries.filter((r) => r.work === "Leviathan");
 const [comparison] = groupWorks([...hobbes, ...hobbes].reverse());

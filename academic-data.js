@@ -129,6 +129,8 @@ function entry(record, course) {
           course?.title,
           course?.course,
           course?.term,
+          // The same reference remains discoverable after switching UI language.
+          ...(record.brief || []),
           ...(terms[work] || []),
         ].join(" "),
       ),
@@ -164,10 +166,19 @@ function testQuery(q) {
     )
     .split(" ");
   const predicates = parts.map((word) => {
-    const term =
-      (word.length < 4 && /^[a-z]+$/.test(word)) || /^ال[ء-ي]{3,}$/.test(word)
-        ? (text) => (" " + text + " ").includes(" " + word + " ")
-        : (text) => text.includes(word);
+    let term = (text) => text.includes(word);
+    if (word.length < 4 && /^[a-z]+$/.test(word))
+      term = (text) => (" " + text + " ").includes(" " + word + " ");
+    // Arabic conjunctions and prepositions often attach to the article.
+    // Match التزييف in والتزييف, without matching الهند in الهندسة.
+    const noun = /^(?:[وف]?(?:[بك]?ال|لل))([ء-ي]{3,})$/u.exec(word);
+    if (noun) {
+      const token = new RegExp(
+        "(?:^| )(?:[وف]?(?:[بك]?ال|لل))?" + noun[1] + "(?: |$)",
+        "u",
+      );
+      term = (text) => token.test(text);
+    }
     const matchingSectors = new Set(
       [...sectorNames].filter(([, names]) => term(names)).map(([id]) => id),
     );
@@ -181,7 +192,7 @@ function testQuery(q) {
 
 export function findAcademic(
   rows,
-  { q = "", sector, country, kind, year, org } = {},
+  { q = "", sector, country, kind, year, org, access } = {},
 ) {
   const matches = testQuery(q.trim());
   return rows.filter(
@@ -189,6 +200,8 @@ export function findAcademic(
       (!sector || r.sectors.includes(sector)) &&
       (!country || r.country === country) &&
       (!org || r.institution === org) &&
+      (access !== "brief" || Boolean(r.brief)) &&
+      (access !== "pdf" || Boolean(r.pdf)) &&
       (!year || r.year === Number(year)) &&
       (!kind ||
         (kind === "verified"

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { academic, sectors } from "./ui-locales/academic.js";
 import { locales } from "./ui-language.js";
+import { entries } from "./academic-data.js";
 for (const row of [...Object.values(academic), ...Object.values(sectors)]) {
   assert.equal(row.length, locales.length);
   assert(row.every((v) => v.trim()));
@@ -135,6 +136,13 @@ try {
   assert.equal(await p.locator(".academicWork section").count(), 2);
   assert.match(await p.innerText(".academicWork"), /قراءة إضافية/);
   assert.match(await p.innerText(".academicWork"), /قراءة مطلوبة/);
+  assert.equal(await p.locator(".workSummary").count(), 1);
+  assert.equal(
+    await p
+      .locator(".academicWork a[href*='mitpress.mit.edu/9780262550420']")
+      .count(),
+    1,
+  );
   await select("kind", "required");
   assert.equal(await p.locator(".academicWork section").count(), 1);
   await width();
@@ -144,6 +152,39 @@ try {
   await select("year", "2014");
   assert.equal(await p.locator(".academicWork").count(), 1);
   assert.match(await p.innerText(".academicWork"), /إصدار مؤسسي/);
+  await p.click(".academicFilters button[type=reset]");
+  await select("org", "ndc-ae");
+  await select("access", "pdf");
+  assert.equal(await p.locator(".academicDownloads a").count(), 26);
+  await p.fill(input, "التزييف العميق");
+  await p.waitForFunction(
+    () => document.querySelectorAll(".academicWork").length === 1,
+  );
+  const issue = entries.find(
+    (r) => r.institution === "ndc-ae" && r.year === 2025,
+  );
+  for (const [i, code] of locales.entries()) {
+    await p.selectOption("#uiLanguage", code);
+    await p.waitForSelector(".workSummary[lang=" + code + "]");
+    assert.equal(await p.innerText(".workSummary"), issue.brief[i]);
+    assert.equal(await p.innerText(".academicWork h3"), issue.work);
+    assert.equal(await p.inputValue("#academic select[name=access]"), "pdf");
+    assert.deepEqual(
+      await p
+        .locator(".academicDownloads a")
+        .evaluateAll((links) => links.map((a) => a.href)),
+      [issue.pdf.ar, issue.pdf.en],
+    );
+    await width();
+  }
+  await p.selectOption("#uiLanguage", "ar");
+  await p.click(".academicFilters button[type=reset]");
+  await select("access", "brief");
+  await p.click("#academicMore");
+  await p.selectOption("#uiLanguage", "fr");
+  await p.waitForSelector(".workSummary[lang=fr]");
+  assert.equal(await p.locator(".workSummary").count(), 36);
+  await p.selectOption("#uiLanguage", "ar");
   await p.click(".academicFilters button[type=reset]");
   await p.click('.academicTabs [data-tab="archives"]');
   await p.waitForSelector(".academicOrg[data-org^=Q]");

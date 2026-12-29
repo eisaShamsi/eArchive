@@ -224,6 +224,24 @@ html[dir="ltr"] .academicHeading h2 {
   gap: 20px;
   grid-template-columns: 1fr 1.4fr;
 }
+.academicWork .workSummary {
+  margin: 12px 0 6px;
+  line-height: 1.7;
+}
+.academicDownloads {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+#academic .academicDownloads a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  align-items: center;
+  font-weight: 600;
+}
 .academicWork section {
   border-inline-start: 3px solid var(--gold);
   padding-inline-start: 16px;
@@ -233,6 +251,11 @@ html[dir="ltr"] .academicHeading h2 {
 }
 .academicWork section strong {
   color: var(--accent);
+  display: inline;
+  margin: 0;
+}
+footer:has(a[href="#academic"]) .directoryLink {
+  margin-inline: 10px;
 }
 .academicWork small {
   display: block;
@@ -321,7 +344,11 @@ html[dir="ltr"] .academicHeading h2 {
     grid-column: span 1;
   }
   #academic .academicFilters:has([name="org"]) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+  #academic .academicFilters:has([name="org"]) button[type="reset"] {
+    grid-area: 1 / 5 / 3 / 6;
+    align-self: center;
   }
   #academic .academicFilters:has([name="org"]) input {
     grid-column: span 2;

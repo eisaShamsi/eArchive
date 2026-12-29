@@ -178,6 +178,42 @@ export const sectors = {
   ],
 };
 export const academic = {
+  access: [
+    "كل المواد",
+    "All materials",
+    "Tous les documents",
+    "Todos los materiales",
+    "所有资料",
+  ],
+  brief: ["مع ملخّص", "With summary", "Avec résumé", "Con resumen", "有摘要"],
+  pdf: [
+    "مع ملف PDF مباشر",
+    "With direct PDF",
+    "Avec lien PDF direct",
+    "Con PDF directo",
+    "有 PDF 直链",
+  ],
+  summarySource: [
+    "مصدر الملخص",
+    "Summary source",
+    "Source du résumé",
+    "Fuente del resumen",
+    "摘要来源",
+  ],
+  arabicPdf: [
+    "العربية · PDF",
+    "Arabic PDF",
+    "PDF en arabe",
+    "PDF en árabe",
+    "阿拉伯语 PDF",
+  ],
+  englishPdf: [
+    "الإنجليزية · PDF",
+    "English PDF",
+    "PDF en anglais",
+    "PDF en inglés",
+    "英语 PDF",
+  ],
   abstract: [
     "عرض الملخص",
     "View abstract",
@@ -270,11 +306,11 @@ export const academic = {
     "机构、简称或领域",
   ],
   search: [
-    "مرجع أو مؤلف أو مقرر أو مؤسسة أو ISBN",
-    "Title, author, course, institution or ISBN",
-    "Titre, auteur, cours, établissement ou ISBN",
-    "Título, autor, curso, institución o ISBN",
-    "标题、作者、课程、机构或 ISBN",
+    "عنوان أو ملخص أو مؤلف أو مقرر أو ISBN",
+    "Title, summary, author, course or ISBN",
+    "Titre, résumé, auteur, cours ou ISBN",
+    "Título, resumen, autor, curso o ISBN",
+    "标题、摘要、作者、课程或 ISBN",
   ],
   reset: [
     "مسح التصفية",
