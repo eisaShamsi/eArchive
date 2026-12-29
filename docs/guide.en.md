@@ -2,15 +2,15 @@
 
 # eArchive user guide
 
-Version 1.18.1 · 28 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
+Version 1.25.0 · 29 December 2026 · [PDF](guide.en.pdf) · [Word](guide.en.docx) · [العربية](guide.ar.md)
 
-Open [eArchive](https://earchive.ae/) to search books, archival records, newspapers, manuscripts, maps, photographs and recordings. This guide shows how to locate a passage, compare accounts and save references. You can start without an account.
+Use [eArchive](https://earchive.ae/) to find books, documents and newspapers, compare accounts and cite sources. If you have an identifier or PDF, start in [Research library](https://earchive.ae/#library). You can work without an account.
 
-![Choose the interface language at the top of the page and the language of the material beside the search box.](images/guide-118/en-home.png)
+![Choose the interface language at the top of the page and the language of the material beside the search box.](images/guide-125/en-home.png)
 
 *Choose the interface language at the top of the page and the language of the material beside the search box.*
 
-For your first search, enter **Sharjah**. Leave **All materials** and **All languages** selected, then choose **Search**. Open a result that mentions Sharjah and check its date. Try narrowing the years or opening the scanned page to read the passage in context.
+Try **Sharjah** with **All materials** and **All languages** selected. Choose **Search**, open a result, check the date and select **Save to project**.
 
 > **Choosing a language**
 >
@@ -18,6 +18,13 @@ For your first search, enter **Sharjah**. Leave **All materials** and **All lang
 
 ## Contents
 
+- [Set up a research project](#part18)
+- [Add a reference by identifier](#part19)
+- [Extract details from a PDF](#part20)
+- [Follow references cited in a PDF](#part21)
+- [Import and export a set of references](#part22)
+- [Create citations and footnotes](#part23)
+- [Check how a course uses a source](#part24)
 - [Turn a question into a search](#part2)
 - [Narrow results and export references](#part3)
 - [Open and cite a document](#part4)
@@ -34,6 +41,150 @@ For your first search, enter **Sharjah**. Leave **All materials** and **All lang
 - [Compare book editions and prices](#part15)
 - [Read indexing figures](#part16)
 - [Change settings and move saved items](#part17)
+
+<a id="part18"></a>
+
+## Set up a research project
+
+Open [Research library](https://earchive.ae/#library) and choose **New project**. Name it after your research question. For a study of memoirs, for example, you might create folders for authors and periods.
+
+![Choose a project and folder before adding or importing a reference.](images/guide-125/en-library.png)
+
+*Choose a project and folder before adding or importing a reference.*
+
+1. Open a search result and choose **Save to project**. Select a project, or use **From bookmarks** in the library to add a saved item.
+
+2. Use **New folder** to build a hierarchy. With **Organize reference**, you can assign several folders, add tags, set a priority and record a note. Each project keeps its own notes.
+
+3. Search by title, author, tag or note. A folder includes items in its subfolders. Deleting a folder leaves the references in the project.
+
+> **Protect your work**
+>
+> Projects are local to this browser. Choose **Back up library** before changing devices. Store the JSON file privately. **Restore backup** adds independent copies of the projects, including notes and folders.
+
+<a id="part19"></a>
+
+## Add a reference by identifier
+
+In a [library project](https://earchive.ae/#library), choose **Add by ID**. Enter one identifier or paste a DOI or PubMed link. Choose **Look up**. The archive checks local books first for an ISBN and can send the ID to an external catalogue.
+
+![Compare the record with your copy. Use the vertical bar | between authors.](images/guide-125/en-identifier.png)
+
+*Compare the record with your copy. Use the vertical bar | between authors.*
+
+1. **DOI** identifies a work such as a journal article. Try **10.1038/nature12373**. Check the journal, issue and pages under **Publication details**.
+
+2. **ISBN** identifies a book edition. Try **9789948168515**. Compare the edition and publisher with your copy.
+
+3. **PMID** identifies a PubMed record. Try **31452104**. A PMID differs from the article’s DOI and the PubMed Central number.
+
+> **Before you save**
+>
+> Correct the fields and choose **Save reference**. The title is required. A duplicate in the same project keeps its existing notes and tags. If there is no match, check the ID and try again.
+
+<a id="part20"></a>
+
+## Extract details from a PDF
+
+Choose **Import PDF** in the destination project. Select one PDF of up to 50 MiB on your device. The browser reads the file locally.
+
+![This sample PDF illustrates what the browser can read from file properties and the first two pages.](images/guide-125/en-pdf.png)
+
+*This sample PDF illustrates what the browser can read from file properties and the first two pages.*
+
+1. Check the title, author names, year, publisher and reference type. A PDF can list the scanner operator as author or the scan date as the publication year.
+
+2. If you see several IDs, select the correct **Document ID** yourself. Choose **No ID** if none matches. To check a catalogue, choose **Look up**. Only the selected identifier is sent.
+
+3. Correct missing or inaccurate fields and choose **Save reference**. Keep your PDF separately. The library saves the reference without attaching the file.
+
+> **Scanned or locked files**
+>
+> This import does not run OCR. An image-only scan may need manual entry. For a protected file, use an accessible copy you are authorized to open.
+
+<a id="part21"></a>
+
+## Follow references cited in a PDF
+
+If an article is relevant to your topic, follow its citations to the original sources. Save each work with its own title and author.
+
+![In this sample PDF, the page number helps you find the entry in the bibliography.](images/guide-125/en-references.png)
+
+*In this sample PDF, the page number helps you find the entry in the bibliography.*
+
+1. After choosing the PDF, review **References in this PDF**. The importer looks for a bibliography heading in the last eight pages and extracts up to 40 explicit identifiers from the reference text.
+
+2. Select one identifier and choose **Look up**. Compare the title, author and year with the entry in the bibliography, then choose **Save reference**.
+
+3. To save a second work, choose **Import PDF** again. To switch back before saving, choose **Back to PDF metadata**. Check the original sources before citing them.
+
+> **If a citation is missing**
+>
+> A bibliography may start earlier, exist only as a scan or contain no identifiers. Copy a legible identifier into **Add by ID**, or search by the title and author.
+
+<a id="part22"></a>
+
+## Import and export a set of references
+
+Use RIS to move references between applications. To transfer a PDF record without an ID or link, use the library’s JSON backup. RIS cannot carry the local file fingerprint.
+
+![The preview distinguishes new entries, duplicates and invalid records.](images/guide-125/en-ris.png)
+
+*The preview distinguishes new entries, duplicates and invalid records.*
+
+1. Open the project or folder and choose **Import RIS**. Select a UTF-8 file containing up to 1,000 entries and no more than 2 MiB.
+
+2. Check the preview. Each record needs a title and a valid DOI, ISBN, PMID or HTTPS link. Clear unwanted entries, then choose **Import selected**. The library checks the whole project for duplicates.
+
+3. To export, filter your project and choose **Export references (RIS)**. The file includes all matching references, including those beyond the first page.
+
+> **Check editions and chapters**
+>
+> Two chapters can share a book’s ISBN. Check their titles and page ranges. RIS import skips personal notes, tags and attachments. Existing project notes stay in place.
+
+<a id="part23"></a>
+
+## Create citations and footnotes
+
+Choose **Cite** beside one source or filter a project and choose **Cite references**. Check the number of sources included.
+
+![Check both books in the bibliography. Scans sharing one archival file reference can share an entry.](images/guide-125/en-citation.png)
+
+*Check both books in the bibliography. Scans sharing one archival file reference can share an entry.*
+
+1. Select **In-text citation**. Choose APA 7, MLA 9, Chicago 18 author–date, Harvard, IEEE or Vancouver. The bibliography uses the selected style.
+
+2. Select each reference and enter a page range, chapter, section, volume or paragraph as needed. These locations apply to the current citation session. Check printed pages against scan numbers.
+
+3. **Footnotes** uses Chicago 18. In Vancouver, the text shows a number and the footnote carries the location. Check **Bibliography** against the originals, then copy or download the text.
+
+> **Choose a file**
+>
+> **Download Word file** creates editable footnotes and a bibliography. **CSL-JSON** carries source details and locations without project notes or tags.
+
+<a id="part24"></a>
+
+## Check how a course uses a source
+
+Open [Academic archive](https://earchive.ae/#academic). Search **Institutions** by name or acronym and filter by country and sector. Try defence, security or economics.
+
+![Search for the journal by ISSN 2812-5509 and verify its publisher.](images/guide-125/en-academic.png)
+
+*Search for the journal by ISSN 2812-5509 and verify its publisher.*
+
+1. In [Readings and publications](https://earchive.ae/#academic?tab=works&q=9780262550420), try **9780262550420**. Compare the courses, terms, editions and sections assigned. The original reading list shows whether a text was required or recommended.
+
+![One MIT course required a reading in 2011. Another listed the book as optional in 2012.](images/guide-125/en-reading.png)
+
+*One MIT course required a reading in 2011. Another listed the book as optional in 2012.*
+
+2. **Affiliated research** retrieves work by affiliated authors from OpenAlex. Check the syllabus separately to establish teaching use.
+
+3. In [Scholarly journals](https://earchive.ae/#academic?tab=journals&q=2812-5509), search by title or ISSN. A publisher match is a lead. Use **University archives** for links to institutional collections.
+
+> **Read the original**
+>
+> Available summaries follow the interface language. Compare machine translations with the original. To limit online sharing of public summaries, turn off **Translate public summaries online** in Settings.
 
 <a id="part2"></a>
 
@@ -69,7 +220,7 @@ Try [Sharjah from 1950 to 1971](https://earchive.ae/search.html?scope=records&co
 
 2. Open **Search scope and source status**. Results can change as catalogues respond. Retry unavailable sources or use **Load more sources** when offered.
 
-3. Return to the planning example. Choose **References only** where available, then **Download references (RIS)** to export eligible results across pages. Import the file into Zotero and check each entry.
+3. Return to the planning example. Choose **References only** where available, then **Download references (RIS)** to export eligible results across pages. In your library project, choose **Import RIS** to review the entries.
 
 > **If results are scarce**
 >
@@ -159,7 +310,7 @@ Start with the [Qasimi family in Sharjah](https://earchive.ae/search.html?scope=
 
 ## Compare names across languages
 
-Start with [Khaur al Madfaq](https://earchive.ae/research.html#q=Khaur%20al%20Madfaq) and open **Cross-check**. It compares loaded results in all 37 search categories, full-text search and **Saved**.
+Start with [Khaur al Madfaq](https://earchive.ae/research.html#q=Khaur%20al%20Madfaq) and open **Cross-check**. It compares loaded results in general search, full-text search and **Saved**.
 
 ![The linked names returned six distinct references from two providers.](images/guide-118/en-compare.png)
 
@@ -171,15 +322,15 @@ Start with [Khaur al Madfaq](https://earchive.ae/research.html#q=Khaur%20al%20Ma
 
 3. **Include the page index** can add evidence outside your filters. Choose **Excerpts only** to read available passages.
 
-> **Save your work**
+> **Dating an event**
 >
-> Download the report before changing the phrase or links. These changes clear your review decisions.
+> Try [Sultan bin Salim and Ras al Khaimah](https://earchive.ae/research.html#q=What%20is%20the%20relationship%20between%20Sultan%20bin%20Salim%20and%20Ras%20al%20Khaimah%3F). Open **Historical context of the relationship**. Compare the year in the excerpt with the file date. Download your report before editing terms to preserve your review decisions.
 
 <a id="part9"></a>
 
 ## Check source independence
 
-Open [Khor al Odaid](https://earchive.ae/research.html#q=Khor%20al%20Odaid) and expand **Cross-check**. Choose **Oldest first** and look for Lorimer. Choose **Show more references** if you cannot see all three volumes.
+Open [Khor al Odaid](https://earchive.ae/research.html#q=Khor%20al%20Odaid) and expand **Cross-check**. Choose **Oldest first** and look for Lorimer. To search without name expansion, enclose the phrase in straight quotation marks.
 
 ![Two 1915 volumes share an author. Each has its own link and page index match.](images/guide-118/en-origin.png)
 
@@ -247,7 +398,7 @@ Open the [archive and library directory](https://earchive.ae/#archives) if you k
 
 *The first field filters institutions. The second searches for material in their catalogues.*
 
-1. Enter **AGDA** in **Filter directory**. Narrow the country or source type as needed. Read an institution’s entry to see which collections you can access.
+1. Enter **AGDA** in **Filter directory**. Filter by country or source type. Try **Bombay** and review the source for alternative names such as **Mumbai**.
 
 2. Enter **Sharjah** in **Catalogue search terms**. **Search all integrated archives** sends the query to all enabled integrated archives, even when the directory shows a single country.
 
@@ -363,4 +514,4 @@ Open [Settings](https://earchive.ae/#settings) using the gear icon. Under **Appe
 
 > **Privacy and version**
 >
-> Enabled sources may receive search terms. Avoid sensitive details. Open **About** to find the version, build and guides.
+> Use **Back up library** separately for your projects. Enabled sources may receive search terms. Avoid sensitive details. Check **About** for the version and build.

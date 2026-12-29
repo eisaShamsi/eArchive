@@ -160,6 +160,7 @@ export function toCslItem(record, id) {
   if (reference) item.archive_location = reference;
   if (url) item.URL = url;
   if (record.doi) item.DOI = text(record.doi);
+  if (record.pmid) item.PMID = record.pmid;
   if (record.isbn) item.ISBN = record.isbn;
   if (record.issn?.length) item.ISSN = record.issn.join(", ");
   if (record.edition) item.edition = text(record.edition);

@@ -15,6 +15,8 @@ import {
   X,
   ExternalLink,
   NotebookPen,
+  FileSearch,
+  FileUp,
   HardDrive,
 } from "lucide";
 import { citationButton } from "./citations.js";
@@ -22,6 +24,8 @@ import { messages } from "./ui-locales/library.js";
 import { readLibrary, mutateLibrary } from "./library-store.js";
 import { cleanRecord, libraryRIS } from "./library-records.js";
 import { MAX_RIS_BYTES, parseRIS } from "./ris-import.js";
+import { referenceForm } from "./reference-form.js";
+import { labels as importLabels } from "./ui-locales/import.js";
 
 const locale = () =>
   Math.max(
@@ -480,6 +484,30 @@ async function backup() {
     modal(t("backup")).error(err);
   }
 }
+function addReference(p, target, pdf) {
+  const language = locale();
+  const m = modal(importLabels[pdf ? "pdf" : "byId"][language]);
+  referenceForm(m, {
+    language,
+    pdf,
+    project: p,
+    folder: target,
+    async save(record) {
+      const result = await mutateLibrary({
+        type: "importRecords",
+        records: [record],
+        projectId: p.id,
+        folderId: target?.id,
+      });
+      if (!result.imported) throw Error("alreadySaved");
+      choose(p.id, target?.id);
+      apply(result.state);
+      m.close();
+      panel.querySelector(".libStatus").textContent =
+        t("saved") + " " + record.title;
+    },
+  });
+}
 function importRIS(p, target) {
   const m = modal(t("importRIS"));
   const file = el("input");
@@ -543,7 +571,7 @@ function importRIS(p, target) {
       if (!m.d.open || selected !== file.files[0]) return;
       const { records, duplicates, invalid } = parseRIS(
         text,
-        p.items.map((i) => i.record.key),
+        p.items.map((i) => i.record),
       );
       summary.textContent = [
         t("risNew") + " " + records.length,
@@ -647,6 +675,8 @@ function matches(p, keys, orderedIds) {
             r.year,
             r.code,
             r.doi,
+            r.pmid,
+            r.containerTitle,
             r.page,
             r.folio,
             r.locator,
@@ -713,6 +743,7 @@ function card(item, paths) {
         r.author,
         r.year,
         r.publisher || r.source,
+        r.pmid && "PMID " + r.pmid,
         r.reference,
         r.locator,
         locationLabel(r),
@@ -988,6 +1019,18 @@ function render() {
         titleBar("Project", p.name),
         group(
           "libActions",
+          button(
+            importLabels.byId[locale()],
+            () => addReference(p, current, false),
+            "libById",
+            FileSearch,
+          ),
+          button(
+            importLabels.pdf[locale()],
+            () => addReference(p, current, true),
+            "libPdf",
+            FileUp,
+          ),
           button(t("fromSaved"), fromSaved, "libBookmarks", Bookmark),
           button(
             t("importRIS"),

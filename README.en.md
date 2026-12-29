@@ -10,6 +10,17 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.25.0 · Import references
+
+In **Research library**, create or select a project and optionally open a folder. Review the work type, title, authors and publication details before saving a reference. It is then available for citations, footnotes and bibliographies.
+
+- **Add by ID** accepts one DOI, ISBN or PMID at a time, including DOI and PubMed links and Arabic digits. Try `9789948168515`, `10.1038/nature12373` or `PMID: 31452104`. The app checks ISBN digits and requires a matching identifier in the catalogue response.
+- Book lookups check eArchive, Open Library and Google Books. DOI lookups use Crossref and DataCite. PMID lookups use Europe PMC and PubMed. External results depend on connectivity, coverage and rate limits.
+- **Import PDF** reads embedded metadata and opening text from the first two pages of a local file up to 50 MiB. When a bibliography heading is detected in the last eight pages, you can look up and save cited works separately using up to 40 explicit identifiers. Check the suggested details, especially if several identifiers appear. Image-only scans require manual entry or prior OCR.
+- The PDF stays on your device. External lookups send the selected ID. The library stores reference data and a local fingerprint to detect repeat imports. Use a JSON project backup to transfer notes and records without an identifier or link. RIS omits the file fingerprint.
+
+See the [illustrated user guide](docs/guide.en.md#part19). To test imports against a running local app, run `APP_URL=http://127.0.0.1:3000 npm run test:imports`.
+
 ## Version 1.24.0 · Academic citations
 
 Create or open a project in **Research library**. Open the desired folder, choose **Import RIS**, review the entries and click **Import selected**. Repeated imports preserve existing notes and tags. Duplicate checks cover the entire project and distinguish recorded editions and scan locations.
