@@ -1,5 +1,8 @@
 // Original Arabic interface strings, English, French, Spanish, simplified Chinese.
 export default [
+  ["تنزيل المرجع (RIS)", "Download citation (RIS)", "Télécharger la référence (RIS)", "Descargar referencia (RIS)", "下载参考文献 (RIS)"],
+  ["كتب عالمية", "World books", "Livres du monde", "Libros del mundo", "世界图书"],
+  ["ترجمة", "Translated by", "Traduction", "Traducción", "译者"],
   ["إصدارات الإمارات", "UAE books", "Livres des Émirats", "Libros de los Emiratos", "阿联酋图书"],
   ["نبذة الكتاب", "Book summary", "Résumé", "Resumen", "图书简介"],
   ["الرئيسة", "Home", "Accueil", "Inicio", "首页"],

@@ -16,6 +16,10 @@ Explore community news, bookmark items, save searches to run again later and com
 
 Choose **UAE books** on the home page to explore 26 books with covers and summaries. The collection includes 20 books by Sheikh Dr Sultan bin Muhammad Al Qasimi, such as [My Early Life](https://alqasimipublications.com/books/view/68), and six by Sheikh Mohammed bin Rashid Al Maktoum, including *My Story* and *My Vision*. Search by author in Arabic or English, or by ISBN such as `9789948168515`. Each card links to the publisher or author. Available prices were recorded from the publisher on 29 December 2026 and may change.
 
+**Archive highlights** opens with *My Early Life* and *My Vision*, followed by *The Days* by Taha Hussein from Egypt, *Hard Times* by Charles Dickens from Britain and *A Confession* by Leo Tolstoy from Russia. Choose **World books** to read or download the three Arabic editions from Hindawi.
+
+Open a featured title or any UAE book and choose **Download citation (RIS)**. In Zotero choose **File → Import → A file**. Each reference keeps the original title and author and includes the translator, publisher, edition year and ISBN where recorded. Check the edition you consulted before citing a page. The publisher and year for *My Vision* are left blank because the [author’s catalogue](https://sheikhmohammed.ae/ar/books-by-sheikh-mohammed/687a26d8-43be-4bc5-917e-ebc5a3c62bb9) does not identify the specific edition.
+
 ### From an institution to a reference
 
 The directory contains 32,177 records across 223 countries and territories. Public reading lists and publications currently cover a subset of those institutions.

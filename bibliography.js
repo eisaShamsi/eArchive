@@ -95,15 +95,23 @@ function cite(row) {
     /^(?:صفحة من |تطابق نصّي|صورة$)/u.test(line(row.category))
   )
     return;
+  // A curated publisher record can show the price on the edition page.
+  // Other sale links, including those merged in from stores, remain excluded.
+  const edition =
+    format === "book" && Number.isSafeInteger(row.id) ? row.citation : null;
   const offers = new Set(
     (Array.isArray(row.offers) ? row.offers : []).map((o) => link(o?.[2])?.key),
   );
   const refs = (Array.isArray(row.refs) ? row.refs : [[row.source, row.url]])
     .filter(Array.isArray)
     .map(([label, value]) => ({ source: line(label), ...link(value) }))
-    .filter((r) => r.url && !offers.has(r.key));
+    .filter((r) => r.url && (!offers.has(r.key) || r.url === edition?.url));
   if (!refs.length) return;
-  const first = refs.find((r) => r.doi) || refs[0];
+  const first =
+    refs.find((r) => r.url === edition?.url) ||
+    refs.find((r) => r.doi) ||
+    refs[0];
+  const citation = first.url === edition?.url ? edition : null;
   const id = first.doi || doi(row.doi) || doi(row.DOI);
   const year = String(row.year ?? "").trim();
   return {
@@ -119,7 +127,12 @@ function cite(row) {
     refs: refs.map((r) => [r.source, r.url]),
     language: line(row.language),
     summary: line(row.summary),
-    key: id ? "doi:" + id.toLowerCase() : first.key,
+    citation,
+    key: id
+      ? "doi:" + id.toLowerCase()
+      : citation?.sharedPage
+        ? first.key + "#" + row.id
+        : first.key,
   };
 }
 
@@ -140,12 +153,14 @@ export function toRIS(records) {
   for (const b of bibliography(records)) {
     add("TY", types[b.format]);
     add("TI", b.title);
-    add("AU", b.author);
+    add("AU", b.citation?.author || b.author);
+    add("A4", b.citation?.translator);
+    add("SN", b.citation?.isbn);
     add("PY", b.year);
-    // The curated collection uses the full source citation as its display publisher.
-    if (b.publisher !== b.source) add("PB", b.publisher);
-    add("N1", b.source);
-    add("LA", b.language);
+    // A general search result may use a full source note as its publisher.
+    if (b.citation || b.publisher !== b.source) add("PB", b.publisher);
+    if (!b.citation || b.publisher !== b.source) add("N1", b.source);
+    add("LA", b.citation && b.language === "العربية" ? "ar" : b.language);
     add("DO", b.doi);
     add("UR", b.url);
     lines.push("ER  -", "");

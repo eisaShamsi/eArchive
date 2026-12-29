@@ -1,5 +1,4 @@
 import records from "./emirati-books.json" with { type: "json" };
-import { fold } from "./search-intent.js";
 
 const names = {
   "سلطان بن محمد القاسمي": [
@@ -51,26 +50,3 @@ export const emiratiBooks = records.map(({ offer, coverSource, ...r }) => ({
     ? [[r.refs[0][0], offer, r.refs[0][1], "AED", "2026-12-29T08:17:00Z"]]
     : [],
 }));
-const terms = new Map(
-  emiratiBooks.map((r) => [
-    r.id,
-    fold(
-      [
-        r.title,
-        r.author,
-        ...r.catalogueAliases,
-        r.year,
-        r.code,
-        r.publisher,
-      ].join(" "),
-    ),
-  ]),
-);
-export function matchesEmiratiBook(id, query) {
-  const text = terms.get(id);
-  if (!text) return false;
-  const parts = fold(query)
-    .split(" ")
-    .filter((w) => !["للكاتب", "للمؤلف", "للشيخ"].includes(w));
-  return parts.length > 0 && parts.every((w) => w && text.includes(w));
-}

@@ -1,0 +1,49 @@
+[
+  {
+    "id": 62042949,
+    "title": "الأيام",
+    "author": "طه حسين",
+    "year": "2013",
+    "country": "EG",
+    "aliases": ["مصر", "الأدب المصري", "Egypt", "Égypte", "Egipto", "埃及", "Taha Hussein", "Taha Husayn", "The Days", "Les Jours", "Los días", "塔哈·侯赛因", "日子"],
+    "brief": [
+      "يستعيد طه حسين طفولته في قرية مصرية وفقدانه البصر، ويتتبع رحلته في طلب العلم من الكُتّاب إلى الأزهر والجامعة المصرية ثم فرنسا.",
+      "Taha Hussein recalls his childhood in an Egyptian village and the loss of his sight. He traces his education from the village school to Al-Azhar, the Egyptian University and France.",
+      "Taha Hussein raconte son enfance dans un village égyptien et la perte de la vue. Il retrace ses études, de l’école du village à Al-Azhar, puis à l’Université égyptienne et en France.",
+      "Taha Hussein recuerda su infancia en una aldea egipcia y la pérdida de la vista. Relata su formación desde la escuela del pueblo hasta Al-Azhar, la Universidad Egipcia y Francia.",
+      "塔哈·侯赛因回忆自己在埃及乡村的童年与失明的经历，讲述从村塾到爱资哈尔、埃及大学，再到法国的求学之路。"
+    ]
+  },
+  {
+    "id": 97951825,
+    "title": "أوقات عصيبة",
+    "author": "تشارلز ديكنز",
+    "translator": "أمين سلامة",
+    "year": "2022",
+    "country": "GB",
+    "aliases": ["بريطانيا", "المملكة المتحدة", "إنجلترا", "الأدب الإنجليزي", "تشارلس ديكنز", "تشارلز ديكنس", "Charles Dickens", "Hard Times", "Britain", "United Kingdom", "England", "Les Temps difficiles", "Grande-Bretagne", "Tiempos difíciles", "Gran Bretaña", "英国", "查尔斯·狄更斯", "艰难时世"],
+    "brief": [
+      "في مدينة كوكيتاون الصناعية بإنجلترا، يربّي جرادجريند أبناءه على الحقائق والأرقام وحدها. يتتبع ديكنز أثر هذا التعليم في حياة لويزا وأخيها، ويروي معاناة عمّال المصانع.",
+      "In the English mill town of Coketown, Gradgrind raises his children on facts and figures alone. Dickens follows the consequences for Louisa and her brother alongside the struggles of the factory workers.",
+      "À Coketown, ville industrielle anglaise, Gradgrind élève ses enfants dans le culte des faits et des chiffres. Dickens en montre les effets sur Louisa et son frère et décrit les difficultés des ouvriers.",
+      "En la ciudad industrial inglesa de Coketown, Gradgrind educa a sus hijos solo con datos y cifras. Dickens narra las consecuencias para Louisa y su hermano y las dificultades de los obreros.",
+      "在英国工业城镇焦煤镇，葛擂硬只用事实和数字教育孩子。狄更斯描写这种教育对露易莎和弟弟的影响，也展现了工厂工人的困境。"
+    ]
+  },
+  {
+    "id": 42719069,
+    "title": "اعترافات تولستوي",
+    "author": "ليو تولستوي",
+    "translator": "محمود محمود",
+    "year": "2018",
+    "country": "RU",
+    "aliases": ["روسيا", "الأدب الروسي", "ليف تولستوي", "تولستوى", "Leo Tolstoy", "Lev Tolstoy", "A Confession", "Russia", "Léon Tolstoï", "Ma confession", "Russie", "León Tolstói", "Confesión", "Rusia", "Лев Толстой", "Исповедь", "Россия", "俄罗斯", "列夫·托尔斯泰", "忏悔录"],
+    "brief": [
+      "يروي تولستوي كيف دفعته أزمة روحية وهو يقترب من الخمسين إلى مراجعة حياته وشهرته الأدبية. وفي بحثه عن معنى الحياة يتأمل إيمان الناس البسطاء في الريف الروسي.",
+      "Tolstoy recounts how a spiritual crisis as he approached fifty led him to reconsider his life and literary fame. His search for meaning turns to the faith of ordinary people in rural Russia.",
+      "À l’approche de la cinquantaine, Tolstoï traverse une crise spirituelle qui l’amène à reconsidérer sa vie et sa renommée littéraire. Il cherche un sens à l’existence en observant la foi des paysans russes.",
+      "Al acercarse a los cincuenta años, Tolstói atraviesa una crisis espiritual que lo lleva a revisar su vida y su fama literaria. En busca del sentido de la existencia, reflexiona sobre la fe de los campesinos rusos.",
+      "托尔斯泰回顾了年近五十时的一场精神危机，以及它如何促使他重新审视人生和文学声誉。在探寻生命意义的过程中，他把目光投向俄罗斯乡村普通人的信仰。"
+    ]
+  }
+]

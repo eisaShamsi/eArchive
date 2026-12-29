@@ -103,11 +103,12 @@ import {
   crossCheckRows,
 } from "./sources.js";
 import originalBooks from "./catalog.json";
-import { emiratiBooks, matchesEmiratiBook } from "./emirati-books.js";
-const catalog = [
-  ...emiratiBooks.slice(0, 5),
+import { featuredBooks, highlights, matchesFeaturedBook } from "./featured-books.js";
+const catalog = [...featuredBooks, ...originalBooks];
+const shelf = [
+  ...highlights,
   ...originalBooks,
-  ...emiratiBooks.slice(5),
+  ...featuredBooks.filter((b) => !highlights.includes(b)),
 ];
 catalog.forEach((book) => book.offers.sort((a, b) => a[1] - b[1]));
 const icons = () =>
@@ -261,7 +262,7 @@ function cover(b) {
   return (
     fallback +
     (src
-      ? `<img ${local ? "" : 'loading="lazy" referrerpolicy="no-referrer"'} src="${esc(src)}" alt="${esc(b.title)}">`
+      ? `<img ${b.publisher === "مؤسسة هنداوي" && local ? 'class="hindawiCover"' : ""} ${local ? "" : 'loading="lazy" referrerpolicy="no-referrer"'} src="${esc(src)}" alt="${esc(b.title)}">`
       : "")
   );
 }
@@ -1412,7 +1413,7 @@ function render() {
       const fields = norm(
         [b.title, b.author, b.category, b.publisher, b.code, b.type].join(" "),
       );
-      return hasName(fields) || matchesEmiratiBook(b.id, lookup);
+      return hasName(fields) || matchesFeaturedBook(b.id, lookup);
     }
     return (
       home ||
@@ -1786,7 +1787,7 @@ function render() {
     ? `<button id="uaeTitles" data-page="إصدارات الإمارات">إصدارات الإمارات</button><button data-step="-1" aria-label="السابق">${icon("arrow-right")}</button><button data-step="1" aria-label="التالي">${icon("arrow-left")}</button>`
     : `<select aria-label="ترتيب النتائج"><option value="">الترتيب الافتراضي</option><option value="low">الأقل سعرًا</option><option value="high">الأعلى سعرًا</option><option value="name">العنوان</option></select>`;
   if (home)
-    list = [...list.slice(offset), ...list.slice(0, offset)].slice(0, 5);
+    list = [...shelf.slice(offset), ...shelf.slice(0, offset)].slice(0, 5);
   else {
     $("#controls select").value = sort;
     $("#controls select").onchange = (e) => {
@@ -1992,7 +1993,7 @@ function detail(b) {
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  ${searchHeading(context.query)}
- <div class="info"><div class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span><p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ <div class="info"><div class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span>${b.translator ? `<div><span>ترجمة</span> <bdi translate="no">${esc(b.translator)}</bdi></div>` : ""}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p><span id="plotSummary" translate="no">يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو.</span> <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
@@ -2010,6 +2011,13 @@ function detail(b) {
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.work ? '<button id="editions">عرض الطبعات بكل اللغات</button>' : b.type === "الكتب" ? '<button id="translations">البحث عن ترجمات</button>' : ""}
  ${marketplace(b.code || b.title, b.condition === "used")}`;
+  if (b.citation) {
+    const button = referenceButton([b]);
+    button.id = "exportRecord";
+    button.textContent = "تنزيل المرجع (RIS)";
+    button.removeAttribute("title");
+    dialog.querySelector("#compareTitle")?.before(button);
+  }
   const plot = dialog.querySelector("#plotSummary");
   if (plot) attachSummary(plot, { summary: plot.textContent });
   if (b.summary)
@@ -2154,7 +2162,7 @@ document.onclick = (e) => {
     $("#searchForm").requestSubmit();
   }
   if (step) {
-    offset = (offset + Number(step) + catalog.length) % catalog.length;
+    offset = (offset + Number(step) + shelf.length) % shelf.length;
     render();
   }
   if (btn.id === "navAbout" || btn.id === "about" || btn.id === "aboutPrefs")

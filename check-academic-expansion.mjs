@@ -3,8 +3,15 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 import { intentRank, searchIntent } from "./search-intent.js";
+import { toRIS } from "./bibliography.js";
 import { localSummary } from "./summary-language.js";
-import { emiratiBooks, matchesEmiratiBook } from "./emirati-books.js";
+import { emiratiBooks } from "./emirati-books.js";
+import {
+  highlights,
+  internationalBooks,
+  featuredBooks,
+  matchesFeaturedBook,
+} from "./featured-books.js";
 import { entries, groupWorks, findAcademic } from "./academic-data.js";
 import { journalRow, journalBrief } from "./academic-journals.js";
 import counts from "./academic-journal-counts.json" with { type: "json" };
@@ -57,14 +64,30 @@ assert.equal(findAcademic(example, { publisher: "033ttrk34" }).length, 1);
 assert.equal(findAcademic(example, { kind: "otherPublisher" }).length, 0);
 assert.equal(findAcademic(example, { lang: "fr" }).length, 0);
 assert.equal(new Set(emiratiBooks.map((b) => b.id)).size, 26);
-for (const book of emiratiBooks) {
+assert.equal(new Set(featuredBooks.map((b) => b.id)).size, 29);
+assert.deepEqual(
+  highlights.map((b) => b.title),
+  ["سرد الذات", "رؤيتي", "الأيام", "أوقات عصيبة", "اعترافات تولستوي"],
+);
+assert.deepEqual(
+  internationalBooks.map((b) => b.country),
+  ["EG", "GB", "RU"],
+);
+for (const book of featuredBooks) {
   const cover = readFileSync("public/" + book.id + ".jpg");
   assert.equal(cover.readUInt16BE(0), 0xffd8);
   assert.equal(cover.readUInt16BE(cover.length - 2), 0xffd9);
-  assert.match(
-    book.refs[0][1],
-    /^https:\/\/(alqasimipublications.com\/books\/view\/\d+|sheikhmohammed.ae\/ar\/books-by-sheikh-mohammed\/[-0-9a-f]+)$/,
-  );
+  if (internationalBooks.some((b) => b.id === book.id)) {
+    assert.equal(book.refs[0][1], `https://www.safahat.org/books/${book.id}/`);
+    assert.equal(
+      book.refs[1][1],
+      `https://downloads.hindawi.org/books/${book.id}.pdf`,
+    );
+  } else
+    assert.match(
+      book.refs[0][1],
+      /^https:\/\/(alqasimipublications.com\/books\/view\/\d+|sheikhmohammed.ae\/ar\/books-by-sheikh-mohammed\/[-0-9a-f]+)$/,
+    );
   assert(new Set(book.brief).size === 5);
   for (const [i, lang] of locales.entries())
     assert.equal(localSummary(book, lang), book.brief[i]);
@@ -79,12 +102,12 @@ for (const book of emiratiBooks) {
 }
 assert.equal(
   emiratiBooks.filter((b) =>
-    matchesEmiratiBook(b.id, "Sultan bin Muhammad Al Qasimi"),
+    matchesFeaturedBook(b.id, "Sultan bin Muhammad Al Qasimi"),
   ).length,
   20,
 );
 assert.equal(
-  emiratiBooks.filter((b) => matchesEmiratiBook(b.id, "محمد بن راشد آل مكتوم"))
+  emiratiBooks.filter((b) => matchesFeaturedBook(b.id, "محمد بن راشد آل مكتوم"))
     .length,
   6,
 );
@@ -93,11 +116,15 @@ for (const [query, count] of [
   ["Mohammed bin Rashid", 6],
   ["الشيخ محمد بن راشد آل مكتوم", 6],
   ["My Early Life", 1],
+  ["Taha Hussein", 1],
+  ["Charles Dickens", 1],
+  ["Лев Толстой", 1],
 ]) {
   const intent = searchIntent(query);
-  const hits = emiratiBooks.filter(
+  const hits = featuredBooks.filter(
     (b) =>
-      matchesEmiratiBook(b.id, query) && Number.isFinite(intentRank(b, intent)),
+      matchesFeaturedBook(b.id, query) &&
+      Number.isFinite(intentRank(b, intent)),
   );
   assert.equal(hits.length, count, query);
 }
@@ -151,6 +178,27 @@ try {
   await p.waitForSelector("#uaeTitles");
   await width();
   assert.equal(await p.locator("#grid .item").count(), 5);
+  const shelfTitles = () => p.locator("#grid .item strong").allTextContents();
+  assert.deepEqual(
+    await shelfTitles(),
+    highlights.map((b) => b.title),
+  );
+  await p.click('[data-step="1"]');
+  assert.equal((await shelfTitles())[4], "كل أزرق السماء");
+  await p.click('[data-step="-1"]');
+  for (const book of highlights) {
+    await p.click(`.item[data-id="${book.id}"]`);
+    assert.equal(await p.innerText("#recordSummary"), book.brief[0]);
+    const download = p.waitForEvent("download");
+    await p.click("#exportRecord");
+    assert.equal(
+      readFileSync(await (await download).path(), "utf8"),
+      toRIS([book]),
+    );
+    for (const [, url] of book.refs)
+      assert.ok(await p.locator(`dialog a[href="${url}"]`).count());
+    await p.click("#close");
+  }
   await p.click("#uaeTitles");
   assert.equal(await p.locator("#grid .item").count(), 26);
   await p.click(".item[data-id='2030']");
@@ -171,6 +219,7 @@ try {
   await p.click('nav [data-page="الرئيسة"]');
   for (const [q, id] of [
     ["سرد الذات", 1068],
+    ["أوقات عصيبة", 97951825],
     ["Mohammed bin Rashid", 2030],
     ["القول الحاسم في نسب وتاريخ القواسم", 1074],
     ["9789948168515", 1068],
@@ -222,7 +271,7 @@ try {
   await p.waitForSelector('#academicMatches [href*="journals"]');
   assert.deepEqual(errors, []);
   console.log(
-    "Emirati book search, favourites, language changes, publisher navigation, journal filtering and retry passed",
+    "Five shelf downloads, international book search, favourites, languages, publisher navigation, journal filtering and retry passed",
   );
 } finally {
   await b.close();
