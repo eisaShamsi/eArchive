@@ -1,3 +1,5 @@
+import { loadJournals, journalBrief } from "./academic-journals.js";
+import journalCounts from "./academic-journal-counts.json" with { type: "json" };
 import { openAlexAbstract } from "./federation.js";
 import { esc, safe } from "./sources.js";
 import { locales } from "./ui-language.js";
@@ -78,20 +80,48 @@ function filters(materials, rows, state) {
   const select = (name, values, label, text) =>
     `<select name="${name}" aria-label="${t(label)}">${options(values, label, state[name], text)}</select>`;
   const archive = state.tab === "archives";
+  const journals = state.tab === "journals";
   const placeholder = t(
-    archive ? "archiveSearch" : materials ? "search" : "query",
+    journals
+      ? "journalsSearch"
+      : archive
+        ? "archiveSearch"
+        : materials
+          ? "search"
+          : "query",
   );
+  let journalFilters = "";
+  if (journals) {
+    const lang = new Intl.DisplayNames([locales[language()]], {
+      type: "language",
+    });
+    const languages = [...new Set(rows.flatMap((r) => r.languages))].sort(
+      (a, b) => lang.of(a).localeCompare(lang.of(b), locales[language()]),
+    );
+    const publishers = new Map(
+      rows.filter((r) => r.ror).map((r) => [r.ror, r.publisher]),
+    );
+    const ids = [...publishers.keys()].sort((a, b) =>
+      publishers.get(a).localeCompare(publishers.get(b)),
+    );
+    journalFilters =
+      select("kind", ["linked", "otherPublisher"], "journalDirectory") +
+      select("lang", languages, "journalLang", (v) => lang.of(v)) +
+      select("publisher", ids, "academicPublisher", (id) => publishers.get(id));
+  }
   return `<form class="academicFilters" role="search">
   <input type="search" name="q" dir="auto" autocomplete="off" maxlength="240" placeholder="${placeholder}" aria-label="${placeholder}" value="${esc(state.q)}">
   ${archive ? "" : select("sector", codes, "sector")}
   ${select("country", nations, "country", region)}
-  ${archive ? "" : select("kind", materials ? relationships : resourceTypes, materials ? "relation" : "kind")}
+  ${journals ? journalFilters : archive ? "" : select("kind", materials ? relationships : resourceTypes, materials ? "relation" : "kind")}
   ${
     materials
       ? select("org", [...registered], "any", (v) => display(byOrg.get(v))) +
         select(
           "year",
-          [...new Set(rows.map((r) => r.year))].sort((a, b) => b - a),
+          [...new Set(rows.map((r) => r.year).filter(Boolean))].sort(
+            (a, b) => b - a,
+          ),
           "yearFilter",
           String,
         ) +
@@ -100,6 +130,18 @@ function filters(materials, rows, state) {
   }
   <button type="reset">${t("reset")}</button>
  </form>`;
+}
+function journalCard(row) {
+  const id = language(),
+    url = "https://doaj.org/toc/" + row.uid;
+  return `<article class="academicWork journalCard">
+  <div><h3>${isolate(row.title)}</h3>${row.alt ? isolate(row.alt) : ""}
+  <p class="workSummary" lang="${locales[id]}">${esc(journalBrief(row, id))}</p>
+  <small dir="ltr">ISSN ${esc(row.issn.join(" · "))}</small></div>
+  <section><strong>${t("publisher")}</strong> · ${isolate(row.publisher)} · ${isolate(region(row.country))}
+  ${row.ror ? `<div>${external("https://ror.org/" + row.ror, t("linked") + " · ROR")}</div>` : ""}
+  <div class="academicLinks">${external(url, "DOAJ")}${external(row.url, t("sourceJournal"))}</div>
+  </section></article>`;
 }
 function orgCard(org) {
   const primary = display(org);
@@ -119,6 +161,7 @@ function orgCard(org) {
   <div class="academicLinks">
    ${org.url ? external(org.url, t(org.type)) : ""}
    ${registered.has(org.id) ? `<a href="${hashFor({ tab: "works", org: org.id })}">${t("materials")}</a>` : ""}
+   ${journalCounts[org.ror] ? `<a href="${hashFor({ tab: "journals", publisher: org.ror })}">${t("journals")} (${journalCounts[org.ror]})</a>` : ""}
    ${org.wikidata ? external("https://www.wikidata.org/wiki/" + org.wikidata, "Wikidata") : ""}
    ${org.ror ? external("https://ror.org/" + org.ror, t("registry")) : ""}
   </div>
@@ -151,9 +194,10 @@ function workCard({ items, organizations }) {
   const { author, work } = items[0];
   // A course can assign a chapter. Keep the whole-work summary separate
   // from the evidence for each specific reading and edition.
-  const item = items.find((r) => r.brief);
+  const item =
+    items.find((r) => r.brief && r.briefSource) || items.find((r) => r.brief);
   const brief = item
-    ? `<p class="workSummary" lang="${locales[language()]}">${esc(item.brief[language()])}</p>
+    ? `${item.briefKind === "scope" || (item.course && !item.briefSource) ? `<small>${t("scopeBrief")}</small>` : ""}<p class="workSummary" lang="${locales[language()]}">${esc(item.brief[language()])}</p>
     ${item.briefSource ? external(item.briefSource, t("summarySource")) : ""}`
     : "";
   return `<article class="academicWork">
@@ -247,6 +291,8 @@ export function setupAcademic(openRecord) {
   let directory,
     archives,
     archive,
+    journals,
+    journalRows,
     rows,
     materials,
     state,
@@ -263,7 +309,15 @@ export function setupAcademic(openRecord) {
     const cards = materials ? groupWorks(matches) : matches;
     const count = new Set(matches.map((row) => row.country)).size;
     $("#academicStats").textContent = [
-      t(archive ? "collections" : materials ? "refs" : "found"),
+      t(
+        journals
+          ? "journals"
+          : archive
+            ? "collections"
+            : materials
+              ? "refs"
+              : "found",
+      ),
       number(cards.length),
       t("countries"),
       number(count),
@@ -274,7 +328,7 @@ export function setupAcademic(openRecord) {
       "beforeend",
       cards
         .slice(append ? limit - batch : 0, limit)
-        .map(materials ? workCard : orgCard)
+        .map(journals ? journalCard : materials ? workCard : orgCard)
         .join("") || `<p>${t("empty")}</p>`,
     );
     $("#academicMore").hidden = limit >= cards.length;
@@ -282,7 +336,16 @@ export function setupAcademic(openRecord) {
   function update(keepPage = false) {
     const values = Object.fromEntries(new FormData($(".academicFilters")));
     values.q = values.q.trim().slice(0, 240);
-    state = { tab: archive ? "archives" : materials ? "works" : "", ...values };
+    state = {
+      tab: journals
+        ? "journals"
+        : archive
+          ? "archives"
+          : materials
+            ? "works"
+            : "",
+      ...values,
+    };
     history.replaceState(history.state, "", hashFor(state));
     if (!keepPage || !limit) limit = batch;
     draw();
@@ -307,6 +370,7 @@ export function setupAcademic(openRecord) {
     );
     archive = state.tab === "archives";
     materials = state.tab === "works";
+    journals = state.tab === "journals";
     state.q = (state.q || "").slice(0, 240);
     if (!keepPage) window.scrollTo(0, 0);
     if (archive && !archives) {
@@ -320,33 +384,58 @@ export function setupAcademic(openRecord) {
       }
       if (active !== token) return;
     }
-    if (!materials && !archive && !directory) {
+    if (journals && !journalRows) {
+      panel.textContent = t("loading");
+      try {
+        journalRows = await loadJournals();
+      } catch {
+        if (active === token)
+          panel.innerHTML = `<p role="alert">${t("journalsFailed")}</p><button data-reload>${t("retry")}</button>`;
+        return;
+      }
+      if (active !== token) return;
+    }
+    if (!journals && !materials && !archive && !directory) {
       panel.textContent = t("loading");
       const loaded = await loadDirectory();
       if (active !== token) return;
       directory = loaded;
     }
-    rows = archive ? archives : materials ? entries : directory.rows;
-    const credit = archive
-      ? external("https://www.wikidata.org/wiki/Q27032435", "Wikidata · CC0")
-      : materials
-        ? ""
-        : directory.failed
-          ? `<p role="alert">${t("failed")} <button data-reload>${t("retry")}</button></p>`
-          : external(
-              "https://github.com/ror-community/ror-data",
-              "ROR · " + directory.release.split("-ror-data")[0] + " · CC0",
-            );
+    rows = journals
+      ? journalRows
+      : archive
+        ? archives
+        : materials
+          ? entries
+          : directory.rows;
+    const credit = journals
+      ? external("https://doaj.org/docs/journal-csv/", "DOAJ · 2026-11-28") +
+        " · " +
+        external(
+          "https://creativecommons.org/licenses/by-sa/4.0/",
+          "CC BY-SA 4.0",
+        )
+      : archive
+        ? external("https://www.wikidata.org/wiki/Q27032435", "Wikidata · CC0")
+        : materials
+          ? ""
+          : directory.failed
+            ? `<p role="alert">${t("failed")} <button data-reload>${t("retry")}</button></p>`
+            : external(
+                "https://github.com/ror-community/ror-data",
+                "ROR · " + directory.release.split("-ror-data")[0] + " · CC0",
+              );
     panel.innerHTML = `<div class="academicHeading"><h2>${t("name")}</h2><p>${t("intro")}</p></div>
    <div class="academicTabs">
-    <a href="#academic" data-tab="" ${materials || archive ? "" : 'aria-current="page"'}>${t("guide")}</a>
+    <a href="#academic" data-tab="" ${materials || archive || journals ? "" : 'aria-current="page"'}>${t("guide")}</a>
     <a href="#academic?tab=works" data-tab="works" ${materials ? 'aria-current="page"' : ""}>${t("materials")}</a>
+    <a href="#academic?tab=journals" data-tab="journals" ${journals ? 'aria-current="page"' : ""}>${t("journals")}</a>
     <a href="#academic?tab=archives" data-tab="archives" ${archive ? 'aria-current="page"' : ""}>${t("collections")}</a>
    </div>
    ${filters(materials, rows, state)}
-   <div class="academicNote">${t(archive ? "archiveNote" : materials ? "evidence" : "note")} ${credit}</div>
+   <div class="academicNote">${t(journals ? "journalsNote" : archive ? "archiveNote" : materials ? "evidence" : "note")} ${credit}</div>
    <p id="academicStats" role="status"></p>
-   <div id="academicResults" class="${materials ? "academicWorks" : "academicOrgs"}"></div>
+   <div id="academicResults" class="${materials || journals ? "academicWorks" : "academicOrgs"}"></div>
    <button id="academicMore">${t("more")}</button>`;
     update(keepPage);
   }
@@ -409,22 +498,41 @@ export function setupAcademic(openRecord) {
 // Keep institution matches separate from the bibliographic results and their
 // cross-check scores: a directory entry is not independent evidence for a claim.
 let lastQuery;
-export async function showAcademicMatches(query) {
+export async function showAcademicMatches(query, scope) {
   const el = document.querySelector("#academicMatches");
-  if (query === lastQuery) return;
-  lastQuery = query;
+  const key = JSON.stringify([scope, query]);
+  if (key === lastQuery) return;
+  lastQuery = key;
   el.hidden = true;
   el.replaceChildren();
   if (!query || query.length < 2 || query.length > 240) return;
   const { rows } = await loadDirectory();
-  if (query !== lastQuery) return;
+  if (key !== lastQuery) return;
   const orgs = findAcademic(rows, { q: query });
   const works = groupWorks(findAcademic(entries, { q: query }));
-  if (!orgs.length && !works.length) return;
+  // Don't download the full serial index on ordinary book searches.
+  let journals = [];
+  if (
+    scope === "journal" ||
+    /(?:^(?:ISSN\s*:?\s*)?[0-9٠-٩]{4}[- ]?[0-9٠-٩]{3}[0-9٠-٩X]$|journal|دوري[ةا]|مجل(?:ة|ات)|revue|revista|期刊)/iu.test(
+      query,
+    )
+  ) {
+    try {
+      journals = findAcademic(await loadJournals(), { q: query });
+    } catch {
+      /* Directory and course results remain available. */
+    }
+    if (key !== lastQuery) return;
+  }
+  if (!orgs.length && !works.length && !journals.length) return;
   el.innerHTML =
     `<strong>${academic.name[0]}</strong> ` +
     (orgs.length
       ? `<a href="${hashFor({ q: query })}"><span>${academic.guide[0]}</span> (${number(orgs.length)}) · ${isolate(orgs[0].ar || orgs[0].en)}</a>`
+      : "") +
+    (journals.length
+      ? `<a href="${hashFor({ tab: "journals", q: query })}"><span>${academic.journals[0]}</span> (${number(journals.length)}) · ${isolate(journals[0].title)}</a>`
       : "") +
     (works.length
       ? `<a href="${hashFor({ tab: "works", q: query })}"><span>${academic.materials[0]}</span> (${number(works.length)}) · ${isolate(works[0].items[0].work)}</a>`

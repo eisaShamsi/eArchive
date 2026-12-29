@@ -4,14 +4,15 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import {
   affiliationURL,
   entries,
+  courses,
+  publications,
   findAcademic,
   groupWorks,
   institutions,
   loadDirectory,
   selected,
 } from "./academic-data.js";
-import courses from "./academic-readings.json" with { type: "json" };
-import publications from "./academic-publications.json" with { type: "json" };
+
 import terms from "./academic-aliases.json" with { type: "json" };
 import { sectors } from "./ui-locales/academic.js";
 
@@ -158,17 +159,29 @@ for (const r of entries) {
   assert.equal(r.org.id, r.institution);
   assert.equal(r.country, r.org.country);
   assert.ok(
-    nonempty(r.work) && nonempty(r.locator) && Number.isInteger(r.year),
+    nonempty(r.work) &&
+      nonempty(r.locator) &&
+      (Number.isInteger(r.year) || (r.course && r.year === null)),
   );
   const host = official(r.url);
   assert.ok(
     ("." + host).endsWith("." + official(r.org.url)) ||
       (r.institution === "anu" &&
         r.course &&
-        host === "programsandcourses.anu.edu.au"),
+        host === "programsandcourses.anu.edu.au") ||
+      {
+        "usp-br": "uspdigital.usp.br",
+        delft: "ocw.tudelft.nl",
+        uct: "cs.uct.ac.za",
+        unlp: "libros.fahce.unlp.edu.ar",
+        agrosavia: "editorial.agrosavia.co",
+        nus: "nuspress.nus.edu.sg",
+        unam: "libros.iiec.unam.mx",
+      }[r.institution] === host,
     r.url,
   );
-  if (r.brief) {
+  assert.ok(Array.isArray(r.brief), r.work);
+  {
     assert.equal(r.brief.length, 5);
     assert.ok(r.brief.every(nonempty));
     for (const [i, script] of [
@@ -179,7 +192,7 @@ for (const r of entries) {
       /\p{Script=Han}/u,
     ].entries())
       assert.match(r.brief[i], script);
-    if (r.course) assert.ok(r.briefSource);
+    if (r.course) assert.ok(r.briefSource || r.briefKind === "scope", r.work);
     if (r.briefSource)
       assert.ok(
         [
@@ -188,6 +201,30 @@ for (const r of entries) {
           "nber.org",
           "cms.ndc.ac.ae",
           "kaiptc.org",
+          "doi.org",
+          "openlibrary.org",
+          "gutenberg.org",
+          "orwellfoundation.com",
+          "yalelawjournal.org",
+          "greenteapress.com",
+          "microsoft.com",
+          "hastie.su.domains",
+          "inference.org.uk",
+          "neuralnetworksanddeeplearning.com",
+          "aima.cs.berkeley.edu",
+          "deeplearningbook.org",
+          "cs.nju.edu.cn",
+          "themlbook.com",
+          "pearson.com",
+          "cs.auckland.ac.nz",
+          "uni-tuebingen.de",
+          "introcs.cs.princeton.edu",
+          "algs4.cs.princeton.edu",
+          "opendatastructures.org",
+          "timharford.com",
+          "freakonomics.com",
+          "acp.copernicus.org",
+          "cs.uct.ac.za",
         ].includes(official(r.briefSource)),
       );
   }
@@ -203,7 +240,10 @@ for (const r of entries) {
   }
   if (r.course) {
     assert.match(r.status, /^(required|recommended|additional|listed)$/);
-    assert.ok(nonempty(r.author) && terms[r.work]?.every(nonempty), r.work);
+    assert.ok(
+      nonempty(r.author) && (terms[r.work] || r.aliases)?.every(nonempty),
+      r.work,
+    );
     assert.equal(r.year, r.course.year);
     assert.equal(r.url, r.course.url);
     assert.deepEqual(r.sectors, r.course.sectors);
@@ -257,7 +297,8 @@ assert.equal(
   "published",
 );
 const summaries = findAcademic(entries, { access: "brief" });
-assert.ok(groupWorks(summaries).length >= 84);
+assert.equal(summaries.length, entries.length);
+assert.ok(groupWorks(summaries).length >= 390);
 assert.ok(summaries.every((r) => r.brief));
 for (const q of [
   "التزييف العميق",

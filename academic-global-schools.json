@@ -1,0 +1,237 @@
+[
+  {
+    "id": "utoronto",
+    "ror": "03dbr7087",
+    "ar": "جامعة تورونتو",
+    "en": "University of Toronto",
+    "country": "CA",
+    "sectors": [
+      "technology",
+      "science"
+    ],
+    "aliases": [
+      "U of T",
+      "Université de Toronto"
+    ],
+    "type": "courses",
+    "url": "https://www.cs.toronto.edu/"
+  },
+  {
+    "id": "epfl",
+    "ror": "02s376052",
+    "ar": "المدرسة الاتحادية للفنون التطبيقية في لوزان",
+    "en": "Swiss Federal Institute of Technology Lausanne",
+    "country": "CH",
+    "sectors": [
+      "technology",
+      "science",
+      "engineering"
+    ],
+    "aliases": [
+      "École polytechnique fédérale de Lausanne",
+      "EPFL"
+    ],
+    "type": "courses",
+    "url": "https://edu.epfl.ch/studyplan/en"
+  },
+  {
+    "id": "uca-chile",
+    "ror": "04teye511",
+    "ar": "الجامعة البابوية الكاثوليكية في تشيلي",
+    "en": "Pontifical Catholic University of Chile",
+    "country": "CL",
+    "sectors": [
+      "general",
+      "economics",
+      "technology",
+      "science"
+    ],
+    "aliases": [
+      "Pontificia Universidad Católica de Chile",
+      "PUC Chile"
+    ],
+    "type": "courses",
+    "url": "https://catalogo.uc.cl/"
+  },
+  {
+    "id": "ntnu",
+    "ror": "05xg72x27",
+    "ar": "الجامعة النرويجية للعلوم والتقنية",
+    "en": "Norwegian University of Science and Technology",
+    "country": "NO",
+    "sectors": [
+      "science",
+      "technology",
+      "engineering"
+    ],
+    "aliases": [
+      "Norges teknisk-naturvitenskapelige universitet",
+      "NTNU"
+    ],
+    "type": "courses",
+    "url": "https://www.ntnu.edu/studies/courses"
+  },
+  {
+    "id": "kth",
+    "ror": "026vcq606",
+    "ar": "المعهد الملكي للتقنية في ستوكهولم",
+    "en": "KTH Royal Institute of Technology",
+    "country": "SE",
+    "sectors": [
+      "engineering",
+      "technology",
+      "science"
+    ],
+    "aliases": [
+      "Kungliga Tekniska högskolan",
+      "KTH"
+    ],
+    "type": "courses",
+    "url": "https://www.kth.se/student/kurser/"
+  },
+  {
+    "id": "uppsala",
+    "ror": "048a87296",
+    "ar": "جامعة أوبسالا",
+    "en": "Uppsala University",
+    "country": "SE",
+    "sectors": [
+      "general",
+      "science",
+      "technology"
+    ],
+    "aliases": [
+      "Uppsala universitet"
+    ],
+    "type": "courses",
+    "url": "https://www.uu.se/en/study/"
+  },
+  {
+    "id": "iit-madras",
+    "ror": "03v0r5n49",
+    "ar": "المعهد الهندي للتقنية في مدراس",
+    "en": "Indian Institute of Technology Madras",
+    "country": "IN",
+    "sectors": [
+      "technology",
+      "science",
+      "engineering"
+    ],
+    "aliases": [
+      "IIT Madras",
+      "IITM",
+      "تشيناي"
+    ],
+    "type": "courses",
+    "url": "https://nptel.ac.in/courses/106106139"
+  },
+  {
+    "id": "auckland",
+    "ror": "03b94tp07",
+    "ar": "جامعة أوكلاند",
+    "en": "University of Auckland",
+    "country": "NZ",
+    "sectors": [
+      "general",
+      "science",
+      "technology"
+    ],
+    "aliases": [
+      "Waipapa Taumata Rau",
+      "UoA"
+    ],
+    "type": "courses",
+    "url": "https://www.cs.auckland.ac.nz/"
+  },
+  {
+    "id": "nju-cn",
+    "ror": "01rxvg760",
+    "ar": "جامعة نانجينغ",
+    "en": "Nanjing University",
+    "country": "CN",
+    "sectors": [
+      "general",
+      "technology",
+      "science"
+    ],
+    "aliases": [
+      "南京大学",
+      "NJU",
+      "جامعة نانكنغ"
+    ],
+    "type": "courses",
+    "url": "https://cs.nju.edu.cn/"
+  },
+  {
+    "id": "klagenfurt",
+    "ror": "05q9m0937",
+    "ar": "جامعة كلاغنفورت",
+    "en": "University of Klagenfurt",
+    "country": "AT",
+    "sectors": [
+      "technology",
+      "economics",
+      "social"
+    ],
+    "aliases": [
+      "Universität Klagenfurt",
+      "Alpen-Adria-Universität Klagenfurt"
+    ],
+    "type": "courses",
+    "url": "https://campus.uni-klu.ac.at/"
+  },
+  {
+    "id": "polytechnique-fr",
+    "ror": "05hy3tk52",
+    "ar": "مدرسة البوليتكنيك الفرنسية",
+    "en": "École Polytechnique",
+    "country": "FR",
+    "sectors": [
+      "engineering",
+      "science",
+      "technology"
+    ],
+    "aliases": [
+      "Polytechnique",
+      "لو بوليتكنيك"
+    ],
+    "type": "courses",
+    "url": "https://www.enseignement.polytechnique.fr/informatique/INF411/"
+  },
+  {
+    "id": "tuebingen",
+    "ror": "03a1kwz48",
+    "ar": "جامعة توبنغن",
+    "en": "University of Tübingen",
+    "country": "DE",
+    "sectors": [
+      "general",
+      "science",
+      "technology"
+    ],
+    "aliases": [
+      "Eberhard Karls Universität Tübingen",
+      "جامعة توبنغن الألمانية"
+    ],
+    "type": "courses",
+    "url": "https://uni-tuebingen.de/en/180804"
+  },
+  {
+    "id": "tecnico-pt",
+    "ror": "03db2by73",
+    "ar": "المعهد العالي التقني في لشبونة",
+    "en": "Instituto Superior Técnico",
+    "country": "PT",
+    "sectors": [
+      "technology",
+      "engineering",
+      "science"
+    ],
+    "aliases": [
+      "Técnico Lisboa",
+      "University of Lisbon · Técnico"
+    ],
+    "type": "courses",
+    "url": "https://fenix.tecnico.ulisboa.pt/"
+  }
+]

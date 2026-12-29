@@ -1,0 +1,121 @@
+[
+  {
+    "id": "coimbra-press",
+    "ar": "دار نشر جامعة كويمبرا",
+    "en": "Coimbra University Press",
+    "country": "PT",
+    "sectors": ["history", "languages", "science"],
+    "aliases": ["Imprensa da Universidade de Coimbra", "IUC"],
+    "type": "publications",
+    "url": "https://books.uc.pt/",
+    "ror": "016adfh43"
+  },
+  {
+    "id": "florence",
+    "ar": "جامعة فلورنسا",
+    "en": "University of Florence",
+    "country": "IT",
+    "sectors": ["general", "languages", "history"],
+    "aliases": [
+      "Università degli Studi di Firenze",
+      "Firenze University Press",
+      "FUP"
+    ],
+    "type": "publications",
+    "url": "https://books.fupress.com/",
+    "ror": "04jr1s763"
+  },
+  {
+    "id": "ceps-be",
+    "ar": "مركز دراسات السياسات الأوروبية",
+    "en": "Centre for European Policy Studies",
+    "country": "BE",
+    "sectors": ["economics", "government", "environment"],
+    "aliases": ["CEPS", "Brussels", "بروكسل"],
+    "type": "publications",
+    "url": "https://www.ceps.eu/ceps-publications/"
+  },
+  {
+    "id": "codesria",
+    "ar": "مجلس تنمية بحوث العلوم الاجتماعية في أفريقيا",
+    "en": "Council for the Development of Social Science Research in Africa",
+    "country": "SN",
+    "sectors": ["social", "security", "arts"],
+    "aliases": [
+      "CODESRIA",
+      "Conseil pour le développement de la recherche en sciences sociales en Afrique",
+      "داكار"
+    ],
+    "type": "publications",
+    "url": "https://books.codesria.org/index.php/pub/en/catalog"
+  },
+  {
+    "id": "repoa",
+    "ar": "مؤسسة البحوث المعنية بتخفيف الفقر في تنزانيا",
+    "en": "REPOA",
+    "country": "TZ",
+    "sectors": ["economics", "social", "government"],
+    "aliases": [
+      "Research on Poverty Alleviation",
+      "Dar es Salaam",
+      "دار السلام"
+    ],
+    "type": "publications",
+    "url": "https://www.repoa.or.tz/publications/"
+  },
+  {
+    "id": "brin",
+    "ar": "الوكالة الوطنية للبحوث والابتكار في إندونيسيا",
+    "en": "National Research and Innovation Agency, Indonesia",
+    "country": "ID",
+    "sectors": ["science", "history", "social"],
+    "aliases": ["Badan Riset dan Inovasi Nasional", "BRIN", "Penerbit BRIN"],
+    "type": "publications",
+    "url": "https://penerbit.brin.go.id/press/catalog"
+  },
+  {
+    "id": "bigd",
+    "ar": "معهد الحوكمة والتنمية بجامعة براك",
+    "en": "BRAC Institute of Governance and Development",
+    "country": "BD",
+    "sectors": ["economics", "government", "social"],
+    "aliases": ["BIGD", "BRAC University", "Dhaka", "دكا"],
+    "type": "publications",
+    "url": "https://bigd.bracu.ac.bd/publications/"
+  },
+  {
+    "id": "up-press",
+    "ar": "دار نشر جامعة الفلبين",
+    "en": "University of the Philippines Press",
+    "country": "PH",
+    "sectors": ["languages", "arts", "social"],
+    "aliases": ["UP Press", "University of the Philippines"],
+    "type": "publications",
+    "url": "https://press.up.edu.ph/"
+  },
+  {
+    "id": "uwi-press",
+    "ar": "دار نشر جامعة جزر الهند الغربية",
+    "en": "University of the West Indies Press",
+    "country": "JM",
+    "sectors": ["history", "social", "education"],
+    "aliases": ["UWI Press", "Kingston", "جامايكا"],
+    "type": "publications",
+    "url": "https://www.uwipress.com/"
+  },
+  {
+    "id": "pucp",
+    "ar": "الجامعة البابوية الكاثوليكية في بيرو",
+    "en": "Pontifical Catholic University of Peru",
+    "country": "PE",
+    "sectors": ["general", "history", "economics"],
+    "aliases": [
+      "Pontificia Universidad Católica del Perú",
+      "PUCP",
+      "Fondo Editorial PUCP"
+    ],
+    "type": "publications",
+    "url": "https://www.fondoeditorial.pucp.edu.pe/",
+    "ror": "00013q465"
+  }
+]

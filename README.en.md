@@ -10,6 +10,23 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.22.0
+
+![Archive highlights and the UAE books button](docs/images/emirati-books.en.png)
+
+Choose **UAE books** on the home page to explore 26 books with covers and summaries. The collection includes 20 books by Sheikh Dr Sultan bin Muhammad Al Qasimi, such as [My Early Life](https://alqasimipublications.com/books/view/68), and six by Sheikh Mohammed bin Rashid Al Maktoum, including *My Story* and *My Vision*. Search by author in Arabic or English, or by ISBN such as `9789948168515`. Each card links to the publisher or author. Available prices were recorded from the publisher on 29 December 2026 and may change.
+
+### From an institution to a reference
+
+The directory contains 32,177 records across 223 countries and territories. Public reading lists and publications currently cover a subset of those institutions.
+
+- [Readings and publications](https://earchive.ae/#academic?tab=works) groups 264 reading entries from 71 courses and 192 institutional publications into 431 distinct titles from 48 institutions across 40 countries. A title can appear on several syllabi. Follow the reading list to check the assigned chapter and term. Of the 264 entries, 32 are required, 21 recommended, 14 additional and 197 listed without a stated status.
+- Each title has a stored brief in Arabic, English, French, Spanish and Simplified Chinese. The original title remains visible when you change languages. For 100 course entries the brief is labelled as a description of the reading’s scope based on the title and course information.
+- [Academic journals](https://earchive.ae/#academic?tab=journals) covers 23,831 open-access journals in 142 countries and territories. Try “mathematics journals” or [2812-5509](https://earchive.ae/#academic?tab=journals&q=2812-5509). Each profile describes the fields covered, manuscript languages and review process where available. These totals count journal titles. Indexing individual articles and their full text is separate.
+- The index links 5,237 journals to 1,627 educational institutions across 116 countries and territories. A link requires the complete normalized publisher name to match exactly one active institution in the same country. A course assignment requires separate syllabus evidence.
+
+The journal index adapts the [DOAJ export](https://doaj.org/docs/journal-csv/) dated 28 November 2026 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We selected fields, standardized country and language codes, added [ROR](https://github.com/ror-community/ror-data) links and prepared multilingual profiles. After updating the institutional directory, install `iso-codes` and run `python3 index_journals.py` to rebuild the index. Optionally pass a saved CSV file as an argument. Set `APP_URL` to the local server and run `node check-academic-expansion.mjs`.
+
 ## Version 1.21.0
 
 Available summaries follow your choice of Arabic, English, French, Spanish or Simplified Chinese. Original titles and cross-check evidence stay in the source language. Try switching languages in the [national strategic planning reading list](https://earchive.ae/research.html#q=national%20strategic%20planning).

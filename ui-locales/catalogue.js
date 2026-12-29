@@ -1,5 +1,7 @@
 // Original Arabic interface strings, English, French, Spanish, simplified Chinese.
 export default [
+  ["إصدارات الإمارات", "UAE books", "Livres des Émirats", "Libros de los Emiratos", "阿联酋图书"],
+  ["نبذة الكتاب", "Book summary", "Résumé", "Resumen", "图书简介"],
   ["الرئيسة", "Home", "Accueil", "Inicio", "首页"],
   ["دليل الأرشيفات", "Archive directory", "Répertoire", "Archivos", "档案目录"],
   ["حالة الفهرسة", "Indexing", "Indexation", "Indexación", "索引进度"],

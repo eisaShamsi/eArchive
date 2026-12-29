@@ -97,6 +97,8 @@ function placeName(text, locale) {
 export function localSummary(record, locale) {
   const text = record.summary;
   const index = locales.indexOf(locale);
+  if (record.brief?.[0] === text && typeof record.brief[index] === "string")
+    return record.brief[index];
   const complete = notice(text, index);
   if (complete) return complete;
   if (record.format === "genealogy" && record.reference) {

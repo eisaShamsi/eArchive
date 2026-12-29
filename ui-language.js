@@ -29,6 +29,7 @@ const slot = /\{(\d+)\}/g;
 export const translations = [
   academic.name,
   academic.materials,
+  academic.journals,
   ...crossCheck,
   ...catalogue,
   ...tools,

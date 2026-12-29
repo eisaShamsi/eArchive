@@ -285,7 +285,7 @@ footer:has(a[href="#academic"]) .directoryLink {
   .academicFilters {
     gap: 8px;
   }
-  .academicFilters select[name="org"] {
+  .academicFilters select:is([name="org"], [name="publisher"]) {
     grid-column: span 2;
   }
   #academic .academicTabs {
@@ -343,14 +343,26 @@ footer:has(a[href="#academic"]) .directoryLink {
   #academic .academicFilters input {
     grid-column: span 1;
   }
-  #academic .academicFilters:has([name="org"]) {
+  #academic .academicFilters:has([name="org"], [name="publisher"]) {
     grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   }
-  #academic .academicFilters:has([name="org"]) button[type="reset"] {
+  #academic
+    .academicFilters:has([name="org"], [name="publisher"])
+    button[type="reset"] {
     grid-area: 1 / 5 / 3 / 6;
     align-self: center;
   }
-  #academic .academicFilters:has([name="org"]) input {
+  #academic .academicFilters:has([name="org"], [name="publisher"]) input {
     grid-column: span 2;
   }
+}
+
+@media (min-width: 1050px) {
+  #academic .academicFilters select[name="publisher"] {
+    grid-column: span 2;
+  }
+}
+.journalCard section .academicLinks {
+  display: flex;
+  flex-wrap: wrap;
 }

@@ -102,7 +102,13 @@ import {
   search,
   crossCheckRows,
 } from "./sources.js";
-import catalog from "./catalog.json";
+import originalBooks from "./catalog.json";
+import { emiratiBooks, matchesEmiratiBook } from "./emirati-books.js";
+const catalog = [
+  ...emiratiBooks.slice(0, 5),
+  ...originalBooks,
+  ...emiratiBooks.slice(5),
+];
 catalog.forEach((book) => book.offers.sort((a, b) => a[1] - b[1]));
 const icons = () =>
   createIcons({
@@ -1365,7 +1371,9 @@ function render() {
   showMeaning();
   showAcademicMatches(
     page === "نتائج البحث" &&
-      ["all", "center", "military", "reference"].includes(scope) &&
+      ["all", "center", "military", "reference", "book", "journal"].includes(
+        scope,
+      ) &&
       !plan &&
       !usedOnly &&
       !snapshot &&
@@ -1374,6 +1382,7 @@ function render() {
       !Object.keys(advanced).length
       ? q
       : "",
+    scope,
   );
   const context = searchContext();
   $("#resultScope").innerHTML = searchHeading(context.query);
@@ -1403,7 +1412,7 @@ function render() {
       const fields = norm(
         [b.title, b.author, b.category, b.publisher, b.code, b.type].join(" "),
       );
-      return hasName(fields);
+      return hasName(fields) || matchesEmiratiBook(b.id, lookup);
     }
     return (
       home ||
@@ -1451,7 +1460,12 @@ function render() {
       const local = list[i];
       list[i] = {
         ...local,
-        refs: entry.refs,
+        refs: [
+          ...(local.refs || []),
+          ...entry.refs.filter(
+            ([_, url]) => !local.refs?.some((r) => r[1] === url),
+          ),
+        ],
         offers: [
           ...local.offers,
           ...entry.offers.filter(
@@ -1769,7 +1783,7 @@ function render() {
         ? " <small>جارٍ البحث…</small>"
         : " <small>(" + list.length + ")</small>");
   $("#controls").innerHTML = home
-    ? `<button data-step="-1" aria-label="السابق">${icon("arrow-right")}</button><button data-step="1" aria-label="التالي">${icon("arrow-left")}</button>`
+    ? `<button id="uaeTitles" data-page="إصدارات الإمارات">إصدارات الإمارات</button><button data-step="-1" aria-label="السابق">${icon("arrow-right")}</button><button data-step="1" aria-label="التالي">${icon("arrow-left")}</button>`
     : `<select aria-label="ترتيب النتائج"><option value="">الترتيب الافتراضي</option><option value="low">الأقل سعرًا</option><option value="high">الأعلى سعرًا</option><option value="name">العنوان</option></select>`;
   if (home)
     list = [...list.slice(offset), ...list.slice(0, offset)].slice(0, 5);
@@ -1795,16 +1809,18 @@ function render() {
     b.type === "الكتب" &&
     (money(b).length > 1 || priced.some((x) => x.id !== b.id && sameBook(b, x)))
       ? "قارن الأسعار"
-      : "التفاصيل";
+      : b.brief
+        ? "نبذة الكتاب"
+        : "التفاصيل";
   grid.innerHTML =
     list
       .map(
         (b) => `<article${b.passages ? ' class="archivalHit"' : ""}>
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</span></span>
- ${family && (b.format !== "genealogy" || b.cover) ? `<small class="familyLabel">${esc(familyLabel(b))}</small>` : ""}<strong dir="auto">${esc(b.title)}</strong>${family && b.alternate ? `<small dir="auto">${esc(b.alternate)}</small>` : ""}${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}${contextNotes.has(b) ? `<small class="contextNote">${esc(contextNotes.get(b))}</small>` : ""}<span class="author">${esc(b.author)}</span>
- <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
- </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
+ ${family && (b.format !== "genealogy" || b.cover) ? `<small class="familyLabel">${esc(familyLabel(b))}</small>` : ""}<strong dir="auto">${esc(b.title)}</strong>${family && b.alternate ? `<small dir="auto">${esc(b.alternate)}</small>` : ""}${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs && !home ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}${contextNotes.has(b) ? `<small class="contextNote">${esc(contextNotes.get(b))}</small>` : ""}<span class="author">${esc(b.author)}</span>
+ <span class="cost"><b>${!b.offers.length && b.brief ? esc(b.language || "") : !b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
+ </button>${save(b)}${!home && b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
       .join("") ||
     `<div class="empty">${

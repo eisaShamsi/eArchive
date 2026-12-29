@@ -1,0 +1,2070 @@
+[
+  {
+    "institution": "utoronto",
+    "course": "CSC 311",
+    "title": "Introduction to Machine Learning",
+    "ar": "مدخل إلى تعلم الآلة",
+    "term": "Fall 2021",
+    "year": 2021,
+    "sectors": ["technology"],
+    "url": "https://www.cs.toronto.edu/~rgrosse/courses/csc311_f21/",
+    "readings": [
+      {
+        "work": "Pattern Recognition and Machine Learning",
+        "author": "Christopher M. Bishop",
+        "aliases": [
+          "التعرف على الأنماط وتعلم الآلة",
+          "كريستوفر بيشوب",
+          "PRML",
+          "reconnaissance des formes",
+          "reconocimiento de patrones",
+          "模式识别与机器学习"
+        ],
+        "brief": [
+          "يعرض بيشوب أساليب احتمالية لاكتشاف الأنماط وتصنيف البيانات وتقدير عدم اليقين في التنبؤ.",
+          "Bishop uses probabilistic models to discover patterns, classify observations and express uncertainty in predictions.",
+          "Bishop emploie des modèles probabilistes pour repérer des motifs, classer les observations et quantifier l’incertitude des prédictions.",
+          "Bishop emplea modelos probabilísticos para reconocer patrones, clasificar datos y cuantificar la incertidumbre de las predicciones.",
+          "毕晓普用概率模型识别模式、分类观测数据，并量化预测中的不确定性。"
+        ],
+        "briefSource": "https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/",
+        "status": "recommended",
+        "locator": "Suggested Readings · Bishop §§ 3.1–3.2, 4.1, 4.3, 5.1–5.3, 9, 12.1"
+      },
+      {
+        "work": "The Elements of Statistical Learning",
+        "author": "Trevor Hastie, Robert Tibshirani & Jerome Friedman",
+        "aliases": [
+          "عناصر التعلم الإحصائي",
+          "Hastie",
+          "ESL",
+          "apprentissage statistique",
+          "aprendizaje estadístico",
+          "统计学习基础"
+        ],
+        "brief": [
+          "يقارن طرق التنبؤ من الانحدار إلى أشجار القرار ويشرح تقييم الخطأ على بيانات جديدة.",
+          "Compares predictive methods from regression to decision trees and explains how to estimate error on new data.",
+          "Compare la régression et les arbres de décision et explique comment estimer l’erreur sur de nouvelles données.",
+          "Compara métodos predictivos, desde la regresión hasta los árboles de decisión, y explica cómo estimar el error en datos nuevos.",
+          "比较回归、决策树等预测方法，并介绍如何估计模型在新数据上的误差。"
+        ],
+        "briefSource": "https://hastie.su.domains/ElemStatLearn/",
+        "status": "recommended",
+        "locator": "Suggested Readings · ESL §§ 1, 2.1–2.3, 2.5, 2.9, 9.2, 14.5.1"
+      },
+      {
+        "work": "Information Theory, Inference, and Learning Algorithms",
+        "author": "David J. C. MacKay",
+        "aliases": [
+          "نظرية المعلومات والاستدلال وخوارزميات التعلم",
+          "ديفيد ماكاي",
+          "ITILA",
+          "théorie de l’information",
+          "teoría de la información",
+          "信息论"
+        ],
+        "brief": [
+          "يربط ماكاي ضغط البيانات وتصحيح أخطاء الإرسال بطرق الاستدلال الاحتمالي والتعلم من الأمثلة.",
+          "MacKay links data compression and error correction to probabilistic inference and learning from examples.",
+          "MacKay relie la compression des données et la correction des erreurs à l’inférence probabiliste et à l’apprentissage par l’exemple.",
+          "MacKay relaciona la compresión de datos y la corrección de errores con la inferencia probabilística y el aprendizaje a partir de ejemplos.",
+          "麦凯把数据压缩和纠错与概率推断和从实例中学习联系起来。"
+        ],
+        "briefSource": "https://www.inference.org.uk/itila/book.html",
+        "status": "recommended",
+        "locator": "Suggested Readings · MacKay ch. 20–21, 23–24"
+      },
+      {
+        "work": "Bayesian Reasoning and Machine Learning",
+        "author": "David Barber",
+        "aliases": [
+          "الاستدلال البايزي وتعلم الآلة",
+          "raisonnement bayésien",
+          "razonamiento bayesiano",
+          "贝叶斯推理"
+        ],
+        "brief": [
+          "يشرح كيف تمثل النماذج البيانية العلاقات بين المتغيرات وكيف تحدّث البيانات الجديدة الاستنتاجات البايزية.",
+          "Shows how graphical models represent relationships among variables and how new observations update Bayesian inferences.",
+          "Explique comment les modèles graphiques représentent les liens entre variables et comment les observations modifient les inférences bayésiennes.",
+          "Explica cómo los modelos gráficos representan relaciones entre variables y cómo las observaciones actualizan las inferencias bayesianas.",
+          "说明图模型如何表示变量间的关系，以及新观测如何更新贝叶斯推断。"
+        ],
+        "status": "recommended",
+        "locator": "Suggested Readings · Barber §§ 20.1–20.3",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Reinforcement Learning: An Introduction",
+        "author": "Richard S. Sutton & Andrew G. Barto",
+        "aliases": [
+          "التعلم المعزز",
+          "التعلم بالتعزيز",
+          "سوتون وبارتو",
+          "apprentissage par renforcement",
+          "aprendizaje por refuerzo",
+          "强化学习"
+        ],
+        "brief": [
+          "يبيّن كيف يتعلم الوكيل من المكافآت المتعاقبة ويوازن بين تجربة أفعال جديدة واستثمار خبرته السابقة.",
+          "Shows how an agent learns from successive rewards and balances trying new actions against using past experience.",
+          "Montre comment un agent apprend de récompenses successives et arbitre entre l’exploration et l’exploitation de son expérience.",
+          "Muestra cómo un agente aprende de recompensas sucesivas y equilibra la exploración con el uso de su experiencia.",
+          "说明智能体如何从连续奖励中学习，并在尝试新行动和利用已有经验之间取得平衡。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/",
+        "status": "recommended",
+        "locator": "Suggested Readings · Sutton and Barto §§ 3, 4.1, 4.4, 6.1–6.5"
+      }
+    ]
+  },
+  {
+    "institution": "epfl",
+    "course": "CS-433",
+    "title": "Machine learning",
+    "ar": "تعلم الآلة",
+    "term": "Autumn 2026–2027",
+    "year": 2026,
+    "sectors": ["technology"],
+    "url": "https://edu.epfl.ch/coursebook/en/machine-learning-CS-433",
+    "readings": [
+      {
+        "work": "Pattern Recognition and Machine Learning",
+        "author": "Christopher M. Bishop",
+        "aliases": [
+          "التعرف على الأنماط وتعلم الآلة",
+          "كريستوفر بيشوب",
+          "PRML",
+          "reconnaissance des formes",
+          "reconocimiento de patrones",
+          "模式识别与机器学习"
+        ],
+        "brief": [
+          "يعرض بيشوب أساليب احتمالية لاكتشاف الأنماط وتصنيف البيانات وتقدير عدم اليقين في التنبؤ.",
+          "Bishop uses probabilistic models to discover patterns, classify observations and express uncertainty in predictions.",
+          "Bishop emploie des modèles probabilistes pour repérer des motifs, classer les observations et quantifier l’incertitude des prédictions.",
+          "Bishop emplea modelos probabilísticos para reconocer patrones, clasificar datos y cuantificar la incertidumbre de las predicciones.",
+          "毕晓普用概率模型识别模式、分类观测数据，并量化预测中的不确定性。"
+        ],
+        "briefSource": "https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/",
+        "status": "listed",
+        "locator": "Bibliography · 1"
+      },
+      {
+        "work": "Machine Learning: A Probabilistic Perspective",
+        "author": "Kevin P. Murphy",
+        "aliases": [
+          "تعلم الآلة من منظور احتمالي",
+          "كيفن مورفي",
+          "MLAPP",
+          "aprendizaje automático",
+          "机器学习概率视角"
+        ],
+        "brief": [
+          "يوحّد مورفي مسائل التصنيف والتجميع والتنبؤ ضمن إطار احتمالي ويعرض طرق تقدير النماذج من البيانات.",
+          "Murphy places classification, clustering and prediction in a common probabilistic framework and shows how to fit models to data.",
+          "Murphy réunit classification, regroupement et prédiction dans un cadre probabiliste et montre comment ajuster les modèles aux données.",
+          "Murphy reúne clasificación, agrupamiento y predicción en un marco probabilístico y explica cómo ajustar modelos a los datos.",
+          "墨菲用统一的概率框架讲解分类、聚类与预测，说明如何利用数据拟合模型。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262018029/machine-learning/",
+        "status": "listed",
+        "locator": "Bibliography · 2"
+      },
+      {
+        "work": "Understanding Machine Learning: From Theory to Algorithms",
+        "author": "Shai Shalev-Shwartz & Shai Ben-David",
+        "aliases": [
+          "فهم تعلم الآلة من النظرية إلى الخوارزميات",
+          "théorie de l’apprentissage",
+          "teoría del aprendizaje",
+          "理解机器学习"
+        ],
+        "brief": [
+          "ينتقل من شروط تعميم التعلم على أمثلة لم يرها النموذج إلى خوارزميات التصنيف وضبط التعقيد.",
+          "Derives conditions for generalization to unseen examples and connects them to classification algorithms and complexity control.",
+          "Relie les conditions de généralisation à des exemples inédits aux algorithmes de classification et au contrôle de la complexité.",
+          "Relaciona las condiciones de generalización a ejemplos nuevos con los algoritmos de clasificación y el control de la complejidad.",
+          "从模型在新样本上泛化的条件出发，解释分类算法和复杂度控制。"
+        ],
+        "status": "listed",
+        "locator": "Bibliography · 3 · Understanding Machine Learning",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Neural Networks and Deep Learning",
+        "author": "Michael Nielsen",
+        "aliases": [
+          "الشبكات العصبية والتعلم العميق",
+          "مايكل نيلسن",
+          "réseaux neuronaux",
+          "redes neuronales",
+          "神经网络与深度学习"
+        ],
+        "brief": [
+          "يشرح نيلسن تدريب شبكة عصبية على قراءة الأرقام المكتوبة باليد، من حساب الخطأ إلى تعديل الأوزان بالانتشار العكسي.",
+          "Nielsen trains a neural network to read handwritten digits, tracing the process from calculating error to updating weights by backpropagation.",
+          "Nielsen montre comment apprendre à un réseau à lire des chiffres manuscrits, du calcul de l’erreur à la rétropropagation.",
+          "Nielsen explica cómo entrenar una red para leer dígitos manuscritos, desde calcular el error hasta ajustar los pesos por retropropagación.",
+          "尼尔森用识别手写数字的实例演示神经网络训练，从计算误差到利用反向传播调整权重。"
+        ],
+        "briefSource": "https://neuralnetworksanddeeplearning.com/",
+        "status": "listed",
+        "locator": "Bibliography · 4 · External resource"
+      },
+      {
+        "work": "The Elements of Statistical Learning",
+        "author": "Trevor Hastie, Robert Tibshirani & Jerome Friedman",
+        "aliases": [
+          "عناصر التعلم الإحصائي",
+          "Hastie",
+          "ESL",
+          "apprentissage statistique",
+          "aprendizaje estadístico",
+          "统计学习基础"
+        ],
+        "brief": [
+          "يقارن طرق التنبؤ من الانحدار إلى أشجار القرار ويشرح تقييم الخطأ على بيانات جديدة.",
+          "Compares predictive methods from regression to decision trees and explains how to estimate error on new data.",
+          "Compare la régression et les arbres de décision et explique comment estimer l’erreur sur de nouvelles données.",
+          "Compara métodos predictivos, desde la regresión hasta los árboles de decisión, y explica cómo estimar el error en datos nuevos.",
+          "比较回归、决策树等预测方法，并介绍如何估计模型在新数据上的误差。"
+        ],
+        "briefSource": "https://hastie.su.domains/ElemStatLearn/",
+        "status": "listed",
+        "locator": "Bibliography · 5"
+      }
+    ]
+  },
+  {
+    "institution": "iit-madras",
+    "course": "noc26-cs133",
+    "title": "Introduction to Machine Learning",
+    "ar": "مدخل إلى تعلم الآلة",
+    "term": "NPTEL · Jul–Oct 2026",
+    "year": 2026,
+    "sectors": ["technology"],
+    "url": "https://nptel.ac.in/courses/106106139",
+    "readings": [
+      {
+        "work": "The Elements of Statistical Learning",
+        "author": "Trevor Hastie, Robert Tibshirani & Jerome Friedman",
+        "aliases": [
+          "عناصر التعلم الإحصائي",
+          "Hastie",
+          "ESL",
+          "apprentissage statistique",
+          "aprendizaje estadístico",
+          "统计学习基础"
+        ],
+        "brief": [
+          "يقارن طرق التنبؤ من الانحدار إلى أشجار القرار ويشرح تقييم الخطأ على بيانات جديدة.",
+          "Compares predictive methods from regression to decision trees and explains how to estimate error on new data.",
+          "Compare la régression et les arbres de décision et explique comment estimer l’erreur sur de nouvelles données.",
+          "Compara métodos predictivos, desde la regresión hasta los árboles de decisión, y explica cómo estimar el error en datos nuevos.",
+          "比较回归、决策树等预测方法，并介绍如何估计模型在新数据上的误差。"
+        ],
+        "briefSource": "https://hastie.su.domains/ElemStatLearn/",
+        "status": "listed",
+        "locator": "Books And References · 1"
+      },
+      {
+        "work": "Pattern Recognition and Machine Learning",
+        "author": "Christopher M. Bishop",
+        "aliases": [
+          "التعرف على الأنماط وتعلم الآلة",
+          "كريستوفر بيشوب",
+          "PRML",
+          "reconnaissance des formes",
+          "reconocimiento de patrones",
+          "模式识别与机器学习"
+        ],
+        "brief": [
+          "يعرض بيشوب أساليب احتمالية لاكتشاف الأنماط وتصنيف البيانات وتقدير عدم اليقين في التنبؤ.",
+          "Bishop uses probabilistic models to discover patterns, classify observations and express uncertainty in predictions.",
+          "Bishop emploie des modèles probabilistes pour repérer des motifs, classer les observations et quantifier l’incertitude des prédictions.",
+          "Bishop emplea modelos probabilísticos para reconocer patrones, clasificar datos y cuantificar la incertidumbre de las predicciones.",
+          "毕晓普用概率模型识别模式、分类观测数据，并量化预测中的不确定性。"
+        ],
+        "briefSource": "https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/",
+        "status": "additional",
+        "locator": "Books And References · 2 · optional"
+      }
+    ]
+  },
+  {
+    "institution": "ntnu",
+    "course": "TDT4171",
+    "title": "Artificial Intelligence Methods",
+    "ar": "طرائق الذكاء الاصطناعي",
+    "term": "Spring 2026",
+    "year": 2026,
+    "sectors": ["technology"],
+    "url": "https://www.ntnu.edu/studies/courses/TDT4171/2025",
+    "readings": [
+      {
+        "work": "Artificial Intelligence: A Modern Approach",
+        "author": "Stuart Russell & Peter Norvig",
+        "aliases": [
+          "الذكاء الاصطناعي مقاربة حديثة",
+          "راسل ونورفيغ",
+          "AIMA",
+          "intelligence artificielle",
+          "inteligencia artificial",
+          "人工智能现代方法"
+        ],
+        "brief": [
+          "ينظم راسل ونورفيغ البحث والتخطيط والاستدلال والتعلم حول سؤال واحد، كيف يختار الوكيل الذكي أفعاله؟",
+          "Russell and Norvig connect search, planning, reasoning and learning through the question of how an intelligent agent chooses its actions.",
+          "Russell et Norvig relient recherche, planification, raisonnement et apprentissage en étudiant comment un agent intelligent choisit ses actions.",
+          "Russell y Norvig relacionan búsqueda, planificación, razonamiento y aprendizaje al estudiar cómo decide actuar un agente inteligente.",
+          "罗素和诺维格以智能体如何选择行动为主线，串联搜索、规划、推理和学习。"
+        ],
+        "briefSource": "https://aima.cs.berkeley.edu/",
+        "status": "listed",
+        "locator": "Course materials · 4th ed. · Pearson, 2020"
+      },
+      {
+        "work": "Deep Learning",
+        "author": "Ian Goodfellow, Yoshua Bengio & Aaron Courville",
+        "aliases": [
+          "التعلم العميق",
+          "غودفيلو",
+          "apprentissage profond",
+          "aprendizaje profundo",
+          "深度学习"
+        ],
+        "brief": [
+          "يشرح الأسس الرياضية للشبكات العميقة، وكيف تتعلم تمثيلات للصور والبيانات المتسلسلة.",
+          "Builds the mathematical foundations of deep networks and explains how they learn representations of images and sequences.",
+          "Expose les bases mathématiques des réseaux profonds et leur manière d’apprendre des représentations d’images et de séquences.",
+          "Expone las bases matemáticas de las redes profundas y explica cómo aprenden a representar imágenes y secuencias.",
+          "介绍深度网络的数学基础，解释网络如何学习图像和序列的表示。"
+        ],
+        "briefSource": "https://www.deeplearningbook.org/",
+        "status": "listed",
+        "locator": "Course materials · MIT Press, 2016"
+      }
+    ]
+  },
+  {
+    "institution": "ntnu",
+    "course": "TDT4120",
+    "title": "Algorithms and Data Structures",
+    "ar": "الخوارزميات وهياكل البيانات",
+    "term": "Autumn 2025",
+    "year": 2025,
+    "sectors": ["technology"],
+    "url": "https://www.ntnu.edu/studies/courses/TDT4120/2025",
+    "readings": [
+      {
+        "work": "Introduction to Algorithms",
+        "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest & Clifford Stein",
+        "aliases": [
+          "مقدمة في الخوارزميات",
+          "كورمن",
+          "CLRS",
+          "Algoritmos",
+          "算法导论"
+        ],
+        "brief": [
+          "يعرض خوارزميات الفرز والبحث والمسارات في الرسوم البيانية، ويبرهن صحتها ويحلّل زمن تنفيذها.",
+          "Develops algorithms for sorting, searching and finding paths in graphs, with proofs of correctness and running-time analysis.",
+          "Présente des algorithmes de tri, de recherche et de chemins dans les graphes, puis démontre leur correction et analyse leur durée d’exécution.",
+          "Presenta algoritmos de ordenación, búsqueda y caminos en grafos, con pruebas de corrección y análisis del tiempo de ejecución.",
+          "介绍排序、查找和图中路径算法，证明其正确性并分析运行时间。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        "status": "listed",
+        "locator": "Course materials · 4th ed. · provisional"
+      }
+    ]
+  },
+  {
+    "institution": "nju-cn",
+    "course": "30000150",
+    "title": "机器学习导论 · Introduction to Machine Learning",
+    "ar": "مدخل إلى تعلم الآلة",
+    "term": "春季学期 · Spring 2026",
+    "year": 2026,
+    "sectors": ["technology"],
+    "url": "https://cs.nju.edu.cn/zhouzh/zhouzh.files/course/ml.htm",
+    "readings": [
+      {
+        "work": "机器学习",
+        "author": "周志华 (Zhou Zhihua)",
+        "aliases": [
+          "تعلم الآلة",
+          "تشو تشي هوا",
+          "Machine Learning",
+          "apprentissage automatique",
+          "aprendizaje automático",
+          "西瓜书"
+        ],
+        "brief": [
+          "يشرح تشو تشي هوا اختيار النماذج وقياس أدائها عبر أمثلة تشمل أشجار القرار والشبكات العصبية والتجميع.",
+          "Zhou uses decision trees, neural networks and clustering to explain model selection and performance evaluation.",
+          "Zhou explique le choix et l’évaluation des modèles à travers les arbres de décision, les réseaux neuronaux et le regroupement.",
+          "Zhou explica cómo elegir modelos y medir su desempeño con árboles de decisión, redes neuronales y agrupamiento.",
+          "周志华以决策树、神经网络和聚类等方法为例，介绍模型选择与性能评估。"
+        ],
+        "briefSource": "https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/MLbook2016.htm",
+        "status": "listed",
+        "locator": "教学用书 · 北京 · 清华大学出版社 · 2016年1月"
+      }
+    ]
+  },
+  {
+    "institution": "uppsala",
+    "course": "1DL034",
+    "title": "Introduction to Machine Learning",
+    "ar": "مدخل إلى تعلم الآلة",
+    "term": "Valid from Spring 2025",
+    "year": 2025,
+    "sectors": ["technology"],
+    "url": "https://www.uu.se/en/study/reading-list?query=39132",
+    "readings": [
+      {
+        "work": "The Hundred-Page Machine Learning Book",
+        "author": "Andriy Burkov",
+        "aliases": [
+          "تعلم الآلة في مئة صفحة",
+          "أندري بوركوف",
+          "apprentissage automatique",
+          "aprendizaje automático",
+          "百页机器学习书"
+        ],
+        "brief": [
+          "يختصر بوركوف خطوات بناء النموذج من تحديد السمات وتقسيم البيانات إلى مقارنة نتائج التدريب والاختبار.",
+          "Burkov condenses the modelling process from choosing features and splitting data to comparing training and test performance.",
+          "Burkov résume la construction d’un modèle, du choix des variables et du partage des données à la comparaison des performances d’entraînement et de test.",
+          "Burkov resume la construcción de modelos, desde la selección de variables y la división de datos hasta la comparación del rendimiento en entrenamiento y prueba.",
+          "布尔科夫简述建模步骤，从选择特征和划分数据，到比较训练与测试表现。"
+        ],
+        "briefSource": "https://themlbook.com/",
+        "status": "listed",
+        "locator": "Main group 1 · 2019"
+      }
+    ]
+  },
+  {
+    "institution": "kth",
+    "course": "DD1352",
+    "title": "Algorithms, Data Structures and Complexity",
+    "ar": "الخوارزميات وهياكل البيانات والتعقيد",
+    "term": "Autumn 2016 · archived syllabus",
+    "year": 2016,
+    "sectors": ["technology"],
+    "url": "https://www.kth.se/student/kurser/kurs/DD1352?l=en",
+    "readings": [
+      {
+        "work": "Algorithm Design",
+        "author": "Jon Kleinberg & Éva Tardos",
+        "aliases": [
+          "تصميم الخوارزميات",
+          "كلاينبرغ وتاردوس",
+          "conception d’algorithmes",
+          "diseño de algoritmos",
+          "算法设计"
+        ],
+        "brief": [
+          "يبدأ بمسائل عملية مثل المطابقة المستقرة ثم يعلّم اختيار الخوارزمية وإثبات صحة الحل وتحليل كلفته.",
+          "Starts with problems such as stable matching and develops ways to choose algorithms, prove their correctness and analyze their cost.",
+          "Part de problèmes comme les mariages stables pour apprendre à choisir un algorithme, à en démontrer la correction et à en évaluer le coût.",
+          "Parte de problemas como el emparejamiento estable para enseñar a elegir algoritmos, demostrar su corrección y analizar su coste.",
+          "从稳定匹配等问题入手，讲解如何选择算法、证明正确性并分析其代价。"
+        ],
+        "briefSource": "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+        "status": "listed",
+        "locator": "Literature · Pearson, 2005",
+        "isbn": "9780321372918"
+      }
+    ]
+  },
+  {
+    "institution": "klagenfurt",
+    "course": "621.050",
+    "title": "Knowledge Engineering",
+    "ar": "هندسة المعرفة",
+    "term": "Wintersemester 2008/09",
+    "year": 2008,
+    "sectors": ["technology"],
+    "url": "https://campus.uni-klu.ac.at/studium/course/60530",
+    "readings": [
+      {
+        "work": "Artificial Intelligence: A Modern Approach",
+        "author": "Stuart Russell & Peter Norvig",
+        "aliases": [
+          "الذكاء الاصطناعي مقاربة حديثة",
+          "راسل ونورفيغ",
+          "AIMA",
+          "intelligence artificielle",
+          "inteligencia artificial",
+          "人工智能现代方法"
+        ],
+        "brief": [
+          "ينظم راسل ونورفيغ البحث والتخطيط والاستدلال والتعلم حول سؤال واحد، كيف يختار الوكيل الذكي أفعاله؟",
+          "Russell and Norvig connect search, planning, reasoning and learning through the question of how an intelligent agent chooses its actions.",
+          "Russell et Norvig relient recherche, planification, raisonnement et apprentissage en étudiant comment un agent intelligent choisit ses actions.",
+          "Russell y Norvig relacionan búsqueda, planificación, razonamiento y aprendizaje al estudiar cómo decide actuar un agente inteligente.",
+          "罗素和诺维格以智能体如何选择行动为主线，串联搜索、规划、推理和学习。"
+        ],
+        "briefSource": "https://aima.cs.berkeley.edu/",
+        "status": "listed",
+        "locator": "Literatur · Prentice Hall, 2003"
+      },
+      {
+        "work": "Expertensysteme",
+        "author": "Georg Gottlob, Thomas Frühwirth & Werner Horn (Hrsg.)",
+        "aliases": [
+          "النظم الخبيرة",
+          "expert systems",
+          "systèmes experts",
+          "sistemas expertos",
+          "专家系统"
+        ],
+        "brief": [
+          "يتناول هذا المجلد الألماني سبل تمثيل خبرة المتخصصين في قواعد يمكن لبرنامج حاسوبي الاستدلال بها.",
+          "This German volume examines how to represent specialist knowledge as rules that a computer program can reason with.",
+          "Cet ouvrage allemand étudie la représentation du savoir des spécialistes sous forme de règles exploitables par un programme.",
+          "Este volumen en alemán estudia cómo expresar el conocimiento especializado mediante reglas que permitan razonar a un programa.",
+          "这部德文文集探讨如何把领域专家的知识表示为供计算机程序推理的规则。"
+        ],
+        "status": "listed",
+        "locator": "Literatur · Springer, 1990",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Prolog Programming for Artificial Intelligence",
+        "author": "Ivan Bratko",
+        "aliases": [
+          "برمجة برولوغ للذكاء الاصطناعي",
+          "programmation logique",
+          "programación lógica",
+          "逻辑编程"
+        ],
+        "brief": [
+          "يستخدم براتكو لغة برولوغ لبناء قواعد معرفية وحل مسائل البحث بوساطة الاستدلال المنطقي.",
+          "Bratko uses Prolog to construct knowledge bases and solve search problems through logical inference.",
+          "Bratko utilise Prolog pour construire des bases de connaissances et résoudre des problèmes de recherche par inférence logique.",
+          "Bratko utiliza Prolog para crear bases de conocimiento y resolver problemas de búsqueda mediante inferencia lógica.",
+          "布拉特科用 Prolog 构建知识库，并运用逻辑推理解决搜索问题。"
+        ],
+        "status": "listed",
+        "locator": "Literatur · Addison-Wesley, 1990",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "auckland",
+    "course": "COMPSCI 220",
+    "title": "Algorithms and Data Structures",
+    "ar": "الخوارزميات وهياكل البيانات",
+    "term": "Semester 1 · City Campus · 2016",
+    "year": 2016,
+    "sectors": ["technology"],
+    "url": "https://www.cs.auckland.ac.nz/courses/compsci220s1c/",
+    "readings": [
+      {
+        "work": "Introduction to Algorithms and Data Structures",
+        "author": "M. J. Dinneen, G. Gimel’farb & M. C. Wilson",
+        "aliases": [
+          "مقدمة في الخوارزميات وهياكل البيانات",
+          "structures de données",
+          "estructuras de datos",
+          "算法与数据结构导论"
+        ],
+        "brief": [
+          "يستعين مقرر أوكلاند بهذه الطبعة الإلكترونية لشرح تحليل التعقيد ومقارنة كفاءة خوارزميات الفرز والبحث ومعالجة الرسوم البيانية.",
+          "Auckland’s course uses this digital edition to study complexity and compare sorting, searching and graph algorithms.",
+          "Le cours d’Auckland s’appuie sur cette édition numérique pour étudier la complexité et comparer les algorithmes de tri, de recherche et de graphes.",
+          "El curso de Auckland usa esta edición digital para estudiar la complejidad y comparar algoritmos de ordenación, búsqueda y grafos.",
+          "奥克兰大学的课程以这一电子版为教材，分析复杂度并比较排序、查找和图算法。"
+        ],
+        "briefSource": "https://www.cs.auckland.ac.nz/courses/compsci220s1c/",
+        "status": "recommended",
+        "locator": "Textbook (recommended) · 3rd electronic edition"
+      }
+    ]
+  },
+  {
+    "institution": "tuebingen",
+    "course": "International Master Programme on Machine Learning",
+    "title": "Probabilistic Machine Learning",
+    "ar": "تعلم الآلة الاحتمالي",
+    "term": "Summer 2020",
+    "year": 2020,
+    "sectors": ["technology"],
+    "url": "https://uni-tuebingen.de/en/180804",
+    "readings": [
+      {
+        "work": "Probabilistic Machine Learning",
+        "author": "Philipp Hennig",
+        "aliases": [
+          "تعلم الآلة الاحتمالي",
+          "فيليب هينيغ",
+          "apprentissage probabiliste",
+          "aprendizaje probabilístico",
+          "概率机器学习"
+        ],
+        "brief": [
+          "في 26 محاضرة لطلبة الماجستير يقدّم فيليب هينيغ مفاهيم تعلم الآلة من منظور احتمالي، مع شرائح وتمارين برمجية مرافقة.",
+          "Philipp Hennig presents machine learning through probability in 26 master’s lectures with slides and accompanying notebooks.",
+          "Philipp Hennig aborde l’apprentissage automatique par les probabilités dans 26 cours de master accompagnés de diapositives et de carnets de calcul.",
+          "Philipp Hennig presenta el aprendizaje automático desde la probabilidad en 26 clases de máster con diapositivas y cuadernos de programación.",
+          "菲利普·亨尼希通过 26 讲硕士课程从概率角度介绍机器学习，配有幻灯片和编程笔记本。"
+        ],
+        "briefSource": "https://uni-tuebingen.de/en/180804",
+        "status": "listed",
+        "locator": "Lecture course · suggested citation · 2020 · 26 lectures"
+      }
+    ]
+  },
+  {
+    "institution": "polytechnique-fr",
+    "course": "CSC_41011",
+    "title": "Les bases de la programmation et de l’algorithmique",
+    "ar": "أسس البرمجة والخوارزميات",
+    "term": "Édition archivée · 2025",
+    "year": 2025,
+    "sectors": ["technology"],
+    "url": "https://www.enseignement.polytechnique.fr/informatique/INF411/",
+    "readings": [
+      {
+        "work": "Introduction to Programming in Java",
+        "author": "Robert Sedgewick & Kevin Wayne",
+        "aliases": [
+          "مدخل إلى البرمجة بلغة جافا",
+          "programmation Java",
+          "programación en Java",
+          "Java 程序设计导论"
+        ],
+        "brief": [
+          "يتدرج من المتغيرات والحلقات إلى الدوال والبرمجة الكائنية مستعينًا بمسائل علمية تحل بلغة جافا.",
+          "Uses scientific problems in Java to progress from variables and loops to functions and object-oriented programming.",
+          "Aborde des problèmes scientifiques en Java pour passer des variables et des boucles aux fonctions et à la programmation objet.",
+          "Resuelve problemas científicos en Java para avanzar de las variables y los bucles a las funciones y la programación orientada a objetos.",
+          "通过用 Java 解决科学问题，从变量和循环逐步讲到函数与面向对象编程。"
+        ],
+        "briefSource": "https://introcs.cs.princeton.edu/java/home/",
+        "status": "recommended",
+        "locator": "Poly · ouvrages recommandés · programmation Java"
+      },
+      {
+        "work": "Algorithms",
+        "author": "Robert Sedgewick & Kevin Wayne",
+        "aliases": [
+          "الخوارزميات",
+          "سيدجويك",
+          "Algorithmes",
+          "Algoritmos",
+          "算法"
+        ],
+        "brief": [
+          "يستخدم أمثلة بلغة جافا لدراسة كفاءة الفرز والبحث ومعالجة النصوص والرسوم البيانية.",
+          "Uses Java examples to examine efficient sorting, searching, string processing and graph algorithms.",
+          "Étudie en Java l’efficacité des algorithmes de tri, de recherche et de traitement des chaînes et des graphes.",
+          "Usa ejemplos en Java para medir la eficiencia de algoritmos de ordenación, búsqueda y tratamiento de cadenas y grafos.",
+          "以 Java 示例分析排序、查找、字符串处理和图算法的效率。"
+        ],
+        "briefSource": "https://algs4.cs.princeton.edu/home/",
+        "status": "recommended",
+        "locator": "Poly · ouvrages recommandés · algorithmique · 4th ed."
+      }
+    ]
+  },
+  {
+    "institution": "usp-br",
+    "course": "MAC0323",
+    "title": "Algoritmos e Estruturas de Dados II",
+    "ar": "الخوارزميات وهياكل البيانات ٢",
+    "term": "Ativação · 01/01/2020",
+    "year": 2020,
+    "sectors": ["technology"],
+    "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAC0323",
+    "readings": [
+      {
+        "work": "Open Data Structures: An Introduction",
+        "author": "Pat Morin",
+        "aliases": [
+          "هياكل البيانات المفتوحة",
+          "بات مورين",
+          "structures de données",
+          "estructuras de datos",
+          "开放数据结构"
+        ],
+        "brief": [
+          "يقارن مورين كلفة البحث والإدراج والحذف في بنى مثل جداول التجزئة والأشجار المتوازنة.",
+          "Morin compares the costs of looking up, inserting and deleting items in structures such as hash tables and balanced trees.",
+          "Morin compare les coûts de recherche, d’insertion et de suppression dans les tables de hachage et les arbres équilibrés.",
+          "Morin compara los costes de buscar, insertar y eliminar elementos en tablas de dispersión y árboles equilibrados.",
+          "莫林比较哈希表和平衡树等数据结构中查找、插入和删除的代价。"
+        ],
+        "briefSource": "https://opendatastructures.org/",
+        "status": "listed",
+        "locator": "Bibliografia · AU Press, 2013"
+      },
+      {
+        "work": "Algorithms",
+        "author": "Robert Sedgewick & Kevin Wayne",
+        "aliases": [
+          "الخوارزميات",
+          "سيدجويك",
+          "Algorithmes",
+          "Algoritmos",
+          "算法"
+        ],
+        "brief": [
+          "يستخدم أمثلة بلغة جافا لدراسة كفاءة الفرز والبحث ومعالجة النصوص والرسوم البيانية.",
+          "Uses Java examples to examine efficient sorting, searching, string processing and graph algorithms.",
+          "Étudie en Java l’efficacité des algorithmes de tri, de recherche et de traitement des chaînes et des graphes.",
+          "Usa ejemplos en Java para medir la eficiencia de algoritmos de ordenación, búsqueda y tratamiento de cadenas y grafos.",
+          "以 Java 示例分析排序、查找、字符串处理和图算法的效率。"
+        ],
+        "briefSource": "https://algs4.cs.princeton.edu/home/",
+        "status": "listed",
+        "locator": "Bibliografia · 4th ed. · Addison-Wesley, 2011"
+      },
+      {
+        "work": "Programming Abstractions in C: A Second Course in Computer Science",
+        "author": "Eric S. Roberts",
+        "aliases": [
+          "التجريد البرمجي بلغة سي",
+          "abstraction en C",
+          "abstracción en C",
+          "C 语言程序设计"
+        ],
+        "brief": [
+          "يشرح التجريد في لغة سي بفصل الواجهة عن التنفيذ، مع تطبيقات على الاستدعاء الذاتي وبنى البيانات.",
+          "Explains abstraction in C by separating interfaces from implementations and applying recursion and data structures.",
+          "Explique l’abstraction en C en séparant interfaces et implémentations, avec des exemples de récursivité et de structures de données.",
+          "Explica la abstracción en C separando las interfaces de la implementación, con ejemplos de recursividad y estructuras de datos.",
+          "通过分离接口与实现讲解 C 语言中的抽象，并以递归和数据结构为例。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Addison-Wesley, 1997",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Algorithms in C",
+        "author": "Robert Sedgewick",
+        "aliases": [
+          "الخوارزميات بلغة سي",
+          "algorithmes en C",
+          "algoritmos en C",
+          "C 语言算法"
+        ],
+        "brief": [
+          "ينفذ سيدجويك خوارزميات البحث والفرز بلغة سي ويقارن أداءها بحسب تنظيم البيانات.",
+          "Sedgewick implements searching and sorting algorithms in C and compares their performance across data layouts.",
+          "Sedgewick programme des algorithmes de recherche et de tri en C et compare leurs performances selon l’organisation des données.",
+          "Sedgewick implementa búsquedas y ordenaciones en C y compara su rendimiento según la organización de los datos.",
+          "塞奇威克用 C 语言实现查找和排序算法，比较不同数据组织方式下的性能。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · 3rd ed. · Addison-Wesley, 1998",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "usp-br",
+    "course": "FLP0101",
+    "title": "Política I – Pensamento Político Moderno",
+    "ar": "السياسة ١، الفكر السياسي الحديث",
+    "term": "Ativação · 15/07/2020",
+    "year": 2020,
+    "sectors": ["government", "history", "social"],
+    "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=FLP0101",
+    "readings": [
+      {
+        "work": "A Política no Mundo Antigo",
+        "author": "Moses I. Finley",
+        "aliases": [
+          "السياسة في العالم القديم",
+          "موزس فينلي",
+          "Politics in the Ancient World",
+          "politique antique",
+          "política antigua",
+          "古代政治"
+        ],
+        "brief": [
+          "يقارن فينلي ممارسة السياسة في مدن اليونان وروما، ويدرس أثر المواطنة والثروة في الوصول إلى السلطة.",
+          "Finley compares political life in Greece and Rome, asking how citizenship and wealth shaped access to power.",
+          "Finley compare la vie politique grecque et romaine en étudiant comment citoyenneté et fortune conditionnaient l’accès au pouvoir.",
+          "Finley compara la vida política de Grecia y Roma y examina cómo la ciudadanía y la riqueza condicionaban el acceso al poder.",
+          "芬利比较古希腊与罗马的政治生活，考察公民身份和财富如何影响权力分配。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Aristóteles e os antigos · Zahar, 1985",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Democracia Antiga e Moderna",
+        "author": "Moses I. Finley",
+        "aliases": [
+          "الديمقراطية القديمة والحديثة",
+          "Democracy Ancient and Modern",
+          "démocratie athénienne",
+          "democracia ateniense",
+          "古代与现代民主"
+        ],
+        "brief": [
+          "يقابل فينلي مشاركة المواطنين المباشرة في أثينا بالديمقراطية التمثيلية الحديثة، ويناقش دور النخب السياسية.",
+          "Finley contrasts direct citizen participation in Athens with modern representative democracy and examines the role of political elites.",
+          "Finley confronte la participation directe des citoyens à Athènes à la démocratie représentative moderne et examine le rôle des élites.",
+          "Finley compara la participación directa de la ciudadanía ateniense con la democracia representativa moderna y examina el papel de las élites.",
+          "芬利比较雅典公民直接参与和现代代议民主，并探讨政治精英的作用。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Aristóteles e os antigos · Graal, 1988",
+        "briefKind": "scope"
+      },
+      {
+        "work": "A originalidade de Maquiavel",
+        "author": "Isaiah Berlin",
+        "aliases": [
+          "أصالة مكيافيلي",
+          "إشعيا برلين",
+          "The Originality of Machiavelli",
+          "Machiavel",
+          "Maquiavelo",
+          "马基雅维利"
+        ],
+        "brief": [
+          "يفسر برلين فكر مكيافيلي من خلال التعارض بين فضائل الحياة المدنية الرومانية والقيم المسيحية.",
+          "Berlin reads Machiavelli through the conflict between Roman civic virtues and Christian values.",
+          "Berlin interprète Machiavel à travers le conflit entre les vertus civiques romaines et les valeurs chrétiennes.",
+          "Berlin interpreta a Maquiavelo a través del conflicto entre las virtudes cívicas romanas y los valores cristianos.",
+          "伯林从罗马公民美德与基督教价值观的冲突解读马基雅维利。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Maquiavel · Estudos sobre a humanidade, 2002",
+        "briefKind": "scope"
+      },
+      {
+        "work": "As Fundações do Pensamento Político Moderno",
+        "author": "Quentin Skinner",
+        "aliases": [
+          "أسس الفكر السياسي الحديث",
+          "كوينتن سكينر",
+          "The Foundations of Modern Political Thought",
+          "pensée politique",
+          "pensamiento político",
+          "近代政治思想的基础"
+        ],
+        "brief": [
+          "يتتبع سكينر جدالات الحرية والسلطة والدولة في أوروبا منذ النهضة الإيطالية حتى الإصلاح الديني.",
+          "Skinner traces European debates about freedom, authority and the state from the Italian Renaissance through the Reformation.",
+          "Skinner retrace les débats européens sur la liberté, l’autorité et l’État de la Renaissance italienne à la Réforme.",
+          "Skinner reconstruye los debates europeos sobre libertad, autoridad y Estado desde el Renacimiento italiano hasta la Reforma.",
+          "斯金纳梳理从意大利文艺复兴到宗教改革时期欧洲围绕自由、权威与国家的争论。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Companhia das Letras, 1996",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Hobbes e a liberdade republicana",
+        "author": "Quentin Skinner",
+        "aliases": [
+          "هوبز والحرية الجمهورية",
+          "Hobbes and Republican Liberty",
+          "liberté républicaine",
+          "libertad republicana",
+          "霍布斯与共和主义自由"
+        ],
+        "brief": [
+          "يدرس سكينر كيف صاغ هوبز مفهوم الحرية في سياق الخلاف مع الجمهوريين حول التبعية والسلطة في إنجلترا.",
+          "Skinner reconstructs how Hobbes developed his account of liberty in disputes with republicans over dependence and authority in England.",
+          "Skinner retrace la conception de la liberté chez Hobbes dans les controverses anglaises sur la dépendance et le pouvoir.",
+          "Skinner estudia cómo Hobbes definió la libertad en los debates ingleses con los republicanos sobre dependencia y poder.",
+          "斯金纳考察霍布斯如何在与英国共和派关于依附和权力的论争中形成其自由观。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Hobbes · Unesp, 2010",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "usp-br",
+    "course": "FLF0113",
+    "title": "Introdução à Filosofia",
+    "ar": "مدخل إلى الفلسفة",
+    "term": "Ativação · 01/01/2020",
+    "year": 2020,
+    "sectors": ["education", "languages", "social"],
+    "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=FLF0113",
+    "readings": [
+      {
+        "work": "A importância do ato de ler",
+        "author": "Paulo Freire",
+        "aliases": [
+          "أهمية فعل القراءة",
+          "باولو فريري",
+          "The Importance of the Act of Reading",
+          "lecture critique",
+          "lectura crítica",
+          "阅读的重要性"
+        ],
+        "brief": [
+          "يربط فريري تعلّم قراءة الكلمات بفهم العالم الاجتماعي الذي يعيشه القارئ، ويطبّق الفكرة على محو أمية الكبار.",
+          "Freire connects reading words with understanding the reader’s social world and applies this idea to adult literacy.",
+          "Freire relie la lecture des mots à la compréhension du monde social du lecteur et applique cette idée à l’alphabétisation des adultes.",
+          "Freire vincula la lectura de las palabras con la comprensión del mundo social del lector y aplica esta idea a la alfabetización de adultos.",
+          "弗雷雷把文字阅读与理解读者所处的社会联系起来，并将这一思想用于成人扫盲。"
+        ],
+        "status": "recommended",
+        "locator": "Bibliografia recomendada como recursos metodológicos para leitura e escrita · Cortez, 1986",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Texto e leitor: aspectos cognitivos da leitura",
+        "author": "Angela B. Kleiman",
+        "aliases": [
+          "النص والقارئ",
+          "reading comprehension",
+          "compréhension écrite",
+          "comprensión lectora",
+          "阅读理解"
+        ],
+        "brief": [
+          "تبحث كليمان دور المعرفة السابقة وهدف القارئ واستنتاجاته في بناء معنى النص.",
+          "Kleiman examines how readers use prior knowledge, goals and inferences to construct the meaning of a text.",
+          "Kleiman étudie le rôle des connaissances, des objectifs et des inférences du lecteur dans la construction du sens.",
+          "Kleiman estudia cómo los conocimientos previos, los objetivos y las inferencias del lector construyen el significado del texto.",
+          "克莱曼探讨读者如何借助已有知识、阅读目标和推理构建文本意义。"
+        ],
+        "status": "recommended",
+        "locator": "Bibliografia recomendada como recursos metodológicos para leitura e escrita · 7ª ed. · Pontes, 2000",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "usp-br",
+    "course": "EAE0110",
+    "title": "Fundamentos de Microeconomia",
+    "ar": "أسس الاقتصاد الجزئي",
+    "term": "Ativação · 01/01/2013",
+    "year": 2013,
+    "sectors": ["economics"],
+    "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=EAE0110",
+    "readings": [
+      {
+        "work": "Introdução à Economia: princípios de micro e macroeconomia",
+        "author": "N. Gregory Mankiw",
+        "aliases": [
+          "مبادئ الاقتصاد",
+          "غريغوري مانكيو",
+          "Principles of Economics",
+          "principes d’économie",
+          "principios de economía",
+          "经济学原理"
+        ],
+        "brief": [
+          "ينطلق مانكيو من الحوافز والعرض والطلب لدراسة عمل الأسواق ثم يربط الدخل القومي بالبطالة والتضخم.",
+          "Mankiw uses incentives, supply and demand to explain markets, then connects national income with unemployment and inflation.",
+          "Mankiw part des incitations, de l’offre et de la demande pour expliquer les marchés, puis relie revenu national, chômage et inflation.",
+          "Mankiw explica los mercados mediante incentivos, oferta y demanda, y relaciona renta nacional, desempleo e inflación.",
+          "曼昆从激励和供求解释市场运行，再讨论国民收入、失业与通货膨胀之间的关系。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Texto básico · 2ª ed. · trad. Maria José Cyhlar Monteiro · Campus, 2001",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Economia",
+        "author": "Paul A. Samuelson & William D. Nordhaus",
+        "aliases": [
+          "الاقتصاد",
+          "بول سامويلسون وويليام نوردهاوس",
+          "economics",
+          "économie",
+          "economía",
+          "经济学"
+        ],
+        "brief": [
+          "يعرض الكتاب كيف يوزع السوق الموارد، وكيف تؤثر سياسات الدولة النقدية والمالية في الإنتاج والتشغيل.",
+          "Examines how markets allocate resources and how monetary and fiscal policies affect output and employment.",
+          "Examine la répartition des ressources par les marchés et les effets des politiques monétaire et budgétaire sur la production et l’emploi.",
+          "Estudia cómo los mercados asignan recursos y cómo las políticas monetaria y fiscal afectan la producción y el empleo.",
+          "讨论市场如何配置资源，以及货币和财政政策如何影响产出和就业。"
+        ],
+        "status": "additional",
+        "locator": "Bibliografia · Textos complementares · 12ª ed. · McGraw-Hill, 1988",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "usp-br",
+    "course": "EAE0111",
+    "title": "Fundamentos de Macroeconomia",
+    "ar": "أسس الاقتصاد الكلي",
+    "term": "Ativação · 01/01/2013",
+    "year": 2013,
+    "sectors": ["economics"],
+    "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=EAE0111",
+    "readings": [
+      {
+        "work": "Introdução à Economia: princípios de micro e macroeconomia",
+        "author": "N. Gregory Mankiw",
+        "aliases": [
+          "مبادئ الاقتصاد",
+          "غريغوري مانكيو",
+          "Principles of Economics",
+          "principes d’économie",
+          "principios de economía",
+          "经济学原理"
+        ],
+        "brief": [
+          "ينطلق مانكيو من الحوافز والعرض والطلب لدراسة عمل الأسواق ثم يربط الدخل القومي بالبطالة والتضخم.",
+          "Mankiw uses incentives, supply and demand to explain markets, then connects national income with unemployment and inflation.",
+          "Mankiw part des incitations, de l’offre et de la demande pour expliquer les marchés, puis relie revenu national, chômage et inflation.",
+          "Mankiw explica los mercados mediante incentivos, oferta y demanda, y relaciona renta nacional, desempleo e inflación.",
+          "曼昆从激励和供求解释市场运行，再讨论国民收入、失业与通货膨胀之间的关系。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Texto básico · 2ª ed. · trad. Maria José Cyhlar Monteiro · Campus, 2001",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Economia",
+        "author": "Paul A. Samuelson & William D. Nordhaus",
+        "aliases": [
+          "الاقتصاد",
+          "بول سامويلسون وويليام نوردهاوس",
+          "economics",
+          "économie",
+          "economía",
+          "经济学"
+        ],
+        "brief": [
+          "يعرض الكتاب كيف يوزع السوق الموارد، وكيف تؤثر سياسات الدولة النقدية والمالية في الإنتاج والتشغيل.",
+          "Examines how markets allocate resources and how monetary and fiscal policies affect output and employment.",
+          "Examine la répartition des ressources par les marchés et les effets des politiques monétaire et budgétaire sur la production et l’emploi.",
+          "Estudia cómo los mercados asignan recursos y cómo las políticas monetaria y fiscal afectan la producción y el empleo.",
+          "讨论市场如何配置资源，以及货币和财政政策如何影响产出和就业。"
+        ],
+        "status": "additional",
+        "locator": "Bibliografia · Textos complementares · 12ª ed. · McGraw-Hill, 1988",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "uca-chile",
+    "course": "EAE105A",
+    "title": "Introducción a la economía",
+    "ar": "مدخل إلى الاقتصاد",
+    "term": "Actualizado · abril 2021",
+    "year": 2021,
+    "sectors": ["economics"],
+    "url": "https://catalogo.uc.cl/index.php?tmpl=component&option=com_catalogo&view=programa&sigla=EAE105A",
+    "readings": [
+      {
+        "work": "El economista camuflado",
+        "author": "Tim Harford",
+        "aliases": [
+          "المخبر الاقتصادي",
+          "تيم هارفورد",
+          "The Undercover Economist",
+          "économie du quotidien",
+          "卧底经济学家"
+        ],
+        "brief": [
+          "يستخدم هارفورد سعر فنجان القهوة لشرح الندرة وقوة التفاوض وتوزيع الأرباح بين البائع وصاحب الموقع.",
+          "Harford uses the price of coffee to explain scarcity, bargaining power and how sellers share gains with landlords.",
+          "Harford part du prix du café pour expliquer rareté, pouvoir de négociation et partage des gains entre vendeurs et propriétaires.",
+          "Harford utiliza el precio del café para explicar la escasez, el poder de negociación y el reparto de beneficios entre vendedores y propietarios.",
+          "哈福德以咖啡价格说明稀缺性、议价能力以及店主和房东如何分享收益。"
+        ],
+        "briefSource": "https://timharford.com/books/undercovereconomist/",
+        "status": "listed",
+        "locator": "VI. Bibliografía · Ediciones Temas de Hoy, 2007"
+      },
+      {
+        "work": "Macroeconomía en la economía global",
+        "author": "Felipe Larraín & Jeffrey Sachs",
+        "aliases": [
+          "الاقتصاد الكلي في الاقتصاد العالمي",
+          "جيفري ساكس",
+          "Macroeconomics in the Global Economy",
+          "macroéconomie",
+          "全球经济中的宏观经济学"
+        ],
+        "brief": [
+          "يربط الكتاب الناتج والتوظيف داخل الدولة بأسعار الصرف وحركة التجارة ورؤوس الأموال عبر الحدود.",
+          "Links domestic output and employment with exchange rates, trade and capital flows across borders.",
+          "Relie la production et l’emploi nationaux aux taux de change et aux flux internationaux de biens et de capitaux.",
+          "Relaciona producción y empleo nacionales con tipos de cambio y flujos internacionales de comercio y capital.",
+          "把国内产出和就业与汇率、跨境贸易及资本流动联系起来。"
+        ],
+        "status": "listed",
+        "locator": "VI. Bibliografía · Pearson Prentice Hall, 2002",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Freakonomics",
+        "author": "Steven D. Levitt & Stephen J. Dubner",
+        "aliases": [
+          "الاقتصاد العجيب",
+          "ستيفن ليفيت",
+          "économie des incitations",
+          "incentivos económicos",
+          "魔鬼经济学"
+        ],
+        "brief": [
+          "يستخدم المؤلفان بيانات من المدارس ومباريات السومو لاختبار كيف تغيّر الحوافز السلوك وتكشف أنماط الغش.",
+          "The authors examine school and sumo data to explore how incentives shape behaviour and reveal patterns of cheating.",
+          "Les auteurs analysent des données scolaires et des combats de sumo pour étudier les incitations et repérer des signes de tricherie.",
+          "Los autores analizan datos escolares y de combates de sumo para estudiar los incentivos y detectar indicios de trampas.",
+          "作者利用学校和相扑比赛数据，研究激励怎样改变行为并揭示作弊模式。"
+        ],
+        "briefSource": "https://freakonomics.com/book/freakonomics/",
+        "status": "listed",
+        "locator": "VI. Bibliografía · Ediciones B, 2006"
+      },
+      {
+        "work": "Principios de economía",
+        "author": "N. Gregory Mankiw",
+        "aliases": [
+          "مبادئ الاقتصاد",
+          "غريغوري مانكيو",
+          "Principles of Economics",
+          "principes d’économie",
+          "principios de economía",
+          "经济学原理"
+        ],
+        "brief": [
+          "ينطلق مانكيو من الحوافز والعرض والطلب لدراسة عمل الأسواق ثم يربط الدخل القومي بالبطالة والتضخم.",
+          "Mankiw uses incentives, supply and demand to explain markets, then connects national income with unemployment and inflation.",
+          "Mankiw part des incitations, de l’offre et de la demande pour expliquer les marchés, puis relie revenu national, chômage et inflation.",
+          "Mankiw explica los mercados mediante incentivos, oferta y demanda, y relaciona renta nacional, desempleo e inflación.",
+          "曼昆从激励和供求解释市场运行，再讨论国民收入、失业与通货膨胀之间的关系。"
+        ],
+        "status": "listed",
+        "locator": "VI. Bibliografía · 5ª ed., 2009",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Economía",
+        "author": "Michael Parkin",
+        "aliases": [
+          "الاقتصاد",
+          "مايكل باركن",
+          "economics",
+          "économie",
+          "经济学"
+        ],
+        "brief": [
+          "يستخدم باركن تكلفة الفرصة البديلة لدراسة قرارات الأفراد والمنشآت، ثم يحلل أداء الاقتصاد ككل.",
+          "Parkin uses opportunity cost to study decisions by individuals and firms before analyzing the economy as a whole.",
+          "Parkin analyse les choix des individus et des entreprises à partir du coût d’opportunité, puis étudie l’économie dans son ensemble.",
+          "Parkin analiza las decisiones individuales y empresariales a partir del coste de oportunidad y luego estudia la economía en su conjunto.",
+          "帕金用机会成本分析个人和企业的决策，进而考察整体经济表现。"
+        ],
+        "status": "listed",
+        "locator": "VI. Bibliografía · 8ª ed. · Pearson, 2009",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "uca-chile",
+    "course": "EAE110A",
+    "title": "Introducción a la microeconomía",
+    "ar": "مدخل إلى الاقتصاد الجزئي",
+    "term": "Junio 2013",
+    "year": 2013,
+    "sectors": ["economics"],
+    "url": "https://catalogo.uc.cl/index.php?tmpl=component&option=com_catalogo&view=programa&sigla=EAE110A",
+    "readings": [
+      {
+        "work": "Economía",
+        "author": "Michael Parkin",
+        "aliases": [
+          "الاقتصاد",
+          "مايكل باركن",
+          "economics",
+          "économie",
+          "经济学"
+        ],
+        "brief": [
+          "يستخدم باركن تكلفة الفرصة البديلة لدراسة قرارات الأفراد والمنشآت، ثم يحلل أداء الاقتصاد ككل.",
+          "Parkin uses opportunity cost to study decisions by individuals and firms before analyzing the economy as a whole.",
+          "Parkin analyse les choix des individus et des entreprises à partir du coût d’opportunité, puis étudie l’économie dans son ensemble.",
+          "Parkin analiza las decisiones individuales y empresariales a partir del coste de oportunidad y luego estudia la economía en su conjunto.",
+          "帕金用机会成本分析个人和企业的决策，进而考察整体经济表现。"
+        ],
+        "status": "listed",
+        "locator": "VI. Bibliografía · Texto guía · 8ª ed. · Pearson, 2009",
+        "briefKind": "scope"
+      },
+      {
+        "work": "The Methodology of Economics",
+        "author": "Mark Blaug",
+        "aliases": [
+          "منهجية علم الاقتصاد",
+          "مارك بلاوغ",
+          "méthodologie économique",
+          "metodología de la economía",
+          "经济学方法论"
+        ],
+        "brief": [
+          "يسأل بلاوغ كيف يختبر الاقتصاديون نظرياتهم وما الذي يجعل الأدلة التجريبية سببًا لمراجعتها أو رفضها.",
+          "Blaug asks how economists test theories and when empirical evidence warrants revising or rejecting them.",
+          "Blaug interroge la manière dont les économistes testent leurs théories et les raisons empiriques de les réviser ou de les rejeter.",
+          "Blaug pregunta cómo se contrastan las teorías económicas y cuándo la evidencia justifica revisarlas o rechazarlas.",
+          "布劳格探讨经济学家如何检验理论，以及何时应根据实证证据修正或放弃理论。"
+        ],
+        "status": "additional",
+        "locator": "VI. Bibliografía · Lecturas adicionales · 1993",
+        "briefKind": "scope"
+      },
+      {
+        "work": "The Accidental Theorist",
+        "author": "Paul Krugman",
+        "aliases": [
+          "المنظر بالصدفة",
+          "بول كروغمان",
+          "politique économique",
+          "política económica",
+          "偶然的理论家"
+        ],
+        "brief": [
+          "في هذه المقالات يفحص كروغمان حججًا شائعة في نقاشات التجارة الدولية والأجور والسياسة الاقتصادية.",
+          "Krugman’s essays scrutinize familiar arguments about trade, wages and economic policy.",
+          "Dans ces essais, Krugman met à l’épreuve des arguments courants sur le commerce international, les salaires et la politique économique.",
+          "En estos ensayos Krugman examina argumentos frecuentes sobre comercio internacional, salarios y política económica.",
+          "克鲁格曼在这部文集中审视关于国际贸易、工资与经济政策的常见论点。"
+        ],
+        "status": "additional",
+        "locator": "VI. Bibliografía · Lecturas adicionales · 1998",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Principios de economía",
+        "author": "N. Gregory Mankiw",
+        "aliases": [
+          "مبادئ الاقتصاد",
+          "غريغوري مانكيو",
+          "Principles of Economics",
+          "principes d’économie",
+          "principios de economía",
+          "经济学原理"
+        ],
+        "brief": [
+          "ينطلق مانكيو من الحوافز والعرض والطلب لدراسة عمل الأسواق ثم يربط الدخل القومي بالبطالة والتضخم.",
+          "Mankiw uses incentives, supply and demand to explain markets, then connects national income with unemployment and inflation.",
+          "Mankiw part des incitations, de l’offre et de la demande pour expliquer les marchés, puis relie revenu national, chômage et inflation.",
+          "Mankiw explica los mercados mediante incentivos, oferta y demanda, y relaciona renta nacional, desempleo e inflación.",
+          "曼昆从激励和供求解释市场运行，再讨论国民收入、失业与通货膨胀之间的关系。"
+        ],
+        "status": "additional",
+        "locator": "VI. Bibliografía · Lecturas adicionales · 2008",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Naked Economics: Undressing the Dismal Science",
+        "author": "Charles Wheelan",
+        "aliases": [
+          "الاقتصاد العاري",
+          "تشارلز ويلان",
+          "économie de marché",
+          "economía de mercado",
+          "赤裸裸的经济学"
+        ],
+        "brief": [
+          "يشرح ويلان بأمثلة يومية كيف تتفاعل الحوافز والمعلومات والأسواق ولماذا تتدخل الحكومات أحيانًا.",
+          "Wheelan uses everyday examples to explain how incentives, information and markets interact and why governments sometimes intervene.",
+          "Wheelan illustre par des exemples quotidiens les liens entre incitations, information et marchés ainsi que les raisons de l’intervention publique.",
+          "Wheelan ilustra con ejemplos cotidianos cómo interactúan los incentivos, la información y los mercados y por qué interviene el gobierno.",
+          "惠兰用日常事例解释激励、信息和市场如何互动，以及政府为何有时介入。"
+        ],
+        "status": "additional",
+        "locator": "VI. Bibliografía · Lecturas adicionales · 2002",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "uca-chile",
+    "course": "EAE120A",
+    "title": "Introducción a la macroeconomía",
+    "ar": "مدخل إلى الاقتصاد الكلي",
+    "term": "Mayo 2013",
+    "year": 2013,
+    "sectors": ["economics"],
+    "url": "https://catalogo.uc.cl/index.php?tmpl=component&option=com_catalogo&view=programa&sigla=EAE120A",
+    "readings": [
+      {
+        "work": "Macroeconomía en la economía global",
+        "author": "Felipe Larraín & Jeffrey Sachs",
+        "aliases": [
+          "الاقتصاد الكلي في الاقتصاد العالمي",
+          "جيفري ساكس",
+          "Macroeconomics in the Global Economy",
+          "macroéconomie",
+          "全球经济中的宏观经济学"
+        ],
+        "brief": [
+          "يربط الكتاب الناتج والتوظيف داخل الدولة بأسعار الصرف وحركة التجارة ورؤوس الأموال عبر الحدود.",
+          "Links domestic output and employment with exchange rates, trade and capital flows across borders.",
+          "Relie la production et l’emploi nationaux aux taux de change et aux flux internationaux de biens et de capitaux.",
+          "Relaciona producción y empleo nacionales con tipos de cambio y flujos internacionales de comercio y capital.",
+          "把国内产出和就业与汇率、跨境贸易及资本流动联系起来。"
+        ],
+        "status": "listed",
+        "locator": "VI. Bibliografía · 2ª ed. · Prentice Hall, 2002",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Macroeconomía: teoría y política",
+        "author": "Robert Barro, Vittorio Grilli & Ramón Febrero",
+        "aliases": [
+          "الاقتصاد الكلي النظرية والسياسة",
+          "بارو",
+          "macroeconomics",
+          "macroéconomie",
+          "宏观经济理论与政策"
+        ],
+        "brief": [
+          "يربط بين نماذج النمو والتقلبات الاقتصادية وبين قرارات الإنفاق العام والسياسة النقدية.",
+          "Connects models of growth and economic fluctuations with decisions about government spending and monetary policy.",
+          "Relie les modèles de croissance et de fluctuations économiques aux choix de dépenses publiques et de politique monétaire.",
+          "Conecta los modelos de crecimiento y fluctuaciones económicas con las decisiones sobre gasto público y política monetaria.",
+          "将经济增长和波动模型与公共支出和货币政策决策联系起来。"
+        ],
+        "status": "listed",
+        "locator": "VI. Bibliografía · McGraw-Hill, 1997",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "uca-chile",
+    "course": "IIC2233",
+    "title": "Programación avanzada",
+    "ar": "البرمجة المتقدمة",
+    "term": "Mayo 2009",
+    "year": 2009,
+    "sectors": ["technology"],
+    "url": "https://catalogo.uc.cl/index.php?tmpl=component&option=com_catalogo&view=programa&sigla=IIC2233",
+    "readings": [
+      {
+        "work": "Head First Java",
+        "author": "Kathy Sierra & Bert Bates",
+        "aliases": [
+          "مدخل عملي إلى جافا",
+          "Java programming",
+          "programmation Java",
+          "programación en Java",
+          "Java 编程"
+        ],
+        "brief": [
+          "يشرح مفاهيم الكائنات والوراثة والواجهات في جافا من خلال تمارين بصرية ومسائل تطبيقية.",
+          "Uses visual exercises and practical problems to introduce objects, inheritance and interfaces in Java.",
+          "Présente les objets, l’héritage et les interfaces en Java au moyen d’exercices visuels et de problèmes pratiques.",
+          "Presenta objetos, herencia e interfaces en Java mediante ejercicios visuales y problemas prácticos.",
+          "用图解练习和实际问题介绍 Java 中的对象、继承和接口。"
+        ],
+        "status": "required",
+        "locator": "VI. Bibliografía · Textos mínimos · 2nd ed., 2005",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Effective Java",
+        "author": "Joshua Bloch",
+        "aliases": [
+          "جافا الفعالة",
+          "جوشوا بلوخ",
+          "programmation Java",
+          "programación en Java",
+          "高效 Java"
+        ],
+        "brief": [
+          "يصوغ بلوخ إرشادات عملية لإنشاء الكائنات وتصميم الواجهات ومعالجة الاستثناءات في برامج جافا.",
+          "Bloch offers practical guidelines for object creation, interface design and exception handling in Java programs.",
+          "Bloch propose des règles pratiques pour créer des objets, concevoir des interfaces et traiter les exceptions en Java.",
+          "Bloch ofrece pautas prácticas para crear objetos, diseñar interfaces y gestionar excepciones en Java.",
+          "布洛赫就 Java 程序中对象的创建、接口设计和异常处理提出实用建议。"
+        ],
+        "status": "required",
+        "locator": "VI. Bibliografía · Textos mínimos · 2nd ed., 2008",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "uca-chile",
+    "course": "IIC2613",
+    "title": "Inteligencia artificial",
+    "ar": "الذكاء الاصطناعي",
+    "term": "Mayo 2009",
+    "year": 2009,
+    "sectors": ["technology"],
+    "url": "https://catalogo.uc.cl/index.php?tmpl=component&option=com_catalogo&view=programa&sigla=IIC2613",
+    "readings": [
+      {
+        "work": "The Elements of Statistical Learning",
+        "author": "Trevor Hastie, Robert Tibshirani & Jerome Friedman",
+        "aliases": [
+          "عناصر التعلم الإحصائي",
+          "Hastie",
+          "ESL",
+          "apprentissage statistique",
+          "aprendizaje estadístico",
+          "统计学习基础"
+        ],
+        "brief": [
+          "يقارن طرق التنبؤ من الانحدار إلى أشجار القرار ويشرح تقييم الخطأ على بيانات جديدة.",
+          "Compares predictive methods from regression to decision trees and explains how to estimate error on new data.",
+          "Compare la régression et les arbres de décision et explique comment estimer l’erreur sur de nouvelles données.",
+          "Compara métodos predictivos, desde la regresión hasta los árboles de decisión, y explica cómo estimar el error en datos nuevos.",
+          "比较回归、决策树等预测方法，并介绍如何估计模型在新数据上的误差。"
+        ],
+        "briefSource": "https://hastie.su.domains/ElemStatLearn/",
+        "status": "required",
+        "locator": "VI. Bibliografía · Textos mínimos · Springer, 2001"
+      },
+      {
+        "work": "Artificial Intelligence: A Modern Approach",
+        "author": "Stuart Russell & Peter Norvig",
+        "aliases": [
+          "الذكاء الاصطناعي مقاربة حديثة",
+          "راسل ونورفيغ",
+          "AIMA",
+          "intelligence artificielle",
+          "inteligencia artificial",
+          "人工智能现代方法"
+        ],
+        "brief": [
+          "ينظم راسل ونورفيغ البحث والتخطيط والاستدلال والتعلم حول سؤال واحد، كيف يختار الوكيل الذكي أفعاله؟",
+          "Russell and Norvig connect search, planning, reasoning and learning through the question of how an intelligent agent chooses its actions.",
+          "Russell et Norvig relient recherche, planification, raisonnement et apprentissage en étudiant comment un agent intelligent choisit ses actions.",
+          "Russell y Norvig relacionan búsqueda, planificación, razonamiento y aprendizaje al estudiar cómo decide actuar un agente inteligente.",
+          "罗素和诺维格以智能体如何选择行动为主线，串联搜索、规划、推理和学习。"
+        ],
+        "briefSource": "https://aima.cs.berkeley.edu/",
+        "status": "required",
+        "locator": "VI. Bibliografía · Textos mínimos · Prentice Hall, 1995"
+      },
+      {
+        "work": "Machine Learning",
+        "author": "Tom M. Mitchell",
+        "aliases": [
+          "تعلم الآلة",
+          "توم ميتشل",
+          "apprentissage automatique",
+          "aprendizaje automático",
+          "机器学习"
+        ],
+        "brief": [
+          "يشرح ميتشل كيف تتعلم الخوارزميات من الأمثلة، ويقارن أشجار القرار والشبكات العصبية والاستدلال البايزي.",
+          "Mitchell explains how algorithms learn from examples, comparing decision trees, neural networks and Bayesian reasoning.",
+          "Mitchell explique l’apprentissage par l’exemple en comparant arbres de décision, réseaux neuronaux et raisonnement bayésien.",
+          "Mitchell explica el aprendizaje a partir de ejemplos comparando árboles de decisión, redes neuronales y razonamiento bayesiano.",
+          "米切尔比较决策树、神经网络和贝叶斯推理，解释算法如何从实例中学习。"
+        ],
+        "status": "required",
+        "locator": "VI. Bibliografía · Textos mínimos · McGraw-Hill, 1997",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Artificial Intelligence: A New Synthesis",
+        "author": "Nils J. Nilsson",
+        "aliases": [
+          "الذكاء الاصطناعي تركيب جديد",
+          "نيلسون",
+          "intelligence artificielle",
+          "inteligencia artificial",
+          "人工智能新综合"
+        ],
+        "brief": [
+          "يبني نيلسون تصوره للذكاء الاصطناعي بدءًا من الوكلاء ذوي الاستجابات البسيطة حتى الأنظمة القادرة على التخطيط والاستدلال.",
+          "Nilsson builds an account of AI from simple reactive agents to systems that reason and plan.",
+          "Nilsson passe des agents réactifs simples aux systèmes capables de raisonnement et de planification.",
+          "Nilsson estudia desde los agentes reactivos sencillos hasta los sistemas que razonan y planifican.",
+          "尼尔松从简单的反应式智能体讲到能够推理和规划的系统。"
+        ],
+        "status": "required",
+        "locator": "VI. Bibliografía · Textos mínimos · Morgan Kaufmann, 1998",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "uca-chile",
+    "course": "MAT1610",
+    "title": "Cálculo I",
+    "ar": "التفاضل والتكامل ١",
+    "term": "Actualizado · diciembre 2025",
+    "year": 2025,
+    "sectors": ["science", "education"],
+    "url": "https://catalogo.uc.cl/index.php?tmpl=component&option=com_catalogo&view=programa&sigla=MAT1610",
+    "readings": [
+      {
+        "work": "Cálculo en una variable: trascendentes tempranas",
+        "author": "James Stewart",
+        "aliases": [
+          "حساب التفاضل والتكامل بمتغير واحد",
+          "جيمس ستيوارت",
+          "single variable calculus",
+          "calcul différentiel",
+          "一元微积分"
+        ],
+        "brief": [
+          "يدرس ستيوارت النهايات والمشتقات والتكاملات لدوال متغير واحد، ويقدّم الدوال الأسية واللوغاريتمية مبكرًا.",
+          "Stewart develops limits, derivatives and integrals for one variable, introducing exponential and logarithmic functions early.",
+          "Stewart traite limites, dérivées et intégrales à une variable en introduisant tôt exponentielles et logarithmes.",
+          "Stewart desarrolla límites, derivadas e integrales de una variable e introduce pronto las funciones exponenciales y logarítmicas.",
+          "斯图尔特讲解一元函数的极限、导数和积分，并在前期引入指数和对数函数。"
+        ],
+        "status": "required",
+        "locator": "VI. Bibliografía · Mínima · 7ª ed. · Cengage Learning, 2012",
+        "briefKind": "scope"
+      },
+      {
+        "work": "An Introduction to Python Jupyter Notebooks for College Math Teachers",
+        "author": "Paul Isihara, Claire Wagner, Peter Jantsch & Thomas VanDrunen",
+        "aliases": [
+          "دفاتر جوبيتر لمعلمي الرياضيات",
+          "تعليم بايثون",
+          "enseignement des mathématiques",
+          "enseñanza de matemáticas",
+          "数学教学"
+        ],
+        "brief": [
+          "يعرّف مدرسي الرياضيات الجامعية بطريقة الجمع بين شروح المسائل وشيفرة بايثون ونتائجها في دفاتر تفاعلية.",
+          "Shows college mathematics teachers how to combine explanations, Python code and its output in interactive notebooks.",
+          "Présente aux enseignants de mathématiques du supérieur des carnets où se mêlent explications, code Python et résultats.",
+          "Enseña al profesorado universitario de matemáticas a combinar explicaciones, código Python y resultados en cuadernos interactivos.",
+          "向高校数学教师介绍如何在交互式笔记本中结合讲解、Python 代码与运行结果。"
+        ],
+        "status": "additional",
+        "locator": "VI. Bibliografía · Complementaria · The Open Education Network, 2024",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "tecnico-pt",
+    "course": "IAED",
+    "title": "Introdução aos Algoritmos e Estruturas de Dados",
+    "ar": "مدخل إلى الخوارزميات وهياكل البيانات",
+    "term": "2021–2022 · 2.º semestre",
+    "year": 2022,
+    "sectors": ["technology"],
+    "url": "https://fenix.tecnico.ulisboa.pt/disciplinas/IAED/2021-2022/2-semestre/bibliografia",
+    "readings": [
+      {
+        "work": "Algorithms in C",
+        "author": "Robert Sedgewick",
+        "aliases": [
+          "الخوارزميات بلغة سي",
+          "algorithmes en C",
+          "algoritmos en C",
+          "C 语言算法"
+        ],
+        "brief": [
+          "ينفذ سيدجويك خوارزميات البحث والفرز بلغة سي ويقارن أداءها بحسب تنظيم البيانات.",
+          "Sedgewick implements searching and sorting algorithms in C and compares their performance across data layouts.",
+          "Sedgewick programme des algorithmes de recherche et de tri en C et compare leurs performances selon l’organisation des données.",
+          "Sedgewick implementa búsquedas y ordenaciones en C y compara su rendimiento según la organización de los datos.",
+          "塞奇威克用 C 语言实现查找和排序算法，比较不同数据组织方式下的性能。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Principal · Addison-Wesley, 1997",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Introduction to Algorithms",
+        "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest & Clifford Stein",
+        "aliases": [
+          "مقدمة في الخوارزميات",
+          "كورمن",
+          "CLRS",
+          "Algoritmos",
+          "算法导论"
+        ],
+        "brief": [
+          "يعرض خوارزميات الفرز والبحث والمسارات في الرسوم البيانية، ويبرهن صحتها ويحلّل زمن تنفيذها.",
+          "Develops algorithms for sorting, searching and finding paths in graphs, with proofs of correctness and running-time analysis.",
+          "Présente des algorithmes de tri, de recherche et de chemins dans les graphes, puis démontre leur correction et analyse leur durée d’exécution.",
+          "Presenta algoritmos de ordenación, búsqueda y caminos en grafos, con pruebas de corrección y análisis del tiempo de ejecución.",
+          "介绍排序、查找和图中路径算法，证明其正确性并分析运行时间。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        "status": "listed",
+        "locator": "Bibliografia · Principal · McGraw Hill e MIT Press, 2001"
+      },
+      {
+        "work": "The C Programming Language",
+        "author": "Brian W. Kernighan & Dennis M. Ritchie",
+        "aliases": [
+          "لغة البرمجة سي",
+          "كيرنيغان وريتشي",
+          "K&R",
+          "langage C",
+          "lenguaje C",
+          "C 程序设计语言"
+        ],
+        "brief": [
+          "يشرح مؤلفا الكتاب بنية لغة سي من خلال برامج تتعامل مع المصفوفات والمؤشرات والملفات.",
+          "Kernighan and Ritchie explain the structure of C through programs that manipulate arrays, pointers and files.",
+          "Kernighan et Ritchie expliquent la structure du langage C à travers des programmes utilisant tableaux, pointeurs et fichiers.",
+          "Kernighan y Ritchie explican la estructura de C mediante programas que manejan matrices, punteros y archivos.",
+          "克尼汉和里奇通过操作数组、指针和文件的程序讲解 C 语言的结构。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Principal · Prentice Hall, 1988",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "tecnico-pt",
+    "course": "ASA",
+    "title": "Análise e Síntese de Algoritmos",
+    "ar": "تحليل الخوارزميات وتصميمها",
+    "term": "2021–2022 · 1.º semestre",
+    "year": 2021,
+    "sectors": ["technology"],
+    "url": "https://fenix.tecnico.ulisboa.pt/disciplinas/ASA/2021-2022/1-semestre/bibliografia",
+    "readings": [
+      {
+        "work": "Introduction to Algorithms",
+        "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest & Clifford Stein",
+        "aliases": [
+          "مقدمة في الخوارزميات",
+          "كورمن",
+          "CLRS",
+          "Algoritmos",
+          "算法导论"
+        ],
+        "brief": [
+          "يعرض خوارزميات الفرز والبحث والمسارات في الرسوم البيانية، ويبرهن صحتها ويحلّل زمن تنفيذها.",
+          "Develops algorithms for sorting, searching and finding paths in graphs, with proofs of correctness and running-time analysis.",
+          "Présente des algorithmes de tri, de recherche et de chemins dans les graphes, puis démontre leur correction et analyse leur durée d’exécution.",
+          "Presenta algoritmos de ordenación, búsqueda y caminos en grafos, con pruebas de corrección y análisis del tiempo de ejecución.",
+          "介绍排序、查找和图中路径算法，证明其正确性并分析运行时间。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+        "status": "listed",
+        "locator": "Bibliografia · Principal · 3rd ed. · September 2009",
+        "isbn": "9780262533058"
+      }
+    ]
+  },
+  {
+    "institution": "tecnico-pt",
+    "course": "AM",
+    "title": "Análise Multivariada",
+    "ar": "التحليل متعدد المتغيرات",
+    "term": "2021–2022 · 1.º semestre",
+    "year": 2021,
+    "sectors": ["science"],
+    "url": "https://fenix.tecnico.ulisboa.pt/disciplinas/AM/2021-2022/1-semestre/bibliografia",
+    "readings": [
+      {
+        "work": "Applied Multivariate Statistical Analysis",
+        "author": "Richard A. Johnson & Dean W. Wichern",
+        "aliases": [
+          "التحليل الإحصائي التطبيقي متعدد المتغيرات",
+          "analyse multivariée",
+          "análisis multivariante",
+          "实用多元统计分析"
+        ],
+        "brief": [
+          "يفسر العلاقات بين متغيرات مترابطة باستخدام تحليل المكونات الرئيسية والتحليل العاملي وتصنيف المشاهدات.",
+          "Studies correlated measurements using principal components, factor analysis and classification of observations.",
+          "Étudie les mesures corrélées par les composantes principales, l’analyse factorielle et la classification des observations.",
+          "Estudia mediciones correlacionadas mediante componentes principales, análisis factorial y clasificación de observaciones.",
+          "运用主成分、因子分析与观测分类研究多个相关测量值之间的关系。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Principal · 6th ed. · Prentice Hall, 2007",
+        "briefKind": "scope"
+      },
+      {
+        "work": "An Introduction to Applied Multivariate Analysis with R",
+        "author": "Brian Everitt & Torsten Hothorn",
+        "aliases": [
+          "التحليل متعدد المتغيرات بلغة آر",
+          "analyse statistique avec R",
+          "análisis estadístico con R",
+          "R 语言多元分析"
+        ],
+        "brief": [
+          "يعرض بأمثلة من لغة آر كيفية تصوير بيانات متعددة الأبعاد وتقليل أبعادها والبحث عن تجمعات فيها.",
+          "Uses R examples to visualize multidimensional observations, reduce dimensions and look for clusters.",
+          "Utilise R pour visualiser des observations multidimensionnelles, réduire leurs dimensions et repérer des groupes.",
+          "Usa R para visualizar observaciones multidimensionales, reducir sus dimensiones e identificar grupos.",
+          "通过 R 实例展示如何将多维观测可视化、降维并寻找聚类。"
+        ],
+        "status": "additional",
+        "locator": "Bibliografia · Secundária · Springer, 2011",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "tecnico-pt",
+    "course": "SO",
+    "title": "Sistemas Operativos",
+    "ar": "نظم التشغيل",
+    "term": "2021–2022 · 1.º semestre",
+    "year": 2021,
+    "sectors": ["technology"],
+    "url": "https://fenix.tecnico.ulisboa.pt/disciplinas/SO/2021-2022/1-semestre/bibliografia",
+    "readings": [
+      {
+        "work": "Modern Operating Systems",
+        "author": "Andrew S. Tanenbaum & Herbert Bos",
+        "aliases": [
+          "نظم التشغيل الحديثة",
+          "تاننباوم",
+          "systèmes d’exploitation",
+          "sistemas operativos",
+          "现代操作系统"
+        ],
+        "brief": [
+          "يشرح الكتاب كيف تدير نظم التشغيل العمليات المتزامنة والذاكرة والملفات وأجهزة الإدخال والإخراج.",
+          "Explains how operating systems manage concurrent processes, memory, files and input and output devices.",
+          "Explique comment les systèmes d’exploitation gèrent processus concurrents, mémoire, fichiers et périphériques.",
+          "Explica cómo los sistemas operativos administran procesos concurrentes, memoria, archivos y dispositivos de entrada y salida.",
+          "介绍操作系统如何管理并发进程、内存、文件和输入输出设备。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Principal · 4th ed. · Pearson, 2015 · listed under A. S. Tanenbaum",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Sistemas Operativos",
+        "author": "José Alves Marques, Paulo Ferreira, Carlos Ribeiro, Luís Veiga & Rodrigo Rodrigues",
+        "aliases": [
+          "أنظمة التشغيل",
+          "operating systems",
+          "systèmes d’exploitation",
+          "sistemas operativos",
+          "操作系统"
+        ],
+        "brief": [
+          "يعرض هذا المرجع البرتغالي وظائف نظام التشغيل وكيف تتشارك البرامج موارد الحاسوب وتنسّق تنفيذها.",
+          "This Portuguese reference examines operating system services and how programs share resources and coordinate execution.",
+          "Cet ouvrage portugais étudie les services du système d’exploitation, le partage des ressources et la coordination des programmes.",
+          "Este manual portugués analiza los servicios del sistema operativo y cómo los programas comparten recursos y coordinan su ejecución.",
+          "这部葡萄牙语教材探讨操作系统服务，以及程序如何共享资源和协调执行。"
+        ],
+        "status": "listed",
+        "locator": "Bibliografia · Principal · 2ª edição · FCA, 2012",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "delft",
+    "course": "TU Delft OpenCourseWare",
+    "title": "Hydrology of catchments, rivers and deltas",
+    "ar": "هيدرولوجيا الأحواض والأنهار والدلتا",
+    "term": "OCW · 20 Feb 2016 · updated 28 Feb 2023",
+    "year": 2016,
+    "sectors": ["environment", "engineering", "science"],
+    "url": "https://ocw.tudelft.nl/course-readings/articles/?course_id=11400",
+    "readings": [
+      {
+        "work": "Water Scarcity Indicators: The Deception of the Numbers",
+        "author": "H. H. G. Savenije",
+        "aliases": [
+          "مؤشرات ندرة المياه",
+          "pénurie d’eau",
+          "escasez de agua",
+          "水资源短缺"
+        ],
+        "brief": [
+          "يمحّص سافيناي مؤشرات ندرة المياه ويسأل أي جوانب من الإمدادات والاحتياجات تحجبها الأرقام الإجمالية.",
+          "Savenije questions how water scarcity indicators represent supply and demand and what aggregate figures may obscure.",
+          "Savenije examine ce que les indicateurs de pénurie mesurent et ce que les chiffres globaux masquent des ressources et des besoins en eau.",
+          "Savenije cuestiona qué revelan los indicadores de escasez de agua y qué ocultan las cifras agregadas sobre recursos y necesidades.",
+          "作者审视水资源短缺指标，讨论汇总数字可能掩盖哪些供需差异。"
+        ],
+        "status": "listed",
+        "locator": "Publications · Water resources and catchment hydrology · 2000",
+        "briefKind": "scope"
+      },
+      {
+        "work": "A monthly interception equation based on the statistical characteristics of daily rainfall",
+        "author": "M. M. de Groen & H. H. G. Savenije",
+        "aliases": [
+          "اعتراض الأمطار",
+          "précipitations",
+          "precipitaciones",
+          "降雨截留"
+        ],
+        "brief": [
+          "تقترح الدراسة معادلة تستعمل إحصاءات المطر اليومي لتقدير كمية المطر المعترض قبل وصوله إلى التربة خلال شهر.",
+          "Proposes an equation using daily rainfall statistics to estimate how much rain is intercepted before reaching the soil over a month.",
+          "Propose une équation fondée sur les pluies quotidiennes pour estimer la quantité de pluie interceptée chaque mois avant d’atteindre le sol.",
+          "Propone una ecuación que usa estadísticas diarias para estimar la lluvia interceptada antes de alcanzar el suelo durante un mes.",
+          "提出利用日降雨统计特征估算每月到达土壤前被截留雨量的方程。"
+        ],
+        "status": "listed",
+        "locator": "Water resources and catchment hydrology · 2006 · DOI 10.1029/2006WR005013",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Predictive model for salt intrusion in estuaries",
+        "author": "H. H. G. Savenije",
+        "aliases": [
+          "توغل المياه المالحة في مصبات الأنهار",
+          "intrusion saline",
+          "intrusión salina",
+          "河口盐水入侵"
+        ],
+        "brief": [
+          "يتناول البحث التنبؤ بمدى تقدم المياه المالحة من البحر داخل مصبات الأنهار.",
+          "Models how far salt water from the sea can penetrate into river estuaries.",
+          "Modélise la distance sur laquelle l’eau salée de la mer peut pénétrer dans les estuaires.",
+          "Modela hasta dónde puede penetrar el agua marina en los estuarios de los ríos.",
+          "研究如何预测海水向河口上游入侵的距离。"
+        ],
+        "status": "listed",
+        "locator": "Coastal hydrology · Journal of Hydrology 148 · 1993 · pp. 203–218",
+        "briefKind": "scope"
+      },
+      {
+        "work": "New definitions for moisture recycling and the relationship with land-use changes in the Sahel",
+        "author": "H. H. G. Savenije",
+        "aliases": [
+          "منطقة الساحل الأفريقي",
+          "إعادة تدوير الرطوبة",
+          "recyclage de l’humidité",
+          "reciclaje de humedad",
+          "萨赫勒"
+        ],
+        "brief": [
+          "يعيد البحث تعريف مؤشرات تدوير الرطوبة لدراسة صلتها بتغير استعمال الأراضي في منطقة الساحل الأفريقي.",
+          "Redefines measures of moisture recycling to examine their relation to changes in land use in the African Sahel.",
+          "Redéfinit des mesures du recyclage de l’humidité pour étudier leurs liens avec les changements d’usage des terres au Sahel.",
+          "Redefine medidas del reciclaje de humedad para estudiar su relación con los cambios de uso del suelo en el Sahel.",
+          "重新界定水汽再循环指标，考察其与非洲萨赫勒地区土地利用变化的关系。"
+        ],
+        "status": "listed",
+        "locator": "Soil moisture recycling · Journal of Hydrology 167 · 1995 · pp. 57–78",
+        "briefKind": "scope"
+      },
+      {
+        "work": "Length and time scales of atmospheric moisture recycling",
+        "author": "R. J. van der Ent & H. H. G. Savenije",
+        "aliases": [
+          "الرطوبة الجوية",
+          "cycle de l’eau",
+          "ciclo del agua",
+          "大气水汽循环"
+        ],
+        "brief": [
+          "تقارن الدراسة زمن انتقال الرطوبة ومسافته قبل عودتها هطولًا، وتجد أن المسافات أقصر في المناطق المدارية والجبلية منها في الصحاري.",
+          "Compares the time and distance moisture travels before falling again as precipitation, finding shorter distances in tropical and mountain regions than in deserts.",
+          "Compare les durées et distances parcourues par l’humidité avant de retomber en précipitations. Les distances sont plus courtes sous les tropiques et en montagne que dans les déserts.",
+          "Compara cuánto tiempo y qué distancia recorre la humedad antes de precipitar de nuevo. Las distancias son menores en trópicos y montañas que en desiertos.",
+          "比较水汽再次降落前的迁移时间和距离，发现热带和山区的迁移距离比沙漠短。"
+        ],
+        "briefSource": "https://acp.copernicus.org/articles/11/1853/2011/",
+        "status": "listed",
+        "locator": "Soil moisture recycling · Atmospheric Chemistry and Physics 11 · 2011 · pp. 1853–1863"
+      },
+      {
+        "work": "The influence of river discharge on tidal damping in alluvial estuaries",
+        "author": "A. C. Horrevoets, H. H. G. Savenije, J. N. Schuurman & S. Graas",
+        "aliases": ["تدفق الأنهار وتخامد المد", "marées", "mareas", "潮汐衰减"],
+        "brief": [
+          "يفحص المؤلفون كيف تتغير شدة اضمحلال موجة المد حين يتغير تصريف النهر في مصب رسوبي.",
+          "Examines how variations in river discharge affect the attenuation of tidal waves in alluvial estuaries.",
+          "Étudie l’effet des variations du débit fluvial sur l’atténuation de la marée dans les estuaires alluviaux.",
+          "Analiza cómo los cambios del caudal fluvial afectan a la atenuación de la marea en estuarios aluviales.",
+          "考察河流流量变化对冲积河口潮波衰减的影响。"
+        ],
+        "status": "listed",
+        "locator": "Coastal hydrology · Journal of Hydrology 294 · 2004 · DOI 10.1016/j.jhydrol.2004.02.012",
+        "briefKind": "scope"
+      }
+    ]
+  },
+  {
+    "institution": "uct",
+    "course": "MSc-IT",
+    "title": "Research Methods",
+    "ar": "مناهج البحث العلمي",
+    "term": "MSc-IT · Second Semester",
+    "year": null,
+    "sectors": ["education", "technology"],
+    "url": "https://www.cs.uct.ac.za/mit_notes/research.html",
+    "readings": [
+      {
+        "work": "Introduction to IT Research",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "مقدمة في بحوث تقنية المعلومات",
+          "recherche en informatique",
+          "investigación informática",
+          "信息技术研究"
+        ],
+        "brief": [
+          "يشرح مسار مشروع بحث تقني من اختيار المشكلة إلى تنفيذ الفكرة وتقييمها ونشر ما توصل إليه الباحث.",
+          "Traces an IT research project from selecting a problem to implementing and evaluating the idea and publishing the findings.",
+          "Suit un projet de recherche informatique du choix du problème à la mise en œuvre, à l’évaluation et à la publication des résultats.",
+          "Recorre un proyecto de investigación informática desde la elección del problema hasta la implementación, la evaluación y la publicación de resultados.",
+          "介绍信息技术研究从选题、实施和评估到发表成果的过程。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp01.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 1 · View HTML"
+      },
+      {
+        "work": "Ethics in Research",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "أخلاقيات البحث العلمي",
+          "éthique de la recherche",
+          "ética de la investigación",
+          "科研伦理"
+        ],
+        "brief": [
+          "يناقش الفصل مسؤولية الباحث عن أمانة نقل النتائج ونسب الأفكار إلى أصحابها وتجنب تكرار نشر البحث نفسه.",
+          "Discusses researchers’ responsibilities for honest reporting, proper attribution and avoiding duplicate publication.",
+          "Examine les responsabilités des chercheurs en matière de présentation honnête, de citation et de prévention des publications redondantes.",
+          "Analiza la responsabilidad de comunicar resultados con honestidad, atribuir ideas y evitar la publicación duplicada.",
+          "讨论研究者如实报告、正确注明来源和避免重复发表的责任。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp02.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 2 · View HTML"
+      },
+      {
+        "work": "Conducting a literature review",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "مراجعة الأدبيات والدراسات السابقة",
+          "revue de littérature",
+          "revisión bibliográfica",
+          "文献综述"
+        ],
+        "brief": [
+          "يرشد الباحث إلى جمع الدراسات السابقة وتقويمها وتركيب نتائجها حول سؤال يحدد ما يحتاج إلى بحث جديد.",
+          "Guides readers through gathering and evaluating prior studies and synthesizing them around a question that reveals research gaps.",
+          "Guide la collecte, l’évaluation et la synthèse des études autour d’une question qui fait apparaître les lacunes de la recherche.",
+          "Orienta la recopilación, evaluación y síntesis de estudios previos alrededor de una pregunta que revele lagunas de investigación.",
+          "指导读者搜集和评价既有研究，围绕一个问题综合文献并发现研究空白。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp03.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 3 · View HTML"
+      },
+      {
+        "work": "Finding a Research Question/Goal",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "صياغة سؤال البحث",
+          "question de recherche",
+          "pregunta de investigación",
+          "研究问题"
+        ],
+        "brief": [
+          "يوضح كيف ينشأ سؤال قابل للبحث من تعارض بين نتائج الدراسات السابقة أو من فجوة بين النظرية والتطبيق.",
+          "Shows how conflicting findings or gaps between theory and practice can lead to a researchable question.",
+          "Montre comment des résultats contradictoires ou un écart entre théorie et pratique peuvent susciter une question de recherche.",
+          "Explica cómo resultados contradictorios o diferencias entre teoría y práctica pueden originar una pregunta de investigación.",
+          "说明如何从相互矛盾的结论或理论与实践的差距中提炼研究问题。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp04.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 4 · View HTML"
+      },
+      {
+        "work": "Research Proposals",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "إعداد مقترح البحث",
+          "projet de recherche",
+          "propuesta de investigación",
+          "研究计划书"
+        ],
+        "brief": [
+          "يشرح متى تصبح الفكرة جاهزة لكتابة مقترح يحدد الهدف وخطوات العمل والدراسات ذات الصلة.",
+          "Explains when a research idea is ready for a proposal setting out objectives, methods and relevant studies.",
+          "Précise quand une idée peut devenir un projet présentant les objectifs, les méthodes et les travaux pertinents.",
+          "Explica cuándo una idea permite redactar una propuesta con objetivos, métodos y estudios pertinentes.",
+          "讨论研究构想何时成熟到可以写成阐明目标、方法和相关文献的计划书。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp06.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 6 · View HTML"
+      },
+      {
+        "work": "Case Studies",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "دراسات الحالة",
+          "études de cas",
+          "estudios de caso",
+          "案例研究"
+        ],
+        "brief": [
+          "يضع إطارًا لدراسة الحالة يحدد الأسئلة والملاحظات والبيانات المطلوبة ويقارن التوقعات المسبقة بالنتائج.",
+          "Sets out a case-study plan linking questions to observations and data and comparing prior predictions with results.",
+          "Propose un plan d’étude de cas reliant questions, observations et données pour confronter prévisions et résultats.",
+          "Propone un plan de estudio de caso que vincula preguntas, observaciones y datos y compara previsiones con resultados.",
+          "提出案例研究方案，将问题与观察和数据相联系，并将事前预测与实际结果进行比较。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp09.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 9 · View HTML"
+      },
+      {
+        "work": "Surveys",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "البحث المسحي والاستبيانات",
+          "enquêtes",
+          "encuestas",
+          "问卷调查"
+        ],
+        "brief": [
+          "يقارن المقابلات بالاستبيانات ويشرح كيف يتجنب الباحث توجيه المجيبين بآرائه عند صياغة الأسئلة.",
+          "Compares interviews with questionnaires and shows how to avoid leading respondents when framing questions.",
+          "Compare entretiens et questionnaires et explique comment formuler les questions sans orienter les réponses.",
+          "Compara entrevistas y cuestionarios y explica cómo formular preguntas sin inducir respuestas.",
+          "比较访谈与问卷，说明设计问题时如何避免诱导受访者。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp10.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 10 · View HTML"
+      },
+      {
+        "work": "The Masters/PhD Thesis",
+        "author": "University of Cape Town · Department of Computer Science",
+        "aliases": [
+          "أطروحات الدكتوراه ورسائل الماجستير",
+          "thèse et mémoire",
+          "tesis doctoral",
+          "硕博论文"
+        ],
+        "brief": [
+          "يشرح اختيار سؤال الأطروحة والمشرف الأكاديمي وتنظيم العمل البحثي في مرحلتي الماجستير والدكتوراه.",
+          "Discusses choosing a thesis question and supervisor and organizing research at master’s and doctoral levels.",
+          "Aborde le choix du sujet et de la direction de recherche ainsi que l’organisation du travail de master ou de doctorat.",
+          "Aborda cómo elegir la pregunta y la dirección de la tesis y organizar la investigación de máster o doctorado.",
+          "介绍如何选择论文问题和导师，并安排硕士或博士阶段的研究工作。"
+        ],
+        "briefSource": "https://www.cs.uct.ac.za/mit_notes/research_methods/htmls/chp18.html",
+        "status": "listed",
+        "locator": "Research Methods Notes · Chapter 18 · View HTML"
+      }
+    ]
+  }
+]

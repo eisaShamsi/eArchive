@@ -18,21 +18,45 @@
         "author": "Blakely & Leigh",
         "status": "required",
         "locator": "Required Texts [LB] · 2013",
-        "isbn": "9781412960939"
+        "isbn": "9781412960939",
+        "brief": [
+          "يشرح كيف تشخّص المدن اقتصادها وتختار مشروعات تنمّي الشركات ومهارات العاملين.",
+          "Shows how cities assess local economies and choose projects to develop businesses and workforce skills.",
+          "Explique comment les villes évaluent leur économie et soutiennent entreprises et qualifications professionnelles.",
+          "Explica cómo las ciudades evalúan su economía y fomentan empresas y competencias laborales.",
+          "介绍城市如何评估本地经济，选择扶持企业和培养劳动力技能的项目。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2678901W"
       },
       {
         "work": "The Just City",
         "author": "Susan Fainstein",
         "status": "required",
         "locator": "Required Texts [SF] · Sessions 1–2 · Ch. 1–3, 5–6",
-        "isbn": "9780801446559"
+        "isbn": "9780801446559",
+        "brief": [
+          "تقارن فاينستين تخطيط نيويورك ولندن وأمستردام بمعايير الإنصاف والتنوع والديمقراطية.",
+          "Fainstein assesses planning in New York, London and Amsterdam through equity, diversity and democracy.",
+          "Fainstein évalue l’urbanisme à New York, Londres et Amsterdam selon l’équité, la diversité et la démocratie.",
+          "Fainstein evalúa la planificación de Nueva York, Londres y Ámsterdam según la equidad, la diversidad y la democracia.",
+          "费恩斯坦以公平、多样性和民主为标准，比较纽约、伦敦和阿姆斯特丹的城市规划。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL15091595W"
       },
       {
         "work": "The New Geography of Jobs",
         "author": "Enrico Moretti",
         "status": "required",
         "locator": "Required Texts [EM] · 2012",
-        "isbn": "9780547750118"
+        "isbn": "9780547750118",
+        "brief": [
+          "يتتبع تمركز وظائف الابتكار في مدن أمريكية محددة وأثره في الأجور وفرص العمل المحلية.",
+          "Traces how innovation jobs cluster in certain US cities and affect local wages and employment.",
+          "Étudie la concentration des emplois innovants dans certaines villes américaines et ses effets sur les salaires et l’emploi local.",
+          "Estudia cómo la concentración de empleos innovadores en ciertas ciudades estadounidenses afecta a los salarios y al empleo local.",
+          "考察创新岗位为何集中于部分美国城市，以及这对当地工资和就业的影响。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL16572140W"
       },
       {
         "work": "Toward the Healthy City: People, Places and the Politics of Urban Planning",
@@ -54,14 +78,30 @@
         "author": "David Harvey",
         "status": "required",
         "locator": "Session 2 · Cosmopolitanism and the Geographies of Freedom · Ch. 8 · pp. 166–201",
-        "isbn": "9780231148467"
+        "isbn": "9780231148467",
+        "brief": [
+          "يميّز هارفي بين المكان والإقليم ومجال السيادة في بحثه عن الأسس الجغرافية للحرية.",
+          "Harvey distinguishes places, regions and territories in examining the geography of freedom.",
+          "Harvey distingue lieux, régions et territoires pour étudier la géographie de la liberté.",
+          "Harvey distingue lugares, regiones y territorios al estudiar la geografía de la libertad.",
+          "哈维区分地方、区域与领土，探讨自由的地理基础。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Planning and Poverty: An Uneasy Relationship",
         "author": "Michael B. Teitz & Karen Chapple",
         "status": "required",
         "locator": "Session 2 · Policy, Planning, and People · pp. 205–223",
-        "isbn": "9780812222395"
+        "isbn": "9780812222395",
+        "brief": [
+          "يناقش الفصل حدود قدرة التخطيط الحضري على معالجة الفقر في الأحياء.",
+          "The chapter examines the limits of urban planning in tackling neighbourhood poverty.",
+          "Le chapitre examine les limites de l’urbanisme dans la lutte contre la pauvreté des quartiers.",
+          "El capítulo examina los límites de la planificación urbana para combatir la pobreza en los barrios.",
+          "本章讨论城市规划在缓解街区贫困方面的局限。"
+        ],
+        "briefSource": "https://doi.org/10.9783/9780812207965.205"
       }
     ]
   },
@@ -110,7 +150,15 @@
         "work": "The Persistent Effects of Peru’s Mining Mita",
         "author": "Melissa Dell",
         "status": "required",
-        "locator": "Session 4 · Read · pp. 1863–1903"
+        "locator": "Session 4 · Read · pp. 1863–1903",
+        "brief": [
+          "تقارن ديل مناطق على جانبي حدود نظام السخرة في مناجم بيرو لتتبّع أثره المستمر في معيشة السكان.",
+          "Dell compares communities across the boundary of Peru’s colonial mining draft to trace its lasting effects on living standards.",
+          "Dell compare les niveaux de vie de part et d’autre de la frontière du travail forcé dans les mines coloniales du Pérou.",
+          "Dell compara comunidades a ambos lados del límite de la mita minera colonial peruana para rastrear sus efectos en el nivel de vida.",
+          "德尔比较秘鲁殖民时期矿山强制劳役区边界两侧的社区，追溯劳役对生活水平的长期影响。"
+        ],
+        "briefSource": "https://doi.org/10.3982/ECTA8121"
       },
       {
         "work": "The Elusive Quest for Growth: Economists’ Adventures and Misadventures in the Tropics",
@@ -147,7 +195,15 @@
         "author": "Raymond Fisman & Edward Miguel",
         "status": "additional",
         "locator": "Optional Background Readings · 2010",
-        "isbn": "9780691144696"
+        "isbn": "9780691144696",
+        "brief": [
+          "يستدل المؤلفان بمخالفات وقوف سيارات الدبلوماسيين وغيرها من البيانات على أنماط الفساد والعنف.",
+          "The authors use unusual data, including diplomats’ parking violations, to investigate corruption and violence.",
+          "Les auteurs étudient corruption et violence à partir de données insolites, dont les infractions de stationnement des diplomates.",
+          "Los autores investigan la corrupción y la violencia con datos singulares como las multas de estacionamiento de diplomáticos.",
+          "作者利用外交官违章停车等非常规数据研究腐败和暴力。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -171,26 +227,58 @@
         "author": "Abhijit Banerjee & Esther Duflo",
         "status": "required",
         "locator": "Required Textbook · 2011",
-        "isbn": "9781586487980"
+        "isbn": "9781586487980",
+        "brief": [
+          "يدرس قرارات الأسر الفقيرة في الصحة والتعليم والادخار ويقارن نتائج تجارب ميدانية لمكافحة الفقر.",
+          "Examines poor households’ health, schooling and savings decisions alongside field experiments on poverty reduction.",
+          "Étudie les choix des ménages pauvres en matière de santé, de scolarité et d’épargne à la lumière d’expériences de terrain.",
+          "Analiza las decisiones de hogares pobres sobre salud, educación y ahorro a la luz de experimentos de campo.",
+          "结合扶贫实地实验，分析贫困家庭在医疗、教育和储蓄方面的选择。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL15743097W"
       },
       {
         "work": "The Great Bengal Famine",
         "author": "Amartya Sen",
         "status": "required",
         "locator": "Lecture 4 · Poverty and Famines · 1983",
-        "isbn": "9780198284635"
+        "isbn": "9780198284635",
+        "brief": [
+          "يفسّر سِن مجاعة البنغال عام 1943 بتراجع قدرة فئات من السكان على شراء الغذاء.",
+          "Sen examines how groups lost the means to buy food during the 1943 Bengal famine.",
+          "Sen étudie comment certains groupes ont perdu les moyens d’acheter de la nourriture pendant la famine du Bengale de 1943.",
+          "Sen analiza cómo ciertos grupos perdieron la capacidad de comprar alimentos durante la hambruna de Bengala de 1943.",
+          "森分析了1943年孟加拉饥荒期间部分群体如何失去购买粮食的能力。"
+        ],
+        "briefSource": "https://doi.org/10.1093/0198284632.003.0006"
       },
       {
         "work": "Droughts, Floods and Food",
         "author": "Paul Krugman",
         "status": "additional",
-        "locator": "Lecture 4 · The New York Times · 6 February 2011"
+        "locator": "Lecture 4 · The New York Times · 6 February 2011",
+        "brief": [
+          "يناقش كروغمان أثر الجفاف والفيضانات في المحاصيل وارتفاع أسعار الغذاء عالمياً.",
+          "Krugman discusses how droughts and floods affect harvests and drive up world food prices.",
+          "Krugman relie sécheresses et inondations aux pertes agricoles et à la hausse mondiale des prix alimentaires.",
+          "Krugman relaciona sequías e inundaciones con pérdidas de cosechas y alzas mundiales de los precios alimentarios.",
+          "克鲁格曼讨论干旱和洪灾如何影响收成并推高全球粮价。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Improving Health Care Delivery in India: Udaipur Case Study",
         "author": "Abhijit Banerjee & Esther Duflo",
         "status": "required",
-        "locator": "Lecture 7"
+        "locator": "Lecture 7",
+        "brief": [
+          "تبحث دراسة أودايبور في العقبات التي تواجه الأسر الريفية عند طلب الرعاية الصحية في الهند.",
+          "The Udaipur case explores the obstacles rural families face when seeking health care in India.",
+          "Le cas d’Udaipur illustre les obstacles rencontrés par les familles rurales pour se soigner en Inde.",
+          "El caso de Udaipur examina los obstáculos de las familias rurales para acceder a la atención sanitaria en la India.",
+          "乌代布尔案例探讨印度农村家庭寻求医疗服务时遇到的障碍。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The Elusive Quest for Growth: Economists’ Adventures and Misadventures in the Tropics",
@@ -212,7 +300,15 @@
         "author": "Anne Case",
         "status": "required",
         "locator": "Lecture 9 · Understanding Poverty · 2006",
-        "isbn": "9780195305203"
+        "isbn": "9780195305203",
+        "brief": [
+          "يناقش الفصل دور التعليم في فرص الكسب والصحة وانتقال الفقر بين الأجيال.",
+          "Examines how schooling shapes earnings, health and the transmission of poverty across generations.",
+          "Étudie le rôle de la scolarisation dans les revenus, la santé et la transmission de la pauvreté entre générations.",
+          "Estudia el papel de la escolarización en los ingresos, la salud y la transmisión intergeneracional de la pobreza.",
+          "探讨教育对收入、健康及贫困代际传递的影响。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -237,35 +333,75 @@
         "author": "Imanuel Geiss",
         "status": "listed",
         "locator": "Readings [G] · 1979",
-        "isbn": "9780710083036"
+        "isbn": "9780710083036",
+        "brief": [
+          "يتتبع السياسة الخارجية لألمانيا منذ توحيدها حتى اندلاع الحرب العالمية الأولى.",
+          "Traces German foreign policy from unification to the outbreak of World War I.",
+          "Retrace la politique étrangère allemande de l’unification au début de la Première Guerre mondiale.",
+          "Recorre la política exterior alemana desde la unificación hasta el estallido de la Primera Guerra Mundial.",
+          "追溯从德国统一到第一次世界大战爆发的德国外交政策。"
+        ],
+        "briefSource": "https://doi.org/10.4324/9781315015071"
       },
       {
         "work": "The Pacific War, 1931–1945: A Critical Perspective on Japan’s Role in World War II by a Leading Japanese Scholar",
         "author": "Saburō Ienaga",
         "status": "listed",
         "locator": "Readings [I] · 1978",
-        "isbn": "9780394734965"
+        "isbn": "9780394734965",
+        "brief": [
+          "ينقد إييناغا توسّع اليابان العسكري في آسيا وحرب المحيط الهادئ وآثارهما على المدنيين.",
+          "Ienaga critically examines Japan’s expansion in Asia, the Pacific War and their impact on civilians.",
+          "Ienaga analyse de manière critique l’expansion japonaise en Asie, la guerre du Pacifique et leurs effets sur les civils.",
+          "Ienaga examina críticamente la expansión japonesa en Asia, la guerra del Pacífico y sus repercusiones civiles.",
+          "家永三郎批判性地考察日本在亚洲的扩张、太平洋战争及其对平民的影响。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL10349111W"
       },
       {
         "work": "Every War Must End",
         "author": "Fred Charles Iklé",
         "status": "listed",
         "locator": "Readings [IK] · Revised edition · 2005",
-        "isbn": "9780231136679"
+        "isbn": "9780231136679",
+        "brief": [
+          "يبحث كيف يقرّر القادة إنهاء الحرب ولماذا قد يواصلون القتال رغم تراجع فرص النجاح.",
+          "Asks how leaders decide to end wars and why they may keep fighting as prospects worsen.",
+          "Étudie comment les dirigeants décident de mettre fin aux guerres et pourquoi ils persistent malgré des chances déclinantes.",
+          "Examina cómo los dirigentes deciden terminar las guerras y por qué siguen luchando pese a perspectivas adversas.",
+          "探讨领导人如何决定结束战争，以及为何在胜算下降时仍继续作战。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL4087146W"
       },
       {
         "work": "History of the Peloponnesian War",
         "author": "Thucydides",
         "status": "listed",
         "locator": "Readings [T] · Rex Warner translation · 1972",
-        "isbn": "9780140440393"
+        "isbn": "9780140440393",
+        "brief": [
+          "يروي ثوسيديديس صراع أثينا وإسبرطة وحلفائهما ويحلّل دوافع الحرب وقرارات القادة.",
+          "Thucydides recounts the struggle between Athens, Sparta and their allies, examining motives and leadership decisions.",
+          "Thucydide relate le conflit entre Athènes, Sparte et leurs alliés en examinant les motifs et les décisions des chefs.",
+          "Tucídides narra el conflicto entre Atenas, Esparta y sus aliados y examina los motivos y decisiones de sus dirigentes.",
+          "修昔底德叙述雅典、斯巴达及其盟友之间的冲突，分析战争动因与领导者的决策。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/7142"
       },
       {
         "work": "War, Peace, and International Politics",
         "author": "David W. Ziegler",
         "status": "listed",
         "locator": "Sessions 2–3 · [Z] · Ch. 15 · 2nd ed.",
-        "isbn": "9780316984935"
+        "isbn": "9780316984935",
+        "brief": [
+          "يعرض تفسيرات نشوب الحروب وسبل تسوية النزاعات بين الدول.",
+          "Surveys explanations for war and ways of resolving disputes between states.",
+          "Présente les causes possibles des guerres et les moyens de régler les différends entre États.",
+          "Revisa explicaciones de la guerra y formas de resolver controversias entre Estados.",
+          "概述战争起因的不同解释及解决国家间争端的途径。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL59307W"
       }
     ]
   },
@@ -289,35 +425,75 @@
         "author": "John Lewis Gaddis",
         "status": "listed",
         "locator": "Readings [G] · 2005",
-        "isbn": "9780195174472"
+        "isbn": "9780195174472",
+        "brief": [
+          "يقارن غاديس استراتيجيات الإدارات الأمريكية لاحتواء النفوذ السوفيتي في الحرب الباردة.",
+          "Gaddis compares how successive US administrations sought to contain Soviet influence during the Cold War.",
+          "Gaddis compare les stratégies des gouvernements américains successifs pour contenir l’influence soviétique pendant la guerre froide.",
+          "Gaddis compara las estrategias de sucesivos gobiernos estadounidenses para contener la influencia soviética durante la Guerra Fría.",
+          "加迪斯比较冷战期间美国历届政府遏制苏联影响的战略。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2865970W"
       },
       {
         "work": "America’s Longest War: The United States and Vietnam, 1950-1975",
         "author": "George C. Herring",
         "status": "listed",
         "locator": "Readings [H] · 5th ed. · 2013",
-        "isbn": "9780073513256"
+        "isbn": "9780073513256",
+        "brief": [
+          "يتتبع مراحل التدخل الأمريكي في فيتنام من دعم فرنسا حتى سقوط سايغون.",
+          "Traces US involvement in Vietnam from support for France to the fall of Saigon.",
+          "Retrace l’engagement américain au Vietnam du soutien à la France à la chute de Saïgon.",
+          "Recorre la intervención estadounidense en Vietnam desde el apoyo a Francia hasta la caída de Saigón.",
+          "梳理美国从援助法国到西贡陷落期间介入越南的历程。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2916071W"
       },
       {
         "work": "Thirteen Days: A Memoir of the Cuban Missile Crisis",
         "author": "Robert F. Kennedy",
         "status": "listed",
         "locator": "Readings [K] · 1999",
-        "isbn": "9780393318340"
+        "isbn": "9780393318340",
+        "brief": [
+          "يروي روبرت كينيدي من داخل الإدارة الأمريكية مداولات أزمة الصواريخ الكوبية عام 1962.",
+          "Robert Kennedy recalls the US administration’s deliberations during the 1962 Cuban missile crisis.",
+          "Robert Kennedy relate les délibérations du gouvernement américain pendant la crise des missiles de Cuba en 1962.",
+          "Robert Kennedy relata las deliberaciones del gobierno estadounidense durante la crisis de los misiles de Cuba de 1962.",
+          "罗伯特·肯尼迪回忆美国政府在1962年古巴导弹危机期间的内部讨论。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2011040W"
       },
       {
         "work": "American Foreign Relations: A History, Volume 2: Since 1895",
         "author": "Thomas G. Paterson, J. Garry Clifford, Robert Brigham et al.",
         "status": "listed",
         "locator": "Readings [P] · 8th ed. · 2014",
-        "isbn": "9781285433332"
+        "isbn": "9781285433332",
+        "brief": [
+          "يعرض تحوّل دور الولايات المتحدة الدولي منذ 1895 عبر الحروب والتحالفات والدبلوماسية.",
+          "Surveys the changing US global role since 1895 through wars, alliances and diplomacy.",
+          "Retrace l’évolution du rôle mondial des États-Unis depuis 1895 à travers guerres, alliances et diplomatie.",
+          "Recorre la evolución del papel mundial de Estados Unidos desde 1895 a través de guerras, alianzas y diplomacia.",
+          "通过战争、联盟与外交梳理1895年以来美国全球角色的变化。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The Rise and Fall of the Great Powers",
         "author": "Paul Kennedy",
         "status": "listed",
         "locator": "Session 2 · Tables 6, 17, 18, 30, 31, 35 and Chart 2",
-        "isbn": "9780679720195"
+        "isbn": "9780679720195",
+        "brief": [
+          "يربط كينيدي صعود القوى الكبرى وتراجعها بالتوازن بين مواردها الاقتصادية والتزاماتها العسكرية.",
+          "Kennedy links the rise and decline of great powers to the balance between economic resources and military commitments.",
+          "Kennedy relie l’essor et le déclin des grandes puissances à l’équilibre entre ressources économiques et engagements militaires.",
+          "Kennedy relaciona el auge y declive de las grandes potencias con el equilibrio entre recursos económicos y compromisos militares.",
+          "肯尼迪将大国兴衰与经济资源和军事承诺之间的平衡联系起来。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3907743W"
       }
     ]
   },
@@ -339,48 +515,104 @@
         "work": "The Battle for Egypt: Dispatches From the Revolution",
         "author": "Yasmine El Rashidi",
         "status": "listed",
-        "locator": "Sessions R1 and E1 · Ch. 1–5"
+        "locator": "Sessions R1 and E1 · Ch. 1–5",
+        "brief": [
+          "تنقل مراسلات ياسمين الرشيدي مشاهد من شوارع القاهرة خلال الثورة المصرية عام 2011.",
+          "Yasmine El Rashidi reports from Cairo’s streets during the 2011 Egyptian revolution.",
+          "Yasmine El Rashidi témoigne des événements dans les rues du Caire pendant la révolution égyptienne de 2011.",
+          "Yasmine El Rashidi relata lo vivido en las calles de El Cairo durante la revolución egipcia de 2011.",
+          "亚斯明·拉希迪从开罗街头报道2011年埃及革命。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The Birth of the Republic, 1763–89",
         "author": "Edmund S. Morgan",
         "status": "listed",
         "locator": "Session 2 · Ch. 3–4",
-        "isbn": "9780226537580"
+        "isbn": "9780226537580",
+        "brief": [
+          "يتتبع مورغان انتقال المستعمرات الأمريكية من الاحتجاج على الحكم البريطاني إلى تأسيس جمهورية دستورية.",
+          "Morgan traces the American colonies’ transition from protesting British rule to establishing a constitutional republic.",
+          "Morgan suit les colonies américaines de la contestation du pouvoir britannique à la fondation d’une république constitutionnelle.",
+          "Morgan sigue a las colonias americanas desde la protesta contra el dominio británico hasta la fundación de una república constitucional.",
+          "摩根追溯美洲殖民地从反抗英国统治到建立立宪共和国的历程。"
+        ],
+        "briefSource": "https://doi.org/10.7208/chicago/9780226537559.001.0001"
       },
       {
         "work": "An Economic Interpretation of the United States Constitution",
         "author": "Charles Austin Beard",
         "status": "recommended",
-        "locator": "Session 2 · Recommended Readings · 1921"
+        "locator": "Session 2 · Recommended Readings · 1921",
+        "brief": [
+          "يبحث بيرد في تأثير المصالح الاقتصادية لواضعي الدستور الأمريكي في صياغته وإقراره.",
+          "Beard investigates how the framers’ economic interests shaped the drafting and adoption of the US Constitution.",
+          "Beard examine l’influence des intérêts économiques des constituants sur la rédaction et l’adoption de la Constitution américaine.",
+          "Beard estudia cómo los intereses económicos de los constituyentes influyeron en la redacción y aprobación de la Constitución estadounidense.",
+          "比尔德考察制宪者的经济利益如何影响美国宪法的起草与通过。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL99628W"
       },
       {
         "work": "Tom Paine and Revolutionary America",
         "author": "Eric Foner",
         "status": "recommended",
         "locator": "Session 2 · Recommended Readings · 1976",
-        "isbn": "9780195019865"
+        "isbn": "9780195019865",
+        "brief": [
+          "يضع فونر كتابات توماس بين في سياق مشاركة الحرفيين في الثورة الأمريكية.",
+          "Foner situates Thomas Paine’s writings within artisans’ participation in the American Revolution.",
+          "Foner éclaire les écrits de Thomas Paine par la participation des artisans à la révolution américaine.",
+          "Foner sitúa los escritos de Thomas Paine en el contexto de la participación artesanal en la Revolución estadounidense.",
+          "方纳结合手工业者参与美国革命的经历解读托马斯·潘恩的著述。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL1805109W"
       },
       {
         "work": "The Anti Federalists: Critics of the Constitution, 1781–1788",
         "author": "Jackson Turner Main",
         "status": "recommended",
         "locator": "Session 2 · Recommended Readings · 1974",
-        "isbn": "9780393007602"
+        "isbn": "9780393007602",
+        "brief": [
+          "يبحث في هوية معارضي الدستور الأمريكي وأسباب تخوّفهم من تركّز السلطة الاتحادية.",
+          "Examines who opposed the US Constitution and why they feared concentrated federal power.",
+          "Étudie les adversaires de la Constitution américaine et leurs craintes face à la concentration du pouvoir fédéral.",
+          "Estudia quiénes se opusieron a la Constitución estadounidense y por qué temían la concentración del poder federal.",
+          "考察美国宪法的反对者及其担忧联邦权力集中的原因。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "American Scripture: Making the Declaration of Independence",
         "author": "Pauline Maier",
         "status": "recommended",
         "locator": "Session 2 · Recommended Readings · 1998",
-        "isbn": "9780679779087"
+        "isbn": "9780679779087",
+        "brief": [
+          "تتتبع ماير إعلانات الاستقلال المحلية ومداولات الكونغرس التي صاغت إعلان الاستقلال الأمريكي.",
+          "Maier traces local declarations and congressional deliberations behind the US Declaration of Independence.",
+          "Maier retrace les déclarations locales et les débats du Congrès qui ont façonné la Déclaration d’indépendance américaine.",
+          "Maier rastrea las declaraciones locales y los debates del Congreso que dieron forma a la Declaración de Independencia estadounidense.",
+          "迈尔追溯美国《独立宣言》形成过程中的地方宣言与国会辩论。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL15825223W"
       },
       {
         "work": "Common Sense",
         "author": "Thomas Paine",
         "status": "listed",
         "locator": "Session 4 · Reprint Services Corporation",
-        "isbn": "9780781247184"
+        "isbn": "9780781247184",
+        "brief": [
+          "ينتقد توماس بين الملكية الوراثية ويدعو المستعمرات الأمريكية إلى الاستقلال عن بريطانيا.",
+          "Thomas Paine attacks hereditary monarchy and urges the American colonies to seek independence from Britain.",
+          "Thomas Paine critique la monarchie héréditaire et appelle les colonies américaines à rompre avec la Grande-Bretagne.",
+          "Thomas Paine critica la monarquía hereditaria y llama a las colonias americanas a independizarse de Gran Bretaña.",
+          "托马斯·潘恩批判世袭君主制，呼吁美洲殖民地脱离英国独立。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/147"
       }
     ]
   },
@@ -401,31 +633,71 @@
         "work": "Common Sense",
         "author": "Thomas Paine",
         "status": "listed",
-        "locator": "Texts · Penguin · 1982"
+        "locator": "Texts · Penguin · 1982",
+        "brief": [
+          "ينتقد توماس بين الملكية الوراثية ويدعو المستعمرات الأمريكية إلى الاستقلال عن بريطانيا.",
+          "Thomas Paine attacks hereditary monarchy and urges the American colonies to seek independence from Britain.",
+          "Thomas Paine critique la monarchie héréditaire et appelle les colonies américaines à rompre avec la Grande-Bretagne.",
+          "Thomas Paine critica la monarquía hereditaria y llama a las colonias americanas a independizarse de Gran Bretaña.",
+          "托马斯·潘恩批判世袭君主制，呼吁美洲殖民地脱离英国独立。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/147"
       },
       {
         "work": "The Federalist Papers",
         "author": "Alexander Hamilton, James Madison & John Jay",
         "status": "listed",
-        "locator": "Texts · Penguin · 1987"
+        "locator": "Texts · Penguin · 1987",
+        "brief": [
+          "تدافع المقالات عن إقرار الدستور الأمريكي وتشرح توزيع السلطات وآليات الرقابة المتبادلة.",
+          "These essays defend ratification of the US Constitution and explain the separation of powers and checks and balances.",
+          "Ces essais défendent la ratification de la Constitution américaine et expliquent la séparation et le contrôle mutuel des pouvoirs.",
+          "Los ensayos defienden la ratificación de la Constitución estadounidense y explican la separación de poderes y los contrapesos.",
+          "这些文章支持批准美国宪法，阐述分权与制衡的原理。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/1404"
       },
       {
         "work": "The Minutemen and Their World",
         "author": "Robert A. Gross",
         "status": "listed",
-        "locator": "Texts · Farrar, Straus & Giroux · 2001"
+        "locator": "Texts · Farrar, Straus & Giroux · 2001",
+        "brief": [
+          "يعيد غروس بناء حياة بلدة كونكورد في ماساتشوستس لفهم مشاركة سكانها في الثورة الأمريكية.",
+          "Gross reconstructs life in Concord, Massachusetts, to explain residents’ participation in the American Revolution.",
+          "Gross reconstitue la vie à Concord, dans le Massachusetts, pour expliquer l’engagement de ses habitants dans la révolution américaine.",
+          "Gross reconstruye la vida de Concord, Massachusetts, para explicar la participación vecinal en la Revolución estadounidense.",
+          "格罗斯重现马萨诸塞州康科德镇的生活，解释当地居民参与美国革命的原因。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL6223075W"
       },
       {
         "work": "The Radicalism of the American Revolution",
         "author": "Gordon S. Wood",
         "status": "listed",
-        "locator": "Texts · Knopf · 1992"
+        "locator": "Texts · Knopf · 1992",
+        "brief": [
+          "يبحث وود كيف غيّرت الثورة الأمريكية علاقات التبعية والتراتبية الاجتماعية.",
+          "Wood examines how the American Revolution transformed social hierarchies and relations of dependence.",
+          "Wood étudie comment la révolution américaine a transformé les hiérarchies sociales et les liens de dépendance.",
+          "Wood analiza cómo la Revolución estadounidense transformó las jerarquías sociales y las relaciones de dependencia.",
+          "伍德考察美国革命如何改变社会等级与依附关系。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The American Revolution: A History",
         "author": "Gordon S. Wood",
         "status": "additional",
-        "locator": "Texts · Optional · Modern Library · 2002"
+        "locator": "Texts · Optional · Modern Library · 2002",
+        "brief": [
+          "يعرض وود جذور الثورة الأمريكية وحرب الاستقلال وتجارب الحكم الجمهوري المبكرة.",
+          "Wood surveys the origins of the American Revolution, the War of Independence and early experiments in republican government.",
+          "Wood présente les origines de la révolution américaine, la guerre d’indépendance et les premières expériences républicaines.",
+          "Wood repasa los orígenes de la Revolución estadounidense, la guerra de independencia y los primeros ensayos de gobierno republicano.",
+          "伍德概述美国革命的起因、独立战争及早期共和政体的实践。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2737452W"
       }
     ]
   },
@@ -447,35 +719,75 @@
         "author": "Robin Osborne",
         "status": "listed",
         "locator": "Lecture 6 · pp. 40–51",
-        "isbn": "9780415035835"
+        "isbn": "9780415035835",
+        "brief": [
+          "يجمع أوزبورن الشواهد الأثرية والنصوص لتتبّع نشأة المدن اليونانية حتى الحروب الفارسية.",
+          "Osborne combines archaeology and texts to trace the emergence of Greek city-states up to the Persian Wars.",
+          "Osborne croise vestiges et textes pour retracer l’émergence des cités grecques jusqu’aux guerres médiques.",
+          "Osborne combina arqueología y textos para reconstruir el surgimiento de las polis griegas hasta las guerras médicas.",
+          "奥斯本结合考古材料与文献，追溯希波战争前希腊城邦的形成。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL650732W"
       },
       {
         "work": "The Greek World 479-323 BC",
         "author": "Simon Hornblower",
         "status": "listed",
         "locator": "Textbooks · 3rd ed. · 2002",
-        "isbn": "9780415153447"
+        "isbn": "9780415153447",
+        "brief": [
+          "يتتبع تحوّل موازين القوى في العالم اليوناني من نهاية الغزو الفارسي إلى وفاة الإسكندر.",
+          "Traces shifts in power across the Greek world from the end of the Persian invasion to Alexander’s death.",
+          "Retrace les rapports de force dans le monde grec de la fin de l’invasion perse à la mort d’Alexandre.",
+          "Examina los cambios de poder en el mundo griego desde el final de la invasión persa hasta la muerte de Alejandro.",
+          "追溯波斯入侵结束至亚历山大去世期间希腊世界的权力变迁。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The Iliad",
         "author": "Homer",
         "status": "listed",
         "locator": "Lecture 2 · Ch. 1–2, 6, 9 · Robert Fagles translation",
-        "isbn": "9780670835102"
+        "isbn": "9780670835102",
+        "brief": [
+          "تروي الملحمة غضب أخيل واعتزاله القتال وعودته إليه بعد مقتل باتروكلس في حرب طروادة.",
+          "The epic recounts Achilles’ anger, his withdrawal from battle and his return after Patroclus dies in the Trojan War.",
+          "L’épopée raconte la colère d’Achille, son retrait du combat et son retour après la mort de Patrocle devant Troie.",
+          "La epopeya narra la ira de Aquiles, su retirada y su regreso tras la muerte de Patroclo en la guerra de Troya.",
+          "史诗讲述特洛伊战争中阿喀琉斯因愤怒退出战斗，又在帕特罗克洛斯死后重返战场。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/6130"
       },
       {
         "work": "Histories",
         "author": "Herodotus",
         "status": "listed",
         "locator": "Lecture 4 · pp. 3–5, 124–128 · Aubrey de Selincourt translation",
-        "isbn": "9780140446388"
+        "isbn": "9780140446388",
+        "brief": [
+          "يروي هيرودوت الحروب اليونانية الفارسية ويصف شعوباً وعادات صادفها في تقصّيه لأسبابها.",
+          "Herodotus recounts the Greco-Persian Wars and describes peoples and customs encountered in tracing their origins.",
+          "Hérodote raconte les guerres médiques et décrit les peuples et coutumes rencontrés dans son enquête sur leurs origines.",
+          "Heródoto narra las guerras médicas y describe pueblos y costumbres al indagar en sus orígenes.",
+          "希罗多德叙述希波战争，并在追溯起因时记录各地民族与习俗。"
+        ],
+        "briefSource": "https://doi.org/10.1093/actrade/9780199535668.book.1"
       },
       {
         "work": "History of the Peloponnesian War",
         "author": "Thucydides",
         "status": "listed",
         "locator": "Lecture 4 · pp. 39–42 · Rex Warner translation · 1954",
-        "isbn": "9780140440393"
+        "isbn": "9780140440393",
+        "brief": [
+          "يروي ثوسيديديس صراع أثينا وإسبرطة وحلفائهما ويحلّل دوافع الحرب وقرارات القادة.",
+          "Thucydides recounts the struggle between Athens, Sparta and their allies, examining motives and leadership decisions.",
+          "Thucydide relate le conflit entre Athènes, Sparte et leurs alliés en examinant les motifs et les décisions des chefs.",
+          "Tucídides narra el conflicto entre Atenas, Esparta y sus aliados y examina los motivos y decisiones de sus dirigentes.",
+          "修昔底德叙述雅典、斯巴达及其盟友之间的冲突，分析战争动因与领导者的决策。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/7142"
       }
     ]
   },
@@ -495,25 +807,57 @@
         "work": "Ancient Greece",
         "author": "Pomeroy, Burstein, Donlan & Roberts",
         "status": "listed",
-        "locator": "Texts · Oxford University Press · 1999"
+        "locator": "Texts · Oxford University Press · 1999",
+        "brief": [
+          "يستعرض تاريخ اليونان القديمة عبر التحولات السياسية والحياة الاجتماعية والثقافة.",
+          "Surveys ancient Greek history through political change, social life and culture.",
+          "Présente l’histoire grecque antique à travers les changements politiques, la société et la culture.",
+          "Recorre la historia de la antigua Grecia a través del cambio político, la vida social y la cultura.",
+          "从政治变迁、社会生活和文化角度概述古希腊历史。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL16568822W"
       },
       {
         "work": "Problems in Ancient History",
         "author": "Donald Kagan",
         "status": "listed",
-        "locator": "Texts · The Ancient Near East and Greece · 2nd ed. · Vol. 1 · 1975"
+        "locator": "Texts · The Ancient Near East and Greece · 2nd ed. · Vol. 1 · 1975",
+        "brief": [
+          "يجمع قراءات تقارن تفسيرات المؤرخين لقضايا من تاريخ الشرق الأدنى القديم واليونان.",
+          "Collected readings compare historians’ interpretations of questions in ancient Near Eastern and Greek history.",
+          "Ce recueil confronte les interprétations des historiens du Proche-Orient ancien et de la Grèce antique.",
+          "La selección contrasta interpretaciones históricas sobre el antiguo Oriente Próximo y Grecia.",
+          "本选集比较历史学家对古代近东与希腊史问题的不同解释。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL1939114W"
       },
       {
         "work": "The Histories",
         "author": "Herodotus",
         "status": "listed",
-        "locator": "Texts"
+        "locator": "Texts",
+        "brief": [
+          "يروي هيرودوت الحروب اليونانية الفارسية ويصف شعوباً وعادات صادفها في تقصّيه لأسبابها.",
+          "Herodotus recounts the Greco-Persian Wars and describes peoples and customs encountered in tracing their origins.",
+          "Hérodote raconte les guerres médiques et décrit les peuples et coutumes rencontrés dans son enquête sur leurs origines.",
+          "Heródoto narra las guerras médicas y describe pueblos y costumbres al indagar en sus orígenes.",
+          "希罗多德叙述希波战争，并在追溯起因时记录各地民族与习俗。"
+        ],
+        "briefSource": "https://doi.org/10.1093/actrade/9780199535668.book.1"
       },
       {
         "work": "The Peloponnesian War",
         "author": "Thucydides",
         "status": "listed",
-        "locator": "Texts"
+        "locator": "Texts",
+        "brief": [
+          "يروي ثوسيديديس صراع أثينا وإسبرطة وحلفائهما ويحلّل دوافع الحرب وقرارات القادة.",
+          "Thucydides recounts the struggle between Athens, Sparta and their allies, examining motives and leadership decisions.",
+          "Thucydide relate le conflit entre Athènes, Sparte et leurs alliés en examinant les motifs et les décisions des chefs.",
+          "Tucídides narra el conflicto entre Atenas, Esparta y sus aliados y examina los motivos y decisiones de sus dirigentes.",
+          "修昔底德叙述雅典、斯巴达及其盟友之间的冲突，分析战争动因与领导者的决策。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/7142"
       }
     ]
   },
@@ -534,31 +878,71 @@
         "work": "Ordinary Men",
         "author": "Christopher Browning",
         "status": "listed",
-        "locator": "Texts · Harper Perennial · 1998"
+        "locator": "Texts · Harper Perennial · 1998",
+        "brief": [
+          "يتقصّى براونينغ مشاركة أفراد كتيبة الشرطة الاحتياطية الألمانية 101 في قتل اليهود وترحيلهم في بولندا المحتلة.",
+          "Browning investigates German Reserve Police Battalion 101’s role in murdering and deporting Jews in occupied Poland.",
+          "Browning étudie le rôle du bataillon de police de réserve allemand 101 dans le meurtre et la déportation des Juifs en Pologne occupée.",
+          "Browning investiga el papel del Batallón 101 de la Policía de Reserva alemana en el asesinato y deportación de judíos en la Polonia ocupada.",
+          "布朗宁调查德国第101后备警察营在被占领的波兰杀害和驱逐犹太人的行为。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL85351W"
       },
       {
         "work": "A History of Modern Europe: From the Renaissance to the Present",
         "author": "John Merriman",
         "status": "listed",
-        "locator": "Texts · W. W. Norton & Company · 2nd ed. · 2004"
+        "locator": "Texts · W. W. Norton & Company · 2nd ed. · 2004",
+        "brief": [
+          "يربط ميريمان التحولات السياسية في أوروبا منذ عصر النهضة بالتغيرات الاجتماعية والاقتصادية.",
+          "Merriman links Europe’s political transformations since the Renaissance to social and economic change.",
+          "Merriman relie les transformations politiques européennes depuis la Renaissance aux changements sociaux et économiques.",
+          "Merriman relaciona las transformaciones políticas europeas desde el Renacimiento con los cambios sociales y económicos.",
+          "梅里曼将文艺复兴以来欧洲的政治转型与社会经济变迁联系起来。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2982555W"
       },
       {
         "work": "Homage to Catalonia",
         "author": "George Orwell",
         "status": "listed",
-        "locator": "Texts · Harvest Books · 1980"
+        "locator": "Texts · Harvest Books · 1980",
+        "brief": [
+          "يروي أورويل تجربته مقاتلاً في الحرب الأهلية الإسبانية والانقسامات داخل المعسكر الجمهوري.",
+          "Orwell recounts fighting in the Spanish Civil War and witnessing divisions within the Republican camp.",
+          "Orwell relate son engagement dans la guerre civile espagnole et les divisions du camp républicain.",
+          "Orwell narra su experiencia como combatiente en la guerra civil española y las divisiones del bando republicano.",
+          "奥威尔回忆参加西班牙内战的经历及共和派内部的分裂。"
+        ],
+        "briefSource": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/homage-to-catalonia/"
       },
       {
         "work": "Sites of Memory, Sites of Mourning: The Great War in European Cultural History",
         "author": "Jay Winter",
         "status": "listed",
-        "locator": "Texts · Cambridge University Press · 1998"
+        "locator": "Texts · Cambridge University Press · 1998",
+        "brief": [
+          "يدرس وينتر كيف عبّر الأوروبيون عن الحداد بعد الحرب العالمية الأولى في الآداب والفنون والنصب التذكارية.",
+          "Winter examines European mourning after World War I in literature, art and memorials.",
+          "Winter étudie l’expression du deuil européen après la Grande Guerre dans la littérature, les arts et les monuments commémoratifs.",
+          "Winter estudia el duelo europeo tras la Primera Guerra Mundial en la literatura, las artes y los monumentos conmemorativos.",
+          "温特考察欧洲人在一战后如何通过文学、艺术与纪念碑表达哀悼。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3232258W"
       },
       {
         "work": "Germinal",
         "author": "Emile Zola",
         "status": "listed",
-        "locator": "Texts · Penguin Books · 2004"
+        "locator": "Texts · Penguin Books · 2004",
+        "brief": [
+          "تصوّر رواية زولا حياة عمال مناجم الفحم وأسرهم خلال إضراب في شمال فرنسا.",
+          "Zola’s novel follows coal miners and their families through a strike in northern France.",
+          "Le roman de Zola suit des mineurs de charbon et leurs familles lors d’une grève dans le nord de la France.",
+          "La novela de Zola sigue a los mineros de carbón y sus familias durante una huelga en el norte de Francia.",
+          "左拉的小说描绘法国北部煤矿工人及其家人在罢工期间的生活。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/56528"
       }
     ]
   },
@@ -580,37 +964,85 @@
         "work": "Republic",
         "author": "Plato",
         "status": "listed",
-        "locator": "Lectures 4–6"
+        "locator": "Lectures 4–6",
+        "brief": [
+          "يتقصّى أفلاطون معنى العدالة في النفس والمدينة عبر حوار عن التربية والحكم.",
+          "Plato explores justice in the soul and the city through a dialogue on education and government.",
+          "Platon interroge la justice dans l’âme et la cité à travers un dialogue sur l’éducation et le gouvernement.",
+          "Platón indaga en la justicia del alma y de la ciudad mediante un diálogo sobre educación y gobierno.",
+          "柏拉图通过有关教育和统治的对话探讨灵魂与城邦中的正义。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/1497"
       },
       {
         "work": "Politics",
         "author": "Aristotle",
         "status": "listed",
-        "locator": "Lectures 7–9"
+        "locator": "Lectures 7–9",
+        "brief": [
+          "يقارن أرسطو نظم الحكم ويبحث معنى المواطنة وشروط استقرار المدينة.",
+          "Aristotle compares constitutions and investigates citizenship and the conditions for political stability.",
+          "Aristote compare les régimes et étudie la citoyenneté et les conditions de la stabilité politique.",
+          "Aristóteles compara regímenes y examina la ciudadanía y las condiciones de estabilidad política.",
+          "亚里士多德比较各种政体，探讨公民身份和政治稳定的条件。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/6762"
       },
       {
         "work": "The Prince",
         "author": "Machiavelli",
         "status": "listed",
-        "locator": "Lectures 10–11"
+        "locator": "Lectures 10–11",
+        "brief": [
+          "يحلّل مكيافيلي كيف يكتسب الحكام السلطة ويحافظون عليها في ظروف متقلّبة.",
+          "Machiavelli examines how rulers acquire and retain power under changing circumstances.",
+          "Machiavel étudie comment les princes conquièrent et conservent le pouvoir dans des circonstances changeantes.",
+          "Maquiavelo analiza cómo los gobernantes adquieren y conservan el poder en circunstancias cambiantes.",
+          "马基雅维利分析统治者如何在变化的环境中取得并维持权力。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/1232"
       },
       {
         "work": "Leviathan",
         "author": "Thomas Hobbes",
         "status": "listed",
-        "locator": "Lectures 12–14"
+        "locator": "Lectures 12–14",
+        "brief": [
+          "يشرح هوبز كيف يدفع الخوف من النزاع الأفراد إلى التعاقد على إقامة سلطة مشتركة.",
+          "Hobbes explains how fear of conflict leads individuals to covenant to establish a common authority.",
+          "Hobbes explique comment la crainte du conflit conduit les individus à instituer par pacte un pouvoir commun.",
+          "Hobbes explica cómo el temor al conflicto lleva a los individuos a pactar una autoridad común.",
+          "霍布斯阐述对冲突的恐惧如何促使个人通过契约建立共同权威。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/3207"
       },
       {
         "work": "Second Treatise of Government",
         "author": "John Locke",
         "status": "listed",
-        "locator": "Texts"
+        "locator": "Texts",
+        "brief": [
+          "يربط لوك شرعية الحكم برضا المحكومين وحماية حقوقهم ويبحث حقهم في مقاومة الاستبداد.",
+          "Locke grounds legitimate government in consent and protection of rights, examining resistance to tyranny.",
+          "Locke fonde le gouvernement légitime sur le consentement et la protection des droits et examine la résistance à la tyrannie.",
+          "Locke fundamenta el gobierno legítimo en el consentimiento y la protección de derechos y analiza la resistencia a la tiranía.",
+          "洛克以被统治者的同意和权利保障为政府合法性的基础，探讨反抗暴政的权利。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/7370"
       },
       {
         "work": "Democracy in America",
         "author": "Alexis de Tocqueville",
         "status": "listed",
-        "locator": "Texts"
+        "locator": "Texts",
+        "brief": [
+          "يدرس توكفيل أثر المساواة والجمعيات المحلية وسلطة الأغلبية في الديمقراطية الأمريكية.",
+          "Tocqueville examines how equality, local associations and majority power shape American democracy.",
+          "Tocqueville étudie le rôle de l’égalité, des associations locales et du pouvoir majoritaire dans la démocratie américaine.",
+          "Tocqueville estudia la influencia de la igualdad, las asociaciones locales y el poder de la mayoría en la democracia estadounidense.",
+          "托克维尔考察平等、地方社团和多数人的权力如何塑造美国民主。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/815"
       }
     ]
   },
@@ -631,19 +1063,43 @@
         "work": "Thinking Strategically",
         "author": "A. Dixit & B. Nalebuff",
         "status": "listed",
-        "locator": "Texts · Norton · 1991"
+        "locator": "Texts · Norton · 1991",
+        "brief": [
+          "يستخدم أمثلة من الأعمال والرياضة والسياسة لشرح كيف يغيّر توقّع ردود الآخرين قراراتنا.",
+          "Uses business, sport and politics to show how anticipating others’ responses changes decisions.",
+          "Illustre par les affaires, le sport et la politique comment anticiper les réactions d’autrui change les décisions.",
+          "Muestra con ejemplos de negocios, deporte y política cómo prever las respuestas ajenas cambia las decisiones.",
+          "通过商业、体育和政治实例说明预判他人反应如何改变决策。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2979495W"
       },
       {
         "work": "Strategy: An Introduction to Game Theory",
         "author": "J. Watson",
         "status": "listed",
-        "locator": "Texts · Norton · 2002"
+        "locator": "Texts · Norton · 2002",
+        "brief": [
+          "يقدّم أدوات تحليل القرارات المترابطة، من توازن ناش إلى المساومة والألعاب المتتابعة.",
+          "Introduces tools for analysing interdependent decisions, including Nash equilibrium, bargaining and sequential games.",
+          "Présente des outils d’analyse des décisions interdépendantes, dont l’équilibre de Nash, la négociation et les jeux séquentiels.",
+          "Introduce herramientas para analizar decisiones interdependientes, como el equilibrio de Nash, la negociación y los juegos secuenciales.",
+          "介绍分析相互依赖决策的工具，包括纳什均衡、谈判和序贯博弈。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Strategies and Games: Theory And Practice",
         "author": "P.K. Dutta",
         "status": "listed",
-        "locator": "Texts · MIT · 1999"
+        "locator": "Texts · MIT · 1999",
+        "brief": [
+          "يطبّق مبادئ نظرية الألعاب على المنافسة بين الشركات ومشكلات التعاون والمزادات.",
+          "Applies game theory to competition among firms, problems of cooperation and auctions.",
+          "Applique la théorie des jeux à la concurrence entre entreprises, aux problèmes de coopération et aux enchères.",
+          "Aplica la teoría de juegos a la competencia empresarial, los problemas de cooperación y las subastas.",
+          "将博弈论应用于企业竞争、合作困境和拍卖。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -663,31 +1119,71 @@
         "work": "Foundations of Financial Markets and Institutions",
         "author": "Frank J. Fabozzi, Franco Modigliani, Frank J. Jones & Michael G. Ferri",
         "status": "listed",
-        "locator": "Main texts · 4th ed. · 2010"
+        "locator": "Main texts · 4th ed. · 2010",
+        "brief": [
+          "يشرح كيف تربط المؤسسات المالية المدخرين بالمقترضين عبر أسواق الدين والأسهم.",
+          "Explains how financial institutions connect savers and borrowers through debt and equity markets.",
+          "Explique comment les institutions financières relient épargnants et emprunteurs via les marchés obligataires et boursiers.",
+          "Explica cómo las instituciones financieras conectan a ahorradores y prestatarios mediante los mercados de deuda y acciones.",
+          "介绍金融机构如何通过债券与股票市场连接储蓄者和融资者。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Other People's Money and How the Bankers Use It",
         "author": "Louis D. Brandeis",
         "status": "listed",
-        "locator": "Course Packet · 1971"
+        "locator": "Course Packet · 1971",
+        "brief": [
+          "ينتقد براندايس تركز النفوذ المالي في أيدي المصرفيين عبر مجالس الإدارة المتداخلة والتحكم في مدخرات الآخرين.",
+          "Brandeis criticises bankers’ concentration of power through interlocking directorships and control over other people’s savings.",
+          "Brandeis critique le pouvoir concentré des banquiers grâce aux mandats croisés et au contrôle de l’épargne d’autrui.",
+          "Brandeis critica la concentración de poder de los banqueros mediante consejos de administración entrelazados y el control del ahorro ajeno.",
+          "布兰代斯批评银行家通过交叉任职和掌握他人储蓄集中金融权力。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/57819"
       },
       {
         "work": "Principles of Corporate Finance",
         "author": "Richard Brealey, Stuart C. Myers & Franklin Allen",
         "status": "listed",
-        "locator": "Course Packet · 8th ed. · 2005"
+        "locator": "Course Packet · 8th ed. · 2005",
+        "brief": [
+          "يشرح تقييم مشروعات الشركات واختيار مصادر التمويل في ضوء المخاطر وتكلفة رأس المال.",
+          "Explains how companies evaluate projects and choose financing in light of risk and the cost of capital.",
+          "Explique comment les entreprises évaluent leurs projets et choisissent leur financement selon le risque et le coût du capital.",
+          "Explica cómo las empresas evalúan proyectos y eligen financiación según el riesgo y el coste de capital.",
+          "介绍企业如何依据风险与资本成本评估项目并选择融资方式。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Lombard Street: A Description of the Money Market",
         "author": "Walter Bagehot",
         "status": "listed",
-        "locator": "Course Packet · 1873"
+        "locator": "Course Packet · 1873",
+        "brief": [
+          "يحلل باجوت سوق النقد في لندن ودور بنك إنجلترا في توفير السيولة أثناء الأزمات.",
+          "Bagehot analyses London’s money market and the Bank of England’s role in supplying liquidity during crises.",
+          "Bagehot analyse le marché monétaire londonien et le rôle de la Banque d’Angleterre dans l’apport de liquidités en crise.",
+          "Bagehot analiza el mercado monetario londinense y el papel del Banco de Inglaterra en el suministro de liquidez durante crisis.",
+          "白芝浩分析伦敦货币市场及英格兰银行在危机中提供流动性的作用。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/4359"
       },
       {
         "work": "The Gospel of Wealth and Other Timely Essays",
         "author": "Andrew Carnegie",
         "status": "listed",
-        "locator": "Course Packet · 1901"
+        "locator": "Course Packet · 1901",
+        "brief": [
+          "يدافع كارنيغي عن مسؤولية الأثرياء في توجيه فائض ثرواتهم لخدمة المجتمع في حياتهم.",
+          "Carnegie argues that the wealthy should use surplus wealth for public benefit during their lifetimes.",
+          "Carnegie soutient que les riches doivent consacrer de leur vivant leur fortune excédentaire au bien commun.",
+          "Carnegie sostiene que los ricos deben destinar en vida su riqueza excedente al bien común.",
+          "卡内基主张富人应在生前将多余财富用于公共福祉。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL1532867W"
       }
     ]
   },
@@ -709,25 +1205,57 @@
         "work": "A Question of Intent",
         "author": "David Kessler",
         "status": "listed",
-        "locator": "Texts · Public Affairs · 2002"
+        "locator": "Texts · Public Affairs · 2002",
+        "brief": [
+          "يروي كيسلر تحقيق إدارة الغذاء والدواء الأمريكية في ضبط شركات التبغ لمستويات النيكوتين.",
+          "Kessler recounts the US Food and Drug Administration’s investigation of how tobacco companies controlled nicotine levels.",
+          "Kessler raconte l’enquête de la FDA américaine sur le contrôle des doses de nicotine par les cigarettiers.",
+          "Kessler relata la investigación de la FDA estadounidense sobre el control de la nicotina por las tabacaleras.",
+          "凯斯勒回顾美国食品药品监督管理局对烟草公司控制尼古丁含量的调查。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL221624W"
       },
       {
         "work": "The Omnivore's Dilemma",
         "author": "Michael Pollan",
         "status": "listed",
-        "locator": "Texts · Penguin · 2007"
+        "locator": "Texts · Penguin · 2007",
+        "brief": [
+          "يتتبع بولان مصادر أربع وجبات ليقارن بين الزراعة الصناعية والعضوية والصيد وجمع الغذاء.",
+          "Pollan traces four meals to their sources, comparing industrial and organic farming with hunting and gathering.",
+          "Pollan remonte aux origines de quatre repas pour comparer agriculture industrielle, agriculture biologique, chasse et cueillette.",
+          "Pollan rastrea el origen de cuatro comidas para comparar agricultura industrial y ecológica, caza y recolección.",
+          "波伦追溯四顿饭的来源，比较工业化农业、有机农业与狩猎采集。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Green Intelligence",
         "author": "John Wargo",
         "status": "listed",
-        "locator": "Texts · Yale University Press · 2009"
+        "locator": "Texts · Yale University Press · 2009",
+        "brief": [
+          "يتتبع وارغو تعرّض البشر للمواد الكيميائية في البيئة وما يعرفه الجمهور عن مخاطرها الصحية.",
+          "Wargo examines human exposure to environmental chemicals and public knowledge of their health risks.",
+          "Wargo étudie l’exposition humaine aux substances chimiques dans l’environnement et l’information du public sur leurs risques sanitaires.",
+          "Wargo estudia la exposición humana a sustancias químicas ambientales y la información pública sobre sus riesgos sanitarios.",
+          "瓦戈研究人体接触环境化学物质的情况及公众对健康风险的认识。"
+        ],
+        "briefSource": "https://doi.org/10.12987/9780300156386"
       },
       {
         "work": "Understanding Environmental Law",
         "author": "Philip Weinberg & Kevin Reilly",
         "status": "listed",
-        "locator": "Texts · Lexis Nexis Press · 2nd ed. · 2008"
+        "locator": "Texts · Lexis Nexis Press · 2nd ed. · 2008",
+        "brief": [
+          "يعرض الأطر القانونية الأمريكية للحد من تلوث الهواء والمياه وحماية الموارد الطبيعية.",
+          "Surveys US legal frameworks for controlling air and water pollution and conserving natural resources.",
+          "Présente le droit américain de la lutte contre la pollution de l’air et de l’eau et de la protection des ressources naturelles.",
+          "Revisa el marco jurídico estadounidense para controlar la contaminación del aire y del agua y conservar recursos naturales.",
+          "概述美国防治空气与水污染及保护自然资源的法律框架。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -748,13 +1276,29 @@
         "work": "The Jewish Study Bible: Featuring the Jewish Publication Society Tanakh Translation",
         "author": "Adele Berlin & Marc Zvi Brettler (eds.)",
         "status": "listed",
-        "locator": "Texts · Oxford University Press · 2004"
+        "locator": "Texts · Oxford University Press · 2004",
+        "brief": [
+          "يجمع ترجمة إنجليزية للتناخ وشروحاً ومقالات عن سياقه التاريخي وتقاليد تفسيره اليهودية.",
+          "Pairs an English translation of the Tanakh with notes and essays on historical context and Jewish interpretation.",
+          "Associe une traduction anglaise du Tanakh à des notes et essais sur son contexte historique et l’exégèse juive.",
+          "Reúne una traducción inglesa del Tanaj con notas y ensayos sobre su contexto histórico y la interpretación judía.",
+          "将希伯来圣经英译本与历史背景注释和犹太释经传统研究相结合。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL17701259W"
       },
       {
         "work": "The Ancient Near East, Volume 1: An Anthology of Texts and Pictures",
         "author": "James B. Pritchard (ed.)",
         "status": "listed",
-        "locator": "Texts · Princeton University Press · 1958"
+        "locator": "Texts · Princeton University Press · 1958",
+        "brief": [
+          "يجمع نصوصاً وصوراً من حضارات الشرق الأدنى القديم تضيء السياق التاريخي للعهد القديم.",
+          "Brings together ancient Near Eastern texts and images illuminating the historical setting of the Old Testament.",
+          "Réunit des textes et images du Proche-Orient ancien éclairant le contexte historique de l’Ancien Testament.",
+          "Reúne textos e imágenes del antiguo Oriente Próximo que iluminan el contexto histórico del Antiguo Testamento.",
+          "汇集古代近东文献和图像，阐明《旧约》的历史背景。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3447849W"
       }
     ]
   },
@@ -777,31 +1321,71 @@
         "work": "Rationalist explanations for war",
         "author": "James Fearon",
         "status": "listed",
-        "locator": "Indicative reading · International Organization 49(3) · 1995 · pp. 379–414"
+        "locator": "Indicative reading · International Organization 49(3) · 1995 · pp. 379–414",
+        "brief": [
+          "يسأل فيرون لماذا تخوض الدول حرباً مكلفة رغم إمكان التسوية، ويركّز على المعلومات الخاصة ومشكلات الالتزام.",
+          "Fearon asks why states fight despite cheaper bargains, focusing on private information and commitment problems.",
+          "Fearon explique pourquoi les États se battent malgré des compromis moins coûteux, en étudiant information privée et crédibilité des engagements.",
+          "Fearon pregunta por qué los Estados luchan pese a acuerdos menos costosos y estudia la información privada y los problemas de compromiso.",
+          "费伦探讨国家为何放弃成本更低的协议而开战，重点分析私人信息和承诺难题。"
+        ],
+        "briefSource": "https://doi.org/10.1017/s0020818300033324"
       },
       {
         "work": "The postcolonial moment in security studies",
         "author": "Tarak Barkawi & Mark Laffey",
         "status": "listed",
-        "locator": "Indicative reading · Review of International Studies 32(2) · 2006 · pp. 329–352"
+        "locator": "Indicative reading · Review of International Studies 32(2) · 2006 · pp. 329–352",
+        "brief": [
+          "ينتقد المقال مركزية أوروبا في الدراسات الأمنية ويعيد النظر في دور الجنوب العالمي في تشكيل العلاقات الأمنية.",
+          "Critiques Eurocentrism in security studies and reconsiders the global South’s role in shaping security relations.",
+          "Critique l’eurocentrisme des études de sécurité et réexamine le rôle du Sud global dans les relations de sécurité.",
+          "Cuestiona el eurocentrismo de los estudios de seguridad y reconsidera el papel del Sur global en las relaciones de seguridad.",
+          "批评安全研究中的欧洲中心主义，重新审视全球南方在塑造安全关系中的作用。"
+        ],
+        "briefSource": "https://doi.org/10.1017/s0260210506007054"
       },
       {
         "work": "The role of practice in the development of military masculinities",
         "author": "Hannah C. Hale",
         "status": "listed",
-        "locator": "Indicative reading · Gender, Work, and Organization 19(6) · 2012 · pp. 699–722"
+        "locator": "Indicative reading · Gender, Work, and Organization 19(6) · 2012 · pp. 699–722",
+        "brief": [
+          "تستند هيل إلى مقابلات لدراسة كيف تشكّل الممارسات اليومية داخل المؤسسة العسكرية تصورات الرجولة.",
+          "Hale draws on interviews to examine how everyday military practices shape ideas of masculinity.",
+          "Hale s’appuie sur des entretiens pour étudier comment les pratiques militaires quotidiennes façonnent les masculinités.",
+          "Hale utiliza entrevistas para analizar cómo las prácticas militares cotidianas moldean las masculinidades.",
+          "黑尔通过访谈考察军队日常实践如何塑造男性气质观念。"
+        ],
+        "briefSource": "https://doi.org/10.1111/j.1468-0432.2010.00542.x"
       },
       {
         "work": "The extraordinary relationship between peacekeeping and peace",
         "author": "Barbara F. Walter, Lise Morje Howard & V. Page Fortna",
         "status": "listed",
-        "locator": "Indicative reading · British Journal of Political Science 51(4) · 2021 · pp. 1705–1722"
+        "locator": "Indicative reading · British Journal of Political Science 51(4) · 2021 · pp. 1705–1722",
+        "brief": [
+          "تراجع الدراسة الأدلة الميدانية لتحديد متى وكيف تسهم بعثات حفظ السلام في الحد من العنف.",
+          "Reviews empirical evidence on when and how peacekeeping missions reduce violence.",
+          "Passe en revue les études empiriques sur les conditions et les mécanismes par lesquels les missions de paix réduisent la violence.",
+          "Revisa la evidencia empírica sobre cuándo y cómo las misiones de mantenimiento de la paz reducen la violencia.",
+          "综述实证研究，分析维和行动在何种条件下、通过何种机制减少暴力。"
+        ],
+        "briefSource": "https://doi.org/10.1017/s000712342000023x"
       },
       {
         "work": "The power of local ties: popular participation in the Rwandan Genocide",
         "author": "Lee Ann Fujii",
         "status": "listed",
-        "locator": "Indicative reading · Security Studies 17(3) · 2008 · pp. 568–597"
+        "locator": "Indicative reading · Security Studies 17(3) · 2008 · pp. 568–597",
+        "brief": [
+          "تبحث فوجي أثر الروابط الاجتماعية المحلية في مشاركة أفراد من السكان في الإبادة الجماعية في رواندا.",
+          "Fujii investigates how local social ties influenced participation in the Rwandan genocide.",
+          "Fujii étudie l’influence des liens sociaux locaux sur la participation au génocide au Rwanda.",
+          "Fujii estudia cómo los vínculos sociales locales influyeron en la participación en el genocidio de Ruanda.",
+          "藤井研究地方社会关系如何影响民众参与卢旺达种族灭绝。"
+        ],
+        "briefSource": "https://doi.org/10.1080/09636410802319578"
       }
     ]
   },
@@ -823,43 +1407,99 @@
         "work": "Routledge Handbook of International Political Economy (IPE)",
         "author": "M. Blyth (ed.)",
         "status": "listed",
-        "locator": "Indicative reading · Basic references"
+        "locator": "Indicative reading · Basic references",
+        "brief": [
+          "يقارن الدليل مدارس الاقتصاد السياسي الدولي واختلاف تطوّرها بين الأقاليم والجامعات.",
+          "The handbook compares traditions of international political economy and how they developed across regions and academic communities.",
+          "Le manuel compare les écoles d’économie politique internationale et leur évolution selon les régions et les milieux universitaires.",
+          "El manual compara las corrientes de economía política internacional y su evolución en distintas regiones y comunidades académicas.",
+          "手册比较国际政治经济学的不同流派及其在各地区和学术群体中的发展。"
+        ],
+        "briefSource": "https://doi.org/10.4324/9780203881569"
       },
       {
         "work": "Global Political Economy",
         "author": "J. Ravenhill (ed.)",
         "status": "listed",
-        "locator": "Indicative reading · Basic references"
+        "locator": "Indicative reading · Basic references",
+        "brief": [
+          "يجمع دراسات عن تفاعل السياسة والأسواق في التجارة العالمية والتمويل والتنمية.",
+          "Collects studies of how politics and markets interact in world trade, finance and development.",
+          "Réunit des études sur les rapports entre politique et marchés dans le commerce mondial, la finance et le développement.",
+          "Reúne estudios sobre la interacción entre política y mercados en el comercio mundial, las finanzas y el desarrollo.",
+          "汇集研究，探讨政治与市场在全球贸易、金融和发展中的相互作用。"
+        ],
+        "briefSource": "https://doi.org/10.1093/hepl/9780198820642.001.0001"
       },
       {
         "work": "States and Markets",
         "author": "S. Strange",
         "status": "listed",
-        "locator": "Indicative reading · Basic references"
+        "locator": "Indicative reading · Basic references",
+        "brief": [
+          "تفسّر سترينج القوة البنيوية في الاقتصاد العالمي من خلال الأمن والإنتاج والتمويل والمعرفة.",
+          "Strange analyses structural power in the world economy through security, production, finance and knowledge.",
+          "Strange analyse le pouvoir structurel dans l’économie mondiale à travers la sécurité, la production, la finance et le savoir.",
+          "Strange analiza el poder estructural en la economía mundial mediante la seguridad, la producción, las finanzas y el conocimiento.",
+          "斯特兰奇从安全、生产、金融和知识四方面分析世界经济中的结构性权力。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL12402460W"
       },
       {
         "work": "Global Political Economy: Contemporary Theories",
         "author": "R. Palan",
         "status": "listed",
-        "locator": "Indicative reading · Basic references"
+        "locator": "Indicative reading · Basic references",
+        "brief": [
+          "يجمع مقاربات نظرية معاصرة تفسّر توزّع السلطة وتحوّل الأسواق في الاقتصاد العالمي.",
+          "Brings together contemporary theories explaining power distribution and changing markets in the world economy.",
+          "Réunit des théories contemporaines sur la répartition du pouvoir et l’évolution des marchés dans l’économie mondiale.",
+          "Reúne teorías contemporáneas sobre la distribución del poder y la transformación de los mercados en la economía mundial.",
+          "汇集当代理论，解释全球经济中的权力分配与市场变迁。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "International Political Economy",
         "author": "J. Frieden & D. Lake",
         "status": "listed",
-        "locator": "Indicative reading · Basic references"
+        "locator": "Indicative reading · Basic references",
+        "brief": [
+          "تقارن القراءات تفسيرات سياسية مختلفة لسياسات التجارة والنقد والعلاقات الاقتصادية الدولية.",
+          "These readings contrast political explanations of trade policy, monetary affairs and international economic relations.",
+          "Ces lectures confrontent les analyses politiques des échanges, des questions monétaires et des relations économiques internationales.",
+          "Las lecturas contrastan explicaciones políticas del comercio, los asuntos monetarios y las relaciones económicas internacionales.",
+          "选文比较对贸易政策、货币事务和国际经济关系的不同政治解释。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "International Political Economy",
         "author": "T. Oatley",
         "status": "listed",
-        "locator": "Indicative reading · Basic references"
+        "locator": "Indicative reading · Basic references",
+        "brief": [
+          "يشرح أوتلي كيف تصوغ المصالح المحلية والمؤسسات سياسات التجارة الدولية والتمويل.",
+          "Oatley explains how domestic interests and institutions shape international trade and financial policies.",
+          "Oatley explique comment intérêts et institutions internes façonnent les politiques commerciales et financières internationales.",
+          "Oatley explica cómo los intereses y las instituciones nacionales configuran las políticas comerciales y financieras internacionales.",
+          "奥特利解释国内利益与制度如何塑造国际贸易和金融政策。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Analyzing the Global Political Economy",
         "author": "A. Walter & G. Sen",
         "status": "listed",
-        "locator": "Indicative reading · Basic references"
+        "locator": "Indicative reading · Basic references",
+        "brief": [
+          "يطبّق المؤلفان أدوات الاقتصاد والعلوم السياسية على تنظيم التجارة والاستثمار والتمويل العالمي.",
+          "The authors apply economics and political science to the governance of world trade, investment and finance.",
+          "Les auteurs mobilisent économie et science politique pour analyser la gouvernance des échanges, des investissements et de la finance mondiale.",
+          "Los autores aplican economía y ciencia política al estudio de la gobernanza del comercio, la inversión y las finanzas mundiales.",
+          "作者运用经济学与政治学分析全球贸易、投资和金融治理。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -881,43 +1521,99 @@
         "work": "Republic",
         "author": "Plato",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يتقصّى أفلاطون معنى العدالة في النفس والمدينة عبر حوار عن التربية والحكم.",
+          "Plato explores justice in the soul and the city through a dialogue on education and government.",
+          "Platon interroge la justice dans l’âme et la cité à travers un dialogue sur l’éducation et le gouvernement.",
+          "Platón indaga en la justicia del alma y de la ciudad mediante un diálogo sobre educación y gobierno.",
+          "柏拉图通过有关教育和统治的对话探讨灵魂与城邦中的正义。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/1497"
       },
       {
         "work": "Politics",
         "author": "Aristotle",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يقارن أرسطو نظم الحكم ويبحث معنى المواطنة وشروط استقرار المدينة.",
+          "Aristotle compares constitutions and investigates citizenship and the conditions for political stability.",
+          "Aristote compare les régimes et étudie la citoyenneté et les conditions de la stabilité politique.",
+          "Aristóteles compara regímenes y examina la ciudadanía y las condiciones de estabilidad política.",
+          "亚里士多德比较各种政体，探讨公民身份和政治稳定的条件。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/6762"
       },
       {
         "work": "The Prince",
         "author": "Machiavelli",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يحلّل مكيافيلي كيف يكتسب الحكام السلطة ويحافظون عليها في ظروف متقلّبة.",
+          "Machiavelli examines how rulers acquire and retain power under changing circumstances.",
+          "Machiavel étudie comment les princes conquièrent et conservent le pouvoir dans des circonstances changeantes.",
+          "Maquiavelo analiza cómo los gobernantes adquieren y conservan el poder en circunstancias cambiantes.",
+          "马基雅维利分析统治者如何在变化的环境中取得并维持权力。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/1232"
       },
       {
         "work": "Leviathan",
         "author": "Thomas Hobbes",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يشرح هوبز كيف يدفع الخوف من النزاع الأفراد إلى التعاقد على إقامة سلطة مشتركة.",
+          "Hobbes explains how fear of conflict leads individuals to covenant to establish a common authority.",
+          "Hobbes explique comment la crainte du conflit conduit les individus à instituer par pacte un pouvoir commun.",
+          "Hobbes explica cómo el temor al conflicto lleva a los individuos a pactar una autoridad común.",
+          "霍布斯阐述对冲突的恐惧如何促使个人通过契约建立共同权威。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/3207"
       },
       {
         "work": "On Liberty",
         "author": "J. S. Mill",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يدافع مِل عن حرية الفكر والنقاش ويبحث متى يبرّر منع الضرر بالآخرين تقييد الحرية الفردية.",
+          "Mill defends free thought and debate and asks when preventing harm to others justifies limiting individual liberty.",
+          "Mill défend la libre discussion et demande quand la prévention d’un tort à autrui justifie de restreindre la liberté individuelle.",
+          "Mill defiende el libre debate y pregunta cuándo evitar daños a terceros justifica limitar la libertad individual.",
+          "密尔捍卫思想与讨论自由，探究何时可以防止他人受害为由限制个人自由。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/34901"
       },
       {
         "work": "The Origins of Totalitarianism",
         "author": "H. Arendt",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "تتتبّع آرنت جذور الشمولية في معاداة السامية والإمبريالية وتحلّل عمل الأنظمة الشمولية.",
+          "Arendt traces roots of totalitarianism in antisemitism and imperialism and analyses how totalitarian regimes operate.",
+          "Arendt étudie les racines du totalitarisme dans l’antisémitisme et l’impérialisme et analyse le fonctionnement des régimes totalitaires.",
+          "Arendt rastrea las raíces del totalitarismo en el antisemitismo y el imperialismo y analiza cómo funcionan los regímenes totalitarios.",
+          "阿伦特从反犹主义和帝国主义追溯极权主义的根源，分析极权政体的运作。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL10460640W"
       },
       {
         "work": "Perpetual Peace",
         "author": "Kant",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يقترح كانط شروطاً للسلام الدائم تشمل الدساتير الجمهورية واتحاد الدول الحرة والضيافة العالمية.",
+          "Kant proposes conditions for lasting peace, including republican constitutions, a federation of free states and universal hospitality.",
+          "Kant propose des conditions de paix durable, dont des constitutions républicaines, une fédération d’États libres et l’hospitalité universelle.",
+          "Kant propone condiciones para una paz duradera, entre ellas constituciones republicanas, una federación de Estados libres y hospitalidad universal.",
+          "康德提出永久和平的条件，包括共和宪法、自由国家联盟和普遍友好接待。"
+        ],
+        "briefSource": "https://www.gutenberg.org/ebooks/50922"
       }
     ]
   },
@@ -938,19 +1634,43 @@
         "work": "Foreign Policy Analysis",
         "author": "K. Brummer & K. Oppermann",
         "status": "listed",
-        "locator": "Indicative reading · Oxford University Press · 2024"
+        "locator": "Indicative reading · Oxford University Press · 2024",
+        "brief": [
+          "يعرض أدوات تحليل السياسة الخارجية على مستويات الفرد والمؤسسات والبيئة الدولية.",
+          "Introduces foreign policy analysis at the levels of individual decision makers, institutions and the international environment.",
+          "Présente l’analyse de la politique étrangère à l’échelle des décideurs, des institutions et de l’environnement international.",
+          "Presenta el análisis de la política exterior desde los decisores individuales, las instituciones y el entorno internacional.",
+          "从个人决策者、制度和国际环境三个层面介绍外交政策分析。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Foreign Policy Analysis: A Toolbox",
         "author": "Jean-Frédéric Morin & Jonathan Paquin",
         "status": "listed",
-        "locator": "Indicative reading · Springer · 2018"
+        "locator": "Indicative reading · Springer · 2018",
+        "brief": [
+          "يقدّم مجموعة أدوات لدراسة أهداف السياسة الخارجية ووسائلها وكيفية اتخاذ القرارات.",
+          "Provides tools for studying foreign policy objectives, instruments and decision processes.",
+          "Propose des outils pour étudier les objectifs, les instruments et la prise de décision en politique étrangère.",
+          "Ofrece herramientas para analizar objetivos, instrumentos y decisiones de política exterior.",
+          "提供研究外交政策目标、工具和决策过程的方法。"
+        ],
+        "briefSource": "https://doi.org/10.1007/978-3-319-61003-0"
       },
       {
         "work": "Foreign Policy Analysis: Classic and Contemporary Theory",
         "author": "Valerie Hudson & Benjamin Day",
         "status": "listed",
-        "locator": "Indicative reading · Rowman & Littlefield · 2019"
+        "locator": "Indicative reading · Rowman & Littlefield · 2019",
+        "brief": [
+          "يربط تحليل قرارات السياسة الخارجية بعلم نفس القادة وديناميات الجماعات والسياسة الداخلية.",
+          "Relates foreign policy decisions to leaders’ psychology, group dynamics and domestic politics.",
+          "Relie les choix de politique étrangère à la psychologie des dirigeants, aux groupes et à la politique intérieure.",
+          "Relaciona las decisiones de política exterior con la psicología de los líderes, la dinámica de grupos y la política interna.",
+          "将外交决策与领导人心理、群体互动和国内政治联系起来。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL8442029W"
       }
     ]
   },
@@ -971,19 +1691,43 @@
         "work": "The globalization of world politics: an introduction to international relations",
         "author": "John Baylis, Steve Smith & Patricia Owens",
         "status": "listed",
-        "locator": "Indicative reading · 9th ed. · 2023"
+        "locator": "Indicative reading · 9th ed. · 2023",
+        "brief": [
+          "يجمع تاريخ العلاقات الدولية ونظرياتها لتحليل قضايا عابرة للحدود مثل الأمن والتجارة والبيئة.",
+          "Combines international history and theory to examine cross-border issues such as security, trade and the environment.",
+          "Croise histoire et théorie des relations internationales pour analyser la sécurité, le commerce et l’environnement.",
+          "Combina historia y teoría de las relaciones internacionales para examinar seguridad, comercio y medio ambiente.",
+          "结合国际关系史与理论分析安全、贸易和环境等跨国议题。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL16951116W"
       },
       {
         "work": "International Relations Theories: Discipline and Diversity",
         "author": "Tim Dunne, Milja Kurki & Steve Smith (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · 5th ed. · 2020"
+        "locator": "Indicative reading · 5th ed. · 2020",
+        "brief": [
+          "يقارن مدارس العلاقات الدولية في تفسيرها للدولة والسلطة والتعاون والصراع.",
+          "Compares how schools of international relations explain states, power, cooperation and conflict.",
+          "Compare les théories des relations internationales sur les États, le pouvoir, la coopération et les conflits.",
+          "Compara las explicaciones de diversas escuelas de relaciones internacionales sobre Estados, poder, cooperación y conflicto.",
+          "比较国际关系各流派对国家、权力、合作与冲突的解释。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "International Relations Theory Today",
         "author": "Ken Booth & Steve Smith (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · 2nd ed. · 2016"
+        "locator": "Indicative reading · 2nd ed. · 2016",
+        "brief": [
+          "يستعرض النقاشات المعاصرة حول طبيعة نظرية العلاقات الدولية وحدودها واتجاهات تطورها.",
+          "Surveys debates over the nature, limits and future directions of international relations theory.",
+          "Examine les débats sur la nature, les limites et l’avenir de la théorie des relations internationales.",
+          "Revisa debates sobre la naturaleza, los límites y el futuro de la teoría de las relaciones internacionales.",
+          "梳理围绕国际关系理论的性质、局限和未来方向的争论。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1005,37 +1749,85 @@
         "work": "Representations of the Intellectual",
         "author": "E. Said",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يناقش إدوارد سعيد استقلال المثقف ومسؤوليته عن مساءلة السلطة وتمثيل من لا يُسمع صوتهم.",
+          "Edward Said considers intellectual independence and the responsibility to challenge power and speak for unheard voices.",
+          "Edward Said examine l’indépendance de l’intellectuel et son devoir d’interpeller le pouvoir et de porter les voix marginalisées.",
+          "Edward Said reflexiona sobre la independencia intelectual y el deber de cuestionar al poder y representar voces marginadas.",
+          "爱德华·萨义德探讨知识分子的独立性以及质疑权力、为边缘群体发声的责任。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL27390W"
       },
       {
         "work": "On Violence",
         "author": "H. Arendt",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "تميّز آرنت بين السلطة الناشئة عن العمل الجماعي والعنف بوصفه وسيلة للإكراه.",
+          "Arendt distinguishes power arising from collective action from violence as a means of coercion.",
+          "Arendt distingue le pouvoir issu de l’action collective de la violence comme instrument de coercition.",
+          "Arendt distingue el poder surgido de la acción colectiva de la violencia como instrumento de coerción.",
+          "阿伦特区分源于集体行动的权力与作为强制手段的暴力。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL10460632W"
       },
       {
         "work": "The Wretched of the Earth",
         "author": "F. Fanon",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يحلّل فانون عنف الاستعمار وآثاره النفسية وتحديات بناء مجتمع بعد الاستقلال.",
+          "Fanon analyses colonial violence, its psychological effects and the challenges of building a society after independence.",
+          "Fanon analyse la violence coloniale, ses effets psychiques et les défis de la construction d’une société après l’indépendance.",
+          "Fanon analiza la violencia colonial, sus efectos psicológicos y los retos de construir una sociedad tras la independencia.",
+          "法农分析殖民暴力、心理创伤及独立后建设社会的挑战。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "International Political Thought: A Historical Introduction",
         "author": "E. Keene",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يتتبع تاريخ الأفكار التي فسّرت العلاقات بين الجماعات السياسية وتغيّر مفهوم النظام الدولي.",
+          "Traces how thinkers have understood relations between political communities and the changing idea of international order.",
+          "Retrace les conceptions des relations entre communautés politiques et l’évolution de l’idée d’ordre international.",
+          "Recorre las ideas sobre las relaciones entre comunidades políticas y la evolución del concepto de orden internacional.",
+          "追溯思想家对政治共同体之间关系的理解及国际秩序观念的演变。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL5860148W"
       },
       {
         "work": "International Relations and Non-Western Thought",
         "author": "R. Shilliam",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يبحث كيف تسهم تقاليد فكرية خارج الغرب في فهم السياسة العالمية وتاريخها.",
+          "Examines how intellectual traditions beyond the West inform understandings of world politics and its history.",
+          "Étudie l’apport des traditions intellectuelles non occidentales à la compréhension de la politique mondiale et de son histoire.",
+          "Estudia cómo las tradiciones intelectuales no occidentales ayudan a entender la política mundial y su historia.",
+          "考察非西方思想传统如何帮助理解世界政治及其历史。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The Futurism of Young Asia",
         "author": "B. K. Sarkar",
         "status": "listed",
-        "locator": "Indicative reading"
+        "locator": "Indicative reading",
+        "brief": [
+          "يعرض ساركار تصوّره لمستقبل آسيا وعلاقتها بالغرب من خلال مقالات في الثقافة والسياسة.",
+          "Sarkar’s essays on culture and politics explore Asia’s future and its relationship with the West.",
+          "Les essais culturels et politiques de Sarkar explorent l’avenir de l’Asie et ses relations avec l’Occident.",
+          "Los ensayos culturales y políticos de Sarkar exploran el futuro de Asia y sus relaciones con Occidente.",
+          "萨卡尔通过文化与政治论述探讨亚洲的未来及其与西方的关系。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1057,37 +1849,85 @@
         "work": "Security in the New Europe",
         "author": "Andrew Cottey",
         "status": "listed",
-        "locator": "Indicative reading · Andrew Cottey"
+        "locator": "Indicative reading · Andrew Cottey",
+        "brief": [
+          "يفحص تحوّل التهديدات والمؤسسات الأمنية في أوروبا بعد الحرب الباردة.",
+          "Examines changing threats and security institutions in Europe after the Cold War.",
+          "Étudie l’évolution des menaces et des institutions de sécurité européennes après la guerre froide.",
+          "Analiza los cambios en las amenazas e instituciones de seguridad europeas tras la Guerra Fría.",
+          "考察冷战后欧洲面临的威胁及安全机构的变化。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Security and Defence Policy in the European Union",
         "author": "Jolyon Howorth",
         "status": "listed",
-        "locator": "Indicative reading · Jolyon Howorth"
+        "locator": "Indicative reading · Jolyon Howorth",
+        "brief": [
+          "يتتبع نشأة سياسة الأمن والدفاع في الاتحاد الأوروبي ومؤسساتها وعمليات إدارة الأزمات.",
+          "Traces the development of EU security and defence policy, its institutions and crisis management operations.",
+          "Retrace la politique de sécurité et de défense de l’Union européenne, ses institutions et ses opérations de gestion des crises.",
+          "Estudia la evolución de la política de seguridad y defensa de la UE, sus instituciones y sus operaciones de gestión de crisis.",
+          "梳理欧盟安全与防务政策的形成、相关机构和危机管理行动。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL5628290W"
       },
       {
         "work": "The Elusive Quest for European Security: From EDC to CFSP",
         "author": "Simon Duke",
         "status": "listed",
-        "locator": "Indicative reading · Simon Duke"
+        "locator": "Indicative reading · Simon Duke",
+        "brief": [
+          "يتتبع محاولات إنشاء إطار أمني أوروبي مشترك من مشروع الجماعة الدفاعية إلى السياسة الخارجية والأمنية المشتركة.",
+          "Traces attempts at common European security from the European Defence Community proposal to the Common Foreign and Security Policy.",
+          "Retrace les projets de sécurité européenne commune de la Communauté européenne de défense à la politique étrangère et de sécurité commune.",
+          "Recorre los intentos de seguridad común desde el proyecto de Comunidad Europea de Defensa hasta la Política Exterior y de Seguridad Común.",
+          "追溯从欧洲防务共同体方案到共同外交与安全政策的欧洲安全合作探索。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3487899W"
       },
       {
         "work": "The United States and European Security",
         "author": "Paul Gebhard",
         "status": "listed",
-        "locator": "Indicative reading · Paul Gebhard"
+        "locator": "Indicative reading · Paul Gebhard",
+        "brief": [
+          "يبحث مكانة الولايات المتحدة في الترتيبات الأمنية الأوروبية وعلاقاتها بحلفائها عبر الأطلسي.",
+          "Examines the US role in European security arrangements and relations with transatlantic allies.",
+          "Étudie le rôle américain dans la sécurité européenne et les rapports avec les alliés transatlantiques.",
+          "Estudia el papel estadounidense en la seguridad europea y sus relaciones con los aliados transatlánticos.",
+          "考察美国在欧洲安全安排中的角色及其与跨大西洋盟友的关系。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Nato and the Future of European Security",
         "author": "Sean Kay",
         "status": "listed",
-        "locator": "Indicative reading · Sean Kay"
+        "locator": "Indicative reading · Sean Kay",
+        "brief": [
+          "يحلّل تكيّف حلف شمال الأطلسي مع تحوّل النظام الأمني الأوروبي بعد الحرب الباردة.",
+          "Analyses NATO’s adaptation to the changing European security order after the Cold War.",
+          "Analyse l’adaptation de l’OTAN aux transformations de la sécurité européenne après la guerre froide.",
+          "Analiza la adaptación de la OTAN a los cambios del orden de seguridad europeo tras la Guerra Fría.",
+          "分析北约如何适应冷战后欧洲安全秩序的变化。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The United States and European Defence",
         "author": "Stanley Sloan",
         "status": "listed",
-        "locator": "Indicative reading · Stanley Sloan"
+        "locator": "Indicative reading · Stanley Sloan",
+        "brief": [
+          "يناقش موقف واشنطن من تطوير قدرات دفاعية أوروبية مشتركة وصلتها بحلف شمال الأطلسي.",
+          "Examines Washington’s stance on common European defence capabilities and their relationship to NATO.",
+          "Étudie la position de Washington sur les capacités européennes de défense commune et leurs liens avec l’OTAN.",
+          "Estudia la postura de Washington ante las capacidades europeas de defensa común y su relación con la OTAN.",
+          "研究美国对欧洲共同防务能力及其与北约关系的立场。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1110,37 +1950,85 @@
         "work": "The Evolution of Strategy: Thinking War from Antiquity to the Present",
         "author": "Beatrice Heuser",
         "status": "listed",
-        "locator": "Indicative reading · Cambridge University Press · 2010"
+        "locator": "Indicative reading · Cambridge University Press · 2010",
+        "brief": [
+          "تتتبع هويزر تطوّر التفكير في غايات الحرب ووسائلها من العصور القديمة إلى العصر الحديث.",
+          "Heuser traces changing ideas about the ends and means of war from antiquity to modern times.",
+          "Heuser retrace l’évolution des idées sur les fins et les moyens de la guerre de l’Antiquité à nos jours.",
+          "Heuser recorre la evolución de las ideas sobre fines y medios de la guerra desde la Antigüedad hasta hoy.",
+          "豪泽追溯从古代至今有关战争目的与手段的思想演变。"
+        ],
+        "briefSource": "https://doi.org/10.1017/CBO9780511762895"
       },
       {
         "work": "Military Strategy: A Global History",
         "author": "Jeremy Black",
         "status": "listed",
-        "locator": "Indicative reading · Yale University Press · 2020"
+        "locator": "Indicative reading · Yale University Press · 2020",
+        "brief": [
+          "يقارن بلاك بين تقاليد الاستراتيجية العسكرية في مجتمعات وعصور مختلفة ضمن سياقاتها السياسية.",
+          "Black compares traditions of military strategy across societies and periods in their political contexts.",
+          "Black compare les traditions stratégiques militaires de différentes sociétés et époques dans leur contexte politique.",
+          "Black compara tradiciones de estrategia militar de distintas sociedades y épocas en su contexto político.",
+          "布莱克在政治背景下比较不同社会与时代的军事战略传统。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Clausewitz & Contemporary War",
         "author": "Antulio J. Echevarria II",
         "status": "listed",
-        "locator": "Indicative reading · Oxford · 2007"
+        "locator": "Indicative reading · Oxford · 2007",
+        "brief": [
+          "يعيد قراءة أفكار كلاوزفيتز عن علاقة الحرب بالسياسة في ضوء النزاعات المعاصرة.",
+          "Reconsiders Clausewitz’s account of the relationship between war and politics in light of contemporary conflicts.",
+          "Relit la pensée de Clausewitz sur les liens entre guerre et politique à la lumière des conflits contemporains.",
+          "Reexamina las ideas de Clausewitz sobre la relación entre guerra y política a la luz de los conflictos contemporáneos.",
+          "结合当代冲突重新解读克劳塞维茨关于战争与政治关系的论述。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL9332392W"
       },
       {
         "work": "The Strategy Bridge: theory for practice",
         "author": "Colin S. Gray",
         "status": "listed",
-        "locator": "Indicative reading · Oxford · 2010"
+        "locator": "Indicative reading · Oxford · 2010",
+        "brief": [
+          "يشرح غراي دور الاستراتيجية في الربط بين الأهداف السياسية واستخدام القوة العسكرية.",
+          "Gray explains how strategy connects political objectives with the use of military force.",
+          "Gray explique comment la stratégie relie objectifs politiques et emploi de la force militaire.",
+          "Gray explica cómo la estrategia conecta los objetivos políticos con el uso de la fuerza militar.",
+          "格雷阐释战略如何将政治目标与军事力量的运用联系起来。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL20492501W"
       },
       {
         "work": "Deciphering Sun Tzu: How to read The Art of War",
         "author": "Derek M.C. Yuen",
         "status": "listed",
-        "locator": "Indicative reading · Hurst · 2014"
+        "locator": "Indicative reading · Hurst · 2014",
+        "brief": [
+          "يقرأ يون كتاب «فن الحرب» في سياقه الفلسفي الصيني ويقارن بين تأويلاته.",
+          "Yuen places The Art of War in its Chinese philosophical context and compares interpretations.",
+          "Yuen replace L’Art de la guerre dans la philosophie chinoise et compare ses interprétations.",
+          "Yuen sitúa El arte de la guerra en su contexto filosófico chino y compara interpretaciones.",
+          "作者将《孙子兵法》置于中国哲学背景中，比较不同解读。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL20007565W"
       },
       {
         "work": "Ethics and Military Strategy in the 21st Century: Moving beyond Clausewitz",
         "author": "George Lucas",
         "status": "listed",
-        "locator": "Indicative reading · Routledge · 2020"
+        "locator": "Indicative reading · Routledge · 2020",
+        "brief": [
+          "يبحث لوكاس كيف تؤثر الاعتبارات الأخلاقية في صياغة الاستراتيجية العسكرية المعاصرة.",
+          "Lucas examines how ethical considerations inform contemporary military strategy.",
+          "Lucas étudie la place des considérations éthiques dans la stratégie militaire contemporaine.",
+          "Lucas examina cómo influyen las consideraciones éticas en la estrategia militar contemporánea.",
+          "卢卡斯探讨伦理考量如何影响当代军事战略的制定。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1162,25 +2050,57 @@
         "work": "The new economic diplomacy: decision-making and negotiation in international economic relations",
         "author": "Stephen Woolcock",
         "status": "listed",
-        "locator": "Indicative reading · 5th ed. · Routledge · 2025"
+        "locator": "Indicative reading · 5th ed. · Routledge · 2025",
+        "brief": [
+          "يفحص صنع القرار والتفاوض في الدبلوماسية الاقتصادية الدولية عبر قضايا التجارة والاستثمار.",
+          "Examines decision-making and negotiation in international economic diplomacy through trade and investment issues.",
+          "Étudie les décisions et négociations de la diplomatie économique internationale en matière de commerce et d’investissement.",
+          "Analiza las decisiones y negociaciones de la diplomacia económica internacional en materia de comercio e inversión.",
+          "以贸易和投资为例考察国际经济外交中的决策与谈判。"
+        ],
+        "briefSource": "https://doi.org/10.4324/9781315182162"
       },
       {
         "work": "The continent of international law: Explaining agreement design",
         "author": "Barbara Koremenos",
         "status": "listed",
-        "locator": "Indicative reading · Cambridge University Press · 2016"
+        "locator": "Indicative reading · Cambridge University Press · 2016",
+        "brief": [
+          "تشرح كوريمينوس كيف تؤثّر مشكلات التعاون في صياغة أحكام الاتفاقيات الدولية ومدّتها وآليات إنفاذها.",
+          "Koremenos shows how cooperation problems shape treaty provisions, duration and enforcement.",
+          "Koremenos explique comment les difficultés de coopération façonnent les clauses, la durée et l’application des traités.",
+          "Koremenos explica cómo los problemas de cooperación condicionan las cláusulas, la duración y el cumplimiento de los tratados.",
+          "科雷梅诺斯阐释合作难题如何影响条约条款、期限和执行机制。"
+        ],
+        "briefSource": "https://doi.org/10.1017/CBO9781316415832"
       },
       {
         "work": "The Uses and Abuses of Weaponized Interdependence",
         "author": "Daniel W. Drezner, Henry Farrell & Abraham L. Newman (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · Brookings Institution Press · 2021"
+        "locator": "Indicative reading · Brookings Institution Press · 2021",
+        "brief": [
+          "تدرس الفصول كيف يتحول الاعتماد المتبادل في الشبكات الاقتصادية إلى أداة ضغط سياسي وما يترتب عليه.",
+          "Examines how interdependence in economic networks can become political leverage and explores the consequences.",
+          "Étudie comment l’interdépendance des réseaux économiques devient un moyen de pression politique et avec quelles conséquences.",
+          "Examina cómo la interdependencia de redes económicas puede convertirse en presión política y estudia sus consecuencias.",
+          "探讨经济网络中的相互依赖如何转化为政治施压手段及其后果。"
+        ],
+        "briefSource": "https://doi.org/10.5771/9780815738381-1"
       },
       {
         "work": "Economic Diplomacy",
         "author": "Maaike Okano-Heijmans",
         "status": "listed",
-        "locator": "Indicative reading · The SAGE Handbook of Diplomacy · 2016 · pp. 552–563"
+        "locator": "Indicative reading · The SAGE Handbook of Diplomacy · 2016 · pp. 552–563",
+        "brief": [
+          "يعرض الفصل مفهوم الدبلوماسية الاقتصادية والتداخل بين الأهداف التجارية والسياسة الخارجية.",
+          "Introduces economic diplomacy and the interplay between commercial goals and foreign policy.",
+          "Présente la diplomatie économique et les liens entre objectifs commerciaux et politique étrangère.",
+          "Presenta la diplomacia económica y la interacción entre objetivos comerciales y política exterior.",
+          "介绍经济外交的概念及商业目标与外交政策的互动。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1202,73 +2122,169 @@
         "work": "Making the Arab World: Nasser, Qutb, and the Clash That Shaped the Middle East",
         "author": "Fawaz A. Gerges",
         "status": "recommended",
-        "locator": "Indicative reading · Strongly advised before the course · Gerges"
+        "locator": "Indicative reading · Strongly advised before the course · Gerges",
+        "brief": [
+          "يدرس جرجس الصدام بين جمال عبد الناصر وسيد قطب لفهم التنافس بين القومية العربية والإسلام السياسي.",
+          "Gerges examines the clash between Gamal Abdel Nasser and Sayyid Qutb to explain the rivalry between Arab nationalism and political Islam.",
+          "Gerges analyse l’affrontement entre Nasser et Sayyid Qutb pour éclairer la rivalité entre nationalisme arabe et islam politique.",
+          "Gerges estudia el enfrentamiento entre Nasser y Sayyid Qutb para explicar la rivalidad entre nacionalismo árabe e islam político.",
+          "格尔格斯通过纳赛尔与赛义德·库特布的冲突分析阿拉伯民族主义与政治伊斯兰的竞争。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL19741484W"
       },
       {
         "work": "The Middle East in International Relations: Power, Politics and Ideology",
         "author": "F. Halliday",
         "status": "recommended",
-        "locator": "Indicative reading · Strongly advised before the course · Halliday"
+        "locator": "Indicative reading · Strongly advised before the course · Halliday",
+        "brief": [
+          "يحلّل هاليداي علاقات الشرق الأوسط الدولية من خلال تفاعل قوة الدولة والأيديولوجيا والتدخل الخارجي.",
+          "Halliday analyses Middle Eastern international relations through state power, ideology and outside intervention.",
+          "Halliday analyse les relations internationales du Moyen-Orient à travers les États, les idéologies et les interventions extérieures.",
+          "Halliday analiza las relaciones internacionales de Oriente Medio a través del poder estatal, la ideología y la intervención exterior.",
+          "哈利迪从国家权力、意识形态和外部干预的互动分析中东国际关系。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3276632W"
       },
       {
         "work": "A Most Masculine State: Gender, Politics and Religion in Saudi Arabia",
         "author": "Madawi al-Rasheed",
         "status": "recommended",
-        "locator": "Indicative reading · Strongly advised before the course · al-Rasheed"
+        "locator": "Indicative reading · Strongly advised before the course · al-Rasheed",
+        "brief": [
+          "تدرس مضاوي الرشيد كيف شكّلت السياسة والدين وبناء الدولة أدوار النساء في السعودية.",
+          "Madawi al-Rasheed examines how politics, religion and state formation shaped women’s roles in Saudi Arabia.",
+          "Madawi al-Rasheed analyse le rôle de la politique, de la religion et de la formation de l’État dans la condition des Saoudiennes.",
+          "Madawi al-Rasheed analiza cómo la política, la religión y la formación estatal moldearon el papel de las mujeres saudíes.",
+          "马达维·拉希德探讨政治、宗教与国家建构如何塑造沙特女性的社会角色。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL21493746W"
       },
       {
         "work": "The Superpowers and the Middle East: Regional and International Politics",
         "author": "Fawaz A. Gerges",
         "status": "recommended",
-        "locator": "Indicative reading · Strongly advised before the course · Gerges"
+        "locator": "Indicative reading · Strongly advised before the course · Gerges",
+        "brief": [
+          "يبحث جرجس التفاعل بين التنافس الأمريكي السوفيتي في الشرق الأوسط وحسابات القوى الإقليمية.",
+          "Gerges examines how US–Soviet rivalry in the Middle East interacted with regional powers’ calculations.",
+          "Gerges étudie les interactions entre rivalité américano-soviétique et stratégies des puissances du Moyen-Orient.",
+          "Gerges analiza cómo la rivalidad entre Estados Unidos y la URSS interactuó con los cálculos de las potencias de Oriente Medio.",
+          "格尔格斯研究美苏在中东的竞争与地区大国利益考量之间的互动。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "International relations of the Middle East",
         "author": "Louise Fawcett",
         "status": "recommended",
-        "locator": "Indicative reading · Strongly advised before the course · Fawcett"
+        "locator": "Indicative reading · Strongly advised before the course · Fawcett",
+        "brief": [
+          "يجمع دراسات تربط التاريخ الدولي للشرق الأوسط بقضايا الأمن والاقتصاد والعلاقات الإقليمية.",
+          "Collects studies connecting the international history of the Middle East to security, economics and regional relations.",
+          "Réunit des études reliant l’histoire internationale du Moyen-Orient aux questions de sécurité, d’économie et de relations régionales.",
+          "Reúne estudios que vinculan la historia internacional de Oriente Medio con seguridad, economía y relaciones regionales.",
+          "汇集研究，将中东国际关系史与安全、经济及地区关系联系起来。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL18243898W"
       },
       {
         "work": "Over-stating the Arab State: politics and society in the Middle East",
         "author": "Nazih Ayubi",
         "status": "listed",
-        "locator": "Indicative reading · Course readings · Ayubi"
+        "locator": "Indicative reading · Course readings · Ayubi",
+        "brief": [
+          "يميّز نزيه الأيوبي بين قدرة الدولة العربية على الإكراه وقدرتها على إدارة المجتمع وتنفيذ السياسات.",
+          "Ayubi distinguishes Arab states’ coercive power from their capacity to govern society and implement policy.",
+          "Ayubi distingue le pouvoir de coercition des États arabes de leur capacité à gouverner et à appliquer les politiques publiques.",
+          "Ayubi distingue el poder coercitivo de los Estados árabes de su capacidad para gobernar y aplicar políticas.",
+          "阿尤比区分阿拉伯国家的强制力量与治理社会、执行政策的能力。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3531119W"
       },
       {
         "work": "The State in the Middle East and North Africa",
         "author": "Lisa Anderson",
         "status": "listed",
-        "locator": "Indicative reading · Course readings · Comparative Politics · October 1987"
+        "locator": "Indicative reading · Course readings · Comparative Politics · October 1987",
+        "brief": [
+          "تراجع ليزا أندرسون مناهج دراسة الدولة ونشأتها في الشرق الأوسط وشمال أفريقيا.",
+          "Lisa Anderson reviews approaches to studying the state and its formation in the Middle East and North Africa.",
+          "Lisa Anderson passe en revue les approches de l’État et de sa formation au Moyen-Orient et en Afrique du Nord.",
+          "Lisa Anderson revisa enfoques para estudiar el Estado y su formación en Oriente Medio y el norte de África.",
+          "丽莎·安德森评述研究中东与北非国家及其形成过程的不同方法。"
+        ],
+        "briefSource": "https://doi.org/10.2307/421917"
       },
       {
         "work": "The Foreign Policies of Middle East States",
         "author": "R. Hinnebusch & A. Ehteshami (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · Course readings · Hinnebusch & Ehteshami"
+        "locator": "Indicative reading · Course readings · Hinnebusch & Ehteshami",
+        "brief": [
+          "تقارن دراسات قطرية بين سياسات دول الشرق الأوسط الخارجية في ضوء محدّداتها الداخلية والإقليمية.",
+          "Country studies compare Middle Eastern foreign policies through their domestic and regional determinants.",
+          "Des études nationales comparent les politiques étrangères du Moyen-Orient selon leurs déterminants intérieurs et régionaux.",
+          "Estudios nacionales comparan las políticas exteriores de Oriente Medio según sus condicionantes internos y regionales.",
+          "通过国别研究比较国内和地区因素如何影响中东国家的外交政策。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL20324745W"
       },
       {
         "work": "The Foreign Policies of Arab States",
         "author": "B. Korany & A. Dessouki (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · Course readings · Korany & Dessouki"
+        "locator": "Indicative reading · Course readings · Korany & Dessouki",
+        "brief": [
+          "يقارن الكتاب صنع السياسة الخارجية في دول عربية تحت تأثير قيود داخلية وضغوط دولية.",
+          "Compares foreign policy making in Arab states under domestic constraints and international pressures.",
+          "Compare la formulation des politiques étrangères arabes face aux contraintes internes et aux pressions internationales.",
+          "Compara la formulación de políticas exteriores árabes bajo condicionantes internos y presiones internacionales.",
+          "比较阿拉伯国家在国内制约与国际压力下的外交决策。"
+        ],
+        "briefSource": "https://doi.org/10.5743/cairo/9789774163609.001.0001"
       },
       {
         "work": "Popular Politics in the Making of the Middle East",
         "author": "John Chalcraft",
         "status": "listed",
-        "locator": "Indicative reading · Course readings · Chalcraft"
+        "locator": "Indicative reading · Course readings · Chalcraft",
+        "brief": [
+          "يتتبع تشالكرافت دور الحركات الشعبية والاحتجاجات في تشكيل تاريخ الشرق الأوسط الحديث.",
+          "Chalcraft traces the role of popular movements and protest in shaping modern Middle Eastern history.",
+          "Chalcraft retrace le rôle des mouvements populaires et des protestations dans l’histoire moderne du Moyen-Orient.",
+          "Chalcraft rastrea el papel de los movimientos populares y las protestas en la historia moderna de Oriente Medio.",
+          "查尔克拉夫特追溯民众运动和抗议如何塑造现代中东历史。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL21121567W"
       },
       {
         "work": "Sectarianism in Iraq: Antagonistic Visions of Unity",
         "author": "Fanar Haddad",
         "status": "listed",
-        "locator": "Indicative reading · Course readings · Haddad"
+        "locator": "Indicative reading · Course readings · Haddad",
+        "brief": [
+          "يدرس فنار حدّاد كيف تتنافس تصوّرات الانتماء الوطني والطائفي في العراق.",
+          "Fanar Haddad examines competing visions of national and sectarian belonging in Iraq.",
+          "Fanar Haddad étudie les visions rivales de l’appartenance nationale et confessionnelle en Irak.",
+          "Fanar Haddad analiza visiones contrapuestas de pertenencia nacional y confesional en Irak.",
+          "法纳尔·哈达德分析伊拉克国家认同与教派归属观念的竞争。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL16163070W"
       },
       {
         "work": "Contending Visions of the Middle East: The History and Politics of Orientalism",
         "author": "Z. Lockman",
         "status": "listed",
-        "locator": "Indicative reading · Course readings · Lockman"
+        "locator": "Indicative reading · Course readings · Lockman",
+        "brief": [
+          "يتتبع لوكمان تاريخ الاستشراق وتفاعل دراسة الشرق الأوسط في الغرب مع السياسة والإمبراطوريات.",
+          "Lockman traces Orientalism and the interplay of Western scholarship on the Middle East with politics and empire.",
+          "Lockman retrace l’orientalisme et les rapports entre études occidentales du Moyen-Orient, politique et empires.",
+          "Lockman recorre el orientalismo y los vínculos entre estudios occidentales de Oriente Medio, política e imperios.",
+          "洛克曼追溯东方主义的历史，考察西方中东研究与政治和帝国的互动。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2931314W"
       }
     ]
   },
@@ -1290,43 +2306,99 @@
         "work": "Policing the Globe: Criminalization and crime control in international relations",
         "author": "P. Andreas & E. Nadelmann",
         "status": "listed",
-        "locator": "Indicative reading · Oxford University Press · 2006"
+        "locator": "Indicative reading · Oxford University Press · 2006",
+        "brief": [
+          "يتتبع الكتاب كيف أصبح تجريم بعض الأنشطة ومكافحتها موضوعاً للتعاون الدولي بين أجهزة الشرطة.",
+          "Traces how criminalisation and enforcement became subjects of international police cooperation.",
+          "Retrace la façon dont la criminalisation et la répression de certaines activités sont devenues des enjeux de coopération policière internationale.",
+          "Estudia cómo la criminalización y persecución de ciertas actividades se convirtieron en asuntos de cooperación policial internacional.",
+          "追溯将某些活动定为犯罪并予以查处如何成为国际警务合作的议题。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Police reform and the dismantling of legal estrangement",
         "author": "M. C. Bell",
         "status": "listed",
-        "locator": "Indicative reading · The Yale Law Journal 126(7) · 2017 · p. 2054"
+        "locator": "Indicative reading · The Yale Law Journal 126(7) · 2017 · p. 2054",
+        "brief": [
+          "تفسّر بيل اغتراب بعض المجتمعات عن القانون بالإقصاء البنيوي وتجارب التعامل مع الشرطة، وتناقش سبل الإصلاح.",
+          "Bell links legal estrangement to structural exclusion and experiences with police, exploring implications for reform.",
+          "Bell relie l’aliénation à l’égard du droit à l’exclusion structurelle et aux expériences policières et en tire des pistes de réforme.",
+          "Bell vincula el distanciamiento del derecho con la exclusión estructural y las experiencias policiales y plantea reformas.",
+          "贝尔将法律疏离与结构性排斥及民众接触警方的经历联系起来，并讨论改革方向。"
+        ],
+        "briefSource": "https://www.yalelawjournal.org/feature/police-reform-and-the-dismantling-of-legal-estrangement"
       },
       {
         "work": "The politics of the police",
         "author": "B. Bowling, R. Reiner & J.W. Sheptycki",
         "status": "listed",
-        "locator": "Indicative reading · Oxford University Press · 2019"
+        "locator": "Indicative reading · Oxford University Press · 2019",
+        "brief": [
+          "يبحث في دور الشرطة وسلطاتها ومساءلتها في المجتمع البريطاني.",
+          "Examines police roles, powers and accountability in British society.",
+          "Étudie les fonctions, les pouvoirs et la responsabilité de la police dans la société britannique.",
+          "Estudia las funciones, las facultades y la rendición de cuentas de la policía en la sociedad británica.",
+          "考察英国社会中警察的职责、权力和问责机制。"
+        ],
+        "briefSource": "https://doi.org/10.1093/he/9780198769255.001.0001"
       },
       {
         "work": "The Sage Handbook of Global Policing",
         "author": "B. Bradford, B. Jauregui, I. Loader & J. Steinberg (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · Sage · 2016"
+        "locator": "Indicative reading · Sage · 2016",
+        "brief": [
+          "يجمع الدليل دراسات مقارنة لمؤسسات الشرطة وممارساتها في سياقات وطنية وعابرة للحدود.",
+          "Collects comparative studies of policing institutions and practices in national and transnational settings.",
+          "Réunit des études comparatives sur les institutions et pratiques policières nationales et transnationales.",
+          "Reúne estudios comparados de instituciones y prácticas policiales nacionales y transnacionales.",
+          "汇集对各国及跨国警务机构和实践的比较研究。"
+        ],
+        "briefSource": "https://doi.org/10.4135/9781473957923"
       },
       {
         "work": "The Policing Web",
         "author": "J.-P. Brodeur",
         "status": "listed",
-        "locator": "Indicative reading · Oxford University Press · 2010"
+        "locator": "Indicative reading · Oxford University Press · 2010",
+        "brief": [
+          "يرسم برودور شبكة العلاقات بين أجهزة الشرطة العامة ومقدّمي الأمن الخاص وغيرهم من الفاعلين.",
+          "Brodeur maps relationships among public police, private security providers and other policing actors.",
+          "Brodeur étudie les liens entre police publique, sécurité privée et autres acteurs policiers.",
+          "Brodeur describe la red de vínculos entre policía pública, seguridad privada y otros actores policiales.",
+          "布罗德尔梳理公共警察、私人安保机构及其他警务参与者之间的关系。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL16919169W"
       },
       {
         "work": "Settling institutional uncertainty: Policing Chicago and New York, 1877–1923",
         "author": "J. Koehler & T. Cheng",
         "status": "listed",
-        "locator": "Indicative reading · Criminology 61(3) · 2023 · pp. 518–545"
+        "locator": "Indicative reading · Criminology 61(3) · 2023 · pp. 518–545",
+        "brief": [
+          "تقارن الدراسة تقارير شرطة شيكاغو ونيويورك بين 1877 و1923 لفهم كيفية تبرير دورها أمام الجمهور.",
+          "Compares Chicago and New York police reports from 1877 to 1923 to examine how departments justified their role.",
+          "Compare les rapports policiers de Chicago et de New York de 1877 à 1923 pour étudier comment les services justifiaient leur rôle.",
+          "Compara informes policiales de Chicago y Nueva York de 1877 a 1923 para estudiar cómo ambas instituciones justificaban su función.",
+          "比较1877至1923年芝加哥和纽约警察局的报告，研究它们如何说明自身职责的正当性。"
+        ],
+        "briefSource": "https://doi.org/10.1111/1745-9125.12337"
       },
       {
         "work": "Policing: Key Readings",
         "author": "T. Newburn (ed.)",
         "status": "listed",
-        "locator": "Indicative reading · Willan · 2004"
+        "locator": "Indicative reading · Willan · 2004",
+        "brief": [
+          "تجمع المختارات نصوصاً عن تاريخ الشرطة وثقافتها المهنية وعلاقاتها بالمجتمع.",
+          "Collects readings on police history, occupational culture and relations with communities.",
+          "Réunit des textes sur l’histoire de la police, sa culture professionnelle et ses rapports avec la population.",
+          "Reúne lecturas sobre historia policial, cultura profesional y relaciones con la comunidad.",
+          "选文探讨警察制度的历史、职业文化及其与社区的关系。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1347,43 +2419,99 @@
         "work": "The Politics of Policymaking",
         "author": "Arjen Boin & Martin Lodge",
         "status": "listed",
-        "locator": "Indicative reading · Boin & Lodge · 2024"
+        "locator": "Indicative reading · Boin & Lodge · 2024",
+        "brief": [
+          "يدرس كيف تشكّل المصالح المتنافسة والمؤسسات السياسية عملية صنع السياسات العامة.",
+          "Examines how competing interests and political institutions shape public policymaking.",
+          "Étudie comment les intérêts concurrents et les institutions politiques façonnent les politiques publiques.",
+          "Estudia cómo los intereses en pugna y las instituciones políticas configuran las políticas públicas.",
+          "考察利益竞争和政治制度如何影响公共政策的制定。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Public Policy",
         "author": "Christoph Knill & Jale Tosun",
         "status": "listed",
-        "locator": "Indicative reading · Macmillan · 2020"
+        "locator": "Indicative reading · Macmillan · 2020",
+        "brief": [
+          "يتتبع مسار السياسة العامة من تحديد المشكلة ووضعها على جدول الأعمال إلى التنفيذ والتقييم.",
+          "Follows public policy from problem definition and agenda setting through implementation and evaluation.",
+          "Suit les politiques publiques de la définition des problèmes et de la mise à l’agenda à l’application et à l’évaluation.",
+          "Sigue la política pública desde la definición del problema y la agenda hasta la ejecución y evaluación.",
+          "追踪公共政策从界定问题和设置议程到执行与评估的过程。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Handbook on Policy, Process and Governing",
         "author": "Hal Colebatch & Robert Hoppe",
         "status": "listed",
-        "locator": "Indicative reading · Edward Elgar · 2018"
+        "locator": "Indicative reading · Edward Elgar · 2018",
+        "brief": [
+          "تقارن فصول الدليل بين تصوّرات السياسة العامة بوصفها عملية تشارك فيها جهات متعددة في الحكم.",
+          "Compares approaches to policy as a process involving multiple actors in governing.",
+          "Compare différentes visions des politiques publiques comme processus associant de multiples acteurs de la gouvernance.",
+          "Compara enfoques de la política pública como proceso en el que participan múltiples actores de gobierno.",
+          "比较将公共政策视为多方参与治理过程的不同理论视角。"
+        ],
+        "briefSource": "https://doi.org/10.4337/9781784714871"
       },
       {
         "work": "Understanding Public Policy. Theories and Issues",
         "author": "P. Cairney",
         "status": "listed",
-        "locator": "Indicative reading · Palgrave · 2019"
+        "locator": "Indicative reading · Palgrave · 2019",
+        "brief": [
+          "يشرح كيرني نظريات تغيّر السياسات العامة ودور الأفكار والشبكات والمؤسسات في صنعها.",
+          "Cairney explains theories of policy change and the role of ideas, networks and institutions in policymaking.",
+          "Cairney présente les théories du changement des politiques publiques et le rôle des idées, réseaux et institutions.",
+          "Cairney explica las teorías del cambio de políticas y el papel de las ideas, redes e instituciones.",
+          "凯尔尼介绍政策变迁理论及观念、网络和制度在决策中的作用。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Policy Analysis for the Real World",
         "author": "B.W. Hogwood & A.L. Gunn",
         "status": "listed",
-        "locator": "Indicative reading · Oxford University Press · 1984"
+        "locator": "Indicative reading · Oxford University Press · 1984",
+        "brief": [
+          "يعرض خطوات تحليل بدائل السياسات واختيارها ومتابعة تنفيذها في ظل القيود العملية.",
+          "Outlines how analysts compare policy options, choose among them and monitor implementation under practical constraints.",
+          "Présente la comparaison et le choix des options de politique publique et le suivi de leur application sous contraintes réelles.",
+          "Expone cómo comparar y elegir opciones de política pública y supervisar su ejecución bajo restricciones prácticas.",
+          "介绍如何在现实约束下比较和选择政策方案并监督执行。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Agendas, Alternatives and Public Policies",
         "author": "J.W. Kingdon",
         "status": "listed",
-        "locator": "Indicative reading · 2nd ed. · HarperCollins · 1995"
+        "locator": "Indicative reading · 2nd ed. · HarperCollins · 1995",
+        "brief": [
+          "يشرح كينغدون كيف يتيح التقاء المشكلة والحل المقترح والظرف السياسي فرصة لتغيير السياسات.",
+          "Kingdon explains how problems, proposed solutions and politics converge to open a window for policy change.",
+          "Kingdon explique comment la rencontre des problèmes, des solutions et du contexte politique ouvre une fenêtre de changement.",
+          "Kingdon explica cómo la confluencia de problemas, soluciones propuestas y circunstancias políticas abre oportunidades de cambio.",
+          "金登解释问题、备选方案和政治形势如何汇合并开启政策变革的机会窗口。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "How to Do Public Policy",
         "author": "A. Hassel & K. Wegrich",
         "status": "listed",
-        "locator": "Indicative reading · Hassel & Wegrich · 2022"
+        "locator": "Indicative reading · Hassel & Wegrich · 2022",
+        "brief": [
+          "يقدّم إرشادات عملية لتعريف مشكلات السياسات وتصميم حلول قابلة للتنفيذ وكسب التأييد لها.",
+          "Offers practical guidance on defining policy problems, designing feasible solutions and building support.",
+          "Propose des méthodes pour définir les problèmes publics, concevoir des solutions réalisables et mobiliser des soutiens.",
+          "Ofrece orientación para definir problemas públicos, diseñar soluciones viables y conseguir apoyos.",
+          "提供界定公共问题、设计可行方案和争取支持的实用方法。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1404,13 +2532,29 @@
         "work": "A History of Modern Africa",
         "author": "R.J. Reid",
         "status": "listed",
-        "locator": "Indicative reading · General overview · 2009"
+        "locator": "Indicative reading · General overview · 2009",
+        "brief": [
+          "يتتبع ريد التحولات السياسية والاجتماعية في أفريقيا الحديثة عبر الاستعمار والاستقلال وما تلاهما.",
+          "Reid traces political and social change in modern Africa through colonialism, independence and its aftermath.",
+          "Reid retrace les transformations politiques et sociales de l’Afrique moderne, de la colonisation aux lendemains des indépendances.",
+          "Reid estudia los cambios políticos y sociales de África moderna durante la colonización, la independencia y sus secuelas.",
+          "里德追溯非洲在殖民统治、独立及独立之后的政治和社会变迁。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3012441W"
       },
       {
         "work": "Africans: The History of a Continent",
         "author": "J. Iliffe",
         "status": "listed",
-        "locator": "Indicative reading · General overview · 1995"
+        "locator": "Indicative reading · General overview · 1995",
+        "brief": [
+          "يقرأ إليف تاريخ أفريقيا على المدى الطويل من خلال تفاعل السكان والبيئة والاستيطان.",
+          "Iliffe interprets Africa’s long history through interactions among population, environment and settlement.",
+          "Iliffe interprète l’histoire africaine sur la longue durée à travers population, milieu et peuplement.",
+          "Iliffe interpreta la historia africana de larga duración mediante la interacción de población, ambiente y asentamiento.",
+          "伊利夫从人口、环境与定居之间的互动解读非洲的长时段历史。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1432,25 +2576,57 @@
         "work": "The Industrious Revolution: consumer behaviour and the household economy, 1650 to the present",
         "author": "Jan de Vries",
         "status": "listed",
-        "locator": "Indicative reading · Cambridge University Press · 2008"
+        "locator": "Indicative reading · Cambridge University Press · 2008",
+        "brief": [
+          "يربط دي فريس اتساع الرغبة في شراء السلع منذ القرن السابع عشر بإعادة الأسر توزيع وقتها بين العمل والاستهلاك.",
+          "De Vries links growing demand for goods since the seventeenth century to households’ changing allocation of time to work and consumption.",
+          "De Vries relie la demande croissante de biens depuis le XVIIe siècle à la répartition du temps familial entre travail et consommation.",
+          "De Vries vincula el aumento de la demanda de bienes desde el siglo XVII con el reparto del tiempo familiar entre trabajo y consumo.",
+          "德弗里斯将17世纪以来商品需求的增长与家庭在劳动和消费之间重新分配时间联系起来。"
+        ],
+        "briefSource": "https://doi.org/10.1017/CBO9780511818196"
       },
       {
         "work": "Food, energy and the creation of industriousness",
         "author": "Craig Muldrew",
         "status": "listed",
-        "locator": "Indicative reading · Cambridge University Press · 2011"
+        "locator": "Indicative reading · Cambridge University Press · 2011",
+        "brief": [
+          "يبحث مولدرو في غذاء العمال الإنجليز والطاقة المتاحة لهم وعلاقتهما بقدرتهم على العمل قبل التصنيع.",
+          "Muldrew examines English labourers’ diets, caloric intake and capacity for work before industrialisation.",
+          "Muldrew étudie l’alimentation, l’apport calorique et la capacité de travail des ouvriers anglais avant l’industrialisation.",
+          "Muldrew examina la alimentación, la ingesta calórica y la capacidad laboral de los trabajadores ingleses antes de la industrialización.",
+          "马尔德鲁考察工业化前英格兰劳动者的饮食、热量摄入与劳动能力。"
+        ],
+        "briefSource": "https://doi.org/10.1017/CBO9780511933905"
       },
       {
         "work": "Childhood and Child Labour in the British Industrial Revolution",
         "author": "Jane Humphries",
         "status": "listed",
-        "locator": "Indicative reading · Cambridge University Press · 2010"
+        "locator": "Indicative reading · Cambridge University Press · 2010",
+        "brief": [
+          "تستخدم همفريز سيراً ذاتية لعمال بريطانيين لدراسة الطفولة والعمل المبكر خلال الثورة الصناعية.",
+          "Humphries uses British workers’ autobiographies to study childhood and early employment during the Industrial Revolution.",
+          "Humphries étudie l’enfance et le travail précoce pendant la révolution industrielle à partir d’autobiographies ouvrières britanniques.",
+          "Humphries estudia la infancia y el trabajo temprano durante la Revolución Industrial mediante autobiografías de trabajadores británicos.",
+          "汉弗莱斯利用英国工人自传研究工业革命期间的童年经历和童工现象。"
+        ],
+        "briefSource": "https://doi.org/10.1017/cbo9780511780455"
       },
       {
         "work": "Family standards of living over the long-run, England 1280-1850",
         "author": "Sara Horrell, Jane Humphries & Jacob Weisdorf",
         "status": "listed",
-        "locator": "Indicative reading · Past and Present · 2019"
+        "locator": "Indicative reading · Past and Present · 2019",
+        "brief": [
+          "تقارن الدراسة أجور الرجال والنساء والأطفال بتكاليف المعيشة لتقدير رفاه الأسر الإنجليزية بين 1280 و1850.",
+          "Compares men’s, women’s and children’s wages with living costs to estimate family welfare in England from 1280 to 1850.",
+          "Compare les salaires des hommes, des femmes et des enfants au coût de la vie pour estimer le bien-être familial en Angleterre de 1280 à 1850.",
+          "Compara salarios de hombres, mujeres y niños con el coste de vida para estimar el bienestar familiar en Inglaterra entre 1280 y 1850.",
+          "通过比较男女及儿童工资与生活成本，估算1280至1850年英格兰家庭的生活水平。"
+        ],
+        "briefSource": "https://doi.org/10.1093/pastj/gtaa005"
       }
     ]
   },
@@ -1471,25 +2647,57 @@
         "work": "History in Practice",
         "author": "L. Jordanova",
         "status": "listed",
-        "locator": "Indicative reading · Jordanova · 2000"
+        "locator": "Indicative reading · Jordanova · 2000",
+        "brief": [
+          "تبحث جوردانوفا كيف يختار المؤرخون أسئلتهم ويقرؤون الأدلة ويعرضون الماضي للجمهور.",
+          "Jordanova examines how historians select questions, interpret evidence and present the past to the public.",
+          "Jordanova étudie comment les historiens choisissent leurs questions, interprètent les sources et présentent le passé au public.",
+          "Jordanova analiza cómo los historiadores eligen preguntas, interpretan fuentes y presentan el pasado al público.",
+          "约尔丹诺娃探讨历史学家如何选择问题、解读史料并向公众呈现过去。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL2005825W"
       },
       {
         "work": "Making History Count",
         "author": "C.H. Feinstein & M. Thomas",
         "status": "listed",
-        "locator": "Indicative reading · Feinstein & Thomas · 2002"
+        "locator": "Indicative reading · Feinstein & Thomas · 2002",
+        "brief": [
+          "يعرّف المؤرخين بأساليب وصف البيانات واختبار الفرضيات وتحليل العلاقات الإحصائية بأمثلة تاريخية.",
+          "Introduces historians to descriptive statistics, hypothesis testing and statistical relationships through historical examples.",
+          "Initie les historiens aux statistiques descriptives, aux tests d’hypothèses et aux relations statistiques par des exemples historiques.",
+          "Introduce a los historiadores en la estadística descriptiva, las pruebas de hipótesis y las relaciones estadísticas mediante ejemplos históricos.",
+          "运用历史案例向历史学者介绍描述统计、假设检验和统计关系分析。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "History by Numbers",
         "author": "P. Hudson",
         "status": "listed",
-        "locator": "Indicative reading · Hudson · 2000"
+        "locator": "Indicative reading · Hudson · 2000",
+        "brief": [
+          "تشرح هدسون كيفية بناء بيانات رقمية من المصادر التاريخية وتقييم ما يمكن استنتاجه منها.",
+          "Hudson explains how to construct numerical data from historical sources and assess what they can establish.",
+          "Hudson explique comment tirer des données chiffrées des sources historiques et évaluer ce qu’elles permettent de conclure.",
+          "Hudson explica cómo obtener datos numéricos de fuentes históricas y evaluar qué se puede deducir de ellos.",
+          "哈德森介绍如何从史料构建数值数据并评估其可支持的结论。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Collider Bias in Economic History Research",
         "author": "E.B. Schneider",
         "status": "listed",
-        "locator": "Indicative reading · Explorations in Economic History · 2020"
+        "locator": "Indicative reading · Explorations in Economic History · 2020",
+        "brief": [
+          "يبيّن كيف قد ينشأ ارتباط زائف في البيانات التاريخية عند اختيار العينة وفق نتيجة مشتركة لعاملين.",
+          "Shows how selecting historical observations on a common effect of two factors can create a spurious association.",
+          "Montre comment sélectionner des observations historiques selon l’effet commun de deux facteurs peut créer une corrélation artificielle.",
+          "Explica cómo seleccionar observaciones históricas según el efecto común de dos factores puede crear una asociación espuria.",
+          "说明按两个因素的共同结果筛选历史样本如何产生虚假关联。"
+        ],
+        "briefSource": "https://doi.org/10.1016/j.eeh.2020.101356"
       }
     ]
   },
@@ -1510,25 +2718,57 @@
         "work": "An Economic History of India",
         "author": "Bishnupriya Gupta",
         "status": "listed",
-        "locator": "Indicative reading · 1 · 2025"
+        "locator": "Indicative reading · 1 · 2025",
+        "brief": [
+          "تتبع غوبتا مسار الاقتصاد الهندي وتبحث أسباب التحولات في الإنتاج والتجارة ومستويات المعيشة.",
+          "Gupta traces India’s economic trajectory, examining changes in production, trade and living standards.",
+          "Gupta retrace la trajectoire économique indienne à travers l’évolution de la production, du commerce et des niveaux de vie.",
+          "Gupta recorre la trayectoria económica de la India y examina cambios en producción, comercio y niveles de vida.",
+          "古普塔追溯印度经济的发展历程，考察生产、贸易和生活水平的变化。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "The Economy of Modern India",
         "author": "B.R. Tomlinson",
         "status": "listed",
-        "locator": "Indicative reading · 2 · 2013"
+        "locator": "Indicative reading · 2 · 2013",
+        "brief": [
+          "يحلّل توملينسون تطوّر الاقتصاد الهندي عبر الانتقال من الحكم الاستعماري إلى الاستقلال وسياسات التنمية.",
+          "Tomlinson examines India’s economy through the transition from colonial rule to independence and national development policies.",
+          "Tomlinson étudie l’économie indienne du régime colonial à l’indépendance et aux politiques nationales de développement.",
+          "Tomlinson examina la economía india desde el dominio colonial hasta la independencia y las políticas nacionales de desarrollo.",
+          "汤姆林森考察印度从殖民统治到独立及推行国家发展政策期间的经济变迁。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL4300836W"
       },
       {
         "work": "The Economic History of India",
         "author": "Tirthankar Roy",
         "status": "listed",
-        "locator": "Indicative reading · 3 · 2020"
+        "locator": "Indicative reading · 3 · 2020",
+        "brief": [
+          "يدرس روي الزراعة والصناعة والأسواق والعمل في الهند في ظل الحكم البريطاني.",
+          "Roy examines agriculture, industry, markets and labour in India under British rule.",
+          "Roy étudie l’agriculture, l’industrie, les marchés et le travail en Inde sous domination britannique.",
+          "Roy analiza la agricultura, la industria, los mercados y el trabajo en la India bajo dominio británico.",
+          "罗伊考察英属印度的农业、工业、市场和劳动状况。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "A New Economic History of Colonial India",
         "author": "Latika Chaudhary et al. (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · 4 · 2016"
+        "locator": "Indicative reading · 4 · 2016",
+        "brief": [
+          "تعيد الدراسات تقييم أثر المؤسسات الاستعمارية في اقتصاد الهند باستخدام بيانات تاريخية وأساليب كمية.",
+          "The studies reassess colonial institutions’ impact on India’s economy using historical data and quantitative methods.",
+          "Les études réévaluent l’effet des institutions coloniales sur l’économie indienne à partir de données historiques et de méthodes quantitatives.",
+          "Los estudios reevalúan el impacto de las instituciones coloniales en la economía india mediante datos históricos y métodos cuantitativos.",
+          "各篇研究运用历史数据和定量方法重新评估殖民制度对印度经济的影响。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1550,25 +2790,57 @@
         "work": "Advances in International Environmental Politics",
         "author": "M.M. Betsill, K. Hochstetler & D. Stevis (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · 2nd ed. · Palgrave Macmillan · 2014"
+        "locator": "Indicative reading · 2nd ed. · Palgrave Macmillan · 2014",
+        "brief": [
+          "تستعرض الفصول مناهج دراسة التعاون البيئي الدولي ودور الدول والمنظمات والجهات غير الحكومية فيه.",
+          "Surveys approaches to international environmental cooperation and the roles of states, organisations and non-state actors.",
+          "Présente les approches de la coopération environnementale internationale et le rôle des États, organisations et acteurs non étatiques.",
+          "Revisa enfoques sobre cooperación ambiental internacional y el papel de Estados, organizaciones y actores no estatales.",
+          "综述国际环境合作的研究方法及国家、组织和非国家行为体的作用。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL20681548W"
       },
       {
         "work": "Earth System Governance: World Politics in the Anthropocene",
         "author": "F. Biermann",
         "status": "listed",
-        "locator": "Indicative reading · MIT Press · 2014"
+        "locator": "Indicative reading · MIT Press · 2014",
+        "brief": [
+          "يبحث بيرمان كيف يمكن إعادة تنظيم المؤسسات الدولية لمواجهة التغيرات التي يحدثها البشر في نظام الأرض.",
+          "Biermann asks how international institutions could be reorganised to address human-driven changes to the Earth system.",
+          "Biermann étudie comment réorganiser les institutions internationales face aux transformations humaines du système Terre.",
+          "Biermann estudia cómo reorganizar las instituciones internacionales ante los cambios del sistema terrestre provocados por los seres humanos.",
+          "比尔曼探讨如何重组国际机构以应对人类活动引起的地球系统变化。"
+        ],
+        "briefSource": "https://mitpress.mit.edu/9780262526692/earth-system-governance/"
       },
       {
         "work": "The Origins of the Syrian Conflict: Climate Change and Human Security",
         "author": "M. Daoudy",
         "status": "listed",
-        "locator": "Indicative reading · Cambridge University Press · 2020"
+        "locator": "Indicative reading · Cambridge University Press · 2020",
+        "brief": [
+          "تفحص مروى الداودي رواية ربط الجفاف بالنزاع السوري في ضوء سياسات الزراعة والمياه والأمن الإنساني.",
+          "Marwa Daoudy tests claims linking drought to the Syrian conflict against evidence on agriculture, water policy and human security.",
+          "Marwa Daoudy évalue le lien avancé entre sécheresse et conflit syrien au regard des politiques agricoles, de l’eau et de la sécurité humaine.",
+          "Marwa Daoudy evalúa la supuesta relación entre sequía y conflicto sirio a la luz de la política agraria, el agua y la seguridad humana.",
+          "玛尔娃·达乌迪结合农业、水资源政策与人类安全证据，检验干旱与叙利亚冲突之间的关联。"
+        ],
+        "briefSource": "https://doi.org/10.1017/9781108567053"
       },
       {
         "work": "Great Powers, Climate Change and Global Environmental Responsibilities",
         "author": "R. Falkner & B. Buzan (eds.)",
         "status": "listed",
-        "locator": "Indicative reading · Oxford University Press · 2022"
+        "locator": "Indicative reading · Oxford University Press · 2022",
+        "brief": [
+          "تبحث الفصول ما إذا كانت مكانة القوى الكبرى تترتب عليها مسؤوليات خاصة تجاه المناخ والبيئة العالمية.",
+          "Asks whether great power status entails special responsibilities for climate change and the global environment.",
+          "Examine si le statut de grande puissance implique des responsabilités particulières envers le climat et l’environnement mondial.",
+          "Estudia si la condición de gran potencia conlleva responsabilidades especiales ante el cambio climático y el medio ambiente mundial.",
+          "探讨大国地位是否意味着对气候变化与全球环境承担特殊责任。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1589,25 +2861,57 @@
         "work": "The Media is the Measure: Technical Change and Employment, 1909–49",
         "author": "M. Alexopoulos & J.S. Cohen",
         "status": "listed",
-        "locator": "Indicative reading · 2016 · pp. 792–810"
+        "locator": "Indicative reading · 2016 · pp. 792–810",
+        "brief": [
+          "تستخدم الدراسة التغطية الصحفية للابتكارات لقياس التغير التقني ودراسة علاقته بالتوظيف بين 1909 و1949.",
+          "Uses press coverage of innovations to measure technological change and study its relationship to employment from 1909 to 1949.",
+          "Utilise la presse sur les innovations pour mesurer le changement technique et étudier ses liens avec l’emploi de 1909 à 1949.",
+          "Utiliza la cobertura periodística de innovaciones para medir el cambio tecnológico y su relación con el empleo de 1909 a 1949.",
+          "利用媒体对创新的报道衡量技术变迁，研究其与1909至1949年就业的关系。"
+        ],
+        "briefSource": "https://doi.org/10.1162/rest_a_00588"
       },
       {
         "work": "Measuring Economic Policy Uncertainty",
         "author": "S.R. Baker, N. Bloom & S.J. Davis",
         "status": "listed",
-        "locator": "Indicative reading · Quarterly Journal of Economics 131 · 2016 · pp. 1593–1636"
+        "locator": "Indicative reading · Quarterly Journal of Economics 131 · 2016 · pp. 1593–1636",
+        "brief": [
+          "يبني الباحثون مؤشراً لعدم اليقين بشأن السياسات الاقتصادية من تكرار الإشارات إليها في الصحف.",
+          "Constructs an index of economic policy uncertainty from the frequency of relevant newspaper coverage.",
+          "Construit un indice d’incertitude des politiques économiques à partir de la fréquence des articles de presse pertinents.",
+          "Construye un índice de incertidumbre sobre política económica a partir de la frecuencia de la cobertura periodística pertinente.",
+          "根据报纸中相关报道的频率构建经济政策不确定性指数。"
+        ],
+        "briefSource": "https://doi.org/10.1093/qje/qjw024"
       },
       {
         "work": "Nominal Wage Stickiness and Aggregate Supply in the Great Depression",
         "author": "B.S. Bernanke & K. Carey",
         "status": "listed",
-        "locator": "Indicative reading · Quarterly Journal of Economics 111 · 1996 · pp. 853–883"
+        "locator": "Indicative reading · Quarterly Journal of Economics 111 · 1996 · pp. 853–883",
+        "brief": [
+          "يقارن برنانكي وكاري بيانات دولية لدراسة علاقة بطء تكيّف الأجور الاسمية بانخفاض الإنتاج خلال الكساد الكبير.",
+          "Bernanke and Carey compare countries to study how slow nominal wage adjustment related to falling output during the Great Depression.",
+          "Bernanke et Carey comparent plusieurs pays pour relier la rigidité des salaires nominaux à la baisse de production durant la Grande Dépression.",
+          "Bernanke y Carey comparan países para estudiar la relación entre rigidez salarial nominal y caída de la producción durante la Gran Depresión.",
+          "伯南克和凯里通过跨国比较研究大萧条期间名义工资调整迟缓与产出下降的关系。"
+        ],
+        "briefSource": "https://doi.org/10.2307/2946674"
       },
       {
         "work": "Discretionary Tax Changes and the Macroeconomy: New Narrative Evidence from the United Kingdom",
         "author": "J. Cloyne",
         "status": "listed",
-        "locator": "Indicative reading · American Economic Review 103 · 2013 · pp. 1507–1528"
+        "locator": "Indicative reading · American Economic Review 103 · 2013 · pp. 1507–1528",
+        "brief": [
+          "يستعين كلوين بوثائق السياسة الضريبية البريطانية لعزل تغيّرات الضرائب المستقلة عن الدورة الاقتصادية وتقدير أثرها في الناتج.",
+          "Cloyne uses UK policy records to isolate tax changes unrelated to the economic cycle and estimate their effect on output.",
+          "Cloyne utilise les archives fiscales britanniques pour isoler les changements indépendants du cycle économique et estimer leur effet sur la production.",
+          "Cloyne usa documentos fiscales británicos para aislar cambios tributarios ajenos al ciclo económico y estimar su efecto en la producción.",
+          "克洛因利用英国政策档案识别独立于经济周期的税收变化，估算其对产出的影响。"
+        ],
+        "briefSource": "https://doi.org/10.1257/aer.103.4.1507"
       }
     ]
   },
@@ -1628,7 +2932,15 @@
         "work": "World Politics: Interests, Interactions, and Institutions",
         "author": "Jeffry A. Frieden, David A. Lake & Kenneth A. Schultz",
         "status": "required",
-        "locator": "Prescribed Texts · International Student 5th ed. · W.W. Norton & Company · 2022"
+        "locator": "Prescribed Texts · International Student 5th ed. · W.W. Norton & Company · 2022",
+        "brief": [
+          "يفسّر الكتاب التعاون والنزاع في السياسة العالمية من خلال مصالح الأطراف وتفاعلاتها والمؤسسات التي تنظّمها.",
+          "Explains cooperation and conflict in world politics through actors’ interests, interactions and governing institutions.",
+          "Explique coopération et conflit en politique mondiale par les intérêts des acteurs, leurs interactions et les institutions qui les encadrent.",
+          "Explica cooperación y conflicto en la política mundial mediante los intereses de los actores, sus interacciones y las instituciones que los regulan.",
+          "从行为体的利益、相互作用及相关制度解释世界政治中的合作与冲突。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1649,7 +2961,15 @@
         "work": "Issues of International Political Economy",
         "author": "Mark Hallerberg, Jeffrey Kucik & Bumba Mukherjee",
         "status": "required",
-        "locator": "Prescribed Texts · Oxford University Press · 2019"
+        "locator": "Prescribed Texts · Oxford University Press · 2019",
+        "brief": [
+          "يحلّل كيف تشكّل المصالح السياسية والاقتصادية القرارات المتصلة بالتجارة والتمويل الدوليين.",
+          "Analyses how political and economic interests shape decisions on international trade and finance.",
+          "Analyse comment les intérêts politiques et économiques orientent les décisions en matière de commerce et de finance internationale.",
+          "Analiza cómo los intereses políticos y económicos orientan las decisiones sobre comercio y finanzas internacionales.",
+          "分析政治和经济利益如何影响国际贸易与金融决策。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1671,7 +2991,15 @@
         "work": "International Organizations: Politics, Law, Practice",
         "author": "Ian Hurd",
         "status": "required",
-        "locator": "Prescribed Texts · 3rd ed. · Cambridge University Press · 2018"
+        "locator": "Prescribed Texts · 3rd ed. · Cambridge University Press · 2018",
+        "brief": [
+          "يدرس هيرد كيف تعمل المنظمات الدولية من خلال قواعدها القانونية وممارساتها وعلاقات القوة بين أعضائها.",
+          "Hurd examines how international organisations operate through legal rules, practice and power relations among members.",
+          "Hurd analyse les organisations internationales à travers leurs règles juridiques, leurs pratiques et les rapports de force entre membres.",
+          "Hurd estudia las organizaciones internacionales mediante sus normas jurídicas, prácticas y relaciones de poder entre miembros.",
+          "赫德从法律规则、实际运作和成员间的权力关系考察国际组织。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL21061619W"
       }
     ]
   },
@@ -1691,13 +3019,29 @@
         "work": "Linear Algebra",
         "author": "David Lay",
         "status": "required",
-        "locator": "Prescribed Texts · 4th ed. or later"
+        "locator": "Prescribed Texts · 4th ed. or later",
+        "brief": [
+          "ينطلق لاي من أنظمة المعادلات لشرح المصفوفات والتحويلات الخطية والفضاءات المتجهية والقيم الذاتية.",
+          "Lay starts with systems of equations to introduce matrices, linear transformations, vector spaces and eigenvalues.",
+          "Lay part des systèmes d’équations pour présenter matrices, transformations linéaires, espaces vectoriels et valeurs propres.",
+          "Lay parte de los sistemas de ecuaciones para introducir matrices, transformaciones lineales, espacios vectoriales y valores propios.",
+          "莱从方程组入手介绍矩阵、线性变换、向量空间和特征值。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Essential Calculus",
         "author": "James Stewart",
         "status": "required",
-        "locator": "Prescribed Texts · 2nd ed."
+        "locator": "Prescribed Texts · 2nd ed.",
+        "brief": [
+          "يعرض ستيوارت مفاهيم النهايات والتفاضل والتكامل وتطبيقاتها في مسائل التغيّر والتراكم.",
+          "Stewart introduces limits, differentiation and integration through problems of change and accumulation.",
+          "Stewart présente limites, dérivation et intégration à travers des problèmes de variation et d’accumulation.",
+          "Stewart presenta límites, derivación e integración mediante problemas de cambio y acumulación.",
+          "斯图尔特通过变化与累积问题介绍极限、微分和积分。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1717,13 +3061,29 @@
         "work": "Linear Algebra",
         "author": "David Lay",
         "status": "required",
-        "locator": "Prescribed Texts · 3rd ed. or later"
+        "locator": "Prescribed Texts · 3rd ed. or later",
+        "brief": [
+          "ينطلق لاي من أنظمة المعادلات لشرح المصفوفات والتحويلات الخطية والفضاءات المتجهية والقيم الذاتية.",
+          "Lay starts with systems of equations to introduce matrices, linear transformations, vector spaces and eigenvalues.",
+          "Lay part des systèmes d’équations pour présenter matrices, transformations linéaires, espaces vectoriels et valeurs propres.",
+          "Lay parte de los sistemas de ecuaciones para introducir matrices, transformaciones lineales, espacios vectoriales y valores propios.",
+          "莱从方程组入手介绍矩阵、线性变换、向量空间和特征值。"
+        ],
+        "briefKind": "scope"
       },
       {
         "work": "Essential Calculus",
         "author": "James Stewart",
         "status": "required",
-        "locator": "Prescribed Texts · 2nd ed."
+        "locator": "Prescribed Texts · 2nd ed.",
+        "brief": [
+          "يعرض ستيوارت مفاهيم النهايات والتفاضل والتكامل وتطبيقاتها في مسائل التغيّر والتراكم.",
+          "Stewart introduces limits, differentiation and integration through problems of change and accumulation.",
+          "Stewart présente limites, dérivation et intégration à travers des problèmes de variation et d’accumulation.",
+          "Stewart presenta límites, derivación e integración mediante problemas de cambio y acumulación.",
+          "斯图尔特通过变化与累积问题介绍极限、微分和积分。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1744,7 +3104,15 @@
         "work": "Haskell: The Craft of Functional Programming",
         "author": "Simon Thompson",
         "status": "required",
-        "locator": "Prescribed Texts · 3rd ed. · Addison Wesley · 2011"
+        "locator": "Prescribed Texts · 3rd ed. · Addison Wesley · 2011",
+        "brief": [
+          "يعلّم تومبسون تصميم البرامج بلغة هاسكل عبر الدوال والأنواع والاستدعاء الذاتي ومعالجة القوائم.",
+          "Thompson teaches Haskell program design through functions, types, recursion and list processing.",
+          "Thompson enseigne la programmation en Haskell par les fonctions, les types, la récursivité et le traitement des listes.",
+          "Thompson enseña a diseñar programas en Haskell mediante funciones, tipos, recursión y procesamiento de listas.",
+          "汤普森通过函数、类型、递归和列表处理讲授哈斯克尔语言程序设计。"
+        ],
+        "briefKind": "scope"
       }
     ]
   },
@@ -1766,13 +3134,29 @@
         "author": "Allan Downey",
         "status": "recommended",
         "locator": "Preliminary Reading · We recommend · 2nd ed. · O’Reilly · 2015",
-        "isbn": "9781491939369"
+        "isbn": "9781491939369",
+        "brief": [
+          "يستخدم داوني لغة بايثون لتعليم تفكيك المشكلات وكتابة الدوال واختبار البرامج وتصحيحها.",
+          "Downey uses Python to teach problem decomposition, function design, testing and debugging.",
+          "Downey utilise Python pour enseigner la décomposition des problèmes, la conception de fonctions, les tests et le débogage.",
+          "Downey usa Python para enseñar a descomponer problemas, diseñar funciones, probar programas y depurarlos.",
+          "唐尼以Python讲授问题分解、函数设计、程序测试与调试。"
+        ],
+        "briefSource": "https://greenteapress.com/wp/think-python-2e/"
       },
       {
         "work": "Introduction to Scientific Programming with Python",
         "author": "Joakim Sundnes",
         "status": "recommended",
-        "locator": "Preliminary Reading · We recommend · Springer · 2020"
+        "locator": "Preliminary Reading · We recommend · Springer · 2020",
+        "brief": [
+          "يشرح سوندنس توظيف بايثون والمصفوفات العددية والرسم البياني لحل مسائل علمية.",
+          "Sundnes introduces scientific problem solving with Python, numerical arrays and plotting.",
+          "Sundnes initie à la résolution de problèmes scientifiques avec Python, les tableaux numériques et les graphiques.",
+          "Sundnes introduce la resolución de problemas científicos con Python, arreglos numéricos y gráficos.",
+          "松德内斯介绍如何使用Python、数值数组和绘图解决科学问题。"
+        ],
+        "briefSource": "https://doi.org/10.1007/978-3-030-50356-7"
       }
     ]
   },
@@ -1792,13 +3176,29 @@
         "work": "Elementary Linear Algebra: Applications Version",
         "author": "Anton & Rorres",
         "status": "required",
-        "locator": "Prescribed Texts · Applications Version"
+        "locator": "Prescribed Texts · Applications Version",
+        "brief": [
+          "يربط أنطون وروريس حل المعادلات ونظرية المصفوفات بتطبيقات عملية للجبر الخطي.",
+          "Anton and Rorres connect equation solving and matrix theory with practical applications of linear algebra.",
+          "Anton et Rorres relient résolution d’équations et théorie des matrices aux applications pratiques de l’algèbre linéaire.",
+          "Anton y Rorres vinculan la resolución de ecuaciones y la teoría de matrices con aplicaciones prácticas del álgebra lineal.",
+          "安东和罗里斯将方程求解与矩阵理论联系到线性代数的实际应用。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL485862W"
       },
       {
         "work": "Calculus",
         "author": "Spivak",
         "status": "required",
-        "locator": "Prescribed Texts · Spivak"
+        "locator": "Prescribed Texts · Spivak",
+        "brief": [
+          "يبني سبيفاك حساب التفاضل والتكامل على تعريفات دقيقة وبراهين للنهايات والاستمرارية والاشتقاق.",
+          "Spivak develops calculus through precise definitions and proofs about limits, continuity and differentiation.",
+          "Spivak construit le calcul infinitésimal à partir de définitions précises et de démonstrations sur les limites, la continuité et la dérivation.",
+          "Spivak desarrolla el cálculo mediante definiciones rigurosas y demostraciones sobre límites, continuidad y derivación.",
+          "斯皮瓦克通过极限、连续性和微分的严格定义与证明讲解微积分。"
+        ],
+        "briefSource": "https://openlibrary.org/works/OL3169378W"
       }
     ]
   },
@@ -1818,7 +3218,15 @@
         "work": "Linear Algebra Done Right",
         "author": "Sheldon Axler",
         "status": "required",
-        "locator": "Prescribed Texts · 3rd ed."
+        "locator": "Prescribed Texts · 3rd ed.",
+        "brief": [
+          "يقدّم أكسلر الفضاءات المتجهية والمؤثرات الخطية ويطوّر نظرية القيم الذاتية قبل تناول المحدّدات.",
+          "Axler introduces vector spaces and linear operators, developing eigenvalue theory before determinants.",
+          "Axler présente espaces vectoriels et opérateurs linéaires et développe la théorie des valeurs propres avant les déterminants.",
+          "Axler presenta espacios vectoriales y operadores lineales y desarrolla la teoría de valores propios antes de los determinantes.",
+          "阿克斯勒介绍向量空间和线性算子，先讲特征值理论再讨论行列式。"
+        ],
+        "briefSource": "https://doi.org/10.1007/978-3-319-11080-6"
       }
     ]
   }
