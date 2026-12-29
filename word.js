@@ -2,6 +2,7 @@ import { messages as citations } from "./ui-locales/citations.js";
 import { messages as library } from "./ui-locales/library.js";
 import { languages, messages } from "./ui-locales/word.js";
 import { readLibrary } from "./library-store.js";
+import { initDocumentTools } from "./refresh-panel.js";
 import {
   projectsFromLibrary,
   fileProjects,
@@ -39,6 +40,7 @@ function displayLanguage(lang) {
   el("language").setAttribute("aria-label", t("language"));
   for (const element of document.querySelectorAll("[data-label]"))
     element.textContent = t(element.dataset.label);
+  documents.translate();
   el("instructions").href =
     "https://github.com/eisaShamsi/eArchive/blob/main/docs/word." +
     (doc.lang === "ar" ? "ar" : "en") +
@@ -74,6 +76,7 @@ function labelFor(row) {
 }
 function projectChanged() {
   rows = projects[el("project").selectedIndex]?.rows || [];
+  documents.setProject(rows, projects[el("project").selectedIndex]?.name);
   selected.clear();
   el("search").value = "";
   limit = 40;
@@ -233,6 +236,7 @@ function failure() {
   updateButtons();
 }
 function prepare() {
+  documents.resetExport();
   const id = ++revision;
   clearTimeout(timer);
   lines = [];
@@ -348,6 +352,15 @@ try {
 } catch {
   /* Word may block storage. */
 }
+const documents = initDocumentTools({
+  t,
+  selection: () => ({
+    rows: Array.from(selected.keys()),
+    marks: Array.from(selected.values()),
+    style: el("style").value,
+    lang: el("language").value,
+  }),
+});
 displayLanguage(manual ? preferred : saved);
 if (hostMode) {
   const timeout = setTimeout(() => {

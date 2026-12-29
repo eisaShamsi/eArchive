@@ -326,3 +326,28 @@ dialog.citeDialog [hidden] {
     display: none;
   }
 }
+
+.citeDocOptions {
+  margin-block: 10px;
+  font-size: 0.93em;
+}
+.citeDocOptions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.citeDocOptions input.citeLinked {
+  margin: 0;
+  appearance: auto;
+  accent-color: var(--ct-ink);
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+}
+.citeDocOptions a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}

@@ -226,3 +226,71 @@ footer {
     font-size: 1.1rem;
   }
 }
+
+#linkedExport {
+  margin-top: 12px;
+  border-block-start: 1px solid var(--border);
+}
+#linkedExport summary {
+  padding-block: 0.65rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+#refresh {
+  scroll-margin-top: 16px;
+}
+#refresh:target {
+  border-color: #bd8739;
+}
+#reviewList {
+  max-height: min(30rem, 58vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#reviewList article {
+  border-radius: 10px;
+  margin-block: 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+}
+#reviewList small {
+  display: block;
+  margin-top: 0.3rem;
+}
+#reviewList p {
+  line-height: 1.38;
+  unicode-bidi: plaintext;
+}
+#reviewList p:last-child {
+  background: #e8f3ec;
+  padding: 0.34rem 0.55rem;
+  border-inline-start: 3px solid #306c57;
+  margin-bottom: 0;
+}
+#reviewList article p:only-of-type {
+  background: #fff4dd;
+  border-color: #bf802f;
+}
+#matchingProject,
+#reviewStatus,
+#exportStatus {
+  margin-block: 0.5rem;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+#refreshTools,
+#linkedExport,
+#reviewList {
+  overflow-wrap: anywhere;
+}
+#refreshTools input[type="file"] {
+  font-size: 0.94rem;
+}
+#reviewSave {
+  margin-top: 0.75rem;
+}
+#reviewSave button,
+#makeLinked,
+#reviewDoc {
+  white-space: normal;
+}

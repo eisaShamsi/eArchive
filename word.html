@@ -161,6 +161,47 @@
         </div>
         <p id="feedback" role="status"></p>
         <p class="hint" data-label="limits"></p>
+        <details id="linkedExport">
+          <summary data-refresh="linked"></summary>
+          <p class="hint" data-refresh="hint"></p>
+          <button id="makeLinked" data-refresh="create"></button>
+          <p id="exportStatus" role="status"></p>
+        </details>
+      </section>
+      <section id="refresh">
+        <h2 data-refresh="refresh"></h2>
+        <p class="hint" data-refresh="intro"></p>
+        <div id="refreshTools" hidden>
+          <p id="matchingProject"></p>
+          <label
+            ><span><span data-refresh="choose"></span> · 20 MiB</span>
+            <input
+              id="manuscript"
+              type="file"
+              accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          /></label>
+          <label
+            ><span data-label="style"></span
+            ><select id="updateStyle">
+              <option value="" data-refresh="retain"></option></select
+          ></label>
+          <button
+            class="primary"
+            id="reviewDoc"
+            data-refresh="review"
+            disabled
+          ></button>
+          <p id="reviewStatus" role="status"></p>
+          <div id="reviewList"></div>
+          <div id="reviewSave" hidden>
+            <p class="hint" data-refresh="caution"></p>
+            <button
+              id="saveDoc"
+              data-refresh="saveCopy"
+              class="primary"
+            ></button>
+          </div>
+        </div>
       </section>
       <footer>
         <a

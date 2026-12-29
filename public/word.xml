@@ -2,7 +2,7 @@
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="TaskPaneApp">
   <Id>d1a51081-6cbc-4b3c-b7e9-da1300311a38</Id>
-  <Version>1.26.0.0</Version>
+  <Version>1.27.0.0</Version>
   <ProviderName>eArchive</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="أرشيف عيسى | eArchive"/>

@@ -74,20 +74,36 @@ function styles(locale) {
   </w:styles>`);
 }
 
-function run({ text, italic, bold: strong }) {
-  const props = (strong ? bold : "") + (italic ? "<w:i/><w:iCs/>" : "");
+export function wordText(text) {
   // Bound URLs with LRM so their trailing slash stays on the correct end
   // in Arabic Word paragraphs. Never change the underlying citation data.
-  const value = text.replace(/https?:\/\/[^\s<>،]+/gu, (url) =>
-    url.replace(/^(.*?)([.,;]*)$/u, "\u200e$1\u200e$2"),
-  );
-  const content = escapeText(value)
+  return text
+    .replace(/https?:\/\/[^\s<>،]+/gu, (url) =>
+      url.replace(/^(.*?)([.,;]*)$/u, "\u200e$1\u200e$2"),
+    )
+    .replace(/\r\n?/g, "\n")
+    .replace(
+      /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uD800-\uDFFF\uFFFE\uFFFF]/gu,
+      "",
+    );
+}
+export function run({ text, italic, bold: strong }) {
+  const props = (strong ? bold : "") + (italic ? "<w:i/><w:iCs/>" : "");
+  const content = escapeText(wordText(text))
     .replace(/\r\n?|\n/g, '</w:t><w:br/><w:t xml:space="preserve">')
     .replaceAll("\t", '</w:t><w:tab/><w:t xml:space="preserve">');
   return `<w:r>${props ? `<w:rPr>${props}</w:rPr>` : ""}<w:t xml:space="preserve">${content}</w:t></w:r>`;
 }
 function mark(ref) {
   return `<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr>${ref}</w:r>`;
+}
+
+export function paragraphProps(style, rtl) {
+  const hanging =
+    style === "Bibliography"
+      ? `<w:ind w:${rtl ? "right" : "left"}="360" w:hanging="360"/>`
+      : "";
+  return `<w:pPr><w:pStyle w:val="${style}"/>${rtl ? "<w:bidi/>" : ""}${hanging}</w:pPr>`;
 }
 
 export function citationDocx({
@@ -98,10 +114,16 @@ export function citationDocx({
   entries,
   bibliography,
   bibliographyRich,
+  manifest,
 }) {
   const code = String(lang).split("-")[0],
     locale = locales.get(code) || "en-US";
-  const paragraph = (style, text, { rich, prefix = "", suffix = "" } = {}) => {
+  let controlId = 0;
+  const paragraph = (
+    style,
+    text,
+    { rich, id, prefix = "", suffix = "" } = {},
+  ) => {
     const runs = rich?.length ? rich : [{ text }];
     // Keep Latin titles, call numbers and URLs readable in Arabic documents.
     // Word resolves mixed-script runs within the paragraph using Unicode bidi.
@@ -112,32 +134,37 @@ export function citationDocx({
     const rtl = letter
       ? /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(letter)
       : code === "ar";
-    const hanging =
-      style === "Bibliography"
-        ? `<w:ind w:${rtl ? "right" : "left"}="360" w:hanging="360"/>`
-        : "";
-    return `<w:p><w:pPr><w:pStyle w:val="${style}"/>${rtl ? "<w:bidi/>" : ""}${hanging}</w:pPr>${prefix}${runs.map(run).join("")}${suffix}</w:p>`;
+    let content = runs.map(run).join("");
+    // Keep footnote markers and user prose outside the editable ranges.
+    if (manifest && id) {
+      content = `<w:sdt><w:sdtPr><w:alias w:val="eArchive"/><w:tag w:val="eArchive:1:${id}"/><w:id w:val="${++controlId}"/></w:sdtPr><w:sdtContent>${content}</w:sdtContent></w:sdt>`;
+    }
+    return `<w:p>${paragraphProps(style, rtl)}${prefix}${content}${suffix}</w:p>`;
   };
   const body = [],
     notes = [];
   if (title) body.push(paragraph("Title", title));
-  if (subtitle) body.push(paragraph("Subtitle", subtitle));
+  if (subtitle) body.push(paragraph("Subtitle", subtitle, { id: "style-0" }));
   if (entries.length) body.push(paragraph("Heading1", headings.citations));
-  for (const entry of entries) {
+  for (const [i, entry] of entries.entries()) {
     let suffix = "";
     if (entry.note || entry.noteRich?.length) {
       const id = notes.length + 1;
       suffix = mark(`<w:footnoteReference w:id="${id}"/>`);
       const content = paragraph("FootnoteText", entry.note, {
+        id: "note-" + i,
         rich: entry.noteRich,
         prefix: mark("<w:footnoteRef/>") + run({ text: "\u00a0 " }),
       });
       notes.push(`<w:footnote w:id="${id}">${content}</w:footnote>`);
     }
     if (entry.title)
-      body.push(paragraph("SourceTitle", entry.title, { suffix }));
+      body.push(
+        paragraph("SourceTitle", entry.title, { suffix, id: "title-" + i }),
+      );
     body.push(
       paragraph("Citation", entry.citation, {
+        id: "inline-" + i,
         rich: entry.citationRich,
         suffix: entry.title ? "" : suffix,
       }),
@@ -146,24 +173,46 @@ export function citationDocx({
   if (bibliography.length)
     body.push(paragraph("Heading1", headings.bibliography));
   bibliography.forEach((text, i) =>
-    body.push(paragraph("Bibliography", text, { rich: bibliographyRich?.[i] })),
+    body.push(
+      paragraph("Bibliography", text, {
+        id: "bib-" + i,
+        rich: bibliographyRich?.[i],
+      }),
+    ),
   );
+  const links = parts.slice(1).map((p) => [p, p + ".xml"]);
+  const custom = {};
+  let extra = "";
+  if (manifest) {
+    links.push(["customXml", "../customXml/item1.xml"]);
+    extra =
+      '<Override PartName="/customXml/itemProps1.xml" ContentType="application/vnd.openxmlformats-officedocument.customXmlProperties+xml"/>';
+    custom["customXml/item1.xml"] = xml(
+      `<e:links xmlns:e="urn:earchive:links:v1">${escapeText(JSON.stringify(manifest))}</e:links>`,
+    );
+    custom["customXml/_rels/item1.xml.rels"] = rels([
+      ["customXmlProps", "itemProps1.xml"],
+    ]);
+    custom["customXml/itemProps1.xml"] = xml(
+      `<ds:datastoreItem xmlns:ds="http://schemas.openxmlformats.org/officeDocument/2006/customXml" ds:itemID="{${crypto.randomUUID().toUpperCase()}}"><ds:schemaRefs/></ds:datastoreItem>`,
+    );
+  }
   return zipSync({
+    ...custom,
     "[Content_Types].xml":
       xml(`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
       <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
       <Default Extension="xml" ContentType="application/xml"/>
       ${parts.map((part) => `<Override PartName="/word/${part}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${part === "document" ? "document.main" : part}+xml"/>`).join("")}
-    </Types>`),
+    ${extra}</Types>`),
     "_rels/.rels": rels([["officeDocument", "word/document.xml"]]),
-    "word/_rels/document.xml.rels": rels(
-      parts.slice(1).map((p) => [p, p + ".xml"]),
-    ),
+    "word/_rels/document.xml.rels": rels(links),
+
     "word/styles.xml": styles(locale),
     "word/document.xml":
       xml(`<w:document xmlns:w="${word}"><w:body>${body.join("")}
       <w:sectPr><w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="1260" w:right="1260" w:bottom="1260" w:left="1260" w:header="620" w:footer="620" w:gutter="0"/>${code === "ar" ? "<w:bidi/>" : ""}</w:sectPr>
+      <w:pgMar w:top="1260" w:right="1260" w:bottom="1260" w:left="1260" w:header="620" w:footer="620" w:gutter="0"/></w:sectPr>
     </w:body></w:document>`),
     "word/settings.xml": xml(
       `<w:settings xmlns:w="${word}"><w:footnotePr><w:numFmt w:val="decimal"/><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr></w:settings>`,
