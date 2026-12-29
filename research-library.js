@@ -21,6 +21,7 @@ import { citationButton } from "./citations.js";
 import { messages } from "./ui-locales/library.js";
 import { readLibrary, mutateLibrary } from "./library-store.js";
 import { cleanRecord, libraryRIS } from "./library-records.js";
+import { MAX_RIS_BYTES, parseRIS } from "./ris-import.js";
 
 const locale = () =>
   Math.max(
@@ -176,7 +177,7 @@ function modal(title) {
       actions: group("libActions libFoot", submit, button(t("cancel"), close)),
     };
   }
-  return { d, body, form, error, close };
+  return { d, body, form, error, close, warning };
 }
 function showProject(id) {
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
@@ -478,6 +479,120 @@ async function backup() {
   } catch (err) {
     modal(t("backup")).error(err);
   }
+}
+function importRIS(p, target) {
+  const m = modal(t("importRIS"));
+  const file = el("input");
+  file.type = "file";
+  file.accept = ".ris,application/x-research-info-systems";
+  file.required = true;
+  const summary = el("p", "libHint");
+  summary.role = "status";
+  const choices = el("fieldset", "libChecks");
+  choices.hidden = true;
+  const all = el("input");
+  all.type = "checkbox";
+  let rows = [];
+  const { f, actions } = m.form("importSelected", async () => {
+    const records = rows
+      .filter((row) => row.box.checked)
+      .map((row) => row.record);
+    if (!records.length) return;
+    file.disabled = choices.disabled = true;
+    try {
+      const result = await mutateLibrary({
+        type: "importRecords",
+        projectId: p.id,
+        folderId: target?.id,
+        records,
+      });
+      choose(p.id, target?.id);
+      apply(result.state);
+      m.close();
+      panel.querySelector(".libStatus").textContent =
+        t("imported") + " · " + result.imported;
+    } finally {
+      file.disabled = choices.disabled = false;
+    }
+  });
+  const submit = actions.querySelector("[type=submit]");
+  submit.disabled = true;
+  const change = () => {
+    const count = rows.filter((row) => row.box.checked).length;
+    all.checked = count > 0 && count === rows.length;
+    all.indeterminate = count > 0 && count < rows.length;
+    submit.disabled = !count;
+    submit.querySelector("span").textContent =
+      t("importSelected") + " · " + count;
+  };
+  choices.onchange = (e) => {
+    if (e.target === all) for (const row of rows) row.box.checked = all.checked;
+    change();
+  };
+  file.onchange = async () => {
+    const selected = file.files[0];
+    rows = [];
+    choices.replaceChildren();
+    choices.hidden = true;
+    m.warning.textContent = summary.textContent = "";
+    change();
+    if (!selected) return;
+    try {
+      if (selected.size > MAX_RIS_BYTES) throw Error("limit");
+      const text = await selected.text();
+      if (!m.d.open || selected !== file.files[0]) return;
+      const { records, duplicates, invalid } = parseRIS(
+        text,
+        p.items.map((i) => i.record.key),
+      );
+      summary.textContent = [
+        t("risNew") + " " + records.length,
+        t("risDuplicates") + " " + duplicates,
+        t("risInvalid") + " " + invalid,
+      ].join(" · ");
+      if (!records.length) return;
+      const legend = el("legend");
+      const selectAll = el("label");
+      selectAll.append(all, el("span", "", t("allRIS")));
+      legend.append(selectAll);
+      choices.append(legend);
+      rows = records.map((record) => {
+        const label = el("label");
+        const box = el("input");
+        box.type = "checkbox";
+        box.checked = true;
+        const title = [
+          record.title,
+          record.author,
+          record.year,
+          record.edition,
+          locationLabel(record),
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        label.append(box, auto("span", "", title));
+        choices.append(label);
+        return { box, record };
+      });
+      choices.hidden = false;
+      change();
+    } catch (err) {
+      if (selected === file.files[0]) m.error(err);
+    }
+  };
+  f.append(
+    auto(
+      "strong",
+      "libRefTitle",
+      [p.name, target?.name].filter(Boolean).join(" / "),
+    ),
+    el("p", "libHint", t("risHelp")),
+    field("risFile", file),
+    summary,
+    choices,
+    actions,
+  );
+  file.focus();
 }
 function restore() {
   const m = modal(t("restore")),
@@ -871,7 +986,16 @@ function render() {
       group(
         "libRow libProject",
         titleBar("Project", p.name),
-        button(t("fromSaved"), fromSaved, "libBookmarks", Bookmark),
+        group(
+          "libActions",
+          button(t("fromSaved"), fromSaved, "libBookmarks", Bookmark),
+          button(
+            t("importRIS"),
+            () => importRIS(p, current),
+            "libImport",
+            Upload,
+          ),
+        ),
       ),
     );
     if (current) main.append(titleBar("Folder", current.name));

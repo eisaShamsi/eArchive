@@ -135,6 +135,22 @@ assert.throws(
   () => reduceLibrary(null, { type: "createProject", name: "test" }),
   { message: "invalid" },
 );
+const destination = folder("استيراد المراجع");
+const beforeImport = structuredClone(project().items);
+const newItem = { title: "مقال", doi: "10.1234/article" };
+const batch = {
+  projectId,
+  folderId: destination,
+  records: [newItem, newItem, record],
+};
+reject({ type: "importRecords", ...batch, folderId: "removed" }, "missing");
+reject({ type: "importRecords", ...batch, records: [newItem, {}] }, "invalid");
+assert.deepEqual(project().items, beforeImport);
+assert.equal(perform("importRecords", batch).imported, 1);
+assert.equal(perform("importRecords", batch).imported, 0);
+assert.deepEqual(project().items.slice(0, -1), beforeImport);
+assert.deepEqual(project().items.at(-1).folderIds, [destination]);
+assert.equal(project().items.at(-1).note, "");
 perform("deleteProject", { projectId });
 assert.deepEqual(state, { version: 1, projects: [] });
 
