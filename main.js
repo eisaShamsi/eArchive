@@ -1,3 +1,4 @@
+import { citationButton } from "./citations.js";
 import {
   attachSummary,
   clearSummaries,
@@ -28,6 +29,7 @@ import {
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { bibliography } from "./bibliography.js";
+import { setupLibrary, libraryActions } from "./research-library.js";
 import { referenceButton } from "./reference-button.js";
 import { referencesFor } from "./planning-references.js";
 import { decompose, discover } from "./discovery.js";
@@ -102,7 +104,14 @@ import {
   search,
   crossCheckRows,
 } from "./sources.js";
-import catalog from "./catalog.json";
+import originalBooks from "./catalog.json";
+import { featuredBooks, highlights, matchesFeaturedBook } from "./featured-books.js";
+const catalog = [...featuredBooks, ...originalBooks];
+const shelf = [
+  ...highlights,
+  ...originalBooks,
+  ...featuredBooks.filter((b) => !highlights.includes(b)),
+];
 catalog.forEach((book) => book.offers.sort((a, b) => a[1] - b[1]));
 const icons = () =>
   createIcons({
@@ -140,11 +149,12 @@ nav.innerHTML =
   `<button data-page="الرئيسة">الرئيسة</button>
   <a href="#archives">دليل الأرشيفات</a>
   <a href="#academic">الأرشيف الأكاديمي</a>
+  <a href="#library">مكتبة الباحث</a>
   <a href="#indexing">حالة الفهرسة</a>` +
   `<div class="menu"><button id="cats" aria-expanded="false">التصنيفات ${icon("chevron-down")}</button><div hidden>${[...types.slice(1), ...categories].map((t) => `<button data-page="${t}">${t}</button>`).join("")}</div></div><button id="navAbout">حول</button>`;
 const menu = $(".menu div");
 const onPanel = () =>
-  ["#archives", "#settings", "#indexing"].includes(location.hash) ||
+  ["#archives", "#settings", "#indexing", "#library"].includes(location.hash) ||
   /^#academic(?:\?|$)/.test(location.hash);
 let page = types[0],
   q = "",
@@ -255,7 +265,7 @@ function cover(b) {
   return (
     fallback +
     (src
-      ? `<img ${local ? "" : 'loading="lazy" referrerpolicy="no-referrer"'} src="${esc(src)}" alt="${esc(b.title)}">`
+      ? `<img ${b.publisher === "مؤسسة هنداوي" && local ? 'class="hindawiCover"' : ""} ${local ? "" : 'loading="lazy" referrerpolicy="no-referrer"'} src="${esc(src)}" alt="${esc(b.title)}">`
       : "")
   );
 }
@@ -1356,7 +1366,13 @@ function referenceControls(list) {
     };
     actions.append(toggle);
   }
-  actions.append(referenceButton(records));
+  actions.append(
+    citationButton(() => {
+      const editions = new Map(list.map((row) => [row.id, row]));
+      return records.map((row) => editions.get(row.id) || row);
+    }, true),
+    referenceButton(records),
+  );
   if (!worksOnly) return list;
   const ids = new Set(records.map((r) => r.id));
   return list.filter((b) => ids.delete(b.id));
@@ -1365,7 +1381,9 @@ function render() {
   showMeaning();
   showAcademicMatches(
     page === "نتائج البحث" &&
-      ["all", "center", "military", "reference"].includes(scope) &&
+      ["all", "center", "military", "reference", "book", "journal"].includes(
+        scope,
+      ) &&
       !plan &&
       !usedOnly &&
       !snapshot &&
@@ -1374,6 +1392,7 @@ function render() {
       !Object.keys(advanced).length
       ? q
       : "",
+    scope,
   );
   const context = searchContext();
   $("#resultScope").innerHTML = searchHeading(context.query);
@@ -1403,7 +1422,7 @@ function render() {
       const fields = norm(
         [b.title, b.author, b.category, b.publisher, b.code, b.type].join(" "),
       );
-      return hasName(fields);
+      return hasName(fields) || matchesFeaturedBook(b.id, lookup);
     }
     return (
       home ||
@@ -1451,7 +1470,12 @@ function render() {
       const local = list[i];
       list[i] = {
         ...local,
-        refs: entry.refs,
+        refs: [
+          ...(local.refs || []),
+          ...entry.refs.filter(
+            ([_, url]) => !local.refs?.some((r) => r[1] === url),
+          ),
+        ],
         offers: [
           ...local.offers,
           ...entry.offers.filter(
@@ -1769,10 +1793,10 @@ function render() {
         ? " <small>جارٍ البحث…</small>"
         : " <small>(" + list.length + ")</small>");
   $("#controls").innerHTML = home
-    ? `<button data-step="-1" aria-label="السابق">${icon("arrow-right")}</button><button data-step="1" aria-label="التالي">${icon("arrow-left")}</button>`
+    ? `<button id="uaeTitles" data-page="إصدارات الإمارات">إصدارات الإمارات</button><button data-step="-1" aria-label="السابق">${icon("arrow-right")}</button><button data-step="1" aria-label="التالي">${icon("arrow-left")}</button>`
     : `<select aria-label="ترتيب النتائج"><option value="">الترتيب الافتراضي</option><option value="low">الأقل سعرًا</option><option value="high">الأعلى سعرًا</option><option value="name">العنوان</option></select>`;
   if (home)
-    list = [...list.slice(offset), ...list.slice(0, offset)].slice(0, 5);
+    list = [...shelf.slice(offset), ...shelf.slice(0, offset)].slice(0, 5);
   else {
     $("#controls select").value = sort;
     $("#controls select").onchange = (e) => {
@@ -1795,16 +1819,18 @@ function render() {
     b.type === "الكتب" &&
     (money(b).length > 1 || priced.some((x) => x.id !== b.id && sameBook(b, x)))
       ? "قارن الأسعار"
-      : "التفاصيل";
+      : b.brief
+        ? "نبذة الكتاب"
+        : "التفاصيل";
   grid.innerHTML =
     list
       .map(
         (b) => `<article${b.passages ? ' class="archivalHit"' : ""}>
  <button class="item" data-id="${esc(b.id)}">
  <span class="shelf">${b.condition === "used" ? '<span class="usedTag">مستعمل</span>' : ""}<span class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</span></span>
- ${family && (b.format !== "genealogy" || b.cover) ? `<small class="familyLabel">${esc(familyLabel(b))}</small>` : ""}<strong dir="auto">${esc(b.title)}</strong>${family && b.alternate ? `<small dir="auto">${esc(b.alternate)}</small>` : ""}${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}${contextNotes.has(b) ? `<small class="contextNote">${esc(contextNotes.get(b))}</small>` : ""}<span class="author">${esc(b.author)}</span>
- <span class="cost"><b>${!b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
- </button>${save(b)}${b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
+ ${family && (b.format !== "genealogy" || b.cover) ? `<small class="familyLabel">${esc(familyLabel(b))}</small>` : ""}<strong dir="auto">${esc(b.title)}</strong>${family && b.alternate ? `<small dir="auto">${esc(b.alternate)}</small>` : ""}${b.passages && b.excerpt ? `<span class="resultQuote" dir="auto">${esc(b.excerpt)}</span>` : ""}${b.refs && !home ? "<small>" + esc([b.proof || (b.fullTextQuery ? "تطابق في النص أو الوصف" : ""), b.type, ...new Set(b.refs.map((r) => r[0])), b.year || b.dateRange, b.language?.slice(0, 35)].filter(Boolean).join(" · ")) + "</small>" : ""}${contextNotes.has(b) ? `<small class="contextNote">${esc(contextNotes.get(b))}</small>` : ""}<span class="author">${esc(b.author)}</span>
+ <span class="cost"><b>${!b.offers.length && b.brief ? esc(b.language || "") : !b.offers.length && b.type !== "الكتب" ? "" : price(first(b)[1], first(b)[3])}</b><span>${action(b)} ${icon("arrow-left")}</span></span>
+ </button>${save(b)}${!home && b.refs?.length && !b.offers.length ? `<a class="recordLink" target="_blank" rel="noopener noreferrer" href="${esc(safe(b.refs[0][1]))}">فتح السجل الأصلي ↗</a>` : ""}</article>`,
       )
       .join("") ||
     `<div class="empty">${
@@ -1976,7 +2002,7 @@ function detail(b) {
   const stores = links(b.code || b.title);
   dialog.innerHTML = `<div class="row"><button aria-label="إغلاق" id="close">${icon("x")}</button>${save(b)}</div>
  ${searchHeading(context.query)}
- <div class="info"><div class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span><p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
+ <div class="info"><div class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span>${b.translator ? `<div><span>ترجمة</span> <bdi translate="no">${esc(b.translator)}</bdi></div>` : ""}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
  ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p><span id="plotSummary" translate="no">يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو.</span> <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
@@ -1994,6 +2020,16 @@ function detail(b) {
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.work ? '<button id="editions">عرض الطبعات بكل اللغات</button>' : b.type === "الكتب" ? '<button id="translations">البحث عن ترجمات</button>' : ""}
  ${marketplace(b.code || b.title, b.condition === "used")}`;
+  dialog
+    .querySelector(".row")
+    .insertBefore(libraryActions(b), dialog.querySelector(".row .save"));
+  if (b.citation) {
+    const button = referenceButton([b]);
+    button.id = "exportRecord";
+    button.textContent = "تنزيل المرجع (RIS)";
+    button.removeAttribute("title");
+    dialog.querySelector("#compareTitle")?.before(button);
+  }
   const plot = dialog.querySelector("#plotSummary");
   if (plot) attachSummary(plot, { summary: plot.textContent });
   if (b.summary)
@@ -2138,7 +2174,7 @@ document.onclick = (e) => {
     $("#searchForm").requestSubmit();
   }
   if (step) {
-    offset = (offset + Number(step) + catalog.length) % catalog.length;
+    offset = (offset + Number(step) + shelf.length) % shelf.length;
     render();
   }
   if (btn.id === "navAbout" || btn.id === "about" || btn.id === "aboutPrefs")
@@ -2266,6 +2302,14 @@ setupAcademic((source) => {
 });
 setupIndexing();
 setup();
+setupLibrary({
+  bookmarks: () => [
+    ...catalog.filter((book) => saved.includes(book.id)),
+    ...stored.filter((book) => saved.includes(book.id)),
+  ],
+  localBook: (id) => catalog.find((book) => book.id === id),
+  openBook: (book) => detail(book),
+});
 initializeHistory().then(() => {
   if (page === "المحفوظات" || q) render();
 });

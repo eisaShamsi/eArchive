@@ -1,3 +1,4 @@
+import { messages as libraryLabels } from "./ui-locales/library.js";
 import { academic } from "./ui-locales/academic.js";
 import crossCheck from "./ui-locales/cross-check.js";
 // Presentation only. Search plans, database keys and exported sources use
@@ -27,8 +28,10 @@ const literal = new Map(),
   patterns = [];
 const slot = /\{(\d+)\}/g;
 export const translations = [
+  libraryLabels.title,
   academic.name,
   academic.materials,
+  academic.journals,
   ...crossCheck,
   ...catalogue,
   ...tools,

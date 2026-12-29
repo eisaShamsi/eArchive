@@ -1,12 +1,23 @@
 import specialist from "./academic-specialist.json" with { type: "json" };
 import diverse from "./academic-diverse.json" with { type: "json" };
-import courses from "./academic-readings.json" with { type: "json" };
-import publications from "./academic-publications.json" with { type: "json" };
+import originalCourses from "./academic-readings.json" with { type: "json" };
+import originalPublications from "./academic-publications.json" with { type: "json" };
 import terms from "./academic-aliases.json" with { type: "json" };
 import { sectors } from "./ui-locales/academic.js";
 import { fold } from "./search-intent.js";
 
-export const selected = [...specialist, ...diverse];
+import globalCourses from "./academic-global-readings.json" with { type: "json" };
+import globalSchools from "./academic-global-schools.json" with { type: "json" };
+import extraPublications from "./academic-world-publications.json" with { type: "json" };
+import worldPublishers from "./academic-world-publishers.json" with { type: "json" };
+export const courses = [...originalCourses, ...globalCourses];
+export const publications = [...originalPublications, ...extraPublications];
+export const selected = [
+  ...specialist,
+  ...diverse,
+  ...globalSchools,
+  ...worldPublishers,
+];
 const sectorTerms = {
   military:
     "العسكرية عسكري عسكرية حربية الحربية جيش الجيش armed forces militar naval army",
@@ -131,6 +142,7 @@ function entry(record, course) {
           course?.term,
           // The same reference remains discoverable after switching UI language.
           ...(record.brief || []),
+          ...(record.aliases || []),
           ...(terms[work] || []),
         ].join(" "),
       ),
@@ -153,9 +165,21 @@ export const entries = [
   ),
 ];
 const collate = new Intl.Collator("en");
-function testQuery(q) {
+function testQuery(q, serials) {
+  if (serials) {
+    // A generic plural describes the type sought. Keep literal singular titles.
+    const focus = q
+      .replace(
+        /^(?:ال)?(?:مجلات|دوريات)\s+|^(?:journals|revues|revistas) (?:of |de )?|\s+journals$/iu,
+        "",
+      )
+      .trim();
+    if (focus) q = focus;
+  }
   const query = fold(
-    q.replace(/(?:\d[ -]?){9,12}[\dXx]\b/g, (v) => v.replace(/[ -]/g, "")),
+    q
+      .replace(/^\s*ISSN\s*:?\s*(?=[0-9٠-٩]{4}[- ]?[0-9٠-٩]{3}[0-9٠-٩X])/i, "")
+      .replace(/(?:\d[ -]?){9,12}[\dXx]\b/g, (v) => v.replace(/[ -]/g, "")),
   );
   if (!query) return () => !q.trim();
   // A whole acronym is more useful here than a substring (MIT ≠ committee).
@@ -185,21 +209,23 @@ function testQuery(q) {
     return (r) =>
       term(r.words) ||
       term(countryNames(r.country)) ||
-      r.sectors.some((id) => matchingSectors.has(id));
+      (!serials && r.sectors.some((id) => matchingSectors.has(id)));
   });
   return (row) => predicates.every((fn) => fn(row));
 }
 
 export function findAcademic(
   rows,
-  { q = "", sector, country, kind, year, org, access } = {},
+  { q = "", sector, country, kind, year, org, access, publisher, lang } = {},
 ) {
-  const matches = testQuery(q.trim());
+  const matches = testQuery(q.trim(), Boolean(rows[0]?.uid));
   return rows.filter(
     (r) =>
       (!sector || r.sectors.includes(sector)) &&
       (!country || r.country === country) &&
       (!org || r.institution === org) &&
+      (!publisher || r.ror === publisher) &&
+      (!lang || r.languages?.includes(lang)) &&
       (access !== "brief" || Boolean(r.brief)) &&
       (access !== "pdf" || Boolean(r.pdf)) &&
       (!year || r.year === Number(year)) &&

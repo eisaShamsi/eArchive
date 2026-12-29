@@ -298,20 +298,23 @@ export function setup() {
     document.querySelector("#archives").hidden = !browsing;
     const academic = /^#academic(?:\?|$)/.test(location.hash);
     document.querySelector("#academic").hidden = !academic;
+    const library = location.hash === "#library";
+    document.querySelector("#library").hidden = !library;
     const tracking = location.hash === "#indexing";
     document.querySelector("#indexing").hidden = !tracking;
     document.querySelector("#advanced").hidden =
       on ||
       browsing ||
       academic ||
+      library ||
       tracking ||
       document
         .querySelector("#toggleAdvanced")
         .getAttribute("aria-expanded") !== "true";
     document.querySelector("#hero").hidden =
-      on || browsing || academic || tracking;
+      on || browsing || academic || tracking || library;
     document.querySelector("main").hidden =
-      on || browsing || academic || tracking;
+      on || browsing || academic || tracking || library;
     if (on) window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", route);

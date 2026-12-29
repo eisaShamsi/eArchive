@@ -424,6 +424,7 @@ export function intentRank(b, intent) {
     b.summary,
     b.category,
     b.author,
+    ...(b.catalogueAliases || []),
     b.code,
     b.repository,
     b.publisher,

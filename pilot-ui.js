@@ -1,4 +1,6 @@
+import { citationButton } from "./citations.js";
 import { attachSummary, setupSummaries } from "./summary-language.js";
+import { libraryActions } from "./research-library.js";
 import { setupUILanguage } from "./ui-language.js";
 import { buildLabel } from "./build-info.js";
 import "@fontsource-variable/vazirmatn";
@@ -289,6 +291,13 @@ function evidence(hit, n) {
  <button type="button" data-ris="${n}">${icon("download")} RIS</button></div>
  ${hit.licensed ? '<p class="credit" dir="ltr">British Library, India Office Records via Qatar Digital Library · ' + link("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/", "Open Government Licence v2.0") + "</p>" : ""}`;
 }
+function appendEvidence(parent, hit, n) {
+  parent.insertAdjacentHTML("beforeend", evidence(hit, n));
+  const { volume, page, folio, url } = hit;
+  parent
+    .querySelector(`[data-ris="${n}"]`)
+    .after(libraryActions({ volume, page, folio, url }));
+}
 function card(item) {
   const groups = searchGroups,
     submitted = question;
@@ -297,8 +306,8 @@ function card(item) {
   el.className = "card";
   el.innerHTML = `<div class="tagline"><span class="type">${material[v.type]}</span><bdi data-ui-text>${esc(v.year || "دون تاريخ")}</bdi><span data-region="${esc(v.country)}">${esc(place(v.country))}</span>
  <span>${pages.length > 1 ? "مواضع المطابقة · " + fmt(pages.length) : "موضع واحد"}</span></div>
- <h3 dir="auto"><a class="resultTitle" href="${esc(pages[0].url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h3><div class="meta">${esc(v.repository)} · <bdi>${esc(v.id)}</bdi></div>
- ${evidence(pages[0], 0)}`;
+ <h3 dir="auto"><a class="resultTitle" href="${esc(pages[0].url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h3><div class="meta">${esc(v.repository)} · <bdi>${esc(v.id)}</bdi></div>`;
+  appendEvidence(el, pages[0], 0);
   if (pages.length > 1) {
     const more = document.createElement("details");
     more.className = "morePages";
@@ -312,8 +321,7 @@ function card(item) {
     function append() {
       const until = Math.min(i + 8, pages.length);
       next.remove();
-      for (; i < until; i++)
-        more.insertAdjacentHTML("beforeend", evidence(pages[i], i));
+      for (; i < until; i++) appendEvidence(more, pages[i], i);
       if (i < pages.length) more.append(next);
       icons();
     }
@@ -510,10 +518,14 @@ function results(question, plan, hits, additional, failures, sampleFailed) {
       <div class="readingList"><ol>${references.slice(0, preview).map(item).join("")}</ol>
       ${references.length > preview ? `<details><summary>عرض بقية المراجع (${fmt(references.length - preview)})</summary><ol start="${preview + 1}">${references.slice(preview).map(item).join("")}</ol></details>` : ""}</div>`,
     );
-    root
-      .querySelectorAll(".referenceSummary")
-      .forEach((el, i) => attachSummary(el, references[i]));
-    root.append(referenceButton(references, "تنزيل المراجع المختارة"));
+    root.querySelectorAll(".referenceSummary").forEach((el, i) => {
+      attachSummary(el, references[i]);
+      el.after(libraryActions(references[i]));
+    });
+    root.append(
+      citationButton(references, true),
+      referenceButton(references, "تنزيل المراجع المختارة"),
+    );
   }
   if (literatureRequest(question) && !plan.country && !plan.within) {
     const params = new URLSearchParams({ q: question });

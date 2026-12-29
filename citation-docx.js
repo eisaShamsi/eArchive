@@ -1,0 +1,176 @@
+import { strToU8, zipSync } from "fflate";
+
+// Native WordprocessingML: the note numbers are assigned by Word, not baked
+// into the text. All user and catalogue content is escaped into text nodes.
+const word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const relationships =
+  "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const parts = ["document", "styles", "footnotes", "settings"];
+const locales = new Map([
+  ["ar", "ar-AE"],
+  ["en", "en-US"],
+  ["fr", "fr-FR"],
+  ["es", "es-ES"],
+  ["zh", "zh-CN"],
+]);
+function xml(body) {
+  return strToU8(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>${body}`,
+  );
+}
+function escapeText(value) {
+  return String(value ?? "")
+    .replace(
+      /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uD800-\uDFFF\uFFFE\uFFFF]/gu,
+      "",
+    )
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+function rels(links) {
+  return xml(
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${links
+      .map(
+        ([type, target], i) =>
+          `<Relationship Id="rId${i + 1}" Type="${relationships}/${type}" Target="${target}"/>`,
+      )
+      .join("")}</Relationships>`,
+  );
+}
+const bold = "<w:b/><w:bCs/>";
+function styles(locale) {
+  const style = (
+    id,
+    name,
+    size,
+    color,
+    before,
+    after,
+    emphasis = false,
+    together = false,
+  ) =>
+    `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/>
+      <w:pPr>${together ? "<w:keepNext/><w:keepLines/>" : ""}<w:spacing w:before="${before}" w:after="${after}"/>${id === "Heading1" ? '<w:outlineLvl w:val="0"/>' : ""}</w:pPr>
+      <w:rPr>${emphasis ? bold : ""}<w:color w:val="${color}"/><w:sz w:val="${size}"/><w:szCs w:val="${size + 2}"/></w:rPr>
+    </w:style>`;
+  return xml(`<w:styles xmlns:w="${word}">
+    <w:docDefaults><w:rPrDefault><w:rPr>
+      <w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Microsoft YaHei" w:cs="Arial"/>
+      <w:lang w:val="${locale}" w:eastAsia="zh-CN" w:bidi="ar-AE"/>
+    </w:rPr></w:rPrDefault></w:docDefaults>
+    <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>
+      <w:pPr><w:widowControl/><w:spacing w:after="100" w:line="290" w:lineRule="auto"/></w:pPr>
+      <w:rPr><w:color w:val="202E2C"/><w:sz w:val="22"/><w:szCs w:val="24"/></w:rPr>
+    </w:style>
+    ${style("Title", "Title", 40, "000000", 0, 100, true, true)}
+    ${style("Subtitle", "Subtitle", 21, "455D58", 0, 120, false, true)}
+    ${style("Heading1", "heading 1", 29, "0B3932", 220, 140, true, true)}
+    ${style("SourceTitle", "Source title", 23, "202E2C", 90, 30, true, true)}
+    ${style("Citation", "Citation", 22, "263D39", 0, 110)}
+    ${style("Bibliography", "Bibliography", 22, "202E2C", 0, 140)}
+    ${style("FootnoteText", "footnote text", 19, "253532", 30, 60)}
+    <w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style>
+  </w:styles>`);
+}
+
+function run({ text, italic, bold: strong }) {
+  const props = (strong ? bold : "") + (italic ? "<w:i/><w:iCs/>" : "");
+  // Bound URLs with LRM so their trailing slash stays on the correct end
+  // in Arabic Word paragraphs. Never change the underlying citation data.
+  const value = text.replace(/https?:\/\/[^\s<>،]+/gu, (url) =>
+    url.replace(/^(.*?)([.,;]*)$/u, "\u200e$1\u200e$2"),
+  );
+  const content = escapeText(value)
+    .replace(/\r\n?|\n/g, '</w:t><w:br/><w:t xml:space="preserve">')
+    .replaceAll("\t", '</w:t><w:tab/><w:t xml:space="preserve">');
+  return `<w:r>${props ? `<w:rPr>${props}</w:rPr>` : ""}<w:t xml:space="preserve">${content}</w:t></w:r>`;
+}
+function mark(ref) {
+  return `<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr>${ref}</w:r>`;
+}
+
+export function citationDocx({
+  title,
+  subtitle,
+  lang,
+  headings,
+  entries,
+  bibliography,
+  bibliographyRich,
+}) {
+  const code = String(lang).split("-")[0],
+    locale = locales.get(code) || "en-US";
+  const paragraph = (style, text, { rich, prefix = "", suffix = "" } = {}) => {
+    const runs = rich?.length ? rich : [{ text }];
+    // Keep Latin titles, call numbers and URLs readable in Arabic documents.
+    // Word resolves mixed-script runs within the paragraph using Unicode bidi.
+    const letter = runs
+      .map((r) => r.text)
+      .join("")
+      .match(/\p{L}/u)?.[0];
+    const rtl = letter
+      ? /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(letter)
+      : code === "ar";
+    const hanging =
+      style === "Bibliography"
+        ? `<w:ind w:${rtl ? "right" : "left"}="360" w:hanging="360"/>`
+        : "";
+    return `<w:p><w:pPr><w:pStyle w:val="${style}"/>${rtl ? "<w:bidi/>" : ""}${hanging}</w:pPr>${prefix}${runs.map(run).join("")}${suffix}</w:p>`;
+  };
+  const body = [],
+    notes = [];
+  if (title) body.push(paragraph("Title", title));
+  if (subtitle) body.push(paragraph("Subtitle", subtitle));
+  if (entries.length) body.push(paragraph("Heading1", headings.citations));
+  for (const entry of entries) {
+    let suffix = "";
+    if (entry.note || entry.noteRich?.length) {
+      const id = notes.length + 1;
+      suffix = mark(`<w:footnoteReference w:id="${id}"/>`);
+      const content = paragraph("FootnoteText", entry.note, {
+        rich: entry.noteRich,
+        prefix: mark("<w:footnoteRef/>") + run({ text: "\u00a0 " }),
+      });
+      notes.push(`<w:footnote w:id="${id}">${content}</w:footnote>`);
+    }
+    if (entry.title)
+      body.push(paragraph("SourceTitle", entry.title, { suffix }));
+    body.push(
+      paragraph("Citation", entry.citation, {
+        rich: entry.citationRich,
+        suffix: entry.title ? "" : suffix,
+      }),
+    );
+  }
+  if (bibliography.length)
+    body.push(paragraph("Heading1", headings.bibliography));
+  bibliography.forEach((text, i) =>
+    body.push(paragraph("Bibliography", text, { rich: bibliographyRich?.[i] })),
+  );
+  return zipSync({
+    "[Content_Types].xml":
+      xml(`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      ${parts.map((part) => `<Override PartName="/word/${part}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${part === "document" ? "document.main" : part}+xml"/>`).join("")}
+    </Types>`),
+    "_rels/.rels": rels([["officeDocument", "word/document.xml"]]),
+    "word/_rels/document.xml.rels": rels(
+      parts.slice(1).map((p) => [p, p + ".xml"]),
+    ),
+    "word/styles.xml": styles(locale),
+    "word/document.xml":
+      xml(`<w:document xmlns:w="${word}"><w:body>${body.join("")}
+      <w:sectPr><w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1260" w:right="1260" w:bottom="1260" w:left="1260" w:header="620" w:footer="620" w:gutter="0"/>${code === "ar" ? "<w:bidi/>" : ""}</w:sectPr>
+    </w:body></w:document>`),
+    "word/settings.xml": xml(
+      `<w:settings xmlns:w="${word}"><w:footnotePr><w:numFmt w:val="decimal"/><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr></w:settings>`,
+    ),
+    "word/footnotes.xml": xml(`<w:footnotes xmlns:w="${word}">
+      <w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>
+      <w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>
+      ${notes.join("")}</w:footnotes>`),
+  });
+}

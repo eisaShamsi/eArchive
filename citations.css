@@ -1,0 +1,328 @@
+:is(dialog.citeDialog, button.citeBtn) {
+  --ct-ink: #103e36;
+  --ct-soft: #eef5f0;
+  --ct-muted: var(--muted, #526760);
+  --ct-bg: var(--panel, #fff);
+  --ct-border: var(--line, #d8dfd6);
+  --ct-gold: #96601d;
+}
+[data-theme="night"] :is(dialog.citeDialog, button.citeBtn) {
+  --ct-ink: #fff9ec;
+  --ct-soft: #243d37;
+  --ct-gold: #efc680;
+}
+button.citeBtn,
+dialog.citeDialog button.citeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--ct-border);
+  border-radius: 10px;
+  min-height: 39px;
+  padding: 7px 13px;
+  background: var(--ct-bg);
+  color: var(--ct-ink);
+  cursor: pointer;
+  white-space: normal;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.citeBtn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+button.citeBtn:is(.citeOne, .citeAll) svg {
+  color: var(--ct-gold);
+}
+button.citeBtn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+button.citeBtn:hover:not(:disabled),
+dialog.citeDialog button.citeBtn:hover:not(:disabled) {
+  background: var(--ct-soft);
+  border-color: var(--ct-gold);
+  color: var(--ct-ink);
+}
+button.citeBtn:focus-visible,
+dialog.citeDialog :is(input, select, a, button):focus-visible {
+  outline: 3px solid var(--ct-gold);
+  outline-offset: 2px;
+}
+.libMeta button.citeBtn,
+.libStats button.citeBtn {
+  background: none;
+  border-color: transparent;
+  padding: 6px 8px;
+}
+dialog.citeDialog {
+  width: min(94vw, 740px);
+  color: var(--ct-ink);
+  background: var(--ct-bg);
+  border: none;
+  border-radius: 22px;
+  padding: 24px 28px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 13px 80px #041a1544;
+  font-size: 17px;
+}
+dialog.citeDialog::backdrop {
+  background: #061e19a8;
+}
+dialog.citeDialog [hidden] {
+  display: none !important;
+}
+.citeDialog :is(h2, p) {
+  margin: 0;
+}
+.citeHeader,
+.citeFooter,
+.citeTools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.citeHeader {
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.citeHeader h2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font:
+    700 27px/1.4 Dubai,
+    sans-serif;
+  flex: 1;
+}
+.citeHeader h2 svg {
+  height: 26px;
+  width: 26px;
+  color: var(--ct-gold);
+}
+.citeClose span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.citeDialog button.citeBtn.citeClose {
+  padding: 8px 11px;
+}
+.citeSource {
+  background: var(--ct-soft);
+  border-radius: 12px;
+  border-inline-start: 4px solid var(--gold, #e8bd75);
+  padding: 13px 17px;
+  margin-bottom: 18px;
+}
+.citeSingle {
+  display: block;
+  font-size: 20px;
+}
+.citeMeta,
+.citeDialog p.citeHint,
+.citeDialog p.citePolicy,
+.citeCredit {
+  color: var(--ct-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.citeMissing {
+  color: var(--ct-gold);
+  font-size: 15px;
+}
+.citeTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--ct-border);
+  gap: 7px;
+}
+.citeDialog .citeTabs button.citeBtn {
+  font-size: 17px;
+  border-radius: 10px 10px 0 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  min-height: 47px;
+}
+.citeDialog .citeTabs button.citeBtn[aria-pressed="true"],
+.citeDialog .citeTabs button.citeBtn[aria-pressed="true"]:hover {
+  color: #fff;
+  background: #10483e;
+  border-bottom-color: var(--gold, #e8bd75);
+}
+.citeDialog .citeTabs [aria-pressed="true"] svg {
+  color: #e8bd75;
+}
+.citeControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 15px 0 10px;
+}
+.citeControls[data-mode="notes"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.citeControls[data-mode="bibliography"] {
+  grid-template-columns: 1fr;
+}
+.citeField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  align-content: end;
+  min-width: 0;
+}
+.citeField :is(input, select) {
+  box-sizing: border-box;
+  background: var(--ct-bg);
+  color: var(--ct-ink);
+  border: 1px solid var(--ct-border);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 9px;
+  margin: 0;
+}
+.citeSource select {
+  margin-bottom: 5px;
+}
+.citeOutput {
+  padding: 15px 18px;
+  margin-block: 12px 9px;
+  min-height: 68px;
+  max-height: min(32vh, 310px);
+  overflow: auto;
+  background: var(--ct-bg);
+  border-radius: 11px;
+  border: 1px solid var(--ct-border);
+}
+.citeDialog .citeOutput p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--ct-ink);
+  white-space: pre-wrap;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.citeDialog .citeLine + .citeLine {
+  border-top: 1px solid var(--ct-border);
+  padding-top: 13px;
+  margin-top: 13px;
+}
+.citeLine em {
+  font-style: italic;
+  color: inherit;
+}
+.citeOutput p.citeBusy {
+  color: var(--ct-muted);
+  font-size: 16px;
+}
+.citeStatus {
+  font-size: 15px;
+}
+.citeFooter {
+  border-top: 1px solid var(--ct-border);
+  padding-top: 15px;
+  margin: 15px 0 11px;
+}
+.citeDialog button.citeBtn.citeMain,
+.citeDialog button.citeBtn.citeMain:hover {
+  background: #10483e;
+  color: #fff;
+  border-color: transparent;
+}
+.citeMain svg {
+  color: #e8bd75;
+}
+.citeCredit {
+  margin-top: 9px;
+  font-size: 13px;
+  text-align: start;
+}
+.citeDialog .citeCredit a {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  display: inline;
+  background: none;
+  padding: 0;
+}
+@media (max-width: 590px) {
+  dialog.citeDialog {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .citeHeader h2 {
+    font-size: 23px;
+  }
+  .citeSource {
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .citeSingle {
+    font-size: 18px;
+  }
+  .citeTabs {
+    gap: 3px;
+  }
+  .citeDialog .citeTabs button.citeBtn {
+    font-size: 15px;
+    padding: 6px;
+  }
+  .citeTabs svg,
+  .citeFooter button:not(.citeMain) svg {
+    display: none;
+  }
+  .citeControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .citeControls:not([data-mode="notes"]) .citeField:first-child {
+    grid-column: 1/-1;
+  }
+  .citeFooter,
+  .citeTools {
+    gap: 5px;
+  }
+  .citeOutput {
+    padding: 10px 12px;
+    min-height: 55px;
+  }
+  dialog.citeDialog button.citeBtn {
+    font-size: 14px;
+    padding: 6px 9px;
+  }
+  dialog .row:has(.citeOne) {
+    gap: 4px;
+  }
+  dialog .row button:is(.librarySave, .citeOne) {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+  .citeBtn.citeOne svg {
+    display: none;
+  }
+}

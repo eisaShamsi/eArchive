@@ -12,6 +12,7 @@ const lazy = [
   "name-authority",
 ].map((name) => new URL("indices/" + name + "/", root).href);
 lazy.push(
+  new URL("indices/academic-journals.bin", root).href,
   new URL("guides/", root).href,
   new URL("pdf-support/", root).href,
   new URL("assets/pdf-reader-", root).href,

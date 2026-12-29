@@ -10,6 +10,51 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.24.0 · Academic citations
+
+Choose **Cite** on a book, an academic reference or a full-text match. To cite a set of sources, filter a project in the Research library and select **Cite references**. Formatting runs locally in the browser without an account or separate application.
+
+1. Choose APA 7, MLA 9, Chicago 18 author–date, Harvard, IEEE or Vancouver for in-text citations and the bibliography.
+2. Select a source and optionally enter a page or range, chapter, section, volume or paragraph. Scan numbers and archival folios remain separate from printed pages. Manual locators apply to the current dialog.
+3. Copy an in-text citation, a footnote or the full bibliography, or download the current output as text. Standalone footnotes follow Chicago 18. Vancouver uses a number in the text and the pinpoint remains in the note.
+4. Download **Word** for a document with in-text citations, editable native footnotes and a bibliography. **CSL-JSON** preserves source metadata and locators without personal project notes or tags.
+
+Several leaves of an identified archival file can share one bibliography entry while retaining individual scan links in their notes. Check the original names, dates and folios before publication and follow your institution’s style requirements. See [CSL sources and licenses](csl/README.md).
+
+To run the citation checks against a local production preview, start the built site on port 4592 and run `npm run test:citations`. Set `APP_URL` to use another port.
+
+## Version 1.23.0 · Research library
+
+Open a result and choose **Save to project**. Select an existing project or create one. You can also open **Research library** and add a reference **From bookmarks**. Supported sources include books, documents, full-text page matches, course readings, journals and research linked to academic institutions.
+
+- Organize references in nested folders. Add tags, a note and a priority. The same reference can appear in multiple folders or projects. Each project keeps separate notes. Saving it to the same project again opens its metadata for editing.
+- Search titles, alternative names, authors, tags and notes. A folder includes references in its subfolders. Deleting a folder keeps the references in the project.
+- Use the RIS export to download all references matching the current filters without personal notes. In Zotero desktop, choose **File → Import** and select the RIS file. No account connection is required.
+- Projects are stored in this browser on this device, separately from bookmarks. Download a JSON backup before clearing site data or changing devices. It contains all projects, notes, reference metadata and links. It does not include the source files. Keep it private. Restoring a backup adds separate projects and preserves the existing ones.
+
+Controls are available in Arabic, English, French, Spanish and Simplified Chinese. Original titles and notes stay in their own languages. Where available, saved summaries follow the selected interface language.
+
+## Version 1.22.0
+
+![Archive highlights and the UAE books button](docs/images/emirati-books.en.png)
+
+Choose **UAE books** on the home page to explore 26 books with covers and summaries. The collection includes 20 books by Sheikh Dr Sultan bin Muhammad Al Qasimi, such as [My Early Life](https://alqasimipublications.com/books/view/68), and six by Sheikh Mohammed bin Rashid Al Maktoum, including *My Story* and *My Vision*. Search by author in Arabic or English, or by ISBN such as `9789948168515`. Each card links to the publisher or author. Available prices were recorded from the publisher on 29 December 2026 and may change.
+
+**Archive highlights** opens with *My Early Life* and *My Vision*, followed by *The Days* by Taha Hussein from Egypt, *Hard Times* by Charles Dickens from Britain and *A Confession* by Leo Tolstoy from Russia. Choose **World books** to read or download the three Arabic editions from Hindawi.
+
+Open a featured title or any UAE book and choose **Download citation (RIS)**. In Zotero choose **File → Import → A file**. Each reference keeps the original title and author and includes the translator, publisher, edition year and ISBN where recorded. Check the edition you consulted before citing a page. The publisher and year for *My Vision* are left blank because the [author’s catalogue](https://sheikhmohammed.ae/ar/books-by-sheikh-mohammed/687a26d8-43be-4bc5-917e-ebc5a3c62bb9) does not identify the specific edition.
+
+### From an institution to a reference
+
+The directory contains 32,177 records across 223 countries and territories. Public reading lists and publications currently cover a subset of those institutions.
+
+- [Readings and publications](https://earchive.ae/#academic?tab=works) groups 264 reading entries from 71 courses and 192 institutional publications into 431 distinct titles from 48 institutions across 40 countries. A title can appear on several syllabi. Follow the reading list to check the assigned chapter and term. Of the 264 entries, 32 are required, 21 recommended, 14 additional and 197 listed without a stated status.
+- Each title has a stored brief in Arabic, English, French, Spanish and Simplified Chinese. The original title remains visible when you change languages. For 100 course entries the brief is labelled as a description of the reading’s scope based on the title and course information.
+- [Academic journals](https://earchive.ae/#academic?tab=journals) covers 23,831 open-access journals in 142 countries and territories. Try “mathematics journals” or [2812-5509](https://earchive.ae/#academic?tab=journals&q=2812-5509). Each profile describes the fields covered, manuscript languages and review process where available. These totals count journal titles. Indexing individual articles and their full text is separate.
+- The index links 5,237 journals to 1,627 educational institutions across 116 countries and territories. A link requires the complete normalized publisher name to match exactly one active institution in the same country. A course assignment requires separate syllabus evidence.
+
+The journal index adapts the [DOAJ export](https://doaj.org/docs/journal-csv/) dated 28 November 2026 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We selected fields, standardized country and language codes, added [ROR](https://github.com/ror-community/ror-data) links and prepared multilingual profiles. After updating the institutional directory, install `iso-codes` and run `python3 index_journals.py` to rebuild the index. Optionally pass a saved CSV file as an argument. Set `APP_URL` to the local server and run `node check-academic-expansion.mjs`.
+
 ## Version 1.21.0
 
 Available summaries follow your choice of Arabic, English, French, Spanish or Simplified Chinese. Original titles and cross-check evidence stay in the source language. Try switching languages in the [national strategic planning reading list](https://earchive.ae/research.html#q=national%20strategic%20planning).

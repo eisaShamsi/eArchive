@@ -44,7 +44,7 @@ export async function placeFor(text) {
   const key = fold(text);
   if (!key.includes(" ") || key.length > 100) return;
   if (!authority) {
-    authority = import("./places-ae.json", { with: { type: "json" } })
+    authority = import("./places-ae.js")
       .then(({ default: records }) => compile(records))
       .catch(() => {
         authority = undefined;
