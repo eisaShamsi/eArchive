@@ -2215,6 +2215,14 @@
    "shards": 64,
    "updated": "2026-12-29",
    "seconds": 160.7
+  },
+  {
+   "name": "set-277",
+   "source": "americana",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-29",
+   "seconds": 77.12
   }
  ],
  "sources": {
@@ -2298,11 +2306,11 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImF6ZXJoYXRsb212aXNtYTAwaGVsbGdvb2cifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImJlbGxlc2dyYXZ1cmVzYW4wMHBsYXQifV0=",
    "done": false,
    "total": 4169776,
-   "count": 759993,
-   "updated": "2026-12-28",
+   "count": 799993,
+   "updated": "2026-12-29",
    "excludedAds": 0
   },
   "booksbylanguage_arabic": {
@@ -2879,6 +2887,6 @@
    "excludedAds": 0
   }
  },
- "turn": 1083,
- "nextSource": "europeanlibraries"
+ "turn": 1091,
+ "nextSource": "universallibrary"
 }
