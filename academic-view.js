@@ -1,6 +1,7 @@
 import { loadJournals, journalBrief } from "./academic-journals.js";
 import journalCounts from "./academic-journal-counts.json" with { type: "json" };
 import { openAlexAbstract } from "./federation.js";
+import { libraryButton } from "./research-library.js";
 import { esc, safe } from "./sources.js";
 import { locales } from "./ui-language.js";
 import { academic, sectors } from "./ui-locales/academic.js";
@@ -131,9 +132,10 @@ function filters(materials, rows, state) {
   <button type="reset">${t("reset")}</button>
  </form>`;
 }
+const journalUrl = (row) => "https://doaj.org/toc/" + row.uid;
 function journalCard(row) {
   const id = language(),
-    url = "https://doaj.org/toc/" + row.uid;
+    url = journalUrl(row);
   return `<article class="academicWork journalCard">
   <div><h3>${isolate(row.title)}</h3>${row.alt ? isolate(row.alt) : ""}
   <p class="workSummary" lang="${locales[id]}">${esc(journalBrief(row, id))}</p>
@@ -142,6 +144,19 @@ function journalCard(row) {
   ${row.ror ? `<div>${external("https://ror.org/" + row.ror, t("linked") + " · ROR")}</div>` : ""}
   <div class="academicLinks">${external(url, "DOAJ")}${external(row.url, t("sourceJournal"))}</div>
   </section></article>`;
+}
+function journalRecord(row) {
+  return {
+    title: row.title,
+    aliases: [row.alt],
+    format: "serial",
+    source: "DOAJ",
+    publisher: row.publisher,
+    issn: row.issn,
+    url: journalUrl(row),
+    refs: [[row.publisher, row.url]],
+    brief: locales.map((_, i) => journalBrief(row, i)),
+  };
 }
 function orgCard(org) {
   const primary = display(org);
@@ -189,6 +204,30 @@ function evidence(r) {
   ${Object.values(r.pdf || {}).includes(r.url) ? "" : external(r.url, t(course ? "readingList" : "source"))}
   ${r.pdf ? `<div class="academicDownloads">${r.pdf.ar ? external(r.pdf.ar, t("arabicPdf")) : ""}${r.pdf.en ? external(r.pdf.en, t("englishPdf")) : ""}</div>` : ""}
  </section>`;
+}
+function workRecord(r) {
+  // A syllabus date belongs to the course, not to its assigned reading.
+  return {
+    title: r.work,
+    author: r.author,
+    year: r.course ? undefined : r.year,
+    format: r.isbn ? "book" : "research",
+    isbn: r.isbn,
+    source: r.org.en,
+    url: r.url,
+    locator: [r.course?.course, r.course?.term, r.locator]
+      .filter(Boolean)
+      .join(" · "),
+    refs: [
+      ...Object.entries(r.pdf || {}).map(([lang, url]) => [
+        "PDF · " + lang,
+        url,
+      ]),
+      [t("summarySource"), r.briefSource],
+    ],
+    brief: r.brief,
+    aliases: [...(r.aliases || []), r.org.ar],
+  };
 }
 function workCard({ items, organizations }) {
   const { author, work } = items[0];
@@ -255,20 +294,28 @@ async function research(details, page = 1) {
       const item = results[i];
       const summary = openAlexAbstract(item);
       const url = safe(item.doi) || safe(item.id);
-      if (!summary || !url || !item.title) continue;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = t("abstract");
-      abstracts.set(button, {
+      if (!url || !item.title) continue;
+      const record = {
         summary,
         title: item.title,
         url,
+        refs: [
+          ["OpenAlex", safe(item.id)],
+          [t("open"), item.open_access?.is_oa && safe(item.open_access.oa_url)],
+        ],
         doi: item.doi,
         year: item.publication_year,
         source: "OpenAlex",
         format: "research",
-      });
-      container.append(button);
+      };
+      if (summary) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = t("abstract");
+        abstracts.set(button, record);
+        container.append(button);
+      }
+      container.append(libraryButton(record));
     }
     if (results.length && page * 8 < Math.min(10000, meta?.count || 0))
       next.insertAdjacentHTML(
@@ -324,13 +371,27 @@ export function setupAcademic(openRecord) {
     ].join(" · ");
     const results = $("#academicResults");
     if (!append) results.replaceChildren();
+    const start = results.children.length;
+    const page = cards.slice(append ? limit - batch : 0, limit);
     results.insertAdjacentHTML(
       "beforeend",
-      cards
-        .slice(append ? limit - batch : 0, limit)
+      page
         .map(journals ? journalCard : materials ? workCard : orgCard)
         .join("") || `<p>${t("empty")}</p>`,
     );
+    if (journals || materials) {
+      page.forEach((card, i) => {
+        const el = results.children[start + i];
+        if (journals)
+          el.querySelector(".academicLinks").append(
+            libraryButton(journalRecord(card)),
+          );
+        else
+          el.querySelectorAll("section").forEach((section, j) => {
+            section.append(libraryButton(workRecord(card.items[j])));
+          });
+      });
+    }
     $("#academicMore").hidden = limit >= cards.length;
   }
   function update(keepPage = false) {

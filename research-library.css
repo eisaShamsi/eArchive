@@ -1,0 +1,588 @@
+body:has(#library:not([hidden])) nav a[href="#library"] {
+  color: var(--gold);
+}
+@media (max-width: 1450px) {
+  header .top:has(nav [href="#library"]) {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 9px;
+    gap: 4px;
+  }
+  header .top nav:has([href="#library"]) {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    min-height: 46px;
+    height: auto;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 750px) {
+  header .top nav:has([href="#library"]) {
+    display: flex;
+    gap: 2px 14px;
+    justify-content: center;
+  }
+  header .top nav:has([href="#library"]) :is(a, button) {
+    min-height: 34px;
+    font-size: 14px;
+  }
+  header .top:has(a[href="./#library"]) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+}
+:is(#library, .libDialog, .libBtn) {
+  --lib-ink: #103e36;
+  --lib-soft: #edf3ee;
+  --lib-gold: #9b671c;
+  --lib-faint: var(--muted, #536960);
+  --lib-paper: var(--panel, #fff);
+  --lib-danger: #a23026;
+}
+[data-theme="night"] :is(#library, .libDialog, .libBtn) {
+  --lib-ink: #fff9ec;
+  --lib-soft: #283d37;
+  --lib-gold: #eabe75;
+  --lib-danger: #ffbcb2;
+}
+#library,
+dialog.libDialog {
+  color: var(--lib-ink);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#library {
+  margin-block: 30px 50px;
+}
+#library :is(h1, h2, h3, h4, p),
+dialog.libDialog :is(h2, p) {
+  margin: 0;
+  line-height: 1.5;
+}
+.libIntro h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font:
+    700 clamp(28px, 3.4vw, 42px) Dubai,
+    sans-serif;
+}
+:lang(ar) .libIntro h1 {
+  font-family: Amiri, Dubai, serif;
+}
+.libIntro h1 svg,
+.libEmpty > svg {
+  color: var(--lib-gold);
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.6;
+}
+.libRow,
+.libActions,
+.libPrivacy {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.libRow {
+  justify-content: space-between;
+}
+.libActions {
+  gap: 8px;
+}
+.libActions > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.libIntro {
+  margin-bottom: 24px;
+}
+.libBtn,
+button.libBtn,
+a.libBtn {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.4;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #d8dfd6);
+  background: var(--lib-paper);
+  color: var(--lib-ink);
+  cursor: pointer;
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.libBtn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.libBtn:not(:disabled):hover {
+  background: var(--lib-soft);
+  color: var(--lib-ink);
+  border-color: var(--lib-gold);
+}
+.libBtn.libPrimary,
+.libBtn.libChoice[aria-pressed="true"] {
+  background: #0c473d;
+  color: white;
+  font-weight: bold;
+  border-color: transparent;
+}
+.libBtn.libPrimary:hover,
+.libBtn.libChoice[aria-pressed="true"]:hover {
+  background: #16594e;
+  color: #fff;
+}
+.libBtn.libPrimary svg,
+.libBtn.libChoice[aria-pressed="true"] svg {
+  color: #f6ca82;
+}
+.libBtn.libDanger,
+.libBtn.libDanger:hover {
+  background: var(--lib-danger);
+  color: var(--lib-paper);
+}
+.libBtn.libIcon,
+.libBtn.libLink,
+.libBtn.libChoice {
+  background: none;
+  border: 1px solid transparent;
+}
+.libBtn.libIcon {
+  width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  flex: none;
+  color: var(--lib-faint);
+}
+.libIcon span {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.libBtn.libDelete:hover {
+  color: var(--lib-danger);
+}
+.libBtn.libLink {
+  font-weight: 600;
+  padding: 6px 8px;
+  min-height: 36px;
+}
+.libBtn.libLink svg {
+  color: var(--lib-gold);
+}
+.libBtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:is(#library, .libDialog) :is(input, select, textarea, button, a):focus-visible,
+.librarySave:focus-visible {
+  outline: solid 3px var(--lib-gold);
+  outline-offset: 2px;
+}
+button.libBtn.librarySave {
+  font-size: 15px;
+  font-weight: bold;
+  white-space: normal;
+  min-height: 38px;
+}
+dialog .row:has(.librarySave) {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.libLayout {
+  display: grid;
+  grid-template-columns: minmax(214px, 24%) minmax(0, 1fr);
+  gap: clamp(17px, 3vw, 40px);
+  align-items: start;
+}
+.libRail,
+.libCard,
+.libEmpty {
+  background: var(--lib-paper);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 18px;
+}
+.libRail {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px;
+}
+#library .libRail h3 {
+  font-size: 18px;
+  padding: 6px 8px;
+}
+#library .libRail h3:nth-of-type(2) {
+  border-top: 1px solid var(--line);
+  margin-top: 11px;
+  padding-top: 17px;
+}
+.libBtn.libChoice,
+.libBtn.libAddFolder {
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: start;
+  padding: 9px 10px;
+}
+.libChoice span {
+  flex: 1;
+}
+.libChoice small {
+  font: inherit;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+.libBtn.libAddFolder {
+  color: var(--lib-gold);
+}
+.libMain,
+.libList,
+.libTitleBar {
+  min-width: 0;
+}
+.libProject {
+  padding-block: 4px 15px;
+}
+.libTitleBar {
+  gap: 1px;
+}
+.libTitleBar :is(h2, h3) {
+  padding-inline-end: 9px;
+  font-size: clamp(21px, 2vw, 27px);
+}
+#library .libTitleBar h3 {
+  font-size: 19px;
+  color: var(--lib-faint);
+}
+.libFilters,
+.libPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(111px, 19%) minmax(120px, 22%);
+  gap: 9px;
+}
+.libFilters {
+  margin-block: 6px;
+}
+.libFilters :is(input, select),
+.libForm :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  color: var(--lib-ink);
+  background: var(--lib-paper);
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  border-radius: 10px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.libFilters input::placeholder,
+.libForm input::placeholder {
+  color: var(--lib-faint);
+  opacity: 0.95;
+}
+.libStats {
+  padding: 8px 1px;
+}
+.libResults {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.libCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+}
+.libCover {
+  display: grid;
+  flex: 0 0 clamp(70px, 10vw, 114px);
+  aspect-ratio: 3/4;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--lib-gold);
+  background: var(--lib-soft);
+  overflow: hidden;
+}
+.libCover > * {
+  grid-area: 1/1;
+}
+.libCover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: var(--lib-soft);
+  min-height: 0;
+  min-width: 0;
+}
+.libCover svg {
+  width: 40%;
+  height: auto;
+  stroke-width: 1.25;
+}
+.libMeta {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.libMeta h4 {
+  font-size: 21px;
+  text-align: start;
+}
+.libHint,
+#library .libPrivacy,
+.libDialog .libHint {
+  color: var(--lib-faint);
+  font-size: 16px;
+}
+.libPriority,
+.libFolder,
+.libBtn.libChip {
+  background: var(--lib-soft);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 14px;
+  min-height: 0;
+}
+.libBtn.libChip {
+  background: none;
+}
+.libPriority {
+  color: #71440c;
+  background: #fff0d2;
+}
+.libNote {
+  white-space: pre-wrap;
+  border-inline-start: 3px solid #e8bd75;
+  padding-inline-start: 10px;
+}
+.libMeta > .libActions:last-child {
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  margin-top: 4px;
+  gap: 3px;
+}
+.libMeta .libDelete {
+  margin-inline-start: auto;
+}
+.libEmpty {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 50px 20px;
+  text-align: center;
+}
+.libWelcome {
+  padding-block: 70px;
+}
+.libEmpty .libPrimary {
+  margin-top: 8px;
+}
+.libPrivacy {
+  margin: 22px 0;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.libPrivacy svg {
+  margin-top: 2px;
+}
+dialog.libDialog {
+  border: 0;
+  border-radius: 19px;
+  padding: 22px 25px;
+  width: min(94vw, 560px);
+  max-height: 90dvh;
+  background: var(--lib-paper);
+}
+dialog.libDialog::backdrop {
+  background: #061e19a8;
+}
+dialog.libDialog h2 {
+  font-size: 24px;
+}
+.libBody {
+  margin-top: 16px;
+}
+form.libForm,
+.libFields,
+.libField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  align-items: stretch;
+  padding: 0;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+  outline: none;
+  margin: 0;
+}
+.libField {
+  gap: 5px;
+  align-content: start;
+}
+.libField > span,
+.libChecks legend {
+  font-weight: bold;
+}
+.libRefTitle {
+  background: var(--lib-soft);
+  padding: 12px 14px;
+  border-radius: 9px;
+}
+.libPair {
+  grid-template-columns: minmax(0, 2fr) minmax(105px, 1fr);
+}
+.libForm textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+.libChecks {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 13px;
+  max-height: 165px;
+  overflow: auto;
+  min-width: 0;
+  margin: 0;
+}
+.libChecks label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.libChecks input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: #0c473d;
+}
+.libFoot {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 10px;
+}
+.libFoot .libBtn {
+  min-width: 95px;
+}
+.libBody > .libHint {
+  padding-top: 15px;
+}
+.libSuccess,
+.libStatus:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lib-ink);
+  background: var(--lib-soft);
+  padding: 11px;
+  border-radius: 9px;
+}
+.libStatus:not(:empty) {
+  margin-bottom: 13px;
+}
+dialog.libDialog .libError:not(:empty),
+#library .libError {
+  margin-top: 10px;
+  color: var(--lib-danger);
+}
+@media (max-width: 870px) {
+  .libLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .libRail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 11px;
+  }
+  #library .libRail h3,
+  #library .libRail h3:nth-of-type(2) {
+    width: 100%;
+    margin: 0;
+    padding: 3px 6px;
+  }
+  .libBtn.libChoice {
+    background: var(--lib-soft);
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 600px) {
+  #library {
+    width: 92%;
+    margin-top: 19px;
+  }
+  .libFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .libFilters input {
+    grid-column: 1/-1;
+  }
+  .libCard {
+    gap: 10px;
+    padding: 11px;
+  }
+  .libMeta h4 {
+    font-size: 18px;
+  }
+  .libCover {
+    flex-basis: 56px;
+  }
+  .libIntro .libBtn,
+  .libMeta .libBtn,
+  .libStats .libBtn,
+  .libRail .libBtn {
+    font-size: 14px;
+    padding: 6px 7px;
+    gap: 4px;
+  }
+  .libMeta .libActions {
+    gap: 4px;
+  }
+  .libIntro .libActions {
+    gap: 4px;
+  }
+  dialog.libDialog {
+    padding: 16px;
+  }
+  .libIntro h1 {
+    font-size: 33px;
+  }
+}
+
+.libAbstract summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--lib-ink);
+}
+.libAbstract[open] summary {
+  margin-bottom: 6px;
+}
+#library [hidden],
+.libDialog [hidden] {
+  display: none !important;
+}

@@ -10,6 +10,17 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.23.0 · Research library
+
+Open a result and choose **Save to project**. Select an existing project or create one. You can also open **Research library** and add a reference **From bookmarks**. Supported sources include books, documents, full-text page matches, course readings, journals and research linked to academic institutions.
+
+- Organize references in nested folders. Add tags, a note and a priority. The same reference can appear in multiple folders or projects. Each project keeps separate notes. Saving it to the same project again opens its metadata for editing.
+- Search titles, alternative names, authors, tags and notes. A folder includes references in its subfolders. Deleting a folder keeps the references in the project.
+- Use the RIS export to download all references matching the current filters without personal notes. In Zotero desktop, choose **File → Import** and select the RIS file. No account connection is required.
+- Projects are stored in this browser on this device, separately from bookmarks. Download a JSON backup before clearing site data or changing devices. It contains all projects, notes, reference metadata and links. It does not include the source files. Keep it private. Restoring a backup adds separate projects and preserves the existing ones.
+
+Controls are available in Arabic, English, French, Spanish and Simplified Chinese. Original titles and notes stay in their own languages. Where available, saved summaries follow the selected interface language.
+
 ## Version 1.22.0
 
 ![Archive highlights and the UAE books button](docs/images/emirati-books.en.png)

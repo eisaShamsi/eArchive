@@ -28,6 +28,7 @@ import {
 import { indexedPages, searchPages, pageLinks } from "./gulf-pages.js";
 import { attachRecentQueries } from "./recent-queries.js";
 import { bibliography } from "./bibliography.js";
+import { setupLibrary, libraryButton } from "./research-library.js";
 import { referenceButton } from "./reference-button.js";
 import { referencesFor } from "./planning-references.js";
 import { decompose, discover } from "./discovery.js";
@@ -147,11 +148,12 @@ nav.innerHTML =
   `<button data-page="الرئيسة">الرئيسة</button>
   <a href="#archives">دليل الأرشيفات</a>
   <a href="#academic">الأرشيف الأكاديمي</a>
+  <a href="#library">مكتبة الباحث</a>
   <a href="#indexing">حالة الفهرسة</a>` +
   `<div class="menu"><button id="cats" aria-expanded="false">التصنيفات ${icon("chevron-down")}</button><div hidden>${[...types.slice(1), ...categories].map((t) => `<button data-page="${t}">${t}</button>`).join("")}</div></div><button id="navAbout">حول</button>`;
 const menu = $(".menu div");
 const onPanel = () =>
-  ["#archives", "#settings", "#indexing"].includes(location.hash) ||
+  ["#archives", "#settings", "#indexing", "#library"].includes(location.hash) ||
   /^#academic(?:\?|$)/.test(location.hash);
 let page = types[0],
   q = "",
@@ -2011,6 +2013,9 @@ function detail(b) {
  ${stores.length ? '<h3>روابطك المخصصة</h3><div class="links">' + anchors(stores) + "</div>" : ""}
  ${b.work ? '<button id="editions">عرض الطبعات بكل اللغات</button>' : b.type === "الكتب" ? '<button id="translations">البحث عن ترجمات</button>' : ""}
  ${marketplace(b.code || b.title, b.condition === "used")}`;
+  dialog
+    .querySelector(".row")
+    .insertBefore(libraryButton(b), dialog.querySelector(".row .save"));
   if (b.citation) {
     const button = referenceButton([b]);
     button.id = "exportRecord";
@@ -2290,6 +2295,14 @@ setupAcademic((source) => {
 });
 setupIndexing();
 setup();
+setupLibrary({
+  bookmarks: () => [
+    ...catalog.filter((book) => saved.includes(book.id)),
+    ...stored.filter((book) => saved.includes(book.id)),
+  ],
+  localBook: (id) => catalog.find((book) => book.id === id),
+  openBook: (book) => detail(book),
+});
 initializeHistory().then(() => {
   if (page === "المحفوظات" || q) render();
 });
