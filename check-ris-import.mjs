@@ -81,6 +81,13 @@ assert.deepEqual(parseRIS(libraryRIS(pages)).records, pages);
 const annotated = libraryRIS(pages).replaceAll("N1  - ", "N1  - private · ");
 assert.deepEqual(parseRIS(annotated).records, pages);
 const book = "TY  - BOOK\nTI  - A title\nSN  - ISBN-13: 978-9948-16-851-5\n";
+const shortISBN =
+  book.replace("ISBN-13: 978-9948-16-851-5", "9948168518") + "ER  -\n";
+assert.equal(parseRIS(shortISBN + book + "ER  -\n").duplicates, 1);
+assert.equal(
+  parseRIS(shortISBN, parseRIS(book + "ER  -\n").records).duplicates,
+  1,
+);
 const edition = book + "ET  - 2\nER  -\n";
 const mixed = parseRIS(book + edition + book + "ER  -\n" + book);
 assert.equal(mixed.invalid, 2); // interrupted and unterminated records

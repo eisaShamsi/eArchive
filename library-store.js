@@ -1,5 +1,5 @@
 import { createStore, get, update } from "idb-keyval";
-import { cleanRecord } from "./library-records.js";
+import { cleanRecord, referenceIndex } from "./library-records.js";
 
 // One document in a separate database keeps every change atomic, including
 // removing a folder and its memberships. Existing bookmarks are independent.
@@ -247,12 +247,12 @@ export function reduceLibrary(previous, action, { seed = "0", now = 0 } = {}) {
       // Recheck inside the same IndexedDB transaction. Another tab may
       // have saved a record while the import preview was open.
       const ids = new Set(items.map((i) => i.id));
-      const keys = new Set(items.map((i) => i.record.key));
+      const keys = referenceIndex(items.map((i) => i.record));
       result.imported = 0;
       for (const raw of action.records) {
         const record = recordOf(raw);
-        if (keys.has(record.key)) continue;
-        keys.add(record.key);
+        if (keys.has(record)) continue;
+        keys.add(record);
         items.push({
           id: fresh("i", ids),
           record,

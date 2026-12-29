@@ -50,19 +50,51 @@ function isbn(value) {
   );
   return sum % (ten ? 11 : 10) === 0 ? v : "";
 }
+export function canonicalISBN(value) {
+  const raw = isbn(value);
+  if (raw.length !== 10) return raw;
+  const digits = "978" + raw.slice(0, 9);
+  const sum = [...digits].reduce(
+    (total, c, i) => total + Number(c) * (i % 2 ? 3 : 1),
+    0,
+  );
+  return digits + ((10 - (sum % 10)) % 10);
+}
 function values(input) {
   return Array.isArray(input) ? input : [input];
+}
+// Keep existing database keys intact. Some projects predate normalized
+// identifiers and may contain both ISBN forms with different user notes.
+export function referenceIndex(existing = []) {
+  const seen = new Set();
+  function keys(r) {
+    if (typeof r === "string") return [r];
+    const result = [r.key];
+    // Reuse the database identity rules for edition, chapter and page.
+    if (r.isbn)
+      result.push(
+        identity({ ...r, doi: "", pmid: "", isbn: canonicalISBN(r.isbn) }),
+      );
+    if (r.pmid && r.doi) result.push(identity({ ...r, doi: "" }));
+    if (r.fileKey) result.push("file:" + r.fileKey);
+    return result;
+  }
+  const add = (record) => keys(record).forEach((key) => seen.add(key));
+  for (const record of existing) add(record);
+  return { add, has: (record) => keys(record).some((key) => seen.has(key)) };
 }
 function identity(r) {
   // Course lists and authors' catalogues often use one URL for many works.
   // Page and edition locators still distinguish hits within one publication.
   let base;
   if (r.doi) base = ["doi", r.doi.toLowerCase()];
+  else if (r.pmid) base = ["pmid", r.pmid];
   // The ISBN of a chapter belongs to its parent book. Do not collapse
   // different contributions into that book or into one another.
   else if (r.isbn && r.format === "chapter")
     base = ["chapter", r.isbn, r.title.normalize("NFC"), r.author, r.firstPage];
   else if (r.isbn) base = ["isbn", r.isbn];
+  else if (r.fileKey) base = ["pdf", r.fileKey];
   else {
     let canonical = "";
     if (r.url) {
@@ -114,9 +146,16 @@ export function cleanRecord(input) {
     doi(refs.find(([, url]) => /^https:\/\/(dx\.)?doi\.org\//i.test(url))?.[1]);
   if (identifier && !refs.length)
     add(source || "DOI", "https://doi.org/" + identifier);
+  const pmid = text(b.pmid, 16);
+  const pubmed = /^[1-9]\d{0,8}$/.test(pmid) ? pmid : "";
+  if (pubmed) add("PubMed", "https://pubmed.ncbi.nlm.nih.gov/" + pubmed + "/");
+  const fileKey =
+    typeof b.fileKey === "string" && /^[a-f0-9]{64}$/.test(b.fileKey)
+      ? b.fileKey
+      : "";
   const code = text(b.code, 64) || text(b.isbn, 64);
   const number = isbn(b.isbn) || isbn(code);
-  if (!refs.length && !number && id === null) return null;
+  if (!refs.length && !number && id === null && !fileKey) return null;
 
   const brief =
     Array.isArray(b.brief) && b.brief.length === 5
@@ -182,6 +221,8 @@ export function cleanRecord(input) {
       if (value) record[key] = value;
     }
   }
+  if (pubmed) record.pmid = pubmed;
+  if (fileKey) record.fileKey = fileKey;
   if (id !== null) record.id = id;
   if (brief.length && brief.every(Boolean)) record.brief = brief;
   // Preserve the verified, family-name-first forms for curated editions.
@@ -255,7 +296,7 @@ function ris(r) {
   for (const serial of r.issn) add("SN", serial);
   add("DO", r.doi);
   add("DB", r.source);
-  add("AN", r.reference);
+  add("AN", r.reference || (r.pmid && "PMID: " + r.pmid));
   add(
     "N1",
     [

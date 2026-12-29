@@ -15,7 +15,8 @@ lazy.push(
   new URL("indices/academic-journals.bin", root).href,
   new URL("guides/", root).href,
   new URL("pdf-support/", root).href,
-  new URL("assets/pdf-reader-", root).href,
+  // Both the reader and the reference importer load the shared PDF.js chunk.
+  new URL("assets/pdf-", root).href,
 );
 const onDemand = (url) => lazy.some((prefix) => url.startsWith(prefix));
 

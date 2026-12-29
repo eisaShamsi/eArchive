@@ -151,6 +151,21 @@ assert.equal(perform("importRecords", batch).imported, 0);
 assert.deepEqual(project().items.slice(0, -1), beforeImport);
 assert.deepEqual(project().items.at(-1).folderIds, [destination]);
 assert.equal(project().items.at(-1).note, "");
+// The same work can be returned under a different identifier. Check again
+// at commit time even if an import dialog opened in another tab was stale.
+const single = (record) =>
+  perform("importRecords", {
+    projectId,
+    records: [{ title: "Reference", ...record }],
+  }).imported;
+assert.equal(single({ doi: "10.1234/ARTICLE", pmid: "31452104" }), 0);
+assert.equal(single({ isbn: "014118776X" }), 1);
+assert.equal(single({ isbn: "9780141187761" }), 0);
+assert.equal(single({ isbn: "9780141187761", format: "chapter" }), 1);
+const fileKey = "f".repeat(64);
+assert.equal(single({ fileKey }), 1);
+assert.equal(single({ fileKey, doi: "10.5555/changed" }), 0);
+assert.deepEqual(project().items.slice(0, beforeImport.length), beforeImport);
 perform("deleteProject", { projectId });
 assert.deepEqual(state, { version: 1, projects: [] });
 

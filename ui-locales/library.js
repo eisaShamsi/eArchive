@@ -241,11 +241,11 @@ export const messages = {
     "导入 RIS",
   ],
   risHelp: [
-    "اختر ملف RIS بترميز UTF-8 لمراجعة المراجع على جهازك. يلزم عنوان مع DOI أو ISBN صالح أو رابط HTTPS. تُستبعد الملاحظات والمرفقات والمكررات.",
-    "Choose a UTF-8 RIS file to review locally. Each reference needs a title and a valid DOI, ISBN or HTTPS link. Notes, attachments and duplicates are skipped.",
-    "Vérifiez votre fichier RIS UTF-8 sur cet appareil. Chaque référence doit avoir un titre et un DOI, un ISBN ou un lien HTTPS valide. Les notes, pièces jointes et doublons sont ignorés.",
-    "Revisa un archivo RIS en UTF-8 en este dispositivo. Cada referencia requiere un título y un DOI, ISBN o enlace HTTPS válido. Se omiten notas, adjuntos y duplicados.",
-    "选择 UTF-8 编码的 RIS 文件，在本机预览。每条文献需有标题及有效的 DOI、ISBN 或 HTTPS 链接。笔记、附件和重复项将被跳过。",
+    "اختر ملف RIS بترميز UTF-8 لمراجعة المراجع على جهازك. يلزم عنوان مع DOI أو ISBN أو PMID صالح أو رابط HTTPS. تُستبعد الملاحظات والمرفقات والمكررات.",
+    "Choose a UTF-8 RIS file to review locally. Each reference needs a title and a valid DOI, ISBN, PMID or HTTPS link. Notes, attachments and duplicates are skipped.",
+    "Vérifiez votre fichier RIS UTF-8 sur cet appareil. Chaque référence doit avoir un titre et un DOI, un ISBN, un PMID ou un lien HTTPS valide. Les notes, pièces jointes et doublons sont ignorés.",
+    "Revisa un archivo RIS en UTF-8 en este dispositivo. Cada referencia requiere un título y un DOI, ISBN, PMID o enlace HTTPS válido. Se omiten notas, adjuntos y duplicados.",
+    "选择 UTF-8 编码的 RIS 文件，在本机预览。每条文献需有标题及有效的 DOI、ISBN、PMID 或 HTTPS 链接。笔记、附件和重复项将被跳过。",
   ],
   risFile: [
     "ملف RIS · حتى 2 ميغابايت و1,000 مرجع",

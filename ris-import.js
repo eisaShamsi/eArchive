@@ -1,4 +1,4 @@
-import { cleanRecord } from "./library-records.js";
+import { cleanRecord, referenceIndex } from "./library-records.js";
 import { featuredBooks } from "./featured-books.js";
 
 export const MAX_RIS_BYTES = 2 * 1024 * 1024;
@@ -41,6 +41,7 @@ function readRecord(f) {
     s.replace(/^(?:ISBN(?:-1[03])?|ISSN)[: ]+ */i, ""),
   );
   const urls = f.UR || [];
+  const pmid = /^PMID\s*:\s*([1-9]\d{0,8})$/i.exec(f.AN?.[0])?.[1];
   const doi =
     f.DO?.[0] || urls.find((v) => /^https?:\/\/(?:dx\.)?doi\.org\//i.test(v));
   const date = f.PY?.[0] || f.Y1?.[0] || f.DA?.[0] || "";
@@ -61,7 +62,8 @@ function readRecord(f) {
     summary: f.AB?.[0],
     edition: f.ET?.[0],
     language: f.LA?.[0],
-    reference: f.AN?.[0],
+    reference: pmid ? "" : f.AN?.[0],
+    pmid,
     page: f.page,
     folio: f.folio,
     doi: doi?.replace(/^http:\/\/(?:dx\.)?doi\.org\//i, ""),
@@ -98,7 +100,7 @@ function readRecord(f) {
 // Parse the entire file before the caller starts a storage transaction.
 // Accept complete TY…ER records only. Ignore attachments, IDs, private
 // notes and tags. Never dereference an imported URL.
-export function parseRIS(text, existingKeys = []) {
+export function parseRIS(text, existing = []) {
   if (typeof text !== "string") throw new Error("invalid");
   if (
     text.length > MAX_RIS_BYTES ||
@@ -106,7 +108,7 @@ export function parseRIS(text, existingKeys = []) {
   )
     throw new Error("limit");
   if (/[\u0000\ufffd]/u.test(text)) throw new Error("invalid");
-  const seen = new Set(existingKeys);
+  const seen = referenceIndex(existing);
   const records = [];
   let duplicates = 0,
     invalid = 0,
@@ -131,9 +133,9 @@ export function parseRIS(text, existingKeys = []) {
     else if (code === "ER") {
       const record = readRecord(fields);
       if (!record) invalid++;
-      else if (seen.has(record.key)) duplicates++;
+      else if (seen.has(record)) duplicates++;
       else {
-        seen.add(record.key);
+        seen.add(record);
         records.push(record);
       }
       fields = null;

@@ -337,7 +337,7 @@ export function openCitations(records) {
       author,
       item.issued?.literal || item.issued?.["date-parts"]?.[0]?.[0],
       item.archive || item.publisher || item.source,
-      item.DOI || item.ISBN,
+      item.DOI || item.ISBN || (item.PMID && "PMID " + item.PMID),
     ]
       .filter(Boolean)
       .join(" · ");
