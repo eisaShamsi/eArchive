@@ -85,6 +85,12 @@ export function initLive({ t, documents, selection }) {
     el("linkHint").textContent = t(enabled ? "linkHint" : "liveUnsupported");
     if (enabled && isWordWeb(host))
       el("linkHint").append(" ", t("webLinkHint"));
+    if (enabled && typeof __EARCHIVE_BUILD__ !== "undefined") {
+      const { version, build } = __EARCHIVE_BUILD__;
+      const label = node("bdi", version + " · " + build);
+      label.dir = "ltr";
+      el("linkHint").append(" ", label);
+    }
   }
   function locate(raw, id, number) {
     const button = node("button", t("locateLive") + " · " + number);
@@ -149,14 +155,18 @@ export function initLive({ t, documents, selection }) {
     } catch (error) {
       reset();
       const code =
-        { edited: "liveEdited", protected: "liveGuard" }[error.message] ||
-        error.message;
+        {
+          edited: "liveEdited",
+          protected: "liveGuard",
+          noteMissing: "liveGuard",
+          noteType: "liveGuard",
+        }[error.message] || error.message;
       message.textContent = Object.hasOwn(liveLabels, code)
         ? t(code)
         : Object.hasOwn(refreshLabels, code)
           ? text(code)
           : t("liveUnconfirmed");
-      if (code === "liveUnconfirmed" && /^W[1-8]$/.test(error.stage))
+      if (code === "liveUnconfirmed" && /^W[1-8][PETBNFX]?$/.test(error.stage))
         message.append(" (" + error.stage + ")");
       if (error.location) {
         const { raw, id, number } = error.location;
