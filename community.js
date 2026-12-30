@@ -149,6 +149,7 @@ export function pressMatches(items, query, options) {
       format: o.digital ? "community" : o.type,
       language: a.language,
       url: a.url,
+      summaryKind: "notice",
       summary: a.issue
         ? "وصف للخبر في العدد «" +
           a.issue +

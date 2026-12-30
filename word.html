@@ -149,7 +149,15 @@
         <h3 data-label="preview"></h3>
         <div id="preview" aria-live="polite"></div>
         <p id="compat" data-label="compat" hidden></p>
+        <p class="hint" id="linkHint" data-label="linkHint" hidden></p>
         <div class="actions">
+          <button
+            id="insertLive"
+            class="primary"
+            data-label="link"
+            hidden
+            disabled
+          ></button>
           <button
             id="insert"
             class="primary"
@@ -160,13 +168,40 @@
           <button id="copy" data-label="copy" disabled></button>
         </div>
         <p id="feedback" role="status"></p>
-        <p class="hint" data-label="limits"></p>
+        <p id="limits" class="hint" data-label="limits"></p>
         <details id="linkedExport">
           <summary data-refresh="linked"></summary>
           <p class="hint" data-refresh="hint"></p>
           <button id="makeLinked" data-refresh="create"></button>
           <p id="exportStatus" role="status"></p>
         </details>
+      </section>
+      <section id="live" hidden>
+        <h2 data-label="liveTitle"></h2>
+        <p class="hint" data-label="liveHint"></p>
+        <label>
+          <span data-label="style"></span>
+          <select id="liveStyle">
+            <option value="" data-refresh="retain"></option>
+          </select>
+        </label>
+        <label class="liveCombine">
+          <input id="combine" type="checkbox" />
+          <span data-label="liveCombine"></span>
+        </label>
+        <div id="liveMarks"></div>
+        <button class="primary" id="liveReview" data-refresh="review"></button>
+        <p id="liveStatus" role="status"></p>
+        <div id="liveList"></div>
+        <button id="liveForget" hidden data-label="liveForget"></button>
+        <div id="liveSave" hidden>
+          <p class="hint" data-label="liveCaution"></p>
+          <button
+            class="primary"
+            id="liveApply"
+            data-label="liveApply"
+          ></button>
+        </div>
       </section>
       <section id="refresh">
         <h2 data-refresh="refresh"></h2>

@@ -1,3 +1,5 @@
+import { resultSummary } from "./result-summary.js";
+import { attachSummary, clearSummaries } from "./summary-language.js";
 import {
   createElement,
   LibraryBig,
@@ -809,12 +811,22 @@ function card(item, paths) {
     links.append(anchors);
     meta.append(links);
   }
-  if (r.brief?.[locale()]) {
+  // Only pass the bibliographic record. Notes, highlights and attachments
+  // remain private. Saved summaries are expanded locally, on request.
+  const preview = resultSummary(r);
+  meta.append(preview);
+  if (r.summary || r.brief?.[locale()]) {
     const abstract = el("details", "libAbstract");
-    abstract.append(
-      el("summary", "", t("abstract")),
-      auto("p", "libHint", r.brief[locale()]),
-    );
+    const full = el("div", "libHint");
+    abstract.append(el("summary", "", t("abstract")), full);
+    abstract.ontoggle = () => {
+      preview.hidden = abstract.open;
+      if (abstract.open) attachSummary(full, r);
+      else {
+        clearSummaries(abstract);
+        full.replaceChildren();
+      }
+    };
     meta.append(abstract);
   }
   const badges = el("div", "libActions");

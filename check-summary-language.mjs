@@ -157,6 +157,7 @@ try {
   };
   const headers = { "access-control-allow-origin": "*" };
   let fail = true;
+  let abstract = summary;
   await p.route("**/*", async (r) => {
     const u = new URL(r.request().url());
     if (u.origin === new URL(root).origin) return r.continue();
@@ -172,7 +173,7 @@ try {
                 DOI: "10.1234/abcd",
                 type: "journal-article",
                 language: "ar",
-                abstract: summary,
+                abstract,
               },
             ],
           },
@@ -211,6 +212,7 @@ try {
   await p.locator(".item").filter({ hasText: book.title }).first().click();
   const box = p.locator("#recordSummary");
   const content = box.locator(":scope > p");
+  const overview = box.locator(".summaryText");
   await content.getByText(translations.ar, { exact: true }).waitFor();
   assert.equal(await box.locator("details p").textContent(), summary);
   assert.match(await box.locator("small").textContent(), /ترجمة/);
@@ -220,12 +222,21 @@ try {
   const pending = p.waitForRequest((r) => r.url().includes("tl=fr"));
   await change("fr");
   await pending;
+  assert.equal(await box.getAttribute("data-summary-kind"), "catalogue");
+  assert.match(await overview.textContent(), /fiche|notice|catalogue/i);
+  // A local fallback must remain visible during network translation.
+  await change("en");
+  await content.getByText(summary, { exact: true }).waitFor();
+  await p.waitForTimeout(400);
+  assert.equal(await overview.textContent(), summary);
   await change("zh");
   await content.getByText(translations["zh-CN"], { exact: true }).waitFor();
   await p.waitForTimeout(450);
   assert.equal(await content.textContent(), translations["zh-CN"]);
   await change("es");
   await box.getByRole("button", { name: "Reintentar" }).waitFor();
+  assert.equal(await box.getAttribute("data-summary-kind"), "catalogue");
+  assert.match(await overview.textContent(), /ficha|catálogo/i);
   fail = false;
   await box.locator("button").click();
   await content.getByText(translations.es, { exact: true }).waitFor();
@@ -246,6 +257,21 @@ try {
   await box.locator("details summary").click();
   assert.equal(await box.locator("details p").innerText(), summary);
   assert.equal(requests.length, count);
+  abstract = [
+    "تبحث هذه الدراسة في السجلات المتاحة في الأرشيف.",
+    ...Array(16).fill("أُرفقت بالبحث فهارس للأسماء والمناطق."),
+    "تظهر النتائج اختلافًا بين السجلات المنشورة وصور الأصول.",
+  ].join(" ");
+  await p.goto(root + "/?q=Original%20title", {
+    waitUntil: "domcontentloaded",
+  });
+  await p.locator(".item").filter({ hasText: book.title }).first().click();
+  await box.locator("details summary").waitFor();
+  assert.equal(await box.getAttribute("data-summary-kind"), "abstract");
+  assert.match(await overview.textContent(), /تبحث.* … .*النتائج/);
+  await box.locator("details summary").click();
+  assert.equal(await box.locator("details p").innerText(), abstract);
+  assert.equal(requests.length, count);
   await p.goto(
     root +
       "/research.html#q=" +
@@ -261,7 +287,7 @@ try {
       locale,
     );
     assert.deepEqual(
-      await list.allTextContents(),
+      await list.locator(".summaryText").allTextContents(),
       references.map((r) => localSummary(r, locale)),
     );
   }

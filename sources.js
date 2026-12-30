@@ -1,3 +1,9 @@
+import {
+  catalogueText,
+  firstDescription,
+  summaryFields,
+  subjectTerms,
+} from "./catalogue-summary.js";
 import { familyCatalogue, familyMatcher, familyKind } from "./genealogy.js";
 import { catalogueRequest } from "./catalogue-request.js";
 import { serviceAd } from "./service-ads.js";
@@ -74,6 +80,11 @@ const slug = (s) =>
 const publicDescriptions = new Set([
   "archive",
   "google",
+  "library",
+  "apple",
+  "finna",
+  "partners",
+  "europePMC",
   "crossref",
   "datacite",
   "nasa",
@@ -129,6 +140,22 @@ export function normalize(x, provider) {
       Boolean(x.failed),
       used ? clean(x.grade) : "",
     ]);
+  const direct = firstDescription(x.summary);
+  const abstract = direct ? "" : firstDescription(x.abstract);
+  const summary = direct || abstract || firstDescription(x.description);
+  const summaryKind = direct
+    ? x.summaryKind
+    : abstract
+      ? "abstract"
+      : "description";
+  const fields = summaryFields(
+    { summaryKind, subjects: x.subjects ?? x.subject },
+    summary,
+  );
+  const publicText =
+    publicDescriptions.has(provider) &&
+    summary &&
+    !["notice", "metadata", "extract"].includes(fields.summaryKind);
   return classifyFile({
     id,
     title,
@@ -155,13 +182,14 @@ export function normalize(x, provider) {
     work: /^\/works\/OL\d+W$/.test(x.work) ? x.work : "",
     publisher: clean(x.publisher),
     ...(x.doi ? { doi: clean(x.doi) } : {}),
+    ...(/^[1-9]\d{0,8}$/.test(String(x.pmid || "")) && {
+      pmid: String(x.pmid),
+    }),
     dateRange: clean(x.dateRange),
-    ...(publicDescriptions.has(provider) && x.summary
-      ? { publicSummary: true }
-      : {}),
-    summary:
-      typeof x.summary === "string" ? x.summary.trim().slice(0, 6000) : "",
-    excerpt: clean(x.excerpt),
+    ...(publicText ? { publicSummary: true } : {}),
+    summary,
+    ...fields,
+    excerpt: catalogueText(x.excerpt, 240),
     alternate: clean(x.alternate),
     repository: clean(x.repository),
     ...(x.reference ? { reference: clean(x.reference) } : {}),
@@ -330,7 +358,8 @@ export async function search(engine, query, signal, key, options) {
       .map((d) => ({
         title: value(d.title)?.replaceAll("_", " "),
         author: value(d.creator),
-        summary: value(d.description)?.replace(/<[^>]+>/g, " "),
+        summary: value(d.description),
+        subjects: d.subject,
         language: value(d.language),
         format: archiveFormat(d, scope),
         category:
@@ -348,6 +377,9 @@ export async function search(engine, query, signal, key, options) {
   } else if (engine.kind === "library" && work)
     rows = data.entries.map((d) => ({
       title: d.title,
+      summary: d.description,
+      excerpt: firstDescription(d.first_sentence),
+      subjects: d.subjects,
       format: "translations",
       category: "طبعة",
       publisher: d.publishers?.join("، "),
@@ -369,6 +401,9 @@ export async function search(engine, query, signal, key, options) {
         title: edition?.title || d.title,
         category: edition ? d.title : "كتاب",
         work: d.key,
+        subjects: d.subject,
+        // A work's opening sentence can differ from a particular translation.
+        excerpt: firstDescription((edition || d).first_sentence),
         language: (edition?.language || d.language)?.join(", "),
         author: d.author_name?.join("، "),
         year: edition
@@ -388,6 +423,8 @@ export async function search(engine, query, signal, key, options) {
     rows = data.results.map((d) => ({
       title: d.trackName,
       author: d.artistName,
+      summary: d.description,
+      subjects: d.genres,
       price: d.price,
       currency: d.currency,
       year: d.releaseDate,
@@ -406,7 +443,8 @@ export async function search(engine, query, signal, key, options) {
         language: v.language,
         publisher: v.publisher,
         summary: v.description,
-        excerpt: d.searchInfo?.textSnippet?.replace(/<[^>]+>/g, " "),
+        subjects: v.categories,
+        excerpt: d.searchInfo?.textSnippet,
         code: v.industryIdentifiers?.find((i) => i.type === "ISBN_13")
           ?.identifier,
         cover: v.imageLinks?.thumbnail?.replace(/^http:/, "https:"),
@@ -493,6 +531,45 @@ export function crossCheckRows(
   }
   return rows;
 }
+// Keep the selected text, attribution type and permission for translation
+// together. A matched page's boilerplate must not displace a real abstract.
+function contentRank(row) {
+  if (!row.summary) return 0;
+  if (row.brief?.[0] === row.summary) return 5;
+  switch (row.summaryKind) {
+    case "abstract":
+      return 4;
+    case "notice":
+      return 1;
+    case "metadata":
+      return 1;
+    case "extract":
+      return 2;
+    default:
+      return 3;
+  }
+}
+export function mergeSummary(target, source) {
+  const rank = contentRank(source);
+  const current = contentRank(target);
+  if (
+    rank > current ||
+    (rank && rank === current && source.matchedPage && rank < 5)
+  ) {
+    target.summary = source.summary;
+    if (source.summaryKind) target.summaryKind = source.summaryKind;
+    else delete target.summaryKind;
+    if (source.publicSummary === true) target.publicSummary = true;
+    else delete target.publicSummary;
+    if (rank === 5) target.brief = source.brief;
+  }
+  if (Array.isArray(source.subjects) && source.subjects.length) {
+    target.subjects = subjectTerms([
+      ...(target.subjects || []),
+      ...source.subjects,
+    ]);
+  }
+}
 export function merge(rows) {
   const books = [];
   rows = [...rows].sort(
@@ -534,11 +611,7 @@ export function merge(rows) {
       match.fullTextQuery = row.fullTextQuery;
       if (row.proof) match.proof = row.proof;
     }
-    if (row.summary && (row.matchedPage || !match.summary)) {
-      match.summary = row.summary;
-      if (row.publicSummary) match.publicSummary = true;
-      else delete match.publicSummary;
-    }
+    mergeSummary(match, row);
     for (const key of ["refs", "offers"])
       for (const entry of row[key])
         if (

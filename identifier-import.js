@@ -1,3 +1,4 @@
+import { firstDescription, openAlexAbstract } from "./catalogue-summary.js";
 import { catalogueRequest } from "./catalogue-request.js";
 import { canonicalISBN, cleanRecord } from "./library-records.js";
 import { featuredBooks } from "./featured-books.js";
@@ -146,7 +147,8 @@ function crossref(data, id) {
     language: r.language,
     issn: r.ISSN,
     isbn: r.ISBN?.find((v) => canonicalISBN(v)),
-    summary: plain(r.abstract),
+    summary: firstDescription(r.abstract),
+    summaryKind: "abstract",
   };
 }
 function datacite(data, id) {
@@ -170,10 +172,12 @@ function datacite(data, id) {
     issueNumber: r.container?.issue,
     firstPage: r.container?.firstPage,
     lastPage: r.container?.lastPage,
-    summary: plain(
-      r.descriptions?.find((d) => d.descriptionType === "Abstract")
-        ?.description,
+    summary: firstDescription(
+      r.descriptions?.find(
+        (d) => d.descriptionType === "Abstract" && d.description?.trim(),
+      )?.description,
     ),
+    summaryKind: "abstract",
   };
 }
 
@@ -194,6 +198,8 @@ function openLibrary(data, id) {
     author: authors(r.authors),
     publisher: authors(r.publishers),
     year: year(r.publish_date),
+    summary: firstDescription(r.description),
+    summaryKind: "description",
     edition: r.edition_name,
     url: "https://openlibrary.org/isbn/" + id,
   };
@@ -214,7 +220,8 @@ function googleBooks(data, id) {
     publisher: plain(r.publisher),
     year: year(r.publishedDate),
     language: r.language,
-    summary: plain(r.description),
+    summary: firstDescription(r.description),
+    summaryKind: "description",
     url: "https://books.google.com/books?vid=ISBN" + id,
   };
 }
@@ -247,7 +254,8 @@ function europePMC(data, id) {
     ...pages(r.pageInfo),
     issn: [j?.journal?.issn, j?.journal?.essn],
     language: r.language,
-    summary: plain(r.abstractText),
+    summary: firstDescription(r.abstractText),
+    summaryKind: "abstract",
   };
 }
 function pubmed(data, id) {
@@ -276,6 +284,15 @@ function pubmed(data, id) {
   };
 }
 
+function openAlex(data, id) {
+  if (doi(data?.doi) !== id) return;
+  return {
+    title: plain(data.title),
+    doi: id,
+    summary: firstDescription(openAlexAbstract(data)),
+    summaryKind: "abstract",
+  };
+}
 function providers({ kind, value }) {
   if (kind === "doi")
     return [
@@ -332,7 +349,23 @@ function providers({ kind, value }) {
   ];
 }
 
-export async function resolveIdentifier(id, { signal } = {}) {
+// Reference imports can use metadata-only hits. An explicit summary lookup
+// continues to the next provider until the matching edition has actual prose.
+function usableSummary(record) {
+  const s = record.summary;
+  return !!(
+    s &&
+    s !== record.title &&
+    /\p{L}/u.test(s) &&
+    !/^(?:n\/?a|none|null|(?:no |without )?(?:abstract|description|summary)(?: (?:not )?available)?[.]?|https?:\/\/\S+)$/i.test(
+      s,
+    )
+  );
+}
+export async function resolveIdentifier(
+  id,
+  { signal, requireSummary = false } = {},
+) {
   signal?.throwIfAborted();
   const parsed = parseIdentifier(id?.value, id?.kind);
   if (!parsed || id.kind !== parsed.kind) throw Error("invalid");
@@ -341,11 +374,27 @@ export async function resolveIdentifier(id, { signal } = {}) {
     const local = [...featuredBooks, ...books].find(
       (r) => canonicalISBN(r.isbn || r.code) === value,
     );
-    if (local) return { record: cleanRecord(local), provider: "eArchive" };
+    const record = local && cleanRecord(local);
+    if (record && (!requireSummary || usableSummary(record)))
+      return { record, provider: "eArchive" };
   }
-  let unavailable = false;
-  for (const [provider, key, url, map] of providers(parsed)) {
+  const attempts = providers(parsed);
+  if (requireSummary && kind === "doi")
+    attempts.push([
+      "OpenAlex",
+      "openalex",
+      "https://api.openalex.org/works/https://doi.org/" +
+        value.split("/").map(encodeURIComponent).join("/") +
+        "?select=doi,title,abstract_inverted_index",
+      openAlex,
+    ]);
+  let unavailable = false,
+    timedOut = false;
+  for (const [provider, key, url, map] of attempts) {
     signal?.throwIfAborted();
+    // PubMed eSummary has citation metadata but no abstract. Europe PMC
+    // above is the abstract-bearing MED endpoint for this PMID.
+    if (requireSummary && key === "pubmed") continue;
     const timeout = AbortSignal.timeout(9000);
     try {
       const data = await catalogueRequest(key, url, {
@@ -354,14 +403,22 @@ export async function resolveIdentifier(id, { signal } = {}) {
         referrerPolicy: "no-referrer",
       });
       signal?.throwIfAborted();
+      timeout.throwIfAborted();
       const raw = map(data, value);
       if (!raw) continue;
       const record = cleanRecord({ ...raw, source: provider });
-      if (record && record[kind] === value) return { record, provider };
+      if (
+        record &&
+        record[kind] === value &&
+        (!requireSummary || usableSummary(record))
+      )
+        return { record, provider };
     } catch (err) {
       signal?.throwIfAborted();
+      if (timeout.aborted || err?.name === "TimeoutError") timedOut = true;
       if (!["404", "410"].includes(err.message)) unavailable = true;
     }
   }
+  if (requireSummary && timedOut) throw Error("timeout");
   throw Error(unavailable ? "network" : "notFound");
 }

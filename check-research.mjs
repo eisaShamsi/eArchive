@@ -30,6 +30,7 @@ for (const [dates, expected] of [
     creators: [{ name: "A. Author" }],
     types: { resourceTypeGeneral: "JournalArticle" },
     descriptions: [{ description: "A study of national planning" }],
+    subjects: [{ subject: "Planning" }],
     publisher: "Example Press",
     publicationYear: 1970,
     language: "en",

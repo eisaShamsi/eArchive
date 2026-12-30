@@ -1,3 +1,4 @@
+import { resultSummary } from "./result-summary.js";
 import { loadJournals, journalBrief } from "./academic-journals.js";
 import journalCounts from "./academic-journal-counts.json" with { type: "json" };
 import { openAlexAbstract } from "./federation.js";
@@ -5,6 +6,7 @@ import { libraryActions } from "./research-library.js";
 import { esc, safe } from "./sources.js";
 import { locales } from "./ui-language.js";
 import { academic, sectors } from "./ui-locales/academic.js";
+import { messages as libraryLabels } from "./ui-locales/library.js";
 import {
   affiliationURL,
   entries,
@@ -294,9 +296,9 @@ async function research(details, page = 1) {
       const item = results[i];
       const summary = openAlexAbstract(item);
       const url = safe(item.doi) || safe(item.id);
-      if (!url || !item.title) continue;
       const record = {
         summary,
+        summaryKind: "abstract",
         title: item.title,
         url,
         refs: [
@@ -308,14 +310,15 @@ async function research(details, page = 1) {
         source: "OpenAlex",
         format: "research",
       };
-      if (summary) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = t("abstract");
-        abstracts.set(button, record);
-        container.append(button);
-      }
-      container.append(libraryActions(record));
+      container.append(resultSummary(record));
+      if (!url || !item.title) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = summary
+        ? t("abstract")
+        : libraryLabels.abstract[language()];
+      abstracts.set(button, record);
+      container.append(button, libraryActions(record));
     }
     if (results.length && page * 8 < Math.min(10000, meta?.count || 0))
       next.insertAdjacentHTML(
@@ -386,10 +389,15 @@ export function setupAcademic(openRecord) {
           el.querySelector(".academicLinks").append(
             libraryActions(journalRecord(card)),
           );
-        else
+        else {
+          if (!el.querySelector(".workSummary"))
+            el.querySelector("h3").after(
+              resultSummary(workRecord(card.items[0])),
+            );
           el.querySelectorAll("section").forEach((section, j) => {
             section.append(libraryActions(workRecord(card.items[j])));
           });
+        }
       });
     }
     $("#academicMore").hidden = limit >= cards.length;

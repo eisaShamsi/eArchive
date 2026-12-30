@@ -154,7 +154,7 @@ export function endpoint(
         limit: 20,
         page,
         fields:
-          "key,title,author_name,cover_i,first_publish_year,language" +
+          "key,title,author_name,cover_i,first_publish_year,language,subject,first_sentence" +
           (language
             ? ",editions,editions.key,editions.title,editions.language,editions.cover_i"
             : ""),
@@ -224,7 +224,7 @@ export function endpoint(
           : {}),
         "disable-facets": true,
         "fields[dois]":
-          "titles,creators,types,publisher,publicationYear,language,descriptions",
+          "titles,creators,types,publisher,publicationYear,language,descriptions,subjects",
         "page[size]": 20,
         "page[number]": page,
         ...(cite[scope]
@@ -236,6 +236,23 @@ export function endpoint(
           : {}),
       });
   }
+}
+// DataCite permits several descriptions, including methods, funding and
+// contents. Prefer an explicitly identified abstract, wherever it occurs.
+function dataCiteDescription(items) {
+  if (!Array.isArray(items)) return {};
+  let fallback;
+  for (const item of items.slice(0, 32)) {
+    const summary = item?.description;
+    if (typeof summary !== "string" || !summary.trim()) continue;
+    if (
+      typeof item.descriptionType === "string" &&
+      item.descriptionType.toLowerCase() === "abstract"
+    )
+      return { summary, summaryKind: "abstract" };
+    fallback ||= summary;
+  }
+  return fallback ? { summary: fallback, summaryKind: "description" } : {};
 }
 export function researchRows(kind, data) {
   if (kind === "ror")
@@ -270,7 +287,9 @@ export function researchRows(kind, data) {
           ?.map((a) => a.name || [a.given, a.family].filter(Boolean).join(" "))
           .join("، "),
         publisher: x.publisher,
-        summary: x.abstract?.replace(/<[^>]+>/g, " "),
+        summary: x.abstract,
+        summaryKind: "abstract",
+        subjects: x.subject,
         year: x.issued?.["date-parts"]?.[0]?.[0],
         language: x.language,
         url: x.DOI ? "https://doi.org/" + x.DOI : x.URL,
@@ -283,7 +302,10 @@ export function researchRows(kind, data) {
       title: x.titles?.[0]?.title,
       author: x.creators?.map((a) => a.name).join("، "),
       publisher: x.publisher,
-      summary: x.descriptions?.[0]?.description,
+      ...dataCiteDescription(x.descriptions),
+      subjects: Array.isArray(x.subjects)
+        ? x.subjects.slice(0, 24).map((s) => s?.subject)
+        : [],
       year: x.publicationYear,
       language: x.language,
       url: "https://doi.org/" + id,

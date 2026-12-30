@@ -82,6 +82,8 @@ function product(kind, p, v) {
     url.searchParams.set("variant", v.id.split("/").pop());
   return {
     title: p.title,
+    summary: p.description,
+    summaryKind: "description",
     author,
     publisher,
     url: url.href,
@@ -107,7 +109,7 @@ export async function shopSearch(kind, text, signal, cursor = null, code = "") {
   const query = `query($q:String!,$after:String) ${kind === "wob" ? "@inContext(country:GB)" : ""}{
  products(first:20,after:$after,query:$q,sortKey:RELEVANCE){
  pageInfo{hasNextPage endCursor}
- nodes{title handle vendor productType tags onlineStoreUrl featuredImage{url}
+ nodes{title description(truncateAt:1200) handle vendor productType tags onlineStoreUrl featuredImage{url}
  variants(first:${kind === "wob" ? 40 : 10}){nodes{id title barcode availableForSale price{amount currencyCode}}}}}}`;
   const response = await fetch(
     "https://" + shops[kind][1] + "/api/2026-01/graphql.json",

@@ -1,3 +1,5 @@
+import { resultSummary } from "./result-summary.js";
+import { offerSummaryLookup } from "./lookup-summary.js";
 import { citationButton } from "./citations.js";
 import {
   attachSummary,
@@ -100,6 +102,7 @@ import {
   safe,
   link,
   merge,
+  mergeSummary,
   normalize,
   search,
   crossCheckRows,
@@ -1483,6 +1486,7 @@ function render() {
           ),
         ],
       };
+      mergeSummary(list[i], entry);
     }
   }
   if (page === "نتائج البحث" && plan) list = web.slice();
@@ -1844,6 +1848,12 @@ function render() {
               ? "لم يظهر تطابق في المصادر المتاحة. لم يكتمل فحص جميع المصادر. راجع حالة المصادر أو حدّث النتائج."
               : "لم يظهر تطابق في الصفحات التي فُحصت. جرّب تعديل الموضوع والتسميات أو جلب المزيد إن توفر."
     }<button data-page="الرئيسة">العودة للرئيسة</button></div>`;
+  // The rotating home shelf links to full details. Only result lists and
+  // saved records need compact summaries alongside the other card metadata.
+  if (!home)
+    grid.querySelectorAll(".item .cost").forEach((priceRow, i) => {
+      priceRow.before(resultSummary(summaryRecord(list[i])));
+    });
   icons();
 }
 const appURL = "https://earchive.ae/";
@@ -1962,7 +1972,26 @@ async function compareTitle(book) {
   detail(book);
 }
 const labels = { new: "ورقي جديد", used: "ورقي مستعمل", ebook: "إلكتروني" };
+const plotDescription =
+  "يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو.";
+function summaryRecord(b) {
+  // Page hits already carry the original quotations and their coordinates.
+  // Keep these next to the highlighting controls in every interface language.
+  if (b.passages?.length) return b;
+  return b.refs?.some(([, url]) =>
+    url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_"),
+  )
+    ? {
+        ...b,
+        summary: plotDescription,
+        summaryNotice: b.summaryKind === "notice" ? b.summary : undefined,
+        summaryKind: "description",
+        publicSummary: false,
+      }
+    : b;
+}
 function detail(b) {
+  const record = summaryRecord(b);
   clearSummaries(dialog);
   const context = searchContext();
   const highlightTerms = sourceLabels(b, context);
@@ -2004,10 +2033,10 @@ function detail(b) {
  ${searchHeading(context.query)}
  <div class="info"><div class="book${b.format === "genealogy" ? " familyBook" : ""}">${cover(b)}</div><div><small>${b.condition === "used" ? "مستعمل · " : ""}${esc(b.type)}${b.category === b.type ? "" : " / " + esc(b.category)}</small><h2 id="recordTitle" dir="auto">${esc(b.title)}</h2><span translate="no" dir="auto">${esc(b.author)}</span>${b.translator ? `<div><span>ترجمة</span> <bdi translate="no">${esc(b.translator)}</bdi></div>` : ""}<p>${esc([b.publisher, b.year, b.language || (!b.refs ? "العربية" : "")].filter(Boolean).join(" · "))}<br><bdi>${b.code ? (b.code.startsWith("97") ? "ISBN " : "GTIN ") + esc(b.code) : ""}</bdi></p></div></div>
  ${b.alternate ? `<p dir="auto">${esc(b.alternate)}</p>` : ""}
- ${b.refs?.some(([, url]) => url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_")) ? '<p><span id="plotSummary" translate="no">يوقع بخل إشحفان من حوله في مواقف كوميدية. كتب سلطان الشاعر القصة والحوار، وكتب محمد الجناحي السيناريو.</span> <a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a></p>' : ""}
+ <div id="recordSummary" aria-live="polite" translate="no"></div>
+ ${record.summary === plotDescription ? '<a href="https://elcinema.com/work/1391608/" target="_blank" rel="noopener noreferrer">ملخص القصة وفريق العمل على السينما.كوم ↗</a>' : ""}
  ${b.proof ? `<p><b>${esc(b.proof)}</b></p>` : ""}
- ${b.passages ? pageLinks(b.passages) : b.excerpt ? `<p dir="auto">${esc(b.excerpt)}</p>` : ""}
- ${b.summary ? '<div id="recordSummary" aria-live="polite" translate="no"></div>' : ""}
+ ${b.passages ? pageLinks(b.passages) : b.excerpt ? `<p class="recordExcerpt" dir="auto">${esc(b.excerpt)}</p>` : ""}
  ${b.matchedPage && !b.passages ? `<p>أول صفحة مطابقة بحسب الفهرس · ${b.matchedPage}</p>` : ""}
  <h3>${icon("scale")}${available.length > 1 ? "مقارنة الأسعار" : offers.length ? "العروض والروابط" : "روابط المصادر"}</h3>
  ${isBook ? `<button id="compareTitle" ${comparisonRun ? "disabled" : ""}>بحث عن جميع النسخ والأسعار</button><p role="status">${esc(comparisonStatus || (updating ? "جارٍ البحث في المصادر…" : ""))}</p>` : ""}
@@ -2030,14 +2059,10 @@ function detail(b) {
     button.removeAttribute("title");
     dialog.querySelector("#compareTitle")?.before(button);
   }
-  const plot = dialog.querySelector("#plotSummary");
-  if (plot) attachSummary(plot, { summary: plot.textContent });
-  if (b.summary)
-    attachSummary(
-      dialog.querySelector("#recordSummary"),
-      b,
-      () => prefs.onlineSummaries,
-    );
+  const summaryRoot = dialog.querySelector("#recordSummary");
+  const online = () => prefs.onlineSummaries;
+  attachSummary(summaryRoot, record, online);
+  offerSummaryLookup(summaryRoot, record, online);
   const scan = attachSourceViewer(
     dialog,
     b,

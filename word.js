@@ -1,3 +1,5 @@
+import { liveLabels } from "./ui-locales/word-live.js";
+import { initLive } from "./word-live-panel.js";
 import { messages as citations } from "./ui-locales/citations.js";
 import { messages as library } from "./ui-locales/library.js";
 import { languages, messages } from "./ui-locales/word.js";
@@ -12,7 +14,13 @@ import {
 } from "./word-adapter.js";
 
 const el = (id) => document.getElementById(id);
-const strings = { ...library, ...citations, title: library.title, ...messages };
+const strings = {
+  ...library,
+  ...citations,
+  title: library.title,
+  ...messages,
+  ...liveLabels,
+};
 const t = (key) => strings[key][languages.indexOf(el("language").value)];
 const query = new URLSearchParams(location.search);
 const preferred = query.get("lang");
@@ -41,6 +49,7 @@ function displayLanguage(lang) {
   for (const element of document.querySelectorAll("[data-label]"))
     element.textContent = t(element.dataset.label);
   documents.translate();
+  live.reset();
   el("instructions").href =
     "https://github.com/eisaShamsi/eArchive/blob/main/docs/word." +
     (doc.lang === "ar" ? "ar" : "en") +
@@ -64,6 +73,7 @@ function updateButtons() {
   el("insert").disabled =
     !host || oldWord || !lines.length || inserting || loading;
   el("copy").disabled = !lines.length || loading;
+  live.update(host, rows, el("insert").disabled);
 }
 function labelFor(row) {
   const item = row.item;
@@ -78,6 +88,7 @@ function labelFor(row) {
 function projectChanged() {
   rows = projects[el("project").selectedIndex]?.rows || [];
   documents.setProject(rows, projects[el("project").selectedIndex]?.name);
+  live.reset(true);
   selected.clear();
   el("search").value = "";
   limit = 40;
@@ -336,6 +347,7 @@ el("insert").onclick = async () => {
   inserting = true;
   updateButtons();
   el("feedback").textContent = t("busy");
+  live.reset();
   documents.invalidateCurrent();
   try {
     await insertAtCursor(host, el("mode").value, lines);
@@ -361,6 +373,19 @@ const documents = initDocumentTools({
     marks: Array.from(selected.values()),
     style: el("style").value,
     lang: el("language").value,
+  }),
+});
+const live = initLive({
+  t,
+  documents,
+  selection: () => ({
+    rows: Array.from(selected.keys()),
+    marks: Array.from(selected.values(), (mark) => ({ ...mark })),
+    mode: el("mode").value,
+    style: el("style").value,
+    index: el("active").selectedIndex,
+    lang: el("language").value,
+    lines,
   }),
 });
 displayLanguage(manual ? preferred : saved);

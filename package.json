@@ -1,9 +1,11 @@
 {
   "name": "earchive",
-  "version": "1.28.0",
+  "version": "1.29.0",
   "description": "",
   "main": "index.js",
   "scripts": {
+    "test:word-live": "node check-word-live.mjs && node check-word-live-ui.mjs",
+    "test:summaries": "node check-catalogue-summaries.mjs && node check-result-descriptions.mjs && node check-lookup-summary.mjs && node check-summary-language.mjs && node check-result-summaries-ui.mjs && node check-lookup-summary-ui.mjs",
     "test:refresh": "node check-refresh-match.mjs && node check-refresh-package.mjs && node check-refresh-docx.mjs && node check-refresh-locators.mjs && node check-word-snapshot.mjs && node check-refresh-ui.mjs && node check-review-ui.mjs",
     "test:projects": "node check-project-tools.mjs && node check-batch.mjs && node check-word.mjs && node check-project-ui.mjs && node check-batch-ui.mjs && node check-word-ui.mjs",
     "test:annotations": "node check-annotation-ui.mjs",

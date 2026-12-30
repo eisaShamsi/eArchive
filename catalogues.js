@@ -343,6 +343,7 @@ async function bombay(cursor, query, page, signal, fold) {
             url:
               "https://mahaarchives.org/en/online-services/publications/#:~:text=" +
               encodeURIComponent(title.split(",")[0]),
+            summaryKind: "notice",
             summary:
               "يشير الرابط إلى موضع العنوان في قائمة المديرية. لا تتوفر وصلة مستقلة لهذا الإصدار في القائمة.",
           },
@@ -609,6 +610,7 @@ async function fullText(cursor, groups, signal, filters, laws = false) {
           language: "en",
           source: "Constitute · نصوص الدساتير",
           category: "فقرة دستورية",
+          summaryKind: "notice",
           summary:
             "وردت كلمات البحث في الفقرة نفسها من هذه النسخة. الرقم معرّف للموضع في الموقع وقد يختلف عن رقم المادة القانونية.",
           url:
@@ -628,6 +630,7 @@ async function fullText(cursor, groups, signal, filters, laws = false) {
           year,
           source: "مكتب المؤرخ الأمريكي · FRUS",
           language: "en",
+          summaryKind: "notice",
           summary: "تطابق داخل نص الوثيقة · " + id + " · " + title,
           url:
             "https://history.state.gov/historicaldocuments/" +
@@ -671,6 +674,7 @@ async function fullText(cursor, groups, signal, filters, laws = false) {
               ? "community"
               : outlet.type,
           source: outlet.publisher,
+          summaryKind: "notice",
           summary:
             "وردت كلمات البحث في الصفحة نفسها من ملف الناشر. يبدأ ترقيم الصفحات من غلاف الملف.",
           url: target.href,
@@ -716,6 +720,7 @@ async function fullText(cursor, groups, signal, filters, laws = false) {
             partners[source] ||
             (source === "bombay" ? "بومباي" : "أرشيف الإنترنت")) +
           " · نصوص النسخ الرقمية",
+        summaryKind: "notice",
         summary:
           mode === "volume"
             ? "تطابق في النص الكامل للمجلد. الرابط يفتح الملف النصي."
@@ -785,6 +790,7 @@ async function guides(cursor, groups, page, signal) {
           title: title + " · صورة " + (n + 1),
           author: "نسخة رقمية · أرشيف الإنترنت",
           category: "صفحة من دليل أو مجلد",
+          summaryKind: "notice",
           summary:
             "تطابق آلي لكلمات البحث في الصفحة المصوّرة. قد يختلف رقم الصورة عن الترقيم المطبوع، وقد يخطئ التعرّف الضوئي على الحروف.",
           url:
@@ -903,6 +909,7 @@ export async function expanded(
       {
         query: 'BODY:"' + phrase + '" AND OPEN_ACCESS:y',
         format: "json",
+        resultType: "core",
         pageSize: 20,
         cursorMark: cursor || "*",
       },
@@ -911,12 +918,21 @@ export async function expanded(
       .filter((r) => /^PMC[0-9]+$/.test(r.pmcid))
       .map((r) => ({
         title: r.title,
+        pmid: r.pmid,
+        doi: r.doi,
         author: r.authorString,
         year: r.pubYear,
         format: "journal",
         category: "مقالة · تطابق في متن البحث",
-        publisher: r.journalTitle,
-        summary: "تطابق في متن مقالة متاحة للقراءة على Europe PMC.",
+        publisher: r.journalTitle || r.journalInfo?.journal?.title,
+        language: r.language,
+        subjects: r.keywordList?.keyword,
+        ...(typeof r.abstractText === "string" && r.abstractText.trim()
+          ? { summary: r.abstractText, summaryKind: "abstract" }
+          : {
+              summary: "تطابق في متن مقالة متاحة للقراءة على Europe PMC.",
+              summaryKind: "notice",
+            }),
         url: "https://europepmc.org/articles/" + r.pmcid,
       }));
     return {
@@ -944,6 +960,7 @@ export async function expanded(
         author: "NAID " + x.naId,
         category: x.levelOfDescription,
         summary: x.scopeAndContentNote,
+        summaryKind: "description",
         url: "https://catalog.archives.gov/id/" + x.naId,
       }));
     return { rows, more: page * 20 < Math.min(hits.total.value, 10000) };
@@ -954,6 +971,14 @@ export async function expanded(
       page,
       limit: 20,
       lng: "en",
+      "field[0]": "id",
+      "field[1]": "title",
+      "field[2]": "buildings",
+      "field[3]": "formats",
+      "field[4]": "languages",
+      "field[5]": "summary",
+      "field[6]": "subjects",
+      "field[7]": "year",
     });
     return {
       rows: data.records
@@ -962,6 +987,18 @@ export async function expanded(
           title: x.title,
           category: x.formats?.[0]?.translated,
           author: x.buildings?.[0]?.translated,
+          year: x.year,
+          summary: x.summary,
+          subjects: Array.isArray(x.subjects)
+            ? x.subjects.slice(0, 24).map((s) =>
+                Array.isArray(s)
+                  ? s
+                      .filter((v) => typeof v === "string")
+                      .slice(0, 4)
+                      .join(" — ")
+                  : s,
+              )
+            : [],
           language: x.languages?.join("، "),
           url: "https://finna.fi/Record/" + encodeURIComponent(x.id),
         })),
@@ -980,7 +1017,7 @@ export async function expanded(
     "https://archive.org/advancedsearch.php",
     {
       q: `mediatype:texts AND collection:(${selected.join(" OR ")}) AND (${phrases.join(" OR ")})`,
-      fl: "identifier,title,year,creator,collection,language",
+      fl: "identifier,title,year,creator,collection,language,description,subject",
       rows: 20,
       page,
       output: "json",
@@ -1002,6 +1039,8 @@ export async function expanded(
         return {
           title: str(x.title),
           author: str(x.creator),
+          summary: x.description,
+          subjects: x.subject,
           year: x.year,
           language: str(x.language),
           source: id ? partners[id] + " · أرشيف الإنترنت" : extra.partners,

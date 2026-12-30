@@ -118,8 +118,15 @@ try {
     await p.getAttribute(".affiliatedWork a", "href"),
     "https://openalex.org/W1",
   );
+  assert.equal(
+    await p.innerText(".affiliatedWork .resultSummary .summaryText"),
+    "نسب الطالبيين",
+  );
   await p.click(".affiliatedWork button");
-  assert.equal(await p.innerText("#recordSummary"), "نسب الطالبيين");
+  assert.equal(
+    await p.innerText("#recordSummary .summaryText"),
+    "نسب الطالبيين",
+  );
   await p.click("#close");
   await p.fill(".academicResearch input", "قراءة & history");
   await p.click(".academicResearch form button");

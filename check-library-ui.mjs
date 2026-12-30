@@ -163,10 +163,19 @@ try {
       messages.title[idx],
     );
     assert.equal(await cards.last().locator("h4").innerText(), "الأيام");
+    const preview = cards.last().locator(".resultSummary");
+    assert.ok(await preview.isVisible());
+    assert.equal(await preview.getAttribute("lang"), lang);
+    assert.ok(!(await preview.innerText()).includes(note));
+    await cards
+      .last()
+      .getByText(messages.abstract[idx], { exact: true })
+      .click();
     assert.equal(
-      await cards.last().locator("details p").textContent(),
+      await cards.last().locator(".libAbstract .summaryText").textContent(),
       data.projects[0].items[0].record.brief[idx],
     );
+    assert.ok(await preview.isHidden());
     await cards.last().locator(".libEdit").click();
     await noOverflow();
     await close();
@@ -174,13 +183,11 @@ try {
   await p.selectOption(".uiLocale select", "ar");
   await p.click(".libRestore");
   const upload = async (text) =>
-    d
-      .locator("input[type=file]")
-      .setInputFiles({
-        name: "library.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(text),
-      });
+    d.locator("input[type=file]").setInputFiles({
+      name: "library.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(text),
+    });
   await upload('{"version":2}');
   await submit();
   await d.locator(".libError:not(:empty)").waitFor();

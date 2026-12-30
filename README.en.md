@@ -10,6 +10,12 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.29.0 · In-place Word updates and result summaries
+
+In the [Word task pane](docs/word.en.md), choose **Insert linked** for an in-text citation, native footnote or bibliography. Reload your revised project, preview differences and use **Locate in Word** to inspect the context before applying changes to the open document. Each occurrence can have its own locator. This workflow requires WordApi 1.6 or later.
+
+Result cards identify the source of their overview. Where available, eArchive uses an abstract, source description or passage. Where evidence is sparse, a labelled catalogue description draws on recorded subjects and metadata. Open details to inspect the original text or choose **Find a summary by identifier** on eligible records. This sends a DOI, ISBN or PMID to reference catalogues. Derived descriptions stay out of cross-check evidence.
+
 ## Version 1.28.0 · Correct a citation locator after export
 
 If you find a quotation on page 45, load your project and preview the linked Word file. Expand **Edit citation locators**, select the reference in document order and correct its page number or range. You can also cite a chapter, section, volume or paragraph. Preview again to check the citation and footnote before saving a copy. This works with linked exports from version 1.27.0 onward.
