@@ -3031,6 +3031,14 @@
    "shards": 64,
    "updated": "2026-12-30",
    "seconds": 102.77
+  },
+  {
+   "name": "set-379",
+   "source": "periodicals",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-30",
+   "seconds": 101.63
   }
  ],
  "sources": {
@@ -3479,10 +3487,10 @@
    "excludedAds": 0
   },
   "periodicals": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InNpbV9lcmtlbm50bmlzXzE5OThfNDhfY29udGVudHMifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6InNpbV9mZWRlcmFsLXJlZ2lzdGVyLWZpbmRfMTk3Mi0wOS0xNl8zN18xODFfMCJ9XQ==",
    "done": false,
    "total": 2435015,
-   "count": 1120000,
+   "count": 1160000,
    "updated": "2026-12-30",
    "excludedAds": 0
   },
@@ -3695,6 +3703,6 @@
    "excludedAds": 0
   }
  },
- "turn": 2712,
- "nextSource": "mfmasouthafrica"
+ "turn": 2714,
+ "nextSource": "arubanewspapers"
 }
