@@ -22,6 +22,34 @@ function setup(web) {
   });
   const empty = () => ({ items: [], load() {} });
   const body = { type: "MainDoc", load() {} };
+  // Word on the web can report MainDoc for the note's content range.
+  // The reference is in the main body, distinct from the native note text.
+  function nativeNote(ref) {
+    const note = ref.note;
+    const content = () => frame(note, body);
+    return {
+      type: "Footnote",
+      load() {},
+      reference: frame(ref),
+      body: {
+        ...content(),
+        type: "Footnote",
+        get text() {
+          return note.text;
+        },
+        getRange(kind = "Content") {
+          if (kind !== "Content") throw Error("includes note number");
+          return content();
+        },
+        insertText(text, pos) {
+          if (pos !== "Replace") throw Error("unsafe note replacement");
+          state.log.push([pos, "Footnote", text]);
+          note.text = text;
+          return content();
+        },
+      },
+    };
+  }
   const frame = (item, where = body) => ({
     isNullObject: false,
     load() {},
@@ -31,6 +59,15 @@ function setup(web) {
     get text() {
       return item?.text || "";
     },
+    get footnotes() {
+      const result = empty();
+      if (item?.note && state.fault !== "missingNote") {
+        result.items.push(nativeNote(item));
+        if (state.fault === "ambiguousNote")
+          result.items.push(nativeNote(item));
+      }
+      return result;
+    },
     getBookmarks() {
       return { value: item?.id ? [item.id] : [] };
     },
@@ -39,14 +76,19 @@ function setup(web) {
     inlinePictures: empty(),
     contentControls: empty(),
     fields: empty(),
-    getComments: () => ({ ...empty(), items: state.protected ? [{}] : [] }),
+    getComments: () => ({
+      ...empty(),
+      items: state.protected || item?.protected ? [{}] : [],
+    }),
     getTrackedChanges: empty,
     insertBookmark(id) {
       if (!item || (item.id && item.id !== id)) throw Error("wrong bookmark");
+      if (item.note && item.id) throw Error("recreated note anchor");
       state.bookmarks[id] = {
         id,
         text: state.fault === "collapsed" ? "" : item.text,
-        type: state.fault === "wrongStory" ? "MainDoc" : where.type,
+        type: where.type,
+        ...(item.note && { note: item.note }),
       };
     },
     insertFootnote(text) {
@@ -54,18 +96,10 @@ function setup(web) {
       const note = { type: "Footnote", load() {} };
       if (!web) return { body: frame(undefined, note) };
       if (!text) throw Error("missing native note text");
-      return {
-        body: {
-          ...note,
-          getRange(kind) {
-            if (kind !== "Content") throw Error("includes note number");
-            return frame({ text }, note);
-          },
-        },
-      };
+      return nativeNote({ text: "", note: { text } });
     },
     insertText(text, pos) {
-      if (!web || pos !== (item ? "Replace" : "End"))
+      if (!web || item?.note || pos !== (item ? "Replace" : "End"))
         throw Error("unsafe text insertion");
       state.log.push([pos, where.type, text]);
       return frame({ id: item?.id, text }, where);
@@ -213,8 +247,11 @@ async function checkWebReopen() {
   assert.equal(saved.notes, 1);
   assert.deepEqual(
     Object.values(saved.bookmarks).map((b) => b.type),
-    ["MainDoc", "Footnote", "MainDoc"],
+    ["MainDoc", "MainDoc", "MainDoc"],
   );
+  const anchor = Object.values(saved.bookmarks)[1];
+  assert.equal(anchor.text, "");
+  assert.match(anchor.note.text, /2008.*٢٥/);
   await reopen(saved);
   await load(two + one(2009));
   await review();
@@ -229,20 +266,45 @@ async function checkWebReopen() {
   );
   for (const item of Object.values(applied.bookmarks)) {
     assert.equal(item.type, saved.bookmarks[item.id].type);
-    assert.match(item.text, /2009/);
+    assert.match(item.note?.text ?? item.text, /2009/);
   }
-  assert.match(Object.values(applied.bookmarks)[1].text, /٢٥/);
+  assert.equal(applied.bookmarks[anchor.id].text, "");
+  assert.match(applied.bookmarks[anchor.id].note.text, /٢٥/);
   await reopen(applied);
   await load(two + one(2009));
   await review();
   assert.match(await status(), /up to date/);
 
-  // Even if Word reports success, a collapsed bookmark or a note pointing
-  // into the main story must not poison the existing field index.
+  // Protect manually edited text and nested content inside the note, even
+  // when the main-story bookmark itself is unchanged.
+  await p.evaluate(
+    (id) => (harness.bookmarks[id].note.text += " manual"),
+    anchor.id,
+  );
+  await review();
+  assert.match(await status(), /manually/);
+  await p.evaluate(({ id, note }) => {
+    harness.bookmarks[id].note = { ...note, protected: true };
+  }, applied.bookmarks[anchor.id]);
+  await review();
+  assert.match(await status(), /protect/);
+  await p.evaluate(
+    (id) => delete harness.bookmarks[id].note.protected,
+    anchor.id,
+  );
+  for (const fault of ["missingNote", "ambiguousNote"]) {
+    await p.evaluate((v) => (harness.fault = v), fault);
+    await review();
+    assert.doesNotMatch(await status(), /up to date/);
+    assert(await p.isHidden("#liveApply"));
+    assert.deepEqual((await state()).settings, applied.settings);
+  }
+  assert.equal((await state()).log.length, 0);
+  // A collapsed bookmark or invalid note reference must not poison the index.
   await click("all");
   for (const [mode, fault] of [
     ["inline", "collapsed"],
-    ["notes", "wrongStory"],
+    ["notes", "missingNote"],
   ]) {
     await p.evaluate((fault) => (harness.fault = fault), fault);
     await p.selectOption("#mode", mode);
@@ -250,7 +312,7 @@ async function checkWebReopen() {
     await click("insertLive");
     assert.equal(
       await p.innerText("#feedback"),
-      liveLabels.liveUnconfirmed[1] + " (W6)",
+      liveLabels.liveUnconfirmed[1] + (mode === "notes" ? " (W6N)" : " (W6E)"),
     );
     assert.deepEqual((await state()).settings, applied.settings);
   }

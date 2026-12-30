@@ -30,7 +30,7 @@ async function metadata(ctx, expected) {
   return { raw, data: readLinks(raw) };
 }
 
-function inspect(range) {
+function inspect(range, nativeBody = false) {
   const owner = range.parentContentControlOrNullObject;
   owner.load("id");
   const body = range.parentBody;
@@ -45,7 +45,8 @@ function inspect(range) {
   ];
   for (const child of children) child.load("items");
   return (id, note) => {
-    check(body.type === (note ? "Footnote" : "MainDoc"), "protected");
+    if (!nativeBody)
+      check(body.type === (note ? "Footnote" : "MainDoc"), "protected");
     check(
       owner.isNullObject && children.every((c) => c.items.length === 0),
       "protected",
@@ -82,19 +83,59 @@ async function readBookmarks(ctx, fields, raw) {
     };
     throw error;
   }
+  // Bookmarks in the main story identify native footnotes by reference,
+  // never by their position in the collection or a search for similar text.
+  const notes = ranges.map((r, i) => {
+    if (fields[i].anchor !== "reference") return null;
+    const collection = r.footnotes;
+    collection.load("items/type");
+    return collection;
+  });
+  if (notes.some(Boolean)) await ctx.sync();
+  const bodies = notes.map((collection) => {
+    if (!collection) return null;
+    check(
+      collection.items.length === 1 && collection.items[0].type === "Footnote",
+      "noteMissing",
+    );
+    const body = collection.items[0].body;
+    body.load("text,type");
+    return body;
+  });
+  const noteGuards = bodies.map(
+    (b) => b && inspect(b.getRange("Content"), true),
+  );
   const guards = ranges.map((r) => inspect(r));
-  // Reload text in the same batch as the structure checks.
   for (const r of ranges) r.load("text");
   await ctx.sync();
   const texts = ranges.map((r, i) => {
     const f = fields[i];
-    guards[i](f.id, f.mode === "notes");
-    return r.text;
+    const body = bodies[i];
+    guards[i](f.id, f.mode === "notes" && !body);
+    if (!body) return r.text;
+    check(body.type === "Footnote", "noteType");
+    noteGuards[i](f.id, true);
+    ranges[i] = body;
+    // Word can expose its native reference control character and separator.
+    return body.text.replace(/^\u0002?[ \t]?/u, "").replace(/\r$/, "");
   });
   const hashes = await Promise.all(texts.map(fingerprint));
+  // Some hosts include a paragraph terminator in a bookmark at the end of
+  // a paragraph. Never replace that terminator, even when its text matches.
+  for (const [i, field] of fields.entries()) {
+    if (bodies[i] || hashes[i] === field.digest || !texts[i].endsWith("\r"))
+      continue;
+    const inner = ranges[i].getRange("Content");
+    inner.load("text");
+    await ctx.sync();
+    ranges[i] = inner;
+    texts[i] = inner.text;
+    hashes[i] = await fingerprint(inner.text);
+  }
   const edited = fields.findIndex((f, i) => f.digest !== hashes[i]);
   if (edited !== -1) {
     const error = Error("edited");
+    error.empty = !texts[edited];
     error.location = { raw, id: fields[edited].id, number: edited + 1 };
     throw error;
   }
@@ -151,6 +192,7 @@ export function forgetMissing(host, orphans, active = () => true) {
 export async function insertLive(host, payload, active = () => true) {
   check(canLink(host), "liveUnsupported");
   const field = await createField(payload);
+  if (isWordWeb(host) && field.mode === "notes") field.anchor = "reference";
   await host.word.run(async (ctx) => {
     const { raw, data } = await metadata(ctx);
     const next = serialize([...expand(data), field]);
@@ -174,12 +216,17 @@ export async function insertLive(host, payload, active = () => true) {
 // Word on the web can import HTML at the selection instead of the note
 // body and leave an empty bookmark. Use native text ranges in this host.
 // A replacement always edits the existing range, including inside a note.
-function writeText(target, lines, note, replace, web) {
+function writeText(target, lines, field, replace, web) {
+  const note = field.mode === "notes";
+  if (field.anchor === "reference") {
+    const text = plainLines(lines);
+    if (!replace) return target.insertFootnote(text).reference;
+    target.insertText(text, "Replace");
+    return null; // Never replace or recreate the footnote number.
+  }
   const where = replace ? "Replace" : "End";
   if (web) {
     const text = plainLines(lines).replaceAll("\n", "\r");
-    if (note && !replace)
-      return target.insertFootnote(text).body.getRange("Content");
     return target.insertText(text, where);
   }
   const destination = note && !replace ? target.insertFootnote().body : target;
@@ -191,19 +238,23 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
   let stage = "W1"; // Insert or replace text
   try {
     const ranges = jobs.map(({ field, target, lines }) =>
-      writeText(target, lines, field.mode === "notes", replace, web),
+      writeText(target, lines, field, replace, web),
     );
     if (web && jobs.length) {
       stage = "W2"; // Read the range returned by Word
       const bodies = ranges.map((range) => {
+        if (!range) return null;
         range.load("text");
         const body = range.parentBody;
         body.load("type");
         return body;
       });
       await ctx.sync();
-      const hashes = await Promise.all(ranges.map((r) => fingerprint(r.text)));
+      const hashes = await Promise.all(
+        ranges.map((r) => r && fingerprint(r.text)),
+      );
       for (const [i, { field }] of jobs.entries()) {
+        if (field.anchor === "reference") continue;
         stage = "W3"; // Verify the body type
         check(
           bodies[i].type === (field.mode === "notes" ? "Footnote" : "MainDoc"),
@@ -214,7 +265,7 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
     }
     if (jobs.length) {
       stage = "W5"; // Create bookmarks
-      ranges.forEach((r, i) => r.insertBookmark(jobs[i].field.id));
+      ranges.forEach((r, i) => r?.insertBookmark(jobs[i].field.id));
       await ctx.sync();
       stage = "W6"; // Resolve and validate bookmarks
       await readBookmarks(
@@ -232,7 +283,17 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
     ctx.document.settings.add(setting, after);
     await ctx.sync();
     await metadata(ctx, after);
-  } catch {
+  } catch (err) {
+    if (stage === "W6") {
+      const reason = {
+        protected: "P",
+        edited: err.empty ? "E" : "T",
+        liveMissing: "B",
+        noteMissing: "N",
+        noteType: "F",
+      }[err.message];
+      stage += reason || "X";
+    }
     // Word may already have inserted text. Do not retry or undo automatically.
     throw Object.assign(Error("liveUnconfirmed"), { stage });
   }

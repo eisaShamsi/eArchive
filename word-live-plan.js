@@ -63,7 +63,9 @@ export function readLinks(raw) {
         validIndex(f.index, data.sets[f.set].length),
     );
     check(
-      kinds.includes(f.mode) &&
+      (f.anchor === undefined ||
+        (f.mode === "notes" && f.anchor === "reference")) &&
+        kinds.includes(f.mode) &&
         Object.hasOwn(names, f.style) &&
         typeof f.style === "string" &&
         languages.includes(f.lang),
@@ -268,7 +270,17 @@ export async function planLinks(
         previous: data.fields[i].style,
         lines: changed ? lines : null,
       });
-    next.push({ id, mode, lang, style, index, mark, digest, keys });
+    next.push({
+      id,
+      mode,
+      lang,
+      style,
+      index,
+      mark,
+      digest,
+      keys,
+      anchor: f.anchor,
+    });
   }
   return {
     raw,
