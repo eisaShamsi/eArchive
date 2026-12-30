@@ -1,3 +1,4 @@
+import { validLocatorValue } from "./locator-value.js";
 import { citationDocx, wordText } from "./citation-docx.js";
 import { citationSheet, languages, names } from "./citation-sheet.js";
 import { identifyRows, matchRows, validateIdentity } from "./refresh-match.js";
@@ -6,8 +7,24 @@ import { openPackage } from "./refresh-package.js";
 const utf8 = new TextEncoder();
 const textOf = (runs) => runs.map(({ text }) => wordText(text)).join("");
 const pinpoints = ["page", "chapter", "section", "volume", "paragraph"];
-const validMark = ({ label, value }) =>
-  pinpoints.includes(label) && typeof value === "string" && value.length <= 90;
+// The editor and CSL processor accept one plain, short locator per citation.
+// Reject values which would be truncated or stripped when rendered in Word.
+function validateMarks(marks, count) {
+  requireValid(Array.isArray(marks) && marks.length === count);
+  for (const mark of marks) {
+    requireValid(
+      mark &&
+        typeof mark === "object" &&
+        !Array.isArray(mark) &&
+        Object.keys(mark).length === 2 &&
+        Object.hasOwn(mark, "label") &&
+        Object.hasOwn(mark, "value") &&
+        pinpoints.includes(mark.label) &&
+        validLocatorValue(mark.value),
+    );
+  }
+}
+const cleanValue = (value) => value.replace(/\s+/gu, " ").trim();
 const validStyle = (s) => typeof s === "string" && Object.hasOwn(names, s);
 function requireValid(ok, reason = "invalid") {
   if (!ok) throw Error(reason);
@@ -48,11 +65,7 @@ function validateManifest(m) {
       keys.length <= 200 &&
       keys.every(validateIdentity),
   );
-  requireValid(
-    Array.isArray(marks) &&
-      marks.length === keys.length &&
-      marks.every((mark) => mark && validMark(mark)),
-  );
+  validateMarks(marks, keys.length);
   requireValid(
     Array.isArray(groups) &&
       groups.length === keys.length &&
@@ -98,6 +111,7 @@ async function buildManifest(sheet, rows, marks, style, keys, fields) {
 }
 export async function linkedDocx(sheet, rows, marks, style) {
   requireValid(rows.length > 0 && rows.length <= 200, "tooLarge");
+  validateMarks(marks, rows.length);
   const keys = await identifyRows(rows);
   requireValid(
     matchRows(keys, keys).every(
@@ -125,10 +139,25 @@ export async function renderSheet(rows, marks, style, lang, send) {
 
 // One plan covers the whole citation set. Updating a subset could silently
 // break numeric references, author-year suffixes or CSL bibliography sorting.
-export async function previewRefresh(file, current, override, send) {
-  const doc = await openPackage(file);
+export async function previewRefresh(
+  file,
+  current,
+  override,
+  send,
+  marks,
+  previous,
+) {
+  const doc = await openPackage(file, previous);
   const { manifest: m, fields } = doc;
   validateManifest(m);
+  if (marks !== undefined) validateMarks(marks, m.keys.length);
+  const nextMarks =
+    marks === undefined
+      ? m.marks
+      : marks.map(({ label, value }) => ({
+          label,
+          value: cleanValue(value),
+        }));
   const style = override || m.style;
   requireValid(validStyle(style));
   const byId = new Map(fields.map((f) => [f.id, f]));
@@ -169,13 +198,20 @@ export async function previewRefresh(file, current, override, send) {
     grouping(rows).every((g, i) => g === m.groups[i]),
     "conflict",
   );
-  const sheet = await renderSheet(rows, m.marks, style, m.lang, send);
+  // Both arrays follow the document, never the current project's sort order.
+  // Keep original titles and locators available to reset or review each edit.
+  result.locators = m.marks.map(({ label, value }, i) => ({
+    title: byId.get("title-" + i).text,
+    label,
+    value,
+  }));
+  const sheet = await renderSheet(rows, nextMarks, style, m.lang, send);
   const next = fieldsOf(sheet);
   requireValid(next.size === fields.length, "conflict");
   const manifest = await buildManifest(
     sheet,
     rows,
-    m.marks,
+    nextMarks,
     style,
     matches.map(({ index }) => keys[index]),
     next,
@@ -188,6 +224,31 @@ export async function previewRefresh(file, current, override, send) {
     changes.set(id, rich);
     result.changes.push({ id, before: text, after: textOf(rich) });
   }
-  if (changes.size) result.save = () => doc.save(manifest, changes);
+  // A label or other locator may not produce visible text in this style.
+  // Show the metadata change in the review only, never as a new Word field.
+  nextMarks.forEach(({ label, value }, i) => {
+    const old = m.marks[i];
+    if (old.label === label && cleanValue(old.value) === cleanValue(value))
+      return;
+    if (
+      (old.value || value) &&
+      (changes.has("inline-" + i) || changes.has("note-" + i))
+    )
+      return;
+    result.changes.push({
+      id: "locator-" + i,
+      before: old.value,
+      after: value,
+      beforeLabel: old.label,
+      afterLabel: label,
+    });
+  });
+  if (result.changes.length)
+    result.save = async (latest) => {
+      // Reuse the validated local file, or save into the freshly checked
+      // Word snapshot so its current document properties are preserved.
+      const target = latest ? await openPackage(latest, file) : doc;
+      return target.save(manifest, changes);
+    };
   return result;
 }

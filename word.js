@@ -51,6 +51,7 @@ function displayLanguage(lang) {
   prepare();
 }
 function showHost() {
+  documents.setHost(host);
   el("host").textContent = t(hostState);
   el("install").hidden = !!host || hostState === "waiting";
   el("insert").hidden = !host;
@@ -335,6 +336,7 @@ el("insert").onclick = async () => {
   inserting = true;
   updateButtons();
   el("feedback").textContent = t("busy");
+  documents.invalidateCurrent();
   try {
     await insertAtCursor(host, el("mode").value, lines);
     el("feedback").textContent = t("inserted");

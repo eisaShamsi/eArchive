@@ -242,6 +242,37 @@ footer {
 #refresh:target {
   border-color: #bd8739;
 }
+#locatorEditor {
+  margin-block: 0.85rem;
+  padding: 0.66rem 0.82rem;
+  border: 1px solid #ccdcd3;
+  border-radius: 10px;
+  background: #f6f9f6;
+}
+#locatorEditor summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#locatorEditor .actions {
+  justify-content: space-between;
+  margin: 0;
+}
+#locatorEditor label,
+#refresh label {
+  grid-template-columns: minmax(0, 1fr);
+}
+#locatorEditor .pinpoint {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#resetMarks {
+  font-size: 0.9rem;
+}
+#locatorEditor select {
+  text-overflow: ellipsis;
+}
+#reviewDoc {
+  width: 100%;
+}
 #reviewList {
   max-height: min(30rem, 58vh);
   overflow-y: auto;
