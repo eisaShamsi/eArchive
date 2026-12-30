@@ -1060347,6 +1060347,4248 @@
     "spa",
     "swe"
    ]
+  },
+  {
+   "name": "part-618",
+   "volumes": [
+    [
+     "booksbylanguage_japanese",
+     "04_20231218_20231218",
+     "01_略式命令_起訴状 · Ono Matome Court Records",
+     "2021",
+     4
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334883_mpeg21",
+     "De Curaçaosche courant 30-09-1837",
+     "1837",
+     4
+    ],
+    [
+     "british-india-and-burma",
+     "quart-civil-list-burma-april-1940",
+     "The Quarterly Civil List for Burma No. CCLXXX [280] corrected to 1st April 1940.",
+     "1940",
+     573
+    ],
+    [
+     "sciencespo",
+     "sc_00001063585_00000001382914",
+     "La crise financière de 1848",
+     "1902",
+     147
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2012.202109282106190717",
+     "Gujarat Gazette, 2012, Extraordinary, Part I-A Extra",
+     "2012",
+     382
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11290",
+     "Correio da Manha 1931 11290",
+     "1931",
+     24
+    ],
+    [
+     "colonial-office-gb-publications",
+     "colonial-reports-1934-1727",
+     "Colonial Reports - Annual. Annual Report on the Social and Economic Progress of the People of … No.1727 Gilbert and Ellice Islands Colony 1934 to No.1750 State of Perlis (Unfederated Malay States) 1934-1935",
+     "1935",
+     1409
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670711_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 02-03-1841",
+     "1841",
+     2
+    ],
+    [
+     "americana",
+     "CAT310653141510",
+     "No. 4586 - Effect of explosion of mud-capped charge on boulder (Picture No. 3 of series of three) / Minnesota",
+     "1922",
+     2
+    ],
+    [
+     "biblioteca-pentru-toti",
+     "Basme",
+     "a 00 1953 Basme",
+     "1953",
+     160
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1834_050",
+     "Gazeta Krakowska. 1834, nr 50",
+     "1834",
+     4
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc-ms-bw-ivanow-0058-17352",
+     "Dīvān-i Khusraw",
+     "1576",
+     486
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.12e",
+     "朝鮮日報 1925.08.12e",
+     "1925",
+     2
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_diploma-university-venice-nicolo-savoldelle_BibOsl7551-21875",
+     "[Diploma of the University of Venice, conferring upon Nicolo Savoldelle, son of Francesco Savoldello, of Venice, the degree of doctor of philosophy and medicine, 23 March, 1765",
+     "1765",
+     10
+    ],
+    [
+     "jcbperu",
+     "gramaticailustra02rodr",
+     "Gramatica ilustrada. : Parte I. Contiene las tres clases de remínimos, mínimos y menores; explica sus rudimentos, romances, gèneros y pretéritos.",
+     "1814",
+     156
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20081108",
+     "SARL News Bulletin 2008-11-09",
+     "2008",
+     4
+    ],
+    [
+     "lbiarchives",
+     "nahidaruthlazaru1416unse",
+     "Nahida Ruth Lazarus Collection",
+     "",
+     70
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11291",
+     "Correio da Manha 1931 11291",
+     "1931",
+     14
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1945.02.18",
+     "大眾報 (澳門) 1945.02.18",
+     "1945",
+     4
+    ],
+    [
+     "institute-of-slavic-studies",
+     "sn.3144",
+     "A Gloss on a Review of “Pińskie błota: Natura, wiedza i polityka na polskim Polesiu do 1945 roku“ by Sławomir Łotysz",
+     "2023",
+     4
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.15321",
+     "Report On Forests Of Khurdah In Orissa 1881",
+     "1881",
+     30
+    ],
+    [
+     "americana",
+     "CAT310653141511",
+     "No. 4587 - Effect of mud-capped charge of explosive (No. 2 picture in series of two) / Minnesota",
+     "1921",
+     2
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-11_20230831",
+     "Circular Letter # 131, June 21, 1910",
+     "1901",
+     1
+    ],
+    [
+     "deliatimes",
+     "DET_19401031",
+     "Delia Times (1940-10-31)",
+     "1940",
+     8
+    ],
+    [
+     "Bali",
+     "gaguritan-cokoratu-05",
+     "Gaguritan Cokoratu 05",
+     "",
+     78
+    ],
+    [
+     "booksbylanguage_japanese",
+     "05-070214",
+     "05_枚方市立小中学校教室等空調設備更新DBO事業の事業者の選定について",
+     "2025",
+     11
+    ],
+    [
+     "kashijangamwadimath",
+     "COPU_castes-and-tribes-of-southern-india-vol-7-by-edgar-thurston-english-1909-government-press-madra",
+     "Castes And Tribes Of Southern India Vol 7 By Edgar Thurston English 1909 Government Press, Madras",
+     "",
+     512
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo447r-docs-1979-re-2656a2809",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 447r - Documentos de 1979 con Registro de Entrada 2656 al 2809",
+     "1979",
+     2150
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20111214_metro_br_metro-curitiba",
+     "Metro Brazil - Metro Curitiba - 2011-12-14",
+     "2011",
+     16
+    ],
+    [
+     "californiastatelibrary",
+     "governorsbudget1981cali",
+     "Governor's budget ...",
+     "1984",
+     1542
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_12_1845",
+     "The Sydney Morning Herald 01-12-1845",
+     "1845",
+     4
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "FloridaHealthNotes1922",
+     "Florida health notes (1922)",
+     "1922",
+     150
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11292",
+     "Correio da Manha 1931 11292",
+     "1931",
+     14
+    ],
+    [
+     "jpn-brochures",
+     "jal-201304_202202",
+     "JALで行く 東京スカイツリー 201304",
+     "2013",
+     9
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "compromisso-da-irmandade-do-s.-s.-sacramento",
+     "D. O. M.: Conpromisso da irmandade do S. S. do sacramento erecta da Igreja Parochial de Nossa Senhora da Conceição, de Manaos",
+     "1890",
+     11
+    ],
+    [
+     "landsbokasafn",
+     "DeYfverbornaAtli000365733v0SnorReyk",
+     "De Yfverborna Atlingars",
+     "1746",
+     152
+    ],
+    [
+     "americana",
+     "CAT310653141512",
+     "No. 4588 - Effect of explosion of charge of explosive in boulder (Picture No. 3 of series of 3) / Minnesota",
+     "1921",
+     2
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1912-08-10_N_723",
+     "Caras y Caretas (Buenos Aires) 723",
+     "1912",
+     151
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1797-02-23_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1797-02-23, 1 edition",
+     "1797",
+     4
+    ],
+    [
+     "jcbfrench",
+     "histoiredelanouv00lesc_2",
+     "Histoire de la Nouvelle France : contenat les navigations, découvertes, & habitations faites par les Fançois és Indes Occidentales & Nouvelle-France ... avec les tables & figures d'icelle.",
+     "1611",
+     956
+    ],
+    [
+     "bulac",
+     "HARATCH_1954-02",
+     "Յառաջ = Haratch",
+     "1954",
+     96
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.council.598.2_598__1887__vol_XIX",
+     "Proceedings of the Council of the Lieut.-Governor of Bengal 1887 XIX",
+     "1887",
+     52
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "1896therionews42",
+     "The Rio News",
+     "1896",
+     12
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1819_082",
+     "Gazeta Lwowska. 1819, nr 82",
+     "1819",
+     4
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1894-04-12",
+     "Boletín Oficial de la República Argentina. 1894 1ra sección",
+     "1894",
+     16
+    ],
+    [
+     "booksbylanguage_japanese",
+     "05-h-p-1989-9784915333583-1975e-780a-643ca-4f-443918846a-16fc-65-annas-archive",
+     "暗黒神話大系シリーズ クトゥルー 第 05巻",
+     "1989",
+     342
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05742.006.01631",
+     "Diário de Lisboa 1925-08-26: ano 5, n.º 1344",
+     "1925",
+     8
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_94",
+     "Die Hervormer: Maandblad: 8 November 1928",
+     "1928",
+     14
+    ],
+    [
+     "jcbindigenous",
+     "reisenachbrasili01wied",
+     "Reise nach Brasilien in den Jahren 1815 bis 1817",
+     "1820",
+     396
+    ],
+    [
+     "japan-times",
+     "japan-times-1901-09-08",
+     "The Japan Times 1901.09.08",
+     "1901",
+     8
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11293",
+     "Correio da Manha 1931 11293",
+     "1931",
+     14
+    ],
+    [
+     "kksu-ramtek-lib",
+     "exja_m-1457-jatkalankar-of-ramakrishna-daivajna-kavikulguru-kalidas-sanskrit-university-ramtek-colle",
+     "M 1457 Jatkalankar Of Ramakrishna Daivajna Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     30
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "buildingplansfor00brie",
+     "Building plans for practical low-cost houses",
+     "1886",
+     68
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19150410_1474",
+     "Diario de Valencia 1915-04-10",
+     "1915",
+     4
+    ],
+    [
+     "giuseppe-grosso-library",
+     "TO00897656",
+     "Lettere inedite di Massimo d'Azeglio a Giovanni Durando",
+     "1888",
+     36
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18680512",
+     "Hong Kong Daily Press 1868-05-12",
+     "1868",
+     4
+    ],
+    [
+     "americana",
+     "CAT310653141513",
+     "No. 4592 - Placing mud cap on charge of explosive on boulder (Picture No. 2 for series of three) / Minnesota",
+     "1922",
+     2
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1284884",
+     "Calepino Friulano",
+     "",
+     46
+    ],
+    [
+     "state_library_mass",
+     "annualreportonst00mass_0",
+     "Annual Report on the Statistics of Labor, 1930-1933",
+     "1934",
+     770
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1891_00333",
+     "Il Popolo Romano 1891 00333",
+     "1891",
+     4
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0099gove_w4h5",
+     "Government Gazette British Columbia (March 26, 1959)",
+     "1959",
+     112
+    ],
+    [
+     "opallibriantichi",
+     "imagefpc47MiscellaneaOpal",
+     "Dell'unione del regno di Portogallo alla Corona di Castiglia (Girolamo Conestaggio)",
+     "1616",
+     517
+    ],
+    [
+     "YorkUniversity",
+     "diverkfunedgarel01poee",
+     "Di verk fun Edgar Elen Pou",
+     "1919",
+     216
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00000405",
+     "A place to call home: housing solutions for low-income singles in Ontario",
+     "1986",
+     356
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11294",
+     "Correio da Manha 1931 11294",
+     "1931",
+     14
+    ],
+    [
+     "ncsulibraries",
+     "cottonplantinegy00ball",
+     "The cotton plant in Egypt, studies in physiology and genetics",
+     "1912",
+     232
+    ],
+    [
+     "americana",
+     "CAT310653141514",
+     "No. 4593 - Placing mud-capped charge on boulder (Picture No. 1 of series of three) / Minnesota",
+     "1922",
+     2
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1935.09.16",
+     "臺灣日日新報 1935.09.16",
+     "1935",
+     10
+    ],
+    [
+     "johnmkellyrare",
+     "instructionsgn03poug",
+     "Instructions générales, en forme de catechisme, où l'on explique en abbrégé par l'ecriture-sainte & par la tradition, l'histoire & les dogmes de la religion, la morale chretienne, les sacremens les priéres les cérémonies & les usa",
+     "1772",
+     460
+    ],
+    [
+     "libraryofvirginia",
+     "arrow-1965-espl",
+     "1965 The Arrow",
+     "1965",
+     112
+    ],
+    [
+     "booksbylanguage_japanese",
+     "052022-downmagaz.net",
+     "铁omo 鉄おも! 2022年6月",
+     "2022",
+     84
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010719684_mpeg21",
+     "Amsterdamse courant 06-08-1807",
+     "1807",
+     4
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0570",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 115, 12 June 1980",
+     "1980",
+     64
+    ],
+    [
+     "irishhistory",
+     "patriotshistoryo00cusa",
+     "The patriot's history of Ireland",
+     "1869",
+     338
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1874.03.17",
+     "申報 1874.03.17",
+     "1874",
+     4
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1895-01-05",
+     "Amigoe di Curacao (5 Januari 1895)",
+     "1895",
+     4
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-09-19.extraordinary-1631955",
+     "Rajasthan Gazette, 2019-09-19, Extraordinary, Part 6 (A)",
+     "2019",
+     9
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11295",
+     "Correio da Manha 1931 11295",
+     "1931",
+     14
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334884_mpeg21",
+     "De Curaçaosche courant 07-10-1837",
+     "1837",
+     4
+    ],
+    [
+     "americana",
+     "CAT31065314152",
+     "No. 30095 - Elec. Milk cooler, immersion type / Taken by T.E. Hienton / Lafayette, Indiana",
+     "1940",
+     2
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761119270023",
+     "鄉土",
+     "1958",
+     64
+    ],
+    [
+     "starr",
+     "chungyokpyon00rich",
+     "Chungyokpyon",
+     "2026",
+     24
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670712_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 03-03-1841",
+     "1841",
+     2
+    ],
+    [
+     "jcbportugalbrazil",
+     "euelreifaosabera15port",
+     "Eu el-rei faço saber aos que este alvará virem: : que havendo tomado em consideração os gravissimos males, que se tem seguido, e podem ainda seguido, e podem ainda seguir-se ao meu Real Serviço, á honra nacional, e aos interesses ",
+     "1819",
+     6
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4Z2355INV2447FA",
+     "Factum, pour maistres Adam Blanchon, seigneur Darzïlliere, conseiller du Roy au presidial de Reims, Lancelot Thierry avocat en la Cour, Lancelot Fayart seigneur de Richebourg, & consorts, heritiers de Thomasse Pillois, & de Nicola",
+     "1681",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1834_065",
+     "Gazeta Krakowska. 1834, nr 65",
+     "1834",
+     2
+    ],
+    [
+     "booksbylanguage_japanese",
+     "0529_20200616",
+     "特約商店列表 0529",
+     "",
+     22
+    ],
+    [
+     "lshtmlibrary",
+     "b21357675",
+     "Hygiene: a manual of personal and public health",
+     "1906",
+     372
+    ],
+    [
+     "kingscollegelondon",
+     "b21298130",
+     "Abhandlung über die Entzündung des Rückenmarkes und Beiträge zur Erforschung der Cholera morbus [electronic resource] : Gestützt auf viele Beobachtungen von Entzündung des Rückenmarkes, der grossen Gefässe, des Herzens, und der ve",
+     "1831",
+     276
+    ],
+    [
+     "jcbhaiti",
+     "loirelativeauxco02fran",
+     "Loi relative aux colonies. : Donnée à Paris le 28 septembre 1791",
+     "1791",
+     8
+    ],
+    [
+     "kerala-archives",
+     "1958manushyarasi0000konn",
+     "1958 - മനുഷ്യരാശിക്കുവേണ്ടി - കോന്നിയൂർ ആർ. നരേന്ദ്രനാഥ്",
+     "1958",
+     68
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.12m",
+     "朝鮮日報 1925.08.12m",
+     "1925",
+     4
+    ],
+    [
+     "ealmucollection",
+     "hanweiliuchaobai59unse",
+     "Han Wei liu chao bai san jia ji",
+     "1879",
+     146
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20081115",
+     "SARL News Bulletin 2008-11-15",
+     "2008",
+     4
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11296",
+     "Correio da Manha 1931 11296",
+     "1931",
+     24
+    ],
+    [
+     "americana",
+     "CAT310653141520",
+     "No. 10285 - Plow hitched to dynamometer tractor fortest on plot where stalks had been [diseased]",
+     "",
+     2
+    ],
+    [
+     "carletonlibrary",
+     "theraven1968carl",
+     "The Raven 1968",
+     "1968",
+     216
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "IndianInsects_5",
+     "Catalogue of Indian insects",
+     "1921",
+     50
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1945.02.19",
+     "大眾報 (澳門) 1945.02.19",
+     "1945",
+     4
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18861022",
+     "Victoria Daily Times (1886-10-22)",
+     "1886",
+     4
+    ],
+    [
+     "pacifica",
+     "kpfafolio1520paci",
+     "KPFA Folio",
+     "1965",
+     16
+    ],
+    [
+     "bplill",
+     "childsgardenofve1905stev",
+     "A child's garden of verses",
+     "1905",
+     130
+    ],
+    [
+     "dulutl",
+     "voyagetomoonwith00tuck",
+     "A voyage to the moon: with some account of the manners and customs, science and philosophy, of the people of Morosofia, and other lunarians",
+     "1827",
+     276
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1831_00033",
+     "Diario de Pernambuco 1831 00033",
+     "1831",
+     4
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0480",
+     "FBIS Daily Report: Latin America, Vol. VI No. 164, 21 August 1980",
+     "1980",
+     32
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11297",
+     "Correio da Manha 1931 11297",
+     "1931",
+     14
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-81405",
+     "Near East/North Africa Report No. 2592",
+     "1982",
+     95
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "aviculturalmagaz07avic",
+     "The Avicultural magazine",
+     "1894",
+     480
+    ],
+    [
+     "americana",
+     "CAT310653141521",
+     "No. 10695 - Dynamometer used at Iowa State College for testing belt power of tractors / M.A.R.K.",
+     "1920",
+     2
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0384_d_0970",
+     "basava puranamu",
+     "",
+     446
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18720224",
+     "Diario La Prensa 18720224",
+     "1872",
+     4
+    ],
+    [
+     "smithsonian",
+     "americanjournalo53thor",
+     "The American journal of the medical sciences",
+     "1827",
+     578
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_12_10_1960",
+     "The Australian Women's Weekly 12-10-1960",
+     "1960",
+     104
+    ],
+    [
+     "museumofcomparativezoology",
+     "annalidelmuseoci08muse",
+     "Annali del Museo civico di storia naturale di Genova",
+     "1870",
+     534
+    ],
+    [
+     "edison-patent",
+     "edisonpatent350234",
+     "Edison Patent 350234",
+     "",
+     3
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1797-02-24_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1797-02-24, 1 edition",
+     "1797",
+     4
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1819_083",
+     "Gazeta Lwowska. 1819, nr 83",
+     "1819",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "05aw_20210514",
+     "2005秋冬コレクションバージョンのうた",
+     "2005",
+     1
+    ],
+    [
+     "universityofglasgow",
+     "b21454978",
+     "On the rhythmic activity of the oesophagus [electronic resource] : and the influence upon it of various media ...",
+     "1902",
+     30
+    ],
+    [
+     "ubclibrary",
+     "commercialbotany00jack",
+     "Commercial botany of the nineteenth century. A record of progress in the utilisation of vegetable products in the United Kingdom, and the introduction of economic plants into the British colonies, during the present century",
+     "1890",
+     200
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_PM1921_O73_1865",
+     "L'oraison dominicale et autres prières",
+     "1865",
+     32
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05742.006.01632",
+     "Diário de Lisboa 1925-08-27: ano 5, n.º 1345",
+     "1925",
+     8
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11298",
+     "Correio da Manha 1931 11298",
+     "1931",
+     12
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1075219",
+     "Reduction of Holidays for the Education Department / വിദ്യാഭ്യാസ വകുപ്പിലെ അവധിദിവസങ്ങള്‍ കുറക്കുന്നതിനെ സംബന്ധിച്ച്",
+     "1934",
+     2
+    ],
+    [
+     "americana",
+     "CAT310653141522",
+     "No. 6715 - Dynamometer, truck and mowers, and general arrangement of Deere and Co. dynamometer tests. Two photographs of 3 views each. Report #648",
+     "1914",
+     2
+    ],
+    [
+     "japan-times",
+     "japan-times-1901-09-10",
+     "The Japan Times 1901.09.10",
+     "1901",
+     8
+    ],
+    [
+     "polishpdbooks",
+     "dlibra.kul.pl.P.XVI.814",
+     "Romanarvm Antiqvitatvm Libri Decem : Exvariis [!] Scriptoribus summa fide singularique diligentia collecti / A Ioanne Rosino [...].",
+     "1583",
+     590
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-91-214",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1991",
+     18
+    ],
+    [
+     "booksbylanguage_japanese",
+     "06-070214",
+     "06_枚方市立総合福祉会館ESCO事業の最優秀提案者の選定について",
+     "2025",
+     11
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20030804-0839-1986",
+     "Parlamento Uruguay Versión Taquigráfica 1986 de 20030804",
+     "2003",
+     4
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19070905",
+     "Diario Oficial Uruguay 1907-09-05",
+     "1907",
+     12
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19150411_1475",
+     "Diario de Valencia 1915-04-11",
+     "1915",
+     8
+    ],
+    [
+     "sindh-library",
+     "san_0278",
+     "مورو: تاريخ ۽ ثقافت (مضمون، مقالا ۽ تحريرون)",
+     "2011",
+     412
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0024_NDIGCZAS031646_85592006",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.26, Cz.51, № 24 (17 kwietnia 1855)",
+     "1855",
+     8
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18680513",
+     "Hong Kong Daily Press 1868-05-13",
+     "1868",
+     5
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001938891-328642",
+     "皇清經解續編 二百七種，一千四百三十卷 第186冊",
+     "1888",
+     96
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolncolinc_7",
+     "Abraham Lincoln comparisons",
+     "1891",
+     10
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11299",
+     "Correio da Manha 1931 11299",
+     "1931",
+     14
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0577",
+     "FBIS Daily Report: Middle East & North Africa, Supplement, Vol. V No. 055, 4 March 1980",
+     "1980",
+     32
+    ],
+    [
+     "americana",
+     "CAT310653141523",
+     "No. 6737 - Experimental dirt road. Dynamometer wagon / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0383",
+     "FBIS Daily Report: Near East & South Asia, No. 188, 29 September 1989",
+     "1989",
+     49
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "il-carroccio-1849-06",
+     "Carroccio (Il) 1849-06",
+     "1849",
+     40
+    ],
+    [
+     "booksbylanguage_japanese",
+     "06-1989-vacaarambha-nam-6",
+     "06 1989 Vacaarambha Nam インド思想史研究 6",
+     "1989",
+     16
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1935.09.17",
+     "臺灣日日新報 1935.09.17",
+     "1935",
+     12
+    ],
+    [
+     "uconn_libraries",
+     "biancadellaporta00coll",
+     "Bianca della Porta. Ein Trauerspiel in fünf Aufzügen",
+     "1808",
+     154
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10356.4",
+     "Judiciary Budget Request, FY2017 (IF10356, v4, June 16, 2016)",
+     "2016",
+     3
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010180570_mpeg21",
+     "Vriesche courant 12-02-1810",
+     "1810",
+     2
+    ],
+    [
+     "canadianpamphlets",
+     "disallowanceofno00nova",
+     "[Disallowance of Nova Scotia Act (12 Geo V. c. 177) (1) Debates in House of Commons on the Disallowance; (2) Report of Minister of Justice as approved in Council disallowing the Act]",
+     "1922",
+     48
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1939062201",
+     "North China Daily News - 1939-06-22",
+     "1939",
+     12
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11300",
+     "Correio da Manha 1931 11300",
+     "1931",
+     12
+    ],
+    [
+     "americana",
+     "CAT310653141524",
+     "No. 6738 - Experimental road, E side after 6\" tire / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334885_mpeg21",
+     "De Curaçaosche courant 14-10-1837",
+     "1837",
+     4
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "MS3937",
+     "Travaux d'entretien de la bibliothèque Sainte-Geneviève, 1874 : prévisions, documents comptables, correspondances, pièces diverses.",
+     "1874",
+     40
+    ],
+    [
+     "californiastatelibrary",
+     "governorsbudget1982cali",
+     "Governor's budget ...",
+     "1984",
+     1790
+    ],
+    [
+     "booksbylanguage_japanese",
+     "06_20240416_202404",
+     "暗黒神話大系シリーズ クトゥルー 第 06巻",
+     "1991",
+     342
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_17334155_000",
+     "[Liḳuṭim ṿe-ḥidushim ʻal ha-Tanakh]",
+     "1700",
+     194
+    ],
+    [
+     "statelibrarypennsylvania",
+     "admissionofcalif00tayl",
+     "Admission of California. Speech of the Hon. John L. Taylor, of Ohio, on the California and territorial questions; delivered in the House of Representatives of the United States, June 4, 1850",
+     "1850",
+     16
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670713_mpeg21",
+     "Nieuwe Surinaamsche courant 03-03-1841",
+     "1841",
+     2
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1834_217",
+     "Gazeta Krakowska. 1834, nr 217",
+     "1834",
+     4
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1951-02-13",
+     "«Il Popolo Trentino» - 13 febbraio 1951",
+     "1951",
+     8
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11301",
+     "Correio da Manha 1931 11301",
+     "1931",
+     14
+    ],
+    [
+     "americana",
+     "CAT310653141525",
+     "No. 6739 - W side after 5\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1881_Kirchner_A882",
+     "Kirchner",
+     "",
+     8
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20081122",
+     "SARL News Bulletin 2008-11-22",
+     "2008",
+     6
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.13e",
+     "朝鮮日報 1925.08.13e",
+     "1925",
+     2
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1944.02.03",
+     "華僑報 (澳門) 1944.02.03",
+     "1944",
+     4
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.1976-Dec-23.1",
+     "Change In Portfolios: 55/1/1/76- CF 23/12/1976",
+     "1976",
+     3
+    ],
+    [
+     "duke_libraries",
+     "anacreontisodari01fors",
+     "Anacreontis Odaria, ad textus Barnesiani fidem emendate",
+     "1802",
+     150
+    ],
+    [
+     "nationallibraryofscotland",
+     "britishworldinea00ritc",
+     "The British world in the East : a guide historical, moral, and commercial, to India, China, Australia, South Africa, and the other possessions or connexions of Great Britain in the eastern and southern seas",
+     "1846",
+     1048
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-2873",
+     "Carol plygain : cenir ar \"Difyrwch Gwyr y Gogledd\"",
+     "",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19401107",
+     "Delia Times (1940-11-07)",
+     "1940",
+     8
+    ],
+    [
+     "statelibraryofqueensland",
+     "TheBuzzer",
+     "The Buzzer",
+     "1917",
+     36
+    ],
+    [
+     "booksbylanguage_japanese",
+     "06aw_20210514",
+     "2006秋冬コレクションバージョンのうた",
+     "2006",
+     1
+    ],
+    [
+     "swedishnationalmuseums",
+     "Rsberattelse1973",
+     "Årsberättelse 1973, Göteborgs etnografiska museum",
+     "1974",
+     52
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-95793-64",
+     "Modern cookery for private families",
+     "1887",
+     724
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11302",
+     "Correio da Manha 1931 11302",
+     "1931",
+     24
+    ],
+    [
+     "americana",
+     "CAT310653141526",
+     "No. 6740 - E side after 5\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20111214_metro_br_metro-porto-alegre",
+     "Metro Brazil - Metro Porto Alegre - 2011-12-14",
+     "2011",
+     16
+    ],
+    [
+     "british-india-and-burma",
+     "quart-civil-list-burma-april-1941",
+     "The Quarterly Civil List for Burma No. CCLXXXIV [284] corrected to 1st April 1941",
+     "1941",
+     453
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2012.202109282119253229",
+     "Gujarat Gazette, 2012, Extraordinary, Part -IX Extra",
+     "2012",
+     667
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_12_1846",
+     "The Sydney Morning Herald 01-12-1846",
+     "1846",
+     4
+    ],
+    [
+     "sciencespo",
+     "sc_00001063590_00000001382917",
+     "La Cour des comptes",
+     "1889",
+     83
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1912-08-17_N_724",
+     "Caras y Caretas (Buenos Aires) 724",
+     "1912",
+     153
+    ],
+    [
+     "colonial-office-gb-publications",
+     "colonial-reports-1934-1750",
+     "Colonial Reports - Annual. Annual Report on the Social and Economic Progress of the People of…No. 1750 State of Perlis (Unfederated Malay States) 1934-35 to No. 1784 Federated Malay States 1935",
+     "1936",
+     1765
+    ],
+    [
+     "booksbylanguage_japanese",
+     "06ss_20210514",
+     "2006春夏コレクションバージョンのうた",
+     "2006",
+     1
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1797-02-25_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1797-02-25, 1 edition",
+     "1797",
+     4
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11303",
+     "Correio da Manha 1931 11303",
+     "1931",
+     14
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc-ms-bw-ivanow-0059-17198",
+     "Qirān al-saʻdayn",
+     "1800",
+     106
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1819_084",
+     "Gazeta Lwowska. 1819, nr 84",
+     "1819",
+     4
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_directorium-quoddam-breuissimum-mentis_BibOsl7572-21866",
+     "Directorium quoddam breuissimum mentis in Deum ad consequendam vite perfectionem, fratris Henrici Herpe ordinis minorum de obseruantia",
+     "1915",
+     52
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.15322",
+     "Report On The Administration Of Civil Justice In The Lower Province Of Bengal During The Year 1892",
+     "1892",
+     113
+    ],
+    [
+     "americana",
+     "CAT310653141527",
+     "No. 6741 - E side after 4\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05742.006.01633",
+     "Diário de Lisboa 1925-08-28: ano 5, n.º 1346",
+     "1925",
+     8
+    ],
+    [
+     "institute-of-slavic-studies",
+     "sn.3208",
+     "“Maybe he’s thinking something on the inside but is not showing it to us”: The Dynamics of Neighborhood Relations between Azerbaijani and Armenian Communities in a Multiethnic Region in Georgia after the Nagorno-Karabakh War in 20",
+     "2024",
+     18
+    ],
+    [
+     "booksbylanguage_japanese",
+     "07-070214",
+     "07_建築物のエネルギー消費性能の向上等に関する法律及び建築基準法の一部改正に伴う手数料の新設等について",
+     "2025",
+     4
+    ],
+    [
+     "japan-times",
+     "japan-times-1901-09-11",
+     "The Japan Times 1901.09.11",
+     "1901",
+     8
+    ],
+    [
+     "lbiarchives",
+     "nathankatzenstei1385unse",
+     "Nathan Katzenstein Collection",
+     "",
+     58
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo448-constancias-cargos-publicos69198a71454",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 448 - Constancias habilitacion cargos publicos 69198 al 71454",
+     "",
+     2624
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19150412_1476",
+     "Diario de Valencia 1915-04-12",
+     "1915",
+     6
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "conceito-de-amazonia-fac-similado",
+     "Conceito de Amazônia: [Fac-similado]",
+     "2001",
+     50
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-11_202309",
+     "Circular Letter # 53, November 29, 1912",
+     "1912",
+     3
+    ],
+    [
+     "kashijangamwadimath",
+     "coRQ_grihya-sutram-of-paraskaracharya-with-harihara-bhashya-1922-khemraj-publishers",
+     "Grihya Sutram Of Paraskaracharya With Harihara Bhashya 1922 Khemraj Publishers",
+     "",
+     258
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11304",
+     "Correio da Manha 1931 11304",
+     "1931",
+     12
+    ],
+    [
+     "Bali",
+     "gaguritan-curik",
+     "Gaguritan Curik",
+     "",
+     79
+    ],
+    [
+     "americana",
+     "CAT310653141528",
+     "No. 6742 - W side after 4\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18680514",
+     "Hong Kong Daily Press 1868-05-14",
+     "1868",
+     4
+    ],
+    [
+     "jpn-brochures",
+     "jal_20211127",
+     "JAL 愛しのハワイ",
+     "2016",
+     10
+    ],
+    [
+     "jcbfrench",
+     "histoiredelaprem00bont",
+     "Histoire de la premiere descouuerte et conqueste des Canaries. : Faite dés l'an 1402. par messire Iean de Bethencourt, chambellan du Roy Charles VI.",
+     "1630",
+     568
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1891_00334",
+     "Il Popolo Romano 1891 00334",
+     "1891",
+     4
+    ],
+    [
+     "landsbokasafn",
+     "DeYfverbornaAtli000411445v0EdduReyk",
+     "De Yfverborna Atlingars Eller Sviogöthars ok Nordmänners Patriarkaliska Lära, Eller sådan hon var före Odhin II:s tid",
+     "1750",
+     36
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1935.09.18",
+     "臺灣日日新報 1935.09.18",
+     "1935",
+     12
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "FloridaHealthNotes1923",
+     "Florida health notes (1923)",
+     "1923",
+     194
+    ],
+    [
+     "bulac",
+     "HARATCH_1954-03",
+     "Յառաջ = Haratch",
+     "1954",
+     104
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.council.599.2_599__1888__vol_XX",
+     "Proceedings of the Council of the Lieut.-Governor of Bengal 1888 XX",
+     "1888",
+     468
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "1896therionews43",
+     "The Rio News",
+     "1896",
+     12
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1894-04-13",
+     "Boletín Oficial de la República Argentina. 1894 1ra sección",
+     "1894",
+     16
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1865.05.27",
+     "North China Herald 1865.05.27",
+     "1865",
+     6
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257501_mpeg21",
+     "Journal de La Haye 01-11-1844",
+     "1844",
+     4
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11305",
+     "Correio da Manha 1931 11305",
+     "1931",
+     14
+    ],
+    [
+     "americana",
+     "CAT310653141529",
+     "No. 6743 - West side after 3\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "kksu-ramtek-lib",
+     "eyDw_m-2651-brahma-yagya-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 2651 Brahma Yagya Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     13
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_95",
+     "Die Hervormer: Maandblad: 23 November 1928",
+     "1928",
+     16
+    ],
+    [
+     "jcbindigenous",
+     "reisenachbrasili03wied",
+     "Reise nach Brasilien in den Jahren 1815 bis 1817",
+     "1820",
+     362
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0099gove_x0j4",
+     "Government Gazette British Columbia (May 07, 1959)",
+     "1959",
+     60
+    ],
+    [
+     "booksbylanguage_japanese",
+     "072022-downmagaz.net",
+     "旅行读卖 2022年7月",
+     "2022",
+     148
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334886_mpeg21",
+     "De Curaçaosche courant 21-10-1837",
+     "1837",
+     4
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "buildingplansfor00gowi",
+     "Building plans for modern homes",
+     "1921",
+     170
+    ],
+    [
+     "state_library_mass",
+     "annualreportonst00mass_1",
+     "Annual Report on the Statistics of Labor, 1934-1935",
+     "1936",
+     420
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11306",
+     "Correio da Manha 1931 11306",
+     "1931",
+     14
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670714_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 04-03-1841",
+     "1841",
+     4
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1284885",
+     "Rimpianto d'amicizie perdute",
+     "1989",
+     1
+    ],
+    [
+     "giuseppe-grosso-library",
+     "TO00920840",
+     "I consorzi B.I.M., i consigli di valle e gli altri enti montani",
+     "1965",
+     52
+    ],
+    [
+     "americana",
+     "CAT31065314153",
+     "No. 30145 - Electrically operated churn / Taken by R.E.A. / Herndon, Virginia",
+     "1936",
+     2
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00000421",
+     "Report of the Task Force on Legal Aid",
+     "1974",
+     184
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.13m",
+     "朝鮮日報 1925.08.13m",
+     "1925",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1837_012",
+     "Gazeta Krakowska. 1837, nr 12",
+     "1837",
+     4
+    ],
+    [
+     "YorkUniversity",
+     "diverkfunedgarel02poee",
+     "Di verk fun Edgar Elen Pou",
+     "1919",
+     170
+    ],
+    [
+     "opallibriantichi",
+     "imagefpcMiscellaneaOpal",
+     "Missale romanum (Chiesa Cattolica)",
+     "1602",
+     473
+    ],
+    [
+     "ncsulibraries",
+     "cottonspinning02tagg",
+     "Cotton spinning",
+     "1919",
+     332
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20081129",
+     "SARL News Bulletin 2008-11-30",
+     "2008",
+     4
+    ],
+    [
+     "irishhistory",
+     "perilsofhomerule00alex",
+     "Perils of home rule : a speech delivered at a meeting of the General Synod of the Church of Ireland, on Tuesday, March 14th, 1893",
+     "1893",
+     20
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0571",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 116, 13 June 1980",
+     "1980",
+     47
+    ],
+    [
+     "johnmkellyrare",
+     "instructionssurl01joly",
+     "Instructions sur le rituel : contenant la théorie et la pratique des sacrements et de la morale, et tous les principes et décisions nécessaires aux curés, confesseurs, prédicateurs, chanoines, bénéficiers, prêtres ou simples clerc",
+     "1819",
+     976
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18861023",
+     "Victoria Daily Times (1886-10-23)",
+     "1886",
+     4
+    ],
+    [
+     "libraryofvirginia",
+     "arrow-1967-espl",
+     "1967 The Arrow",
+     "1967",
+     104
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1945.02.20",
+     "大眾報 (澳門) 1945.02.20",
+     "1945",
+     4
+    ],
+    [
+     "starr",
+     "chungyong00asamrich",
+     "Chungyong",
+     "2025",
+     163
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1895-01-12",
+     "Amigoe di Curacao (12 Januari 1895)",
+     "1895",
+     6
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11307",
+     "Correio da Manha 1931 11307",
+     "1931",
+     14
+    ],
+    [
+     "americana",
+     "CAT310653141530",
+     "No. 6744 - E side after 3\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1831_00034",
+     "Diario de Pernambuco 1831 00034",
+     "1831",
+     4
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-09-19.extraordinary-1631957",
+     "Rajasthan Gazette, 2019-09-19, Extraordinary, Part 6 (A)",
+     "2019",
+     11
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "4Z2356INV2448FA",
+     "Memoire pour la dame Michel, veuve du sieur Renard du Tasta, directeur de la Monnoie de Paris. Contre les sieurs Renard & consorts",
+     "1750",
+     8
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18720225",
+     "Diario La Prensa 18720225",
+     "1872",
+     6
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761119270031",
+     "鄉土",
+     "1958",
+     44
+    ],
+    [
+     "lshtmlibrary",
+     "b21357687",
+     "Report of the Departmental Committee appointed by the Local Government Board to enquire into the nursing of the sick poor in workhouses",
+     "1902",
+     266
+    ],
+    [
+     "jcbportugalbrazil",
+     "euelreyfacosaber00port",
+     "Eu Elrey. Faco saber aos que este alvará com forca de ley virem, : que, tendo consideracaõ ás repetidas supplicas, com que os póvos das Minas Geraes me tem representado que em se cobrar por capitacaõ o direito senhoreal dos quinto",
+     "1750",
+     12
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11308",
+     "Correio da Manha 1931 11308",
+     "1931",
+     24
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_12_10_1966",
+     "The Australian Women's Weekly 12-10-1966",
+     "1966",
+     108
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1797-02-27_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1797-02-27, 1 edition",
+     "1797",
+     4
+    ],
+    [
+     "jcbhaiti",
+     "loirelativeauxdr00fran",
+     "Loi relative aux droits d'entrée sur les denrées coloniales. : Donnée à Paris, le 29 Mars, 1791",
+     "1791",
+     12
+    ],
+    [
+     "americana",
+     "CAT310653141531",
+     "No. 6745 - Experimental dirt road east side after 3\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "ealmucollection",
+     "hanweiliuchaobai60unse",
+     "Han Wei liu chao bai san jia ji",
+     "1879",
+     174
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1819_085",
+     "Gazeta Lwowska. 1819, nr 85",
+     "1819",
+     4
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05742.006.01634",
+     "Diário de Lisboa 1925-08-29: ano 5, n.º 1347",
+     "1925",
+     8
+    ],
+    [
+     "kingscollegelondon",
+     "b21298142",
+     "The cause of cholera [electronic resource]",
+     "1866",
+     30
+    ],
+    [
+     "kerala-archives",
+     "1958thetidharana0000konn",
+     "1958 - തെറ്റിദ്ധാരണ നീങ്ങുന്നു - കോന്നിയൂർ ആർ. നരേന്ദ്രനാഥ്",
+     "1958",
+     50
+    ],
+    [
+     "carletonlibrary",
+     "theraven1969carl",
+     "The Raven 1969",
+     "1969",
+     216
+    ],
+    [
+     "japan-times",
+     "japan-times-1901-09-12",
+     "The Japan Times 1901.09.12",
+     "1901",
+     8
+    ],
+    [
+     "pacifica",
+     "kpfafolio1521paci",
+     "KPFA Folio",
+     "1965",
+     16
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "IndianInsects_6",
+     "Catalogue of Indian insects",
+     "1921",
+     134
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "aviculturalmagaz08avic",
+     "The Avicultural magazine",
+     "1894",
+     490
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19150413_1477",
+     "Diario de Valencia 1915-04-13",
+     "1915",
+     6
+    ],
+    [
+     "dulutl",
+     "warinairparticul00well",
+     "The war in the air, and particularly how Mr. Bert Smallways fared while it lasted",
+     "1908",
+     440
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11309",
+     "Correio da Manha 1931 11309",
+     "1931",
+     14
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0481",
+     "FBIS Daily Report: Latin America, Vol. VI No. 165, 22 August 1980",
+     "1980",
+     32
+    ],
+    [
+     "americana",
+     "CAT310653141532",
+     "No. 6746 - Experimental dirt road. East side after 3 1/2\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "bplill",
+     "childsgarlandofs00stan",
+     "A child's garland of songs : gathered from A child's garden of verses",
+     "1892",
+     56
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18680515",
+     "Hong Kong Daily Press 1868-05-15",
+     "1868",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "07aw_20210514",
+     "2007秋冬コレクションバージョンのうた",
+     "2007",
+     1
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0386_d_0974",
+     "bharatamu virata parvam",
+     "",
+     180
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "il-carroccio-1849-07",
+     "Carroccio (Il) 1849-07",
+     "1849",
+     44
+    ],
+    [
+     "edison-patent",
+     "edisonpatent350235",
+     "Edison Patent 350235",
+     "",
+     3
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-81424",
+     "Near East/North Africa Report No. 2593",
+     "1982",
+     54
+    ],
+    [
+     "universityofglasgow",
+     "b2145498x",
+     "La reforme des hopitaux par la ventilation renversée et la charité organisée au point de vue de la guerre par le corps médical [electronic resource]",
+     "1865",
+     78
+    ],
+    [
+     "museumofcomparativezoology",
+     "annalidelmuseoci11muse",
+     "Annali del Museo civico di storia naturale di Genova",
+     "1870",
+     516
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1935.09.19",
+     "臺灣日日新報 1935.09.19",
+     "1935",
+     16
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11310",
+     "Correio da Manha 1931 11310",
+     "1931",
+     12
+    ],
+    [
+     "smithsonian",
+     "americanjournalo54thor",
+     "The American journal of the medical sciences",
+     "1827",
+     586
+    ],
+    [
+     "americana",
+     "CAT310653141533",
+     "No. 6747 - Experimental dirt road west side after 2\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010719686_mpeg21",
+     "Amsterdamse courant 11-08-1807",
+     "1807",
+     4
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1939062301",
+     "North China Daily News - 1939-06-23",
+     "1939",
+     14
+    ],
+    [
+     "ubclibrary",
+     "commercialgoodw00leak",
+     "Commercial goodwill, its history, value, and treatment in accounts",
+     "1921",
+     288
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_PM1923_S57_1937",
+     "Montagnais sans maitre = Montagnais without master = Ilnoimun e kakatshishkotomoakent",
+     "1937",
+     168
+    ],
+    [
+     "booksbylanguage_japanese",
+     "07ss_20210514",
+     "2007春夏コレクションバージョンのうた",
+     "2007",
+     1
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-91-215",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1991",
+     35
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1075229",
+     "Opening of a Dispensary at Ankamali / അങ്കമാലിയില്‍ ഡിസ്പെന്‍സറി ആരംഭിക്കുന്നതിനെ സംബന്ധിച്ച്",
+     "1933",
+     1
+    ],
+    [
+     "polishpdbooks",
+     "dlibra.kul.pl.P.XVI.816a",
+     "Adagiorvm Opvs Des. Erasmi Roterodami / Per Evndem exquisitiore quam antehac unquam cura recognitum, cui præter multa in medio uel utiliter addita uel uigilanter emendata accesserunt ferme quinq[ue] Centuriæ [...].",
+     "1533",
+     1156
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20030804-0901-0133",
+     "Parlamento Uruguay Versión Taquigráfica 0133 de 20030804",
+     "2003",
+     28
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11311",
+     "Correio da Manha 1931 11311",
+     "1931",
+     14
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19070906",
+     "Diario Oficial Uruguay 1907-09-06",
+     "1907",
+     12
+    ],
+    [
+     "sindh-library",
+     "san_0279",
+     "واڄٽ ويراڳين جا (جي ايم سيد ڏانهن ميان محمد امين کوسي جا لکيل خط 1938ع کان 1966ع )",
+     "1987",
+     482
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334887_mpeg21",
+     "De Curaçaosche courant 28-10-1837",
+     "1837",
+     4
+    ],
+    [
+     "americana",
+     "CAT310653141534",
+     "No. 6748 - Experimental dirt road west side after 3 1/2\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0024_NDIGCZAS031646_85593125",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.27, Cz.53, № 24 (11 kwietnia 1856)",
+     "1856",
+     8
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670715_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 05-03-1841",
+     "1841",
+     2
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolncolinc_8",
+     "Abraham Lincoln comparisons",
+     "1945",
+     28
+    ],
+    [
+     "booksbylanguage_japanese",
+     "08-070214",
+     "08_枚方市総合交通計画の改定に向けた取り組みについて",
+     "2025",
+     93
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1837_023",
+     "Gazeta Krakowska. 1837, nr 23",
+     "1837",
+     4
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0578",
+     "FBIS Daily Report: Middle East & North Africa, Vol. V No. 045, 5 March 1980",
+     "1980",
+     79
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0384",
+     "FBIS Daily Report: Near East & South Asia, No. 189, 2 October 1989",
+     "1989",
+     65
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001938891-328643",
+     "皇清經解續編 二百七種，一千四百三十卷 第187冊",
+     "1888",
+     91
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20081206",
+     "SARL News Bulletin 2008-12-07",
+     "2008",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.14e",
+     "朝鮮日報 1925.08.14e",
+     "1925",
+     2
+    ],
+    [
+     "canadianpamphlets",
+     "discoursdelhonor00blan_0",
+     "Discours de l'Honorable J. Blanchet, secrétaire de la province de Québec : sur l'autonomie des provinces, prononcé les 21 et 24 avril, 1884 à l'Assemblée législative du Québec.",
+     "1884",
+     46
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11312",
+     "Correio da Manha 1931 11312",
+     "1931",
+     12
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10359.35",
+     "Pakistan’s Domestic Political Setting (IF10359, v35, September 24, 2024)",
+     "2024",
+     3
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1944.02.04",
+     "華僑報 (澳門) 1944.02.04",
+     "1944",
+     4
+    ],
+    [
+     "uconn_libraries",
+     "biancavontoredoe00hell",
+     "Bianca von Toredo. Eine dramatische Dichtung in fünf Akten",
+     "1808",
+     170
+    ],
+    [
+     "americana",
+     "CAT310653141535",
+     "No. 6749 - Experimental dirt road west side after rolling / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "deliatimes",
+     "DET_19401114",
+     "Delia Times (1940-11-14)",
+     "1940",
+     8
+    ],
+    [
+     "bplscarwm",
+     "lettertogeneralh00arno",
+     "Letter to General Horatio Gates, reporting victory over enemy [manuscript]",
+     "1776",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "08-1991-azvin-39",
+     "08 1991 Azvin 印仏研 39",
+     "1991",
+     8
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20111214_metro_br_metro-rio",
+     "Metro Brazil - Metro Rio de Janeiro - 2011-12-14",
+     "2011",
+     16
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_12_1847",
+     "The Sydney Morning Herald 01-12-1847",
+     "1847",
+     4
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "MS3938",
+     "Travaux d'entretien de la bibliothèque Sainte-Geneviève, 1875 : prévisions, documents comptables, correspondances, pièces diverses",
+     "1875",
+     27
+    ],
+    [
+     "californiastatelibrary",
+     "governorsbudget1983cali",
+     "Governor's budget ...",
+     "1984",
+     1390
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_17340181_000",
+     "Seder mi-shalosh regalim : ke-minhag Lisle",
+     "1744",
+     393
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11313",
+     "Correio da Manha 1931 11313",
+     "1931",
+     14
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1912-08-24_N_725",
+     "Caras y Caretas (Buenos Aires) 725",
+     "1912",
+     153
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1951-02-14",
+     "«Il Popolo Trentino» - 14 febbraio 1951",
+     "1951",
+     6
+    ],
+    [
+     "americana",
+     "CAT310653141536",
+     "No. 6750 - Experimental dirt road, east side after rolling / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1797-03-01_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1797-03-01, 1 edition",
+     "1797",
+     4
+    ],
+    [
+     "statelibrarypennsylvania",
+     "admissionofcalif00thom",
+     "Admission of California. Speech of Hon. J.H. Thomas, of Tennessee, in the House of Representatives, May 27, 1850, in Committee of the whole on the State of the Union, on the President's message transmitting the constitution of Cal",
+     "",
+     8
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.1976-Dec-31.1",
+     "Change In Portfolios: 55/1/1/76- CF 31/12/1976",
+     "1976",
+     2
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1819_086",
+     "Gazeta Lwowska. 1819, nr 86",
+     "1819",
+     4
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05742.006.01635",
+     "Diário de Lisboa 1925-08-31: ano 5, n.º 1348",
+     "1925",
+     8
+    ],
+    [
+     "nationallibraryofscotland",
+     "brokencrosslegen00rl",
+     "The broken cross, a legend of Douglas; with chronicles of the Black Douglases as an appendix",
+     "1859",
+     110
+    ],
+    [
+     "indic-manuscripts",
+     "alexandradavidneellenepal_872_K",
+     "Alexandra David Neel Le Népal",
+     "",
+     379
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11314",
+     "Correio da Manha 1931 11314",
+     "1931",
+     24
+    ],
+    [
+     "japan-times",
+     "japan-times-1901-09-13",
+     "The Japan Times 1901.09.13",
+     "1901",
+     8
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-978-1-77096-103-6-44468",
+     "Cecilia, or, Memoirs of an heiress : an interesting novel : in two volumes",
+     "1812",
+     450
+    ],
+    [
+     "statelibraryofqueensland",
+     "TheCreamOfTheContinent",
+     "The Cream Of The Continent",
+     "1937",
+     35
+    ],
+    [
+     "americana",
+     "CAT310653141537",
+     "No. 6751 - Experimental dirt road, west side end of 15/8\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-2900",
+     "Cerdd Betti, o Lansantffraid",
+     "",
+     4
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19150414_1478",
+     "Diario de Valencia 1915-04-14",
+     "1915",
+     6
+    ],
+    [
+     "swedishnationalmuseums",
+     "Rsberattelse1974",
+     "Årsberättelse 1974, Göteborgs etnografiska museum",
+     "1975",
+     52
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2012.202109282135202299",
+     "Gujarat Gazette, 2012, Extraordinary, Part -VI Extra",
+     "2012",
+     262
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18680516",
+     "Hong Kong Daily Press 1868-05-16",
+     "1868",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "081024",
+     "MapleStory iTCG Nexon Japan Press Release",
+     "",
+     2
+    ],
+    [
+     "sciencespo",
+     "sc_00001063595_00000001382923",
+     "De la nature et des formes de la lettre de change en droit français et dans les principales législations étrangères",
+     "",
+     37
+    ],
+    [
+     "colonial-office-gb-publications",
+     "colonial-reports-1934-1751",
+     "Colonial Reports - Annual. Annual Report on the Social and Economic Progress of the People of … No. 1751 State of Brunei 1934 to No.1767 Trinidad and Tobago 1935",
+     "1936",
+     901
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1891_00335",
+     "Il Popolo Romano 1891 00335",
+     "1891",
+     4
+    ],
+    [
+     "british-india-and-burma",
+     "quart-civil-list-burma-jan-1934",
+     "The Quarterly Civil List for Burma No. CCLV [255] corrected to 1st January 1934. Also 1934 April No. 256",
+     "1934",
+     1152
+    ],
+    [
+     "biblioteca-pentru-toti",
+     "benvenuto-cellini-viata-lui-scrisa-de-el-insusi-vol-1-bpt-0265-1964-1",
+     "Benvenuto Cellini - Viața lui scrisă de el însuși vol 1 (BPT 0265, 1964) (1) · a 0265 0266 Viața lui Benvenuto Cellini scrisă de el însuși vol I și II",
+     "1964",
+     401
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc-ms-bw-ivanow-0060-17600",
+     "Qirān al-saʻdayn",
+     "1275",
+     252
+    ],
+    [
+     "americana",
+     "CAT310653141538",
+     "No. 6752 - Experimental dirt road east side end of 15/8\" tire test / J.K. Hillers / Arlington, Virginia",
+     "1916",
+     2
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1935.09.20",
+     "臺灣日日新報 1935.09.20",
+     "1935",
+     12
+    ],
+    [
+     "jcbperu",
+     "gritoscontraelin00y",
+     "Gritos contra el investigador don Guillermo del Rio o Beque. : Manifiesto de la mas pura verdad, y defensa de la mas falza calumnia, que hace ál respetable, é ilustre público el D D Remigio Yañez, abogado de las audiencias naciona",
+     "1814",
+     58
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11315",
+     "Correio da Manha 1931 11315",
+     "1931",
+     14
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.15326",
+     "Suggestions For The Administration Of The Forests In Coorg (1890)",
+     "1890",
+     52
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_discorso-di-fra-paolo-venetiano_BibOsl0909-23681",
+     "Discorso di F[ra] P[aolo] V[enetiano] al serenissimo Doge di Venetia sopra la materia dell'Inquisitione",
+     "1613",
+     168
+    ],
+    [
+     "lbiarchives",
+     "nathansteincolle00ead",
+     "Nathan Stein Collection",
+     "",
+     326
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010180572_mpeg21",
+     "Vriesche courant 16-02-1810",
+     "1810",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "08471-76040-lexus-ct-200h-rear-bottle-holder-documentation",
+     "08471-76040 Lexus CT 200h Rear Bottle Holder Instructions (JP)",
+     "",
+     6
+    ],
+    [
+     "institute-of-slavic-studies",
+     "sn.3214",
+     "Issues of Ukrainian Self-Identification from the Perspective of Bohdan Lepkyĭ: An Attempt at Recapitulation. A Commentary to Bohdan Lepkyĭ’s Article “Kilka zagadnień z literatury ukraińskiej” [On Some Issues of Ukrainian Literatur",
+     "2024",
+     12
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-11_20230911",
+     "Circular Letter # 59, February 3, 1921",
+     "1921",
+     1
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1874.03.19",
+     "申報 1874.03.19",
+     "1874",
+     4
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11316",
+     "Correio da Manha 1931 11316",
+     "1931",
+     12
+    ],
+    [
+     "kashijangamwadimath",
+     "CoUm_catalogue-of-sanskrit-manuscript-in-government-oriental-library-1922-government-branch-press-my",
+     "Catalogue Of Sanskrit Manuscript In Government Oriental Library 1922 Government Branch Press Mysore",
+     "",
+     694
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334888_mpeg21",
+     "De Curaçaosche courant 04-11-1837",
+     "1837",
+     4
+    ],
+    [
+     "americana",
+     "CAT310653141539",
+     "No. 9299 - Oiling case combine / Blacksburg, Virginia",
+     "",
+     2
+    ],
+    [
+     "Bali",
+     "gaguritan-dang-hyang-nirartha",
+     "Gaguritan Dang Hyang Nirartha",
+     "",
+     28
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "concessao-de-terras-amazonenses-a-japoneses-a",
+     "Concessão de terras amazonenses a japonezes, A: acto do Governo do Snr. Efigenio Salles",
+     "1937",
+     260
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1837_025",
+     "Gazeta Krakowska. 1837, nr 25",
+     "1837",
+     4
+    ],
+    [
+     "jpn-brochures",
+     "jal_20211206",
+     "JAL アメリカ ディズニーリゾート＋ホノルル・カナダ・カリブ・中南米",
+     "2013",
+     8
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670716_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 06-03-1841",
+     "1841",
+     2
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "FloridaHealthNotes1924",
+     "Florida health notes (1924)",
+     "1924",
+     188
+    ],
+    [
+     "jcbfrench",
+     "histoiredelavirg00beve",
+     "Histoire de la Virginie; : contenant, ...",
+     "1707",
+     480
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1939062501",
+     "North China Daily News - 1939-06-25",
+     "1939",
+     28
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11317",
+     "Correio da Manha 1931 11317",
+     "1931",
+     14
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.14m",
+     "朝鮮日報 1925.08.14m",
+     "1925",
+     4
+    ],
+    [
+     "landsbokasafn",
+     "DIARIUMCHRISTIAN000158100v0HallReyk",
+     "DIARIUM CHRISTIANUM",
+     "1773",
+     152
+    ],
+    [
+     "bulac",
+     "HARATCH_1954-04",
+     "Յառաջ = Haratch",
+     "1954",
+     100
+    ],
+    [
+     "americana",
+     "CAT31065314154",
+     "No. 30111 - Driven well for electric water system / Taken by J.B. Rodgers / La Forge, Missouri / F.S.A. Resettlement Project",
+     "1940",
+     2
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20081213",
+     "SARL News Bulletin 2008-12-13",
+     "2008",
+     5
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1945.02.21",
+     "大眾報 (澳門) 1945.02.21",
+     "1945",
+     4
+    ],
+    [
+     "westbengallegislature",
+     "westbengallegislature.council.600.2_600__1889__vol_XXI",
+     "Proceedings of the Council of the Lieut.-Governor of Bengal 1889 XXI",
+     "1889",
+     78
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo448r-constancias-cargos-publicos69198a71454",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 448r - Constancias habilitacion cargos publicos 69198 al 71454",
+     "",
+     2624
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1894-04-17",
+     "Boletín Oficial de la República Argentina. 1894 1ra sección",
+     "1894",
+     16
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18861025",
+     "Victoria Daily Times (1886-10-25)",
+     "1886",
+     4
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "1896therionews44",
+     "The Rio News",
+     "1896",
+     12
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1831_00035",
+     "Diario de Pernambuco 1831 00035",
+     "1831",
+     4
+    ],
+    [
+     "jcbindigenous",
+     "reisenachguianau00prud",
+     "Reise nach Guiana und Cayenne, : nebst einer Uebersicht der ältern dahin gemachten Reisen und neuern Nachrichten von diesem Lande, dessen Bewohnern und den dortigen europäischen Colonien, besonders den französischen. Mit einer Kar",
+     "1799",
+     338
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_96",
+     "Die Hervormer: Maandblad: 8 Desember 1928",
+     "1928",
+     14
+    ],
+    [
+     "kksu-ramtek-lib",
+     "eyhc_aioc-series-no.-65-vyaktitvam-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "AIOC Series No. 65 Vyaktitvam Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     160
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0099gove_x1a3",
+     "Government Gazette British Columbia (April 02, 1959)",
+     "1959",
+     68
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11318",
+     "Correio da Manha 1931 11318",
+     "1931",
+     14
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "buildingplansofm00mont",
+     "Building plans of modern homes",
+     "1912",
+     84
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_12_11_1938",
+     "The Australian Women's Weekly 12-11-1938",
+     "1938",
+     80
+    ],
+    [
+     "americana",
+     "CAT310653141540",
+     "No. 9300 - Lubrication. Filling end bearing on reel of case combine / Blacksburg, Virginia",
+     "",
+     2
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18720227",
+     "Diario La Prensa 18720227",
+     "1872",
+     4
+    ],
+    [
+     "giuseppe-grosso-library",
+     "TO00929008",
+     "Monumenti e siti pittoreschi della città e contorni di Torino",
+     "1836",
+     78
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1797-03-03_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1797-03-03, 1 edition",
+     "1797",
+     4
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "1284886",
+     "Non nobis domine...",
+     "",
+     20
+    ],
+    [
+     "state_library_mass",
+     "annualreportonst00mass_2",
+     "Annual Report on the Statistics of Labor, 1963",
+     "1964",
+     172
+    ],
+    [
+     "booksbylanguage_japanese",
+     "08s_20210514",
+     "2008夏コレクションバージョンのうた",
+     "2008",
+     1
+    ],
+    [
+     "opallibriantichi",
+     "imageG4061aaNarrativaOpal",
+     "Tributi alla Sagra Maestà Catolica di Filippo Quarto Re delle Spagne, et Indie (Lodovico Leporeo)",
+     "1639",
+     24
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1819_087",
+     "Gazeta Lwowska. 1819, nr 87",
+     "1819",
+     4
+    ],
+    [
+     "YorkUniversity",
+     "diversouvragesde01crouuoft",
+     "Divers ouvrages de Monsieur de Crousaz",
+     "1737",
+     258
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00000422",
+     "Report of the Task Force on Legal Aid",
+     "1974",
+     28
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11319",
+     "Correio da Manha 1931 11319",
+     "1931",
+     12
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05742.006.01636",
+     "Diário de Lisboa 1925-09-01: ano 5, n.º 1349",
+     "1925",
+     8
+    ],
+    [
+     "ncsulibraries",
+     "cottonspinning03tagg",
+     "Cotton spinning",
+     "1913",
+     548
+    ],
+    [
+     "americana",
+     "CAT310653141541",
+     "No. 6982 - Drawing cylinder oil for the tractor. The average corn belt tractor uses 35 gallons per year / Tolley",
+     "1921",
+     2
+    ],
+    [
+     "japan-times",
+     "japan-times-1901-09-14",
+     "The Japan Times 1901.09.14",
+     "1901",
+     8
+    ],
+    [
+     "johnmkellyrare",
+     "instructionssurl02joly",
+     "Instructions sur le rituel : contenant la théorie et la pratique des sacrements et de la morale, et tous les principes et décisions nécessaires aux curés, confesseurs, prédicateurs, chanoines, bénéficiers, prêtres ou simples clerc",
+     "1819",
+     904
+    ],
+    [
+     "irishhistory",
+     "personalnarrativ1906deni",
+     "A personal narrative of the Irish revolutionary brotherhood, giving a faithful report of the principal events from 1885 to 1867, written, at the request of friends",
+     "1906",
+     322
+    ],
+    [
+     "libraryofvirginia",
+     "arrow-1968-espl",
+     "1968 The Arrow",
+     "1968",
+     104
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0572",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 117, 16 June 1980",
+     "1980",
+     62
+    ],
+    [
+     "booksbylanguage_japanese",
+     "09-070214",
+     "09_人工衛星とAI解析を活用した水道管路の漏水検知について",
+     "2025",
+     4
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19150415_1479",
+     "Diario de Valencia 1915-04-15",
+     "1915",
+     6
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1895-01-26",
+     "Amigoe di Curacao (26 Januari 1895)",
+     "1895",
+     4
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-09-19.extraordinary-1631971",
+     "Rajasthan Gazette, 2019-09-19, Extraordinary, Part 1 (B)",
+     "2019",
+     1
+    ],
+    [
+     "starr",
+     "chunjongsonsaeng018800",
+     "Chunjong Sonsaeng sokchip : [4-kwon",
+     "",
+     169
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18680518",
+     "Hong Kong Daily Press 1868-05-18",
+     "1868",
+     4
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11320",
+     "Correio da Manha 1931 11320",
+     "1931",
+     24
+    ],
+    [
+     "jcbportugalbrazil",
+     "euelreyfacosaber01port",
+     "Eu Elrey Faco saber os que este alvará virem: : que Eu tive certa informacão de que depois das Minhas Reaes ordens de dous de abril de mil setecentos sessenta e seis, em que para ter lugar nos portos do Brazil a concorrencia dos v",
+     "1776",
+     6
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "il-carroccio-1849-08",
+     "Carroccio (Il) 1849-08",
+     "1849",
+     32
+    ],
+    [
+     "americana",
+     "CAT310653141542",
+     "No. 7684, 7685 - Lubricating the tractor",
+     "",
+     2
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1874.03.21",
+     "申報 1874.03.21",
+     "1874",
+     4
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761119270049",
+     "鄉土",
+     "1958",
+     46
+    ]
+   ],
+   "updated": "2026-12-30",
+   "shards": 128,
+   "languages": [
+    "jpn",
+    "Dutch",
+    "eng",
+    "fre",
+    "eng · guj",
+    "por",
+    "eng",
+    "Dutch",
+    "eng",
+    "rum",
+    "pol",
+    "Persian",
+    "kor",
+    "Latin",
+    "spa · lat",
+    "Afrikaans",
+    "German · English",
+    "por",
+    "chi",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "ban",
+    "jpn",
+    "",
+    "spa",
+    "por",
+    "eng",
+    "english",
+    "",
+    "por",
+    "jpn",
+    "por",
+    "ice",
+    "eng",
+    "spa",
+    "",
+    "fre",
+    "fre · arm",
+    "English · Bengali",
+    "eng",
+    "pol",
+    "spa",
+    "jpn",
+    "por",
+    "afr",
+    "ger",
+    "eng",
+    "por",
+    "",
+    "eng",
+    "spa",
+    "ita",
+    "English",
+    "eng",
+    "ita",
+    "eng",
+    "ita",
+    "eng",
+    "ita",
+    "yid",
+    "English",
+    "por",
+    "eng",
+    "eng",
+    "",
+    "fre",
+    "eng",
+    "jpn",
+    "Dutch",
+    "English",
+    "eng",
+    "chi",
+    "dut",
+    "eng · hin",
+    "por",
+    "Dutch",
+    "eng",
+    "chi",
+    "kor",
+    "Dutch",
+    "por",
+    "fre",
+    "pol",
+    "Japanese",
+    "eng · eng",
+    "ger",
+    "fre",
+    "mal",
+    "kor",
+    "chi",
+    "Afrikaans",
+    "por",
+    "eng",
+    "eng",
+    "eng",
+    "chi",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "por",
+    "English",
+    "por",
+    "English",
+    "eng",
+    "eng",
+    "tel",
+    "spa",
+    "eng",
+    "english",
+    "ita · eng",
+    "eng",
+    "",
+    "pol",
+    "jpn",
+    "eng",
+    "eng",
+    "fre · alg",
+    "por",
+    "por",
+    "English · Malayalam",
+    "eng",
+    "eng",
+    "",
+    "English",
+    "jpn",
+    "spa",
+    "spa",
+    "spa",
+    "Sindhi",
+    "pol",
+    "English",
+    "chi",
+    "eng",
+    "por",
+    "English",
+    "eng",
+    "English",
+    "ita",
+    "jpn",
+    "",
+    "ger",
+    "eng",
+    "Dutch",
+    "eng",
+    "",
+    "por",
+    "eng",
+    "Dutch",
+    "fre",
+    "eng",
+    "jpn",
+    "heb",
+    "eng",
+    "Dutch",
+    "pol",
+    "ita",
+    "por",
+    "eng",
+    "eng",
+    "Afrikaans",
+    "kor",
+    "chi",
+    "eng",
+    "lat",
+    "eng",
+    "wel",
+    "eng",
+    "eng",
+    "jpn",
+    "swe",
+    "English",
+    "por",
+    "eng",
+    "por",
+    "eng",
+    "eng · guj",
+    "english",
+    "fre",
+    "spa",
+    "eng",
+    "jpn",
+    "",
+    "por",
+    "Persian",
+    "pol",
+    "lat · eng",
+    "eng",
+    "eng",
+    "por",
+    "eng",
+    "jpn",
+    "eng",
+    "German · English",
+    "spa",
+    "spa",
+    "por",
+    "eng",
+    "san",
+    "por",
+    "ban",
+    "eng",
+    "English",
+    "jpn",
+    "fre",
+    "ita",
+    "swe",
+    "",
+    "",
+    "fre · arm",
+    "English · Bengali",
+    "eng",
+    "spa",
+    "eng",
+    "Dutch",
+    "por",
+    "eng",
+    "",
+    "afr",
+    "ger",
+    "eng",
+    "jpn",
+    "Dutch",
+    "eng",
+    "eng",
+    "por",
+    "Dutch",
+    "ita",
+    "ita",
+    "eng",
+    "English",
+    "kor",
+    "pol",
+    "yid",
+    "lat",
+    "eng",
+    "Afrikaans",
+    "eng",
+    "English",
+    "fre",
+    "eng",
+    "eng",
+    "chi",
+    "kor",
+    "dut",
+    "por",
+    "eng",
+    "por",
+    "eng · hin",
+    "fre",
+    "spa",
+    "chi",
+    "eng",
+    "por",
+    "por",
+    "english",
+    "",
+    "fre",
+    "eng",
+    "chi",
+    "pol",
+    "por",
+    "eng",
+    "mal",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "spa",
+    "eng",
+    "por",
+    "English",
+    "eng",
+    "eng",
+    "English",
+    "jpn",
+    "tel",
+    "ita",
+    "eng",
+    "English",
+    "fre",
+    "ita · eng",
+    "",
+    "por",
+    "eng",
+    "eng",
+    "Dutch",
+    "",
+    "eng",
+    "fre · alg",
+    "jpn",
+    "English",
+    "English · Malayalam",
+    "Fragmenty w jęz. grec.",
+    "spa",
+    "por",
+    "spa",
+    "Sindhi",
+    "Dutch",
+    "eng",
+    "pol",
+    "Dutch",
+    "eng",
+    "jpn",
+    "pol",
+    "English",
+    "English",
+    "chi",
+    "Afrikaans",
+    "kor",
+    "fre",
+    "por",
+    "eng",
+    "chi",
+    "ger",
+    "eng",
+    "eng",
+    "eng",
+    "jpn",
+    "por",
+    "english",
+    "fre",
+    "eng",
+    "heb",
+    "por",
+    "spa",
+    "ita",
+    "eng",
+    "",
+    "eng",
+    "eng",
+    "pol",
+    "por",
+    "eng",
+    "san",
+    "por",
+    "eng",
+    "English",
+    "eng",
+    "eng",
+    "wel",
+    "spa",
+    "swe",
+    "eng · guj",
+    "English",
+    "jpn",
+    "fre",
+    "eng",
+    "ita",
+    "eng",
+    "rum",
+    "Persian",
+    "eng",
+    "",
+    "spa",
+    "por",
+    "eng",
+    "Italian",
+    "ger · lat",
+    "Dutch",
+    "jpn",
+    "eng",
+    "eng",
+    "chi",
+    "por",
+    "",
+    "Dutch",
+    "eng",
+    "ban",
+    "por",
+    "pol",
+    "",
+    "Dutch",
+    "",
+    "fre",
+    "",
+    "por",
+    "kor",
+    "ice",
+    "fre · arm",
+    "eng",
+    "Afrikaans",
+    "chi",
+    "English · Bengali",
+    "spa",
+    "spa",
+    "eng",
+    "eng",
+    "por",
+    "ger",
+    "afr",
+    "",
+    "eng",
+    "por",
+    "eng",
+    "english",
+    "eng",
+    "spa",
+    "ita",
+    "",
+    "ita",
+    "eng",
+    "jpn",
+    "ita",
+    "pol",
+    "fre",
+    "English",
+    "por",
+    "por",
+    "eng",
+    "eng",
+    "eng",
+    "fre",
+    "eng",
+    "eng",
+    "English",
+    "jpn",
+    "spa",
+    "dut",
+    "eng · hin",
+    "kor",
+    "English",
+    "por",
+    "por",
+    "ita",
+    "eng",
+    "chi",
+    "chi"
+   ]
+  },
+  {
+   "name": "part-619",
+   "volumes": [
+    [
+     "bibliothequesaintegenevieve",
+     "4Z2357INV2449FA",
+     "Requête de la dlle Sellier, sœur du feu Sr Sellier ; chanoine d'Orleans",
+     "1739",
+     32
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1935.09.21",
+     "臺灣日日新報 1935.09.21",
+     "1935",
+     12
+    ],
+    [
+     "lshtmlibrary",
+     "b21357705",
+     "Water undertakings (England and Wales). Return to an order of the honourable ... House of commons, dated 24 November 1910 ... Local government board, 28 July, 1914. H.C. Munro, secretary ..",
+     "1915",
+     658
+    ],
+    [
+     "booksbylanguage_japanese",
+     "09-1994-raikva-42",
+     "09 1994 Raikva 印仏研 42",
+     "1994",
+     9
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257503_mpeg21",
+     "Journal de La Haye 03-11-1844",
+     "1844",
+     4
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1865.06.03",
+     "North China Herald 1865.06.03",
+     "1865",
+     6
+    ],
+    [
+     "jcbhaiti",
+     "loirelativeauxme00fran",
+     "Loi relative aux membres de la ci-devant Assemblée générale de Saint-Domingue, à ceux du Comité provincial de l'ouest de ladite colonie, & au sieur Santo-Domingo, commandant le vaisseau le Léopard. : Donnée à Paris le 20 juillet 1",
+     "1791",
+     8
+    ],
+    [
+     "kingscollegelondon",
+     "b21298154",
+     "Reflexoens, e observaçoens, sobre a pratica da inoculaa̧õ da vaccina, e as suas funestas consequencias: feitas em Inglaterra, [electronic resource]",
+     "1808",
+     180
+    ],
+    [
+     "ealmucollection",
+     "hanweiliuchaobai61unse",
+     "Han Wei liu chao bai san jia ji",
+     "1879",
+     138
+    ],
+    [
+     "kerala-archives",
+     "1958vanasmaranak0000npar",
+     "1958 - വനസ്മരണകൾ - എൻ പരമേശ്വരൻ",
+     "1958",
+     84
+    ],
+    [
+     "americana",
+     "CAT310653141543",
+     "No. 7686 - Lubricating the combine",
+     "",
+     2
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11321",
+     "Correio da Manha 1931 11321",
+     "1931",
+     14
+    ],
+    [
+     "carletonlibrary",
+     "theraven1970carl",
+     "The Raven 1970",
+     "1970",
+     232
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334889_mpeg21",
+     "De Curaçaosche courant 11-11-1837",
+     "1837",
+     4
+    ],
+    [
+     "dulutl",
+     "weeksconversatio00font",
+     "A week's conversation on the plurality of worlds",
+     "1737",
+     216
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670717_mpeg21",
+     "Nieuwe Surinaamsche courant 06-03-1841",
+     "1841",
+     2
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "indiantribesofch24stro",
+     "The Indian tribes of the Chicago region, with special reference to the Illinois and the Potawatomi",
+     "1926",
+     56
+    ],
+    [
+     "pacifica",
+     "kpfafolio1522paci",
+     "KPFA Folio",
+     "1965",
+     16
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "aviculturalmagaz103avic",
+     "The Avicultural magazine",
+     "1894",
+     412
+    ],
+    [
+     "bplill",
+     "chineseturkestan00chur",
+     "Chinese Turkestan, with caravan and rifle",
+     "1901",
+     262
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1837_033",
+     "Gazeta Krakowska. 1837, nr 33",
+     "1837",
+     4
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0482",
+     "FBIS Daily Report: Latin America, Vol. VI No. 166, 25 August 1980",
+     "1980",
+     38
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11322",
+     "Correio da Manha 1931 11322",
+     "1931",
+     12
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010719688_mpeg21",
+     "Amsterdamse courant 15-08-1807",
+     "1807",
+     6
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.15e",
+     "朝鮮日報 1925.08.15e",
+     "1925",
+     2
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1865.06.17",
+     "North China Herald 1865.06.17",
+     "1865",
+     6
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20081220",
+     "SARL News Bulletin 2008-12-20",
+     "2008",
+     4
+    ],
+    [
+     "americana",
+     "CAT310653141544",
+     "No number - Telescoping wagon tongue in short position / Ames, Iowa",
+     "1936",
+     2
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010180574_mpeg21",
+     "Vriesche courant 21-02-1810",
+     "1810",
+     2
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0387_d_0975",
+     "bharatamu udyoga parvam",
+     "",
+     97
+    ],
+    [
+     "booksbylanguage_japanese",
+     "0925830606N",
+     "作品集",
+     "",
+     42
+    ],
+    [
+     "edison-patent",
+     "edisonpatent351855",
+     "Edison Patent 351855",
+     "",
+     2
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1944.02.05",
+     "華僑報 (澳門) 1944.02.05",
+     "1944",
+     4
+    ],
+    [
+     "smithsonian",
+     "americanjournalo55thor",
+     "The American journal of the medical sciences",
+     "1827",
+     580
+    ],
+    [
+     "deliatimes",
+     "DET_19401121",
+     "Delia Times (1940-11-21)",
+     "1940",
+     8
+    ],
+    [
+     "jprs-reports-near-east-north-africa",
+     "jprs-report_jprs-81436",
+     "Near East/North Africa Report No. 2594",
+     "1982",
+     54
+    ],
+    [
+     "universityofglasgow",
+     "b21454991",
+     "Étude sur la transmission des sons a travers les liquides endo-pleurétiques de différentes natures [electronic resource]",
+     "1876",
+     40
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11323",
+     "Correio da Manha 1931 11323",
+     "1931",
+     14
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20111214_metro_br_metro-santos",
+     "Metro Brazil - Metro Santos - 2011-12-14",
+     "2011",
+     16
+    ],
+    [
+     "americana",
+     "CAT310653141545",
+     "No number - By Cummings - Squash matured and ready for harvest / Denton, Maryland",
+     "",
+     2
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-91-216",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1991",
+     34
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_PM1973_S65_1866",
+     "Comparative vocabularies of the Seminole and Mikasuke tongues",
+     "1866",
+     6
+    ],
+    [
+     "museumofcomparativezoology",
+     "annalidelmuseoci20muse",
+     "Annali del Museo civico di storia naturale di Genova",
+     "1870",
+     514
+    ],
+    [
+     "ubclibrary",
+     "commodityexchang00baer",
+     "Commodity exchanges",
+     "1929",
+     352
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1912-08-31_N_726",
+     "Caras y Caretas (Buenos Aires) 726",
+     "1912",
+     151
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1075254",
+     "The Travancore Edavangai Bill / തിരുവിതാംകൂര്‍ ഇടവക ബില്‍",
+     "1934",
+     16
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_01_12_1848",
+     "The Sydney Morning Herald 01-12-1848",
+     "1848",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "09_20250217",
+     "暗黒神話大系シリーズ クトゥルー 第 09巻",
+     "1993",
+     342
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1797-03-31_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1797-03-31, 1 edition",
+     "1797",
+     4
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20030805-0063-1994",
+     "Parlamento Uruguay Versión Taquigráfica 1994 de 20030805",
+     "2003",
+     14
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19070907",
+     "Diario Oficial Uruguay 1907-09-07",
+     "1907",
+     16
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11324",
+     "Correio da Manha 1931 11324",
+     "1931",
+     14
+    ],
+    [
+     "sindh-library",
+     "san_0280",
+     "آئون بہ جاڳي پوندس - جمال ابڙو",
+     "2009",
+     896
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0025_NDIGCZAS031646_85513369",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.4, Cz.7, № 25 (12 kwietnia 1833)",
+     "1833",
+     6
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001938891-328644",
+     "皇清經解續編 二百七種，一千四百三十卷 第188冊",
+     "1888",
+     99
+    ],
+    [
+     "americana",
+     "CAT310653141546",
+     "No. 10582 - A comparison of Disc and mold board plowing at Denver Tractor Show in 1919. Disc plowing on the left much rougher surface / M.A.R.Kelley / Denver",
+     "1919",
+     2
+    ],
+    [
+     "polishpdbooks",
+     "dlibra.kul.pl.P.XVI.817",
+     "Divi Basilii Magni Caesareae Cappadociae Qvondam Archiepiscopi Omnia Qvae In Hvnc Diem Latino Sermone Donata Svnt Opera, [...].",
+     "1570",
+     1120
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1819_088",
+     "Gazeta Lwowska. 1819, nr 88",
+     "1819",
+     4
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05742.006.01637",
+     "Diário de Lisboa 1925-09-02: ano 5, n.º 1350 (1.ª edição)",
+     "1925",
+     8
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolncolinc_9",
+     "Abraham Lincoln comparisons",
+     "1984",
+     8
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0579",
+     "FBIS Daily Report: Middle East & North Africa, Supplement, Vol. V No. 056, 5 March 1980",
+     "1980",
+     26
+    ],
+    [
+     "booksbylanguage_japanese",
+     "09nishikukeikaku",
+     "美しいまち西区 新しい田園都市を めざして",
+     "2011",
+     16
+    ],
+    [
+     "japan-times",
+     "japan-times-1901-09-15",
+     "The Japan Times 1901.09.15",
+     "1901",
+     8
+    ],
+    [
+     "canadianpamphlets",
+     "discoursdelhonor00davi",
+     "Discours de l'honorable M. L.O. David sur le bill d'autonomie : au cours des deb́ats provoqués par le bill d'autonomie du nord-ouest, M. le sénateur L.O. David a prononcé au Sénat l'éloquent discours suivant.",
+     "1905",
+     20
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19150416_1480",
+     "Diario de Valencia 1915-04-16",
+     "1915",
+     6
+    ],
+    [
+     "uconn_libraries",
+     "bibleascommunity00holt",
+     "The Bible as a community book",
+     "1920",
+     108
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11325",
+     "Correio da Manha 1931 11325",
+     "1931",
+     14
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0385",
+     "FBIS Daily Report: Near East & South Asia, No. 190, 3 October 1989",
+     "1989",
+     76
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10360.2",
+     "The Collapse of the Third Avenue Junk Bond Fund (IF10360, v2, February 17, 2016)",
+     "2016",
+     3
+    ],
+    [
+     "americana",
+     "CAT310653141547",
+     "No. 10583 - Mold board plowing on left. Disc on right. Native prairie soil. At Denver Tractor Show in 1919. M.A.R.Kelley",
+     "1919",
+     2
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1891_00336",
+     "Il Popolo Romano 1891 00336",
+     "1891",
+     4
+    ],
+    [
+     "booksbylanguage_japanese",
+     "0_20230719",
+     "0 新幹線の誕生 夢の超特急0系新幹線 · 新幹線の誕生 夢の超特急 0系新幹線",
+     "",
+     90
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1935.09.22",
+     "臺灣日日新報 1935.09.22",
+     "1935",
+     16
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257505_mpeg21",
+     "Journal de La Haye 06-11-1844",
+     "1844",
+     4
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18680519",
+     "Hong Kong Daily Press 1868-05-19",
+     "1868",
+     4
+    ],
+    [
+     "bplscarwm",
+     "lettertogeneralh00geor",
+     "Letter to General Harvey about imminent French entry into American war [manuscript]",
+     "1778",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010719687_mpeg21",
+     "Amsterdamse courant 13-08-1807",
+     "1807",
+     6
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1939062401",
+     "North China Daily News - 1939-06-24",
+     "1939",
+     14
+    ],
+    [
+     "bibliothequesaintegenevievemanuscrit",
+     "MS3939",
+     "Construction de la bibliothèque Sainte-Geneviève, 1838-1852 : projet préparatoire, décor et aménagements, publications spécialisées",
+     "1838",
+     187
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11326",
+     "Correio da Manha 1931 11326",
+     "1931",
+     24
+    ],
+    [
+     "statelibrarypennsylvania",
+     "admissionofkansa00mile",
+     "Admission of Kansas : speech of Hon. W. Porcher Miles, of South Carolina, in the House of Representatives, March 31, 1858",
+     "",
+     8
+    ],
+    [
+     "americana",
+     "CAT310653141548",
+     "No. 22139 - (Tillage Tools. Randolph). Curves showing variations in L for a 14-inch general purpose bottom in two soil types with changes in both depth and speed / Auburn, Alabama",
+     "",
+     2
+    ],
+    [
+     "culhebrewmss",
+     "ldpd_17340987_000",
+     "Sidur ha-Ari ; Tsadiḳ yesod ʻolam ; Raza de-atṿin galifin : manuscript",
+     "",
+     620
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-ADIGE-1951-02-15",
+     "«Il Popolo Trentino» - 15 febbraio 1951",
+     "1951",
+     6
+    ],
+    [
+     "booksbylanguage_japanese",
+     "1-100-rx-78-f-00-gundam",
+     "1: 100 RX78 F00 Yokohama Gundam",
+     "",
+     20
+    ],
+    [
+     "californiastatelibrary",
+     "governorsbudget1984cali",
+     "Governor's budget ...",
+     "1984",
+     1444
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010334890_mpeg21",
+     "De Curaçaosche courant 18-11-1837",
+     "1837",
+     4
+    ],
+    [
+     "indic-manuscripts",
+     "alexandradavidneellesenseignementssecrets_202003_181_A",
+     "Alexandra David Neel Les Enseignements Secrets",
+     "",
+     139
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.1976-Jan-05.1",
+     "Change In Portfolios: 55/1/1/76- CF 05/01/1976",
+     "1976",
+     2
+    ],
+    [
+     "nationallibraryofscotland",
+     "brosnachadh00clan",
+     "Brosnachadh",
+     "1900",
+     4
+    ],
+    [
+     "correio-da-manha-newspaper",
+     "CorreioDaManha_RJ_1931_11327",
+     "Correio da Manha 1931 11327",
+     "1931",
+     14
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010670718_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 07-03-1841",
+     "1841",
+     2
+    ],
+    [
+     "americana",
+     "CAT310653141549",
+     "No. 22140 - (Tillage Tools. Randolph). Curves show the effect of changes in moisture content and apparent specific gravity on the values of L for a 14-inch general purpose bottom in Davidson loam soil / Auburn, Alabama",
+     "",
+     2
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-2911",
+     "Hiraeth y bardd am ei wlad, [gan] John Jones : Myfyrdod ar lanau Conwy, ar y mesur, \"Earl of Moira\", [gan] Pyll",
+     "",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1837_034",
+     "Gazeta Krakowska. 1837, nr 34",
+     "1837",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1925.08.15m",
+     "朝鮮日報 1925.08.15m",
+     "1925",
+     4
+    ]
+   ],
+   "updated": "2026-12-30",
+   "shards": 128,
+   "languages": [
+    "fre",
+    "",
+    "eng",
+    "jpn",
+    "Dutch",
+    "eng",
+    "fre",
+    "por",
+    "chi",
+    "mal",
+    "eng",
+    "por",
+    "eng",
+    "Dutch",
+    "eng · fre",
+    "Dutch",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "pol",
+    "English",
+    "por",
+    "Dutch",
+    "kor",
+    "eng",
+    "Afrikaans",
+    "eng",
+    "Dutch",
+    "tel",
+    "Japanese",
+    "eng",
+    "chi",
+    "eng",
+    "eng",
+    "English",
+    "fre",
+    "por",
+    "por",
+    "eng",
+    "English",
+    "eng · cre",
+    "ita · eng",
+    "eng",
+    "spa",
+    "English · Malayalam",
+    "english",
+    "jpn",
+    "",
+    "spa",
+    "spa",
+    "por",
+    "Sindhi",
+    "pol",
+    "chi",
+    "eng",
+    "",
+    "pol",
+    "por",
+    "eng",
+    "English",
+    "jpn",
+    "eng",
+    "fre",
+    "spa",
+    "eng",
+    "por",
+    "English",
+    "eng",
+    "eng",
+    "ita",
+    "jpn",
+    "",
+    "Dutch",
+    "English",
+    "eng",
+    "Dutch",
+    "",
+    "fre",
+    "por",
+    "eng",
+    "eng",
+    "heb",
+    "ita",
+    "jpn",
+    "eng",
+    "Dutch",
+    "san",
+    "eng",
+    "eng · gae",
+    "por",
+    "Dutch",
+    "eng",
+    "wel",
+    "pol",
+    "kor"
+   ]
   }
  ],
  "checked": {
@@ -1077645,7 +1081887,84 @@
   "UAA-1969-097-g278": 1798663774,
   "darwin-online_1881_inheritance_F1795": 1798663774,
   "alexandradavidneellelamaauxcinqsagesses_202003_614_y": 1798663774,
-  "ion_2016-17_01_draft_02_local_municipalities_ec441_matatile_ec441_matatiele_draft_budget_2016-17_pdf": 1798663774
+  "ion_2016-17_01_draft_02_local_municipalities_ec441_matatile_ec441_matatiele_draft_budget_2016-17_pdf": 1798663774,
+  "ddd_010484075_mpeg21": 1798665142,
+  "ments_2017-18_audited_03_district_municipalities_dc31_nkangala_dc31_nkangala_afs_2017-18_audited_pdf": 1798665142,
+  "04dejavu": 1798665142,
+  "ments_2017-18_audited_03_district_municipalities_dc42_sedibeng_dc42_sedibeng_afs_2017-18_audited_pdf": 1798665142,
+  "ments_2017-18_original_approved_payment_schedule_local_government_financial_management_grant_fmg_pdf": 1798665142,
+  "ments_2017-18_unaudited_01_metros_cpt_cape_town_cpt_cape_town_consolidated_afs_2017-18_unaudited_pdf": 1798665142,
+  "051_20240831": 1798665142,
+  "ments_2017-18_unaudited_03_district_municipalities_dc29_ilembe_dc29_ilembe_afs_2017-18_unaudited_pdf": 1798665142,
+  "ddd_010484080_mpeg21": 1798665142,
+  "ments_2017-18_unaudited_03_district_municipalities_dc33_mopani_dc33_mopani_afs_2017-18_unaudited_pdf": 1798665142,
+  "ments_2018-19_03_district_municipalities_dc43_harry_gwala_dc43_harry_gwala_afs_2018-19_unaudited_pdf": 1798665142,
+  "053_20240828": 1798665142,
+  "ments_2018-19_03_district_municipalities_dc4_garden_route_dc4_garden_route_afs_2018-19_unaudited_pdf": 1798665142,
+  "ments_2018-19_audited_02_local_municipalities_ec154_port_st_johns_signed_consolidated_afs_201819_pdf": 1798665142,
+  "ments_2018-19_audited_02_local_municipalities_kzn241_endumeni_kzn241_endumeni_afs_201-19_audited_pdf": 1798665142,
+  "ments_2018-19_audited_02_local_municipalities_nc093_maagareng_nc093_magareng_afs_2018-19_audited_pdf": 1798665142,
+  "il-pensiero-navale-italiano-vol-i-testo": 1798665142,
+  "bdrc-W1FEMC032740": 1798665142,
+  "ddd_010484081_mpeg21": 1798665142,
+  "torontocitydirectory1967": 1798665142,
+  "lettertogeneralg00grid": 1798665142,
+  "1890-city-of-belleville-assessment-roll-bleecker-ward-alphabetical": 1798665142,
+  "UAA-1969-097-g279": 1798665142,
+  "ments_2018-19_audited_03_district_municipalities_dc23_uthukela_dc23_uthukela_afs_2018-19_audited_pdf": 1798665142,
+  "alexandradavidneellenepal_464_r": 1798665142,
+  "ments_2018-19_audited_03_district_municipalities_dc26_zululand_dc26_zululand_afs_2018-19_audited_pdf": 1798665142,
+  "ments_2018-19_audited_03_district_municipalities_dc31_nkangala_dc31_nkangala_afs_2018-19_audited_pdf": 1798665142,
+  "beniuc-poezii-bpt-0013-1959-00002": 1798665142,
+  "ments_2018-19_original_approved_payment_schedule_local_government_financial_management_grant_fmg_pdf": 1798665142,
+  "071_20241211": 1798665142,
+  "ments_2018-19_unaudited_01_metros_cpt_cape_town_cpt_cape_town_consolidated_afs_2018-19_unaudited_pdf": 1798665142,
+  "ddd_010484084_mpeg21": 1798665142,
+  "ments_2018-19_unaudited_01_metros_eth_ethekwini_eth_ethekwini_consolidated_afs_2018-19_unaudited_pdf": 1798665142,
+  "076_20241126_202411": 1798665142,
+  "ments_2018-19_unaudited_03_district_municipalities_dc33_mopani_dc33_mopani_afs_2018-19_unaudited_pdf": 1798665142,
+  "078_20240831": 1798665142,
+  "ments_2018-19_unaudited_03_district_municipalities_dc34_vhembe_dc34_vhembe_afs_2018-19_unaudited_pdf": 1798665142,
+  "07_20240804": 1798665142,
+  "ments_2018-19_unaudited_03_district_municipalities_dc6_namakwa_dc6_namakwa_afs_2018-19_unaudited_pdf": 1798665142,
+  "ments_2019-20_unaudited_01_metros_cpt_cape_town_cpt_cape_town_consolidated_afs_2019-20_unaudited_pdf": 1798665142,
+  "ments_2019-20_unaudited_03_district_municipalities_dc29_ilembe_dc29_ilembe_afs_2019-20_unaudited_pdf": 1798665142,
+  "ddd_010484085_mpeg21": 1798665142,
+  "ments_2019-20_unaudited_03_district_municipalities_dc34_vhembe_dc34_vhembe_afs_2019-20_unaudited_pdf": 1798665142,
+  "il-primato-italiano-di-crittografia-testo": 1798665142,
+  "bdrc-W1FEMC032741": 1798665142,
+  "torontocitydirectory1968": 1798665142,
+  "ments_2019-20_unaudited_03_district_municipalities_dc6_namakwa_dc6_namakwa_afs_2019-20_unaudited_pdf": 1798665142,
+  "1890-city-of-belleville-assessment-roll-bleecker-ward-by-lot": 1798665142,
+  "UAA-1969-097-g280": 1798665142,
+  "080_20240828": 1798665142,
+  "ments_c_mbrr_detail_of_schedules_07_a10_basic_service_delivery_pdf_02_free_state_a10_-7_nov_2017_pdf": 1798665142,
+  "darwin-online_1881_leaves_F1794": 1798665142,
+  "ments_c_mbrr_detail_of_schedules_a2_to_a10_05_a7_cash_flow_pdf_05_kwazulu-natal_a7_-_31_oct_2014_pdf": 1798665142,
+  "ments_c_mbrr_detail_of_schedules_a2_to_a10_05_a7_cash_flow_pdf_08_northern_cape_a7_-_31_oct_2014_pdf": 1798665142,
+  "ddd_010484086_mpeg21": 1798665142,
+  "087_20240828": 1798665142,
+  "ments_c_mbrr_detail_of_schedules_a2_to_a10_06_a9_asset_management_pdf_03_gauteng_a9_-_3_nov_2016_pdf": 1798665142,
+  "089_20240831": 1798665142,
+  "ments_c_mbrr_detail_of_schedules_a2_to_a10_06_a9_asset_management_pdf_05_limpopo_a9_-_3_nov_2016_pdf": 1798665142,
+  "ments_c_mbrr_detail_of_schedules_a2_to_a10_06_a9_asset_management_pdf_11_metros_a9_-_31_oct_2014_pdf": 1798665142,
+  "ments_geospatial_maps_as_at_30_september_2016_01_ec_ec_debtors_vs_own_revenue_as_at_30_sept_2016_jpg": 1798665142,
+  "ments_geospatial_maps_as_at_30_september_2016_02_fs_fs_debtors_vs_own_revenue_as_at_30_sept_2016_jpg": 1798665142,
+  "ddd_010484087_mpeg21": 1798665142,
+  "09-so-i11apple.wav": 1798665142,
+  "ments_geospatial_maps_as_at_30_september_2016_07_nc_nc_debtors_vs_own_revenue_as_at_30_sept_2016_jpg": 1798665142,
+  "ments_geospatial_maps_as_at_30_september_2016_08_nw_nw_debtors_vs_own_revenue_as_at_30_sept_2016_jpg": 1798665142,
+  "ments_h_municipal_budget_benchmarking_pdf_12_secondary_cities_benchmark_2015_mtref_-_13_oct_2015_pdf": 1798665142,
+  "ments_i_audited_results_for_2015-16_a9_asset_management_pdf_02_free_state_-_a9_-_10_october_2017_pdf": 1798665142,
+  "bdrc-W1FEMC032742": 1798665142,
+  "1890-city-of-belleville-assessment-roll-coleman-ward-alphabetical": 1798665142,
+  "il-primo-esercito-italiano-nella-corrispondenza-del-gen.-lechi-1799-1804": 1798665142,
+  "torontocitydirectory1969": 1798665142,
+  "ments_i_audited_results_for_2015-16_a9_asset_management_pdf_06_mpumalanga_-_a9_-_10_october_2017_pdf": 1798665142,
+  "ddd_010484088_mpeg21": 1798665142,
+  "UAA-1969-097-g281": 1798665142,
+  "darwin-online_1881_molothrus_F1798": 1798665142,
+  "ments_i_audited_results_for_2015-16_a9_asset_management_pdf_08_north_west_-_a9_-_10_october_2017_pdf": 1798665142
  },
  "libraryQueue": {
   "blocks": {
@@ -1077690,7 +1082009,7 @@
     79
    ],
    "americana": [
-    38,
+    39,
     99
    ],
    "booksbylanguage_arabic": [
@@ -1077830,7 +1082149,7 @@
     9
    ],
    "correio-da-manha-newspaper": [
-    2,
+    3,
     4
    ],
    "newyorkpubliclibrary": [
@@ -1077842,12 +1082161,16 @@
     4
    ],
    "mfmasouthafrica": [
-    5,
+    6,
     8
    ],
    "shishi-xinbao-archive": [
     1,
     3
+   ],
+   "booksbylanguage_japanese": [
+    1,
+    2
    ]
   },
   "offsets": {
@@ -1077918,7 +1082241,7 @@
    "set-154/r4": 1254,
    "set-31/r0": 197,
    "set-18/r1": 104,
-   "set-154/r5": 1135,
+   "set-154/r5": 1173,
    "set-32/r0": 187,
    "set-154/r6": 1297,
    "set-156/r7": 108,
@@ -1077934,7 +1082257,7 @@
    "set-36/r1": 40,
    "set-39/r0": 39,
    "set-37/r1": 24,
-   "set-41/r0": 56,
+   "set-41/r0": 94,
    "set-38/r1": 53,
    "set-42/r0": 53,
    "set-39/r1": 36,
@@ -1077993,7 +1082316,7 @@
    "set-201/r1": 125,
    "set-2/r3": 41,
    "set-0/r3": 40,
-   "set-202/r1": 151,
+   "set-202/r1": 189,
    "set-10/r3": 39,
    "set-1/r2": 37,
    "set-203/r1": 123,
@@ -1078296,15 +1082619,16 @@
    "set-54/r2": 36,
    "set-211/r4": 35,
    "set-55/r2": 34,
-   "set-212/r4": 33
+   "set-212/r4": 33,
+   "set-76/r7": 38
   },
   "rotation": {
    "all": [
-    30,
+    31,
     83
    ],
    "press": [
-    10,
+    11,
     14
    ]
   },
@@ -1078319,14 +1082643,14 @@
    "europeanlibraries": 21,
    "periodicals": 29,
    "newyorkpubliclibrary": 5,
-   "mfmasouthafrica": 237,
+   "mfmasouthafrica": 238,
    "cornell": 5,
    "biodiversity": 8,
    "arubanewspapers": 28,
    "bostonpubliclibrary": 5,
    "wellcomelibrary": 6,
    "fedlink": 11,
-   "americana": 38,
+   "americana": 39,
    "booksbylanguage_arabic": 16,
    "kb-curacaoschecourant": 24,
    "booksbylanguage_persian": 5,
@@ -1078351,7 +1082675,7 @@
    "booksbylanguage_german": 8,
    "booksbylanguage_russian": 5,
    "booksbylanguage_portuguese": 5,
-   "booksbylanguage_japanese": 4,
+   "booksbylanguage_japanese": 5,
    "booksbylanguage_chinese": 4,
    "jcbphilippines": 3,
    "nepalbhasatexts": 3,
@@ -1078366,7 +1082690,7 @@
    "diario_cronica_buenos_aires": 18,
    "booksbylanguage_tamil": 3,
    "al-gomhuria-user-uploads": 18,
-   "correio-da-manha-newspaper": 18,
+   "correio-da-manha-newspaper": 19,
    "booksbylanguage_indonesian": 3,
    "lat-pau-archive": 18,
    "ElDiarioPalentino": 19,
@@ -1084238,6 +1088562,18 @@
   "nostradamus_20240425": [
    "Nostradamus",
    "178e0953a6732cdc1b145757a5d1c88d2b26feb2da177d6f61f6d14eddfdaf3a"
+  ],
+  "04_20231218_20231218": [
+   "01_略式命令_起訴状",
+   "7965d0e0c4058bd58b3ca78d29e04f77e752f6275fdae70234c62d73c4be1e83"
+  ],
+  "benvenuto-cellini-viata-lui-scrisa-de-el-insusi-vol-1-bpt-0265-1964-1": [
+   "Benvenuto Cellini - Viața lui scrisă de el însuși vol 1 (BPT 0265, 1964) (1)",
+   "d186df3e15e5019fc460183699e0ebfb166a68ca5017a38237b5833bd3f5d93c"
+  ],
+  "0_20230719": [
+   "0 新幹線の誕生 夢の超特急0系新幹線",
+   "3d8f7a7f6e8d0b6ff538f483db76f913080f6f321d3b0e6795fe031daab1f0d4"
   ]
  }
 }
