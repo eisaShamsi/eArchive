@@ -120,20 +120,10 @@ try {
   }
   if (await p.locator("dialog").isVisible()) await p.click("#close");
   await p.click("#about");
-  const email = p.locator("dialog .about b + a");
-  assert.equal(
-    await email.getAttribute("href"),
-    "mailto:eisa.alshamsi@gmail.com",
-  );
-  assert.equal(await email.textContent(), "eisa.alshamsi@gmail.com");
-  assert.ok(
-    await email.evaluate(
-      (el) =>
-        el.getBoundingClientRect().top >=
-          el.previousElementSibling.getBoundingClientRect().bottom &&
-        el.scrollWidth <= el.clientWidth,
-    ),
-  );
+  const publisher = p.locator("dialog .publisher");
+  assert.equal(await publisher.getAttribute("href"), "https://edevelopment.ae/");
+  assert.equal(await p.locator('dialog a[href^="mailto:"]').count(), 0);
+  assert.ok(await publisher.evaluate(el => el.scrollWidth <= el.clientWidth));
   assert.deepEqual(errors, []);
   console.log(
     "TV result and detail verified",

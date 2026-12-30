@@ -23,6 +23,7 @@ try {
     async () => await (await fetch("./version.json")).json(),
   );
   const label = await p.getAttribute(".buildLabel", "title");
+  await p.click(".buildLabel summary");
   const visible = await p.innerText(".buildLabel");
   for (const s of [info.version, info.build, info.builtAt.slice(0, 10)])
     assert(visible.includes(s));
