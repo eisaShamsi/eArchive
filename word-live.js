@@ -1,6 +1,7 @@
 // Every proxy is used within the Word.run which created it. Only plain
 // strings and matching data survive between preview and explicit apply.
-import { encode, supported } from "./word-adapter.js";
+import { nativeText } from "./word-direction.js";
+import { alignWordParagraphs, wordHtml, supported } from "./word-adapter.js";
 import {
   check,
   createField,
@@ -13,7 +14,6 @@ import {
 const setting = "eArchive.live.1";
 export const canLink = (host) =>
   !!host?.word?.run && supported(host.office, "1.6");
-const markup = (lines) => lines.map(encode).join("<br>");
 export const isWordWeb = (host) =>
   host?.office?.context?.platform === "OfficeOnline";
 
@@ -174,7 +174,7 @@ export function readLive(host, expected) {
   check(canLink(host), "liveUnsupported");
   return host.word.run(async (ctx) => {
     const { raw, texts } = await scan(ctx, expected);
-    return { raw, texts };
+    return { raw, texts, web: isWordWeb(host) };
   });
 }
 
@@ -204,9 +204,9 @@ export function forgetMissing(host, orphans, active = () => true) {
 
 export async function insertLive(host, payload, active = () => true) {
   check(canLink(host), "liveUnsupported");
-  const field = await createField(payload);
+  const field = await createField(payload, isWordWeb(host));
   if (isWordWeb(host) && field.mode === "notes") field.anchor = "reference";
-  await host.word.run(async (ctx) => {
+  return host.word.run(async (ctx) => {
     const { raw, data } = await metadata(ctx);
     const next = serialize([...expand(data), field]);
     const cursor = ctx.document.getSelection().getRange("End");
@@ -214,7 +214,7 @@ export async function insertLive(host, payload, active = () => true) {
     await ctx.sync();
     guard(null, false);
     check(active(), "stale");
-    await writeLinks(
+    return writeLinks(
       ctx,
       host,
       raw,
@@ -232,22 +232,26 @@ export async function insertLive(host, payload, active = () => true) {
 function writeText(target, lines, field, replace, web) {
   const note = field.mode === "notes";
   if (field.anchor === "reference") {
-    const text = plainLines(lines);
+    const text = nativeText(plainLines(lines), field.lang);
     if (!replace) return target.insertFootnote(text).reference;
     target.insertText(text, "Replace");
     return null; // Never replace or recreate the footnote number.
   }
   const where = replace ? "Replace" : "End";
   if (web) {
-    const text = plainLines(lines).replaceAll("\n", "\r");
+    const text = nativeText(plainLines(lines), field.lang).replaceAll(
+      "\n",
+      "\r",
+    );
     return target.insertText(text, where);
   }
   const destination = note && !replace ? target.insertFootnote().body : target;
-  return destination.insertHtml(markup(lines), where);
+  return destination.insertHtml(wordHtml(lines, field.mode, field.lang), where);
 }
 
 async function writeLinks(ctx, host, before, after, jobs, replace, active) {
   const web = isWordWeb(host);
+  const targets = [];
   let stage = "W1"; // Insert or replace text
   try {
     const ranges = jobs.map(({ field, target, lines }) =>
@@ -281,11 +285,24 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
       ranges.forEach((r, i) => r?.insertBookmark(jobs[i].field.id));
       await ctx.sync();
       stage = "W6"; // Resolve and validate bookmarks
-      await readBookmarks(
+      const verified = await readBookmarks(
         ctx,
         jobs.map((j) => j.field),
         after,
       );
+      for (const [i, { field, target }] of jobs.entries()) {
+        const { lang, mode } = field;
+        targets.push({
+          range: verified.ranges[i],
+          lang,
+          inline: mode === "inline" ? verified.texts[i] : undefined,
+        });
+        if (mode === "notes" && !replace)
+          targets.push({
+            range: field.anchor === "reference" ? ranges[i] : target,
+            lang,
+          });
+      }
     }
     // Never register an unusable link that would block all future reviews.
     // Do not overwrite settings changed by a different pane during the write.
@@ -309,6 +326,7 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
     // Word may already have inserted text. Do not retry or undo automatically.
     throw Object.assign(Error("liveUnconfirmed"), { stage });
   }
+  return alignWordParagraphs(ctx, targets);
 }
 
 export function applyLive(host, plan, active = () => true) {
@@ -331,6 +349,6 @@ export function applyLive(host, plan, active = () => true) {
       const i = slots.get(id);
       return { field: next.fields[i], target: ranges[i], lines };
     });
-    await writeLinks(ctx, host, plan.raw, plan.next, jobs, true, active);
+    return writeLinks(ctx, host, plan.raw, plan.next, jobs, true, active);
   });
 }

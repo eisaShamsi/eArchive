@@ -1,3 +1,4 @@
+import { textDirection } from "./word-direction.js";
 import {
   canReadDocument,
   canOpenCopy,
@@ -154,7 +155,7 @@ export function initDocumentTools({ t, selection }) {
       box.append(block("strong", heading));
       function section(label, value) {
         const p = block("p", value);
-        p.dir = "auto";
+        p.dir = textDirection(p.textContent, document.documentElement.lang);
         box.append(block("small", text(label)), p);
       }
       if (blocked) section(change.reason, change.text);

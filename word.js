@@ -1,3 +1,4 @@
+import { citationLine } from "./citation-line.js";
 import { liveLabels } from "./ui-locales/word-live.js";
 import { initLive } from "./word-live-panel.js";
 import { messages as citations } from "./ui-locales/citations.js";
@@ -226,18 +227,8 @@ function showPreview(result) {
     : [result.entries[el("active").selectedIndex].rich];
   const preview = el("preview");
   preview.replaceChildren();
-  for (const line of lines) {
-    const p = document.createElement("p");
-    p.dir = "auto";
-    for (const run of line) {
-      const part = document.createElement("span");
-      part.textContent = run.text;
-      if (run.italic) part.style.fontStyle = "italic";
-      if (run.bold) part.style.fontWeight = "bold";
-      p.append(part);
-    }
-    preview.append(p);
-  }
+  for (const line of lines)
+    preview.append(citationLine(line, el("language").value));
   updateButtons();
 }
 function failure() {
@@ -350,8 +341,14 @@ el("insert").onclick = async () => {
   live.reset();
   documents.invalidateCurrent();
   try {
-    await insertAtCursor(host, el("mode").value, lines);
-    el("feedback").textContent = t("inserted");
+    const aligned = await insertAtCursor(
+      host,
+      el("mode").value,
+      lines,
+      el("language").value,
+    );
+    el("feedback").textContent =
+      t("inserted") + (aligned ? "" : " " + t("checkAlignment"));
   } catch {
     el("feedback").textContent = t("failed");
   } finally {

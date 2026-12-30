@@ -6,7 +6,7 @@ import { openPackage } from "./refresh-package.js";
 const body = "word/document.xml",
   notes = "word/footnotes.xml";
 const meta = "customXml/item1.xml";
-const manifest = { a: "A & <B>", nested: { locator: "ملف ٣" } };
+const manifest = { lang: "ar", a: "A & <B>", nested: { locator: "ملف ٣" } };
 const source = {
   title: "أرشيف عيسى",
   subtitle: "APA",
@@ -91,30 +91,52 @@ assert.ok(read(result, notes).includes("<w:i/>"));
 const footnote = unzipSync(edit(pkg, "note-0", "New title"));
 assert.match(
   read(footnote, notes),
-  /w:val="FootnoteText"\/><\/w:pPr>.*?w:footnoteRef\/>.*?New title/,
+  /w:val="FootnoteText"\/><w:jc w:val="start"\/><\/w:pPr>.*?w:footnoteRef\/>.*?New title/,
 );
-const standard = '<w:ind w:left="360" w:hanging="360"/>';
+// Neutral text follows the original document language. On older exports,
+// accept only the exact original generated properties, never a custom edit.
+const neutral = unzipSync(edit(pkg, "note-1", "[2]"));
+assert.match(
+  read(neutral, notes),
+  /w:val="FootnoteText"\/><w:bidi\/><w:jc w:val="start"\/><\/w:pPr>.*?w:footnoteRef\/>.*?\[2\]/,
+);
+const legacy = await doc(
+  '<w:ind w:start="360" w:hanging="360"/><w:jc w:val="start"/>',
+  '<w:ind w:left="360" w:hanging="360"/>',
+);
+const redirected = unzipSync(
+  edit(legacy, "bib-0", "https://example.org/a/ كتاب"),
+);
+const redirectedField = field(await open(zipSync(redirected)), "bib-0");
+assert.equal(redirectedField.text, "\u200ehttps://example.org/a/\u200e كتاب");
+assert.equal(redirectedField.locked, false);
+assert.match(
+  read(redirected),
+  /w:val="Bibliography"\/><w:bidi\/><w:ind w:start="360" w:hanging="360"\/><w:jc w:val="start"\/>/,
+);
+const standard = '<w:ind w:start="360" w:hanging="360"/>';
 const spaced = await doc(
   standard,
   "\r\n  " + standard.replace("/>", " />") + "\r\n",
 );
 assert.match(
   read(unzipSync(edit(spaced, "bib-0", "بحار"))),
-  /<w:bidi\/><w:ind w:right="360" w:hanging="360"\/>.*?بحار/,
+  /<w:bidi\/><w:ind w:start="360" w:hanging="360"\/>.*?بحار/,
 );
 assert.match(
   read(result),
-  /w:val="Bibliography"\/><w:bidi\/><w:ind w:right="360".*?الأدب الحديث/,
+  /w:val="Bibliography"\/><w:bidi\/><w:ind w:start="360".*?الأدب الحديث/,
 );
 assert.match(
   read(result),
-  /w:val="Bibliography"\/><w:ind w:left="360".*?Early cities/,
+  /w:val="Bibliography"\/><w:ind w:start="360".*?Early cities/,
 );
 assert.equal(field(await open(data), "inline-0").text, "القاسمي، 2009");
 const bib = control(read(original), "bib-0");
 for (const [before, after] of [
   [bib, "<w:r><w:t>Author prose</w:t></w:r>" + bib],
-  ['<w:ind w:left="360"', '<w:ind w:left="720"'],
+  ['<w:ind w:start="360"', '<w:ind w:start="720"'],
+  [standard + '<w:jc w:val="start"/>', standard + '<w:jc w:val="center"/>'],
 ]) {
   const changed = await doc(before, after);
   const written = unzipSync(edit(changed, "bib-0", "الأدب الحديث"));

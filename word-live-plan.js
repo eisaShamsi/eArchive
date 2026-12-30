@@ -3,6 +3,7 @@
 import { identifyRows, matchRows, validateIdentity } from "./refresh-match.js";
 import { validLocatorValue } from "./locator-value.js";
 import { names, languages } from "./citation-sheet.js";
+import { nativeText } from "./word-direction.js";
 import { maxSelection } from "./word-adapter.js";
 
 const kinds = ["inline", "notes", "bibliography"];
@@ -101,15 +102,10 @@ export function serialize(fields) {
 export function expand(data) {
   return data.fields.map((f) => ({ ...f, keys: data.sets[f.set] }));
 }
-export async function createField({
-  mode,
-  style,
-  lang,
-  rows,
-  marks,
-  index,
-  lines,
-}) {
+export async function createField(
+  { mode, style, lang, rows, marks, index, lines },
+  web = false,
+) {
   check(
     kinds.includes(mode) &&
       rows.length > 0 &&
@@ -131,6 +127,7 @@ export async function createField({
     ),
     "linkFailed",
   );
+  const text = plainLines(lines);
   const id =
     "EA" +
     Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
@@ -144,7 +141,7 @@ export async function createField({
     lang,
     index: mode === "inline" ? index : 0,
     mark: { label: mark.label, value: mark.value },
-    digest: await fingerprint(plainLines(lines)),
+    digest: await fingerprint(web ? nativeText(text, lang) : text),
   };
 }
 
@@ -243,9 +240,19 @@ export async function planLinks(
     const { id, mode, lang, style, index, mark, lines, before, original } = f;
     const after = plainLines(lines);
     check(after.trim());
-    const digest = await fingerprint(after);
+    // Compare both possible renderings only AFTER verifying the exact
+    // bookmarked text. Reopening an older file or switching hosts must not
+    // trigger a rewrite solely to add/remove Unicode directional isolates.
+    const plain = await fingerprint(after);
+    const native = nativeText(after, lang);
+    const directed = native === after ? plain : await fingerprint(native);
+    const changed = f.digest !== plain && f.digest !== directed;
+    const digest = changed
+      ? snapshot.web || f.anchor === "reference"
+        ? directed
+        : plain
+      : f.digest;
     const keys = f.order.map((n) => current[n]);
-    const changed = digest !== f.digest;
     // Changing only a locator or switching between visually identical
     // styles still deserves a preview. Never write text for such an edit.
     if (
@@ -262,6 +269,7 @@ export async function planLinks(
         id,
         mode,
         number: i + 1,
+        lang,
         before,
         after,
         from: original,

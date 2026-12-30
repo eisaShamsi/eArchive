@@ -27,6 +27,14 @@ The eArchive task pane inserts an in-text citation, a native footnote or a bibli
 
 Place the cursor and choose **Insert in Word**. If text is selected, insertion follows it. Use Word’s Undo command to remove an insertion. Check the document before retrying an interrupted request.
 
+## Writing direction in Word
+
+Arabic references start on the right and English references on the left, even when the task pane uses another language. eArchive checks the first letter of each entry, skipping numbering, links and publication identifiers. Numeric citations such as [2] use the citation language.
+
+When you insert or update text, an in-text citation follows the alignment of its surrounding prose. Each footnote is formatted independently. Start your bibliography in an empty paragraph so each entry can follow its own language. The add-in preserves centred and justified alignment.
+
+Exported DOCX files include paragraph direction. In an open document, the add-in uses alignment and directional formatting for inserted text within the limits of Word's API. If the insertion point or a footnote number remains on the wrong side, click in the paragraph or footnote and choose **Home → Paragraph → Right-to-Left Text Direction** for Arabic. This retains the link. Previewing changes alone leaves existing paragraphs untouched.
+
 ## Insert linked citations and update the open document
 
 In Word for the web, linked text inherits the paragraph formatting. You may need to restore italics or bold. The add-in checks the text and bookmark location before registering the link. If it cannot confirm a link, inspect the insertion first to avoid duplicating text or footnotes. Include the code in parentheses when requesting support.

@@ -1,3 +1,4 @@
+import { citationLine } from "./citation-line.js";
 import { languages, names, processor } from "./citation-sheet.js";
 import { refreshLabels } from "./ui-locales/refresh.js";
 import { liveLabels } from "./ui-locales/word-live.js";
@@ -121,12 +122,12 @@ export function initLive({ t, documents, selection }) {
       const article = document.createElement("article");
       article.append(node("strong", c.number + " · " + t(c.mode)));
       if (c.lines) {
-        article.append(
-          node("small", text("before")),
-          node("p", c.before),
-          node("small", text("after")),
-          node("p", c.after),
-        );
+        for (const key of ["before", "after"]) {
+          article.append(node("small", text(key)));
+          for (const line of c[key].split(/\r\n?|\n|\v|\u2028/)) {
+            article.append(citationLine([{ text: line }], c.lang));
+          }
+        }
       } else {
         article.append(node("small", t("liveData")));
         const label = (style, m) =>
@@ -190,8 +191,9 @@ export function initLive({ t, documents, selection }) {
     const payload = selection();
     const feedback = el("feedback");
     run(feedback, async (active) => {
-      await insertLive(host, payload, active);
-      feedback.textContent = t("liveLinked");
+      const aligned = await insertLive(host, payload, active);
+      feedback.textContent =
+        t("liveLinked") + (aligned ? "" : " " + t("checkAlignment"));
     });
   };
   review.onclick = () => {
@@ -222,9 +224,10 @@ export function initLive({ t, documents, selection }) {
     if (busy || !plan?.changes.length) return;
     documents.invalidateCurrent();
     run(status, async (active) => {
-      await applyLive(host, plan, active);
+      const aligned = await applyLive(host, plan, active);
       reset();
-      status.textContent = t("liveDone");
+      status.textContent =
+        t("liveDone") + (aligned ? "" : " " + t("checkAlignment"));
     });
   };
   forget.onclick = () => {

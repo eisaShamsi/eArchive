@@ -17,6 +17,7 @@ function setup(web) {
     settings: {},
     notes: 0,
     log: [],
+    aligned: [],
     track: "Off",
     protected: false,
   });
@@ -58,6 +59,18 @@ function setup(web) {
     },
     get text() {
       return item?.text || "";
+    },
+    get paragraphs() {
+      const lines = item?.note
+        ? ["الإحالة في حاشية سفلية"]
+        : (item?.text || "").split(/\r|\v/);
+      return {
+        items: lines.map((text) => ({ text, alignment: "Left" })),
+        load() {
+          if (state.fault === "noAlignment") throw Error("format unavailable");
+          state.aligned.push(...this.items);
+        },
+      };
     },
     get footnotes() {
       const result = empty();
@@ -107,9 +120,11 @@ function setup(web) {
     insertHtml(html, pos) {
       if (web) throw Error("unreliable web HTML range");
       if (pos !== (item ? "Replace" : "End")) throw Error("unsafe insertion");
-      const stripped = html.replaceAll("<br>", "\v");
-      const text = new DOMParser().parseFromString(stripped, "text/html").body
-        .textContent;
+      const body = new DOMParser().parseFromString(html, "text/html").body;
+      const text =
+        body.firstElementChild?.tagName === "P"
+          ? Array.from(body.children, (p) => p.textContent).join("\r")
+          : body.textContent;
       state.log.push([pos, where.type, html]);
       return frame({ id: item?.id, text }, where);
     },
@@ -237,13 +252,24 @@ async function reopen({ bookmarks, settings, notes }) {
 async function checkWebReopen() {
   web = true;
   await p.reload();
-  await load(one(2008) + two);
+  const arabic = (year) => one(year).replace("Smith, Mary", "القاسمي, سلطان");
+  await load(arabic(2008) + two);
   await click("all");
   await p.fill("#location", "٢٥");
   await insert("inline");
   await insert("notes");
   await insert("bibliography");
   const saved = await state();
+  const edges = (state) =>
+    state.aligned.filter((x) => x.alignment === "Right").map((x) => x.text);
+  assert.equal(edges(saved).length, 4); // citation, note, its main paragraph and one bibliography entry
+  assert(
+    saved.aligned.some(
+      (x) => x.text.includes("Harbour Study") && x.alignment === "Left",
+    ),
+  );
+  assert.equal(await p.locator("#preview p[dir=rtl]").count(), 1);
+  assert.equal(await p.locator("#preview p[dir=ltr]").count(), 1);
   assert.equal(saved.notes, 1);
   assert.deepEqual(
     Object.values(saved.bookmarks).map((b) => b.type),
@@ -251,15 +277,22 @@ async function checkWebReopen() {
   );
   const anchor = Object.values(saved.bookmarks)[1];
   assert.equal(anchor.text, "");
-  assert.match(anchor.note.text, /2008.*٢٥/);
+  assert.match(anchor.note.text, /^\u2067.*2008.*٢٥.*\u2069$/);
   await reopen(saved);
-  await load(two + one(2009));
+  await load(two + arabic(2009));
   await review();
   assert.equal(await p.locator("#liveList article").count(), 3);
   await click("liveApply");
   assert.match(await status(), /Linked fields updated/);
   const applied = await state();
   assert.equal(applied.notes, 1);
+  assert.equal(edges(applied).length, 3);
+  assert(edges(applied).every((text) => text.includes("2009")));
+  assert(
+    applied.aligned.some(
+      (x) => x.text.includes("Harbour Study") && x.alignment === "Left",
+    ),
+  );
   assert.deepEqual(
     Object.keys(applied.bookmarks),
     Object.keys(saved.bookmarks),
@@ -271,10 +304,11 @@ async function checkWebReopen() {
   assert.equal(applied.bookmarks[anchor.id].text, "");
   assert.match(applied.bookmarks[anchor.id].note.text, /٢٥/);
   await reopen(applied);
-  await load(two + one(2009));
+  await load(two + arabic(2009));
   await review();
   assert.match(await status(), /up to date/);
 
+  assert.equal((await state()).aligned.length, 0); // read-only preview
   // Protect manually edited text and nested content inside the note, even
   // when the main-story bookmark itself is unchanged.
   await p.evaluate(
@@ -316,6 +350,19 @@ async function checkWebReopen() {
     );
     assert.deepEqual((await state()).settings, applied.settings);
   }
+  // The host may accept a link and deny formatting. Report the latter
+  // without losing the link or suggesting an insertion retry.
+  await reopen(applied);
+  await load(two + arabic(2009));
+  await click("all");
+  await p.evaluate(() => (harness.fault = "noAlignment"));
+  await insert("inline");
+  assert(
+    (await p.innerText("#feedback")).includes(liveLabels.checkAlignment[1]),
+  );
+  assert.equal(Object.keys((await state()).bookmarks).length, 4);
+  await review();
+  assert.match(await status(), /up to date/);
 }
 try {
   await p.goto(root + "/word.html?office=1&lang=en");
