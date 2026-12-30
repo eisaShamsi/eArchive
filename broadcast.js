@@ -113,6 +113,7 @@ function record([id, title, alternate, url, year, type]) {
     author: group.name,
     format: radio(id) ? "radio" : "television",
     category: labels[type],
+    summaryKind: "notice",
     summary: [
       alternate,
       station(id)

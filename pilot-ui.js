@@ -1,3 +1,4 @@
+import { resultSummary } from "./result-summary.js";
 import { citationButton } from "./citations.js";
 import { attachSummary, setupSummaries } from "./summary-language.js";
 import { libraryActions } from "./research-library.js";
@@ -307,6 +308,15 @@ function card(item) {
   el.innerHTML = `<div class="tagline"><span class="type">${material[v.type]}</span><bdi data-ui-text>${esc(v.year || "دون تاريخ")}</bdi><span data-region="${esc(v.country)}">${esc(place(v.country))}</span>
  <span>${pages.length > 1 ? "مواضع المطابقة · " + fmt(pages.length) : "موضع واحد"}</span></div>
  <h3 dir="auto"><a class="resultTitle" href="${esc(pages[0].url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h3><div class="meta">${esc(v.repository)} · <bdi>${esc(v.id)}</bdi></div>`;
+  el.append(
+    resultSummary({
+      ...v,
+      format: v.type,
+      source: v.repository,
+      reference: v.id,
+      passages: pages.map(({ page, term }) => ({ page, term })),
+    }),
+  );
   appendEvidence(el, pages[0], 0);
   if (pages.length > 1) {
     const more = document.createElement("details");

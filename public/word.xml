@@ -2,12 +2,12 @@
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="TaskPaneApp">
   <Id>d1a51081-6cbc-4b3c-b7e9-da1300311a38</Id>
-  <Version>1.28.0.0</Version>
+  <Version>1.29.0.0</Version>
   <ProviderName>eArchive</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="أرشيف عيسى | eArchive"/>
-  <Description DefaultValue="Insert citations, footnotes and bibliographies. Review linked citations and open an updated copy.">
-    <Override Locale="ar-AE" Value="أدرج الاستشهادات والحواشي وقوائم المراجع وراجع مواضعها وافتح نسخة محدّثة من المستند المرتبط."/>
+  <Description DefaultValue="Insert and update linked citations, native footnotes and bibliographies in the open Word document.">
+    <Override Locale="ar-AE" Value="أدرج الاستشهادات والحواشي وقوائم المراجع المرتبطة وراجعها وحدّثها في مستند Word المفتوح."/>
   </Description>
   <IconUrl DefaultValue="https://earchive.ae/word-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://earchive.ae/word-64.png"/>

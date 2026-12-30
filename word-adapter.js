@@ -47,7 +47,7 @@ export function supported(office, minimum = "1.1") {
 
 // Only four fixed tags can reach insertHtml. In particular, never pass a
 // source URL, CSL markup or a title as raw HTML to Word.
-function encode(runs) {
+export function encode(runs) {
   return runs
     .map(({ text, bold, italic }) => {
       let value = text

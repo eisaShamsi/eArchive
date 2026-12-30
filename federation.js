@@ -1,3 +1,5 @@
+import { openAlexAbstract } from "./catalogue-summary.js";
+export { openAlexAbstract };
 import { familyResults } from "./genealogy.js";
 import baseline from "./progress.json" with { type: "json" };
 import { communitySearch } from "./community.js";
@@ -232,6 +234,8 @@ function record(kind, row, lang) {
         language,
         format: "ebook",
         category: subject || "كتاب إلكتروني",
+        subjects: typeof subject === "string" ? subject.split("; ", 6) : [],
+        summaryKind: "metadata",
         source: collections[id][0],
         summary: row[7]
           ? "تاريخ إتاحة النسخة الرقمية في مشروع غوتنبرغ · " + row[7]
@@ -261,6 +265,7 @@ function record(kind, row, lang) {
         subject ||
         specialties[collections[id]?.[2]] ||
         (report ? "تقرير رصد إعلامي" : "نص رقمي"),
+      subjects: typeof subject === "string" ? subject.split(" · ", 6) : [],
       source: collections[id]?.[0] || id,
       url: "https://archive.org/details/" + encodeURIComponent(key),
     };
@@ -276,12 +281,15 @@ function record(kind, row, lang) {
       category: gulfTypes[type] || "وثيقة",
       publisher: date,
       summary: tags.join(" · "),
+      subjects: tags,
+      summaryKind: "metadata",
     };
   }
   if (kind === "british") {
-    const [id, reference, title, date, collection] = row;
+    const [id, reference, title, date, collection, subjects] = row;
     return {
       title,
+      subjects,
       author: reference,
       publisher: date,
       category: collection || "سجل أرشيفي",
@@ -543,7 +551,8 @@ export async function federatedSearch(engine, text, signal, options) {
         publisher: x.displayDate,
         url: gulfURL(x.pieceId, lang),
         source: federation.agda,
-        summary: clean(x.description).slice(0, 300),
+        summary: clean(x.description),
+        summaryKind: "description",
         matchedPage: x.foundPages?.firstPageNumber,
       }));
     return { rows, more: page * 16 < result.pagination.total };
@@ -562,6 +571,7 @@ export async function federatedSearch(engine, text, signal, options) {
           url: x.id,
           cover: x.thumbnail?.[0]?.id,
           summary: clean(f.snippet?.[0]),
+          summaryKind: "extract",
         };
       })
       .filter(
@@ -590,6 +600,7 @@ export async function federatedSearch(engine, text, signal, options) {
         author: x.shelfLocator,
         category: "مجموعات كامبريدج",
         summary: clean(x.abstractShort),
+        summaryKind: "abstract",
         excerpt: clean(snippets?.[0]),
         cover: pageThumbnailURL,
         url:
@@ -632,7 +643,7 @@ export async function federatedSearch(engine, text, signal, options) {
       per_page: 20,
       page,
       select:
-        "title,type,publication_year,language,authorships,locations,doi,abstract_inverted_index",
+        "title,type,publication_year,language,authorships,locations,doi,abstract_inverted_index,keywords",
     },
     signal,
   );
@@ -650,6 +661,10 @@ export async function federatedSearch(engine, text, signal, options) {
       {
         title: x.title,
         summary: openAlexAbstract(x),
+        summaryKind: "abstract",
+        subjects: Array.isArray(x.keywords)
+          ? x.keywords.slice(0, 6).map((k) => k?.display_name)
+          : [],
         doi: x.doi,
         author: x.authorships
           ?.slice(0, 6)
@@ -672,16 +687,4 @@ export async function federatedSearch(engine, text, signal, options) {
     ];
   });
   return { rows, more: page * 20 < Math.min(data.meta.count, 10000) };
-}
-
-export function openAlexAbstract(record) {
-  const words = [];
-  for (const [word, positions] of Object.entries(
-    record.abstract_inverted_index || {},
-  )) {
-    if (!Array.isArray(positions)) continue;
-    for (const i of positions)
-      if (Number.isSafeInteger(i) && i >= 0 && i < 1500) words[i] = word;
-  }
-  return words.join(" ").trim();
 }

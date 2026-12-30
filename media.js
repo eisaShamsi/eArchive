@@ -169,7 +169,7 @@ export async function mediaSearch(
           .trim(),
         srlimit: 20,
         sroffset: (page - 1) * 20,
-        srprop: "",
+        srprop: "snippet",
       };
   const r = await fetch(
     (nasa
@@ -191,7 +191,8 @@ export async function mediaSearch(
           author: d.photographer || d.secondary_creator || d.center,
           publisher: "NASA",
           year: d.date_created?.slice(0, 4),
-          summary: d.description?.slice(0, 600),
+          summary: d.description || d.description_508,
+          subjects: d.keywords,
           format:
             scope === "aerial"
               ? "aerial"
@@ -213,6 +214,7 @@ export async function mediaSearch(
   }
   const rows = data.query.search.map((d) => ({
     title: d.title.replace(/^File:/, "").replaceAll("_", " "),
+    excerpt: d.snippet,
     format: scope === "all" ? "records" : scope,
     category: specialties[scope] || mediaScopes[scope] || "ملف وسائط",
     url:

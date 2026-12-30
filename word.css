@@ -242,63 +242,63 @@ footer {
 #refresh:target {
   border-color: #bd8739;
 }
-#locatorEditor {
+:is(#locatorEditor, #live-locatorEditor) {
   margin-block: 0.85rem;
   padding: 0.66rem 0.82rem;
   border: 1px solid #ccdcd3;
   border-radius: 10px;
   background: #f6f9f6;
 }
-#locatorEditor summary {
+:is(#locatorEditor, #live-locatorEditor) summary {
   cursor: pointer;
   font-weight: 600;
 }
-#locatorEditor .actions {
+:is(#locatorEditor, #live-locatorEditor) .actions {
   justify-content: space-between;
   margin: 0;
 }
-#locatorEditor label,
+:is(#locatorEditor, #live-locatorEditor) label,
 #refresh label {
   grid-template-columns: minmax(0, 1fr);
 }
-#locatorEditor .pinpoint {
+:is(#locatorEditor, #live-locatorEditor) .pinpoint {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-#resetMarks {
+:is(#resetMarks, #live-resetMarks) {
   font-size: 0.9rem;
 }
-#locatorEditor select {
+:is(#locatorEditor, #live-locatorEditor) select {
   text-overflow: ellipsis;
 }
-#reviewDoc {
+:is(#reviewDoc, #liveReview, #liveApply) {
   width: 100%;
 }
-#reviewList {
+:is(#reviewList, #liveList) {
   max-height: min(30rem, 58vh);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-#reviewList article {
+:is(#reviewList, #liveList) article {
   border-radius: 10px;
   margin-block: 0.55rem;
   padding: 0.65rem 0.85rem;
   border: 1px solid var(--border);
 }
-#reviewList small {
+:is(#reviewList, #liveList) small {
   display: block;
   margin-top: 0.3rem;
 }
-#reviewList p {
+:is(#reviewList, #liveList) p {
   line-height: 1.38;
   unicode-bidi: plaintext;
 }
-#reviewList p:last-child {
+:is(#reviewList, #liveList) p:last-child {
   background: #e8f3ec;
   padding: 0.34rem 0.55rem;
   border-inline-start: 3px solid #306c57;
   margin-bottom: 0;
 }
-#reviewList article p:only-of-type {
+:is(#reviewList, #liveList) article p:only-of-type {
   background: #fff4dd;
   border-color: #bf802f;
 }
@@ -311,7 +311,7 @@ footer {
 }
 #refreshTools,
 #linkedExport,
-#reviewList {
+:is(#reviewList, #liveList) {
   overflow-wrap: anywhere;
 }
 #refreshTools input[type="file"] {
@@ -322,6 +322,52 @@ footer {
 }
 #reviewSave button,
 #makeLinked,
-#reviewDoc {
+:is(#reviewDoc, #liveReview, #liveApply) {
   white-space: normal;
+}
+
+#live,
+#liveList,
+#liveStatus,
+#feedback {
+  overflow-wrap: anywhere;
+}
+#live {
+  border-block-start: 3px solid var(--gold);
+}
+#liveStatus {
+  font-weight: 500;
+  margin-block: 0.6rem;
+}
+.liveCombine {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+  font-weight: 400;
+  font-size: 0.94rem;
+}
+.liveCombine input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 0.16rem 0 0;
+  accent-color: var(--green);
+}
+#liveList p {
+  white-space: pre-line;
+}
+#liveSave {
+  margin-top: 0.8rem;
+}
+#liveApply,
+#insertLive,
+#insert,
+#liveForget {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.locateLive {
+  font-size: 0.9rem;
+  margin-top: 0.55rem;
 }

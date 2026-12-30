@@ -41,6 +41,7 @@ export async function qdlSearch(text, page, scope, signal) {
       cover: cover.startsWith("https://iiif.qdl.qa/") ? cover : "",
       format: scope === "manuscript" ? "manuscript" : "records",
       category: ref || "سجل رقمي",
+      excerpt: li.querySelector(".search-snippet")?.textContent,
     });
   }
   return { rows, more: !!doc.querySelector(".pager-next a") };

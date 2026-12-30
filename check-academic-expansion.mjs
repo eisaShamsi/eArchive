@@ -188,7 +188,10 @@ try {
   await p.click('[data-step="-1"]');
   for (const book of highlights) {
     await p.click(`.item[data-id="${book.id}"]`);
-    assert.equal(await p.innerText("#recordSummary"), book.brief[0]);
+    assert.equal(
+      await p.innerText("#recordSummary .summaryText"),
+      book.brief[0],
+    );
     const download = p.waitForEvent("download");
     await p.click("#exportRecord");
     assert.equal(
@@ -206,7 +209,7 @@ try {
     await p.selectOption("#uiLanguage", lang, { force: true });
     await p.waitForSelector("#recordSummary[lang=" + lang + "]");
     assert.equal(
-      await p.innerText("#recordSummary"),
+      await p.innerText("#recordSummary .summaryText"),
       emiratiBooks.find((x) => x.id === 2030).brief[i],
     );
   }

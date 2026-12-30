@@ -445,6 +445,7 @@ export async function readLocal(kind, p, scope, signal) {
         ...base,
         url: base.url + "/page/n" + pos + "/mode/1up",
         title: title + " · صورة " + (pos + 1),
+        summaryKind: "notice",
         summary:
           (p.preset
             ? "وردت العبارة في النص المستخرج آليًا"

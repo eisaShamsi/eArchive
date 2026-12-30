@@ -1,3 +1,4 @@
+import { summaryFields } from "./catalogue-summary.js";
 import { toRIS } from "./bibliography.js";
 
 // Keep portable metadata only. Never copy fetched HTML, a user's search,
@@ -229,6 +230,7 @@ export function cleanRecord(input) {
   if (rawReference) record.rawReference = rawReference;
   if (fileKey) record.fileKey = fileKey;
   if (id !== null) record.id = id;
+  Object.assign(record, summaryFields(b, record.summary));
   if (brief.length && brief.every(Boolean)) record.brief = brief;
   // Preserve the verified, family-name-first forms for curated editions.
   if (id !== null && record.url && link(input.citation?.url) === record.url)

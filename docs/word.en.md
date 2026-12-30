@@ -27,6 +27,22 @@ The eArchive task pane inserts an in-text citation, a native footnote or a bibli
 
 Place the cursor and choose **Insert in Word**. If text is selected, insertion follows it. Use Word’s Undo command to remove an insertion. Check the document before retrying an interrupted request.
 
+## Insert linked citations and update the open document
+
+This workflow requires WordApi 1.6 or later. Try it on a backup first. Save the document in Word as usual after editing.
+
+1. Load your project and select references. Choose the insertion type, style, active source and page if needed. Place the cursor in the main text and choose **Insert linked**. Word numbers native footnotes. Start a bibliography on an empty line.
+2. For a second quotation from the same source, change the page before the next insertion. Each occurrence keeps its own locator. Word stores bookmarks, matching keys and locator settings in the document. Keep your source project for future updates.
+3. After revising a reference, reload your project. Under **Update citations in the open document**, choose **Preview changes**. To change a page range, chapter, section, volume or paragraph, open **Edit citation locators**. Preview again after editing or changing the style.
+4. To coordinate numbering, select **Number by insertion order**. This uses each source’s first insertion even if paragraphs are moved later. This option rebuilds linked bibliographies using linked citations and footnotes only. Check for removed uncited works. Leave it unchecked to preserve independent selections.
+5. Compare the current and proposed text. Choose **Locate in Word** to read the context, then **Apply to open document**. Formatting within changed fields may reset. If an operation is unconfirmed, inspect the document before retrying and use Undo if needed.
+
+![Previewing a restored publication year in three locations using a simulated Word host](images/guide-129/en-live.png)
+
+The pane stops if linked text was edited manually, a target has comments or nested content, or Track Changes is enabled. Inspect the location and keep your edits. If a bookmark is missing, undo the deletion in Word or forget the missing links. Forgetting missing links leaves the text intact. The limit is 200 linked locations, subject to available space for link data.
+
+Pasted text and earlier static insertions remain independent. For DOCX exports created with **Updatable Word file**, use the separate copy workflow below.
+
 ## Update citations in a copy of a Word document
 
 Starting with eArchive 1.27.0, you can correct a reference in your project or change citation styles and download an updated copy of your document. You can do this in your browser without installing the Word add-in.
@@ -65,7 +81,7 @@ Inserting citations and bibliographies requires WordApi 1.1 or later. Opening a 
 
 The pane loads Office.js from Microsoft. Your browser reads files locally. eArchive sends no project, attachment or document content to a citation service. The pane uses bibliographic fields, leaving project notes and annotations out of insertions. Word and your organization’s storage policies apply to anything inserted.
 
-Imported projects are temporary snapshots. Reload the reference data after changes. There is no live synchronization. Text you copy or add with **Insert in Word** stays editable and requires manual updates. Word numbers native footnotes. eArchive does not renumber citations across independent selections.
+Imported projects are temporary snapshots. Reload the reference data after changes. There is no live synchronization. Text you copy or add with **Insert in Word** stays editable and requires manual updates. Word numbers native footnotes. linked citations can share numbering when you enable the insertion-order option.
 
 The insertion, document reading and copy opening tests used a simulated Office host. Try these steps on a sample file in your version of Word before using them for a manuscript.
 

@@ -1,3 +1,5 @@
+@import "./result-summary.css";
+
 /* Both search pages share the language control. Source text keeps its own direction. */
 header .uiLocale {
   display: inline-flex;

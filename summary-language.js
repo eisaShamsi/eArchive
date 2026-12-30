@@ -1,4 +1,10 @@
 import { locales } from "./ui-language.js";
+import {
+  catalogueDescription,
+  shorten,
+  indexedOverview,
+} from "./result-description.js";
+import { extractOverview } from "./summary-extract.js";
 import editorial from "./ui-locales/summaries.js";
 import notices from "./ui-locales/summary-notices.js";
 import genealogy, {
@@ -6,6 +12,76 @@ import genealogy, {
 } from "./ui-locales/genealogy-summaries.js";
 
 const words = {
+  matches: [
+    "مواضع المطابقة في النص",
+    "Indexed text matches",
+    "Correspondances dans le texte",
+    "Coincidencias en el texto",
+    "索引文本匹配",
+  ],
+  selectedAbstract: [
+    "مقتطف من ملخّص المصدر",
+    "Selected sentences from the abstract",
+    "Phrases extraites du résumé",
+    "Frases del resumen original",
+    "来源摘要选段",
+  ],
+  selectedDescription: [
+    "مقتطف من وصف المصدر",
+    "Selected sentences from the description",
+    "Phrases extraites de la description",
+    "Frases de la descripción",
+    "来源说明选段",
+  ],
+  full: [
+    "عرض النص المتاح كاملًا",
+    "Show all available text",
+    "Afficher tout le texte disponible",
+    "Ver todo el texto disponible",
+    "查看全部可用文本",
+  ],
+  catalogue: [
+    "نبذة من بيانات الفهرس",
+    "Catalogue overview",
+    "Aperçu de la notice",
+    "Reseña de la ficha",
+    "目录信息概览",
+  ],
+  abstract: [
+    "ملخّص المصدر",
+    "Source abstract",
+    "Résumé de la source",
+    "Resumen de la fuente",
+    "来源摘要",
+  ],
+  description: [
+    "وصف المصدر",
+    "Source description",
+    "Description de la source",
+    "Descripción de la fuente",
+    "来源说明",
+  ],
+  editorial: [
+    "نبذة الأرشيف",
+    "Archive summary",
+    "Résumé de l’archive",
+    "Resumen del archivo",
+    "档案馆简介",
+  ],
+  excerpt: [
+    "مقتطف من النص المتاح",
+    "Excerpt from the available text",
+    "Extrait du texte disponible",
+    "Extracto del texto disponible",
+    "可用文本摘录",
+  ],
+  viewExcerpt: [
+    "عرض المقتطف الأصلي",
+    "Show original excerpt",
+    "Afficher l’extrait original",
+    "Mostrar extracto original",
+    "查看原文摘录",
+  ],
   original: [
     "عرض الملخص الأصلي",
     "Show original summary",
@@ -43,6 +119,8 @@ const words = {
   ],
   retry: ["إعادة المحاولة", "Try again", "Réessayer", "Reintentar", "重试"],
 };
+const noticeLabels = new Set(notices.map((row) => row[0]));
+const editorialTexts = new Set(editorial.map((row) => row[0]));
 const fixed = new Map(
   [...editorial, ...genealogy, ...notices].map((row) => [row[0], row]),
 );
@@ -96,6 +174,7 @@ function placeName(text, locale) {
 }
 export function localSummary(record, locale) {
   const text = record.summary;
+  if (typeof text !== "string" || !text.trim()) return;
   const index = locales.indexOf(locale);
   if (record.brief?.[0] === text && typeof record.brief[index] === "string")
     return record.brief[index];
@@ -223,11 +302,11 @@ async function fromGoogle(text, target, signal) {
 // Older browsers lack LanguageDetector. Accept strong signals in the text
 // itself so clearly same-language descriptions also work offline.
 const markers = {
-  ar: /^(هذا|هذه|التي|الذي|ويتناول|يتناول|تعرض|تتناول|وتشمل|تحتوي|يتضمن|تتضمن|عن|الى|على|في|من|مع|بين|خلال|حول|عند|وقد|تاريخ|دراسة|مجموعة|الوثائق|الكتاب|المصادر)$/,
-  en: /^(the|this|that|with|from|which|were|for|and|about|between|their|during|these|have|into|of|in|is|are)$/,
-  fr: /^(le|les|des|une|aux|du|sur|dans|pour|par|avec|cette|ces|qui|est|sont|entre|et|au|ce|ont)$/,
+  ar: /^(هذا|هذه|التي|الذي|ويتناول|يتناول|تعرض|تتناول|وتشمل|تحتوي|يتضمن|تتضمن|عن|الى|على|في|من|مع|بين|خلال|حول|عند|وقد|تاريخ|دراسة|مجموعة|الوثائق|الكتاب|المصادر|يحلل|تبحث|يبحث|تدرس|يدرس|الارشيف|السجلات|العربية|التاريخية)$/,
+  en: /^(the|this|that|with|from|which|were|for|and|about|between|their|during|these|have|into|of|in|is|are|study|examines|describes|outlines|explores|records|history|historical|archives)$/,
+  fr: /^(le|les|des|une|aux|du|sur|dans|pour|par|avec|cette|ces|qui|est|sont|entre|et|au|ce|ont|recherche|etude|analyse|archives|histoire)$/,
   pt: /^(das|dos|os|uma|sao|ou|nao|com|seu|sua|pela|pelo|pelas|nos|em)$/,
-  es: /^(el|los|las|del|una|con|para|como|por|su|esta|este|sobre|sus|desde|entre|que|son|es|fue|hasta|y)$/,
+  es: /^(el|los|las|del|una|con|para|como|por|su|esta|este|sobre|sus|desde|entre|que|son|es|fue|hasta|y|investigacion|estudio|analiza|archivos|historia)$/,
 };
 function sameLanguage(text, target) {
   if (target === "zh")
@@ -244,6 +323,15 @@ function sameLanguage(text, target) {
       .toLowerCase()
       .match(/\p{L}+/gu),
   );
+  // Two Arabic definite articles are useful evidence even in a short
+  // description with no common verbs. Avoid treating all Arabic-script
+  // languages as Arabic.
+  if (
+    target === "ar" &&
+    !/[پچژگھٹڈڑںے]/u.test(text) &&
+    [...terms].filter((word) => /^و?ال[ء-ي]{2,}/.test(word)).length >= 2
+  )
+    return true;
   const scores = Object.entries(markers).map(([code, pattern]) => [
     code,
     [...terms].filter((word) => pattern.test(word)).length,
@@ -258,10 +346,14 @@ function sameLanguage(text, target) {
 const translations = new Map();
 export async function translateSummary(record, target, online, signal) {
   const text = record.summary;
+  if (typeof text !== "string" || !text.trim()) return;
   const local = localSummary(record, target);
   if (local) return { text: local };
   const remote =
     online &&
+    !["notice", "metadata", "extract", "excerpt"].includes(
+      record.summaryKind,
+    ) &&
     record.publicSummary === true &&
     !/https?:\/\/|www\.|\S+@\S+/i.test(text);
   const key = JSON.stringify([target, remote, text]);
@@ -285,45 +377,197 @@ export async function translateSummary(record, target, online, signal) {
   return result;
 }
 
+// Notices about scans, restrictions and search matches used to occupy the
+// same field as abstracts. Preserve those notes without promoting them to
+// descriptions of the item's contents, including in older saved records.
+function isNotice(text) {
+  const known = (part) =>
+    noticeLabels.has(part) || (!fixed.has(part) && !!notice(part, 0));
+  return known(text) || (text.includes(" · ") && text.split(" · ").some(known));
+}
+
+const clean = (value) =>
+  typeof value === "string"
+    ? value
+        .trim()
+        .slice(0, 6000)
+        .replace(/[\uD800-\uDBFF]$/, "")
+    : "";
+const isText = (text) =>
+  /\p{L}/u.test(text) && !/^(?:https?:\/\/|www\.)\S+$/i.test(text);
+
+// Excerpts are direct quotations of existing evidence. Do not send them to
+// online translation services. Prefer a passage in the requested language.
+function passage(record, locale) {
+  const options = [record.excerpt];
+  if (Array.isArray(record.passages))
+    for (const row of record.passages.slice(0, 8)) options.push(row?.excerpt);
+  const texts = options
+    .map(clean)
+    .filter((text) => isText(text) && text !== record.title && !isNotice(text));
+  return texts.find((t) => sameLanguage(t, locale)) || texts[0];
+}
+
+function overview(text, kind, record, locale, compact) {
+  const shorter =
+    kind === "abstract" || kind === "description"
+      ? extractOverview(text, record, locale, compact)
+      : compact
+        ? shorten(text, 185)
+        : text;
+  return {
+    kind,
+    text: shorter,
+    ...(shorter !== text && !compact && { full: text }),
+  };
+}
+
+// This function is synchronous and safe for every search card. The detail
+// panel may replace its fallback after an explicit translation setting allows it.
+export function describeResult(record, locale, compact = false) {
+  const text = clean(record.summary) || clean(record.brief?.[0]);
+  const tagged = record.summaryKind;
+  const extract = tagged === "extract" || tagged === "excerpt";
+  const advisory =
+    text &&
+    (tagged === "notice" ||
+      tagged === "metadata" ||
+      isNotice(text) ||
+      !isText(text) ||
+      text === record.reference ||
+      text === record.category);
+  const preserved = clean(record.summaryNotice);
+  const note = advisory
+    ? localSummary(record, locale) || text
+    : preserved && (localSummary({ summary: preserved }, locale) || preserved);
+  const available = !advisory && text && text !== record.title;
+  const matches = indexedOverview(record.passages, locale);
+  if (matches && !available) return { kind: "matches", text: matches, note };
+  const source = available ? text : passage(record, locale);
+  let pending;
+  if (source) {
+    const kind =
+      !available || extract
+        ? "excerpt"
+        : record.brief?.[0] === text || editorialTexts.has(text)
+          ? "editorial"
+          : tagged === "abstract"
+            ? "abstract"
+            : "description";
+    const input = { summary: source, summaryKind: kind };
+    if (available) {
+      input.brief = record.brief;
+      input.reference = record.reference;
+      input.format = record.format;
+      if (
+        !extract &&
+        source === record.summary &&
+        record.publicSummary === true
+      )
+        input.publicSummary = true;
+    }
+    const local =
+      localSummary(input, locale) || (sameLanguage(source, locale) && source);
+    if (local)
+      return { ...overview(local, kind, record, locale, compact), note };
+    if (!compact) pending = { kind, input };
+    if (matches) return { kind: "matches", text: matches, note, pending };
+    if (available && !extract) {
+      const quote = passage(record, locale);
+      if (quote && sameLanguage(quote, locale))
+        return {
+          kind: "excerpt",
+          text: compact ? shorten(quote, 185) : quote,
+          note,
+          pending,
+        };
+    }
+  }
+  return {
+    kind: "catalogue",
+    text: catalogueDescription(record, locale, compact),
+    note,
+    pending,
+  };
+}
+
 const sessions = new WeakMap();
-function element(tag, text) {
+function element(tag, text, className) {
   const el = document.createElement(tag);
   el.textContent = text;
+  if (className) el.className = className;
   return el;
 }
 function refresh(root) {
   const state = sessions.get(root);
   if (!state) return;
   state.request?.abort();
-  const request = (state.request = new AbortController());
-  const { record, allowNetwork } = state;
-  const locale = document.documentElement.lang.split("-")[0];
-  const index = locales.indexOf(locale);
+  state.request = null;
+  const { record, allowNetwork, compact } = state;
+  const index = Math.max(
+    0,
+    locales.indexOf(document.documentElement.lang.split("-")[0]),
+  );
+  const locale = locales[index];
   const label = (id) => words[id][index];
   root.lang = locale;
   root.dir = index ? "ltr" : "rtl";
-  const local = localSummary(record, locale);
-  if (local) {
-    root.textContent = local;
-    return;
-  }
-  root.textContent = label("wait");
+  const summary = describeResult(record, locale, compact);
+  const show = ({ kind, text, machine, full }) => {
+    root.dataset.summaryKind = kind;
+    const heading = full
+      ? kind === "abstract"
+        ? "selectedAbstract"
+        : "selectedDescription"
+      : kind;
+    root.replaceChildren(element("span", label(heading), "summaryOrigin"));
+    if (machine) root.append(element("small", label("translated")));
+    root.append(
+      element(
+        compact || root.tagName === "SPAN" ? "span" : "p",
+        text,
+        "summaryText",
+      ),
+    );
+    if (full) {
+      const details = element("details", "");
+      details.append(element("summary", label("full")), element("p", full));
+      root.append(details);
+    }
+    if (!compact && summary.note) {
+      const note = element("span", summary.note, "summaryNotice");
+      note.dir = "auto";
+      root.append(note);
+    }
+  };
+  show(summary);
+  if (!summary.pending) return;
+  const { kind, input } = summary.pending;
+  const request = (state.request = new AbortController());
   const timer = setTimeout(() => request.abort(), 18000);
-  const online = allowNetwork();
-  translateSummary(record, locale, online, request.signal)
+  const online = kind !== "excerpt" && allowNetwork();
+  root.append(element("small", label("wait")));
+  translateSummary(input, locale, online, request.signal)
     .catch(() => undefined)
     .then((result) => {
-      if (!root.isConnected || state.request !== request) return;
-      root.replaceChildren();
+      if (
+        !root.isConnected ||
+        state.request !== request ||
+        sessions.get(root) !== state
+      )
+        return;
       if (result) {
-        if (result.machine) root.append(element("small", label("translated")));
-        root.append(element("p", result.text));
-        if (result.text === record.summary) return;
+        show({
+          ...overview(result.text, kind, record, locale, false),
+          machine: result.machine,
+        });
+        if (result.text === input.summary) return;
       } else {
+        show(summary);
         root.append(
           element(
-            "p",
-            label(online && record.publicSummary ? "failed" : "local"),
+            "small",
+            label(online && input.publicSummary ? "failed" : "local"),
           ),
         );
         const retry = element("button", label("retry"));
@@ -332,18 +576,30 @@ function refresh(root) {
         root.append(retry);
       }
       const details = document.createElement("details");
-      const source = element("p", record.summary);
+      const source = element("p", input.summary);
       source.dir = "auto";
       source.lang = "";
-      details.append(element("summary", label("original")), source);
+      details.append(
+        element(
+          "summary",
+          label(kind === "excerpt" ? "viewExcerpt" : "original"),
+        ),
+        source,
+      );
       root.append(details);
     })
     .finally(() => clearTimeout(timer));
 }
-export function attachSummary(root, record, allowNetwork = () => false) {
+export function attachSummary(root, record, options = {}) {
   root.translate = false;
   root.classList.add("localizedSummary");
-  sessions.set(root, { record, allowNetwork });
+  sessions.get(root)?.request?.abort();
+  const allowNetwork = typeof options === "function" ? options : () => false;
+  sessions.set(root, {
+    record,
+    allowNetwork,
+    compact: options?.compact === true,
+  });
   refresh(root);
 }
 export function clearSummaries(container) {
