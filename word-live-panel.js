@@ -5,6 +5,7 @@ import { locatorEditor } from "./review-locators.js";
 import { planLinks } from "./word-live-plan.js";
 import {
   canLink,
+  isWordWeb,
   insertLive,
   locateLive,
   readLive,
@@ -82,6 +83,8 @@ export function initLive({ t, documents, selection }) {
     el("limits").hidden = enabled;
     el("linkHint").hidden = !host;
     el("linkHint").textContent = t(enabled ? "linkHint" : "liveUnsupported");
+    if (enabled && isWordWeb(host))
+      el("linkHint").append(" ", t("webLinkHint"));
   }
   function locate(raw, id, number) {
     const button = node("button", t("locateLive") + " · " + number);
@@ -153,6 +156,8 @@ export function initLive({ t, documents, selection }) {
         : Object.hasOwn(refreshLabels, code)
           ? text(code)
           : t("liveUnconfirmed");
+      if (code === "liveUnconfirmed" && /^W[1-8]$/.test(error.stage))
+        message.append(" (" + error.stage + ")");
       if (error.location) {
         const { raw, id, number } = error.location;
         list.append(locate(raw, id, number));

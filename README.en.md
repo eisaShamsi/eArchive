@@ -10,7 +10,7 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
-## Version 1.29.0 · In-place Word updates and result summaries
+## Version 1.29.1 · In-place Word updates and result summaries
 
 In the [Word task pane](docs/word.en.md), choose **Insert linked** for an in-text citation, native footnote or bibliography. Reload your revised project, preview differences and use **Locate in Word** to inspect the context before applying changes to the open document. Each occurrence can have its own locator. This workflow requires WordApi 1.6 or later.
 

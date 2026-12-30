@@ -29,6 +29,8 @@ Place the cursor and choose **Insert in Word**. If text is selected, insertion f
 
 ## Insert linked citations and update the open document
 
+In Word for the web, linked text inherits the paragraph formatting. You may need to restore italics or bold. The add-in checks the text and bookmark location before registering the link. If it cannot confirm a link, inspect the insertion first to avoid duplicating text or footnotes. Include the code in parentheses when requesting support.
+
 This workflow requires WordApi 1.6 or later. Try it on a backup first. Save the document in Word as usual after editing.
 
 1. Load your project and select references. Choose the insertion type, style, active source and page if needed. Place the cursor in the main text and choose **Insert linked**. Word numbers native footnotes. Start a bibliography on an empty line.
