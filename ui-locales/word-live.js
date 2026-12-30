@@ -20,6 +20,13 @@ export const liveLabels = {
     "Coloca el cursor en el cuerpo del documento. Se guardan marcadores, claves de coincidencia y ubicaciones en el archivo.",
     "请将光标放在正文中。关联插入会在文件中保存书签、匹配标识和引文位置。",
   ],
+  webLinkHint: [
+    "في Word للويب يُدرج النص المرتبط بتنسيق المستند. راجع الخط المائل والعريض بعد الإدراج والتحديث.",
+    "Word for the web uses document formatting for linked text. Check italics and bold after inserting or updating.",
+    "Word pour le web utilise la mise en forme du document pour le texte lié. Vérifiez les italiques et le gras après insertion ou mise à jour.",
+    "Word para la Web usa el formato del documento para el texto vinculado. Revisa la cursiva y la negrita después de insertar o actualizar.",
+    "网页版 Word 中的关联文本沿用文档格式。插入或更新后，请检查斜体和粗体。",
+  ],
   liveTitle: [
     "تحديث التوثيق في المستند المفتوح",
     "Update citations in the open document",
@@ -154,11 +161,11 @@ export const liveLabels = {
     "为保护嵌套或受保护的内容已停止操作。请检查位置。",
   ],
   liveEdited: [
-    "اكتُشف تعديل يدوي داخل موضع مرتبط. حُفظ نصك وتوقّف التحديث. راجع الموضع في Word.",
-    "A linked passage was edited manually. The update stopped to keep your text. Check it in Word.",
-    "Un passage lié a été modifié. Actualisation arrêtée pour préserver votre texte. Vérifiez dans Word.",
-    "Se editó un pasaje vinculado. La actualización se detuvo para conservar tu texto. Revísalo en Word.",
-    "关联文本已被手动修改。为保留原文，更新已停止。请在 Word 中检查。",
+    "النص الذي أعاده Word لا يطابق النص المحفوظ لهذا الموضع. توقّف التحديث لحماية نصك. راجع حدود الإشارة المرجعية والنص داخلها.",
+    "The bookmark text differs from the saved citation. The update stopped to protect your text. Check the bookmark boundaries and any text changed manually.",
+    "Le texte du signet ne correspond pas au texte enregistré. La mise à jour s’est arrêtée pour protéger votre texte. Vérifiez le signet et son contenu.",
+    "El texto del marcador no coincide con el guardado. La actualización se detuvo para proteger el texto. Revisa los límites y el contenido del marcador.",
+    "书签中的文本与保存的内容不一致。为保护原文，已停止更新。请检查书签范围及其内容。",
   ],
   liveData: [
     "تعديل بيانات الربط فقط",

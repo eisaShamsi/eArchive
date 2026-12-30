@@ -11,7 +11,7 @@ const sdk = "https://appsforoffice.microsoft.com/lib/1/hosted/office.js";
 
 // Only the Office process is mocked. The actual task pane, RIS loader,
 // formatter workers, source matching, controls and preview are exercised.
-function setup() {
+function setup(web) {
   const state = (window.harness = {
     bookmarks: {},
     settings: {},
@@ -32,7 +32,7 @@ function setup() {
       return item?.text || "";
     },
     getBookmarks() {
-      return { value: item ? [item.id] : [] };
+      return { value: item?.id ? [item.id] : [] };
     },
     parentBody: where,
     parentContentControlOrNullObject: { isNullObject: true, load() {} },
@@ -41,22 +41,43 @@ function setup() {
     fields: empty(),
     getComments: () => ({ ...empty(), items: state.protected ? [{}] : [] }),
     getTrackedChanges: empty,
-    insertFootnote() {
+    insertBookmark(id) {
+      if (!item || (item.id && item.id !== id)) throw Error("wrong bookmark");
+      state.bookmarks[id] = {
+        id,
+        text: state.fault === "collapsed" ? "" : item.text,
+        type: state.fault === "wrongStory" ? "MainDoc" : where.type,
+      };
+    },
+    insertFootnote(text) {
       state.notes++;
-      return { body: frame(undefined, { type: "Footnote", load() {} }) };
+      const note = { type: "Footnote", load() {} };
+      if (!web) return { body: frame(undefined, note) };
+      if (!text) throw Error("missing native note text");
+      return {
+        body: {
+          ...note,
+          getRange(kind) {
+            if (kind !== "Content") throw Error("includes note number");
+            return frame({ text }, note);
+          },
+        },
+      };
+    },
+    insertText(text, pos) {
+      if (!web || pos !== (item ? "Replace" : "End"))
+        throw Error("unsafe text insertion");
+      state.log.push([pos, where.type, text]);
+      return frame({ id: item?.id, text }, where);
     },
     insertHtml(html, pos) {
+      if (web) throw Error("unreliable web HTML range");
       if (pos !== (item ? "Replace" : "End")) throw Error("unsafe insertion");
       const stripped = html.replaceAll("<br>", "\v");
       const text = new DOMParser().parseFromString(stripped, "text/html").body
         .textContent;
       state.log.push([pos, where.type, html]);
-      return {
-        insertBookmark(id) {
-          if (item && item.id !== id) throw Error("wrong bookmark");
-          state.bookmarks[id] = { id, text, type: where.type };
-        },
-      };
+      return frame({ id: item?.id, text }, where);
     },
   });
   const doc = {
@@ -94,6 +115,7 @@ function setup() {
   window.Office = {
     onReady: async () => ({ host: "Word" }),
     context: {
+      platform: web ? "OfficeOnline" : "PC",
       displayLanguage: "en-US",
       requirements: {
         isSetSupported: (api, v) => api === "WordApi" && Number(v) <= 1.6,
@@ -124,10 +146,11 @@ p.on("request", (req) => {
   )
     errors.push(req.url());
 });
+let web = false;
 await p.route(sdk, (r) =>
   r.fulfill({
     contentType: "text/javascript",
-    body: "(" + setup.toString() + ")()",
+    body: "(" + setup.toString() + ")(" + web + ")",
   }),
 );
 const book = (title, year, isbn) =>
@@ -167,6 +190,71 @@ const insert = async (mode) => {
   await click("insertLive");
   assert.match(await p.innerText("#feedback"), /Inserted and linked/);
 };
+// The task pane and all proxies are rebuilt on open. Only the simulated
+// document survives, with its settings, bookmarks and native note count.
+async function reopen({ bookmarks, settings, notes }) {
+  await p.reload();
+  await p.evaluate((doc) => Object.assign(harness, doc), {
+    bookmarks,
+    settings,
+    notes,
+  });
+}
+async function checkWebReopen() {
+  web = true;
+  await p.reload();
+  await load(one(2008) + two);
+  await click("all");
+  await p.fill("#location", "٢٥");
+  await insert("inline");
+  await insert("notes");
+  await insert("bibliography");
+  const saved = await state();
+  assert.equal(saved.notes, 1);
+  assert.deepEqual(
+    Object.values(saved.bookmarks).map((b) => b.type),
+    ["MainDoc", "Footnote", "MainDoc"],
+  );
+  await reopen(saved);
+  await load(two + one(2009));
+  await review();
+  assert.equal(await p.locator("#liveList article").count(), 3);
+  await click("liveApply");
+  assert.match(await status(), /Linked fields updated/);
+  const applied = await state();
+  assert.equal(applied.notes, 1);
+  assert.deepEqual(
+    Object.keys(applied.bookmarks),
+    Object.keys(saved.bookmarks),
+  );
+  for (const item of Object.values(applied.bookmarks)) {
+    assert.equal(item.type, saved.bookmarks[item.id].type);
+    assert.match(item.text, /2009/);
+  }
+  assert.match(Object.values(applied.bookmarks)[1].text, /٢٥/);
+  await reopen(applied);
+  await load(two + one(2009));
+  await review();
+  assert.match(await status(), /up to date/);
+
+  // Even if Word reports success, a collapsed bookmark or a note pointing
+  // into the main story must not poison the existing field index.
+  await click("all");
+  for (const [mode, fault] of [
+    ["inline", "collapsed"],
+    ["notes", "wrongStory"],
+  ]) {
+    await p.evaluate((fault) => (harness.fault = fault), fault);
+    await p.selectOption("#mode", mode);
+    await p.waitForSelector("#insertLive:enabled");
+    await click("insertLive");
+    assert.equal(
+      await p.innerText("#feedback"),
+      liveLabels.liveUnconfirmed[1] + " (W6)",
+    );
+    assert.deepEqual((await state()).settings, applied.settings);
+  }
+}
 try {
   await p.goto(root + "/word.html?office=1&lang=en");
   await load(one(2008) + two);
@@ -287,6 +375,7 @@ try {
   await click("liveApply");
   assert.deepEqual(await fields(), old);
   assert(await p.isHidden("#liveApply"));
+  await checkWebReopen();
   assert.deepEqual(errors, []);
   console.log(
     "Word linked insertions, native notes, reordered sources, style and location edits, missing links, manual changes, stale documents and five languages passed.",

@@ -8,11 +8,14 @@ import {
   expand,
   serialize,
   fingerprint,
+  plainLines,
 } from "./word-live-plan.js";
 const setting = "eArchive.live.1";
 export const canLink = (host) =>
   !!host?.word?.run && supported(host.office, "1.6");
 const markup = (lines) => lines.map(encode).join("<br>");
+export const isWordWeb = (host) =>
+  host?.office?.context?.platform === "OfficeOnline";
 
 async function metadata(ctx, expected) {
   const doc = ctx.document;
@@ -57,7 +60,14 @@ function inspect(range) {
 async function scan(ctx, expected) {
   const { raw, data } = await metadata(ctx, expected);
   check(data.fields.length, "liveEmpty");
-  const ranges = data.fields.map(({ id }) => {
+  const { texts, ranges } = await readBookmarks(ctx, data.fields, raw);
+  return { raw, texts, ranges, data };
+}
+
+// A visible insertion isn't enough: the same checks must also pass when
+// resolving its bookmark, just as they would after reopening the document.
+async function readBookmarks(ctx, fields, raw) {
+  const ranges = fields.map(({ id }) => {
     const r = ctx.document.getBookmarkRangeOrNullObject(id);
     r.load("text");
     return r;
@@ -68,9 +78,7 @@ async function scan(ctx, expected) {
     const error = Error("liveMissing");
     error.orphans = {
       raw,
-      ids: data.fields
-        .filter((_, i) => ranges[i].isNullObject)
-        .map((f) => f.id),
+      ids: fields.filter((_, i) => ranges[i].isNullObject).map((f) => f.id),
     };
     throw error;
   }
@@ -79,18 +87,18 @@ async function scan(ctx, expected) {
   for (const r of ranges) r.load("text");
   await ctx.sync();
   const texts = ranges.map((r, i) => {
-    const f = data.fields[i];
+    const f = fields[i];
     guards[i](f.id, f.mode === "notes");
     return r.text;
   });
   const hashes = await Promise.all(texts.map(fingerprint));
-  const edited = data.fields.findIndex((f, i) => f.digest !== hashes[i]);
+  const edited = fields.findIndex((f, i) => f.digest !== hashes[i]);
   if (edited !== -1) {
     const error = Error("edited");
-    error.location = { raw, id: data.fields[edited].id, number: edited + 1 };
+    error.location = { raw, id: fields[edited].id, number: edited + 1 };
     throw error;
   }
-  return { raw, texts, ranges, data };
+  return { texts, ranges };
 }
 
 // Selecting a passage for inspection is safe even when its text was edited.
@@ -144,48 +152,92 @@ export async function insertLive(host, payload, active = () => true) {
   check(canLink(host), "liveUnsupported");
   const field = await createField(payload);
   await host.word.run(async (ctx) => {
-    const { data } = await metadata(ctx);
-    const raw = serialize([...expand(data), field]);
+    const { raw, data } = await metadata(ctx);
+    const next = serialize([...expand(data), field]);
     const cursor = ctx.document.getSelection().getRange("End");
     const guard = inspect(cursor);
     await ctx.sync();
     guard(null, false);
     check(active(), "stale");
-    // Use the returned text range only. The note number, surrounding prose
-    // and paragraph marks never become part of the bookmark.
-    const target =
-      field.mode === "notes" ? cursor.insertFootnote().body : cursor;
-    const range = target.insertHtml(markup(payload.lines), "End");
-    range.insertBookmark(field.id);
-    ctx.document.settings.add(setting, raw);
-    await verifyWrites(ctx, raw, [field.id]);
+    await writeLinks(
+      ctx,
+      host,
+      raw,
+      next,
+      [{ field, target: cursor, lines: payload.lines }],
+      false,
+      active,
+    );
   });
 }
 
-async function verifyWrites(ctx, raw, ids) {
-  // A host error can occur after a partial write. Do not retry or undo the
-  // user's most recent action automatically if confirmation fails.
+// Word on the web can import HTML at the selection instead of the note
+// body and leave an empty bookmark. Use native text ranges in this host.
+// A replacement always edits the existing range, including inside a note.
+function writeText(target, lines, note, replace, web) {
+  const where = replace ? "Replace" : "End";
+  if (web) {
+    const text = plainLines(lines).replaceAll("\n", "\r");
+    if (note && !replace)
+      return target.insertFootnote(text).body.getRange("Content");
+    return target.insertText(text, where);
+  }
+  const destination = note && !replace ? target.insertFootnote().body : target;
+  return destination.insertHtml(markup(lines), where);
+}
+
+async function writeLinks(ctx, host, before, after, jobs, replace, active) {
+  const web = isWordWeb(host);
+  let stage = "W1"; // Insert or replace text
   try {
-    await ctx.sync();
-    const { data } = await metadata(ctx, raw);
-    const written = data.fields.filter((f) => ids.includes(f.id));
-    const ranges = written.map(({ id }) => {
-      const r = ctx.document.getBookmarkRangeOrNullObject(id);
-      r.load("text");
-      return r;
-    });
-    await ctx.sync();
-    const hashes = await Promise.all(
-      ranges.map((r) => (r.isNullObject ? null : fingerprint(r.text))),
+    const ranges = jobs.map(({ field, target, lines }) =>
+      writeText(target, lines, field.mode === "notes", replace, web),
     );
-    check(
-      ids.length === written.length &&
-        written.every((f, i) => hashes[i] === f.digest),
-    );
+    if (web && jobs.length) {
+      stage = "W2"; // Read the range returned by Word
+      const bodies = ranges.map((range) => {
+        range.load("text");
+        const body = range.parentBody;
+        body.load("type");
+        return body;
+      });
+      await ctx.sync();
+      const hashes = await Promise.all(ranges.map((r) => fingerprint(r.text)));
+      for (const [i, { field }] of jobs.entries()) {
+        stage = "W3"; // Verify the body type
+        check(
+          bodies[i].type === (field.mode === "notes" ? "Footnote" : "MainDoc"),
+        );
+        stage = "W4"; // Verify inserted text
+        check(hashes[i] === field.digest);
+      }
+    }
+    if (jobs.length) {
+      stage = "W5"; // Create bookmarks
+      ranges.forEach((r, i) => r.insertBookmark(jobs[i].field.id));
+      await ctx.sync();
+      stage = "W6"; // Resolve and validate bookmarks
+      await readBookmarks(
+        ctx,
+        jobs.map((j) => j.field),
+        after,
+      );
+    }
+    // Never register an unusable link that would block all future reviews.
+    // Do not overwrite settings changed by a different pane during the write.
+    stage = "W7"; // Check for concurrent writes
+    await metadata(ctx, before);
+    check(active(), "stale");
+    stage = "W8"; // Persist link metadata and verify it
+    ctx.document.settings.add(setting, after);
+    await ctx.sync();
+    await metadata(ctx, after);
   } catch {
-    throw Error("liveUnconfirmed");
+    // Word may already have inserted text. Do not retry or undo automatically.
+    throw Object.assign(Error("liveUnconfirmed"), { stage });
   }
 }
+
 export function applyLive(host, plan, active = () => true) {
   check(canLink(host), "liveUnsupported");
   check(plan?.changes?.length);
@@ -202,15 +254,10 @@ export function applyLive(host, plan, active = () => true) {
     check(active(), "stale");
     // Only reviewed bookmarked ranges can be replaced. No whole-document
     // HTML, replace-all, selection overwrite, or note recreation.
-    for (const { id, lines } of writes) {
-      const range = ranges[slots.get(id)];
-      range.insertHtml(markup(lines), "Replace").insertBookmark(id);
-    }
-    ctx.document.settings.add(setting, plan.next);
-    await verifyWrites(
-      ctx,
-      plan.next,
-      writes.map((c) => c.id),
-    );
+    const jobs = writes.map(({ id, lines }) => {
+      const i = slots.get(id);
+      return { field: next.fields[i], target: ranges[i], lines };
+    });
+    await writeLinks(ctx, host, plan.raw, plan.next, jobs, true, active);
   });
 }
