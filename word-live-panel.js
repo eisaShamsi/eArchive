@@ -159,14 +159,13 @@ export function initLive({ t, documents, selection }) {
           edited: "liveEdited",
           protected: "liveGuard",
           noteMissing: "liveGuard",
-          noteType: "liveGuard",
         }[error.message] || error.message;
       message.textContent = Object.hasOwn(liveLabels, code)
         ? t(code)
         : Object.hasOwn(refreshLabels, code)
           ? text(code)
           : t("liveUnconfirmed");
-      if (code === "liveUnconfirmed" && /^W[1-8][PETBNFX]?$/.test(error.stage))
+      if (code === "liveUnconfirmed" && /^W[1-8][PETBNX]?$/.test(error.stage))
         message.append(" (" + error.stage + ")");
       if (error.location) {
         const { raw, id, number } = error.location;

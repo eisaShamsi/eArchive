@@ -99,7 +99,9 @@ async function readBookmarks(ctx, fields, raw) {
       "noteMissing",
     );
     const body = collection.items[0].body;
-    body.load("text,type");
+    // Word for the web can label this Body as MainDoc. Require a single
+    // native NoteItem of type Footnote above and its exact text below.
+    body.load("text");
     return body;
   });
   const noteGuards = bodies.map(
@@ -113,13 +115,24 @@ async function readBookmarks(ctx, fields, raw) {
     const body = bodies[i];
     guards[i](f.id, f.mode === "notes" && !body);
     if (!body) return r.text;
-    check(body.type === "Footnote", "noteType");
     noteGuards[i](f.id, true);
     ranges[i] = body;
-    // Word can expose its native reference control character and separator.
-    return body.text.replace(/^\u0002?[ \t]?/u, "").replace(/\r$/, "");
+    return body.text;
   });
   const hashes = await Promise.all(texts.map(fingerprint));
+  // A footnote may include the automatic reference and separator. Only
+  // accept a normalized form when the entire remaining text is identical.
+  for (const [i, body] of bodies.entries()) {
+    if (!body || hashes[i] === fields[i].digest) continue;
+    const content = texts[i]
+      .replace(/^[\u0002\u0001\ufffc]?[ \t\u00a0]?/u, "")
+      .replace(/\r$/, "");
+    const digest = await fingerprint(content);
+    if (digest === fields[i].digest) {
+      texts[i] = content;
+      hashes[i] = digest;
+    }
+  }
   // Some hosts include a paragraph terminator in a bookmark at the end of
   // a paragraph. Never replace that terminator, even when its text matches.
   for (const [i, field] of fields.entries()) {
@@ -290,7 +303,6 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
         edited: err.empty ? "E" : "T",
         liveMissing: "B",
         noteMissing: "N",
-        noteType: "F",
       }[err.message];
       stage += reason || "X";
     }
