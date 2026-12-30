@@ -314,7 +314,7 @@ function card(item) {
       format: v.type,
       source: v.repository,
       reference: v.id,
-      passages: pages.map(({ page, term }) => ({ page, term })),
+      passages: pages,
     }),
   );
   appendEvidence(el, pages[0], 0);

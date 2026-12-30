@@ -1,0 +1,81 @@
+// Editorial notes on the transcribed passages in gulf-pages.json.
+// Keys are archival shelfmarks. Order: ar, en, fr, es, zh.
+export default {
+  "IOR/R/15/4/3": [
+    "تعرض مراسلات أغسطس 1937 مطالب حكام المنطقة بشأن الحدود والجزر. وتقدّر إحدى البرقيات موقع خور المدفق بنحو ميلين جنوب الجزيرة الحمراء.",
+    "August 1937 correspondence records rulers’ territorial and island claims. A telegram places Khaur al Madfaq about two miles south of Jazirat al Hamrah.",
+    "Des courriers d’août 1937 exposent les revendications territoriales des émirs. Un télégramme situe Khaur al Madfaq à deux milles environ au sud de Jazirat al Hamrah.",
+    "Cartas de agosto de 1937 recogen las reivindicaciones territoriales de los emires. Un telegrama sitúa Khaur al Madfaq a unas dos millas al sur de Jazirat al Hamrah.",
+    "1937年8月的往来函电记录了当地统治者对边界和岛屿的主张。一封电报称，Khaur al Madfaq 位于 Jazirat al Hamrah 以南约两英里。",
+  ],
+  "IOR/R/15/1/731(2)": [
+    "يصف الملحق «ج» الحدود التي طالب بها حاكم رأس الخيمة عام 1937 وصولًا إلى خور المدفق. ويعرض الملحق «د» مهام قوة ساحل عُمان في تعليمات عام 1951.",
+    "Appendix C traces the 1937 boundary claimed by the ruler of Ras al Khaimah to Khaur al Madfaq. Appendix D sets out the Trucial Oman Levies’ duties in 1951.",
+    "L’annexe C décrit la limite revendiquée en 1937 par l’émir de Ras al Khaimah jusqu’à Khaur al Madfaq. L’annexe D précise les missions des Trucial Oman Levies en 1951.",
+    "El anexo C traza el límite reclamado en 1937 por el emir de Ras al Khaimah hasta Khaur al Madfaq. El anexo D detalla las tareas de los Trucial Oman Levies en 1951.",
+    "附录C描述了哈伊马角统治者于1937年主张的边界，其中一段延伸至 Khaur al Madfaq。附录D列出1951年对特鲁西尔阿曼部队的职责规定。",
+  ],
+  "IOR/R/15/1/738": [
+    "يقدّر المقتطف المسافة بين رأس الخيمة وخور المدفق بنحو 14 ميلًا، ويضع الخور في اتجاه الغرب المائل إلى الجنوب الغربي.",
+    "The passage places Khaur al Madfaq about 14 miles west-southwest of Ras al Khaimah.",
+    "L’extrait situe Khaur al Madfaq à environ 14 milles à l’ouest-sud-ouest de Ras al Khaimah.",
+    "El pasaje sitúa Khaur al Madfaq a unas 14 millas al oeste-suroeste de Ras al Khaimah.",
+    "摘录将 Khaur al Madfaq 的位置记为哈伊马角西南偏西约14英里处。",
+  ],
+  "FO 371/114648": [
+    "ترد تسمية خور المدفق للمنطقة رقم 28. وتشير مقاطع أخرى إلى الجانب الغربي للخور وإلى المنطقة بينه وبين ند السلي.",
+    "The text identifies Khor Madfaq as Area 28. Other passages mention its western side and the stretch between Ned as Salli and the inlet.",
+    "Le texte désigne Khor Madfaq comme zone 28. D’autres passages évoquent son côté ouest et le secteur entre Ned as Salli et le bras de mer.",
+    "El texto identifica Khor Madfaq como zona 28. Otros pasajes mencionan su lado occidental y la franja entre Ned as Salli y la ensenada.",
+    "文中将 Khor Madfaq 列为第28区。其他片段提到水湾西侧以及 Ned as Salli 与水湾之间的地带。",
+  ],
+  "FO 371/168943": [
+    "يرد خور المدفق في المقتطف بصيغة «Khor Midfaq». ويضع النص ما يعدّه الحد الصحيح عند الخور، على بُعد نصف ميل إضافي باتجاه الغرب.",
+    "The passage uses the spelling “Khor Midfaq” and argues that the boundary lies half a mile farther west, at the inlet.",
+    "L’extrait emploie la graphie « Khor Midfaq » et situe ce qu’il considère comme la vraie limite un demi-mille plus à l’ouest, au bras de mer.",
+    "El pasaje emplea la grafía «Khor Midfaq» y sostiene que el límite se encuentra media milla más al oeste, en la ensenada.",
+    "摘录使用了“Khor Midfaq”这一拼法，并称界线应在更偏西半英里的水湾处。",
+  ],
+  "FCO 8/1609": [
+    "يفيد المقتطف بأن قوة يرد اسمها بالاختصار «TOS» كانت تقيم حاجزًا على الطريق عند خور المدفق.",
+    "The passage reports that a force identified as TOS was setting up a roadblock at Khor Madfaq.",
+    "L’extrait rapporte que la force désignée par le sigle TOS installait un barrage routier à Khor Madfaq.",
+    "El pasaje informa de que la fuerza identificada con las siglas TOS estaba instalando un control de carretera en Khor Madfaq.",
+    "摘录称，文中以 TOS 指代的部队当时正在 Khor Madfaq 设置路障。",
+  ],
+  "FO 1016/918": [
+    "يشير المقتطف إلى اقتراح إقامة حاجز على الطريق عند خور المدفق، ويذكر شرطة أم القيوين في سياق هذا الاقتراح.",
+    "The passage mentions a proposed roadblock at Khor Madfaq and refers to the Umm al Qaiwain police in connection with the proposal.",
+    "L’extrait évoque un projet de barrage routier à Khor Madfaq et mentionne à ce propos la police d’Oumm al Qaïwaïn.",
+    "El pasaje menciona una propuesta de instalar un control de carretera en Khor Madfaq y alude a la policía de Umm al Qaiwain en ese contexto.",
+    "摘录提到在 Khor Madfaq 设置路障的提议，并在此处提及乌姆盖万警方。",
+  ],
+  "FCO 164/90": [
+    "يتتبّع المقتطف مسار خط يمتد غربًا من موضع يرد اسمه بصيغة «Hasat al Banah» حتى يصل إلى خور المدفق.",
+    "The passage traces a line running west from Hasat al Banah to Khaur al Madfaq.",
+    "L’extrait décrit une ligne qui part de Hasat al Banah et se dirige vers l’ouest jusqu’à Khaur al Madfaq.",
+    "El fragmento describe una línea que parte de Hasat al Banah y avanza hacia el oeste hasta Khaur al Madfaq.",
+    "摘录描述了一条从 Hasat al Banah 向西延伸至 Khaur al Madfaq 的线。",
+  ],
+  "FO 371/109817": [
+    "يضع النص خور المدفق على بُعد نحو 14 ميلًا من رأس الخيمة في اتجاه الغرب المائل إلى الجنوب الغربي.",
+    "The excerpt gives the distance and bearing of Khaur al Madfaq from Ras al Khaimah as roughly 14 miles west-southwest.",
+    "Le passage indique qu’à partir de Ras al Khaimah, Khaur al Madfaq se trouve à environ 14 milles en direction de l’ouest-sud-ouest.",
+    "El fragmento indica que Khaur al Madfaq queda a unas 14 millas de Ras al Khaimah en dirección oeste-suroeste.",
+    "摘录记载了从哈伊马角到 Khaur al Madfaq 的距离和方向，约为向西南偏西行14英里。",
+  ],
+  "FO 464/48": [
+    "يصف أحد المقطعين خطًا يمتد غربًا من «Hasat al Banah» إلى خور المدفق. ويقدّر الآخر المسافة بين الخور ورأس الخيمة بنحو 14 ميلًا.",
+    "One passage traces a line west from Hasat al Banah to Khaur al Madfaq. Another places the inlet about 14 miles west-southwest of Ras al Khaimah.",
+    "Un passage décrit une ligne allant de Hasat al Banah vers l’ouest jusqu’à Khaur al Madfaq. Un autre situe le bras de mer à environ 14 milles de Ras al Khaimah.",
+    "Un pasaje traza una línea hacia el oeste desde Hasat al Banah hasta Khaur al Madfaq. Otro sitúa la ensenada a unas 14 millas de Ras al Khaimah.",
+    "一处摘录描述了从 Hasat al Banah 向西延伸至 Khaur al Madfaq 的线。另一处记载该水湾在哈伊马角西南偏西约14英里处。",
+  ],
+  "FO 464/36": [
+    "تصف المقاطع آل بوشامس بأنهم بطن من النعيم. وتذكر شخصًا منهم يسكن السنينة، وتسمّي حمد بن علي بن رحمة أحد شيوخهم.",
+    "The passages describe Al Bu Shamis as a branch of Na’im, mention a member living in Al Sunaynah and name Hamad bin Ali bin Rahma as one of their sheikhs.",
+    "Les extraits présentent les Al Bu Shamis comme une branche des Na’im, citent un membre établi à Al Sunaynah et nomment Hamad bin Ali bin Rahma parmi leurs cheikhs.",
+    "Los pasajes describen a Al Bu Shamis como rama de los Na’im, mencionan a un miembro que vive en Al Sunaynah y citan a Hamad bin Ali bin Rahma entre sus jeques.",
+    "摘录将 Al Bu Shamis 记为 Na’im 的一支，提及一名住在 Al Sunaynah 的成员，并称 Hamad bin Ali bin Rahma 是该支系的首领之一。",
+  ],
+};

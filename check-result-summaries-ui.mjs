@@ -133,6 +133,15 @@ try {
   );
   await page.waitForSelector("#results .card .match");
   await covers("#results .card", "ar");
+  const gulf = page
+    .locator("#results .card")
+    .filter({ hasText: "File 0255 Boundaries" })
+    .first();
+  await gulf.waitFor();
+  assert.match(
+    await gulf.locator(".summaryText").innerText(),
+    /مراسلات أغسطس 1937/,
+  );
   const firstHit = page.locator("#results .card > .match p").first();
   assert.ok(await firstHit.isVisible());
   const evidence = await firstHit.innerText();
@@ -140,6 +149,7 @@ try {
   await covers("#results .card", "en");
   assert.ok(await firstHit.isVisible());
   assert.equal(await firstHit.innerText(), evidence);
+  assert.match(await gulf.locator(".summaryText").innerText(), /August 1937/);
   assert.ok(await page.locator(".seePositions").first().isVisible());
   assert.deepEqual(
     translations,

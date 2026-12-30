@@ -1977,12 +1977,7 @@ const plotDescription =
 function summaryRecord(b) {
   // Page hits already carry the original quotations and their coordinates.
   // Keep these next to the highlighting controls in every interface language.
-  if (b.passages?.length)
-    return {
-      ...b,
-      excerpt: undefined,
-      passages: b.passages.map(({ page, term }) => ({ page, term })),
-    };
+  if (b.passages?.length) return b;
   return b.refs?.some(([, url]) =>
     url.startsWith("https://www.dubaiplus.net/web/ar-AE/s/series/703121448448_"),
   )

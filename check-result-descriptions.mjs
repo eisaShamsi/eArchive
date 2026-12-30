@@ -5,6 +5,8 @@ import { extractOverview } from "./summary-extract.js";
 import { locales } from "./ui-language.js";
 import { normalize } from "./sources.js";
 import { searchPages } from "./gulf-pages.js";
+import gulfBriefs from "./ui-locales/gulf-briefs.js";
+import gulfFiles from "./gulf-pages.json" with { type: "json" };
 import notices from "./ui-locales/summary-notices.js";
 import catalog from "./catalog.json" with { type: "json" };
 
@@ -189,9 +191,40 @@ const boundary = searchPages(["qdl"], ["Khaur al Madfaq"], {}).items.find(
   (r) => r.title === "File 0255 Boundaries",
 );
 assert(boundary);
-for (const locale of locales) {
+for (const [ref, summaries] of Object.entries(gulfBriefs)) {
+  assert(
+    gulfFiles
+      .find((f) => f.reference === ref)
+      ?.pages.some((p) => p.text || p.quote),
+  );
+  assert.equal(summaries.length, locales.length);
+  assert(summaries.every((s) => s.trim() && s.length <= 185));
+}
+const results = searchPages(
+  ["agda", "qdl"],
+  ["Khaur al Madfaq", "Khor Madfaq", "Khor al Madfaq", "Khor Midfaq"],
+  {},
+).items;
+assert.equal(results.length, 10);
+for (const [index, locale] of locales.entries()) {
+  for (const result of results) {
+    for (const compact of [true, false]) {
+      const summary = describeResult(result, locale, compact);
+      assert.equal(summary.kind, "editorial");
+      assert.equal(summary.text, gulfBriefs[result.author][index]);
+      assert(!summary.pending);
+    }
+    assert(!result.summary);
+  }
+  // A shelfmark at a different archive is never evidence for this brief.
   const match = describeResult(
-    { ...boundary, fullTextQuery: "A different alias" },
+    {
+      ...boundary,
+      refs: [["another archive", "https://www.qdl.qa.example.org/"]],
+      fullTextQuery: "A different alias",
+      excerpt: "",
+      passages: boundary.passages.map(({ page, term }) => ({ page, term })),
+    },
     locale,
     true,
   );
@@ -210,6 +243,34 @@ for (const locale of locales) {
   assert(!unknown.text.includes("Inferred"));
   assert.match(unknown.text, /2.*1.*2/);
 }
+const first = "The original passage describes the port in detail.";
+const other = "The second section describes trade between the islands.";
+const pageHits = {
+  ...archive,
+  excerpt: first,
+  passages: [
+    { page: 1, excerpt: first },
+    { page: 2, excerpt: other },
+  ],
+};
+assert.equal(describeResult(pageHits, "en", true).text, other);
+assert.equal(describeResult(pageHits, "en").text, first);
+assert.equal(
+  describeResult(
+    { ...pageHits, passages: pageHits.passages.slice(0, 1) },
+    "en",
+    true,
+  ).kind,
+  "matches",
+);
+assert.equal(
+  describeResult(pageHits, "ar").pending.input.publicSummary,
+  undefined,
+);
+assert.equal(
+  describeResult({ ...pageHits, subjects: ["الملاحة"] }, "ar", true).kind,
+  "catalogue",
+);
 const repeated = "Word ".repeat(200);
 assert(extractOverview(repeated, {}, "en").length <= 480);
 assert(shorten("a".repeat(183) + "🧭abc", 185).isWellFormed());

@@ -6,6 +6,7 @@ import {
 } from "./result-description.js";
 import { extractOverview } from "./summary-extract.js";
 import editorial from "./ui-locales/summaries.js";
+import gulfBriefs from "./ui-locales/gulf-briefs.js";
 import notices from "./ui-locales/summary-notices.js";
 import genealogy, {
   arabicDescriptions,
@@ -398,14 +399,50 @@ const isText = (text) =>
 
 // Excerpts are direct quotations of existing evidence. Do not send them to
 // online translation services. Prefer a passage in the requested language.
-function passage(record, locale) {
+function passage(record, locale, skipVisible = false) {
   const options = [record.excerpt];
   if (Array.isArray(record.passages))
     for (const row of record.passages.slice(0, 8)) options.push(row?.excerpt);
+  const visible = skipVisible
+    ? clean(record.excerpt || record.passages?.[0]?.excerpt)
+    : "";
   const texts = options
     .map(clean)
-    .filter((text) => isText(text) && text !== record.title && !isNotice(text));
+    .filter(
+      (text) =>
+        isText(text) &&
+        text !== visible &&
+        text !== record.title &&
+        !isNotice(text),
+    );
   return texts.find((t) => sameLanguage(t, locale)) || texts[0];
+}
+
+// A shelfmark alone is not unique across collections. Only use these
+// editorial notes for the corresponding archive. Keep them out of search
+// evidence, which must remain attributable to the original provider.
+function archiveBrief(record, locale) {
+  const id = record.reference || record.author;
+  if (
+    record.format !== "records" ||
+    typeof id !== "string" ||
+    !Object.hasOwn(gulfBriefs, id)
+  )
+    return;
+  const origin = id.startsWith("IOR/")
+    ? "https://www.qdl.qa/"
+    : "https://agda.ae/";
+  if (
+    record.gulf !== true &&
+    !(
+      Array.isArray(record.refs) &&
+      record.refs.some(
+        (row) => typeof row?.[1] === "string" && row[1].startsWith(origin),
+      )
+    )
+  )
+    return;
+  return gulfBriefs[id][locales.indexOf(locale)];
 }
 
 function overview(text, kind, record, locale, compact) {
@@ -442,8 +479,14 @@ export function describeResult(record, locale, compact = false) {
     : preserved && (localSummary({ summary: preserved }, locale) || preserved);
   const available = !advisory && text && text !== record.title;
   const matches = indexedOverview(record.passages, locale);
-  if (matches && !available) return { kind: "matches", text: matches, note };
-  const source = available ? text : passage(record, locale);
+  if (!available) {
+    const brief = archiveBrief(record, locale);
+    if (brief)
+      return { ...overview(brief, "editorial", record, locale, compact), note };
+  }
+  const source = available
+    ? text
+    : passage(record, locale, compact && !!matches);
   let pending;
   if (source) {
     const kind =
@@ -471,9 +514,8 @@ export function describeResult(record, locale, compact = false) {
     if (local)
       return { ...overview(local, kind, record, locale, compact), note };
     if (!compact) pending = { kind, input };
-    if (matches) return { kind: "matches", text: matches, note, pending };
     if (available && !extract) {
-      const quote = passage(record, locale);
+      const quote = passage(record, locale, compact && !!matches);
       if (quote && sameLanguage(quote, locale))
         return {
           kind: "excerpt",
@@ -483,6 +525,8 @@ export function describeResult(record, locale, compact = false) {
         };
     }
   }
+  if (matches && !record.subjects?.length)
+    return { kind: "matches", text: matches, note, pending };
   return {
     kind: "catalogue",
     text: catalogueDescription(record, locale, compact),
