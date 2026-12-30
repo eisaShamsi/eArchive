@@ -2647,6 +2647,22 @@
    "shards": 64,
    "updated": "2026-12-30",
    "seconds": 101.18
+  },
+  {
+   "name": "set-331",
+   "source": "newspapers",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-30",
+   "seconds": 77.22
+  },
+  {
+   "name": "set-332",
+   "source": "gazetteofindia",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-30",
+   "seconds": 120.23
   }
  ],
  "sources": {
@@ -3063,18 +3079,18 @@
    "excludedAds": 0
   },
   "newspapers": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsRGlhcmlvUGFsZW50aW5vXzE4ODcxMTIxXzAxNDA2In1d",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IkVsRGlzdHJpdG9Vbml2ZXJzaXRhcmlvX0xlb25fMTkyODAzMDhfMTMyMyJ9XQ==",
    "done": false,
    "total": 3334097,
-   "count": 660000,
+   "count": 700000,
    "updated": "2026-12-30",
    "excludedAds": 0
   },
   "gazetteofindia": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmdhemV0dGUubWFoYXJhc2h0cmEuMjAyMi0wNi0wMi5PcmRpbmFyeV9LT0tBTi1ESVZJU0lPTl9QYXJ0LTEifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImluLmdhemV0dGUub2Rpc2hhLjIwMTgtMDQtMjEuNjQ2In1d",
    "done": false,
    "total": 893144,
-   "count": 690000,
+   "count": 730000,
    "updated": "2026-12-30",
    "excludedAds": 0
   },
@@ -3311,6 +3327,6 @@
    "excludedAds": 0
   }
  },
- "turn": 1838,
- "nextSource": "universallibrary"
+ "turn": 1881,
+ "nextSource": "journals"
 }
