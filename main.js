@@ -1,3 +1,5 @@
+import "./about.css";
+import publisherLogo from "./edevelopment.svg";
 import { resultSummary } from "./result-summary.js";
 import { offerSummaryLookup } from "./lookup-summary.js";
 import { citationButton } from "./citations.js";
@@ -1875,9 +1877,9 @@ async function shareArchive() {
   }
 }
 function guideLinks(lang, title) {
-  return `<section class="aboutGuide" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">
-    <h3>${title}</h3>
-    <div>
+  return `<section class="aboutGuide guide-row" lang="${lang}" translate="no">
+    <strong>${title}</strong>
+    <div class="formats" dir="ltr">
       <a href="./guides/guide.${lang}.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
       <a href="./guides/guide.${lang}.docx" download>Word</a>
       <a href="https://github.com/eisaShamsi/eArchive/blob/main/docs/guide.${lang}.md" target="_blank" rel="noopener noreferrer">Markdown</a>
@@ -1887,20 +1889,34 @@ function guideLinks(lang, title) {
 function about() {
   current = null;
   dialog.setAttribute("aria-labelledby", "aboutTitle");
+  const arabic = document.documentElement.matches(":lang(ar)");
   const { version, build, builtAt } = __EARCHIVE_BUILD__;
   dialog.innerHTML = `<div class="row"><h2 id="aboutTitle">حول التطبيق</h2><button id="close" aria-label="إغلاق">${icon("x")}</button></div>
  <section class="about" id="aboutPanel">
  <h3 class="aboutBrand" dir="rtl" lang="ar" translate="no">${brandMarkup}</h3>
- <div class="aboutCaption" dir="ltr" lang="en">EISA ARCHIVE</div>
- <p class="buildLabel" title="${esc(buildLabel())}">الإصدار <bdi dir="ltr">${esc(version)}</bdi> · البناء <bdi dir="ltr">${esc(build)}</bdi> · <time dir="ltr" datetime="${esc(builtAt)}">${esc(builtAt.slice(0, 10))}</time></p>
- <img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
- <p>طُوِّر في دولة الإمارات العربية المتحدة بواسطة <b>عيسى بن راشد الحصان الشامسي</b>
- <a dir="ltr" href="mailto:eisa.alshamsi@gmail.com">eisa.alshamsi@gmail.com</a></p>
- <a class="appAddress" dir="ltr" href="${appURL}" target="_blank" rel="noopener noreferrer">earchive.ae</a>
- <button id="shareArchive" type="button">مشاركة رابط أرشيف عيسى</button>
+ <a class="publisher" translate="no" href="https://edevelopment.ae/" target="_blank" rel="noopener">
+   <img src="${publisherLogo}" alt="">
+   <span>${arabic ? "أحد تطبيقات عيسى للتطوير · eDevelopment" : "An app by eDevelopment · عيسى للتطوير"}</span>
+   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+ </a>
+ <details class="buildLabel" title="${esc(buildLabel())}">
+   <summary>الإصدار <bdi dir="ltr">${esc(version)}</bdi> · ${arabic ? "تفاصيل الإصدار" : "Details"}</summary>
+   البناء <bdi dir="ltr">${esc(build)}</bdi> · <time dir="ltr" datetime="${esc(builtAt)}">${esc(builtAt.slice(0, 10))}</time>
+ </details>
+ <div class="actions">
+   <button id="shareArchive" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 10.5l6-4M9 13.5l6 4"/></svg>مشاركة رابط أرشيف عيسى</button>
+   <a dir="ltr" href="${appURL}" target="_blank" rel="noopener noreferrer">earchive.ae</a>
+ </div>
  <div id="shareFeedback" role="status"></div>
- ${guideLinks("ar", "دليل المستخدم بالعربية")}
- ${guideLinks("en", "English user guide")}
+ <h3 class="guide-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>${arabic ? "دليل المستخدم" : "User guide"}</h3>
+ ${guideLinks("ar", "العربية")}
+ ${guideLinks("en", "English")}
+ <div class="credits">
+   <div class="origin"><img class="uae" src="./uae.png" width="108" height="54" alt="علم دولة الإمارات العربية المتحدة" data-darkreader-ignore>
+   ${arabic ? "طُوِّر في دولة الإمارات العربية المتحدة بواسطة" : "Developed in the United Arab Emirates by"}</div>
+   <strong>${arabic ? "عيسى بن راشد الحصان الشامسي" : "Eisa Rashid ALSHAMSI"}</strong>
+   <small><bdi dir="ltr">© 2026 Eisa ALSHAMSI</bdi> · ${arabic ? "جميع الحقوق محفوظة" : "All rights reserved"}</small>
+ </div>
  </section>`;
   $("#shareArchive").onclick = shareArchive;
   icons();
