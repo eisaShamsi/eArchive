@@ -33,9 +33,9 @@ function setup(web) {
       reference: frame(ref),
       body: {
         ...content(),
-        type: "Footnote",
+        type: "MainDoc", // Inconsistent Body.type observed in Word web.
         get text() {
-          return note.text;
+          return "\u0002 " + note.text + "\r";
         },
         getRange(kind = "Content") {
           if (kind !== "Content") throw Error("includes note number");
