@@ -11,6 +11,7 @@ import {
   locateLive,
   readLive,
   applyLive,
+  relinkBibliography,
   forgetMissing,
 } from "./word-live.js";
 
@@ -30,6 +31,7 @@ export function initLive({ t, documents, selection }) {
     combine = el("combine"),
     review = el("liveReview"),
     apply = el("liveApply"),
+    relink = el("liveRelink"),
     forget = el("liveForget");
   for (const [value, label] of Object.entries(names))
     style.add(new Option(label, value));
@@ -55,7 +57,7 @@ export function initLive({ t, documents, selection }) {
   function clear() {
     revision++;
     plan = orphans = undefined;
-    el("liveSave").hidden = forget.hidden = true;
+    el("liveSave").hidden = relink.hidden = forget.hidden = true;
     status.textContent = "";
     list.replaceChildren();
   }
@@ -174,7 +176,10 @@ export function initLive({ t, documents, selection }) {
       }
       if (error.orphans) {
         orphans = error.orphans;
-        status.textContent += " (" + orphans.ids.length + ")";
+        if (orphans.bibliography && orphans.ids.length === 1) {
+          status.textContent = t("liveRelinkHint");
+          relink.hidden = false;
+        } else status.textContent += " (" + orphans.ids.length + ")";
         forget.hidden = false;
       }
     } finally {
@@ -228,6 +233,15 @@ export function initLive({ t, documents, selection }) {
       reset();
       status.textContent =
         t("liveDone") + (aligned ? "" : " " + t("checkAlignment"));
+    });
+  };
+  relink.onclick = () => {
+    if (busy || !orphans?.bibliography || relink.hidden) return;
+    documents.invalidateCurrent();
+    run(status, async (active) => {
+      await relinkBibliography(host, orphans, active);
+      reset();
+      status.textContent = t("liveRelinked");
     });
   };
   forget.onclick = () => {

@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.29.4 · Recovering a bibliography link in Word
+
+If Word loses a single bibliography bookmark on save, place the cursor in its first entry and choose the relink action. The add-in checks every entry against the saved text before restoring the bookmark. The document text stays intact.
+
 ## Version 1.29.3 · Multilingual bibliographies in Word
 
 Arabic inline citations now follow the surrounding Arabic sentence in Word for the web. When Word reports different paragraph separators, the add-in checks the text of each entry within the bibliography before linking or updating it. A manual edit still stops the update.
