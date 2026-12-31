@@ -1,7 +1,12 @@
 // Every proxy is used within the Word.run which created it. Only plain
 // strings and matching data survive between preview and explicit apply.
 import { nativeText } from "./word-direction.js";
-import { alignWordParagraphs, wordHtml, supported } from "./word-adapter.js";
+import {
+  alignWordParagraphs,
+  wordHtml,
+  supported,
+  maxSelection,
+} from "./word-adapter.js";
 import {
   check,
   createField,
@@ -63,6 +68,32 @@ async function scan(ctx, expected) {
   check(data.fields.length, "liveEmpty");
   const { texts, ranges } = await readBookmarks(ctx, data.fields, raw);
   return { raw, texts, ranges, data };
+}
+
+// Word for the web may return different separators for a multi-paragraph
+// Range.text. Recover the actual rows only within the returned range. Never
+// extend a bookmark to include neighbouring text or search the document.
+async function bibliographyContent(ctx, range, digest) {
+  const paragraphs = range.paragraphs;
+  paragraphs.load("items");
+  await ctx.sync();
+  if (!paragraphs.items.length || paragraphs.items.length > maxSelection + 1)
+    return null;
+  const rows = paragraphs.items.map((p) => {
+    const part = p.getRange("Content").intersectWith(range);
+    part.load("text");
+    return part;
+  });
+  await ctx.sync();
+  // An end point at the start of the next paragraph contributes no text.
+  if (rows.length > 1 && rows.at(-1).text === "") rows.pop();
+  if (rows.some((row) => !row.text)) return null;
+  const text = rows.map((row) => row.text).join("\n");
+  if ((await fingerprint(text)) !== digest) return null;
+  return {
+    text,
+    range: rows.length === 1 ? rows[0] : rows[0].expandTo(rows.at(-1)),
+  };
 }
 
 // A visible insertion isn't enough: the same checks must also pass when
@@ -144,6 +175,14 @@ async function readBookmarks(ctx, fields, raw) {
     ranges[i] = inner;
     texts[i] = inner.text;
     hashes[i] = await fingerprint(inner.text);
+  }
+  for (const [i, field] of fields.entries()) {
+    if (hashes[i] === field.digest || field.mode !== "bibliography") continue;
+    const recovered = await bibliographyContent(ctx, ranges[i], field.digest);
+    if (!recovered) continue;
+    texts[i] = recovered.text;
+    ranges[i] = recovered.range;
+    hashes[i] = field.digest;
   }
   const edited = fields.findIndex((f, i) => f.digest !== hashes[i]);
   if (edited !== -1) {
@@ -239,10 +278,11 @@ function writeText(target, lines, field, replace, web) {
   }
   const where = replace ? "Replace" : "End";
   if (web) {
-    const text = nativeText(plainLines(lines), field.lang).replaceAll(
-      "\n",
-      "\r",
-    );
+    const text = nativeText(
+      plainLines(lines),
+      field.lang,
+      field.mode,
+    ).replaceAll("\n", "\r");
     return target.insertText(text, where);
   }
   const destination = note && !replace ? target.insertFootnote().body : target;
@@ -277,7 +317,17 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
           bodies[i].type === (field.mode === "notes" ? "Footnote" : "MainDoc"),
         );
         stage = "W4"; // Verify inserted text
-        check(hashes[i] === field.digest);
+        if (hashes[i] === field.digest) continue;
+        check(field.mode === "bibliography");
+        stage = "W4P";
+        const recovered = await bibliographyContent(
+          ctx,
+          ranges[i],
+          field.digest,
+        );
+        stage = "W4T";
+        check(recovered);
+        ranges[i] = recovered.range;
       }
     }
     if (jobs.length) {

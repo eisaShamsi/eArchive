@@ -68,9 +68,18 @@ const make = async (mode, index, value = "") => {
 const original = await make("inline", 1, "25");
 const marked = nativeText(original.text, "en");
 assert.notEqual(marked, original.text);
+assert.equal(
+  nativeText(original.text, "en", "inline"),
+  "\u200f" + marked + "\u200f",
+);
+assert.equal(
+  nativeText("English text", "ar", "inline"),
+  "\u2066English text\u2069",
+);
 for (const [web, text] of [
   [true, original.text],
   [false, marked],
+  [true, nativeText(original.text, "en", "inline")],
 ]) {
   const f = { ...original.f, digest: await fingerprint(text) };
   const snapshot = { web, raw: serialize([f]), texts: [text] };
@@ -87,7 +96,9 @@ for (const [web, text] of [
   assert.match(replacement, /27/);
   assert.equal(
     readLinks(updated.next).fields[0].digest,
-    await fingerprint(web ? nativeText(replacement, "en") : replacement),
+    await fingerprint(
+      web ? nativeText(replacement, "en", "inline") : replacement,
+    ),
   );
 }
 
