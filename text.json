@@ -1248432,6 +1248432,3544 @@
     "eng",
     "dut"
    ]
+  },
+  {
+   "name": "part-711",
+   "volumes": [
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010974151_mpeg21",
+     "De Curaçaosche courant 28-06-1845",
+     "1845",
+     6
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671053_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 02-10-1841",
+     "1841",
+     2
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "birdgods00deka",
+     "Bird gods",
+     "1898",
+     284
+    ],
+    [
+     "journals",
+     "arxiv-0803.2517",
+     "Radio frequency spectroscopy of a strongly imbalanced Feshbach-resonant Fermi gas",
+     "2008",
+     10
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "MittSchutzErganz_7",
+     "Supplement: Mitteilungen aus den deutschen Schutzgebieten. Ergänzungsheft",
+     "1908",
+     204
+    ],
+    [
+     "bplill",
+     "culturaselecciaogonzguti",
+     "Cultura; selección de buenos autores antiguos y modernos",
+     "1916",
+     212
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18840130",
+     "Hong Kong Daily Press 1884-01-30",
+     "1884",
+     4
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0715",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 157, 12 August 1980",
+     "1980",
+     48
+    ],
+    [
+     "journals",
+     "arxiv-0803.2518",
+     "Kerr-Taub-NUT Spacetime with Maxwell and Dilaton Fields",
+     "2008",
+     13
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1841_080",
+     "Gazeta Krakowska. 1841, nr 80",
+     "1841",
+     4
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_PM986_C38_1854",
+     "Catechisme, recueil de prieres et de cantiques à l'usage des sauvages d'Albany, (Baie-d'Hudson)",
+     "1854",
+     104
+    ],
+    [
+     "museumofcomparativezoology",
+     "annualreportnewy121907newy",
+     "Annual report - New York Zoological Society",
+     "1896",
+     154
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1926.03.19e",
+     "朝鮮日報 1926.03.19e",
+     "1926",
+     4
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-92-133",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1992",
+     35
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1100663",
+     "Bhagavathipadikkal Keerikad Road / ഭഗവതിപടിക്കല്‍ കീരിക്കാട് റോഡ്",
+     "1939",
+     2
+    ],
+    [
+     "journals",
+     "arxiv-0803.2519",
+     "Deep optical spectroscopy of extended Lyman alpha emission around three radio-quiet z=4.5 quasars",
+     "2008",
+     7
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20031110-0082-2213",
+     "Parlamento Uruguay Versión Taquigráfica 2213 de 20031110",
+     "2003",
+     21
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19080221",
+     "Diario Oficial Uruguay 1908-02-21",
+     "1908",
+     16
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-10-17.extraordinary-1832766",
+     "Rajasthan Gazette, 2019-10-17, Extraordinary, Part 4 (C)",
+     "2019",
+     1
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20150221",
+     "SARL News Bulletin 2015-02-21",
+     "2015",
+     4
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0030_NDIGCZAS031646_85580403",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.20, Cz.39, № 30 (8 maja 1849)",
+     "1849",
+     6
+    ],
+    [
+     "universityofglasgow",
+     "b21456355",
+     "A systematic and practical description of the spasmodic cholera [electronic resource]",
+     "1831",
+     16
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1944.07.16",
+     "華僑報 (澳門) 1944.07.16",
+     "1944",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19440210",
+     "Delia Times (1944-02-10)",
+     "1944",
+     8
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001938891-328780",
+     "皇清經解續編 二百七種，一千四百三十卷 第331冊",
+     "1888",
+     118
+    ],
+    [
+     "journals",
+     "arxiv-0803.2520",
+     "The Seyfert 1 Galaxy Mrk 335 at a very low flux state: mapping the soft X-ray photoionised gas",
+     "2008",
+     6
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120116_metro_br_metro-campinas",
+     "Metro Brazil - Metro Campinas - 2012-01-16",
+     "2012",
+     16
+    ],
+    [
+     "uconn_libraries",
+     "boysixtyyearsago00hoar",
+     "A boy sixty years ago",
+     "1898",
+     58
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolnhi00inscov",
+     "Abraham Lincoln, his story",
+     "1918",
+     96
+    ],
+    [
+     "journals",
+     "arxiv-0803.2521",
+     "Spatial Structure and Collisionless Electron Heating in Balmer-dominated Shocks",
+     "2008",
+     41
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0521",
+     "FBIS Daily Report: Near East & South Asia, No. 074, 17 April 1990",
+     "1990",
+     48
+    ],
+    [
+     "sindh-library",
+     "san_0417",
+     "ڏاها ڀائر (ٻارن لاءِ ڪهاڻيون)",
+     "2001",
+     41
+    ],
+    [
+     "canadianpamphlets",
+     "flixpoutrdramehi00frch",
+     "Félix Poutré : drame historique en 4 actes",
+     "1871",
+     48
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_15_06_1955",
+     "The Australian Women's Weekly 15-06-1955",
+     "1955",
+     56
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10493.2",
+     "Effects of Lower Oil Prices (IF10493, v2, October 26, 2016)",
+     "2016",
+     3
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1915-09-18_N_885",
+     "Caras y Caretas (Buenos Aires) 885",
+     "1915",
+     86
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-10-31_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1798-10-31, 1 edition",
+     "1798",
+     4
+    ],
+    [
+     "university_of_alberta_archives",
+     "UAA-1974-118-007",
+     "Faculty of Extension Annual Report 1976-1977",
+     "1977",
+     64
+    ],
+    [
+     "YorkUniversity",
+     "encyclopdiedel31laviuoft",
+     "Encyclopédie de la musique et dictionnaire",
+     "1913",
+     1514
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1821_137",
+     "Gazeta Lwowska. 1821, nr 137",
+     "1821",
+     4
+    ],
+    [
+     "bplscarwm",
+     "lettertojohnhanc00bant_4",
+     "Letter to John Hancock, reporting that Continental currency is 25 percent below hard money [manuscript]",
+     "1776",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2522",
+     "Iterated Integrals and higher order automorphic forms",
+     "2008",
+     12
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05743.007.01956",
+     "Diário de Lisboa 1926-06-15: ano 6, n.º 1592",
+     "1926",
+     8
+    ],
+    [
+     "journals",
+     "arxiv-0803.2523",
+     "Optical Albedo Theory of Strongly-Irradiated Giant Planets: The Case of HD 209458b",
+     "2008",
+     6
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.1990-Jun-11.1",
+     "Change In Portfolios: 55/1/1/1990- Cab. dated 11/06/1990",
+     "1990",
+     2
+    ],
+    [
+     "californiastatelibrary",
+     "jour1945cali",
+     "Journal of the ... session of the Senate of the State of California",
+     "1945",
+     2138
+    ],
+    [
+     "japan-times",
+     "japan-times-1902-10-11",
+     "The Japan Times 1902.10.11",
+     "1902",
+     8
+    ],
+    [
+     "journals",
+     "arxiv-0803.2524",
+     "Swift J1753.5-0127: The Black Hole Candidate with the shortest orbital period",
+     "2008",
+     17
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19160302_1792",
+     "Diario de Valencia 1916-03-02",
+     "1916",
+     6
+    ],
+    [
+     "statelibrarypennsylvania",
+     "americanchurchgu00amer",
+     "The American Church Guild, for the Relief of Disabled Clergymen : an account of its organization and explanation of its principles : together with its articles of incorporation, constitution and by-laws",
+     "1873",
+     22
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1926_Bradford_A875",
+     "Bradford",
+     "1926",
+     355
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "il-pungolo-1862-01",
+     "Pungolo (Il) 1862-01",
+     "1862",
+     120
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-AGIATI-991011968369706186",
+     "\"Meravigliosamente un amor mi distringe\" : intorno a Francesca da Rimini di Riccardo Zandonai / a cura di Federica Fortunato e Irene Comisso",
+     "2017",
+     380
+    ],
+    [
+     "nationallibraryofscotland",
+     "celticlyrecollec06whyt",
+     "The Celtic lyre : a collection of Gaelic songs with English translations",
+     "1883",
+     20
+    ],
+    [
+     "indic-manuscripts",
+     "arthasastrakautilyasrimulaganapatishastrit.part1universityoftravancore79",
+     "Arthasastra Kautilya Srimula Ganapati Shastri T. Part 1 University Of Travancore 79",
+     "",
+     404
+    ],
+    [
+     "journals",
+     "arxiv-0803.2525",
+     "Detection of hot gas in the filament connecting the clusters of galaxies Abell 222 and Abell 223",
+     "2008",
+     5
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-3818",
+     "Can newydd, o gyngor i'r ieuenctyd, ddychwelyd fel yr afradlon i dy eu tad..., gan y diweddar Barch. Joseph Harris",
+     "",
+     4
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1936.08.15",
+     "臺灣日日新報 1936.08.15",
+     "1936",
+     7
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-hssl_nasa-narodna-epika_PG1410M3-19476",
+     "Naša narodna epika",
+     "1909",
+     286
+    ],
+    [
+     "duke_libraries",
+     "annalsoftennesse01rams",
+     "The annals of Tennessee,",
+     "1860",
+     808
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257639_mpeg21",
+     "Journal de La Haye 11-04-1845",
+     "1845",
+     4
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2017.202108251011080247",
+     "Gujarat Gazette, 2017, Ordinary, Part -VI",
+     "2017",
+     7
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1868.02.19",
+     "North China Herald 1868.02.19",
+     "1868",
+     10
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "2733489",
+     "Scuola di religione",
+     "1915",
+     32
+    ],
+    [
+     "sciencespo",
+     "sc_0000588913_00000000433372",
+     "Programmes et engagements électoraux : élections générales des 14 et 21 juin 1981 (Tome II)",
+     "1981",
+     647
+    ],
+    [
+     "journals",
+     "arxiv-0803.2526",
+     "Local Fluid Dynamical Entropy from Gravity",
+     "2008",
+     50
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010974152_mpeg21",
+     "De Curaçaosche courant 05-07-1845",
+     "1845",
+     4
+    ],
+    [
+     "colonial-office-gb-publications",
+     "gazette-uganda-1916v9",
+     "The Official Gazette of the Uganda Protectorate 1916 Volume 9",
+     "1917",
+     659
+    ],
+    [
+     "journals",
+     "arxiv-0803.2528",
+     "Electron Correlations in the Low Carrier Density LaFeAsO0.89F0.11 Superconductor (Tc = 28 K)",
+     "2008",
+     13
+    ],
+    [
+     "state_library_mass",
+     "commissionerofb196869mass",
+     "Commissioner of Banks Report, 1968-69",
+     "1970",
+     688
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc_isl_ar-i-falastin_DS1089Q331940-18007",
+     "Arz̤-i Falasṭīn kā mukammal jug̲h̲rāfiyah : ṭabʻī, iqtiṣādī awr tijāratī",
+     "1940",
+     94
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_ealw_yi-lin-zhi-yue-shi-er-zhong_WB50JC6I111896_v6-21203",
+     "Yi lin zhi yue : shi er zhong Vol. 6",
+     "1896",
+     132
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.16023",
+     "Village Directory Of The Presidency Of Bengal, Jalpaiguri Vol. 18 (1885)",
+     "1885",
+     19
+    ],
+    [
+     "lbiarchives",
+     "ringbunddeutschj1330unse",
+     "Ring, Bund deutsch-judischer Jugend Collection",
+     "",
+     144
+    ],
+    [
+     "jcbperu",
+     "mercurioperuanod00cale",
+     "Mercurio peruano de historia, literatura, y noticias públicas que da à luz la Sociedad academica de amantes de Lima. Y en su nombre D. Jacinto Calero y Moreira. -- Tomo I. Enero ... 1791 -- Tomo XII. [1794]",
+     "1791",
+     268
+    ],
+    [
+     "journals",
+     "arxiv-0803.2529",
+     "Estimation of stellar parameters using Monte Carlo Markov Chains",
+     "2008",
+     3
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18840131",
+     "Hong Kong Daily Press 1884-01-31",
+     "1884",
+     4
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-18_202310",
+     "Circular Letter # 25, September 13, 1938",
+     "1938",
+     1
+    ],
+    [
+     "jpn-brochures",
+     "nta-jr-202110-2203_20220325",
+     "NTA JRで行く スーパーチャンス岡山 2021/10 - 22/03",
+     "2021",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1841_081",
+     "Gazeta Krakowska. 1841, nr 81",
+     "1841",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1926.03.19m",
+     "朝鮮日報 1926.03.19m",
+     "1926",
+     2
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671054_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 03-10-1841",
+     "1841",
+     2
+    ],
+    [
+     "journals",
+     "arxiv-0803.2530",
+     "Spherically Symmetric Static Configurations of Uniform Density in Spacetimes with a Non-Zero Cosmological Constant",
+     "2008",
+     11
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20150228",
+     "SARL News Bulletin 2015-02-28",
+     "2015",
+     5
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "FloridaHighways04-1944",
+     "Florida Highways, April 1944",
+     "1944",
+     64
+    ],
+    [
+     "kashijangamwadimath",
+     "Dhjo_lanco-annual-report-2012-2013-english-jangamwadi-book-collection",
+     "Lanco Annual Report 2012 2013 English Jangamwadi Book Collection",
+     "",
+     148
+    ],
+    [
+     "Bali",
+     "gaguritan-puyung-sugih",
+     "Gaguritan Puyung Sugih",
+     "",
+     203
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "discurso-pronunciado-pelo-senador-evandro-carreira-no-senado-federal",
+     "Discurso pronunciado pelo Senador Evandro Carreira no Senado Federal",
+     "1975",
+     11
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1944.07.17",
+     "華僑報 (澳門) 1944.07.17",
+     "1944",
+     4
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18870505",
+     "Victoria Daily Times (1887-05-05)",
+     "1887",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2531",
+     "Classical oscillator with position-dependent mass in a complex domain",
+     "2009",
+     21
+    ],
+    [
+     "kingscollegelondon",
+     "b21299468",
+     "An introduction to the science of botany [electronic resource] : chiefly extracted from the works of Linnaeus, to which are added several new tables and notes and a life of the author",
+     "1810",
+     636
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1831_00196",
+     "Diario de Pernambuco 1831 00196",
+     "1831",
+     4
+    ],
+    [
+     "jcbfrench",
+     "histoiregenerall00lpez_2",
+     "Histoire generalle des Indes Occidentales, et terres neuues, qui iusques à present ont esté descouuertes, : augmentee en ceste cinquiesme edition de la description de la nouuelle Espagne, & de la grande ville de Mexicque, autremen",
+     "1584",
+     1028
+    ],
+    [
+     "landsbokasafn",
+     "Enkortogeenfoldi000209708v0JonReyk",
+     "En kort og eenfoldig Underviisning Om Christendommen",
+     "1733",
+     304
+    ],
+    [
+     "bulac",
+     "HARATCH_1965-09",
+     "Յառաջ = Haratch",
+     "1965",
+     104
+    ],
+    [
+     "smithsonian",
+     "analyticalinsti2agne",
+     "Analytical institutions",
+     "1801",
+     386
+    ],
+    [
+     "journals",
+     "arxiv-0803.2532",
+     "Spitzer Observations of Environmental Effects on Virgo Cluster Galaxies",
+     "2008",
+     13
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_grc",
+     "Die Hervormer: 29 April 1936",
+     "1936",
+     20
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_02_1884",
+     "The Sydney Morning Herald 02-02-1884",
+     "1884",
+     20
+    ],
+    [
+     "YorkUniversity",
+     "essaisdemoraleco01nicouoft",
+     "Essais de morale contenus en divers traite's sur plusieurs devoirs importants",
+     "1713",
+     348
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18721203",
+     "Diario La Prensa 18721203",
+     "1872",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2533",
+     "Optical reference geometry of the Kerr-Newman spacetimes",
+     "2008",
+     28
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-11-01_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1798-11-01, 1 edition",
+     "1798",
+     4
+    ],
+    [
+     "kksu-ramtek-lib",
+     "FzNK_m-3054-kavya-ugam-vichar-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 3054 Kavya Ugam Vichar Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     1379
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0102gove_n8l2",
+     "Government Gazette British Columbia (November 15, 1962)",
+     "1962",
+     36
+    ],
+    [
+     "lshtmlibrary",
+     "b21359210",
+     "The principles of relief [electronic resource]",
+     "1907",
+     512
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1821_138",
+     "Gazeta Lwowska. 1821, nr 138",
+     "1821",
+     4
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0619",
+     "FBIS Daily Report: Latin America, Vol. VI No. 052, 18 March 1981",
+     "1981",
+     47
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "1899therionews40",
+     "The Rio News",
+     "1899",
+     12
+    ],
+    [
+     "journals",
+     "arxiv-0803.2534",
+     "Measurement of the Mass and Width of the W Boson in e+e- Collisions at sqrt{s} = 161 - 209 GeV",
+     "2008",
+     63
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0709",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 002, 5 January 1981",
+     "1981",
+     45
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761119275501",
+     "晚晴詩社雙月刊",
+     "1994",
+     32
+    ],
+    [
+     "johnmkellyrare",
+     "lecielouvertparl00favr",
+     "Le Ciel ouvert par la Confession sincere et La Communion frequente",
+     "1896",
+     476
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05743.007.01957",
+     "Diário de Lisboa 1926-06-16: ano 6, n.º 1593",
+     "1926",
+     8
+    ],
+    [
+     "japan-times",
+     "japan-times-1902-10-12",
+     "The Japan Times 1902.10.12",
+     "1902",
+     8
+    ],
+    [
+     "journals",
+     "arxiv-0803.2535",
+     "Formation of Quantum Shock Waves by Merging and Splitting Bose-Einstein Condensates",
+     "2008",
+     10
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19160303_1793",
+     "Diario de Valencia 1916-03-03",
+     "1916",
+     6
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8FSUP1128RES_P2",
+     "Processus judiciarius Panormitani noviter correctus et emendatus cum multis additionibus in locis opportunis insertis.",
+     "1505",
+     242
+    ],
+    [
+     "kerala-archives",
+     "5-may-1990",
+     "Malankarasabha 1990 May",
+     "",
+     38
+    ],
+    [
+     "jcbindigenous",
+     "voyageenislandee00fran_6",
+     "Voyage en Islande et au Groënland exécuté pendant les années 1835 et 1836 sur la corvette la Recherche",
+     "1838",
+     396
+    ],
+    [
+     "jcbhaiti",
+     "observationssurl7880raim",
+     "Observations sur l'origine et les progrés [sic] du préjugé des colons blancs contre les hommes de couleur; : sur les inconvéniens de le perpétuer; la nécessité, la facilité de le détruire; sur le projet du Comité colonial, etc. Pa",
+     "1791",
+     62
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1892_00125",
+     "Il Popolo Romano 1892 00125",
+     "1892",
+     4
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1936.08.16",
+     "臺灣日日新報 1936.08.16",
+     "1936",
+     7
+    ],
+    [
+     "journals",
+     "arxiv-0803.2536",
+     "Photon capture cones and embedding diagrams of the Ernst spacetime",
+     "2008",
+     12
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "birdguidelandbir00reed",
+     "Bird guide : land birds east of the Rockies from parrots to bluebirds",
+     "1916",
+     248
+    ],
+    [
+     "irishhistory",
+     "speechofwilliams00obri_0",
+     "Speech of William Smith O'Brien ... on the causes of discontent in Ireland, delivered in the House of Commons, on the 4th July, 1843",
+     "1843",
+     56
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010719823_mpeg21",
+     "Amsterdamse courant 25-06-1805",
+     "1805",
+     4
+    ],
+    [
+     "giuseppe-grosso-library",
+     "TO01493688",
+     "Alberghi nella Valle d'Aosta e Canavese",
+     "1932",
+     15
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "MittSchutzErganz_8",
+     "Supplement: Mitteilungen aus den deutschen Schutzgebieten. Ergänzungsheft",
+     "1908",
+     286
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940011001",
+     "North China Daily News - 1940-01-10",
+     "1940",
+     12
+    ],
+    [
+     "journals",
+     "arxiv-0803.2538",
+     "The effects of a kappa-distribution in the heliosheath on the global heliosphere and ENA flux at 1 AU",
+     "2008",
+     27
+    ],
+    [
+     "libraryofvirginia",
+     "beacon1939newp",
+     "Beacon",
+     "1939",
+     64
+    ],
+    [
+     "bplill",
+     "culturaselecciaogutiguti",
+     "Cultura; selección de buenos autores antiguos y modernos",
+     "1916",
+     88
+    ],
+    [
+     "museumofcomparativezoology",
+     "annualreportnewy131908newy",
+     "Annual report - New York Zoological Society",
+     "1896",
+     194
+    ],
+    [
+     "ubclibrary",
+     "defenceofliberty00eshe",
+     "A defence of liberty",
+     "1920",
+     264
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0716",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 158, 13 August 1980",
+     "1980",
+     63
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-92-134",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1992",
+     47
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010974153_mpeg21",
+     "De Curaçaosche courant 12-07-1845",
+     "1845",
+     4
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671055_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 04-10-1841",
+     "1841",
+     2
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_PM986_H67_1860",
+     "Bible and Gospel history in Moose dialect",
+     "1860",
+     100
+    ],
+    [
+     "journals",
+     "arxiv-0803.2539",
+     "Equatorial photon motion in the Kerr-Newman spacetimes with a non-zero cosmological constant",
+     "2008",
+     37
+    ],
+    [
+     "starr",
+     "hogojaechip038800",
+     "Hogojae chip",
+     "",
+     86
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18840202",
+     "Hong Kong Daily Press 1884-02-02",
+     "1884",
+     4
+    ],
+    [
+     "polishpdbooks",
+     "jbc.bj.uj.edu.pl.DIGCZAS001266_1916_002",
+     "Myśl Narodowa. 1916, t. 1, nr 2",
+     "1916",
+     116
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1897-09-11",
+     "Amigoe di Curacao (11 September 1897)",
+     "1897",
+     4
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1100667",
+     "Alleppey - Thanneermukkam Road / ആലപ്പി - തണ്ണീര്‍മുക്കം റോഡ്",
+     "1939",
+     1
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1841_082",
+     "Gazeta Krakowska. 1841, nr 82",
+     "1841",
+     4
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20031111-0210-2222",
+     "Parlamento Uruguay Versión Taquigráfica 2222 de 20031111",
+     "2003",
+     7
+    ],
+    [
+     "journals",
+     "arxiv-0803.2540",
+     "When is Group Cohomology Finitary?",
+     "2008",
+     26
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1926.03.20e",
+     "朝鮮日報 1926.03.20e",
+     "1926",
+     4
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-10-17.extraordinary-1832768",
+     "Rajasthan Gazette, 2019-10-17, Extraordinary, Part 4 (C)",
+     "2019",
+     1
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1894-11-07",
+     "Boletín Oficial de la República Argentina. 1894 1ra sección",
+     "1894",
+     12
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20150307",
+     "SARL News Bulletin 2015-03-08",
+     "2015",
+     4
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19080222",
+     "Diario Oficial Uruguay 1908-02-22",
+     "1908",
+     12
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0030_NDIGCZAS031646_85582747",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.21, Cz.41, № 31 (10 maja 1850)",
+     "1850",
+     6
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1945.08.03",
+     "大眾報 (澳門) 1945.08.03",
+     "1945",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2541",
+     "On Condensates in Strongly Coupled Gauge Theories",
+     "2008",
+     6
+    ],
+    [
+     "jcbportugalbrazil",
+     "euoprinciperegen20port",
+     "Eu o Principe Regente faço saber aos que o presente alvará de regimento virem, : que havendo-me representado o Fyzico Mór do Reino quanto era necessario, e util ao bem do meu real serviço, que se formalizasse hum novo regimento, n",
+     "1810",
+     12
+    ],
+    [
+     "deliatimes",
+     "DET_19440217",
+     "Delia Times (1944-02-17)",
+     "1944",
+     8
+    ],
+    [
+     "ealmucollection",
+     "huixianzhi07unse",
+     "Hui Xian zhi",
+     "1835",
+     216
+    ],
+    [
+     "journals",
+     "arxiv-0803.2542",
+     "Finitary Group Cohomology and Group Actions on Spheres",
+     "2008",
+     6
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0475_d_1322",
+     "sulaksana saramu",
+     "",
+     41
+    ],
+    [
+     "edison-patent",
+     "edisonpatent437422",
+     "Edison Patent 437422",
+     "1885",
+     5
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120116_metro_br_metro-curitiba",
+     "Metro Brazil - Metro Curitiba - 2012-01-16",
+     "2012",
+     16
+    ],
+    [
+     "opallibriantichi",
+     "imageGXIII313aaaTeatroOpal",
+     "Davide (Tancredi Cottone)",
+     "1628",
+     49
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "catalogpricelist00hart",
+     "Catalog and price list, no. 48.",
+     "1946",
+     60
+    ],
+    [
+     "journals",
+     "arxiv-0803.2543",
+     "Quantum key distribution with triggering parametric down conversion sources",
+     "2008",
+     29
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00003595",
+     "Annual report: Provincial Court (Criminal, provincial offences, youth and family division) court statistics",
+     "",
+     50
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_15_06_1960",
+     "The Australian Women's Weekly 15-06-1960",
+     "1960",
+     88
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1915-09-25_N_886",
+     "Caras y Caretas (Buenos Aires) 886",
+     "1915",
+     88
+    ],
+    [
+     "pacifica",
+     "kpfafolio58paci",
+     "KPFA Folio",
+     "1954",
+     8
+    ],
+    [
+     "universityofglasgow",
+     "b21456367",
+     "Practical remarks on the disease called cholera, which now exists on the continent of Europe [electronic resource]",
+     "1831",
+     32
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-11-02_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1798-11-02, 1 edition",
+     "1798",
+     4
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001938891-328781",
+     "皇清經解續編 二百七種，一千四百三十卷 第332冊",
+     "1888",
+     143
+    ],
+    [
+     "journals",
+     "arxiv-0803.2544",
+     "Finitary Group Cohomology and Eilenberg-Mac Lane Spaces",
+     "2008",
+     17
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolnhi00inwash",
+     "Abraham Lincoln, his personal history and public record : speech of Hon. E.B. Washburne, of Illinois : delivered in the U.S. House of Representatives, May 29, 1860",
+     "1860",
+     8
+    ],
+    [
+     "ncsulibraries",
+     "dictionnairedess14cuvi",
+     "Dictionnaire des sciences naturelles, dans lequel on traite méthodiquement des différens êtres de la nature, considérés soit en eux-mêmes, d'après l'état actuel de nos connoissances, soit relativement à l'utilité qu'en peuvent ret",
+     "1816",
+     566
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1821_139",
+     "Gazeta Lwowska. 1821, nr 139",
+     "1821",
+     4
+    ],
+    [
+     "uconn_libraries",
+     "bracebridgehallo1880irvi",
+     "Bracebridge Hall or, The humorists : a medley",
+     "1880",
+     588
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0522",
+     "FBIS Daily Report: Near East & South Asia, No. 075, 18 April 1990",
+     "1990",
+     49
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05743.007.01958",
+     "Diário de Lisboa 1926-06-17: ano 6, n.º 1594",
+     "1926",
+     8
+    ],
+    [
+     "sindh-library",
+     "san_0418",
+     "ڍڳي ۽ گڏھ جي ڳالھ",
+     "2003",
+     38
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10494.2",
+     "Risk Evaluation and Mitigation Strategies (REMS) and Generic Drugs (IF10494, v2, October 31, 2016)",
+     "2016",
+     3
+    ],
+    [
+     "japan-times",
+     "japan-times-1902-10-14",
+     "The Japan Times 1902.10.14",
+     "1902",
+     8
+    ],
+    [
+     "journals",
+     "arxiv-0803.2545",
+     "Possible exotic stringy signatures at the LHC",
+     "2008",
+     4
+    ],
+    [
+     "canadianpamphlets",
+     "florenceminingco00onta",
+     "The Florence Mining Co. v. The Cobalt Lake Mining Company",
+     "1909",
+     28
+    ],
+    [
+     "journals",
+     "arxiv-0803.2546",
+     "Primordial Entropy Production and Lambda-driven Inflation from Quantum Einstein Gravity",
+     "2008",
+     12
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19160304_1794",
+     "Diario de Valencia 1916-03-04",
+     "1916",
+     6
+    ],
+    [
+     "bplscarwm",
+     "lettertojohnhanc00barn",
+     "Letter to John Hancock stating that dinners for the London merchants lobbying for repeal of Stamp Act cost ?1500 [manuscript]",
+     "1766",
+     2
+    ],
+    [
+     "university_of_alberta_archives",
+     "UAA-1974-118-008",
+     "Faculty of Extension Annual Report 1982-1983",
+     "1983",
+     108
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1936.08.17",
+     "臺灣日日新報 1936.08.17",
+     "1936",
+     7
+    ],
+    [
+     "journals",
+     "arxiv-0803.2547",
+     "Fermion evaporation of a black hole off a tense brane",
+     "2008",
+     4
+    ],
+    [
+     "californiastatelibrary",
+     "jour1946cali",
+     "Journal of the ... session of the Senate of the State of California",
+     "1946",
+     772
+    ],
+    [
+     "duke_libraries",
+     "annaormemoirsofw01benn",
+     "Anna; or, Memoirs of a Welch heiress. Interspersed with anecdotes of a nabob",
+     "1786",
+     324
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.1990-Mar-13.1",
+     "Change In Portfolios: 55/1/1/1990- Cab. dated 13/03/1990",
+     "1990",
+     2
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "il-pungolo-1862-02",
+     "Pungolo (Il) 1862-02",
+     "1862",
+     112
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257641_mpeg21",
+     "Journal de La Haye 13-04-1845",
+     "1845",
+     4
+    ],
+    [
+     "statelibrarypennsylvania",
+     "americanchurchmi00unse_0",
+     "The American church missionary register",
+     "1866",
+     64
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940011201",
+     "North China Daily News - 1940-01-12",
+     "1940",
+     12
+    ],
+    [
+     "journals",
+     "arxiv-0803.2548",
+     "Local resolution-limit-free Potts model for community detection",
+     "2010",
+     16
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010974154_mpeg21",
+     "De Curaçaosche courant 16-08-1845",
+     "1845",
+     4
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1926_DescentYiddish_F1139",
+     "DescentYiddish",
+     "1926",
+     1073
+    ],
+    [
+     "indic-manuscripts",
+     "arthasastrakautilyasrimulaganapatishastrit.part1universityoftravancore791990",
+     "Arthasastra Kautilya Srimula Ganapati Shastri T. Part 1 University Of Travancore 79 1990",
+     "",
+     463
+    ],
+    [
+     "nationallibraryofscotland",
+     "celticlyrecollec07whyt",
+     "The Celtic lyre. a collection of Gaelic songs with English translations",
+     "1888",
+     38
+    ],
+    [
+     "journals",
+     "arxiv-0803.2549",
+     "Heteroscedastic controlled calibration model applied to analytical chemistry",
+     "2008",
+     12
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671056_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 05-10-1841",
+     "1841",
+     2
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-hssl_nouvelles-aventures-cheri-bibi_PQ2623E6N71921_v1-51017",
+     "Nouvelles aventures de Chéri-Bibi .. v.1",
+     "1921",
+     234
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-3823",
+     "Can newydd, sef ymddiddan rhwng mab a merch",
+     "",
+     4
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-AGIATI-991012158269706186",
+     "Aufklärung cattolica ed età delle riforme : Giovanni Battista Graser nella cultura europea del Settecento : atti della giornata di studi : Rovereto, 6 maggio 2003 / a cura di Serena Luzzi",
+     "2004",
+     236
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18840204",
+     "Hong Kong Daily Press 1884-02-04",
+     "1884",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2550",
+     "Origin of resonances in the chiral unitary approach",
+     "2008",
+     14
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1841_083",
+     "Gazeta Krakowska. 1841, nr 83",
+     "1841",
+     4
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "2733512",
+     "Opuscolo del conte Mantica",
+     "1894",
+     26
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1926.03.20m",
+     "朝鮮日報 1926.03.20m",
+     "1926",
+     2
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2017.202108271014040582",
+     "Gujarat Gazette, 2017, Extraordinary, Part I-A Extra",
+     "2017",
+     451
+    ],
+    [
+     "colonial-office-gb-publications",
+     "gazette-uganda-1917v10",
+     "The Official Gazette of the Uganda Protectorate 1917 Volume 10",
+     "1918",
+     609
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_ealw_yi-lin-zhi-yue-shi-er-zhong_WB50JC6I111896_v7-21204",
+     "Yi lin zhi yue : shi er zhong Vol. 7",
+     "1896",
+     72
+    ],
+    [
+     "state_library_mass",
+     "commissionerofb197071mass",
+     "Commissioner of Banks Report, 1970-71",
+     "1972",
+     704
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20150314",
+     "SARL News Bulletin 2015-03-15",
+     "2015",
+     4
+    ],
+    [
+     "sciencespo",
+     "sc_0000588914_00000000201595",
+     "Programmes et engagements électoraux : élections générales des 12 et 19 mars 1978 (Tome II)",
+     "1978",
+     699
+    ],
+    [
+     "jcbperu",
+     "mercurioperuanod01cale",
+     "Mercurio peruano de historia, literatura, y noticias públicas que da à luz la Sociedad academica de amantes de Lima. Y en su nombre D. Jacinto Calero y Moreira. -- Tomo I. Enero ... 1791 -- Tomo XII. [1794]",
+     "1791",
+     368
+    ],
+    [
+     "journals",
+     "arxiv-0803.2551",
+     "The hard X-ray spectral evolution in X-ray binaries and its application to constrain the black hole mass of ultraluminous X-ray sources",
+     "2008",
+     18
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.16040",
+     "Report On The Criminal Justice Of British Burma For The Year 1877-1884",
+     "1878",
+     500
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc_isl_arab-ka-irtidad_bp166785n591925-16266",
+     "ʻArab kā irtidād aur uskā bazur-i teg̲h̲ insidād",
+     "1925",
+     48
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1944.07.18",
+     "華僑報 (澳門) 1944.07.18",
+     "1944",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2552",
+     "On the nature of ill-posedness of the forward-backward heat equation",
+     "2008",
+     21
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18870506",
+     "Victoria Daily Times (1887-05-06)",
+     "1887",
+     12
+    ],
+    [
+     "lbiarchives",
+     "robertbonniecohe1318unse",
+     "Robert and Bonnie Cohen Collection.",
+     "",
+     34
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1831_00197",
+     "Diario de Pernambuco 1831 00197",
+     "1831",
+     4
+    ],
+    [
+     "kashijangamwadimath",
+     "dhLc_sri-kashi-vidyapeeth-rajat-jayanti-abhinandan-grantha-hindi-1946-ediotr-by-rajar",
+     "Sri Kashi Vidyapeeth Rajat Jayanti Abhinandan Grantha ( Hindi), 1946, Ediotr By Rajaram Shastri Bhargava Bhushan Press, Benares",
+     "",
+     584
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-18_20231013",
+     "Circular Letter # 76, September 25, 1939",
+     "1939",
+     2
+    ],
+    [
+     "jpn-brochures",
+     "nta-jr-202110-2203_20220325_0731",
+     "NTA せとうち広島デスティネーションキャンペーンアフターキャンペーン JRで行く！瀬戸内スペシャル 2021/10 - 22/03",
+     "2021",
+     24
+    ],
+    [
+     "journals",
+     "arxiv-0803.2553",
+     "Vacuum Boundary Effects",
+     "2008",
+     10
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_02_1885",
+     "The Sydney Morning Herald 02-02-1885",
+     "1885",
+     12
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "FloridaHighways04-1945",
+     "Florida Highways, April 1945",
+     "1945",
+     76
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18721204",
+     "Diario La Prensa 18721204",
+     "1872",
+     4
+    ],
+    [
+     "Bali",
+     "gaguritan-rajapala",
+     "Gaguritan Rajapala",
+     "",
+     57
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "discurso-solemme-de-entraga-de-diploma-aos-guarda-livros-graduados-pela-escola-m",
+     "Discurso proferido Agnello Bittencourt",
+     "1914",
+     17
+    ],
+    [
+     "kingscollegelondon",
+     "b21299493",
+     "An enquiry into the nature, causes, and cure of hydrothorax [electronic resource] : illustrated by interesting cases, and many living examples of the success of the mode of treatment recommended",
+     "1810",
+     552
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-11-03_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1798-11-03, 1 edition",
+     "1798",
+     4
+    ],
+    [
+     "smithsonian",
+     "analyticgeometr00lock",
+     "Analytic geometry, 1897",
+     "1897",
+     48
+    ],
+    [
+     "journals",
+     "arxiv-0803.2554",
+     "Standard-Model Condensates and the Cosmological Constant",
+     "2008",
+     3
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1821_140",
+     "Gazeta Lwowska. 1821, nr 140",
+     "1821",
+     4
+    ],
+    [
+     "landsbokasafn",
+     "Enlidenepistelti000255129v0MagnReyk",
+     "En liden epistel til hvidtölsbrygger Hans Mikkelsen, i Kallundborg",
+     "1852",
+     16
+    ],
+    [
+     "bulac",
+     "HARATCH_1965-10",
+     "Յառաջ = Haratch",
+     "1965",
+     108
+    ],
+    [
+     "jcbfrench",
+     "histoiregenerall00lpez_3",
+     "Histoire generalle des Indes Occidentales et terres neuues, qui iusques à present ont estʹe descouuertes.",
+     "1578",
+     760
+    ],
+    [
+     "journals",
+     "arxiv-0803.2555",
+     "Schwinger Pair Production in dS_2 and AdS_2",
+     "2009",
+     6
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05743.007.01959",
+     "Diário de Lisboa 1926-06-18: ano 6, n.º 1595",
+     "1926",
+     8
+    ],
+    [
+     "japan-times",
+     "japan-times-1902-10-15",
+     "The Japan Times 1902.10.15",
+     "1902",
+     8
+    ],
+    [
+     "YorkUniversity",
+     "essaisdemoraleco02nicouoft",
+     "Essais de morale contenus en divers traite's sur plusieurs devoirs importants",
+     "1713",
+     324
+    ],
+    [
+     "lshtmlibrary",
+     "b21359222",
+     "The public health acts and other sanitary laws & regulations. Specially prepared for the Diploma of public health, [electronic resource]",
+     "1906",
+     188
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_grj",
+     "Die Hervormer: 1 Desember 1962",
+     "",
+     36
+    ],
+    [
+     "kksu-ramtek-lib",
+     "fzPJ_m-2367a-ganga-lahari-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 2367a Ganga Lahari Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     41
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19160305_1795",
+     "Diario de Valencia 1916-03-05",
+     "1916",
+     6
+    ],
+    [
+     "journals",
+     "arxiv-0803.2556",
+     "A new Godunov-type numerical code with a non-linear Riemann solver for equations of relativistic hydrodynamics",
+     "2008",
+     39
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0102gove_o7g3",
+     "Government Gazette British Columbia (June 21, 1962)",
+     "1962",
+     52
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0620",
+     "FBIS Daily Report: Latin America, Vol. VI No. 053, 19 March 1981",
+     "1981",
+     48
+    ],
+    [
+     "johnmkellyrare",
+     "lecodecivilcomme01fran",
+     "Le Code civil commenté dans ses rapports avec la théologie morale : ou, Explication du Code civil, tant pour le for intérieur",
+     "1832",
+     360
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1892_00126",
+     "Il Popolo Romano 1892 00126",
+     "1892",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2557",
+     "Optical imaging beyond the diffraction limit via dark states",
+     "2008",
+     5
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0710",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 003, 6 January 1981",
+     "1981",
+     42
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "1899therionews41",
+     "The Rio News",
+     "1899",
+     12
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761119275527",
+     "晚晴詩社雙月刊",
+     "1999",
+     56
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1936.08.18",
+     "臺灣日日新報 1936.08.18",
+     "1936",
+     7
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010719825_mpeg21",
+     "Amsterdamse courant 29-06-1805",
+     "1805",
+     6
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8GSUP845",
+     "De Paris au soleil de minuit",
+     "1898",
+     332
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo520r-liberados-EMR1-n-2325a2353",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 520r - Carpetas liberados del EMR1 nro 2325 al 2353",
+     "",
+     2555
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1868.03.14",
+     "North China Herald 1868.03.14",
+     "1868",
+     12
+    ],
+    [
+     "journals",
+     "arxiv-0803.2558",
+     "Phase diagram of the three states Potts model with next nearest neighbor interactions on the Bethe lattice",
+     "2008",
+     5
+    ],
+    [
+     "jcbindigenous",
+     "voyageenislandee00fran_7",
+     "Voyage en Islande et au Groënland exécuté pendant les années 1835 et 1836 sur la corvette la Recherche",
+     "1838",
+     216
+    ],
+    [
+     "kerala-archives",
+     "5-may-2022_202504",
+     "Malankarasabha 2022 May",
+     "",
+     44
+    ],
+    [
+     "jcbhaiti",
+     "observationssurq00lemo",
+     "Observations sur quelques epidémies de Saint-Domingue, compliquées de symptômes de la fièvre dite jaune; : présentées et soutenues à la Faculté de Médecine de Paris, le 9 mars 1810,",
+     "1810",
+     24
+    ],
+    [
+     "giuseppe-grosso-library",
+     "TO01493700",
+     "Festeggiandosi il solenne ingresso del m.o illustre reverendo sacerdote don Carlo Mya di Leyni",
+     "1834",
+     24
+    ],
+    [
+     "journals",
+     "arxiv-0803.2559",
+     "Logical Queries over Views: Decidability and Expressiveness",
+     "2008",
+     33
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010974155_mpeg21",
+     "De Curaçaosche courant 23-08-1845",
+     "1845",
+     4
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "MittSchutzErganz_9",
+     "Supplement: Mitteilungen aus den deutschen Schutzgebieten. Ergänzungsheft",
+     "1908",
+     184
+    ],
+    [
+     "irishhistory",
+     "storyofancientir00joyc",
+     "The story of ancient Irish civilisation",
+     "1907",
+     200
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "birdhomesnest00dugm",
+     "Bird homes : the nests, eggs, and breeding habits of the land birds breeding in the eastern United States ; with hints on the rearing and photographing of young birds",
+     "1905",
+     160
+    ],
+    [
+     "bplill",
+     "culturaselecciaohenrguti",
+     "Cultura; selección de buenos autores antiguos y modernos",
+     "1916",
+     108
+    ],
+    [
+     "journals",
+     "arxiv-0803.2560",
+     "Work and energy in inertial and non inertial reference frames",
+     "2008",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1841_084",
+     "Gazeta Krakowska. 1841, nr 84",
+     "1841",
+     4
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18840205",
+     "Hong Kong Daily Press 1884-02-05",
+     "1884",
+     4
+    ],
+    [
+     "museumofcomparativezoology",
+     "annualreportnewy141909newy",
+     "Annual report - New York Zoological Society",
+     "1896",
+     182
+    ],
+    [
+     "libraryofvirginia",
+     "beacon1939newp_0",
+     "Beacon",
+     "1939",
+     72
+    ],
+    [
+     "ubclibrary",
+     "definitionsessay00canb",
+     "Definitions; essays in contemporary criticism",
+     "1922",
+     326
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1926.03.21e",
+     "朝鮮日報 1926.03.21e",
+     "1926",
+     4
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-92-135",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1992",
+     33
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20150321",
+     "SARL News Bulletin 2015-03-22",
+     "2015",
+     4
+    ],
+    [
+     "indigenouslanguagesamericas",
+     "Ayer_PM986_N66_1849",
+     "No. 1 (Wesleyan Methodist) catechism, the Lord's prayer, Ten commandments, and Apostles' creed",
+     "1849",
+     38
+    ],
+    [
+     "journals",
+     "arxiv-0803.2562",
+     "The molecular asymmetric rigid rotor Hamiltonian as an exactly solvable model",
+     "2008",
+     10
+    ],
+    [
+     "starr",
+     "hogojaechip048800",
+     "Hogojae chip",
+     "",
+     96
+    ],
+    [
+     "polishpdbooks",
+     "jbc.bj.uj.edu.pl.DIGCZAS001266_1916_003",
+     "Myśl Narodowa. 1916, t. 1, nr 3",
+     "1916",
+     120
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1945.08.04",
+     "大眾報 (澳門) 1945.08.04",
+     "1945",
+     4
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1897-09-18",
+     "Amigoe di Curacao (18 September 1897)",
+     "1897",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2563",
+     "Multipole as $f$-Electron Spin-Charge Density in Filled Skutterudites",
+     "2008",
+     6
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1100729",
+     "kayenkulam-Muttom Road / കായംകുളം - മുട്ടം റോഡ്",
+     "1940",
+     1
+    ],
+    [
+     "deliatimes",
+     "DET_19440224",
+     "Delia Times (1944-02-24)",
+     "1944",
+     8
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0717",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 159, 14 August 1980",
+     "1980",
+     39
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20031111-0212-2214",
+     "Parlamento Uruguay Versión Taquigráfica 2214 de 20031111",
+     "2003",
+     9
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120116_metro_br_metro-porto-alegre",
+     "Metro Brazil - Metro Porto Alegre - 2012-01-16",
+     "2012",
+     16
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-10-17.extraordinary-1832770",
+     "Rajasthan Gazette, 2019-10-17, Extraordinary, Part 4 (C)",
+     "2019",
+     1
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19080223",
+     "Diario Oficial Uruguay 1908-02-23",
+     "1908",
+     12
+    ],
+    [
+     "journals",
+     "arxiv-0803.2564",
+     "Towards an Extended Microscopic Theory for the Upper fp-shell nuclei",
+     "2008",
+     11
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0030_NDIGCZAS031646_85584020",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.22, Cz.43, № 30 (6 maja 1851)",
+     "1851",
+     8
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_15_06_1966",
+     "The Australian Women's Weekly 15-06-1966",
+     "1966",
+     76
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1915-10-02_N_887",
+     "Caras y Caretas (Buenos Aires) 887",
+     "1915",
+     103
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1894-11-08",
+     "Boletín Oficial de la República Argentina. 1894 1ra sección",
+     "1894",
+     7
+    ],
+    [
+     "jcbportugalbrazil",
+     "euoprinciperegen21port",
+     "Eu o Principe Regente faço saber aos que o presente alvará de regimento virem, : que havendo-me representado o Fyzico Mór do Reino quanto era necessario, e util ao bem do meu real serviço, que se formalizasse hum novo regimento, n",
+     "1810",
+     12
+    ],
+    [
+     "journals",
+     "arxiv-0803.2565",
+     "The Brightest Serendipitous X-ray Sources in ChaMPlane",
+     "2008",
+     4
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-11-05_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1798-11-05, 1 edition",
+     "1798",
+     4
+    ],
+    [
+     "ealmucollection",
+     "huixianzhi08unse",
+     "Hui Xian zhi",
+     "1835",
+     184
+    ],
+    [
+     "telugu-palm-leaf",
+     "tel_b_0477_d_1326",
+     "sulaksana saramu",
+     "",
+     47
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1821_141",
+     "Gazeta Lwowska. 1821, nr 141",
+     "1821",
+     4
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "catalogpricelist00kans",
+     "Catalog and price list bricks : 1904-5.",
+     "1904",
+     144
+    ],
+    [
+     "edison-patent",
+     "edisonpatent437423",
+     "Edison Patent 437423",
+     "1888",
+     2
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05743.007.01960",
+     "Diário de Lisboa 1926-06-19: ano 6, n.º 1596",
+     "1926",
+     8
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00003596",
+     "Annual report: Provincial Court (Criminal, provincial offences, youth and family division) court statistics",
+     "",
+     36
+    ],
+    [
+     "opallibriantichi",
+     "imageGXIII313aaTeatroOpal",
+     "Sisdrach, Misach, Abdenago: Anania, Azaria, Misael (Tancredi Cottone)",
+     "1628",
+     69
+    ],
+    [
+     "japan-times",
+     "japan-times-1902-10-16",
+     "The Japan Times 1902.10.16",
+     "1902",
+     8
+    ],
+    [
+     "pacifica",
+     "kpfafolio59paci",
+     "KPFA Folio",
+     "1954",
+     8
+    ],
+    [
+     "journals",
+     "arxiv-0803.2566",
+     "Convergence properties of fixed-point search with general but equal phase shifts for any iterations",
+     "2008",
+     14
+    ],
+    [
+     "journals",
+     "arxiv-0803.2569",
+     "Precise determination of $B_K$ and light quark masses in quenched domain-wall QCD",
+     "2008",
+     51
+    ],
+    [
+     "ncsulibraries",
+     "dictionnairedess15cuvi",
+     "Dictionnaire des sciences naturelles, dans lequel on traite méthodiquement des différens êtres de la nature, considérés soit en eux-mêmes, d'après l'état actuel de nos connoissances, soit relativement à l'utilité qu'en peuvent ret",
+     "1816",
+     552
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19160306_1796",
+     "Diario de Valencia 1916-03-06",
+     "1916",
+     7
+    ],
+    [
+     "universityofglasgow",
+     "b21456379",
+     "A brief sketch of the most striking, characteristic appearances, during life, and after death, of the continental spasmodic cholera [electronic resource] : with practical remarks upon its treatment",
+     "1831",
+     34
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-001938891-328782",
+     "皇清經解續編 二百七種，一千四百三十卷 第333冊",
+     "1888",
+     99
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolnhi00linc",
+     "Abraham Lincoln : his life, sayings and speeches",
+     "1906",
+     12
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0523",
+     "FBIS Daily Report: Near East & South Asia, No. 076, 19 April 1990",
+     "1990",
+     63
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1936.08.19",
+     "臺灣日日新報 1936.08.19",
+     "1936",
+     7
+    ],
+    [
+     "journals",
+     "arxiv-0803.2570",
+     "Unequal Error Protection: An Information Theoretic Perspective",
+     "2009",
+     45
+    ],
+    [
+     "uconn_libraries",
+     "brachiopodalamel00whit",
+     "Brachiopoda and Lamellibranchiata of the Raritan clays and greensand marls of New Jersey",
+     "1885",
+     444
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "il-pungolo-1862-03",
+     "Pungolo (Il) 1862-03",
+     "1862",
+     124
+    ],
+    [
+     "sindh-library",
+     "san_0419",
+     "روشن تارا گيت (چونڊ ٻاراڻا ٻول)",
+     "2000",
+     22
+    ],
+    [
+     "vriesche-courant-user-uploads",
+     "ddd_010180711_mpeg21",
+     "Vriesche courant 11-01-1811",
+     "1811",
+     4
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10495.10",
+     "Highway and Public Transit Funding Issues (IF10495, v10, March 1, 2021)",
+     "2021",
+     3
+    ],
+    [
+     "canadianpamphlets",
+     "flowerbulbstheir00jasi",
+     "Flower bulbs and their culture",
+     "1910",
+     36
+    ],
+    [
+     "journals",
+     "arxiv-0803.2572",
+     "Strong-coupling superconductivity in layered nickel-based LaO$_{1-x}$F$_x$NiAs",
+     "2008",
+     4
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1874.08.28",
+     "申報 1874.08.28",
+     "1874",
+     4
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010974156_mpeg21",
+     "De Curaçaosche courant 30-08-1845",
+     "1845",
+     4
+    ],
+    [
+     "bplscarwm",
+     "lettertojohnhanc00chur",
+     "Letter to John Hancock, defending his traitorous son, with Latin acrostic praising Hancock [manuscript]",
+     "1778",
+     2
+    ],
+    [
+     "university_of_alberta_archives",
+     "UAA-1974-169-034-001",
+     "Map of The North West Territory of The Province of Canada from Actual Survey",
+     "1923",
+     8
+    ],
+    [
+     "duke_libraries",
+     "annaormemoirsofw02benn",
+     "Anna; or, Memoirs of a Welch heiress. Interspersed with anecdotes of a nabob",
+     "1786",
+     320
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.1990-Nov-06.1",
+     "Change In Portfolios: 55/1/1/1990- Cab. dated 06/11/1990",
+     "1990",
+     2
+    ],
+    [
+     "journals",
+     "arxiv-0803.2573",
+     "Topological Order and Non-Abelian Statistics in Noncentrosymmetric s-Wave Superconductors",
+     "2008",
+     4
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18840206",
+     "Hong Kong Daily Press 1884-02-06",
+     "1884",
+     4
+    ],
+    [
+     "statelibrarypennsylvania",
+     "americanchurchmi00unse_1",
+     "The American church missionary register",
+     "1869",
+     28
+    ],
+    [
+     "journals",
+     "arxiv-0803.2574",
+     "Kelvin Waves of Quantized Vortex Lines in Trapped Bose-Einstein Condensates",
+     "2008",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1841_085",
+     "Gazeta Krakowska. 1841, nr 85",
+     "1841",
+     4
+    ],
+    [
+     "biblio-fbk",
+     "BIBLIOFBK-AGIATI-991012419259706186",
+     "Clemente Rebora nella cultura italiana ed europea : atti del convegno, Rovereto, 3-5 ottobre 1991 / a cura di Giuseppe Beschin, Gualtiero De Santi e Enrico Grandesso ; [scritti di] Fernando Bandini .. [et al.]",
+     "1993",
+     498
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1926.03.21m",
+     "朝鮮日報 1926.03.21m",
+     "1926",
+     2
+    ],
+    [
+     "darwin-online",
+     "darwin-online_1927_Abbott_A876",
+     "Abbott",
+     "1927",
+     42
+    ],
+    [
+     "indic-manuscripts",
+     "arthasastrakautilyasrimulaganapatishastrit.part1universityoftravancore791990_202002",
+     "Arthasastra Kautilya Srimula Ganapati Shastri T. Part 1 University Of Travancore 79 1990",
+     "",
+     463
+    ],
+    [
+     "nationallibraryofscotland",
+     "celticlyrecollec08whyt",
+     "The Celtic lyre : a collection of Gaelic songs with English translations",
+     "1883",
+     28
+    ],
+    [
+     "journals",
+     "arxiv-0803.2575",
+     "Overdensity of X-ray Sources in the Field of Nearby Clusters of Galaxies",
+     "2008",
+     14
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-hssl_nouvelles-aventures-cheri-bibi_PQ2623E6N71921_v2-51020",
+     "Nouvelles aventures de Chéri-Bibi .. v.2",
+     "1921",
+     234
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-3829",
+     "Can newydd, yn gosod allan y ddamwain ddychrynllyd a ddygwyddodd yn gwaith mwyn Blaenafon...1838... : Mesur - \"Bryniau'r Iwerddon\", [gan] Edward Jones",
+     "1838",
+     4
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20150328",
+     "SARL News Bulletin 2015-03-29",
+     "2015",
+     5
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1944.07.19",
+     "華僑報 (澳門) 1944.07.19",
+     "1944",
+     4
+    ],
+    [
+     "journals",
+     "arxiv-0803.2576",
+     "A circle of interacting servers; spontaneous collective behavior in case of large fluctuations",
+     "2008",
+     23
+    ],
+    [
+     "state_library_mass",
+     "commissionersofs1881mass",
+     "Commissioners of savings banks.",
+     "1882",
+     470
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18870507",
+     "Victoria Daily Times (1887-05-07)",
+     "1887",
+     4
+    ],
+    [
+     "californiastatelibrary",
+     "jour19471cali",
+     "Journal of the ... session of the Senate of the State of California",
+     "1947",
+     1848
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "2733524",
+     "Portobuffolè (Treviso) cenni storici",
+     "1927",
+     20
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1831_00198",
+     "Diario de Pernambuco 1831 00198",
+     "1831",
+     6
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2017.202108280932243748",
+     "Gujarat Gazette, 2017, Extraordinary, Part -VI Extra",
+     "2017",
+     469
+    ],
+    [
+     "sciencespo",
+     "sc_0000588914_00000000201608",
+     "Programmes et engagements électoraux : élections générales des 14 et 21 juin 1978 (Tome III)",
+     "1978",
+     762
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_ealw_yi-lin-zhi-yue-shi-er-zhong_WB50JC6I111896_v8-21205",
+     "Yi lin zhi yue : shi er zhong Vol. 8",
+     "1896",
+     92
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc_isl_arabian-nights_kitab-alf-laylah-wa-laylah_PJ7711A521885_v1-2-15548",
+     "Kitāb alf laylah wa-laylah",
+     "1302",
+     650
+    ],
+    [
+     "journals",
+     "arxiv-0803.2577",
+     "On the quartic curvature gravity in the context of FRW cosmology",
+     "2008",
+     8
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_02_1886",
+     "The Sydney Morning Herald 02-02-1886",
+     "1886",
+     16
+    ],
+    [
+     "colonial-office-gb-publications",
+     "gazette-uganda-1918v11",
+     "The Official Gazette of the Uganda Protectorate 1918 Volume 11",
+     "1919",
+     531
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18721205",
+     "Diario La Prensa 18721205",
+     "1872",
+     4
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.16041",
+     "Statistical, Descriptive And Historical Account Of The North-Western Provinces Of India, Azamgarh Vol. 13 Part 1-3 (1883) Part-1 - Azaamgarh, Part-2 - Ghazipur, Part-3 - Ballia",
+     "1883",
+     510
+    ],
+    [
+     "journals",
+     "arxiv-0803.2578",
+     "The maximum number of perfect matchings in graphs with a given degree sequence",
+     "2008",
+     3
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states-philadelphia-daily-advertiser_1798-11-06_1",
+     "Gazette of the United States, & Philadelphia daily advertiser. - 1798-11-06, 1 edition",
+     "1798",
+     4
+    ],
+    [
+     "lbiarchives",
+     "robertfrankfordf1287unse",
+     "Robert Frankford Family Collection.",
+     "",
+     45
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-18_20231020",
+     "Circular Letter # 18, July 2?, 1943",
+     "1943",
+     1
+    ],
+    [
+     "jpn-brochures",
+     "nta-jr-ana-202110-2203",
+     "NTA JR& ANAで行く 食彩高知 2021/10 - 22/03",
+     "2021",
+     16
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1821_143",
+     "Gazeta Lwowska. 1821, nr 143",
+     "1821",
+     4
+    ],
+    [
+     "jcbperu",
+     "mercurioperuanod02cale",
+     "Mercurio peruano de historia, literatura, y noticias públicas que da à luz la Sociedad academica de amantes de Lima. Y en su nombre D. Jacinto Calero y Moreira. -- Tomo I. Enero ... 1791 -- Tomo XII. [1794]",
+     "1791",
+     360
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05743.007.01961",
+     "Diário de Lisboa 1926-06-21: ano 6, n.º 1597",
+     "1926",
+     8
+    ],
+    [
+     "kashijangamwadimath",
+     "dHNF_bharat-me-baibal-vol-1-by-santram-ganga-pustakmala-karyalay-lacknow",
+     "Bharat Me Baibal Vol 1 By Santram Ganga Pustakmala Karyalay, Lacknow",
+     "",
+     528
+    ],
+    [
+     "journals",
+     "arxiv-0803.2579",
+     "Magnetization profile and core level spectroscopy in a multiply quantized vortex of imbalanced Fermi superfluids",
+     "2008",
+     10
+    ],
+    [
+     "Bali",
+     "gaguritan-rama-rena-01-02",
+     "Gaguritan Rama Rena 01 02",
+     "",
+     24
+    ],
+    [
+     "japan-times",
+     "japan-times-1902-10-17",
+     "The Japan Times 1902.10.17",
+     "1902",
+     8
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "FloridaHighways04-1946",
+     "Florida Highways, April 1946",
+     "1946",
+     48
+    ],
+    [
+     "journals",
+     "arxiv-0803.2580",
+     "Gallager error correcting codes for binary asymmetric channels",
+     "2008",
+     35
+    ],
+    [
+     "kingscollegelondon",
+     "b2129950x",
+     "Synopsis morborum. [electronic resource] : A summary view of observations on the principal diseases incident to seamen or soldiers, whether engaged in actual service or retired from it, carefully abridged and digested, from the la",
+     "1810",
+     606
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19160307_1797",
+     "Diario de Valencia 1916-03-07",
+     "1916",
+     6
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "discursos-academicos",
+     "Discursos acadêmicos",
+     "1979",
+     34
+    ],
+    [
+     "smithsonian",
+     "anamiemuzinaigun00omea",
+     "Anamie-muzinaigun wejibuewising wejibuemodjig che abadjitowad",
+     "1895",
+     144
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1892_00127",
+     "Il Popolo Romano 1892 00127",
+     "1892",
+     4
+    ],
+    [
+     "landsbokasafn",
+     "Enlidenlaesebogi000000900v0AaseReyk",
+     "En liden læsebog i Gammel Norsk",
+     "1854",
+     54
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berruti_rollo521-liberados-EMR1-n-2354a2389",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 521 - Carpetas liberados del EMR1 nro 2354 al 2389",
+     "",
+     2587
+    ],
+    [
+     "bulac",
+     "HARATCH_1965-11",
+     "Յառաջ = Haratch",
+     "1965",
+     92
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1936.08.20",
+     "臺灣日日新報 1936.08.20",
+     "1936",
+     7
+    ],
+    [
+     "journals",
+     "arxiv-0803.2581",
+     "Contextuality, decoherence and quantum trajectories",
+     "2009",
+     15
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_gtk",
+     "Die Hervormer: 20 Januarie 1947",
+     "",
+     20
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257642_mpeg21",
+     "Journal de La Haye 14-04-1845",
+     "1845",
+     4
+    ],
+    [
+     "jcbfrench",
+     "histoiregenerall00lpez_4",
+     "Histoire generalle des Indes Occidentales et terres neuues, qui iusques à present ont esté descouuertes.",
+     "1580",
+     762
+    ],
+    [
+     "kksu-ramtek-lib",
+     "fzRZ_m-497-krishna-ashtottara-shatanam-stotra-kavikulguru-kalidas-sanskrit-university-ramtek-collect",
+     "M 497 Krishna Ashtottara Shatanam Stotra Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     10
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940011301",
+     "North China Daily News - 1940-01-13",
+     "1940",
+     14
+    ],
+    [
+     "journals",
+     "arxiv-0803.2582",
+     "Random Vortex-Street Model for a Self-Similar Plane Turbulent Jet",
+     "2008",
+     4
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0102gove_q2r2",
+     "Government Gazette British Columbia (August 02, 1962)",
+     "1962",
+     44
+    ],
+    [
+     "YorkUniversity",
+     "essaissurlalitte00royc",
+     "Essais sur la litterature canadienne. --",
+     "1925",
+     218
+    ],
+    [
+     "de-curacaosche-courant-user-uploads",
+     "ddd_010974157_mpeg21",
+     "De Curaçaosche courant 06-09-1845",
+     "1845",
+     4
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0621",
+     "FBIS Daily Report: Latin America, Vol. VI No. 054, 20 March 1981",
+     "1981",
+     64
+    ],
+    [
+     "johnmkellyrare",
+     "lecodecivilcomme02fran",
+     "Le Code civil commenté dans ses rapports avec la théologie morale : ou, Explication du Code civil, tant pour le for intérieur",
+     "1832",
+     364
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "1899therionews42",
+     "The Rio News",
+     "1899",
+     12
+    ],
+    [
+     "journals",
+     "arxiv-0803.2583",
+     "Positive degree and arithmetic bigness",
+     "2008",
+     20
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671059_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 07-10-1841",
+     "1841",
+     4
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0711",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 004, 7 January 1981",
+     "1981",
+     64
+    ],
+    [
+     "canadahongkonglibrary",
+     "31761119275535",
+     "晚晴詩社雙月刊",
+     "1999",
+     56
+    ],
+    [
+     "lshtmlibrary",
+     "b21359234",
+     "The Public Health (London) Act, 1891 [electronic resource] : with an appendix containing statutes affecting the metropolis",
+     "1910",
+     580
+    ],
+    [
+     "hongkongdaily",
+     "NPDP18840207",
+     "Hong Kong Daily Press 1884-02-07",
+     "1884",
+     4
+    ],
+    [
+     "jcbhaiti",
+     "observationssurs00rall",
+     "Observations sur Saint-Domingue, par Rallier, député d'Ille et Vilaine, membre du Conseil des anciens.",
+     "1797",
+     40
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1841_086",
+     "Gazeta Krakowska. 1841, nr 86",
+     "1841",
+     4
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8GSUP97",
+     "Patagonie. Détroit de Magellan et canaux latéraux",
+     "1879",
+     260
+    ],
+    [
+     "kerala-archives",
+     "5-may-2024_202504",
+     "Bethel Pathrika, May 2024",
+     "",
+     32
+    ],
+    [
+     "journals",
+     "arxiv-0803.2584",
+     "Neutralino relic density from ILC measurements in the CPV MSSM",
+     "2008",
+     24
+    ],
+    [
+     "giuseppe-grosso-library",
+     "TO01493707",
+     "Lo stambecco delle Alpi",
+     "1951",
+     16
+    ],
+    [
+     "jcbindigenous",
+     "voyagefaitparord00saue",
+     "Voyage fait par ordre de l'impératrice de Russie, Catherine II, dans le nord de la Russie asiatique, dans la mer Glaciale, dans la mer d'Anadyr, et sur les côtes de l'Amérique, depuis 1785 jusqu'en 1794, par le commodore Billings;",
+     "1802",
+     420
+    ],
+    [
+     "journals",
+     "arxiv-0803.2585",
+     "Discontinuity of the chemical potential in RDMFT for open-shell systems",
+     "2008",
+     9
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "miyeystnyiyayna00vlad",
+     "Mi︠e︡stnyi︠a︡ narodnyi︠a︡ nazvanii︠a︡ ryb Podkarpatskoĭ Rusi = Lidov́e názvy ryb na Podkarpatské Rusi",
+     "1927",
+     36
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "birdhuntingonwhi00with",
+     "Bird hunting on the White Nile; a naturalist's experiences in the Soudan",
+     "1902",
+     124
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1926.03.22m",
+     "朝鮮日報 1926.03.22m",
+     "1926",
+     4
+    ],
+    [
+     "sarl-news",
+     "sarlnuus_20150404",
+     "SARL News Bulletin 2015-04-05",
+     "2015",
+     4
+    ],
+    [
+     "bplill",
+     "culturaselecciaoothoguti",
+     "Cultura; selección de buenos autores antiguos y modernos",
+     "1916",
+     86
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1945.08.05",
+     "大眾報 (澳門) 1945.08.05",
+     "1945",
+     4
+    ],
+    [
+     "deliatimes",
+     "DET_19440302",
+     "Delia Times (1944-03-02)",
+     "1944",
+     8
+    ],
+    [
+     "libraryofvirginia",
+     "beacon1940boyd",
+     "Beacon",
+     "1940",
+     78
+    ]
+   ],
+   "updated": "2026-12-31",
+   "shards": 128,
+   "languages": [
+    "Dutch",
+    "Dutch",
+    "eng",
+    "English",
+    "ger",
+    "spa",
+    "English",
+    "English",
+    "English",
+    "pol",
+    "cre",
+    "eng",
+    "kor",
+    "English",
+    "English · Malayalam",
+    "English",
+    "spa",
+    "spa",
+    "eng · hin",
+    "Afrikaans",
+    "pol",
+    "eng",
+    "chi",
+    "eng",
+    "chi",
+    "English",
+    "por",
+    "eng",
+    "eng",
+    "English",
+    "English",
+    "Sindhi",
+    "fre",
+    "english",
+    "eng",
+    "spa",
+    "",
+    "eng",
+    "fre",
+    "pol",
+    "eng",
+    "English",
+    "por",
+    "English",
+    "eng",
+    "eng",
+    "eng",
+    "English",
+    "spa",
+    "eng",
+    "eng",
+    "ita",
+    "italian",
+    "gae · eng",
+    "san",
+    "English",
+    "wel",
+    "",
+    "",
+    "eng",
+    "Dutch",
+    "eng · guj",
+    "eng",
+    "ita",
+    "fre",
+    "English",
+    "Dutch",
+    "eng",
+    "English",
+    "eng",
+    "Urdu",
+    "Chinese",
+    "eng",
+    "German · English",
+    "spa",
+    "English",
+    "English",
+    "eng",
+    "jpn",
+    "pol",
+    "kor",
+    "Dutch",
+    "English",
+    "Afrikaans",
+    "English",
+    "",
+    "ban",
+    "por",
+    "chi",
+    "eng",
+    "English",
+    "eng",
+    "por",
+    "frm",
+    "dan",
+    "fre · arm",
+    "eng · ita",
+    "English",
+    "afr",
+    "english",
+    "fre",
+    "spa",
+    "English",
+    "",
+    "",
+    "eng",
+    "eng",
+    "pol",
+    "English",
+    "eng",
+    "English",
+    "English",
+    "chi",
+    "fre",
+    "por",
+    "eng",
+    "English",
+    "spa",
+    "lat",
+    "",
+    "fre · ice · kal",
+    "fre",
+    "ita",
+    "",
+    "English",
+    "eng",
+    "eng",
+    "Dutch",
+    "ita",
+    "ger",
+    "",
+    "English",
+    "eng",
+    "spa",
+    "eng",
+    "eng",
+    "English",
+    "English",
+    "Dutch",
+    "Dutch",
+    "eng",
+    "English",
+    "kor",
+    "English",
+    "pol",
+    "dut",
+    "English · Malayalam",
+    "pol",
+    "spa",
+    "English",
+    "kor",
+    "eng · hin",
+    "spa",
+    "Afrikaans",
+    "spa",
+    "pol",
+    "chi",
+    "English",
+    "por",
+    "eng",
+    "chi",
+    "English",
+    "tel",
+    "English",
+    "por",
+    "ita",
+    "eng",
+    "English",
+    "English",
+    "english",
+    "spa",
+    "eng",
+    "eng",
+    "",
+    "chi",
+    "English",
+    "eng",
+    "fre",
+    "pol",
+    "eng",
+    "English",
+    "por",
+    "Sindhi",
+    "eng",
+    "eng",
+    "English",
+    "eng",
+    "English",
+    "spa",
+    "eng",
+    "eng",
+    "",
+    "English",
+    "eng",
+    "eng",
+    "eng",
+    "ita",
+    "Dutch",
+    "eng",
+    "",
+    "English",
+    "Dutch",
+    "eng",
+    "san",
+    "gae · eng",
+    "English",
+    "Dutch",
+    "French",
+    "wel",
+    "italian",
+    "English",
+    "English",
+    "pol",
+    "ita",
+    "kor",
+    "eng · guj",
+    "eng",
+    "Chinese",
+    "eng",
+    "Afrikaans",
+    "fre",
+    "spa",
+    "English",
+    "eng",
+    "",
+    "chi",
+    "English",
+    "eng",
+    "German · English",
+    "por",
+    "",
+    "eng",
+    "jpn",
+    "English",
+    "english",
+    "English",
+    "spa",
+    "ban",
+    "por",
+    "eng",
+    "",
+    "eng",
+    "English",
+    "pol",
+    "dan",
+    "fre · arm",
+    "frm",
+    "English",
+    "por",
+    "eng",
+    "fre",
+    "eng",
+    "afr",
+    "",
+    "spa",
+    "English",
+    "eng",
+    "English",
+    "fre",
+    "ita",
+    "English",
+    "English",
+    "eng",
+    "chi",
+    "",
+    "Dutch",
+    "fre",
+    "spa",
+    "eng",
+    "English",
+    "fre · ice · kal",
+    "",
+    "fre",
+    "ita",
+    "English",
+    "Dutch",
+    "ger",
+    "eng",
+    "eng",
+    "spa",
+    "English",
+    "pol",
+    "English",
+    "eng",
+    "eng",
+    "eng",
+    "kor",
+    "English",
+    "Afrikaans",
+    "cre",
+    "English",
+    "kor",
+    "pol",
+    "chi",
+    "dut",
+    "English",
+    "English · Malayalam",
+    "eng",
+    "English",
+    "spa",
+    "por",
+    "eng · hin",
+    "spa",
+    "English",
+    "pol",
+    "english",
+    "spa",
+    "spa",
+    "por",
+    "English",
+    "",
+    "chi",
+    "tel",
+    "pol",
+    "eng",
+    "English",
+    "por",
+    "English",
+    "ita",
+    "eng",
+    "eng",
+    "English",
+    "English",
+    "fre",
+    "spa",
+    "eng",
+    "chi",
+    "eng",
+    "English",
+    "",
+    "English",
+    "eng",
+    "ita",
+    "Sindhi",
+    "Dutch",
+    "eng",
+    "eng",
+    "English",
+    "chi",
+    "Dutch",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "English",
+    "English",
+    "eng",
+    "English",
+    "pol",
+    "italian",
+    "kor",
+    "eng",
+    "san",
+    "gae · eng",
+    "English",
+    "French",
+    "wel",
+    "Afrikaans",
+    "chi",
+    "English",
+    "eng",
+    "eng",
+    "eng",
+    "ita",
+    "por",
+    "eng · guj",
+    "fre",
+    "Chinese",
+    "Arabic",
+    "English",
+    "english",
+    "eng",
+    "spa",
+    "eng",
+    "English",
+    "",
+    "German · English",
+    "eng",
+    "jpn",
+    "pol",
+    "spa",
+    "por",
+    "",
+    "English",
+    "ban",
+    "eng",
+    "English",
+    "English",
+    "eng",
+    "spa",
+    "por",
+    "oji",
+    "ita",
+    "ice",
+    "spa",
+    "arm · fre",
+    "",
+    "English",
+    "afr",
+    "Dutch",
+    "frm",
+    "",
+    "",
+    "English",
+    "eng",
+    "fre",
+    "Dutch",
+    "English",
+    "fre",
+    "eng",
+    "English",
+    "Dutch",
+    "English",
+    "chi",
+    "eng",
+    "English",
+    "fre",
+    "pol",
+    "fre",
+    "",
+    "English",
+    "ita",
+    "",
+    "English",
+    "rus",
+    "eng",
+    "kor",
+    "Afrikaans",
+    "spa",
+    "chi",
+    "eng",
+    "eng"
+   ]
+  },
+  {
+   "name": "part-712",
+   "volumes": [
+    [
+     "irishhistory",
+     "storyofireland00sull",
+     "The story of Ireland",
+     "1894",
+     600
+    ],
+    [
+     "journals",
+     "arxiv-0803.2586",
+     "Cumulative distribution function estimation under interval censoring case 1",
+     "2009",
+     24
+    ],
+    [
+     "museumofcomparativezoology",
+     "annualreportnewy151910newy",
+     "Annual report - New York Zoological Society",
+     "1896",
+     170
+    ],
+    [
+     "ubclibrary",
+     "deforestedameric00aher",
+     "Deforested America",
+     "1928",
+     88
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120116_metro_br_metro-rio",
+     "Metro Brazil - Metro Rio de Janeiro - 2012-01-16",
+     "2012",
+     16
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0718",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 160, 15 August 1980",
+     "1980",
+     27
+    ],
+    [
+     "journals",
+     "arxiv-0803.2587",
+     "Categories of Fractions Revisited",
+     "2011",
+     13
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_15_07_1933",
+     "The Australian Women's Weekly 15-07-1933",
+     "1933",
+     44
+    ]
+   ],
+   "updated": "2026-12-31",
+   "shards": 128,
+   "languages": [
+    "eng",
+    "English",
+    "eng",
+    "eng",
+    "por",
+    "English",
+    "English",
+    "english"
+   ]
   }
  ],
  "checked": {
@@ -1268813,7 +1272351,84 @@
   "ion_plans_2010-11_02_local_municipalities_kzn281_mfolozi_kzn281_mfolozi-mbonambi_sdbip_2010_-_11_pdf": 1798722823,
   "ion_plans_2010-11_02_local_municipalities_kzn286_nkandla_kzn286_nkandla_sdbip_scorecard_2010_-11_pdf": 1798722823,
   "ion_plans_2010-11_02_local_municipalities_mp302_albert_luthuli_01_mp302_sdbip_capital_1011_draft_pdf": 1798722823,
-  "ion_plans_2010-11_03_district_municipalities_dc15_o_r_tambo_dc15_o_r_tambo_sdbip_2010_-_11_draft_pdf": 1798722823
+  "ion_plans_2010-11_03_district_municipalities_dc15_o_r_tambo_dc15_o_r_tambo_sdbip_2010_-_11_draft_pdf": 1798722823,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_es_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_eskom_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_fmg_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_inep_municipal_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_mig_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_msig_pdf": 1798723902,
+  "bdrc-W1FEMC032931": 1798723902,
+  "la-difesa-dell-arco-alpino-1861-1940": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_ndpg_6_pdf": 1798723902,
+  "1893-hastings-county-assessment-roll-wollaston": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_ndpg_7_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_ptis_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_rtsi_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_wsos_6_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_total_wsos_7_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2009-10_wc_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_1_ec_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_2_fs_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_3_gt_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_4_kz_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_5_lp_pdf": 1798723902,
+  "archivos-del-terror-de-uruguay_sid-berruti_rollo520-liberados-EMR1-n-2325a2353": 1796153502,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_6_mp_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_7_nc_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_8_nw_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_9_wc_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_rhi_14_april_2010_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_total_mig_2010-11_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_total_msig_14_april_2010_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_total_ptis_14_april_2010_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_total_rbi_13_april_2010_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2010-11_total_rtsi_14_april_2010_pdf": 1798723902,
+  "bdrc-W1FEMC032932": 1798723902,
+  "la-difesa-della-razza-politica-ideologi": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_1_ec_-2011_pdf": 1798723902,
+  "1894-city-of-belleville-assessment-roll-baldwin-ward-alphabetical": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_2_fs___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_3_gt___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_3_inep_mun___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_4_kzn_-_2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_5_lim___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_6_mp___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_7_nc___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_8_nw___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_9_wc___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_final_es___2011_pdf": 1798723902,
+  "mfma_publications_and_media_releases_municipal_payment_schedule_2011-12_summary_per_programme_pdf": 1798723902,
+  "mfma_publications_and_media_releases_new_tender_procedures_for_municipalities_-_5_june_2005_pdf": 1798723902,
+  "ddd_010671057_mpeg21": 1798723902,
+  "mfma_regulations_and_gazettes_1-34283_11-5_natt_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_1-35399_31-5_nattreasp1-p2_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_exemption_from_provisions_of_the_mfma_-_gazette_no_31184_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_exemptions_from_sections_117_16_2_-_gazette_number_27748_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_gov_gaz_32794_-_prov_and_lg_adj_est_-_10_dec_2009_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_gov_gaz_33879_-_prov_and_lg_adj_est_-_15_dec_2010_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_gov_gaz_34880_-_prov_and_lg_adj_est_-_20_dec_2011_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_gov_gazette_33100_-_13_april_2010_-_part_1_of_2_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_gov_gazette_33100_-_13_april_2010_-_part_2_of_2_pdf": 1798723902,
+  "bdrc-W1FEMC032933": 1798723902,
+  "la-difesa-nascosta-del-regno-sabaudo": 1798723902,
+  "mfma_regulations_and_gazettes_gov_gazette_34280_-_10_may_2011_-_part_1_pdf": 1798723902,
+  "1894-city-of-belleville-assessment-roll-baldwin-ward-by-lot": 1798723902,
+  "ddd_010671058_mpeg21": 1798723902,
+  "mfma_regulations_and_gazettes_gov_gazette_34280_-_10_may_2011_-_part_2_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_government_gazette_31708_-_prov_and_lg_adj_est_-_18_dec_2008_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_government_gazette_number_32811_dated_14_december_2009_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_30978_dated_14_april_08_-_2008-09_part1_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_30978_dated_14_april_08_-_2008-09_part2_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_30978_dated_14_april_08_-_2008-09_part3_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_31804_dated_23_january_2009_part1_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_31804_dated_23_january_2009_part2_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_31804_dated_23_january_2009_part3_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_31804_dated_23_january_2009_part4_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_no_32062_dated_27_march_2009_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_govt_gazette_no_32079_dated_31_march_2009_-_act_no_2_of_2008_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_local_govet_-_municipal_finance_management_act_2003-_gazette_26511_pdf": 1798723902,
+  "mfma_regulations_and_gazettes_local_govt_municipal_finance_management_act_-_gazette_26510_pdf": 1798723902
  },
  "libraryQueue": {
   "blocks": {
@@ -1268950,7 +1272565,7 @@
     88
    ],
    "journals": [
-    33,
+    34,
     88
    ],
    "periodicals": [
@@ -1269018,7 +1272633,7 @@
     3
    ],
    "mfmasouthafrica": [
-    5,
+    6,
     8
    ],
    "diarioelsiglomontevideo": [
@@ -1269064,7 +1272679,7 @@
    "set-11/r0": 36,
    "set-9/r1": 36,
    "set-156/r4": 156,
-   "set-160/r0": 1923,
+   "set-160/r0": 2025,
    "set-12/r0": 36,
    "set-10/r1": 27,
    "set-157/r0": 62,
@@ -1269094,7 +1272709,7 @@
    "set-154/r4": 1531,
    "set-31/r0": 197,
    "set-18/r1": 104,
-   "set-154/r5": 1368,
+   "set-154/r5": 1433,
    "set-32/r0": 187,
    "set-154/r6": 1537,
    "set-156/r7": 108,
@@ -1269532,19 +1273147,19 @@
    "set-82/r12": 40,
    "set-233/r0": 36,
    "set-234/r0": 47,
-   "set-188/r0": 80,
    "set-28/r10": 66,
    "set-221/r1": 36,
    "set-82/r13": 36,
-   "set-234/r1": 40
+   "set-234/r1": 40,
+   "set-233/r1": 65
   },
   "rotation": {
    "all": [
-    78,
+    79,
     83
    ],
    "press": [
-    2,
+    3,
     14
    ]
   },
@@ -1269553,13 +1273168,13 @@
    "gazetteofindia": 25,
    "newspapers": 36,
    "library_of_congress": 6,
-   "journals": 41,
+   "journals": 42,
    "toronto": 28,
    "booksbylanguage_italian": 5,
    "europeanlibraries": 23,
    "periodicals": 42,
    "newyorkpubliclibrary": 5,
-   "mfmasouthafrica": 285,
+   "mfmasouthafrica": 286,
    "cornell": 5,
    "biodiversity": 9,
    "arubanewspapers": 33,
@@ -1269568,7 +1273183,7 @@
    "fedlink": 11,
    "americana": 53,
    "booksbylanguage_arabic": 17,
-   "kb-curacaoschecourant": 28,
+   "kb-curacaoschecourant": 29,
    "booksbylanguage_persian": 5,
    "dutchgovernmentdocuments": 14,
    "booksbylanguage_turkish": 5,
@@ -1269598,7 +1273213,7 @@
    "nepal-sanskrit-university": 3,
    "universityofpretorialibraryservices": 3,
    "booksbylanguage_dutch": 4,
-   "turk-solu-user-uploads": 22,
+   "turk-solu-user-uploads": 23,
    "booksbylanguage_polish": 4,
    "diarioelsiglomontevideo": 23,
    "booksbylanguage_vietnamese": 4,
