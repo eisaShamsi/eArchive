@@ -1,8 +1,11 @@
+import { textDirection, nativeText } from "./word-direction.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { SaxesParser } from "saxes";
 import {
   fileProjects,
+  alignWordParagraphs,
+  wordHtml,
   insertAtCursor,
   maxBackup,
   supported,
@@ -90,11 +93,17 @@ await insertAtCursor(host, "notes", lines);
 await insertAtCursor(host, "bibliography", [...lines, [{ text: "Other" }]]);
 const safe = "<i>Dubai &amp; &lt;img src=x&gt;</i><b> ص ٢</b>";
 assert.deepEqual(calls, [
-  ["html", safe, "End"],
+  ["html", '<span dir="ltr">' + safe + "</span>", "End"],
   "sync",
   ["note", "Dubai & <img src=x> ص ٢"],
   "sync",
-  ["html", "<p>" + safe + "</p><p>Other</p>", "End"],
+  [
+    "html",
+    '<p dir="ltr" style="text-align:left">' +
+      safe +
+      '</p><p dir="ltr" style="text-align:left">Other</p>',
+    "End",
+  ],
   "sync",
 ]);
 assert(!supported(undefined));
@@ -105,6 +114,88 @@ const legacy = {
 };
 await assert.rejects(insertAtCursor({ office: legacy, word }, "notes", lines));
 assert.equal(calls.length, 6);
+for (const [text, lang, dir] of [
+  ["١. (القاسمي، 2009، ص ٢٥)", "en", "rtl"],
+  ["[2] Smith, Mary. (2009)", "ar", "ltr"],
+  ["https://example.org/1  سرد الذات", "en", "rtl"],
+  ["doi:10.1000/xyz، سرد الذات", "en", "rtl"],
+  ["١. ISBN 9789948168515", "ar", "ltr"],
+  ["[25]", "ar-AE", "rtl"],
+  ["[25]", "en-US", "ltr"],
+  ["۲۵. پژوهش", "en", "rtl"],
+  ["[3] 研究", "ar", "ltr"],
+  ["(1) מחקר", "en", "rtl"],
+])
+  assert.equal(textDirection(text, lang), dir);
+const url = "https://example.org/books/68";
+const mixed = "سرد الذات (2009)، ٢٥، " + url;
+assert.equal(nativeText("(Smith, 2009)", "ar"), "\u2066(Smith, 2009)\u2069");
+assert.equal(
+  nativeText("رابط " + url + ".", "ar"),
+  "\u2067رابط \u2066" + url + "\u2069.\u2069",
+);
+assert.equal(
+  nativeText(mixed + "\nEnglish entry", "en"),
+  "\u2067سرد الذات (2009)، ٢٥، \u2066" + url + "\u2069\u2069\nEnglish entry",
+);
+assert.match(
+  wordHtml([[{ text: mixed }], [{ text: "Research" }]], "bibliography", "ar"),
+  /^<p dir="rtl" style="text-align:right">.*<\/p><p dir="ltr" style="text-align:left">Research<\/p>$/,
+);
+const items = [
+  { text: "(Smith, 2009) ورد في كتاب", alignment: "Left" },
+  { text: "(Smith, 2009) A reference in English", alignment: "Right" },
+  { text: "كتاب", alignment: "Justified" },
+  { text: "عنوان", alignment: "Centered" },
+  { text: " ", alignment: "Left" },
+];
+let syncs = 0;
+assert.equal(
+  await alignWordParagraphs(
+    {
+      sync: async () => {
+        syncs++;
+      },
+    },
+    [
+      {
+        range: { paragraphs: { load() {}, items } },
+        lang: "ar",
+        inline: "(Smith, 2009)",
+      },
+    ],
+  ),
+  true,
+);
+assert.deepEqual(
+  items.map((i) => i.alignment),
+  ["Right", "Left", "Justified", "Centered", "Left"],
+);
+assert.equal(syncs, 2);
+const main = { text: "الإحالة في حاشية سفلية", alignment: "Left" };
+const note = { text: "\u0002 " + mixed, alignment: "Left" };
+const rangeFor = (p) => ({ paragraphs: { load() {}, items: [p] } });
+const selectionWithNote = {
+  insertFootnote(text) {
+    assert.equal(text, nativeText(mixed, "en"));
+    return { body: rangeFor(note), reference: rangeFor(main) };
+  },
+};
+const staticHost = {
+  office,
+  word: {
+    run: (fn) =>
+      fn({
+        document: { getSelection: () => selectionWithNote },
+        sync: async () => {},
+      }),
+  },
+};
+assert.equal(
+  await insertAtCursor(staticHost, "notes", [[{ text: mixed }]], "en"),
+  true,
+);
+assert.deepEqual([main.alignment, note.alignment], ["Right", "Right"]);
 console.log(
   "Word manifest, project and RIS snapshots, privacy and WordApi adapter passed.",
 );

@@ -1,4 +1,5 @@
 import { strToU8, zipSync } from "fflate";
+import { referenceId, textDirection } from "./word-direction.js";
 
 // Native WordprocessingML: the note numbers are assigned by Word, not baked
 // into the text. All user and catalogue content is escaped into text nodes.
@@ -87,23 +88,49 @@ export function wordText(text) {
       "",
     );
 }
-export function run({ text, italic, bold: strong }) {
-  const props = (strong ? bold : "") + (italic ? "<w:i/><w:iCs/>" : "");
-  const content = escapeText(wordText(text))
+function textRun(text, props) {
+  const content = escapeText(text)
     .replace(/\r\n?|\n/g, '</w:t><w:br/><w:t xml:space="preserve">')
     .replaceAll("\t", '</w:t><w:tab/><w:t xml:space="preserve">');
   return `<w:r>${props ? `<w:rPr>${props}</w:rPr>` : ""}<w:t xml:space="preserve">${content}</w:t></w:r>`;
+}
+
+export function run({ text, italic, bold: strong }, rtl = false) {
+  const props = (strong ? bold : "") + (italic ? "<w:i/><w:iCs/>" : "");
+  const value = wordText(text);
+  if (!rtl) return textRun(value, props);
+  // Keep identifiers as distinct LTR runs. Splitting only after wordText
+  // keeps the text and its digest unchanged for linked documents.
+  let start = 0,
+    result = "";
+  for (const match of value.matchAll(referenceId)) {
+    const from = match.index;
+    if (from > start) result += textRun(value.slice(start, from), props);
+    result += textRun(match[0], props + '<w:rtl w:val="0"/>');
+    start = from + match[0].length;
+  }
+  if (!start || start < value.length)
+    result += textRun(value.slice(start), props);
+  return result;
+}
+
+export function paragraphRuns(runs, lang) {
+  const text = runs.map((r) => r.text).join("");
+  const rtl = textDirection(text, lang) === "rtl";
+  return { rtl, content: runs.map((r) => run(r, rtl)).join("") };
 }
 function mark(ref) {
   return `<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr>${ref}</w:r>`;
 }
 
-export function paragraphProps(style, rtl) {
+export function paragraphProps(style, rtl, legacy = false) {
+  // A logical start indent keeps the first line inside either margin.
+  const edge = legacy ? (rtl ? "right" : "left") : "start";
   const hanging =
-    style === "Bibliography"
-      ? `<w:ind w:${rtl ? "right" : "left"}="360" w:hanging="360"/>`
-      : "";
-  return `<w:pPr><w:pStyle w:val="${style}"/>${rtl ? "<w:bidi/>" : ""}${hanging}</w:pPr>`;
+    style === "Bibliography" ? `<w:ind w:${edge}="360" w:hanging="360"/>` : "";
+  // In a bidi paragraph, logical "start" is the right edge.
+  const align = legacy ? "" : '<w:jc w:val="start"/>';
+  return `<w:pPr><w:pStyle w:val="${style}"/>${rtl ? "<w:bidi/>" : ""}${hanging}${align}</w:pPr>`;
 }
 
 export function citationDocx({
@@ -116,7 +143,7 @@ export function citationDocx({
   bibliographyRich,
   manifest,
 }) {
-  const code = String(lang).split("-")[0],
+  const code = String(lang).split("-")[0].toLowerCase(),
     locale = locales.get(code) || "en-US";
   let controlId = 0;
   const paragraph = (
@@ -125,16 +152,7 @@ export function citationDocx({
     { rich, id, prefix = "", suffix = "" } = {},
   ) => {
     const runs = rich?.length ? rich : [{ text }];
-    // Keep Latin titles, call numbers and URLs readable in Arabic documents.
-    // Word resolves mixed-script runs within the paragraph using Unicode bidi.
-    const letter = runs
-      .map((r) => r.text)
-      .join("")
-      .match(/\p{L}/u)?.[0];
-    const rtl = letter
-      ? /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(letter)
-      : code === "ar";
-    let content = runs.map(run).join("");
+    let { rtl, content } = paragraphRuns(runs, lang);
     // Keep footnote markers and user prose outside the editable ranges.
     if (manifest && id) {
       content = `<w:sdt><w:sdtPr><w:alias w:val="eArchive"/><w:tag w:val="eArchive:1:${id}"/><w:id w:val="${++controlId}"/></w:sdtPr><w:sdtContent>${content}</w:sdtContent></w:sdt>`;
@@ -181,6 +199,10 @@ export function citationDocx({
     ),
   );
   const links = parts.slice(1).map((p) => [p, p + ".xml"]);
+  const separatorProps =
+    textDirection("", lang) === "rtl"
+      ? '<w:pPr><w:bidi/><w:jc w:val="start"/></w:pPr>'
+      : "";
   const custom = {};
   let extra = "";
   if (manifest) {
@@ -218,8 +240,8 @@ export function citationDocx({
       `<w:settings xmlns:w="${word}"><w:footnotePr><w:numFmt w:val="decimal"/><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr></w:settings>`,
     ),
     "word/footnotes.xml": xml(`<w:footnotes xmlns:w="${word}">
-      <w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>
-      <w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>
+      <w:footnote w:type="separator" w:id="-1"><w:p>${separatorProps}<w:r><w:separator/></w:r></w:p></w:footnote>
+      <w:footnote w:type="continuationSeparator" w:id="0"><w:p>${separatorProps}<w:r><w:continuationSeparator/></w:r></w:p></w:footnote>
       ${notes.join("")}</w:footnotes>`),
   });
 }

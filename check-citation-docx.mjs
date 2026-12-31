@@ -87,12 +87,62 @@ assert.equal(doc.find("w:bCs").length, 1);
 assert.equal(notes.find("w:i").length, 1);
 assert.match(
   doc.xml,
-  /<w:pStyle w:val="SourceTitle"\/><w:bidi\/><\/w:pPr>.*?الأيام/,
+  /<w:pStyle w:val="SourceTitle"\/><w:bidi\/><w:jc w:val="start"\/><\/w:pPr>.*?الأيام/,
 );
-assert.match(doc.xml, /<w:pStyle w:val="SourceTitle"\/><\/w:pPr>.*?File 0255/);
+assert.match(
+  doc.xml,
+  /<w:pStyle w:val="SourceTitle"\/><w:jc w:val="start"\/><\/w:pPr>.*?File 0255/,
+);
 assert.equal(
   doc.find("w:pStyle").filter((s) => s["w:val"] === "Bibliography").length,
   3,
+);
+const mixed = read(
+  citationDocx({
+    lang: "ar-AE",
+    headings,
+    entries: [
+      {
+        title: "ISBN 9789948168515 سرد الذات",
+        citation: "[١]",
+        note: "https://example.org/path/ كتاب سرد الذات (2009)، ٢٥",
+      },
+      {
+        title: "English title",
+        citation: "(Smith, 2009)",
+        note: "English footnote",
+      },
+    ],
+    bibliography: ["doi:10.1234/study التخطيط الوطني", "English bibliography"],
+  }),
+);
+const mixedDoc = mixed["word/document.xml"];
+const mixedNotes = mixed["word/footnotes.xml"];
+const paragraphs = (part) => part.xml.match(/<w:p>.*?<\/w:p>/gs);
+const checkDirection = (part, text, rtl) => {
+  const xml = paragraphs(part).find((p) => p.includes(text));
+  assert.ok(xml, text);
+  assert.equal(xml.includes("<w:bidi/>"), rtl, text);
+  assert.ok(xml.includes('<w:jc w:val="start"/>'), text);
+};
+for (const text of ["[١]", "سرد الذات", "التخطيط الوطني"])
+  checkDirection(mixedDoc, text, true);
+for (const text of ["English title", "(Smith, 2009)", "English bibliography"])
+  checkDirection(mixedDoc, text, false);
+checkDirection(mixedNotes, "كتاب سرد الذات", true);
+checkDirection(mixedNotes, "English footnote", false);
+checkDirection(mixedNotes, "<w:separator/>", true);
+assert.match(
+  mixedDoc.xml,
+  /<w:rtl w:val="0"\/><\/w:rPr><w:t[^>]*>ISBN 9789948168515<\/w:t>/,
+);
+assert.match(
+  mixedDoc.xml,
+  /<w:rtl w:val="0"\/><\/w:rPr><w:t[^>]*>doi:10.1234\/study<\/w:t>/,
+);
+assert.match(
+  mixedNotes.xml,
+  /<w:rtl w:val="0"\/><\/w:rPr><w:t[^>]*>https:\/\/example.org\/path\/\u200e<\/w:t>/,
 );
 for (const lang of ["en", "zh-Hans", "es", "fr"]) {
   const extra = read(

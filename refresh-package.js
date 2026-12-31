@@ -3,7 +3,7 @@
 // them (including the Word namespace declarations, comments and media).
 import { SaxesParser } from "saxes";
 import { strToU8, zipSync } from "fflate";
-import { run, paragraphProps } from "./citation-docx.js";
+import { run, paragraphProps, paragraphRuns } from "./citation-docx.js";
 import { check, maxPacked, maxExpanded, readParts } from "./refresh-zip.js";
 
 const w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
@@ -91,7 +91,7 @@ function normalized(markup) {
     .replace(/>[ \t\n\r]+</g, "><")
     .replace(/\s+\/>/g, "/>");
 }
-function directionEdit(source, field, runs) {
+function directionEdit(source, field, rtl) {
   const p = field.paragraph;
   if (
     !p ||
@@ -100,19 +100,20 @@ function directionEdit(source, field, runs) {
     field.before - p.start > 512
   )
     return;
-  const letter = runs
-    .map((r) => r.text)
-    .join("")
-    .match(/\p{L}/u)?.[0];
-  if (!letter) return;
-  const rtl = /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(letter);
   const style = paragraphStyles[field.id.split("-")[0]];
   const before = source.slice(p.start, field.before);
   const after = normalized(source.slice(field.after, p.end));
   const propsEnd = before.indexOf("</w:pPr>");
   if (propsEnd < 0) return;
   const offset = propsEnd + "</w:pPr>".length;
-  if (normalized(before.slice(0, offset)) !== paragraphProps(style, !rtl))
+  // Older eArchive exports did not explicitly specify logical alignment.
+  // Do not overwrite custom indentation, alignment or any other user styling.
+  const current = normalized(before.slice(0, offset));
+  if (
+    current !== paragraphProps(style, !rtl) &&
+    current !== paragraphProps(style, !rtl, true) &&
+    current !== paragraphProps(style, rtl, true)
+  )
     return;
   // The native footnote number and its leading space are never regenerated.
   const marker = '<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr>';
@@ -348,9 +349,10 @@ function packageData(files) {
             runs.every((r) => typeof r?.text === "string"),
         );
         if (!edits.has(field.part)) edits.set(field.part, []);
-        const direction = directionEdit(sources.get(field.part), field, runs);
+        const { rtl, content } = paragraphRuns(runs, nextManifest.lang);
+        const direction = directionEdit(sources.get(field.part), field, rtl);
         if (direction) edits.get(field.part).push(direction);
-        edits.get(field.part).push({ ...field, value: runs.map(run).join("") });
+        edits.get(field.part).push({ ...field, value: content });
       }
       const next = { ...files };
       for (const [part, updates] of edits)

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { nativeText } from "./word-direction.js";
 import { citationRows } from "./citation-rows.js";
 import { createFormatter } from "./citation-engine.js";
 import {
@@ -62,6 +63,34 @@ const make = async (mode, index, value = "") => {
   const f = await createField({ rows, style, lang, mode, index, marks, lines });
   return { f, text: plainLines(lines) };
 };
+// Reopening an existing Arabic citation on another host should not
+// manufacture an edit just to change its directional formatting.
+const original = await make("inline", 1, "25");
+const marked = nativeText(original.text, "en");
+assert.notEqual(marked, original.text);
+for (const [web, text] of [
+  [true, original.text],
+  [false, marked],
+]) {
+  const f = { ...original.f, digest: await fingerprint(text) };
+  const snapshot = { web, raw: serialize([f]), texts: [text] };
+  const same = await planLinks(snapshot, rows, {}, send);
+  assert.equal(same.changes.length, 0);
+  assert.equal(readLinks(same.next).fields[0].digest, f.digest);
+  const updated = await planLinks(
+    snapshot,
+    rows,
+    { marks: { [f.id]: { label: "page", value: "27" } } },
+    send,
+  );
+  const replacement = updated.changes[0].after;
+  assert.match(replacement, /27/);
+  assert.equal(
+    readLinks(updated.next).fields[0].digest,
+    await fingerprint(web ? nativeText(replacement, "en") : replacement),
+  );
+}
+
 const added = await Promise.all([
   make("inline", 1, "25"),
   make("inline", 0, "3"),

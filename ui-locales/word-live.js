@@ -1,4 +1,11 @@
 export const liveLabels = {
+  checkAlignment: [
+    "تعذّر ضبط المحاذاة تلقائيًا. راجع اتجاه الفقرة في Word.",
+    "Could not set alignment automatically. Check the paragraph direction in Word.",
+    "Échec de l’alignement automatique. Vérifiez le sens du paragraphe dans Word.",
+    "No se pudo ajustar la alineación automática. Comprueba la dirección del párrafo en Word.",
+    "无法自动设置对齐方式。请在 Word 中检查段落方向。",
+  ],
   link: [
     "إدراج مرتبط",
     "Insert linked",

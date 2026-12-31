@@ -8,6 +8,7 @@ import {
   LibraryBig,
 } from "lucide";
 import { messages } from "./ui-locales/citations.js";
+import { citationLine } from "./citation-line.js";
 import { citationRows } from "./citation-rows.js";
 
 import {
@@ -77,29 +78,8 @@ function download(name, type, data) {
   setTimeout(() => URL.revokeObjectURL(uri), 30000);
 }
 function line(runs) {
-  const p = node("p", "citeLine");
-  p.dir = "auto";
-  for (const run of runs) {
-    let span = document.createDocumentFragment();
-    // Keep a Latin URL's last slash inside the URL in RTL paragraphs.
-    for (const chunk of run.text.split(/(https?:\/\/[^\s<>،]+)/gu)) {
-      if (!chunk.startsWith("http")) {
-        span.append(chunk);
-        continue;
-      }
-      const url = chunk.replace(/[.,;]+$/u, "");
-      const isolate = node("bdi", "", url);
-      isolate.dir = "ltr";
-      span.append(isolate, chunk.slice(url.length));
-    }
-    for (const key of ["italic", "bold"]) {
-      if (!run[key]) continue;
-      const parent = node(key === "italic" ? "em" : "strong");
-      parent.append(span);
-      span = parent;
-    }
-    p.append(span);
-  }
+  const p = citationLine(runs, language());
+  p.className = "citeLine";
   return p;
 }
 
