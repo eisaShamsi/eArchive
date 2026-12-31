@@ -3375,6 +3375,14 @@
    "shards": 64,
    "updated": "2026-12-31",
    "seconds": 126.43
+  },
+  {
+   "name": "set-422",
+   "source": "journals",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-31",
+   "seconds": 166.74
   }
  ],
  "sources": {
@@ -3807,10 +3815,10 @@
    "excludedAds": 0
   },
   "journals": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImpzdG9yLTEwNjMyMzYifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImpzdG9yLTEzMjY2NTUifV0=",
    "done": false,
    "total": 2342321,
-   "count": 1540000,
+   "count": 1580000,
    "updated": "2026-12-31",
    "excludedAds": 0
   },
@@ -4039,6 +4047,6 @@
    "excludedAds": 0
   }
  },
- "turn": 3623,
- "nextSource": "gazetteofindia"
+ "turn": 3625,
+ "nextSource": "mfmasouthafrica"
 }
