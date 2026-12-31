@@ -35,6 +35,6 @@ CSL v1.0.2 distribution, revision [`f637c83f6267b761513bcc1cb0e95571172e768c`](h
 eArchive uses these libraries for citation processing and document export. Their licenses apply to the corresponding components.
 
 - **[citeproc-js](https://github.com/Juris-M/citeproc-js/tree/73bc1b44bc7d54d0bfec4e070fd27f5efe024ff9)**, published as [citeproc 2.4.63](https://registry.npmjs.org/citeproc/-/citeproc-2.4.63.tgz). Copyright (c) 2009–2019 Frank Bennett. eArchive uses the [Common Public Attribution License 1.0](https://github.com/Juris-M/citeproc-js/blob/73bc1b44bc7d54d0bfec4e070fd27f5efe024ff9/CPAL) option. (c) Frank Bennett · [citeproc-js implements the Citation Style Language](https://citationstyles.org/).
-- **[fflate 0.8.2](https://registry.npmjs.org/fflate/-/fflate-0.8.2.tgz)**. Copyright (c) 2023 Arjun Barrett. MIT License.
+- **[fflate 0.8.3](https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz)**. Copyright (c) 2026 Arjun Barrett. MIT License.
 
 The [distributed notices](../public/citation-licenses.txt) include the original license texts, attribution requirements and links to the unmodified source packages.
