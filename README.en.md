@@ -10,6 +10,10 @@ You can trace a city through a government record, a historical map and a newspap
 
 Explore community news, bookmark items, save searches to run again later and compare prices for different editions of a book. The indexing status page distinguishes catalogue records from files with searchable text.
 
+## Version 1.29.3 · Multilingual bibliographies in Word
+
+Arabic inline citations now follow the surrounding Arabic sentence in Word for the web. When Word reports different paragraph separators, the add-in checks the text of each entry within the bibliography before linking or updating it. A manual edit still stops the update.
+
 ## Version 1.29.2 · Writing direction in Word
 
 Arabic and English references and footnotes follow their own reading directions. The [Word add-in](docs/word.en.md) aligns inline citations with the surrounding prose and isolates links and identifiers in Arabic text. Exported Word files preserve paragraph direction on creation and refresh.

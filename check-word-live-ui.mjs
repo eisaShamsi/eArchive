@@ -18,6 +18,7 @@ function setup(web) {
     notes: 0,
     log: [],
     aligned: [],
+    boundedReads: 0,
     track: "Off",
     protected: false,
   });
@@ -58,15 +59,42 @@ function setup(web) {
       state.selected = item.id;
     },
     get text() {
-      return item?.text || "";
+      // A web range can report concatenated text even though the document
+      // and the bookmark still contain distinct paragraphs.
+      const text = item?.text || "";
+      return web ? text.replaceAll("\r", "") : text;
     },
     get paragraphs() {
+      const range = this;
       const lines = item?.note
         ? ["الإحالة في حاشية سفلية"]
         : (item?.text || "").split(/\r|\v/);
       return {
-        items: lines.map((text) => ({ text, alignment: "Left" })),
-        load() {
+        items: lines.map((text, index) => ({
+          text,
+          alignment: "Left",
+          getRange(kind) {
+            if (kind !== "Content") throw Error("includes paragraph mark");
+            return {
+              intersectWith(boundary) {
+                if (boundary !== range) throw Error("wrong bookmark boundary");
+                state.boundedReads++;
+                return {
+                  text,
+                  index,
+                  load() {},
+                  expandTo(last) {
+                    if (index !== 0 || last.index !== lines.length - 1)
+                      throw Error("partial bibliography");
+                    return range;
+                  },
+                };
+              },
+            };
+          },
+        })),
+        load(properties) {
+          if (!properties?.includes("alignment")) return;
           if (state.fault === "noAlignment") throw Error("format unavailable");
           state.aligned.push(...this.items);
         },
@@ -260,6 +288,9 @@ async function checkWebReopen() {
   await insert("notes");
   await insert("bibliography");
   const saved = await state();
+  const bibliography = Object.values(saved.bookmarks)[2];
+  assert.equal(bibliography.text.split("\r").length, 2);
+  assert(saved.boundedReads >= 4); // insertion and resolved bookmark
   const edges = (state) =>
     state.aligned.filter((x) => x.alignment === "Right").map((x) => x.text);
   assert.equal(edges(saved).length, 4); // citation, note, its main paragraph and one bibliography entry
@@ -285,6 +316,7 @@ async function checkWebReopen() {
   await click("liveApply");
   assert.match(await status(), /Linked fields updated/);
   const applied = await state();
+  assert(applied.boundedReads >= 4);
   assert.equal(applied.notes, 1);
   assert.equal(edges(applied).length, 3);
   assert(edges(applied).every((text) => text.includes("2009")));
@@ -309,6 +341,22 @@ async function checkWebReopen() {
   assert.match(await status(), /up to date/);
 
   assert.equal((await state()).aligned.length, 0); // read-only preview
+  assert((await state()).boundedReads >= 2);
+  // A flattened range must not hide a user edit in the second paragraph.
+  const updated = applied.bookmarks[bibliography.id];
+  await p.evaluate((id) => {
+    const entries = harness.bookmarks[id].text.split("\r");
+    entries[1] = "manual " + entries[1];
+    harness.bookmarks[id].text = entries.join("\r");
+  }, updated.id);
+  await review();
+  assert.match(await status(), /manually/);
+  assert(await p.isHidden("#liveApply"));
+  const edited = await state();
+  assert.match(edited.bookmarks[updated.id].text, /\rmanual /);
+  assert.deepEqual(edited.settings, applied.settings);
+  assert.equal(edited.log.length, 0);
+  await p.evaluate((b) => (harness.bookmarks[b.id] = b), updated);
   // Protect manually edited text and nested content inside the note, even
   // when the main-story bookmark itself is unchanged.
   await p.evaluate(

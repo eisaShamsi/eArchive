@@ -17,7 +17,7 @@ export function textDirection(text, lang = "en") {
 // WordApi's Paragraph.alignment controls the edge, not reading order.
 // For native text (no HTML), isolate each RTL entry and any LTR link
 // inside it. Never extend a directional control into the author's prose.
-export function nativeText(text, lang) {
+export function nativeText(text, lang, mode) {
   const rtlLocale = textDirection("", lang) === "rtl";
   return text
     .split("\n")
@@ -25,7 +25,11 @@ export function nativeText(text, lang) {
       if (!line.trim()) return line;
       if (textDirection(line, lang) !== "rtl")
         return rtlLocale ? "\u2066" + line + "\u2069" : line;
-      return "\u2067" + line.replace(referenceId, "\u2066$&\u2069") + "\u2069";
+      const isolated =
+        "\u2067" + line.replace(referenceId, "\u2066$&\u2069") + "\u2069";
+      // On a default LTR Word paragraph an isolate alone can appear before
+      // the Arabic sentence it follows. Join its edges to the RTL run.
+      return mode === "inline" ? "\u200f" + isolated + "\u200f" : isolated;
     })
     .join("\n");
 }

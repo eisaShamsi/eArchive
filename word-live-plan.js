@@ -141,7 +141,7 @@ export async function createField(
     lang,
     index: mode === "inline" ? index : 0,
     mark: { label: mark.label, value: mark.value },
-    digest: await fingerprint(web ? nativeText(text, lang) : text),
+    digest: await fingerprint(web ? nativeText(text, lang, mode) : text),
   };
 }
 
@@ -244,9 +244,17 @@ export async function planLinks(
     // bookmarked text. Reopening an older file or switching hosts must not
     // trigger a rewrite solely to add/remove Unicode directional isolates.
     const plain = await fingerprint(after);
-    const native = nativeText(after, lang);
+    const native = nativeText(after, lang, mode);
     const directed = native === after ? plain : await fingerprint(native);
-    const changed = f.digest !== plain && f.digest !== directed;
+    // Keep previously linked inline citations valid after adding RTL marks.
+    const changed =
+      f.digest !== plain &&
+      f.digest !== directed &&
+      !(
+        mode === "inline" &&
+        native.startsWith("\u200f") &&
+        f.digest === (await fingerprint(nativeText(after, lang)))
+      );
     const digest = changed
       ? snapshot.web || f.anchor === "reference"
         ? directed
