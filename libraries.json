@@ -3103,6 +3103,14 @@
    "shards": 64,
    "updated": "2026-12-31",
    "seconds": 105.52
+  },
+  {
+   "name": "set-388",
+   "source": "americana",
+   "count": 39999,
+   "shards": 64,
+   "updated": "2026-12-31",
+   "seconds": 177.52
   }
  ],
  "sources": {
@@ -3186,10 +3194,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRpZWRldXRzY2hla2FyaTAwaGVybWdvb2cifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRpemlvbmFyaW9pdGFsaTAxZWx3ZWdvb2cifV0=",
    "done": false,
    "total": 4169776,
-   "count": 1609978,
+   "count": 1649977,
    "updated": "2026-12-31",
    "excludedAds": 0
   },
@@ -3767,6 +3775,6 @@
    "excludedAds": 0
   }
  },
- "turn": 2880,
- "nextSource": "arubanewspapers"
+ "turn": 2917,
+ "nextSource": "universallibrary"
 }
