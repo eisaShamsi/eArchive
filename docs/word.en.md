@@ -49,6 +49,8 @@ This workflow requires WordApi 1.6 or later. Try it on a backup first. Save the 
 
 ![Previewing a restored publication year in three locations using a simulated Word host](images/guide-129/en-live.png)
 
+If a single bibliography bookmark is missing but its text remains, open your project and preview changes. Place the cursor in the first bibliography entry and select the relink action. The add-in checks the saved content and order before restoring the bookmark. Preview changes again to confirm. If the text differs, compare your edits with the saved version before continuing.
+
 The pane stops if linked text was edited manually, a target has comments or nested content, or Track Changes is enabled. Inspect the location and keep your edits. If a bookmark is missing, undo the deletion in Word or forget the missing links. Forgetting missing links leaves the text intact. The limit is 200 linked locations, subject to available space for link data.
 
 Pasted text and earlier static insertions remain independent. For DOCX exports created with **Updatable Word file**, use the separate copy workflow below.

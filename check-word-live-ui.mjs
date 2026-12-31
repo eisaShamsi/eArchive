@@ -83,6 +83,14 @@ function setup(web) {
                   text,
                   index,
                   load() {},
+                  insertText(value, where) {
+                    if (where !== "Replace" || /[\r\n]/.test(value))
+                      throw Error("unsafe paragraph replacement");
+                    lines[index] = value;
+                    item.text = lines.join("\r");
+                    state.log.push([where, "Entry", value]);
+                    return this;
+                  },
                   expandTo(last) {
                     if (index !== 0 || last.index !== lines.length - 1)
                       throw Error("partial bibliography");
@@ -176,6 +184,30 @@ function setup(web) {
     },
     getSelection() {
       return {
+        paragraphs: {
+          getFirst() {
+            const rows = state.relinkText.split("\r");
+            const paragraph = (index) => ({
+              isNullObject: index >= rows.length,
+              load() {},
+              getNextOrNullObject: () => paragraph(index + 1),
+              getRange(kind) {
+                if (kind !== "Content" || index >= rows.length)
+                  throw Error("invalid relink paragraph");
+                return {
+                  ...frame({ text: rows[index] }),
+                  index,
+                  expandTo(last) {
+                    return frame({
+                      text: rows.slice(index, last.index + 1).join("\r"),
+                    });
+                  },
+                };
+              },
+            });
+            return paragraph(0);
+          },
+        },
         getRange(end) {
           if (end !== "End") throw Error("overwrites selection");
           return frame();
@@ -318,6 +350,7 @@ async function checkWebReopen() {
   const applied = await state();
   assert(applied.boundedReads >= 4);
   assert.equal(applied.notes, 1);
+  assert.equal(applied.log.filter((item) => item[1] === "Entry").length, 1);
   assert.equal(edges(applied).length, 3);
   assert(edges(applied).every((text) => text.includes("2009")));
   assert(
@@ -356,7 +389,35 @@ async function checkWebReopen() {
   assert.match(edited.bookmarks[updated.id].text, /\rmanual /);
   assert.deepEqual(edited.settings, applied.settings);
   assert.equal(edited.log.length, 0);
-  await p.evaluate((b) => (harness.bookmarks[b.id] = b), updated);
+  // Word may lose only the bibliography bookmark on reopen. The selected
+  // first paragraph and all following entries must match before relinking.
+  assert(await p.isHidden("#liveRelink"));
+  await p.evaluate((id) => {
+    harness.relinkText = harness.bookmarks[id].text;
+    delete harness.bookmarks[id];
+  }, updated.id);
+  const missing = await state();
+  await review();
+  assert(await p.isVisible("#liveRelink"));
+  await click("liveRelink");
+  const rejected = await state();
+  assert.deepEqual(rejected.bookmarks, missing.bookmarks);
+  assert.deepEqual(rejected.settings, applied.settings);
+  assert.equal(rejected.relinkText, edited.bookmarks[updated.id].text);
+  assert.equal(rejected.log.length, 0);
+  await p.evaluate((text) => (harness.relinkText = text), updated.text);
+  await review();
+  assert(await p.isVisible("#liveRelink"));
+  assert.deepEqual((await state()).bookmarks, missing.bookmarks);
+  await click("liveRelink");
+  const relinked = await state();
+  assert.deepEqual(relinked.bookmarks, applied.bookmarks);
+  assert.deepEqual(relinked.settings, applied.settings);
+  assert.equal(relinked.notes, 1);
+  assert.equal(relinked.log.length, 0);
+  await review();
+  assert.match(await status(), /up to date/);
+  assert(await p.isHidden("#liveRelink"));
   // Protect manually edited text and nested content inside the note, even
   // when the main-story bookmark itself is unchanged.
   await p.evaluate(
@@ -503,6 +564,7 @@ try {
   });
   await review();
   assert.match(await status(), /Missing bookmarks/);
+  assert(await p.isHidden("#liveRelink")); // missing inline field
   await click("liveForget");
   assert.match(await status(), /cleared/);
   await review();

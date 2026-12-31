@@ -66,8 +66,7 @@ function inspect(range, nativeBody = false) {
 async function scan(ctx, expected) {
   const { raw, data } = await metadata(ctx, expected);
   check(data.fields.length, "liveEmpty");
-  const { texts, ranges } = await readBookmarks(ctx, data.fields, raw);
-  return { raw, texts, ranges, data };
+  return { raw, data, ...(await readBookmarks(ctx, data.fields, raw)) };
 }
 
 // Word for the web may return different separators for a multi-paragraph
@@ -92,6 +91,7 @@ async function bibliographyContent(ctx, range, digest) {
   if ((await fingerprint(text)) !== digest) return null;
   return {
     text,
+    rows,
     range: rows.length === 1 ? rows[0] : rows[0].expandTo(rows.at(-1)),
   };
 }
@@ -108,9 +108,11 @@ async function readBookmarks(ctx, fields, raw) {
   const missing = ranges.filter((r) => r.isNullObject);
   if (missing.length) {
     const error = Error("liveMissing");
+    const lost = fields.filter((_, i) => ranges[i].isNullObject);
     error.orphans = {
       raw,
-      ids: fields.filter((_, i) => ranges[i].isNullObject).map((f) => f.id),
+      ids: lost.map((f) => f.id),
+      bibliography: lost.length === 1 && lost[0].mode === "bibliography",
     };
     throw error;
   }
@@ -176,12 +178,14 @@ async function readBookmarks(ctx, fields, raw) {
     texts[i] = inner.text;
     hashes[i] = await fingerprint(inner.text);
   }
+  const entries = new Map();
   for (const [i, field] of fields.entries()) {
     if (hashes[i] === field.digest || field.mode !== "bibliography") continue;
     const recovered = await bibliographyContent(ctx, ranges[i], field.digest);
     if (!recovered) continue;
     texts[i] = recovered.text;
     ranges[i] = recovered.range;
+    entries.set(field.id, recovered.rows);
     hashes[i] = field.digest;
   }
   const edited = fields.findIndex((f, i) => f.digest !== hashes[i]);
@@ -191,7 +195,7 @@ async function readBookmarks(ctx, fields, raw) {
     error.location = { raw, id: fields[edited].id, number: edited + 1 };
     throw error;
   }
-  return { texts, ranges };
+  return { texts, ranges, entries };
 }
 
 // Selecting a passage for inspection is safe even when its text was edited.
@@ -214,6 +218,48 @@ export function readLive(host, expected) {
   return host.word.run(async (ctx) => {
     const { raw, texts } = await scan(ctx, expected);
     return { raw, texts, web: isWordWeb(host) };
+  });
+}
+
+// Explicit repair only: start at the user's cursor and read no more than the
+// recorded number of entries. Never search for matches or replace any text.
+export function relinkBibliography(host, orphans, active = () => true) {
+  check(canLink(host), "liveUnsupported");
+  check(orphans?.raw && orphans.ids?.length === 1, "stale");
+  return host.word.run(async (ctx) => {
+    const { raw, data } = await metadata(ctx, orphans.raw);
+    const field = data.fields.find((f) => f.id === orphans.ids[0]);
+    check(field?.mode === "bibliography", "stale");
+    const count = data.sets[field.set].length;
+    const mismatch = "liveRelinkMismatch";
+    const rows = [];
+    let paragraph = ctx.document.getSelection().paragraphs.getFirst();
+    for (let i = 0; i < count; i++) {
+      if (i) {
+        paragraph = paragraph.getNextOrNullObject();
+        paragraph.load("text");
+        await ctx.sync();
+        check(!paragraph.isNullObject, mismatch);
+      }
+      const part = paragraph.getRange("Content");
+      part.load("text");
+      rows.push(part);
+    }
+    const range = count === 1 ? rows[0] : rows[0].expandTo(rows.at(-1));
+    const guard = inspect(range);
+    const old = ctx.document.getBookmarkRangeOrNullObject(field.id);
+    old.load("text");
+    // Re-read all rows in the same batch as the guard and metadata.
+    for (const row of rows) row.load("text");
+    await metadata(ctx, raw);
+    check(old.isNullObject && active(), "stale");
+    guard(null, false);
+    const text = rows.map((row) => row.text).join("\n");
+    check((await fingerprint(text)) === field.digest, mismatch);
+    check(active(), "stale");
+    range.insertBookmark(field.id);
+    await ctx.sync();
+    await readBookmarks(ctx, [field], raw);
   });
 }
 
@@ -294,9 +340,23 @@ async function writeLinks(ctx, host, before, after, jobs, replace, active) {
   const targets = [];
   let stage = "W1"; // Insert or replace text
   try {
-    const ranges = jobs.map(({ field, target, lines }) =>
-      writeText(target, lines, field, replace, web),
-    );
+    const ranges = jobs.map(({ field, target, lines, entries }) => {
+      // Keep paragraph breaks in place on Word web. Replacing an entire
+      // multi-paragraph range can discard its bookmark on the next save.
+      if (
+        web &&
+        replace &&
+        entries?.length > 1 &&
+        entries.length === lines.length
+      ) {
+        const parts = entries.map((part, i) => {
+          const value = nativeText(plainLines([lines[i]]), field.lang);
+          return value === part.text ? part : part.insertText(value, "Replace");
+        });
+        return parts[0].expandTo(parts.at(-1));
+      }
+      return writeText(target, lines, field, replace, web);
+    });
     if (web && jobs.length) {
       stage = "W2"; // Read the range returned by Word
       const bodies = ranges.map((range) => {
@@ -383,7 +443,7 @@ export function applyLive(host, plan, active = () => true) {
   check(canLink(host), "liveUnsupported");
   check(plan?.changes?.length);
   return host.word.run(async (ctx) => {
-    const { ranges, data } = await scan(ctx, plan.raw);
+    const { ranges, data, entries } = await scan(ctx, plan.raw);
     const next = readLinks(plan.next);
     const writes = plan.changes.filter((c) => c.lines);
     const slots = new Map(data.fields.map((f, i) => [f.id, i]));
@@ -397,7 +457,12 @@ export function applyLive(host, plan, active = () => true) {
     // HTML, replace-all, selection overwrite, or note recreation.
     const jobs = writes.map(({ id, lines }) => {
       const i = slots.get(id);
-      return { field: next.fields[i], target: ranges[i], lines };
+      return {
+        field: next.fields[i],
+        target: ranges[i],
+        lines,
+        entries: entries.get(id),
+      };
     });
     return writeLinks(ctx, host, plan.raw, plan.next, jobs, true, active);
   });
