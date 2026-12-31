@@ -3263,6 +3263,22 @@
    "shards": 64,
    "updated": "2026-12-31",
    "seconds": 104.2
+  },
+  {
+   "name": "set-408",
+   "source": "americana",
+   "count": 39996,
+   "shards": 64,
+   "updated": "2026-12-31",
+   "seconds": 74.37
+  },
+  {
+   "name": "set-409",
+   "source": "newspapers",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-31",
+   "seconds": 9.54
   }
  ],
  "sources": {
@@ -3346,10 +3362,10 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImZhY3Rmcm9tYXVndXN0YWMwM2F1Z3UifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImZpbmRpbmd5b3VycGVyZmUwMGVkd2FyaWNoIn1d",
    "done": false,
    "total": 4169776,
-   "count": 1809975,
+   "count": 1849971,
    "updated": "2026-12-31",
    "excludedAds": 0
   },
@@ -3679,10 +3695,10 @@
    "excludedAds": 0
   },
   "newspapers": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IlBpY2NvbG9fMTk4My0wMS0xNSJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6IlBpY2NvbG9fMjAyMC0wNC0yMCJ9XQ==",
    "done": false,
    "total": 3334097,
-   "count": 1130000,
+   "count": 1140000,
    "updated": "2026-12-31",
    "excludedAds": 0
   },
@@ -3927,6 +3943,6 @@
    "excludedAds": 0
   }
  },
- "turn": 3295,
- "nextSource": "arubanewspapers"
+ "turn": 3374,
+ "nextSource": "gazetteofindia"
 }
