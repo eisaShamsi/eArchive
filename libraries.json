@@ -3071,6 +3071,22 @@
    "shards": 64,
    "updated": "2026-12-31",
    "seconds": 106.24
+  },
+  {
+   "name": "set-384",
+   "source": "americana",
+   "count": 40000,
+   "shards": 64,
+   "updated": "2026-12-31",
+   "seconds": 84.95
+  },
+  {
+   "name": "set-385",
+   "source": "newspapers",
+   "count": 10000,
+   "shards": 64,
+   "updated": "2026-12-31",
+   "seconds": 9.91
   }
  ],
  "sources": {
@@ -3154,11 +3170,11 @@
    "excludedAds": 0
   },
   "americana": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRlcmtuaWdzbGV1dG5hbjAwZ3JvdGdvb2cifV0=",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImRpZWRldXRzY2hla2FyaTAwaGVybWdvb2cifV0=",
    "done": false,
    "total": 4169776,
-   "count": 1569978,
-   "updated": "2026-12-30",
+   "count": 1609978,
+   "updated": "2026-12-31",
    "excludedAds": 0
   },
   "booksbylanguage_arabic": {
@@ -3487,11 +3503,11 @@
    "excludedAds": 0
   },
   "newspapers": {
-   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik5QS1MxOTc3MTEwMyJ9XQ==",
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik5QS1NFMTk2MDA4MDkifV0=",
    "done": false,
    "total": 3334097,
-   "count": 1010000,
-   "updated": "2026-12-30",
+   "count": 1020000,
+   "updated": "2026-12-31",
    "excludedAds": 0
   },
   "gazetteofindia": {
@@ -3735,6 +3751,6 @@
    "excludedAds": 0
   }
  },
- "turn": 2797,
- "nextSource": "arubanewspapers"
+ "turn": 2876,
+ "nextSource": "gazetteofindia"
 }
