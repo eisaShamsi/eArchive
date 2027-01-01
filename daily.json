@@ -1,9 +1,9 @@
 {
- "through": 1798800634,
+ "through": 1798801561,
  "heads": {
   "catalogues": "c1a127e8ec82b9bf738109b974137b8e159c5b37",
   "country-index": "6b98a343c0910663a710bfb9961c38bed5e3c1a5",
-  "text-index": "325b8ce337ad116350eca40b2c6108bf17463000",
+  "text-index": "cfed9a7f032af2cd62e669b45658add1ebd67c05",
   "library-index": "c79cf04ae30ef995c1b7194f16d7593735ce00aa"
  },
  "batches": [
