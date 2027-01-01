@@ -1523411,6 +1523411,5392 @@
     "",
     "afr"
    ]
+  },
+  {
+   "name": "part-834",
+   "volumes": [
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000745",
+     "NASA Technical Reports Server (NTRS) 19620000745: Representation of Propagation Parameters for the Plasma in a Magnetic Field",
+     "1961",
+     10
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1895-11-14",
+     "Boletín Oficial de la República Argentina. 1895 1ra sección",
+     "1895",
+     14
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120307_metro_br_metro-abc",
+     "Metro Brazil - Metro ABC - 2012-03-07",
+     "2012",
+     16
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671612_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 24-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "polishpdbooks",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002330_1851_1_002",
+     "Powszechny Dziennik Praw Państwa i Rządu dla Cesarstwa Austryackiego = Allgemeines Reichs-Gesetz-und Regierungsblatt für das Kaiserthum Osterreich. 1851, oddział 1, cz. 2",
+     "1851",
+     111
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761226_5",
+     "Diario Crónica 19761226",
+     "1976",
+     16
+    ],
+    [
+     "kksu-ramtek-lib",
+     "Hovk_m-335-maha-sudarshan-kavach-of-baladev-stotra-kavikulguru-kalidas-sanskrit-unive",
+     "M 335 Maha Sudarshan Kavach Of Baladev Stotra Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     11
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_19_10_1946",
+     "The Australian Women's Weekly 19-10-1946",
+     "1946",
+     52
+    ],
+    [
+     "YorkUniversity",
+     "groenlandseineei00nord",
+     "Groenland : Seine Eiswuesten im Innern und sein Ostkueste; Schilderung der zweiten Dickson'schen Expedition, ausgefuehrt im Jahre 1883",
+     "1886",
+     568
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18731108",
+     "Diario La Prensa 18731108",
+     "1873",
+     4
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0107gove_f1k1",
+     "Government Gazette British Columbia (September 14, 1967)",
+     "1967",
+     72
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0846",
+     "FBIS Daily Report: Latin America, Vol. VI No. 029, 11 February 1982",
+     "1982",
+     32
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-23_91_110",
+     "The Atlanta Constitution 1958-10-23: Vol 91 Iss 110",
+     "1958",
+     42
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0936",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 226, 24 November 1981",
+     "1981",
+     79
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000746",
+     "NASA Technical Reports Server (NTRS) 19620000746: Study Of Electromagnetic Wave Polarization In Magneto-Plasmas By A Matrix Method Of Crystal Optics",
+     "1961",
+     5
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-06-09_1",
+     "Gazette of the United-States. - 1790-06-09, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "canadahongkonglibrary",
+     "buildinghongkong00hong",
+     "Building Hong Kong for a new era : Address by the Chief Executive the Honourable Tung Chee Hwa at the provisional legislative council meeting on 8 October 1997",
+     "1997",
+     66
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8SCSUP01440NOR",
+     "De la Bastille au cap Nord : notes et impressions d'un Parisien en Norvège",
+     "1889",
+     74
+    ],
+    [
+     "opallibriantichi",
+     "imgmar4437MiscellaneaOpal",
+     "De Deo trino et vno, t. 1 (Clemente Brancasio)",
+     "1638",
+     731
+    ],
+    [
+     "jcbhaiti",
+     "refutationduproj00sain",
+     "Refutation du projet des amis des noirs, : sur la suppression de la traite des négres & sur l'abolition de l'esclavage dans nos colonies. par M. de Saint-Cyran..",
+     "1790",
+     60
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761226_6",
+     "Diario Crónica 19761226",
+     "1976",
+     16
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02476",
+     "Diário de Lisboa 1928-02-28: ano 7, n.º 2112",
+     "1928",
+     8
+    ],
+    [
+     "libraryofvirginia",
+     "buildersthe1950jarr",
+     "Builders, The",
+     "1950",
+     64
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_098",
+     "Gazeta Lwowska. 1825, nr 98",
+     "1825",
+     4
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1902-03-08",
+     "Amigoe di Curacao (8 Maart 1902)",
+     "1902",
+     4
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-06-30",
+     "The Japan Times 1904.06.30",
+     "1904",
+     8
+    ],
+    [
+     "starr",
+     "imsulokchaengmun008800",
+     "Imsul okchaeng mun",
+     "1862",
+     20
+    ],
+    [
+     "jcbportugalbrazil",
+     "informeparaexcel00ball",
+     "Informe para excelentissimo, e ilustrissimo senor doct. D. Melchor de Liñan y Cisneros arçobispo de Lima del consejo de Su Magestad. : Sobre los meritos y seruicios",
+     "1707",
+     24
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000760",
+     "NASA Technical Reports Server (NTRS) 19620000760: Rocket-UV Spectrometer",
+     "1961",
+     17
+    ],
+    [
+     "telugu-palm-leaf",
+     "Telugu_TEL_B_0012__D_0205",
+     "mahabharathamu",
+     "",
+     123
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170811_2288",
+     "Diario de Valencia 1917-08-11",
+     "1917",
+     4
+    ],
+    [
+     "ealmucollection",
+     "liuqiuruxuewenji01panx",
+     "Liuqiu ru xue wen jian lu",
+     "1764",
+     70
+    ],
+    [
+     "edison-patent",
+     "edisonpatent703562",
+     "Edison Patent 703562",
+     "1898",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-24_91_111",
+     "The Atlanta Constitution 1958-10-24: Vol 91 Iss 111",
+     "1958",
+     60
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "colonialhardware00sarg_0",
+     "Colonial hardware",
+     "1910",
+     84
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00036236",
+     "Annual report - Office of the Public Complaints Commissioner",
+     "",
+     150
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761227_1",
+     "Diario Crónica 19761227",
+     "1976",
+     20
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050304",
+     "Hong Kong Daily Press 1905-03-04",
+     "1905",
+     10
+    ],
+    [
+     "ncsulibraries",
+     "elementsofbotany00gray",
+     "The elements of botany for beginners and for schools",
+     "1887",
+     236
+    ],
+    [
+     "pacifica",
+     "kpfafoliojul69paci",
+     "KPFA Folio",
+     "1969",
+     52
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_172",
+     "Gazeta Krakowska. 1843, nr 172",
+     "1843",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-25_91_112",
+     "The Atlanta Constitution 1958-10-25: Vol 91 Iss 112",
+     "1958",
+     24
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "naturalnews1997fielau",
+     "Natural news",
+     "1997",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.09m",
+     "朝鮮日報 1927.03.09m",
+     "1927",
+     2
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000789",
+     "NASA Technical Reports Server (NTRS) 19620000789: Effect of the Diurnal Atmospheric Bulge on Satellite Accelerations",
+     "1961",
+     21
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18880314",
+     "Victoria Daily Times (1888-03-14)",
+     "1888",
+     4
+    ],
+    [
+     "bplill",
+     "eveningservicebe122nove",
+     "The evening service : being a collection of pieces appropriate to Vespers, Complin & Tenebræ, including the whole of the Gregorian hymns for every principal festival throughout the year. Book [1][-[12]]",
+     "1822",
+     224
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "boletndelasocied2819soci",
+     "Boletín de la Sociedad Geográfica de Lima.",
+     "1891",
+     486
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1946.01.08",
+     "華僑報 (澳門) 1946.01.08",
+     "1946",
+     4
+    ],
+    [
+     "universityofglasgow",
+     "b21458650",
+     "Clinical illustrations of fever [electronic resource] : comprising a report of the cases treated at the London Fever Hospital, 1828-1829",
+     "1830",
+     220
+    ],
+    [
+     "museumofcomparativezoology",
+     "anzeigerderkaise30kais",
+     "Anzeiger der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe",
+     "1893",
+     346
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761227_2",
+     "Diario Crónica 19761227",
+     "1976",
+     20
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0943",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 123, 26 June 1981",
+     "1981",
+     47
+    ],
+    [
+     "ubclibrary",
+     "diestaatslehread00aris",
+     "Die Staatslehre Adam Müllers in ihrem Verhältnis zur deutschen Romantik",
+     "1929",
+     292
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-27_91_113",
+     "The Atlanta Constitution 1958-10-27: Vol 91 Iss 113",
+     "1958",
+     28
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1200399",
+     "The Bill to amend the Cochin Court of Wards / കൊച്ചി കോടതിയുടെ ബില്‍ ഭേദഗതി",
+     "1927",
+     15
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-93-166",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1993",
+     35
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "monitore-romano-1849-04",
+     "Monitore romano 1849-04",
+     "1849",
+     126
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000813",
+     "NASA Technical Reports Server (NTRS) 19620000813: On the Dynamic Characteristics of Free-Liquid Jets and a Partial Correlation with Orifice Geometry",
+     "1962",
+     36
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.16",
+     "臺灣日日新報 1938.03.16",
+     "1938",
+     7
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010720067_mpeg21",
+     "Amsterdamse courant 16-01-1806",
+     "1806",
+     4
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20040715-0877-2542",
+     "Parlamento Uruguay Versión Taquigráfica 2542 de 20040715",
+     "2004",
+     20
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-11-28.extraordinary-1936723",
+     "Rajasthan Gazette, 2019-11-28, Extraordinary, Part 1 (B)",
+     "2019",
+     3
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19081202",
+     "Diario Oficial Uruguay 1908-12-02",
+     "1908",
+     16
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1872.09.07",
+     "North China Herald 1872.09.07",
+     "1872",
+     24
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761227_3",
+     "Diario Crónica 19761227",
+     "1976",
+     20
+    ],
+    [
+     "sindh-library",
+     "san_0647",
+     "پوترتا پڇتاءُ (ڪهاڻيون)",
+     "2017",
+     101
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-002256954-362299",
+     "駢雅訓纂 十六卷，卷首一卷，序目一卷，駢雅七卷 第1冊",
+     "1894",
+     89
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0040_NDIGCZAS031646_85522654",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.8, Cz.15, № 40 (6 czerwca 1837)",
+     "1837",
+     6
+    ],
+    [
+     "uconn_libraries",
+     "cataloguegnr39031909fran",
+     "Catalogue général des manuscrits des bibliothèques publiques de France : Départements",
+     "1909",
+     782
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1832_00466",
+     "Diario de Pernambuco 1832 00466",
+     "1832",
+     4
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0750",
+     "FBIS Daily Report: Near East & South Asia, No. 063, 2 April 1991",
+     "1991",
+     48
+    ],
+    [
+     "canadianpamphlets",
+     "lamthodechrtienn00pell",
+     "La mthode chrtienne considre dans ses avantages et sa ncessit, et rponses certaines difficults, par George Saint-Aim.",
+     "1866",
+     60
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000895",
+     "NASA Technical Reports Server (NTRS) 19620000895: Some Basic Response Relations For Reaction-Wheel Attitude Control",
+     "1961",
+     49
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolnpr00linc",
+     "Abraham Lincoln, President of the United States, 1861-1865",
+     "1909",
+     4
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671613_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 25-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_06_1884",
+     "The Sydney Morning Herald 02-06-1884",
+     "1884",
+     12
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-28_91_114",
+     "The Atlanta Constitution 1958-10-28: Vol 91 Iss 114",
+     "1958",
+     34
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10703.14",
+     "Lebanese Hezbollah (IF10703, v14, December 4, 2024)",
+     "2024",
+     3
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1920-10-23_N_1151",
+     "Caras y Caretas (Buenos Aires) 1151",
+     "1920",
+     135
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761227_5",
+     "Diario Crónica 19761227",
+     "1976",
+     20
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-06-12_1",
+     "Gazette of the United-States. - 1790-06-12, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "brasiliana",
+     "9786526803066",
+     "Extensão e desenvolvimento regional: relatos de experiências",
+     "2023",
+     323
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_099",
+     "Gazeta Lwowska. 1825, nr 99",
+     "1825",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-29_91_115",
+     "The Atlanta Constitution 1958-10-29: Vol 91 Iss 115",
+     "1958",
+     40
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000977",
+     "NASA Technical Reports Server (NTRS) 19620000977: Liquid Propellant Losses During Space Flight",
+     "1961",
+     92
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02477",
+     "Diário de Lisboa 1928-02-29: ano 7, n.º 2113",
+     "1928",
+     8
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc_isl_BP194-G48-1800z-18014",
+     "Ḥusām al-Islām",
+     "1850",
+     356
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-01",
+     "The Japan Times 1904.07.01",
+     "1904",
+     8
+    ],
+    [
+     "bplscarwm",
+     "orderauthorizing00fost",
+     "Order authorizing Theodore Sedgwick to receive Foster's salary as member of General Court from Treasurer Henry Gardner [manuscript]",
+     "1780",
+     2
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.2008-Apr-06.1",
+     "Change In Portfolios: 1/34/1/2008- Cab ii .dated 06/04/2008",
+     "2008",
+     3
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761227_6",
+     "Diario Crónica 19761227",
+     "1976",
+     20
+    ],
+    [
+     "duke_libraries",
+     "archive98101durh",
+     "The Archive",
+     "1925",
+     460
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170812_2289",
+     "Diario de Valencia 1917-08-12",
+     "1917",
+     6
+    ],
+    [
+     "biblio-fbk",
+     "BiblioFBK-FBKPRESS_QS-4",
+     "SenSat : the New generations in an Evolving Trentino | SenSat : le nuove generazioni in un Trentino che evolve / edited by Pierluigi Bellutti",
+     "2020",
+     72
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050306",
+     "Hong Kong Daily Press 1905-03-06",
+     "1905",
+     8
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-30_91_116",
+     "The Atlanta Constitution 1958-10-30: Vol 91 Iss 116",
+     "1958",
+     40
+    ],
+    [
+     "statelibrarypennsylvania",
+     "annualannounceme00woma_1",
+     "Annual announcement of the Woman's Medical College of Pennsylvania",
+     "1882",
+     20
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000978",
+     "NASA Technical Reports Server (NTRS) 19620000978: Investigation of Mechanism of Potential Aircraft Fuel Tank Vent Fires and Explosions Caused by Atmospheric Electricity",
+     "1961",
+     56
+    ],
+    [
+     "californiastatelibrary",
+     "miningscien66unse",
+     "Mining and Scientific Press (Jan.-June 1893)",
+     "1893",
+     412
+    ],
+    [
+     "nationallibraryofscotland",
+     "coronationstone00sken",
+     "The coronation stone",
+     "1869",
+     74
+    ],
+    [
+     "indic-manuscripts",
+     "bhavaprakasnamofsaradatanayagos45",
+     "Bhava Prakasnam Of Saradatanaya GOS 45",
+     "",
+     498
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_173",
+     "Gazeta Krakowska. 1843, nr 173",
+     "1843",
+     4
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-5234",
+     "Y bwthyn bach to gwellt; Can yr aderyn du",
+     "",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.10e",
+     "朝鮮日報 1927.03.10e",
+     "1927",
+     4
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2021-01-13.202107152135243459",
+     "Gujarat Gazette, 2021-01-13, Extraordinary, Part I-B Extra, Number 34",
+     "2021",
+     4
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18880315",
+     "Victoria Daily Times (1888-03-15)",
+     "1888",
+     4
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-rbsc-civilian-folio155-v12-n05-april-1919-16116",
+     "The Civilian Vol.12 No. 005: April, 1919",
+     "1919",
+     60
+    ],
+    [
+     "state_library_mass",
+     "manualforuseofge1860mass",
+     "A manual for the use of the General Court",
+     "1858",
+     280
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761228_1",
+     "Diario Crónica 19761228",
+     "1976",
+     20
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "3555546",
+     "Inediti d'arte friulana [recensione]",
+     "1972",
+     3
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1946.12.27",
+     "大眾報 (澳門) 1946.12.27",
+     "1946",
+     4
+    ],
+    [
+     "sciencespo",
+     "sc_0000890250_00000000577389",
+     "Conférences publiques faites en 1895 à l'hôtel des Sociétés Savantes",
+     "1895",
+     252
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620000986",
+     "NASA Technical Reports Server (NTRS) 19620000986: Radiation Observations with Satellite 1958 Alpha Explorer I",
+     "1961",
+     200
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1893_00014",
+     "Il Popolo Romano 1893 00014",
+     "1893",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-10-31_91_117",
+     "The Atlanta Constitution 1958-10-31: Vol 91 Iss 117",
+     "1958",
+     60
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berrutti_rollo1106-Coleccion-La-Voz-1984",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1106 - Coleccion La Voz de 1984",
+     "",
+     333
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.17",
+     "臺灣日日新報 1938.03.17",
+     "1938",
+     7
+    ],
+    [
+     "smithsonian",
+     "Anpao27J",
+     "Anpao = the daybreak",
+     "1908",
+     4
+    ],
+    [
+     "colonial-office-gb-publications",
+     "sabens-directory-uganda-1960",
+     "Saben's Commercial Directory and Handbook of Uganda 1960-61",
+     "1960",
+     470
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.16970",
+     "The Code Of Criminal Procedure, Act X Of 1882 And Other Laws And Rules Of Practice Ed. 6th Relating To Procedure In The Criminal Courts Of British India With Notes",
+     "1882",
+     933
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761228_2",
+     "Diario Crónica 19761228",
+     "1976",
+     20
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257884_mpeg21",
+     "Journal de La Haye 24-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "Bali",
+     "kakawin-mahabrata",
+     "Kakawin Mahabrata",
+     "",
+     13
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-01_91_118",
+     "The Atlanta Constitution 1958-11-01: Vol 91 Iss 118",
+     "1958",
+     22
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940092701",
+     "North China Daily News - 1940-09-27",
+     "1940",
+     12
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_hospital-medical-nursing-world_v27-n03-mar-1925-20417",
+     "Hospital, medical and nursing world. Vol.27 No. 003: March, 1925",
+     "1925",
+     64
+    ],
+    [
+     "jcbperu",
+     "refutacindelci00camp",
+     "Refutación del ciudadano diputado a la convención José Braulio Campo-Redondo a las imputaciones calumniosas : que se le han hecho por varios actos de su administración durante el tiempo que ejerció el poder ejecutivo de la repúbli",
+     "1834",
+     84
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001000",
+     "NASA Technical Reports Server (NTRS) 19620001000: An Investigation of the Effects of the Time Lag Due to Long Transmission Distance upon Remote Control. Phase II - Vehicle Experiments. Phase III - Conclusions An Investigation of t",
+     "1962",
+     80
+    ],
+    [
+     "kashijangamwadimath",
+     "EMgb_sita-ramanjaneya-samvadamu-telugu-with-commentary-by-linga-murthy-guru-murthy-19",
+     "Sita Ramanjaneya Samvadamu ( Telugu) With Commentary By Linga Murthy Guru Murthy, 1934 V. Rama Swami Shastrulu And Sons, Chennai",
+     "",
+     675
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671614_mpeg21",
+     "Nieuwe Surinaamsche courant 26-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-5_20230908",
+     "Circular Letter # 134, April 29, 1914",
+     "1914",
+     1
+    ],
+    [
+     "landsbokasafn",
+     "FruGudrunTHorgri59fc5b4a-55b2-4aed-8f4c-9723a104aa95v0Reyk",
+     "Frú Guðrún Þorgrímsdóttir",
+     "1860",
+     32
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120307_metro_br_metro-belo-horizonte",
+     "Metro Brazil - Metro Belo Horizonte - 2012-03-07",
+     "2012",
+     16
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "floridasfinestattractions_202605",
+     "Florida's finest attractions.",
+     "",
+     8
+    ],
+    [
+     "lshtmlibrary",
+     "b21361897",
+     "Report of the City of Glasgow Fever and Smallpox Hospitals, Belvidere, for the year ending 31st May, 1905, [electronic resource]",
+     "1906",
+     46
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "flora-amazonica",
+     "Flora Amazônica",
+     "2007",
+     147
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761228_3",
+     "Diario Crónica 19761228",
+     "1976",
+     20
+    ],
+    [
+     "bulac",
+     "HARATCH_1984-09",
+     "Յառաջ = Haratch",
+     "1984",
+     92
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18731109",
+     "Diario La Prensa 18731109",
+     "1873",
+     4
+    ],
+    [
+     "kingscollegelondon",
+     "b21301219",
+     "Opuscula posthuma [electronic resource] : videlicet, I. ... de clavis pedum caute secandis. II. ... de vita brevi arte vero longa Hippocratis. III. Interpretationum clinicarum fragmentum. IV. Epitomes de curandis hominum morbis pa",
+     "1824",
+     338
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_19_10_1955",
+     "The Australian Women's Weekly 19-10-1955",
+     "1955",
+     88
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001045",
+     "NASA Technical Reports Server (NTRS) 19620001045: Aerodynamic Characteristics of a 4-foot-diameter Ducted Fan Mounted on the Tip of a Semispan Wing",
+     "1962",
+     34
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-03_91_119",
+     "The Atlanta Constitution 1958-11-03: Vol 91 Iss 119",
+     "1958",
+     28
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-06-16_1",
+     "Gazette of the United-States. - 1790-06-16, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1895-11-15",
+     "Boletín Oficial de la República Argentina. 1895 1ra sección",
+     "1895",
+     15
+    ],
+    [
+     "polishpdbooks",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002330_1852",
+     "Allgemeines Reichs-Gesetz-und Regierungsblatt für das Kaiserthum Osterreich = Powszechny Dziennik Praw Państwa i Rządu dla Cesarstwa Austryackiego. 1852 [całość]",
+     "1852",
+     2411
+    ],
+    [
+     "kksu-ramtek-lib",
+     "HOVP_m-634-nrisimha-puran-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 634 Nrisimha Puran Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     266
+    ],
+    [
+     "jcbfrench",
+     "landeuxmillequat01merc_4",
+     "L'an deux mille quatre cent quarante. : Rêve s'il en fût jamais; suivi de L'homme de fer, songe",
+     "1786",
+     408
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_100",
+     "Gazeta Lwowska. 1825, nr 100",
+     "1825",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761228_5",
+     "Diario Crónica 19761228",
+     "1976",
+     20
+    ],
+    [
+     "kerala-archives",
+     "bhumisasthram1941form2ssiyer",
+     "1941 - ഭൂമിശാസ്ത്രം - രണ്ടാം ഭാഗം - രണ്ടാം ഫാറത്തിലേക്ക്",
+     "1941",
+     160
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02478",
+     "Diário de Lisboa 1928-03-01: ano 7, n.º 2114",
+     "1928",
+     8
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0107gove_g4e6",
+     "Government Gazette British Columbia (August 24, 1967)",
+     "1967",
+     58
+    ],
+    [
+     "YorkUniversity",
+     "guanshicun4juan00yumi",
+     "Gu'an shi cun : 4 juan",
+     "1920",
+     130
+    ],
+    [
+     "opallibriantichi",
+     "imgmar4598MiscellaneaOpal",
+     "Regola delle Minorisse di Santa Chiara (Clemente da Genova)",
+     "1641",
+     323
+    ],
+    [
+     "johnmkellyrare",
+     "mmoiredemonsei00tach",
+     "Mémoire de Monseigneur Taché sur la question des écoles : en réponse au rapport du comité de l'Honorable Conseil Privé",
+     "1894",
+     496
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-04_91_120",
+     "The Atlanta Constitution 1958-11-04: Vol 91 Iss 120",
+     "1958",
+     34
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001063",
+     "NASA Technical Reports Server (NTRS) 19620001063: Life in Extraterrestrial Environments",
+     "1961",
+     10
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0847",
+     "FBIS Daily Report: Latin America, Vol. VI No. 030, 12 February 1982",
+     "1982",
+     47
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170813_2290",
+     "Diario de Valencia 1917-08-13",
+     "1917",
+     4
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-02",
+     "The Japan Times 1904.07.02",
+     "1904",
+     8
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0937",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 227, 25 November 1981",
+     "1981",
+     64
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "annuestatstic19291930cear",
+     "Annuário Estatístico do Ceará",
+     "1933",
+     524
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050307",
+     "Hong Kong Daily Press 1905-03-07",
+     "1905",
+     8
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_vyf",
+     "Die Hervormer: 27 September 1939",
+     "1939",
+     22
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761228_6",
+     "Diario Crónica 19761228",
+     "1976",
+     20
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8SCSUP01495NOR",
+     "Voyage en Norvège, en Suède et en Danemark (simple relation adressée à un ami)",
+     "1893",
+     138
+    ],
+    [
+     "jcbhaiti",
+     "relacioncircunst00conl",
+     "Relacion circunstanciada de los deplorables sucesos acaecidos en el Cabo frances desde el 18 hasta el 23 de junio del presente año, extractada de la Gazeta de Norfolch en Virginia. : Norfolch, 10 de junio de 1793",
+     "1793",
+     12
+    ],
+    [
+     "canadahongkonglibrary",
+     "canadahongkonghu00angu",
+     "Canada-Hong Kong : Human Rights and Privacy Law Issues : papers presented at the Canada and Hong Kong Workshop, York University, 2 October 1992",
+     "1992",
+     100
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.10m",
+     "朝鮮日報 1927.03.10m",
+     "1927",
+     2
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_174",
+     "Gazeta Krakowska. 1843, nr 174",
+     "1843",
+     4
+    ],
+    [
+     "libraryofvirginia",
+     "buildersthe1951jarr",
+     "Builders, The",
+     "1951",
+     52
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001116",
+     "NASA Technical Reports Server (NTRS) 19620001116: TIROS 1- Camera Attitude Data, Analysis of Location Errors, and Derivation of Correction for Calibration",
+     "1961",
+     70
+    ],
+    [
+     "starr",
+     "imwonsimnyukchii008800rich",
+     "Imwon simnyukchi inyong somok ; Sohwa chongso mongnok",
+     "2026",
+     66
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-05_91_121",
+     "The Atlanta Constitution 1958-11-05: Vol 91 Iss 121",
+     "1958",
+     34
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1902-03-15",
+     "Amigoe di Curacao (15 Maart 1902)",
+     "1902",
+     4
+    ],
+    [
+     "jcbportugalbrazil",
+     "informesquehacen00mans",
+     "Informes que hacen al Rey N.S. (que Dios guarde) y a su Consejo Real de Indias, el virrey de Lima, : las reales Audiencias, y a los dos reverendissimos prelados generales, los cabildos eclesiasticos (en sedes vacantes) de las ciud",
+     "1751",
+     68
+    ],
+    [
+     "ealmucollection",
+     "liuqiuruxuewenji02panx",
+     "Liuqiu ru xue wen jian lu",
+     "1764",
+     70
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1946.01.09",
+     "華僑報 (澳門) 1946.01.09",
+     "1946",
+     4
+    ],
+    [
+     "telugu-palm-leaf",
+     "Telugu_TEL_B_0013__D_0221",
+     "mahabharathamu",
+     "",
+     244
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761229_1",
+     "Diario Crónica 19761229",
+     "1976",
+     20
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "colonialhomes00garl",
+     "Colonial homes",
+     "1930",
+     52
+    ],
+    [
+     "edison-patent",
+     "edisonpatent703774",
+     "Edison Patent 703774",
+     "1898",
+     6
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "monitore-romano-1849-05",
+     "Monitore romano 1849-05",
+     "1849",
+     134
+    ],
+    [
+     "deliatimes",
+     "DET_19490616",
+     "Delia Times (1949-06-16)",
+     "1949",
+     10
+    ],
+    [
+     "ncsulibraries",
+     "elementsofdrawin00bles",
+     "Elements of drawing",
+     "1913",
+     222
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.18",
+     "臺灣日日新報 1938.03.18",
+     "1938",
+     7
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-06_91_122",
+     "The Atlanta Constitution 1958-11-06: Vol 91 Iss 122",
+     "1958",
+     46
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001131",
+     "NASA Technical Reports Server (NTRS) 19620001131: Mission Capabilities of Ion Engines. Phase II",
+     "1962",
+     67
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00036239",
+     "Annual report - Office of the Public Complaints Commissioner",
+     "",
+     158
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "naturalnews1997fielav",
+     "Natural news",
+     "1997",
+     4
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010720068_mpeg21",
+     "Amsterdamse courant 18-01-1806",
+     "1806",
+     4
+    ],
+    [
+     "bplill",
+     "eveningservicebenove",
+     "The evening service : being a collection of pieces appropriate to vespers, complin & tenebrae, including the whole of the Gregorian hymns, for every principal festival throughout the year",
+     "1822",
+     206
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761229_2",
+     "Diario Crónica 19761229",
+     "1976",
+     20
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "boletndelasocied2919soci",
+     "Boletín de la Sociedad Geográfica de Lima.",
+     "1891",
+     528
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671615_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 26-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1875.05.25",
+     "申報 1875.05.25",
+     "1875",
+     4
+    ],
+    [
+     "pacifica",
+     "kpfafoliojul71paci",
+     "KPFA Folio",
+     "1971",
+     56
+    ],
+    [
+     "museumofcomparativezoology",
+     "anzeigerderkaise31866kais",
+     "Anzeiger der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe",
+     "1866",
+     286
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1832_00467",
+     "Diario de Pernambuco 1832 00467",
+     "1832",
+     4
+    ],
+    [
+     "universityofglasgow",
+     "b21458662",
+     "Das Wachstum und die Verbreitungswege des Magencarcinoms vom anatomischen und klinischen Standpunkt [electronic resource]",
+     "1901",
+     424
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-07_91_123",
+     "The Atlanta Constitution 1958-11-07: Vol 91 Iss 123",
+     "1958",
+     54
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0944",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 124, 29 June 1981",
+     "1981",
+     61
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001145",
+     "NASA Technical Reports Server (NTRS) 19620001145: Summary of Proposed Studies on the Implications of Peaceful Space Activities for Human Affairs",
+     "1960",
+     50
+    ],
+    [
+     "ubclibrary",
+     "diestaatstheorie00reds",
+     "Die staatstheorien der französischen Nationalversammlung von 1789; ihre grundlagen in der staatslehre der aufklärungszeit und in den englischen und amerikanischen verfassungsgedanken",
+     "1912",
+     388
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-93-167",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1993",
+     35
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1200411",
+     "The Recognition Of Private Schools / പ്രൈവറ്റ് സ്കൂളുകളുടെ അംഗീകാരം",
+     "1927",
+     2
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_06_1885",
+     "The Sydney Morning Herald 02-06-1885",
+     "1885",
+     12
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19081203",
+     "Diario Oficial Uruguay 1908-12-03",
+     "1908",
+     16
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20040719-0869-2563",
+     "Parlamento Uruguay Versión Taquigráfica 2563 de 20040719",
+     "2004",
+     22
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1920-10-30_N_1152",
+     "Caras y Caretas (Buenos Aires) 1152",
+     "1920",
+     146
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-06-19_1",
+     "Gazette of the United-States. - 1790-06-19, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761229_3",
+     "Diario Crónica 19761229",
+     "1976",
+     20
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-11-28.extraordinary-1936725",
+     "Rajasthan Gazette, 2019-11-28, Extraordinary, Part 1 (B)",
+     "2019",
+     8
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_101",
+     "Gazeta Lwowska. 1825, nr 101",
+     "1825",
+     4
+    ],
+    [
+     "sindh-library",
+     "san_0648",
+     "نشانا چپن جا (غزل)",
+     "2005",
+     134
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0040_NDIGCZAS031646_85524430",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.9, Cz.17, № 48 (29 czerwca 1838)",
+     "1838",
+     6
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-002256954-362300",
+     "駢雅訓纂 十六卷，卷首一卷，序目一卷，駢雅七卷 第2冊",
+     "1894",
+     82
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02479",
+     "Diário de Lisboa 1928-03-02: ano 7, n.º 2115",
+     "1928",
+     8
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001221",
+     "NASA Technical Reports Server (NTRS) 19620001221: Proceedings of the International Meteorological Satellite Workshop",
+     "1962",
+     212
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-08_91_124",
+     "The Atlanta Constitution 1958-11-08: Vol 91 Iss 124",
+     "1958",
+     22
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0751",
+     "FBIS Daily Report: Near East & South Asia, No. 064, 3 April 1991",
+     "1991",
+     63
+    ],
+    [
+     "canadianpamphlets",
+     "lanationoutragep00comi",
+     "La nation outragée / publié par ordre du Comité chargé de l'érection d'un monument à la mémoire d'Octave Crémazie.",
+     "1902",
+     20
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-03",
+     "The Japan Times 1904.07.03",
+     "1904",
+     8
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761229_5",
+     "Diario Crónica 19761229",
+     "1976",
+     20
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170814_2291",
+     "Diario de Valencia 1917-08-14",
+     "1917",
+     4
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolnpr00poun",
+     "Abraham Lincoln : President of the United States of America",
+     "1860",
+     14
+    ],
+    [
+     "uconn_libraries",
+     "cataloguegnr401902fran",
+     "Catalogue général des manuscrits des bibliothèques publiques de France : Départements",
+     "1902",
+     814
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10704.3",
+     "Tax Reform: Estate and Gift Tax (IF10704, v3, November 17, 2017)",
+     "2017",
+     3
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050308",
+     "Hong Kong Daily Press 1905-03-08",
+     "1905",
+     8
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-10_91_125",
+     "The Atlanta Constitution 1958-11-10: Vol 91 Iss 125",
+     "1958",
+     30
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001222",
+     "NASA Technical Reports Server (NTRS) 19620001222: THE CURRENT NASA METEOROLOGICAL SATELLITE PROGRAM",
+     "1961",
+     8
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_177",
+     "Gazeta Krakowska. 1843, nr 177",
+     "1843",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.11e",
+     "朝鮮日報 1927.03.11e",
+     "1927",
+     4
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc_isl_BP194-I78-1855-18078",
+     "Nuʹzhat-i Is̲nā ʻasharīyah",
+     "1272",
+     184
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761229_6",
+     "Diario Crónica 19761229",
+     "1976",
+     20
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18880316",
+     "Victoria Daily Times (1888-03-16)",
+     "1888",
+     4
+    ],
+    [
+     "brasiliana",
+     "9786550190071",
+     "Ações afirmativas na educação superior: a experiência da Universidade Federal da Fronteira Sul",
+     "2018",
+     182
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1946.12.28",
+     "大眾報 (澳門) 1946.12.28",
+     "1946",
+     2
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.2008-Apr-06.2",
+     "Change In Portfolios: 1/34/1/2008- Cab.dated 06/04/2008",
+     "2008",
+     2
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-11_91_126",
+     "The Atlanta Constitution 1958-11-11: Vol 91 Iss 126",
+     "1958",
+     32
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001224",
+     "NASA Technical Reports Server (NTRS) 19620001224: THE TIROS SATELLITES",
+     "1961",
+     3
+    ],
+    [
+     "californiastatelibrary",
+     "miningscien67unse",
+     "Mining and Scientific Press (July-Dec. 1893)",
+     "1893",
+     444
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1893_00015",
+     "Il Popolo Romano 1893 00015",
+     "1893",
+     4
+    ],
+    [
+     "indic-manuscripts",
+     "bhavishyamahapuranam12part2kannada_815_K",
+     "Bhavishya Maha Puranam 12 Part 2 Kannada",
+     "",
+     526
+    ],
+    [
+     "statelibrarypennsylvania",
+     "annualannounceme00woma_2",
+     "Annual announcement of the Woman's Medical College of Pennsylvania",
+     "1883",
+     44
+    ],
+    [
+     "biblio-fbk",
+     "BiblioFBK-FBKPRESS_QS-5",
+     "Schools Beyond Borders : the European Union : Education for Active Citizenship for the Europe of Tomorrow / edited by Maurizio Cau and Giuseppe Zorzi",
+     "2020",
+     76
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-5239",
+     "Jenny Jones ac Edward Morgan, Llangollen yn Gymraeg ac yn Saesonaeg : Cenir ar y mesur 'Cadair Idris'; Yr amddifad, [gan] Cadwaladr",
+     "",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761230_1",
+     "Diario Crónica 19761230",
+     "1976",
+     20
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.21",
+     "臺灣日日新報 1938.03.21",
+     "1938",
+     7
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2021-01-13.202107152135492061",
+     "Gujarat Gazette, 2021-01-13, Extraordinary, Part I-B Extra, Number 35",
+     "2021",
+     4
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-rbsc-civilian-folio155-v12-n06-may-1919-16117",
+     "The Civilian Vol.12 No. 006: May, 1919",
+     "1919",
+     60
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-12_91_127",
+     "The Atlanta Constitution 1958-11-12: Vol 91 Iss 127",
+     "1958",
+     36
+    ],
+    [
+     "nationallibraryofscotland",
+     "correspondencedi00sali",
+     "Correspondence diplomatique de Bertrand de Salignac de la Mothe Fon : ambassadeur de France en Angleterre de 1568 1575",
+     "1838",
+     508
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257885_mpeg21",
+     "Journal de La Haye 25-01-1846",
+     "1846",
+     8
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001230",
+     "NASA Technical Reports Server (NTRS) 19620001230: PHYSICAL MEASUREMENTS AND DATA PROCESSING",
+     "1961",
+     14
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671616_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 27-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1875.05.26",
+     "申報 1875.05.26",
+     "1875",
+     4
+    ],
+    [
+     "sciencespo",
+     "sc_0000890343_00000001280885",
+     "Observations présentées par MM. les délégués des villes du Nord et du Pas-de-Calais à MM. les députés membres de la Commission des chemins de fer du Nord",
+     "1844",
+     29
+    ],
+    [
+     "state_library_mass",
+     "manualforuseofge1861mass",
+     "A manual for the use of the General Court",
+     "1858",
+     274
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120307_metro_br_metro-campinas",
+     "Metro Brazil - Metro Campinas - 2012-03-07",
+     "2012",
+     16
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "3555548",
+     "Pittura del 17. 18. secolo [recensione]",
+     "1972",
+     2
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761230_2",
+     "Diario Crónica 19761230",
+     "1976",
+     20
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berrutti_rollo1107-Coleccion-Unidad-Popular-1984",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1107 - Coleccion Unidad Popular de 1984",
+     "",
+     313
+    ],
+    [
+     "colonial-office-gb-publications",
+     "sarawak-report-1953",
+     "Sarawak Annual Report 1953; 1954; 1955; 1956",
+     "1957",
+     1047
+    ],
+    [
+     "smithsonian",
+     "Anpao27K",
+     "Anpao = the daybreak",
+     "1908",
+     4
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_19_10_1960",
+     "The Australian Women's Weekly 19-10-1960",
+     "1960",
+     104
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_hospital-medical-nursing-world_v27-n04-apr-1925-20418",
+     "Hospital, medical and nursing world. Vol.27 No. 004: April, 1925",
+     "1925",
+     56
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-13_91_128",
+     "The Atlanta Constitution 1958-11-13: Vol 91 Iss 128",
+     "1958",
+     50
+    ],
+    [
+     "Bali",
+     "kakawin-malawi-a",
+     "Kakawin Malawi A",
+     "",
+     23
+    ],
+    [
+     "jcbperu",
+     "refutaciondelpap00ter",
+     "Refutacion del papel publicado en Chile con el titulo de Apelacion a la nacion peruana, escrito por don Federico Brandsen",
+     "1825",
+     88
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-06-23_1",
+     "Gazette of the United-States. - 1790-06-23, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001236",
+     "NASA Technical Reports Server (NTRS) 19620001236: NASA METEOROLOGICAL SATELLITE PLANS FOR THE FUTURE",
+     "1961",
+     5
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-5_20230911",
+     "Circular Letter # 106, May 12, 1915",
+     "1915",
+     1
+    ],
+    [
+     "kashijangamwadimath",
+     "EMHU_viresh-charite-by-raghavanka-kannada-1943-b.-shivamurty-shastry",
+     "Viresh Charite By Raghavanka ( Kannada) 1943 B. Shivamurty Shastry",
+     "",
+     152
+    ],
+    [
+     "landsbokasafn",
+     "FrumvarptilGrund000381995v0SveiReyk",
+     "Frumvarp til Grundvallarlaga Íslands",
+     "1850",
+     4
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_102",
+     "Gazeta Lwowska. 1825, nr 102",
+     "1825",
+     4
+    ],
+    [
+     "lshtmlibrary",
+     "b21361903",
+     "Report of the City of Glasgow Fever and Smallpox Hospitals, Belvidere, for the year ending 31st May, 1906, [electronic resource]",
+     "1907",
+     46
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18731111",
+     "Diario La Prensa 18731111",
+     "1873",
+     4
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02480",
+     "Diário de Lisboa 1928-03-03: ano 7, n.º 2116",
+     "1928",
+     8
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761230_3",
+     "Diario Crónica 19761230",
+     "1976",
+     20
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "floridasgulfcoastscenichighway",
+     "Florida's gulf coast scenic highway: attractions folder No.1 14 views in natural color.",
+     "",
+     15
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "flora-do-rio-urubu",
+     "Flora Do Rio Urubu",
+     "1945",
+     16
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-05",
+     "The Japan Times 1904.07.05",
+     "1904",
+     8
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-14_91_129",
+     "The Atlanta Constitution 1958-11-14: Vol 91 Iss 129",
+     "1958",
+     68
+    ],
+    [
+     "bulac",
+     "HARATCH_1984-10",
+     "Յառաջ = Haratch",
+     "1984",
+     92
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001238",
+     "NASA Technical Reports Server (NTRS) 19620001238: APPENDIX A- BASIC INFORMATION ON TIROS SATELLITES",
+     "1961",
+     13
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170815_2292",
+     "Diario de Valencia 1917-08-15",
+     "1917",
+     4
+    ],
+    [
+     "polishpdbooks",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002330_1852_I_012",
+     "Allgemeines Reichs-Gesetz-und Regierungsblatt für das Kaiserthum Osterreich = Powszechny Dziennik Praw Państwa i Rządu dla Cesarstwa Austryackiego. 1852, oddział 1, cz. 12",
+     "1852",
+     142
+    ],
+    [
+     "kingscollegelondon",
+     "b21301220",
+     "Anatomie des systèmes nerveux des animaux a vertèbres [electronic resource] : appliquée a la physiologie et a la zoologie ; ouvrage dont la partie physiologique est faite conjointement avec F. Magendie",
+     "1825",
+     850
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1895-11-17",
+     "Boletín Oficial de la República Argentina. 1895 1ra sección",
+     "1895",
+     12
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761230_5",
+     "Diario Crónica 19761230",
+     "1976",
+     24
+    ],
+    [
+     "jcbfrench",
+     "landeuxmillequat01merc_5",
+     "L'an deux mille quatre cent quarante. : Rêve s'il en fût jamais; suivi de L'homme de fer, songe.",
+     "1798",
+     404
+    ],
+    [
+     "kksu-ramtek-lib",
+     "HoWs_m-924-siddhant-chandrika-of-nandalal-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 924 Siddhant Chandrika Of Nandalal Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     175
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050309",
+     "Hong Kong Daily Press 1905-03-09",
+     "1905",
+     8
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_182",
+     "Gazeta Krakowska. 1843, nr 182",
+     "1843",
+     4
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0107gove_g7z8",
+     "Government Gazette British Columbia (August 03, 1967)",
+     "1967",
+     54
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.11m",
+     "朝鮮日報 1927.03.11m",
+     "1927",
+     2
+    ],
+    [
+     "opallibriantichi",
+     "imgmar4617abMiscellaneaOpal",
+     "Operum philosophicorum, t. 2 (Jean-Baptiste Du Hamel)",
+     "1681",
+     737
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-15_91_130",
+     "The Atlanta Constitution 1958-11-15: Vol 91 Iss 130",
+     "1958",
+     24
+    ],
+    [
+     "kerala-archives",
+     "bhumisasthram1952form1kmjoseph",
+     "1952 - അഭിനവ മിഡിൽസ്കൂൾ ഭൂമിശാസ്ത്രം - ഒന്നാം ഫാറത്തിലേക്കു് - കെ.എം. ജോസഫ്",
+     "1952",
+     104
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001326",
+     "NASA Technical Reports Server (NTRS) 19620001326: Carbon Dioxide Reduction Systems",
+     "1961",
+     68
+    ],
+    [
+     "deliatimes",
+     "DET_19490623",
+     "Delia Times (1949-06-23)",
+     "1949",
+     10
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0848",
+     "FBIS Daily Report: Latin America, Vol. VI No. 031, 16 February 1982",
+     "1982",
+     32
+    ],
+    [
+     "YorkUniversity",
+     "guanzijiaozheng201guan",
+     "Guanzi jiao zheng : 24 juan",
+     "1873",
+     126
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1946.01.10",
+     "華僑報 (澳門) 1946.01.10",
+     "1946",
+     4
+    ],
+    [
+     "johnmkellyrare",
+     "mmoiresetrappo01cong",
+     "Mémoires et rapports (section d'expression française)",
+     "1922",
+     337
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0938",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 228, 27 November 1981",
+     "1981",
+     94
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "annurioestatstic1916cear",
+     "Annuário Estatístico do Ceará",
+     "1917",
+     156
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761230_6",
+     "Diario Crónica 19761230",
+     "1976",
+     24
+    ],
+    [
+     "canadahongkonglibrary",
+     "canadahongkongso00angu",
+     "Canada-Hong Kong, some legal considerations : papers presented at the Canada and Hong Kong Workshop, University of Hong Kong, 26 June 1991",
+     "1992",
+     106
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_vz5",
+     "Die Hervormer: 21 Augustus 1942",
+     "1942",
+     20
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "monitore-romano-1849-06",
+     "Monitore romano 1849-06",
+     "1849",
+     142
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.22",
+     "臺灣日日新報 1938.03.22",
+     "1938",
+     7
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-17_91_131",
+     "The Atlanta Constitution 1958-11-17: Vol 91 Iss 131",
+     "1958",
+     26
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001330",
+     "NASA Technical Reports Server (NTRS) 19620001330: Methods for Determining Blood Flow Through Intact Vessels of Experimental Animals Under Conditions of Gravitational Stress and in Extraterrestrial Space Capsules Methods for Determ",
+     "1961",
+     69
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8SCSUP06022NORDI",
+     "En Scandinavie",
+     "1884",
+     202
+    ],
+    [
+     "jcbhaiti",
+     "relationauthenti00pein",
+     "Relation authentique de tout ce qui s'est passé à Saint-Domingue avant et après le départ forcé de l'Assemblée coloniale, composée de 85 membres, sur le vaisseau de guerre le Léopard, commandé par M. de Santo-Dominguo, créole de c",
+     "1790",
+     84
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010720069_mpeg21",
+     "Amsterdamse courant 21-01-1806",
+     "1806",
+     4
+    ],
+    [
+     "libraryofvirginia",
+     "buildersthe1952jarr",
+     "Builders, The",
+     "1952",
+     56
+    ],
+    [
+     "starr",
+     "inhangilgi00asamrich",
+     "Inhang ilgi",
+     "2025",
+     109
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1872.09.21",
+     "North China Herald 1872.09.21",
+     "1872",
+     23
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1902-03-22",
+     "Amigoe di Curacao (22 Maart 1902)",
+     "1902",
+     4
+    ],
+    [
+     "jcbportugalbrazil",
+     "inglaterraglorio00lisb",
+     "Inglaterra gloriosa, ou noticia da batalha naval, que os Inglezes ganharaõ aos Francezes no dia 21. de novembro do anno proximè passado: : e de outras victorias consequidas na Aleman ha pelos Hanoverianos contra os francezes",
+     "1760",
+     12
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761231_1",
+     "Diario Crónica 19761231",
+     "1976",
+     20
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671617_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 27-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "ealmucollection",
+     "liushihongshu01unse",
+     "Liu shi hong shu",
+     "1611",
+     174
+    ],
+    [
+     "telugu-palm-leaf",
+     "Telugu_TEL_B_0014__D_0227",
+     "mahabharathamu",
+     "",
+     278
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1832_00468",
+     "Diario de Pernambuco 1832 00468",
+     "1832",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-18_91_132",
+     "The Atlanta Constitution 1958-11-18: Vol 91 Iss 132",
+     "1958",
+     36
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "coloniallinepewt00bidd",
+     "The Colonial line : pewter finish",
+     "1929",
+     14
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001441",
+     "NASA Technical Reports Server (NTRS) 19620001441: Experimental Research on 4-Duct Tandem VTOL Aircraft Configurations",
+     "1962",
+     17
+    ],
+    [
+     "edison-patent",
+     "edisonpatent704010",
+     "Edison Patent 704010",
+     "1898",
+     7
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_06_1886",
+     "The Sydney Morning Herald 02-06-1886",
+     "1886",
+     16
+    ],
+    [
+     "ncsulibraries",
+     "elementsofphilos00cand",
+     "Elements of the philosophy of plants: containing the principles of scientific botany ... with a history of the science, and practical illustrations",
+     "1821",
+     550
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00036241",
+     "Annual report - Office of the Public Complaints Commissioner",
+     "",
+     52
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "naturalnews1997fielb",
+     "Natural news",
+     "1997",
+     6
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1920-11-06_N_1153",
+     "Caras y Caretas (Buenos Aires) 1153",
+     "1920",
+     136
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761231_2",
+     "Diario Crónica 19761231",
+     "1976",
+     20
+    ],
+    [
+     "pacifica",
+     "kpfafoliojul72paci",
+     "KPFA Folio",
+     "1972",
+     48
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-06-26_1",
+     "Gazette of the United-States. - 1790-06-26, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "bplill",
+     "eveningsinneweng00amer",
+     "Evenings in New England : intended for juvenile amusement and instruction",
+     "1824",
+     194
+    ],
+    [
+     "museumofcomparativezoology",
+     "anzeigerderkaise31kais",
+     "Anzeiger der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe",
+     "1894",
+     300
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_103",
+     "Gazeta Lwowska. 1825, nr 103",
+     "1825",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-19_91_133",
+     "The Atlanta Constitution 1958-11-19: Vol 91 Iss 133",
+     "1958",
+     36
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001485",
+     "NASA Technical Reports Server (NTRS) 19620001485: Effects of Ionizing Radiation on Solid Rocket Motor Components",
+     "1961",
+     20
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02481",
+     "Diário de Lisboa 1928-03-05: ano 7, n.º 2117",
+     "1928",
+     8
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0945",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 125, 30 June 1981",
+     "1981",
+     47
+    ],
+    [
+     "ubclibrary",
+     "diesystematisch00cohe",
+     "Die systematischen Begriffe in Kants vorkritischen Schriften nach ihrem Verhältniss zum kritischen Idealismus ..",
+     "1873",
+     68
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-06",
+     "The Japan Times 1904.07.06",
+     "1904",
+     8
+    ],
+    [
+     "universityofglasgow",
+     "b21458674",
+     "Report of the malaria expedition of the Liverpool School of Tropical Medicine and Medical Parasitology / by Ronald Ross, H.E. Annett, E.E. Austen with supplementary reports by G.M. Giles and R. Fielding-Ould",
+     "1900",
+     92
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761231_3",
+     "Diario Crónica 19761231",
+     "1976",
+     20
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170816_2293",
+     "Diario de Valencia 1917-08-16",
+     "1917",
+     4
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-93-168",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1993",
+     34
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20040720-0210-2553",
+     "Parlamento Uruguay Versión Taquigráfica 2553 de 20040720",
+     "2004",
+     10
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19081204",
+     "Diario Oficial Uruguay 1908-12-04",
+     "1908",
+     16
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050310",
+     "Hong Kong Daily Press 1905-03-10",
+     "1905",
+     8
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-11-28.extraordinary-1936727",
+     "Rajasthan Gazette, 2019-11-28, Extraordinary, Part 1 (B)",
+     "2019",
+     3
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-20_91_134",
+     "The Atlanta Constitution 1958-11-20: Vol 91 Iss 134",
+     "1958",
+     44
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1200413",
+     "The Sanskrit and Malayalam Groups in the Maharaja's College / മഹാരാജാസ് കോളേജിലെ മലയാളം,സംസ്കൃതം ഗ്രൂപ്പുകള്‍",
+     "1927",
+     2
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001493",
+     "NASA Technical Reports Server (NTRS) 19620001493: Measured Steady-State Performance of Water Vapor Jets for Use in Space Vehicle Attitude Control Systems",
+     "1962",
+     24
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "boletndelasocied3019soci",
+     "Boletín de la Sociedad Geográfica de Lima.",
+     "1891",
+     568
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0040_NDIGCZAS031646_85525566",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.10, Cz.19, № 40 (4 czerwca 1839)",
+     "1839",
+     8
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-002256954-362301",
+     "駢雅訓纂 十六卷，卷首一卷，序目一卷，駢雅七卷 第3冊",
+     "1894",
+     67
+    ],
+    [
+     "sindh-library",
+     "san_0649",
+     "تون ئي تون (شاعري)",
+     "2007",
+     134
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_185",
+     "Gazeta Krakowska. 1843, nr 185",
+     "1843",
+     4
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0752",
+     "FBIS Daily Report: Near East & South Asia, No. 065, 4 April 1991",
+     "1991",
+     48
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19761231_6",
+     "Diario Crónica 19761231",
+     "1976",
+     20
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18880319",
+     "Victoria Daily Times (1888-03-19)",
+     "1888",
+     4
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.12e",
+     "朝鮮日報 1927.03.12e",
+     "1927",
+     4
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolnpr00powd",
+     "Abraham Lincoln : [prospectus]",
+     "1894",
+     44
+    ],
+    [
+     "canadianpamphlets",
+     "landlawsofcanada00fred",
+     "The land laws of Canada and the land experience of the United states / by Ditlew M. Frederiksen.",
+     "1907",
+     24
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-21_91_135",
+     "The Atlanta Constitution 1958-11-21: Vol 91 Iss 135",
+     "1958",
+     56
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10705.4",
+     "Tax Reform: The Alternative Minimum Tax (IF10705, v4, December 4, 2017)",
+     "2017",
+     3
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1946.12.29",
+     "大眾報 (澳門) 1946.12.29",
+     "1946",
+     2
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001498",
+     "NASA Technical Reports Server (NTRS) 19620001498: Interplanetary Trajectory Optimization with Powerlimited Propulsion Systems",
+     "1962",
+     30
+    ],
+    [
+     "uconn_libraries",
+     "cataloguegnr411903fran",
+     "Catalogue général des manuscrits des bibliothèques publiques de France : Départements",
+     "1903",
+     832
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.23",
+     "臺灣日日新報 1938.03.23",
+     "1938",
+     7
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1893_00016",
+     "Il Popolo Romano 1893 00016",
+     "1893",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770102_1",
+     "Diario Crónica 19770102",
+     "1977",
+     20
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257886_mpeg21",
+     "Journal de La Haye 26-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "brasiliana",
+     "9786550190149",
+     "Trabalho de campo: contribuições do curso de Geografia-Licenciatura da UFFS ao ensino e à pesquisa",
+     "2022",
+     359
+    ],
+    [
+     "bplscarwm",
+     "orderauthorizing00preb",
+     "Order authorizing Joshua Brackett to receive Preble's pay as General Court member [manuscript]",
+     "1777",
+     2
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940092901",
+     "North China Daily News - 1940-09-29",
+     "1940",
+     18
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc_isl_BP194-I78-1900z-18016",
+     "Nuʹzhat-i Is̲nā ʻasharīyah",
+     "1900",
+     606
+    ],
+    [
+     "californiastatelibrary",
+     "miningscien68unse",
+     "Mining and Scientific Press (Jan.-June 1894)",
+     "1894",
+     428
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001503",
+     "NASA Technical Reports Server (NTRS) 19620001503: Feasibility of Interstellar Travel",
+     "1962",
+     21
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.2008-Nov-11.1",
+     "Change In Portfolios: 1/34/1/2008- Cab.dated 11/11/2008",
+     "2008",
+     2
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671618_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 28-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-22_91_136",
+     "The Atlanta Constitution 1958-11-22: Vol 91 Iss 136",
+     "1958",
+     22
+    ],
+    [
+     "duke_libraries",
+     "archiveserial00duke",
+     "The Archive / Duke University (vol. 50)",
+     "1925",
+     218
+    ],
+    [
+     "statelibrarypennsylvania",
+     "annualbanquet00ches_0",
+     "Annual banquet",
+     "",
+     34
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120307_metro_br_metro-curitiba",
+     "Metro Brazil - Metro Curitiba - 2012-03-07",
+     "2012",
+     16
+    ],
+    [
+     "biblio-fbk",
+     "BiblioFBK-FBKPRESS_QS-6",
+     "La bottega della scienza : un laboratorio “junior” di ricerca partecipata / a cura di Michele Serra",
+     "2021",
+     64
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770102_2",
+     "Diario Crónica 19770102",
+     "1977",
+     20
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_19_10_1966",
+     "The Australian Women's Weekly 19-10-1966",
+     "1966",
+     116
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-5240",
+     "Christmas Day, [by] Rebecca Mary Bibby; The Morgans of Tredegar; Gardd Cymru, [gan] Ieuan ap Iolo : ton - \"Glenydd y Dee, neu Lang-go-lee\"; Clecyddion y plwyf (The parish clackers), [gan] Dyfnwal; \"Galar gwraig y meddwyn\", by the ",
+     "1880",
+     4
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18731113",
+     "Diario La Prensa 18731113",
+     "1873",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-24_91_137",
+     "The Atlanta Constitution 1958-11-24: Vol 91 Iss 137",
+     "1958",
+     30
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2021-01-13.202107152136002377",
+     "Gujarat Gazette, 2021-01-13, Extraordinary, Part I-B Extra, Number 36",
+     "2021",
+     3
+    ],
+    [
+     "indic-manuscripts",
+     "bhavishyamahapuranam4kannada_668_x",
+     "Bhavishya Maha Puranam 4 Kannada",
+     "",
+     693
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-rbsc-civilian-folio155-v12-n07-june-1919-16118",
+     "The Civilian Vol.12 No. 007: June, 1919",
+     "1919",
+     52
+    ],
+    [
+     "nationallibraryofscotland",
+     "correspondenceof00bann",
+     "Correspondence of Sir Robert Kerr, First Earl of Ancram and his son, William, Third Earl of Lothian",
+     "1875",
+     414
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-06-30_1",
+     "Gazette of the United-States. - 1790-06-30, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "state_library_mass",
+     "manualforuseofge1862mass",
+     "A manual for the use of the General Court",
+     "1858",
+     276
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_104",
+     "Gazeta Lwowska. 1825, nr 104",
+     "1825",
+     4
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001648",
+     "NASA Technical Reports Server (NTRS) 19620001648: STRUCTURAL BEHAVIOR AND COMPRESSIVE STRENGTH OF CIRCULAR CYLINDERS WITH LONGITUDINAL STIFFENING",
+     "1962",
+     36
+    ],
+    [
+     "sciencespo",
+     "sc_0000890344_00000001280886",
+     "Paris, Londres, Bruxelles",
+     "1838",
+     26
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770102_3",
+     "Diario Crónica 19770102",
+     "1977",
+     20
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02482",
+     "Diário de Lisboa 1928-03-06: ano 7, n.º 2118",
+     "1928",
+     8
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "3555554",
+     "Il cotonificio Cantoni nella storia dell'industria cotoniera italiana [recensione]",
+     "1972",
+     3
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-07",
+     "The Japan Times 1904.07.07",
+     "1904",
+     8
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berrutti_rollo1108-Coleccion-La-Unidad-1984a1990",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1108 - Coleccion La Unidad de 1984 a 1990",
+     "",
+     186
+    ],
+    [
+     "colonial-office-gb-publications",
+     "sarawak-report-1957",
+     "Sarawak Annual Report 1957",
+     "1958",
+     255
+    ],
+    [
+     "smithsonian",
+     "Anpao28",
+     "Anpao = the daybreak",
+     "1908",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-25_91_138",
+     "The Atlanta Constitution 1958-11-25: Vol 91 Iss 138",
+     "1958",
+     44
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001676",
+     "NASA Technical Reports Server (NTRS) 19620001676: Comparison of Fission Electric Cell Geometries",
+     "1961",
+     27
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170817_2294",
+     "Diario de Valencia 1917-08-17",
+     "1917",
+     4
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.16980",
+     "Report On Criminal And Civil Justice In The Hyderabad Assigned Districts For 1880",
+     "1881",
+     97
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_hospital-medical-nursing-world_v27-n06-june-1925-20419",
+     "Hospital, medical and nursing world. Vol.27 No. 006: June, 1925",
+     "1925",
+     60
+    ],
+    [
+     "jcbperu",
+     "refutaciondeunin00inde",
+     "Refutacion de un informe del doctor don J. Gastañeta, diputado avaluador del gremio de médicos, : al señor jeneral prefecto, dirijido á demonstrar que los profesores de medicina estranjeros deben pagar el maximum de la contribucio",
+     "1838",
+     20
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050311",
+     "Hong Kong Daily Press 1905-03-11",
+     "1905",
+     10
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-5_20230911_2137",
+     "Carta Circular # 3, Julio 9, 1919",
+     "1919",
+     1
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770102_5",
+     "Diario Crónica 19770102",
+     "1977",
+     16
+    ],
+    [
+     "landsbokasafn",
+     "Frumvarptillagau000127736v0Reyk",
+     "Frumvarp til laga um kosningar til Alþingis.",
+     "1851",
+     24
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_186",
+     "Gazeta Krakowska. 1843, nr 186",
+     "1843",
+     4
+    ],
+    [
+     "Bali",
+     "kakawin-malawi-b",
+     "Kakawin Malawi B",
+     "",
+     27
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.12m",
+     "朝鮮日報 1927.03.12m",
+     "1927",
+     2
+    ],
+    [
+     "lshtmlibrary",
+     "b21361927",
+     "Vaccination and small pox [electronic resource]",
+     "1882",
+     28
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "FloridasJohnPennekampcoralreefstatepark",
+     "Florida's John Pennekamp coral reef state park.",
+     "",
+     3
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001704",
+     "NASA Technical Reports Server (NTRS) 19620001704: The Response of Ribbed Panels to Reverberant Acoustic Fields",
+     "1962",
+     28
+    ]
+   ],
+   "updated": "2027-01-01",
+   "shards": 128,
+   "languages": [
+    "english",
+    "spa",
+    "por",
+    "Dutch",
+    "pol;ger",
+    "spa",
+    "",
+    "english",
+    "ger",
+    "spa",
+    "eng",
+    "English",
+    "English",
+    "English",
+    "english",
+    "",
+    "eng",
+    "fre",
+    "lat",
+    "fre",
+    "spa",
+    "por",
+    "eng",
+    "pol",
+    "dut",
+    "eng",
+    "kor",
+    "spa · lat",
+    "english",
+    "tel",
+    "spa",
+    "chi",
+    "English",
+    "English",
+    "eng",
+    "eng",
+    "spa",
+    "English",
+    "eng",
+    "eng",
+    "pol",
+    "English",
+    "eng",
+    "kor",
+    "english",
+    "eng",
+    "lat",
+    "spa",
+    "chi",
+    "eng",
+    "eng",
+    "spa",
+    "English",
+    "ger",
+    "English",
+    "English · Malayalam",
+    "English",
+    "ita",
+    "english",
+    "",
+    "Dutch",
+    "spa",
+    "eng · hin",
+    "spa",
+    "eng",
+    "spa",
+    "Sindhi",
+    "chi",
+    "pol",
+    "fre",
+    "por",
+    "English",
+    "fre",
+    "english",
+    "eng",
+    "Dutch",
+    "english",
+    "English",
+    "eng",
+    "spa",
+    "spa",
+    "",
+    "por",
+    "pol",
+    "English",
+    "english",
+    "por",
+    "Urdu",
+    "eng",
+    "eng",
+    "eng",
+    "spa",
+    "eng",
+    "spa",
+    "english",
+    "English",
+    "English",
+    "eng",
+    "english",
+    "eng",
+    "eng",
+    "san",
+    "pol",
+    "wel",
+    "kor",
+    "eng · guj",
+    "eng",
+    "English",
+    "eng",
+    "spa",
+    "ita",
+    "chi",
+    "fre",
+    "english",
+    "ita",
+    "English",
+    "spa",
+    "",
+    "dak · eng",
+    "eng",
+    "eng",
+    "spa",
+    "Dutch",
+    "ban",
+    "English",
+    "",
+    "English",
+    "spa",
+    "english",
+    "",
+    "Dutch",
+    "eng",
+    "ice",
+    "por",
+    "",
+    "eng",
+    "por",
+    "spa",
+    "fre · arm",
+    "spa",
+    "lat",
+    "english",
+    "english",
+    "English",
+    "",
+    "spa",
+    "pol;ger",
+    "",
+    "fre",
+    "pol",
+    "spa",
+    "mal",
+    "por",
+    "eng",
+    "chi",
+    "ita",
+    "fre",
+    "English",
+    "english",
+    "English",
+    "spa",
+    "eng",
+    "English",
+    "por",
+    "English",
+    "afr",
+    "spa",
+    "fre",
+    "spa",
+    "eng",
+    "kor",
+    "pol",
+    "eng",
+    "english",
+    "kor",
+    "English",
+    "dut",
+    "spa",
+    "chi",
+    "chi",
+    "tel",
+    "spa",
+    "eng",
+    "English",
+    "ita",
+    "eng",
+    "eng",
+    "",
+    "English",
+    "english",
+    "eng",
+    "eng",
+    "Dutch",
+    "lat",
+    "spa",
+    "spa",
+    "Dutch",
+    "chi",
+    "eng",
+    "eng",
+    "por",
+    "ger",
+    "English",
+    "English",
+    "english",
+    "ger",
+    "English",
+    "English · Malayalam",
+    "english",
+    "spa",
+    "spa",
+    "spa",
+    "",
+    "spa",
+    "eng · hin",
+    "pol",
+    "Sindhi",
+    "pol",
+    "chi",
+    "por",
+    "english",
+    "English",
+    "English",
+    "fre",
+    "eng",
+    "spa",
+    "spa",
+    "eng",
+    "fre",
+    "eng",
+    "English",
+    "English",
+    "english",
+    "pol",
+    "kor",
+    "Urdu",
+    "spa",
+    "eng",
+    "por",
+    "chi",
+    "eng",
+    "English",
+    "english",
+    "eng",
+    "ita",
+    "san",
+    "eng",
+    "english",
+    "wel",
+    "spa",
+    "",
+    "eng · guj",
+    "English",
+    "English",
+    "fre",
+    "Dutch",
+    "english",
+    "Dutch",
+    "chi",
+    "fre",
+    "eng",
+    "por",
+    "ita",
+    "spa",
+    "spa",
+    "eng",
+    "dak · eng",
+    "english",
+    "English",
+    "English",
+    "ban",
+    "spa",
+    "",
+    "english",
+    "eng",
+    "",
+    "ice",
+    "pol",
+    "eng",
+    "spa",
+    "por",
+    "spa",
+    "",
+    "por",
+    "eng",
+    "English",
+    "arm · fre",
+    "english",
+    "spa",
+    "pol;ger",
+    "fre",
+    "spa",
+    "spa",
+    "fre",
+    "",
+    "English",
+    "pol",
+    "eng",
+    "kor",
+    "lat",
+    "English",
+    "mal",
+    "english",
+    "eng",
+    "English",
+    "chi",
+    "chi",
+    "fre",
+    "English",
+    "por",
+    "spa",
+    "eng",
+    "afr",
+    "ita",
+    "",
+    "English",
+    "english",
+    "fre",
+    "fre",
+    "Dutch",
+    "eng",
+    "kor",
+    "eng",
+    "dut",
+    "por",
+    "spa",
+    "Dutch",
+    "chi",
+    "tel",
+    "por",
+    "English",
+    "eng",
+    "english",
+    "English",
+    "english",
+    "eng",
+    "eng",
+    "eng",
+    "spa",
+    "spa",
+    "eng",
+    "",
+    "eng",
+    "eng",
+    "pol",
+    "English",
+    "english",
+    "por",
+    "English",
+    "ger",
+    "eng",
+    "eng · eng",
+    "spa",
+    "spa",
+    "English",
+    "spa",
+    "spa",
+    "English",
+    "eng · hin",
+    "English",
+    "English · Malayalam",
+    "english",
+    "spa",
+    "pol",
+    "chi",
+    "Sindhi",
+    "pol",
+    "English",
+    "spa",
+    "eng",
+    "kor",
+    "eng",
+    "eng",
+    "English",
+    "eng",
+    "chi",
+    "english",
+    "fre",
+    "",
+    "ita",
+    "spa",
+    "Dutch",
+    "por",
+    "eng",
+    "",
+    "Urdu",
+    "eng",
+    "english",
+    "eng",
+    "Dutch",
+    "English",
+    "eng",
+    "eng",
+    "por",
+    "italian",
+    "spa",
+    "english",
+    "wel",
+    "spa",
+    "English",
+    "eng · guj",
+    "san",
+    "English",
+    "eng",
+    "",
+    "eng",
+    "pol",
+    "english",
+    "fre",
+    "spa",
+    "por",
+    "ita",
+    "eng",
+    "spa",
+    "eng",
+    "dak · eng",
+    "English",
+    "english",
+    "spa",
+    "eng",
+    "English",
+    "spa",
+    "English",
+    "spa",
+    "spa",
+    "ice",
+    "pol",
+    "ban",
+    "kor",
+    "eng",
+    "",
+    "english"
+   ]
+  },
+  {
+   "name": "part-835",
+   "volumes": [
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-26_91_139",
+     "The Atlanta Constitution 1958-11-26: Vol 91 Iss 139",
+     "1958",
+     34
+    ],
+    [
+     "deliatimes",
+     "DET_19490630",
+     "Delia Times (1949-06-30)",
+     "1949",
+     8
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "flora-medica-brasiliense",
+     "Flora Médica Brasiliense [Fac-similado]",
+     "2003",
+     358
+    ],
+    [
+     "kingscollegelondon",
+     "b21301232",
+     "Physiologische Resultate der Vivisectionen neuerer Zeit [electronic resource] : eine von der Kopenhagener Universität gekrönte Preisschrift",
+     "1825",
+     380
+    ],
+    [
+     "bulac",
+     "HARATCH_1984-11",
+     "Յառաջ = Haratch",
+     "1984",
+     88
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1946.01.11",
+     "華僑報 (澳門) 1946.01.11",
+     "1946",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770102_6",
+     "Diario Crónica 19770102",
+     "1977",
+     16
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "monitore-romano-1849-07",
+     "Monitore romano 1849-07",
+     "1849",
+     25
+    ],
+    [
+     "polishpdbooks",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002330_1852_I_036",
+     "Allgemeines Reichs-Gesetz-und Regierungsblatt für das Kaiserthum Osterreich = Powszechny Dziennik Praw Państwa i Rządu dla Cesarstwa Austryackiego. 1852, oddział 1, cz. 36",
+     "1852",
+     248
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940100101",
+     "North China Daily News - 1940-10-01",
+     "1940",
+     12
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1895-11-19",
+     "Boletín Oficial de la República Argentina. 1895 1ra sección",
+     "1895",
+     15
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-27_9_29",
+     "The Atlanta Journal 1958-11-27: Vol 9 Iss 29",
+     "1958",
+     168
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.24",
+     "臺灣日日新報 1938.03.24",
+     "1938",
+     7
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001732",
+     "NASA Technical Reports Server (NTRS) 19620001732: Photosynthetic Gas Exchange in the Closed Ecosystem for Space. Phase II",
+     "1961",
+     48
+    ],
+    [
+     "jcbfrench",
+     "landeuxmillequat01merc_6",
+     "L'an deux mille quatre cent quarante. : Rêve s'il en fût jamais; suivi de L'homme de fer, songe.",
+     "1798",
+     408
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0107gove_h6z7",
+     "Government Gazette British Columbia (August 31, 1967)",
+     "1967",
+     66
+    ],
+    [
+     "kerala-archives",
+     "bhumisasthram1953form2kejob",
+     "1953 - മദ്ധ്യമഭൂമിശാസ്ത്രം - രണ്ടാം ഫാറത്തിലേക്കു് - കെ.ഇ. ജോബ്",
+     "1953",
+     114
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010720070_mpeg21",
+     "Amsterdamse courant 23-01-1806",
+     "1806",
+     4
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1875.05.27",
+     "申報 1875.05.27",
+     "1875",
+     4
+    ],
+    [
+     "kksu-ramtek-lib",
+     "hOwy_m-1642-laghu-yama-smriti-of-yama-dharma-shastra-kavikulguru-kalidas-sanskrit-uni",
+     "M 1642 Laghu Yama Smriti Of Yama Dharma Shastra Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     8
+    ],
+    [
+     "YorkUniversity",
+     "guanzijiaozheng202guan",
+     "Guanzi jiao zheng : 24 juan",
+     "1873",
+     106
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770103_1",
+     "Diario Crónica 19770103",
+     "1977",
+     20
+    ],
+    [
+     "kashijangamwadimath",
+     "EmIH_veda-sanskriti-parichay-vol.-9-10-by-pro.-k.-s.-narayanacharya-kannada-veda-vidya-prakashan",
+     "Veda Sanskriti Parichay Vol. 9 & 10 By Pro. K. S. Narayanacharya ( Kannada) Veda Vidya Prakashan",
+     "",
+     503
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671619_mpeg21",
+     "Nieuwe Surinaamsche courant 29-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0849",
+     "FBIS Daily Report: Latin America, Vol. VI No. 032, 17 February 1982",
+     "1982",
+     32
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1832_00469",
+     "Diario de Pernambuco 1832 00469",
+     "1832",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-28_91_140",
+     "The Atlanta Constitution 1958-11-28: Vol 91 Iss 140",
+     "1958",
+     36
+    ],
+    [
+     "opallibriantichi",
+     "imgmar4617MiscellaneaOpal",
+     "Operum philosophicorum, t. 1 (Jean-Baptiste Du Hamel)",
+     "1681",
+     805
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0939",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 229, 30 November 1981",
+     "1981",
+     128
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001733",
+     "NASA Technical Reports Server (NTRS) 19620001733: Photosynthetic Gas Exchange in the Closed Ecosystem for Space. Phase II",
+     "1961",
+     53
+    ],
+    [
+     "johnmkellyrare",
+     "mmoiresetrappo02cong",
+     "Mémoires et rapports (section d'expression française)",
+     "1922",
+     451
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "annurioestatstic1917cear",
+     "Annuário Estatístico do Ceará",
+     "1918",
+     257
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1875.05.29",
+     "申報 1875.05.29",
+     "1875",
+     4
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_06_1887",
+     "The Sydney Morning Herald 02-06-1887",
+     "1887",
+     12
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_w1s",
+     "Die Hervormer: 1 Maart 1930",
+     "1930",
+     14
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770103_2",
+     "Diario Crónica 19770103",
+     "1977",
+     20
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8SCSUP06069NOR",
+     "Turistbref från en resa i Norge sommaren 1875",
+     "1876",
+     296
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-07-03_1",
+     "Gazette of the United-States. - 1790-07-03, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "canadahongkonglibrary",
+     "canadahongkongup113join",
+     "Canada and Hong Kong Update = Jia Gang Yan Jiu Tong Xun",
+     "1991",
+     224
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1920-11-13_N_1154",
+     "Caras y Caretas (Buenos Aires) 1154",
+     "1920",
+     136
+    ],
+    [
+     "jcbhaiti",
+     "relationdeladp00fern",
+     "Relation de la déportation et de l'exil a Cayenne d'un jeune Français, : sous le consulat de Buonaparte, en 1802. En sept lettres",
+     "1816",
+     172
+    ],
+    [
+     "libraryofvirginia",
+     "buildersthe1957jarr",
+     "Builders, The",
+     "1957",
+     60
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_105",
+     "Gazeta Lwowska. 1825, nr 105",
+     "1825",
+     4
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1902-03-29",
+     "Amigoe di Curacao (29 Maart 1902)",
+     "1902",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-11-29_91_141",
+     "The Atlanta Constitution 1958-11-29: Vol 91 Iss 141",
+     "1958",
+     24
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620001765",
+     "NASA Technical Reports Server (NTRS) 19620001765: Strength and High-Temperature Stability of Dispersion Strengthened Nickel-MgO Alloys",
+     "1961",
+     6
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02483",
+     "Diário de Lisboa 1928-03-07: ano 7, n.º 2119",
+     "1928",
+     8
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1872.10.10",
+     "North China Herald 1872.10.10",
+     "1872",
+     20
+    ],
+    [
+     "starr",
+     "injasujikwon147u018800",
+     "Inja suji : kwon 1-47, umyang myoyong, che 1-5, mannyondo",
+     "",
+     163
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-08",
+     "The Japan Times 1904.07.08",
+     "1904",
+     8
+    ],
+    [
+     "jcbportugalbrazil",
+     "inquirioassentad00ragu",
+     "Inquirição. : Assentada = aos vinte e seis dias do mez de outubro de mil oitocentos vinte e dous annos.....o capitão mor Joze Joaquim da Rocha, natural da cidade de Marianna, e morador nesta Corte na rua d'Ajuda, cazado, de 45 ann",
+     "1824",
+     12
+    ],
+    [
+     "ealmucollection",
+     "liushihongshu02unse",
+     "Liu shi hong shu",
+     "1611",
+     144
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170818_2295",
+     "Diario de Valencia 1917-08-18",
+     "1917",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770103_3",
+     "Diario Crónica 19770103",
+     "1977",
+     20
+    ],
+    [
+     "edison-patent",
+     "edisonpatent704303",
+     "Edison Patent 704303",
+     "1900",
+     3
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "coloramaclaradud00alex",
+     "Colorama : Clara Dudley's color idea book",
+     "1946",
+     28
+    ],
+    [
+     "telugu-palm-leaf",
+     "Telugu_TEL_B_0015__D_0231",
+     "mahabharathamu",
+     "",
+     294
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-01_91_142",
+     "The Atlanta Constitution 1958-12-01: Vol 91 Iss 142",
+     "1958",
+     30
+    ],
+    [
+     "ncsulibraries",
+     "elementsofscie00nort",
+     "Elements of scientific agriculture : or the connection between science and the art of practical farming, prize essay of the New York Stat Agricul. Society.",
+     "1850",
+     236
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002105",
+     "NASA Technical Reports Server (NTRS) 19620002105: Important Research Problems in Missile and Spacecraft Structural Dynamics",
+     "1962",
+     64
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050313",
+     "Hong Kong Daily Press 1905-03-13",
+     "1905",
+     8
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00036243",
+     "Annual report - Office of the Public Complaints Commissioner",
+     "",
+     54
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "naturalnews1997fielc",
+     "Natural news",
+     "1997",
+     7
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_189",
+     "Gazeta Krakowska. 1843, nr 189",
+     "1843",
+     4
+    ],
+    [
+     "pacifica",
+     "kpfafoliojul76paci",
+     "KPFA Folio",
+     "1976",
+     22
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.13e",
+     "朝鮮日報 1927.03.13e",
+     "1927",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770103_5",
+     "Diario Crónica 19770103",
+     "1977",
+     20
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18880320",
+     "Victoria Daily Times (1888-03-20)",
+     "1888",
+     4
+    ],
+    [
+     "bplill",
+     "everybodysbookof00howe",
+     "Everybody's book of epitaphs",
+     "1894",
+     200
+    ],
+    [
+     "museumofcomparativezoology",
+     "anzeigerderkaise32kais",
+     "Anzeiger der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe",
+     "1895",
+     318
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1946.12.30",
+     "大眾報 (澳門) 1946.12.30",
+     "1946",
+     2
+    ],
+    [
+     "universityofglasgow",
+     "b21458686",
+     "A treatise on the physiology and diseases of the ear; containing a comparative view of its structure and functions, and of its various diseases, arranged according to the anatomy of the organ ... [electronic resource]",
+     "1826",
+     288
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-02_91_143",
+     "The Atlanta Constitution 1958-12-02: Vol 91 Iss 143",
+     "1958",
+     40
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0946",
+     "FBIS Daily Report: Middle East & Africa, Tables of Contents, Vol. V No. 126-147, July 1981",
+     "1981",
+     62
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002150",
+     "NASA Technical Reports Server (NTRS) 19620002150: Radiation Exchange Between Two Flat Surfaces Separated by an Absorbing Gas",
+     "1962",
+     22
+    ],
+    [
+     "ubclibrary",
+     "dietechnikdergei00kunt",
+     "Die Technik der geistigen Arbeit",
+     "1922",
+     108
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "boletndelasocied3189soci",
+     "Boletín de la Sociedad Geográfica de Lima.",
+     "1891",
+     518
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1200457",
+     "The Personnel Of The Huzur Staff / ഹുസൂര്‍ സ്റ്റാഫിലെ ജീവനക്കാര്‍",
+     "1927",
+     4
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1893_00017",
+     "Il Popolo Romano 1893 00017",
+     "1893",
+     6
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-93-169",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1993",
+     35
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20040721-0065-2554",
+     "Parlamento Uruguay Versión Taquigráfica 2554 de 20040721",
+     "2004",
+     29
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19081205",
+     "Diario Oficial Uruguay 1908-12-05",
+     "1908",
+     16
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770103_6",
+     "Diario Crónica 19770103",
+     "1977",
+     20
+    ],
+    [
+     "rajasthan-gazette",
+     "in.gazette.rajasthan.2019-11-28.extraordinary-1936729",
+     "Rajasthan Gazette, 2019-11-28, Extraordinary, Part 1 (B)",
+     "2019",
+     2
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.25",
+     "臺灣日日新報 1938.03.25",
+     "1938",
+     7
+    ],
+    [
+     "journal-de-la-haye-user-uploads",
+     "ddd_010257887_mpeg21",
+     "Journal de La Haye 28-01-1846",
+     "1846",
+     4
+    ],
+    [
+     "sindh-library",
+     "san_0650",
+     "نالوتري (سنڌي نج نالا)",
+     "2008",
+     380
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-03_91_144",
+     "The Atlanta Constitution 1958-12-03: Vol 91 Iss 144",
+     "1958",
+     42
+    ],
+    [
+     "national-library-china-rare-books",
+     "nlc-892-002256954-362302",
+     "駢雅訓纂 十六卷，卷首一卷，序目一卷，駢雅七卷 第4冊",
+     "1894",
+     80
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1872.09.28",
+     "North China Herald 1872.09.28",
+     "1872",
+     20
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002195",
+     "NASA Technical Reports Server (NTRS) 19620002195: Static Thrust Augmentation of a Rocket-Ejector System with a Heated Supersonic Primary Jet",
+     "1962",
+     30
+    ],
+    [
+     "gazeta-urzedowa",
+     "jbc.bj.uj.edu.pl.0040_NDIGCZAS031646_85526855",
+     "Tygodnik Petersburski : gazeta urzędowa Królestwa Polskiego. R.11, Cz.21, № 41 (9 czerwca 1840)",
+     "1840",
+     6
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671620_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 29-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "fbis-reports-near-east-south-asia",
+     "micro_IA1176910_0753",
+     "FBIS Daily Report: Near East & South Asia, No. 066, 5 April 1991",
+     "1991",
+     78
+    ],
+    [
+     "uconn_libraries",
+     "cataloguegnr42fran",
+     "Catalogue général des manuscrits des bibliothèques publiques de France : Départements",
+     "1904",
+     868
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120307_metro_br_metro-porto-alegre",
+     "Metro Brazil - Metro Porto Alegre - 2012-03-07",
+     "2012",
+     16
+    ],
+    [
+     "lincolncollection",
+     "abrahamlincolnpr00vete",
+     "Abraham Lincoln, President of the United States, is dead",
+     "1865",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770104_1",
+     "Diario Crónica 19770104",
+     "1977",
+     20
+    ],
+    [
+     "canadianpamphlets",
+     "landlivingwealth00gran",
+     "Land, a living and wealth : the story of farming and social conditions in Western Canada.",
+     "1913",
+     60
+    ],
+    [
+     "loc-congressional-research-service",
+     "crs-if10706.4",
+     "Key Issues in Tax Reform: The Charitable Deduction for Individuals (IF10706, v4, November 15, 2017)",
+     "2017",
+     3
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_19_11_1938",
+     "The Australian Women's Weekly 19-11-1938",
+     "1938",
+     92
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18731114",
+     "Diario La Prensa 18731114",
+     "1873",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-04_91_145",
+     "The Atlanta Constitution 1958-12-04: Vol 91 Iss 145",
+     "1958",
+     50
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-07-07_1",
+     "Gazette of the United-States. - 1790-07-07, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "brasiliana",
+     "9786550190194",
+     "Políticas públicas de saúde mental como promotoras de cidadania e (re)inserção social: um novo lugar para ser feliz?",
+     "2022",
+     131
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002322",
+     "NASA Technical Reports Server (NTRS) 19620002322: ADVANCED STATIC INVERTER UTILIZING DIGITAL TECHNIQUES AND HARMONIC CANCELLATION",
+     "1962",
+     46
+    ],
+    [
+     "bplscarwm",
+     "orderbyjameswarr00warr",
+     "Order by James Warren for the General Court to write Congressional delegates about raising troops [manuscript]",
+     "1776",
+     2
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02484",
+     "Diário de Lisboa 1928-03-08: ano 7, n.º 2120",
+     "1928",
+     8
+    ],
+    [
+     "mcgilluniversityislamicstudies",
+     "McGillLibrary-rbsc_isl_BP50-N34-1900z-17955",
+     "Tārīk̲h̲ Islām : ḥiṣṣah-i duvvum mukammil tārīk̲h̲ khulafā-yi Rāshidīn",
+     "1900",
+     196
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770104_2",
+     "Diario Crónica 19770104",
+     "1977",
+     20
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_106",
+     "Gazeta Lwowska. 1825, nr 106",
+     "1825",
+     4
+    ],
+    [
+     "californiastatelibrary",
+     "miningscien69unse",
+     "Mining and Scientific Press (July-Dec. 1894)",
+     "1894",
+     428
+    ],
+    [
+     "duke_libraries",
+     "archiveserial18871932duke",
+     "The Archive [serial]",
+     "1925",
+     246
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-09",
+     "The Japan Times 1904.07.09",
+     "1904",
+     8
+    ],
+    [
+     "india-cabsec",
+     "in.gov.cabsec.council.cip.2008-Nov-30.1",
+     "Change In Portfolios: 1/34/1/2008- Cab.dated 30/11/2008",
+     "2008",
+     2
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-05_91_146",
+     "The Atlanta Constitution 1958-12-05: Vol 91 Iss 146",
+     "1958",
+     64
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170819_2296",
+     "Diario de Valencia 1917-08-19",
+     "1917",
+     6
+    ],
+    [
+     "statelibrarypennsylvania",
+     "annualcatalogfor00ober",
+     "Annual catalog for the Theological Seminary at Oberlin, Ohio.",
+     "1893",
+     40
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002325",
+     "NASA Technical Reports Server (NTRS) 19620002325: GIMBAL GEOMETRY AND ATTITUDE SENSING OF THE ST-124 STABILIZED PLATFORM",
+     "1962",
+     28
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050314",
+     "Hong Kong Daily Press 1905-03-14",
+     "1905",
+     8
+    ],
+    [
+     "biblio-fbk",
+     "BiblioFBK-FBKPRESS_SE-1",
+     "Raccontascienza : nove storie favolose per bambini e ragazzi / racconti di : Annalisa Armani ... [et al.]",
+     "2019",
+     92
+    ],
+    [
+     "cardiffuniversitycollection",
+     "wg35-2-5247",
+     "Can newydd, am ddull caredigaeth mab ifanc, ynghyd a'r rhwystrau oedd yn ei gyfarfod mewn perthynas i hyny, [gan] Levi Gibbon",
+     "",
+     4
+    ],
+    [
+     "nationallibraryofscotland",
+     "correspondenceof00waus",
+     "Correspondence of Sir Patrick Waus of Barnbarroch, Knight ... 1540-1597",
+     "1882",
+     690
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770104_3",
+     "Diario Crónica 19770104",
+     "1977",
+     20
+    ],
+    [
+     "mcgilluniversityrarebooks",
+     "McGillLibrary-rbsc-civilian-folio155-v12-n08-july-1919-16119",
+     "The Civilian Vol.12 No. 008: July, 1919",
+     "1919",
+     60
+    ],
+    [
+     "gujarat-gazette",
+     "in.gazette.gujarat.2021-01-13.202107152136164257",
+     "Gujarat Gazette, 2021-01-13, Extraordinary, Part I-B Extra, Number 37",
+     "2021",
+     4
+    ],
+    [
+     "indic-manuscripts",
+     "bhavishyamahapuranam7kannada_656_a",
+     "Bhavishya Maha Puranam 7 Kannada",
+     "",
+     373
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_190",
+     "Gazeta Krakowska. 1843, nr 190",
+     "1843",
+     4
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-06_91_147",
+     "The Atlanta Constitution 1958-12-06: Vol 91 Iss 147",
+     "1958",
+     24
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002329",
+     "NASA Technical Reports Server (NTRS) 19620002329: Estimation of Critical Temperature for Surface Ion Currents from Electron Emission Data",
+     "1962",
+     20
+    ],
+    [
+     "state_library_mass",
+     "manualforuseofge1863mass",
+     "A manual for the use of the General Court",
+     "1858",
+     270
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.13m",
+     "朝鮮日報 1927.03.13m",
+     "1927",
+     2
+    ],
+    [
+     "deliatimes",
+     "DET_19490707",
+     "Delia Times (1949-07-07)",
+     "1949",
+     8
+    ],
+    [
+     "huaqiaobao-macao-archive",
+     "huaqiaobao-macao-1946.01.12",
+     "華僑報 (澳門) 1946.01.12",
+     "1946",
+     4
+    ],
+    [
+     "biblioteca-seminario-pordenone",
+     "3555558",
+     "Castions di Zoppola e la sua storia [recensione]",
+     "1972",
+     2
+    ],
+    [
+     "sciencespo",
+     "sc_0000891116_00000001557731",
+     "Éléments de l'économie politique : exposé des notions fondamentales de cette science",
+     "1848",
+     441
+    ],
+    [
+     "colonial-office-gb-publications",
+     "sarawak-report-1958",
+     "Sarawak Annual Report 1958",
+     "1959",
+     247
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770104_5",
+     "Diario Crónica 19770104",
+     "1977",
+     20
+    ],
+    [
+     "smithsonian",
+     "Anpao28A",
+     "Anpao = the daybreak",
+     "1908",
+     4
+    ],
+    [
+     "westbengalsecretariat",
+     "wbsl.16982",
+     "Report On The Administration Of Civil Justice In The Presidency Of Madras For The Year 1885",
+     "1886",
+     116
+    ],
+    [
+     "giornali-e-periodici-ottocento",
+     "nabab-01-1885",
+     "Nabab 01-1885",
+     "1885",
+     124
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-08_91_148",
+     "The Atlanta Constitution 1958-12-08: Vol 91 Iss 148",
+     "1958",
+     32
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.26",
+     "臺灣日日新報 1938.03.26",
+     "1938",
+     7
+    ],
+    [
+     "mcgilluniversityosler",
+     "McGillLibrary-osl_hospital-medical-nursing-world_v28-n02-aug-1925-20420",
+     "Hospital, medical and nursing world. Vol.28 No. 002: August, 1925",
+     "1925",
+     60
+    ],
+    [
+     "archivos-del-terror-de-uruguay",
+     "archivos-del-terror-de-uruguay_sid-berrutti_rollo1109-Coleccion-Conviccion-1983a1984",
+     "Archivos del Terror de Uruguay - Archivo SID (Berrutti) - Rollo 1109 - Coleccion Convicción de 1983 a 1984",
+     "",
+     484
+    ],
+    [
+     "jcbperu",
+     "refutaciondocume00lp",
+     "Refutacion documentada de las principales falsedades y errores de hecho y de derecho que contiene el manifiesto publicado por el S.D.D. Mariano Santos Quiros, : contra los majistrados de la Suprema Corte de Justicia que sentenciar",
+     "1831",
+     106
+    ],
+    [
+     "amsterdamse-courant-user-uploads",
+     "ddd_010720071_mpeg21",
+     "Amsterdamse courant 25-01-1806",
+     "1806",
+     4
+    ],
+    [
+     "historiaeducacionpuertorico",
+     "carta-5_20230913",
+     "Circular Letter # 22, August 28, 1923",
+     "1923",
+     1
+    ],
+    [
+     "Bali",
+     "kakawin-manuk-dadali",
+     "Kakawin Manuk Dadali",
+     "",
+     15
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002330",
+     "NASA Technical Reports Server (NTRS) 19620002330: BEARINGS FOR VACUUM OPERATION RETAINER MATERIAL AND DESIGN",
+     "1962",
+     26
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940093001",
+     "North China Daily News - 1940-09-30",
+     "1940",
+     12
+    ],
+    [
+     "landsbokasafn",
+     "Frumvarptillagau000127743v0Reyk",
+     "Frumvarp til laga um stöðu Íslands í fyrirkomulagi ríkisins og um ríkisþingskosningar á Íslandi ;",
+     "1850",
+     66
+    ],
+    [
+     "lshtmlibrary",
+     "b21361939",
+     "Vaccination brought home to the people [electronic resource]",
+     "1876",
+     54
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671621_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 30-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770104_6",
+     "Diario Crónica 19770104",
+     "1977",
+     20
+    ],
+    [
+     "statelibraryandarchivesofflorida",
+     "floridasouthseasplantationoncaptivatingcaptivaisland",
+     "Florida: south seas plantation on captivating captiva island.",
+     "",
+     9
+    ],
+    [
+     "diario-de-pernambuco-user-uploads",
+     "DiarioDePernambuco_PE_1832_00470",
+     "Diario de Pernambuco 1832 00470",
+     "1832",
+     4
+    ],
+    [
+     "kashijangamwadimath",
+     "EmMw_vaidik-agni-vidya-by-shripad-damodar-satavalekar-1923-shripad-damodar-satavalekar-satara",
+     "Vaidik Agni Vidya By Shripad Damodar Satavalekar 1923 Shripad Damodar Satavalekar, Satara",
+     "",
+     224
+    ],
+    [
+     "biblioteca-da-amazonia",
+     "floresta-e-os-bichos-contra-o-homem-fogo-a",
+     "Floresta E Os Bichos Contra O Homem Fogo, A",
+     "2003",
+     62
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-09_91_149",
+     "The Atlanta Constitution 1958-12-09: Vol 91 Iss 149",
+     "1958",
+     48
+    ],
+    [
+     "bulac",
+     "HARATCH_1984-12",
+     "Յառաջ = Haratch",
+     "1984",
+     84
+    ],
+    [
+     "kingscollegelondon",
+     "b21301256",
+     "Opuscula posthuma [electronic resource] : videlicet, I. ... de clavis pedum caute secandis. II. ... de vita brevi arte vero longa Hippocratis. III. Interpretationum clinicarum fragmentum. IV. Epitomes de curandis hominum morbis pa",
+     "1825",
+     264
+    ],
+    [
+     "The_Sydney_Morning_Herald",
+     "The_Sydney_Morning_Herald_02_06_1888",
+     "The Sydney Morning Herald 02-06-1888",
+     "1888",
+     22
+    ],
+    [
+     "revista-caras-y-caretas-argentina",
+     "Caras_y_Caretas_Buenos_Aires_1920-11-20_N_1155",
+     "Caras y Caretas (Buenos Aires) 1155",
+     "1920",
+     136
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002505",
+     "NASA Technical Reports Server (NTRS) 19620002505: A Preliminary Study of a New Device for Producing High-enthalpy, Short-duration Gas Flows",
+     "1962",
+     25
+    ],
+    [
+     "boletinoficialdelarepublicaargentina",
+     "Boletin_Oficial_Republica_Argentina_1ra_seccion_1895-11-20",
+     "Boletín Oficial de la República Argentina. 1895 1ra sección",
+     "1895",
+     19
+    ],
+    [
+     "north-china-daily-news",
+     "unl_ncdn_1940100201",
+     "North China Daily News - 1940-10-02",
+     "1940",
+     12
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-07-10_1",
+     "Gazette of the United-States. - 1790-07-10, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770105_1",
+     "Diario Crónica 19770105",
+     "1977",
+     20
+    ],
+    [
+     "kksu-ramtek-lib",
+     "hOzG_m-2142-arya-sapta-shati-of-govardhan-kavikulguru-kalidas-sanskrit-university-ramtek-collection",
+     "M 2142 Arya Sapta Shati Of Govardhan Kavikulguru Kalidas Sanskrit University Ramtek Collection",
+     "",
+     487
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-10_91_150",
+     "The Atlanta Constitution 1958-12-10: Vol 91 Iss 150",
+     "1958",
+     64
+    ],
+    [
+     "polishpdbooks",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002330_1897",
+     "Dziennik Ustaw Państwa dla Królestw i Krajów w Radzie Państwa Reprezentowanych. 1897 [całość]",
+     "1897",
+     1586
+    ],
+    [
+     "gazetalwowska",
+     "jbc.bj.uj.edu.pl.DIGCZAS002001_1825_107",
+     "Gazeta Lwowska. 1825, nr 107",
+     "1825",
+     4
+    ],
+    [
+     "jcbfrench",
+     "landeuxmillequat01merc_7",
+     "L'an deux mille quatre cent quarante. : Rêve s'il en fût jamais; suivi de L'homme de fer, songe",
+     "1787",
+     270
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002539",
+     "NASA Technical Reports Server (NTRS) 19620002539: Some Measured Characteristics of Severe Storm Turbulence",
+     "1962",
+     25
+    ],
+    [
+     "diario-de-lisboa",
+     "cc_dl_05745.009.02485",
+     "Diário de Lisboa 1928-03-09: ano 7, n.º 2121",
+     "1928",
+     8
+    ],
+    [
+     "YorkUniversity",
+     "guanzijiaozheng203guan",
+     "Guanzi jiao zheng : 24 juan",
+     "1873",
+     126
+    ],
+    [
+     "bcgazette",
+     "governmentgazett0107gove_i2w6",
+     "Government Gazette British Columbia (June 22, 1967)",
+     "1967",
+     76
+    ],
+    [
+     "kerala-archives",
+     "bhumisasthram1954form6ilthomas",
+     "1954 - ഹൈസ്ക്കൂൾ ഭൂമിശാസ്ത്രം - ആറാം ഫാറത്തിലേക്കു് - ഐ.എൽ. തോമസ്",
+     "1954",
+     206
+    ],
+    [
+     "japan-times",
+     "japan-times-1904-07-10",
+     "The Japan Times 1904.07.10",
+     "1904",
+     8
+    ],
+    [
+     "fbis-reports-latin-america",
+     "micro_IA1176905_0850",
+     "FBIS Daily Report: Latin America, Vol. VI No. 033, 18 February 1982",
+     "1982",
+     32
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770105_2",
+     "Diario Crónica 19770105",
+     "1977",
+     20
+    ],
+    [
+     "johnmkellyrare",
+     "mmoireshistori01bour",
+     "Mémoires historiques et philosophiques sur Pie VI et son pontificat : jusqu'a sa retraite en Toscane; ou l'on trouve des details curieux sur sa vie privée, sur ses querelles avec les diverses puisances de l'Europe, sur les causes ",
+     "1799",
+     392
+    ],
+    [
+     "DiarioDeValencia",
+     "DiarioDeValencia_19170820_2297",
+     "Diario de Valencia 1917-08-20",
+     "1917",
+     4
+    ],
+    [
+     "memoriaestatisticadobrasil",
+     "annurioestatstic1918cear",
+     "Annuário Estatístico do Ceará",
+     "1919",
+     299
+    ],
+    [
+     "fbis-reports-east-europe",
+     "micro_IA1176902_0940",
+     "FBIS Daily Report: Eastern Europe, Vol. II No. 230, 1 December 1981",
+     "1981",
+     111
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-11_91_151",
+     "The Atlanta Constitution 1958-12-11: Vol 91 Iss 151",
+     "1958",
+     50
+    ],
+    [
+     "hongkongdaily",
+     "NPDP19050315",
+     "Hong Kong Daily Press 1905-03-15",
+     "1905",
+     8
+    ],
+    [
+     "africanlibraries",
+     "diehervormer00unse_w4d",
+     "Die Hervormer: 26 Februarie 1936",
+     "1936",
+     21
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002550",
+     "NASA Technical Reports Server (NTRS) 19620002550: Thermal Decomposition of Some Linear Perfluoroalkanes in an Inconel Tube",
+     "1961",
+     14
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1875.05.31",
+     "申報 1875.05.31",
+     "1875",
+     4
+    ],
+    [
+     "opallibriantichi",
+     "imgmar4731MiscellaneaOpal",
+     "Euthychi Augustini Nyphi Philothei Suessani Metaphysicarum disputationum (Agostino Nifo)",
+     "1511",
+     893
+    ],
+    [
+     "chosun-ilbo-archive",
+     "chosun-ilbo-1927.03.14m",
+     "朝鮮日報 1927.03.14m",
+     "1927",
+     4
+    ],
+    [
+     "gazeta-krakowska",
+     "jbc.bj.uj.edu.pl.NDIGCZAS002205_1843_198",
+     "Gazeta Krakowska. 1843, nr 198",
+     "1843",
+     4
+    ],
+    [
+     "jcbhaiti",
+     "relationdelaft02247vast",
+     "Relation : de la fête de S. M. la reine d'Hayti, des actes du gouvernement qui ont eu lieu durant cet événement, et de tout ce qui s'est passé à l'occasion de cette fête",
+     "1816",
+     82
+    ],
+    [
+     "canadahongkonglibrary",
+     "caozhonghuarenmi00hong",
+     "Zhonghua Renmin Gongheguo Xianggang Tebie Xingzhengqu ji ben fa (Cao an)",
+     "1990",
+     46
+    ],
+    [
+     "libraryofvirginia",
+     "buildersthe1958jarr",
+     "Builders, The",
+     "1958",
+     60
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770105_3",
+     "Diario Crónica 19770105",
+     "1977",
+     20
+    ],
+    [
+     "victoriadailytimes",
+     "victoriadailytimes18880321",
+     "Victoria Daily Times (1888-03-21)",
+     "1888",
+     4
+    ],
+    [
+     "curacao-caribbean",
+     "AMIGOE-1902-04-05",
+     "Amigoe di Curacao (5 April 1902)",
+     "1902",
+     4
+    ],
+    [
+     "bibliothequesaintegenevieve",
+     "8SCSUP06087NOR",
+     "Wandelingen in Noorwegen",
+     "1878",
+     466
+    ],
+    [
+     "dazhongbao-macao-archive",
+     "dazhongbao-macao-1946.12.31",
+     "大眾報 (澳門) 1946.12.31",
+     "1946",
+     2
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-12_91_152",
+     "The Atlanta Constitution 1958-12-12: Vol 91 Iss 152",
+     "1958",
+     66
+    ],
+    [
+     "starr",
+     "injasujikwon147u028800",
+     "Inja suji : kwon 1-47, umyang myoyong, che 1-5, mannyondo",
+     "2026",
+     165
+    ],
+    [
+     "jcbportugalbrazil",
+     "instituiadac00comp",
+     "Instituiçaõ da Companhia Geral de Pernambuco, e Paraiba",
+     "1776",
+     36
+    ],
+    [
+     "ilpopoloromano",
+     "TO00191258_1893_00019",
+     "Il Popolo Romano 1893 00019",
+     "1893",
+     4
+    ],
+    [
+     "telugu-palm-leaf",
+     "Telugu_TEL_B_0016__D_0238",
+     "mahabharathamu",
+     "",
+     65
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002672",
+     "NASA Technical Reports Server (NTRS) 19620002672: A 500-Electrical-Watt Solar Energy Thermionic Conversion System for a Mars Spacecraft",
+     "1962",
+     16
+    ],
+    [
+     "ealmucollection",
+     "liushihongshu03unse",
+     "Liu shi hong shu",
+     "1611",
+     100
+    ],
+    [
+     "twnnsp-archive",
+     "twnnsp-1938.03.27",
+     "臺灣日日新報 1938.03.27",
+     "1938",
+     7
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770105_5",
+     "Diario Crónica 19770105",
+     "1977",
+     20
+    ],
+    [
+     "edison-patent",
+     "edisonpatent704304",
+     "Edison Patent 704304",
+     "1901",
+     3
+    ],
+    [
+     "averylibrarytradecatalogs",
+     "coloranodizedfin00himm",
+     "Color Anodized Finish for Architectural Aluminum",
+     "1971",
+     2
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-13_91_153",
+     "The Atlanta Constitution 1958-12-13: Vol 91 Iss 153",
+     "1958",
+     24
+    ],
+    [
+     "northchinaherald",
+     "north-china-herald-1872.10.17",
+     "North China Herald 1872.10.17",
+     "1872",
+     20
+    ],
+    [
+     "ocul_govinfocommunity",
+     "mag_00036245",
+     "Annual report - Office of the Public Complaints Commissioner",
+     "",
+     66
+    ],
+    [
+     "ncsulibraries",
+     "elementsofscien00nort",
+     "Elements of scientific agriculture, or, The connection between science and the art of practical farming : prize essay of the New York State Agricultural Society",
+     "1851",
+     238
+    ],
+    [
+     "fieldmuseumlibrary-texts",
+     "naturalnews1997field",
+     "Natural news",
+     "1997",
+     6
+    ],
+    [
+     "shenbao-archive",
+     "shenbao-1875.05.28",
+     "申報 1875.05.28",
+     "1875",
+     4
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002743",
+     "NASA Technical Reports Server (NTRS) 19620002743: Systems Engineering of a Nuclear-Electric Spacecraft",
+     "1961",
+     18
+    ],
+    [
+     "bplill",
+     "everymanhisownho00arma",
+     "Every man his own horse doctor",
+     "1877",
+     878
+    ],
+    [
+     "pacifica",
+     "kpfafoliojul77paci",
+     "KPFA Folio",
+     "1977",
+     28
+    ],
+    [
+     "surinaamsche-courant-newspaper",
+     "ddd_010671622_mpeg21",
+     "Surinaamsche courant : letterkundig dagblad 31-12-1838",
+     "1838",
+     2
+    ],
+    [
+     "americanmuseumnaturalhistory",
+     "boletndelasocied4189soci",
+     "Boletín de la Sociedad Geográfica de Lima.",
+     "1891",
+     518
+    ],
+    [
+     "diario_cronica_buenos_aires",
+     "DiarioCronicaBuenosAires19770105_6",
+     "Diario Crónica 19770105",
+     "1977",
+     20
+    ],
+    [
+     "museumofcomparativezoology",
+     "anzeigerderkaise33kais",
+     "Anzeiger der Kaiserlichen Akademie der Wissenschaften, Mathematisch-Naturwissenschaftliche Classe",
+     "1896",
+     296
+    ],
+    [
+     "metro-brazil-newspaper",
+     "20120307_metro_br_metro-rio",
+     "Metro Brazil - Metro Rio de Janeiro - 2012-03-07",
+     "2012",
+     16
+    ],
+    [
+     "universityofglasgow",
+     "b21458698",
+     "Painless tooth-extraction without chloroform [electronic resource] : with observations on local anaesthesia by congelation in general surgery",
+     "1856",
+     98
+    ],
+    [
+     "ubclibrary",
+     "dietheoriedersoz00sche",
+     "Die Theorie der sozialen frage",
+     "1871",
+     172
+    ],
+    [
+     "fbis-reports-middle-east-africa",
+     "micro_IA1176908_0947",
+     "FBIS Daily Report: Middle East & Africa, Vol. V No. 126, 1 July 1981",
+     "1981",
+     47
+    ],
+    [
+     "periodicals",
+     "per_atlanta-constitution_1958-12-15_91_154",
+     "The Atlanta Constitution 1958-12-15: Vol 91 Iss 154",
+     "1958",
+     32
+    ],
+    [
+     "la-prensa",
+     "LaPrensa_BuenosAires_18731115",
+     "Diario La Prensa 18731115",
+     "1873",
+     4
+    ],
+    [
+     "keralalegislature",
+     "keralalegislativeassembly.proceedings.1200465",
+     "The number of Hostels-Government and aided / ഹോട്ടലുകളുടെ എണ്ണവും",
+     "1926",
+     3
+    ],
+    [
+     "jprs-reports-sub-saharan-africa",
+     "jprs-report_fbis-afr-93-170",
+     "Unclassified-FBIS Daily Report Sub-Saharan Africa",
+     "1993",
+     20
+    ],
+    [
+     "gazette-of-the-united-states",
+     "per_gazette-of-the-united-states_1790-07-14_1",
+     "Gazette of the United-States. - 1790-07-14, 1 edition",
+     "1790",
+     4
+    ],
+    [
+     "Australian_Womens_Weekly",
+     "The_Australian_Womens_Weekly_19_11_1949",
+     "The Australian Women's Weekly 19-11-1949",
+     "1949",
+     62
+    ],
+    [
+     "parlamento-uruguay",
+     "UY_Parla_VT_d20040721-0075-2548",
+     "Parlamento Uruguay Versión Taquigráfica 2548 de 20040721",
+     "2004",
+     5
+    ],
+    [
+     "NASA_NTRS_Archive",
+     "NASA_NTRS_Archive_19620002756",
+     "NASA Technical Reports Server (NTRS) 19620002756: A WIND-TUNNEL INVESTIGATION OF PRESSURE FLUCTUATIONS ON THE UPPER VERTICAL TAIL OF THE X-15 WHEN MATED TO THE B-52 CARRIER AIRPLANE",
+     "1962",
+     34
+    ],
+    [
+     "diariooficialuruguay",
+     "DiarioOficialUruguay_19081206",
+     "Diario Oficial Uruguay 1908-12-06",
+     "1908",
+     16
+    ]
+   ],
+   "updated": "2027-01-01",
+   "shards": 128,
+   "languages": [
+    "English",
+    "eng",
+    "por",
+    "ger · dan",
+    "fre · arm",
+    "chi",
+    "spa",
+    "ita",
+    "pol;ger",
+    "",
+    "spa",
+    "English",
+    "",
+    "english",
+    "fre",
+    "eng",
+    "mal",
+    "Dutch",
+    "chi",
+    "",
+    "chi",
+    "spa",
+    "",
+    "Dutch",
+    "English",
+    "por",
+    "English",
+    "lat",
+    "English",
+    "english",
+    "fre",
+    "por",
+    "chi",
+    "english",
+    "afr",
+    "spa",
+    "swe",
+    "",
+    "eng",
+    "spa",
+    "fre",
+    "eng",
+    "pol",
+    "dut",
+    "English",
+    "english",
+    "por",
+    "eng",
+    "kor",
+    "eng",
+    "por",
+    "chi",
+    "spa",
+    "spa",
+    "English",
+    "eng",
+    "tel",
+    "English",
+    "eng",
+    "english",
+    "English",
+    "eng",
+    "eng",
+    "pol",
+    "eng",
+    "kor",
+    "spa",
+    "eng",
+    "eng",
+    "eng",
+    "chi",
+    "eng",
+    "English",
+    "English",
+    "english",
+    "ger",
+    "spa",
+    "English · Malayalam",
+    "ita",
+    "English",
+    "spa",
+    "spa",
+    "spa",
+    "eng · hin",
+    "",
+    "Dutch",
+    "Sindhi",
+    "English",
+    "chi",
+    "eng",
+    "english",
+    "pol",
+    "Dutch",
+    "English",
+    "fre",
+    "por",
+    "eng",
+    "spa",
+    "eng",
+    "eng",
+    "english",
+    "spa",
+    "English",
+    "",
+    "por",
+    "english",
+    "eng",
+    "por",
+    "Urdu",
+    "spa",
+    "pol",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "English",
+    "spa",
+    "eng",
+    "english",
+    "English",
+    "italian",
+    "wel",
+    "eng",
+    "spa",
+    "English",
+    "eng · guj",
+    "san",
+    "pol",
+    "English",
+    "english",
+    "eng",
+    "kor",
+    "eng",
+    "chi",
+    "ita",
+    "fre",
+    "eng",
+    "spa",
+    "dak · eng",
+    "eng",
+    "ita",
+    "English",
+    "",
+    "English",
+    "spa",
+    "spa",
+    "Dutch",
+    "eng",
+    "ban",
+    "english",
+    "",
+    "ice",
+    "eng",
+    "Dutch",
+    "spa",
+    "",
+    "por",
+    "",
+    "por",
+    "English",
+    "arm · fre",
+    "lat",
+    "english",
+    "spa",
+    "english",
+    "spa",
+    "",
+    "",
+    "spa",
+    "",
+    "English",
+    "pol;ger;fre;lat;eng",
+    "pol",
+    "fre",
+    "english",
+    "por",
+    "chi",
+    "eng",
+    "mal",
+    "eng",
+    "English",
+    "spa",
+    "fre",
+    "spa",
+    "por",
+    "English",
+    "English",
+    "English",
+    "afr",
+    "english",
+    "chi",
+    "lat",
+    "kor",
+    "pol",
+    "fre",
+    "chi",
+    "eng",
+    "spa",
+    "eng",
+    "dut",
+    "dut",
+    "chi",
+    "English",
+    "kor",
+    "por",
+    "ita",
+    "tel",
+    "english",
+    "chi",
+    "",
+    "spa",
+    "English",
+    "eng",
+    "English",
+    "eng",
+    "eng",
+    "eng",
+    "eng",
+    "chi",
+    "english",
+    "eng",
+    "eng",
+    "Dutch",
+    "spa",
+    "spa",
+    "eng",
+    "por",
+    "eng",
+    "ger",
+    "English",
+    "English",
+    "spa",
+    "English · Malayalam",
+    "English",
+    "",
+    "english",
+    "spa",
+    "english",
+    "spa"
+   ]
   }
  ],
  "checked": {
@@ -1548062,7 +1553448,77 @@
   "municipalities_nc083_khara_hais_2_idp_final_draft_2016_2017_annexures__m-_by-_laws_kennisgewing_pdf": 1798801939,
   "municipalities_nc083_khara_hais_cash_management_investment_policy_corrected_for_review_may_2016_pdf": 1798801939,
   "b21361885": 1798801939,
-  "municipalities_nc085_tsantsabane_nc085_tsantsabane_pre-audit_annual_financial_statements_2013-14_pdf": 1798801939
+  "municipalities_nc085_tsantsabane_nc085_tsantsabane_pre-audit_annual_financial_statements_2013-14_pdf": 1798801939,
+  "pted_02_local_municipalities_nc061_richsterveld_nc061_richersterveld_quality_certificate_2016-17_pdf": 1798802960,
+  "pted_02_local_municipalities_wc023_drakenstein_10_new_asset_management_policy_march_2016_amended_pdf": 1798802960,
+  "pted_02_local_municipalities_wc023_drakenstein_5_reviewed_insurance_management_policy_march_2016_pdf": 1798802960,
+  "pted_02_local_municipalities_wc043_mossel_bay_1617_borrowing_funds_and_reserves_policy_version_3_pdf": 1798802960,
+  "pted_03_district_municipalities_dc4_eden_dc4_eden_budget_2016-17_v2_8_budget_locking_certificate_pdf": 1798802960,
+  "1900-city-of-belleville-assessment-roll-ketcheson-ward-by-lot": 1798802960,
+  "pted_bepp_documents_buf_buffalo_city_5_meeting_minutes_of_task_team_meeting_2901019_annexure_6_5_pdf": 1798802960,
+  "nell-ungheria-di-bela-kun-e-durante-l-occupazione-militare-romena.-la-mia-missione-mag.-nov-1919": 1798802960,
+  "bdrc-W1FEMC033340": 1798802960,
+  "UAA-1974-169-3500-003": 1798802960,
+  "pted_budgets_01_metros_buf_buffalo_city_23_3_annexure_w_-_annexure_to_mfma_budget_circular_no_99_pdf": 1798802960,
+  "pted_budgets_01_metros_buf_buffalo_city_policies_10_1_annexure_j_-_201920_immovable_asset_policy_pdf": 1798802960,
+  "TO02126280_88": 1798802960,
+  "pted_budgets_01_metros_cpt_city_of_cape_town_policies_12_-_sea_point_precincts_-_visitors_centre_pdf": 1798802960,
+  "pted_budgets_01_metros_cpt_city_of_cape_town_policies_25_-_finance_-_valuations_-_property_rates_pdf": 1798802960,
+  "pted_budgets_01_metros_cpt_city_of_cape_town_policies_67_-_development_management_-_land_use_mgt_pdf": 1798802960,
+  "pted_budgets_01_metros_eth_ethekwini_final_medium_term_revenue_and_expenditure_framework_2016_17_pdf": 1798802960,
+  "pted_budgets_01_metros_eth_ethekwini_final_meduimterm_revenue_and_expnditure_framework_2020_2021_pdf": 1798802960,
+  "pted_budgets_01_metros_nma_nelson_mandela_bay_2020_-_2022_capital_works_plan_annexure_-_may_2019_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_ec104_makana_ec104_makana_approved_service_standards_signed_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_ec109_kou-kamma_kouga_municipality_procurement_plan_2019_20_pdf": 1798802960,
+  "bdrc-W1FEMC033341": 1798802960,
+  "1900-city-of-belleville-assessment-roll-murney-ward-alphabetical": 1798802960,
+  "nl-2011-268-cultura-di-guerra-note-su-un": 1798802960,
+  "UAA-1974-169-3500-004": 1798802960,
+  "pted_budgets_02_local_municipalities_ec124_amahlathi_ec124_financial_turnaround_action_plan_2020_pdf": 1798802960,
+  "archiveanthology01unse": 1798802960,
+  "orderauthorizing00mary": 1796232560,
+  "pted_budgets_02_local_municipalities_ec124_amahlathi_ec124_quality_certificate_final_budget_2021_pdf": 1798802960,
+  "TO02126280_89": 1798802960,
+  "pted_budgets_02_local_municipalities_ec136_emalahleni_ec_ec136_emalahleni_adopted_budget_2011-12_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_ec139_enoch_mgijima_final_budget_quality_certificate_201920_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_ec145_walter_sisulu_ec145_2018-2019_final_service_standards_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_ec155_nyandeni_ec155_final_nyandeni_bad_debts_policy_201920_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_ec157_king_sabata_dalindyebo_policies_credit_control_policy_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_fs163_mohokare_policies_14_fleet_management_policy_updated_docx": 1798802960,
+  "pted_budgets_02_local_municipalities_fs182_tokologo_policies_tokologo_-_budget_policy_march_2018_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_fs182_tokologo_policies_tokologo_-_tariff_policy_march_2018_pdf": 1798802960,
+  "bdrc-W1FEMC033342": 1798802960,
+  "NM-1935_43": 1798802960,
+  "1900-city-of-belleville-assessment-roll-murney-ward-by-lot": 1798802960,
+  "pted_budgets_02_local_municipalities_fs194_maluti-a-phofung_fs194_signed_budget_certificate_1920_pdf": 1798802960,
+  "UAA-1974-169-3500-005": 1798802960,
+  "pted_budgets_02_local_municipalities_fs204_metsimaholo_extract_draft_min_spc_council_26_jun_2020_pdf": 1798802960,
+  "TO02126280_90": 1798802960,
+  "pted_budgets_02_local_municipalities_gt484_merafong_city_policies_merafong_tariff_policy_2018_19_doc": 1798802960,
+  "pted_budgets_02_local_municipalities_gt485_rand_west_city_gt485-_property_rates_policy-2019-2020_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_gt485_rand_west_city_quality_locking_and_council_resolution_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn213_umzumbe_policies_budget_process_policy_timetable_ff_docx": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn221_umshwthi_kzn221_umshwathi_council_resolution_2019-20_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn227_richmond_council_resolution_on_final_budget_20202021_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn235_okhahlamba_policies_kzn235_petty_cash_policy_2020-21_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn235_okhahlamba_policies_may_2018_budget_policy_2018-19_1_doc": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn235_okhahlamba_policies_may_2018_virement_policy_2018-19_doc": 1798802960,
+  "bdrc-W1FEMC033343": 1798802960,
+  "noi-compagne-di-combattimento": 1798802960,
+  "UAA-1974-169-3500-006": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn238_alfred_duma_kzn238_alfre_duma_adopted_budget_2018-19_pdf": 1798802960,
+  "1900-city-of-belleville-assessment-roll-samson-ward-alphabetical": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn245_umvoti_policies_umvoti__petty_cash_policy_2020-2021_docx": 1798802960,
+  "TO02126280_91": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn266_ulundi_creditors_control_and_debt_collection_policy_docx": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn266_ulundi_petty_cash_management_policy_10042018_095808_docx": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn282_umhlathuze_annexure_d1_-_adopted_201920_rates_policy_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn282_umthlathuze_kzn282_umhlathuze_adopted_budget_2011-12_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn282_umthlathuze_kzn282_umhlathuze_adopted_budget_2014-15_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn291_mandeni_policies_long-term_financial_planning_policy_pdf": 1798802960,
+  "ddd_010257888_mpeg21": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn293_ndwedwe_2020_2021_approved_budget_council_resolution_pdf": 1798802960,
+  "pted_budgets_02_local_municipalities_kzn293_ndwedwe_budget_locking_certificate_for_nlm_2020_2021_pdf": 1798802960
  },
  "libraryQueue": {
   "blocks": {
@@ -1548187,7 +1553643,7 @@
     88
    ],
    "periodicals": [
-    52,
+    53,
     88
    ],
    "dutchgovernmentdocuments": [
@@ -1548219,7 +1553675,7 @@
     9
    ],
    "diario_cronica_buenos_aires": [
-    3,
+    4,
     6
    ],
    "booksbylanguage_dutch": [
@@ -1548239,12 +1553695,16 @@
     2
    ],
    "mfmasouthafrica": [
-    6,
+    7,
     8
    ],
    "shishi-xinbao-archive": [
     1,
     3
+   ],
+   "NASA_NTRS_Archive": [
+    1,
+    50
    ]
   },
   "offsets": {
@@ -1548292,7 +1553752,7 @@
    "set-151/r7": 115,
    "set-13/r0": 62,
    "set-11/r1": 27,
-   "set-159/r0": 27,
+   "set-159/r0": 74,
    "set-156/r5": 144,
    "set-14/r0": 27,
    "set-12/r1": 45,
@@ -1548317,7 +1553777,7 @@
    "set-18/r1": 104,
    "set-154/r5": 1789,
    "set-32/r0": 222,
-   "set-154/r6": 1867,
+   "set-154/r6": 1914,
    "set-156/r7": 146,
    "set-33/r0": 247,
    "set-154/r7": 1842,
@@ -1548427,7 +1553887,7 @@
    "set-202/r2": 279,
    "set-3/r5": 43,
    "set-15/r2": 33,
-   "set-203/r2": 155,
+   "set-203/r2": 201,
    "set-17/r3": 33,
    "set-16/r2": 31,
    "set-204/r1": 203,
@@ -1548857,15 +1554317,16 @@
    "set-63/r6": 38,
    "set-129/r0": 33,
    "set-253/r4": 37,
-   "set-129/r1": 39
+   "set-129/r1": 39,
+   "set-254/r4": 46
   },
   "rotation": {
    "all": [
-    60,
+    61,
     83
    ],
    "press": [
-    11,
+    12,
     14
    ]
   },
@@ -1548878,9 +1554339,9 @@
    "toronto": 31,
    "booksbylanguage_italian": 6,
    "europeanlibraries": 25,
-   "periodicals": 60,
+   "periodicals": 61,
    "newyorkpubliclibrary": 6,
-   "mfmasouthafrica": 350,
+   "mfmasouthafrica": 351,
    "cornell": 6,
    "biodiversity": 10,
    "arubanewspapers": 38,
@@ -1548893,7 +1554354,7 @@
    "booksbylanguage_persian": 6,
    "dutchgovernmentdocuments": 15,
    "booksbylanguage_turkish": 6,
-   "NASA_NTRS_Archive": 8,
+   "NASA_NTRS_Archive": 9,
    "booksbylanguage_hindi": 6,
    "deutscherbundestag": 6,
    "booksbylanguage_urdu": 6,
@@ -1548924,7 +1554385,7 @@
    "diarioelsiglomontevideo": 27,
    "booksbylanguage_vietnamese": 5,
    "al-jazirah-user-uploads": 27,
-   "diario_cronica_buenos_aires": 27,
+   "diario_cronica_buenos_aires": 28,
    "booksbylanguage_tamil": 5,
    "al-gomhuria-user-uploads": 27,
    "correio-da-manha-newspaper": 28,
